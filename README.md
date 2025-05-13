@@ -88,11 +88,3 @@ pnpm preview
 - [Vuetify](https://vuetifyjs.com/ja/)
 
 ---
-
-# アプリケーションの構成案
-
-https://tfz.backlog.com/document/KUMAYOKO/e/0194df6734e67e65a903e90ec6382fe6
-
-# アーキテクチャ
-
-https://app.diagrams.net/#G1zPnx4nWcs8Itv0dKp0sPDZWmNQr0rkZz#%7B%22pageId%22%3A%22LdVlqngsXKRHAfuATZj3%22%7D
