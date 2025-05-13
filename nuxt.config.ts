@@ -1,0 +1,42 @@
+export default defineNuxtConfig({
+  ssr: false,
+  runtimeConfig: {
+    public: {
+      config: {
+        environment: process.env.NODE_ENV || 'development',
+      },
+    },
+  },
+  modules: [
+    '@pinia/nuxt',
+    '@nuxtjs/tailwindcss',
+    '@nuxt/test-utils/module',
+    '@nuxt/eslint',
+    'vuetify-nuxt-module',
+  ],
+  devtools: { enabled: true },
+  css: ['@fortawesome/fontawesome-svg-core/styles.css'],
+  vuetify: {
+    moduleOptions: {
+      /**
+       * https://nuxt.vuetifyjs.com/guide/
+       * module specific options
+       */
+    },
+    vuetifyOptions: './vuetify.config.ts',
+  },
+  compatibilityDate: '2024-11-01',
+  pinia: {
+    storesDirs: ['./stores/**'],
+  },
+  telemetry: false,
+  sourcemap: { client: 'hidden' },
+  hooks: {
+    ready: () => {
+      // envの値を確認するために追加
+      console.log('====================')
+      console.log(process.env)
+      console.log('====================')
+    },
+  },
+})
