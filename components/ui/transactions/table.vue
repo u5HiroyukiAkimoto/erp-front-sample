@@ -52,8 +52,12 @@ const onClickSelect = (item: Item) => {
     hover
     fixed-header
     item-selectable
+    hide-default-footer
     @click:row="onClickSelect"
   >
+    <template #top>
+      <v-data-table-footer />
+    </template>
     <template #[`item.note`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.note }}</span>
     </template>
