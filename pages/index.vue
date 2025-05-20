@@ -20,7 +20,7 @@ const doubleValue = computed(() => doubleCount)
     <!-- dayjsのテストコード -->
     <div>test dayjs: {{ $dayjs('2025-02-12').format('YYYY-MM-DD') }}</div>
 
-    <v-btn> Button </v-btn>
+    <v-btn> test Button </v-btn>
 
     <!-- piniaテストコード -->
     <div class="m-10 text-gray-600">pinia test: {{ doubleValue }}</div>
