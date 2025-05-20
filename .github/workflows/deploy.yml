@@ -3,14 +3,9 @@ name: Deploy to S3
 on:
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'デプロイするブランチ'
-        required: true
-        default: 'main'
       environment:
-        description: 'デプロイ先環境'
+        description: 'デプロイ先の環境を選択'
         required: true
-        default: 'production'
         type: choice
         options:
           - production
