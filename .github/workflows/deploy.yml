@@ -1,20 +1,17 @@
-name: Deploy to ${{ github.event.inputs.environment }}
+name: Deploy to S3
 
 on:
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'デプロイするブランチ'
-        required: true
-        default: 'main'
       environment:
-        description: 'デプロイ先環境'
+        description: 'デプロイ先の環境を選択'
         required: true
-        default: 'production'
         type: choice
         options:
           - production
           # - stg  # stg環境追加時にコメントアウトを外してください
+
+run-name: ${{ github.event.inputs.environment }} Deploy to S3
 
 jobs:
   deploy:
@@ -42,13 +39,6 @@ jobs:
 
       - name: Nuxt SSG（静的サイト生成）
         run: pnpm run generate
-
-      - name: AWS CLI のインストール
-        run: |
-          curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-          unzip awscliv2.zip
-          sudo ./aws/install
-          rm -f awscliv2.zip
 
       - name: S3 へデプロイ
         env:
