@@ -84,257 +84,100 @@ const onClickTransactionRegisterNewCreate = () => {
       <v-row dense>
         <!-- 部門 -->
         <v-col cols="12" md="4">
-          <label class="text-gray text-sm">
-            <span> 部門</span>
-            <v-tooltip location="top" text="部門を選択してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-
-            <v-select
-              v-model="department"
-              :items="departmentOptions"
-              bg-color="white"
-              variant="outlined"
-              density="compact"
-            />
-          </label>
+          <UiFormSelect
+            v-model="department"
+            label="部門"
+            tooltip="部門を選択してください"
+            :items="departmentOptions"
+          />
         </v-col>
 
         <!-- P/J名 -->
         <v-col cols="12" md="8">
-          <label class="text-gray text-sm">
-            <span>P/J名</span>
-            <v-tooltip location="top" text="プロジェクト名を入力してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-
-            <v-text-field
-              v-model="projectName"
-              bg-color="white"
-              variant="outlined"
-              maxlength="50"
-              density="compact"
-            />
-          </label>
+          <UiFormTextField
+            v-model="projectName"
+            label="P/J名"
+            tooltip="プロジェクト名を入力してください"
+            maxlength="50"
+          />
         </v-col>
 
         <!-- サイトID -->
         <v-col cols="12" md="4">
-          <label class="text-gray text-sm">
-            <span>サイトID</span>
-            <v-tooltip location="top" text="サイトIDを入力してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-
-            <v-text-field
-              v-model="siteId"
-              bg-color="white"
-              variant="outlined"
-              maxlength="30"
-              density="compact"
-            />
-          </label>
+          <UiFormTextField
+            v-model="siteId"
+            label="サイトID"
+            tooltip="サイトIDを入力してください"
+            maxlength="30"
+          />
         </v-col>
 
         <!-- オーダーID/物件ID -->
         <v-col cols="12" md="6">
-          <label class="text-gray text-sm">
-            <span>オーダーID/物件ID</span>
-            <v-tooltip location="top" text="オーダーIDまたは物件IDを入力してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <v-text-field
-              v-model="orderId"
-              bg-color="white"
-              variant="outlined"
-              maxlength="30"
-              density="compact"
-            />
-          </label>
+          <UiFormTextField
+            v-model="orderId"
+            label="オーダーID/物件ID"
+            tooltip="オーダーIDまたは物件IDを入力してください"
+            maxlength="30"
+          />
         </v-col>
 
         <!-- 取引先 -->
         <v-col cols="12" md="4">
-          <label class="text-gray text-sm">
-            <span>取引先</span>
-            <v-tooltip location="top" text="取引先を選択してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <v-text-field
-              v-model="client"
-              bg-color="white"
-              variant="outlined"
-              density="compact"
-            />
-          </label>
+          <UiFormTextField
+            v-model="client"
+            label="取引先"
+            tooltip="取引先を選択してください"
+          />
         </v-col>
 
         <!-- 工事名 -->
         <v-col cols="12" md="8">
-          <label class="text-gray text-sm">
-            <span>工事名</span>
-            <v-tooltip location="top" text="工事名を入力してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <v-text-field
-              v-model="workName"
-              bg-color="white"
-              variant="outlined"
-              maxlength="100"
-              density="compact"
-            />
-          </label>
+          <UiFormTextField
+            v-model="workName"
+            label="工事名"
+            tooltip="工事名を入力してください"
+            maxlength="100"
+          />
         </v-col>
 
         <!-- 金額範囲 -->
         <v-col cols="12" md="4">
-          <label class="text-gray text-sm">
-            <span>金額範囲</span>
-            <v-tooltip location="top" text="金額範囲を入力してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <div class="flex gap-2 items-center">
-              <v-text-field
-                v-model="amountMin"
-                bg-color="white"
-                variant="outlined"
-                type="number"
-                prefix="¥"
-                density="compact"
-              >
-                <template #append>
-                  <span>
-                    円
-                    <span class="ml-2">〜</span>
-                  </span>
-                </template>
-              </v-text-field>
-              <v-text-field
-                v-model="amountMax"
-                bg-color="white"
-                variant="outlined"
-                type="number"
-                prefix="¥"
-                density="compact"
-              >
-                <template #append>
-                  <span>円</span>
-                </template>
-              </v-text-field>
-            </div>
-          </label>
+          <UiFormAmountRange
+            v-model:min-value="amountMin"
+            v-model:max-value="amountMax"
+            label="金額範囲"
+            tooltip="金額範囲を入力してください"
+          />
         </v-col>
 
         <!-- 入金予定日 -->
         <v-col cols="12" md="2">
-          <label class="text-gray text-sm">
-            <span>入金予定日</span>
-            <v-tooltip location="top" text="入金予定日を選択してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <v-date-input
-              v-model="dueDate"
-              bg-color="white"
-              prepend-icon=""
-              variant="outlined"
-              density="compact"
-              placeholder="YYYY/MM/DD"
-            />
-          </label>
+          <UiFormDate
+            v-model="dueDate"
+            label="入金予定日"
+            tooltip="入金予定日を選択してください"
+          />
         </v-col>
 
         <!-- 請求の種別 -->
         <v-col cols="12" md="2">
-          <label class="text-gray text-sm">
-            <span>請求の種別</span>
-            <v-tooltip location="top" text="請求の種別を選択してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <v-select
-              v-model="invoiceType"
-              :items="invoiceTypeOptions"
-              bg-color="white"
-              variant="outlined"
-              density="compact"
-            />
-          </label>
+          <UiFormSelect
+            v-model="invoiceType"
+            label="請求の種別"
+            tooltip="請求の種別を選択してください"
+            :items="invoiceTypeOptions"
+          />
         </v-col>
 
         <!-- 備考 -->
         <v-col cols="12">
-          <label class="text-gray text-sm">
-            <span>備考</span>
-            <v-tooltip location="top" text="備考を入力してください">
-              <template #activator="{ props }">
-                <font-awesome-icon
-                  v-bind="props"
-                  :icon="['fas', 'question-circle']"
-                  class="text-gray-400 ml-1 hover:text-gray-600"
-                />
-              </template>
-            </v-tooltip>
-            <v-text-field
-              v-model="remarks"
-              bg-color="white"
-              variant="outlined"
-              rows="2"
-              density="compact"
-            />
-          </label>
+          <UiFormTextField
+            v-model="remarks"
+            label="備考"
+            tooltip="備考を入力してください"
+            rows="2"
+          />
         </v-col>
       </v-row>
       <v-col class="flex justify-center">
