@@ -98,7 +98,6 @@ const onClickTransactionRegisterNewCreate = () => {
             v-model="projectName"
             label="P/J名"
             tooltip="プロジェクト名を入力してください"
-            maxlength="50"
           />
         </v-col>
 
@@ -108,7 +107,6 @@ const onClickTransactionRegisterNewCreate = () => {
             v-model="siteId"
             label="サイトID"
             tooltip="サイトIDを入力してください"
-            maxlength="30"
           />
         </v-col>
 
@@ -118,7 +116,6 @@ const onClickTransactionRegisterNewCreate = () => {
             v-model="orderId"
             label="オーダーID/物件ID"
             tooltip="オーダーIDまたは物件IDを入力してください"
-            maxlength="30"
           />
         </v-col>
 
@@ -137,7 +134,6 @@ const onClickTransactionRegisterNewCreate = () => {
             v-model="workName"
             label="工事名"
             tooltip="工事名を入力してください"
-            maxlength="100"
           />
         </v-col>
 

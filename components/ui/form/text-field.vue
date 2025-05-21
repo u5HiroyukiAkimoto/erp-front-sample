@@ -3,32 +3,22 @@ interface Props {
   modelValue: string | number
   label: string
   tooltip?: string
-  maxlength?: string | number
   prefix?: string
   type?: string
   placeholder?: string
   appendText?: string
-  rows?: string | number
 }
 
-const {
-  tooltip,
-  label,
-  maxlength,
-  prefix,
-  type,
-  placeholder,
-  appendText,
-  rows,
-} = withDefaults(defineProps<Props>(), {
-  tooltip: '',
-  maxlength: undefined,
-  prefix: '',
-  type: 'text',
-  placeholder: '',
-  appendText: '',
-  rows: undefined,
-})
+const { tooltip, label, prefix, type, placeholder, appendText } = withDefaults(
+  defineProps<Props>(),
+  {
+    tooltip: '',
+    prefix: '',
+    type: 'text',
+    placeholder: '',
+    appendText: '',
+  }
+)
 
 const emit = defineEmits(['update:modelValue'])
 </script>
@@ -51,11 +41,9 @@ const emit = defineEmits(['update:modelValue'])
       bg-color="white"
       variant="outlined"
       density="compact"
-      :maxlength="maxlength"
       :prefix="prefix"
       :type="type"
       :placeholder="placeholder"
-      :rows="rows"
       @update:model-value="emit('update:modelValue', $event)"
     >
       <template v-if="appendText" #append>
