@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
 // 検索フォームのためのデータ
 const department = ref('')
 const projectName = ref('')
@@ -14,7 +12,7 @@ const dueDate = ref('')
 const invoiceType = ref('着手金') // デフォルト値を設定
 const remarks = ref('')
 
-// 部門のオプション例（実際のデータに合わせて調整してください）
+// 部門のオプション例
 const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
 const invoiceTypeOptions = ['着手金', '中間金', '完了金', 'その他']
 
@@ -33,7 +31,6 @@ const executeSearch = () => {
     invoiceType: invoiceType.value,
     remarks: remarks.value,
   })
-  // ここで親コンポーネントにイベント発信や検索ロジックを実装
 }
 
 // 入力リセット関数
@@ -50,10 +47,39 @@ const resetForm = () => {
   invoiceType.value = '着手金'
   remarks.value = ''
 }
+
+const tab = ref(0)
+const onClickTransactionRegisterNewCreate = () => {
+  // 入出金情報登録ページへ遷移
+  navigateTo({ path: '/transactions/new' })
+}
 </script>
 
 <template>
   <div class="p-4 bg-primary-light">
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center">
+        <v-icon class="mr-2">mdi-magnify</v-icon>
+        <v-tabs
+          v-model="tab"
+          color="primary"
+          background-color="white"
+          class="rounded-lg shadow-sm"
+        >
+          <v-tab>入金情報</v-tab>
+          <v-tab>支払情報</v-tab>
+        </v-tabs>
+      </div>
+
+      <!-- 入出金情報の登録ボタン -->
+      <div>
+        <v-btn color="primary" @click="onClickTransactionRegisterNewCreate">
+          入出金情報登録
+          <v-icon class="ml-2">mdi-plus</v-icon>
+        </v-btn>
+      </div>
+    </div>
+
     <v-form @submit.prevent="executeSearch">
       <v-row dense>
         <!-- 部門 -->
@@ -98,7 +124,7 @@ const resetForm = () => {
           </label>
         </v-col>
 
-        <!-- オーダーID/論件ID -->
+        <!-- オーダーID/物件ID -->
         <v-col cols="12" md="6">
           <label class="text-gray text-sm">
             <span>オーダーID/物件ID</span>
@@ -126,7 +152,7 @@ const resetForm = () => {
         </v-col>
 
         <!-- 工事名 -->
-        <v-col cols="12" md="6">
+        <v-col cols="12" md="8">
           <label class="text-gray text-sm">
             <span>工事名</span>
             <v-text-field
@@ -218,20 +244,28 @@ const resetForm = () => {
           </label>
         </v-col>
       </v-row>
-      <v-card-actions class="justify-center pb-6">
-        <v-btn color="primary" size="large" width="200" type="submit">
+      <v-col class="flex justify-center">
+        <v-btn color="primary" size="large" width="120" type="submit">
           検索
         </v-btn>
         <v-btn
           color="grey-lighten-1"
           size="large"
-          width="200"
+          width="120"
           class="ml-4"
           @click="resetForm"
         >
           リセット
         </v-btn>
-      </v-card-actions>
+      </v-col>
     </v-form>
   </div>
 </template>
+
+<style scoped>
+::v-deep {
+  .v-input__details {
+    display: none;
+  }
+}
+</style>

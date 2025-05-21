@@ -1,6 +1,8 @@
 <script setup lang="ts"></script>
 
 <template>
-  <ContainersTransactionsSearch />
+  <div class="mb-4">
+    <ContainersTransactionsSearch />
+  </div>
   <ContainersTransactionsTable />
 </template>
