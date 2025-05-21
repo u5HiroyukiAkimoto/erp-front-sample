@@ -85,7 +85,17 @@ const onClickTransactionRegisterNewCreate = () => {
         <!-- 部門 -->
         <v-col cols="12" md="4">
           <label class="text-gray text-sm">
-            <span>部門</span>
+            <span> 部門</span>
+            <v-tooltip location="top" text="部門を選択してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
+
             <v-select
               v-model="department"
               :items="departmentOptions"
@@ -100,6 +110,16 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="8">
           <label class="text-gray text-sm">
             <span>P/J名</span>
+            <v-tooltip location="top" text="プロジェクト名を入力してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
+
             <v-text-field
               v-model="projectName"
               bg-color="white"
@@ -114,6 +134,16 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="4">
           <label class="text-gray text-sm">
             <span>サイトID</span>
+            <v-tooltip location="top" text="サイトIDを入力してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
+
             <v-text-field
               v-model="siteId"
               bg-color="white"
@@ -128,6 +158,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="6">
           <label class="text-gray text-sm">
             <span>オーダーID/物件ID</span>
+            <v-tooltip location="top" text="オーダーIDまたは物件IDを入力してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <v-text-field
               v-model="orderId"
               bg-color="white"
@@ -142,6 +181,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="4">
           <label class="text-gray text-sm">
             <span>取引先</span>
+            <v-tooltip location="top" text="取引先を選択してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <v-text-field
               v-model="client"
               bg-color="white"
@@ -155,6 +203,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="8">
           <label class="text-gray text-sm">
             <span>工事名</span>
+            <v-tooltip location="top" text="工事名を入力してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <v-text-field
               v-model="workName"
               bg-color="white"
@@ -169,6 +226,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="4">
           <label class="text-gray text-sm">
             <span>金額範囲</span>
+            <v-tooltip location="top" text="金額範囲を入力してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <div class="flex gap-2 items-center">
               <v-text-field
                 v-model="amountMin"
@@ -205,6 +271,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="2">
           <label class="text-gray text-sm">
             <span>入金予定日</span>
+            <v-tooltip location="top" text="入金予定日を選択してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <v-date-input
               v-model="dueDate"
               bg-color="white"
@@ -220,6 +295,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12" md="2">
           <label class="text-gray text-sm">
             <span>請求の種別</span>
+            <v-tooltip location="top" text="請求の種別を選択してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <v-select
               v-model="invoiceType"
               :items="invoiceTypeOptions"
@@ -234,6 +318,15 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-col cols="12">
           <label class="text-gray text-sm">
             <span>備考</span>
+            <v-tooltip location="top" text="備考を入力してください">
+              <template #activator="{ props }">
+                <font-awesome-icon
+                  v-bind="props"
+                  :icon="['fas', 'question-circle']"
+                  class="text-gray-400 ml-1 hover:text-gray-600"
+                />
+              </template>
+            </v-tooltip>
             <v-text-field
               v-model="remarks"
               bg-color="white"
