@@ -53,165 +53,173 @@ const resetForm = () => {
 </script>
 
 <template>
-  <div class="search-form">
-    <v-card>
-      <v-card-title class="text-h5 font-weight-bold"> 取引検索 </v-card-title>
-      <v-card-text>
-        <v-row>
-          <!-- 部門 -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>部門</span>
-              <v-select
-                v-model="department"
-                :items="departmentOptions"
-                variant="outlined"
-                clearable
-                hint="最大50文字入力可能です"
-              />
-            </label>
-          </v-col>
+  <div class="p-4 bg-primary-light">
+    <v-form @submit.prevent="executeSearch">
+      <v-row dense>
+        <!-- 部門 -->
+        <v-col cols="12" md="4">
+          <label class="text-gray text-sm">
+            <span>部門</span>
+            <v-select
+              v-model="department"
+              :items="departmentOptions"
+              bg-color="white"
+              variant="outlined"
+              density="compact"
+            />
+          </label>
+        </v-col>
 
-          <!-- P/J名 -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>P/J名</span>
+        <!-- P/J名 -->
+        <v-col cols="12" md="8">
+          <label class="text-gray text-sm">
+            <span>P/J名</span>
+            <v-text-field
+              v-model="projectName"
+              bg-color="white"
+              variant="outlined"
+              maxlength="50"
+              density="compact"
+            />
+          </label>
+        </v-col>
+
+        <!-- サイトID -->
+        <v-col cols="12" md="4">
+          <label class="text-gray text-sm">
+            <span>サイトID</span>
+            <v-text-field
+              v-model="siteId"
+              bg-color="white"
+              variant="outlined"
+              maxlength="30"
+              density="compact"
+            />
+          </label>
+        </v-col>
+
+        <!-- オーダーID/論件ID -->
+        <v-col cols="12" md="6">
+          <label class="text-gray text-sm">
+            <span>オーダーID/物件ID</span>
+            <v-text-field
+              v-model="orderId"
+              bg-color="white"
+              variant="outlined"
+              maxlength="30"
+              density="compact"
+            />
+          </label>
+        </v-col>
+
+        <!-- 取引先 -->
+        <v-col cols="12" md="4">
+          <label class="text-gray text-sm">
+            <span>取引先</span>
+            <v-text-field
+              v-model="client"
+              bg-color="white"
+              variant="outlined"
+              density="compact"
+            />
+          </label>
+        </v-col>
+
+        <!-- 工事名 -->
+        <v-col cols="12" md="6">
+          <label class="text-gray text-sm">
+            <span>工事名</span>
+            <v-text-field
+              v-model="workName"
+              bg-color="white"
+              variant="outlined"
+              maxlength="100"
+              density="compact"
+            />
+          </label>
+        </v-col>
+
+        <!-- 金額範囲 -->
+        <v-col cols="12" md="4">
+          <label class="text-gray text-sm">
+            <span>金額範囲</span>
+            <div class="flex gap-2 items-center">
               <v-text-field
-                v-model="projectName"
+                v-model="amountMin"
+                bg-color="white"
                 variant="outlined"
-                clearable
-                maxlength="50"
-                hint="最大50文字入力可能です"
-              />
-            </label>
-          </v-col>
-
-          <!-- サイトID -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>サイトID</span>
+                type="number"
+                prefix="¥"
+                density="compact"
+              >
+                <template #append>
+                  <span>
+                    円
+                    <span class="ml-2">〜</span>
+                  </span>
+                </template>
+              </v-text-field>
               <v-text-field
-                v-model="siteId"
+                v-model="amountMax"
+                bg-color="white"
                 variant="outlined"
-                clearable
-                maxlength="30"
-                hint="部分一致で検索できます"
-              />
-            </label>
-          </v-col>
+                type="number"
+                prefix="¥"
+                density="compact"
+              >
+                <template #append>
+                  <span>円</span>
+                </template>
+              </v-text-field>
+            </div>
+          </label>
+        </v-col>
 
-          <!-- オーダーID/論件ID -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>オーダーID/論件ID</span>
-              <v-text-field
-                v-model="orderId"
-                variant="outlined"
-                clearable
-                maxlength="30"
-                hint="部分一致で検索できます"
-              />
-            </label>
-          </v-col>
+        <!-- 入金予定日 -->
+        <v-col cols="12" md="2">
+          <label class="text-gray text-sm">
+            <span>入金予定日</span>
+            <v-date-input
+              v-model="dueDate"
+              bg-color="white"
+              prepend-icon=""
+              variant="outlined"
+              density="compact"
+              placeholder="YYYY/MM/DD"
+            />
+          </label>
+        </v-col>
 
-          <!-- 取引先 -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>取引先</span>
-              <v-text-field
-                v-model="client"
-                variant="outlined"
-                clearable
-                hint="テキスト入力で候補を出します"
-              />
-            </label>
-          </v-col>
+        <!-- 請求の種別 -->
+        <v-col cols="12" md="2">
+          <label class="text-gray text-sm">
+            <span>請求の種別</span>
+            <v-select
+              v-model="invoiceType"
+              :items="invoiceTypeOptions"
+              bg-color="white"
+              variant="outlined"
+              density="compact"
+            />
+          </label>
+        </v-col>
 
-          <!-- 工事名 -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>工事名</span>
-              <v-text-field
-                v-model="workName"
-                variant="outlined"
-                clearable
-                maxlength="100"
-                hint="テキスト入力部分一致で検索できます"
-              />
-            </label>
-          </v-col>
-
-          <!-- 金額範囲 -->
-          <v-col cols="12" md="6">
-            <label>
-              <span>金額範囲</span>
-              <div class="d-flex justify-center gap-2 align-center">
-                <v-text-field
-                  v-model="amountMin"
-                  variant="outlined"
-                  type="number"
-                  clearable
-                  prefix="¥"
-                  hint="金額下限"
-                />円
-
-                <span class="text-center">〜</span>
-                <v-text-field
-                  v-model="amountMax"
-                  variant="outlined"
-                  type="number"
-                  clearable
-                  prefix="¥"
-                  hint="金額上限"
-                />円
-              </div>
-            </label>
-          </v-col>
-
-          <!-- 入金予定日 -->
-          <v-col cols="12" md="2">
-            <label>
-              <span>入金予定日</span>
-              <v-text-field
-                v-model="dueDate"
-                variant="outlined"
-                type="date"
-                clearable
-                hint="YYYY/MM/DD形式"
-              />
-            </label>
-          </v-col>
-
-          <!-- 請求の種別 -->
-          <v-col cols="12" md="2">
-            <label>
-              <span>請求の種別</span>
-              <v-select
-                v-model="invoiceType"
-                :items="invoiceTypeOptions"
-                variant="outlined"
-                clearable
-              />
-            </label>
-          </v-col>
-
-          <!-- 備考 -->
-          <v-col cols="12">
-            <label>
-              <span>備考</span>
-              <v-text-field
-                v-model="remarks"
-                variant="outlined"
-                clearable
-                hint="備考欄に入力したテキストと部分一致で検索ができます"
-                rows="2"
-              />
-            </label>
-          </v-col>
-        </v-row>
-      </v-card-text>
+        <!-- 備考 -->
+        <v-col cols="12">
+          <label class="text-gray text-sm">
+            <span>備考</span>
+            <v-text-field
+              v-model="remarks"
+              bg-color="white"
+              variant="outlined"
+              rows="2"
+              density="compact"
+            />
+          </label>
+        </v-col>
+      </v-row>
       <v-card-actions class="justify-center pb-6">
-        <v-btn color="primary" size="large" width="200" @click="executeSearch">
+        <v-btn color="primary" size="large" width="200" type="submit">
           検索
         </v-btn>
         <v-btn
@@ -224,20 +232,6 @@ const resetForm = () => {
           リセット
         </v-btn>
       </v-card-actions>
-    </v-card>
+    </v-form>
   </div>
 </template>
-
-<!-- <style scoped>
-/*  OK */
-::v-deep {
-  .v-card-title {
-    @apply text-h5 font-weight-bold;
-  }
-}
-/* NG */
-.search-form {
-  max-width: 800px;
-  margin: 0 auto;
-}
-</style> -->
