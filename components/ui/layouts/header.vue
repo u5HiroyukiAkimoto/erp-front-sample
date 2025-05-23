@@ -5,7 +5,8 @@ const title = '社内管理システム'
 <template>
   <v-app-bar height="50" class="position-fixed pl-2 pr-2" color="white">
     <template #prepend>
-      <a class="d-flex align-center" href="/">
+      <NuxtLink to="/" class="flex items-center">
+        <!-- <a class="d-flex align-center" href="/"> -->
         <div class="w-15 mr-3">
           <v-img
             :width="80"
@@ -15,11 +16,12 @@ const title = '社内管理システム'
           />
         </div>
         <v-app-bar-title class="text-subtitle-1">{{ title }}</v-app-bar-title>
-      </a>
+        <!-- </a> -->
+      </NuxtLink>
     </template>
 
     <template #append>
-      <v-btn icon="mdi-heart" class="mr-3" />
+      <v-btn icon="mdi-cog" class="mr-3" />
 
       <p class="text-xs mr-7">
         <span class="mr-4">モバイル事業部&nbsp;部長</span
