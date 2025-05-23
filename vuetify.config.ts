@@ -7,7 +7,7 @@ export default defineVuetifyConfiguration({
       light: {
         colors: {
           primary: '#0360C3',
-          secondary: '##CFE4FC',
+          secondary: '#CFE4FC',
         },
       },
     },

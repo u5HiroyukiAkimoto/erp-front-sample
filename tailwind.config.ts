@@ -4,8 +4,9 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          light: '##CFE4FC',
-          DEFAULT: '#0360C3',
+          light: '#E0EEFD',
+          DEFAULT: '#CFE4FC',
+          dark: '#0360C3',
         },
       },
     },
