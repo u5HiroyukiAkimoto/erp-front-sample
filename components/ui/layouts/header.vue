@@ -19,7 +19,7 @@ const title = '社内管理システム'
     </template>
 
     <template #append>
-      <v-btn icon="mdi-cog" class="mr-3" />
+      <v-btn icon="mdi-cog" color="primaryDark" class="mr-3" />
 
       <p class="text-xs mr-7">
         <span class="mr-4">モバイル事業部&nbsp;部長</span
