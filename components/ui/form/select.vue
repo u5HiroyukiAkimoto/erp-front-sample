@@ -6,9 +6,8 @@ interface Props {
   tooltip?: string
 }
 
-const { tooltip } = withDefaults(defineProps<Props>(), {
-  tooltip: '',
-})
+const props = defineProps<Props>()
+const { tooltip = '' } = props
 
 const emit = defineEmits(['update:modelValue'])
 </script>

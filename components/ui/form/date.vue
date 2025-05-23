@@ -6,10 +6,8 @@ interface Props {
   placeholder?: string
 }
 
-const { tooltip, placeholder } = withDefaults(defineProps<Props>(), {
-  tooltip: '',
-  placeholder: 'YYYY/MM/DD',
-})
+const props = defineProps<Props>()
+const { tooltip = '', placeholder = 'YYYY/MM/DD' } = props
 
 const emit = defineEmits(['update:modelValue'])
 </script>

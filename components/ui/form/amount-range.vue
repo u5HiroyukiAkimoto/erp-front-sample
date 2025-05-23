@@ -6,11 +6,7 @@ interface Props {
   tooltip?: string
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  minValue: '',
-  maxValue: '',
-  tooltip: '',
-})
+const props = defineProps<Props>()
 
 const emit = defineEmits(['update:minValue', 'update:maxValue'])
 

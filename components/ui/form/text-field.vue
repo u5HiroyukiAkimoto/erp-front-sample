@@ -9,16 +9,15 @@ interface Props {
   appendText?: string
 }
 
-const { tooltip, label, prefix, type, placeholder, appendText } = withDefaults(
-  defineProps<Props>(),
-  {
-    tooltip: '',
-    prefix: '',
-    type: 'text',
-    placeholder: '',
-    appendText: '',
-  }
-)
+const props = defineProps<Props>()
+const { 
+  tooltip = '', 
+  label, 
+  prefix = '', 
+  type = 'text', 
+  placeholder = '', 
+  appendText = '' 
+} = props
 
 const emit = defineEmits(['update:modelValue'])
 </script>
