@@ -1,5 +1,10 @@
 export default defineNuxtConfig({
   ssr: false,
+  app: {
+    head: {
+      meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+    },
+  },
   runtimeConfig: {
     public: {
       config: {
