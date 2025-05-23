@@ -10,13 +10,13 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-const { 
-  tooltip = '', 
-  label, 
-  prefix = '', 
-  type = 'text', 
-  placeholder = '', 
-  appendText = '' 
+const {
+  tooltip = '',
+  label,
+  prefix = '',
+  type = 'text',
+  placeholder = '',
+  appendText = '',
 } = props
 
 const emit = defineEmits(['update:modelValue'])

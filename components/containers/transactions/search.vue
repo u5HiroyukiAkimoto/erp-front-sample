@@ -195,9 +195,7 @@ const onClickTransactionRegisterNewCreate = () => {
 </template>
 
 <style scoped>
-::v-deep {
-  .v-input__details {
-    display: none;
-  }
+:deep(.v-input__details) {
+  display: none;
 }
 </style>
