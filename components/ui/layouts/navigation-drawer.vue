@@ -5,9 +5,9 @@ const rail = ref(true)
 
 <template>
   <v-navigation-drawer
+    v-model="drawer"
     color="primaryLight"
     class="position-fixed"
-    v-model="drawer"
     :rail="rail"
     permanent
     @click="rail = false"
