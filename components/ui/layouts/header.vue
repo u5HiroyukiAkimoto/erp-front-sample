@@ -6,7 +6,6 @@ const title = '社内管理システム'
   <v-app-bar height="50" class="position-fixed pl-2 pr-2" color="white">
     <template #prepend>
       <NuxtLink to="/" class="flex items-center">
-        <!-- <a class="d-flex align-center" href="/"> -->
         <div class="w-15 mr-3">
           <v-img
             :width="80"
@@ -16,7 +15,6 @@ const title = '社内管理システム'
           />
         </div>
         <v-app-bar-title class="text-subtitle-1">{{ title }}</v-app-bar-title>
-        <!-- </a> -->
       </NuxtLink>
     </template>
 
