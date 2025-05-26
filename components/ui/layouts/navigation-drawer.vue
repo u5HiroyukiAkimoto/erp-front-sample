@@ -2,7 +2,7 @@
 const drawer = ref(true)
 const rail = ref(true)
 
-const menuItems = [
+const menuItems = ref([
   {
     title: 'トップページ',
     icon: 'mdi-home',
@@ -65,7 +65,7 @@ const menuItems = [
     icon: 'mdi-database-cog',
     to: '/hogehoge',
   },
-]
+])
 </script>
 
 <template>
@@ -97,57 +97,56 @@ const menuItems = [
 
     <v-divider />
 
-    <v-list
-      v-for="(menuItem, index) in menuItems"
-      :key="index"
-      class="pa-0"
-      open-strategy="single"
-      density="default"
-      nav
-    >
-      <v-list-item
-        v-if="!menuItem.subLinks"
-        class="mb-0"
-        active-class="currentMenu"
-        active-color="white"
-        rounded="0"
-        :title="menuItem.title"
-        :prepend-icon="menuItem.icon"
-        :to="menuItem.to"
-        @click.stop
-      >
-        <template #prepend>
-          <v-icon color="primaryDark" class="ml-1 opacity-100" />
-        </template>
-      </v-list-item>
-      <v-list-group v-else :value="menuItem.title">
-        <template #activator="{ props }">
-          <v-list-item
-            class="mb-0"
-            active-class="openSubMenu"
-            active-color="primaryDark"
-            rounded="0"
-            v-bind="props"
-            :title="menuItem.title"
-            :prepend-icon="menuItem.icon"
-            @click.stop
-          >
-            <template #prepend>
-              <v-icon color="primaryDark" class="ml-1 opacity-100" />
-            </template>
-          </v-list-item>
-        </template>
-        <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
-          <v-list-item
-            class="mb-0"
-            active-color="primaryDark"
-            rounded="0"
-            :title="subLink.title"
-            :to="subLink.to"
-            @click.stop
-          />
-        </template>
-      </v-list-group>
+    <v-list class="pa-0" open-strategy="single" density="default" nav>
+      <template v-for="menuItem in menuItems" :key="menuItem.title">
+        <v-list-item
+          v-if="!menuItem.subLinks"
+          class="mb-0"
+          active-class="currentMenu"
+          active-color="white"
+          rounded="0"
+          :title="menuItem.title"
+          :prepend-icon="menuItem.icon"
+          :to="menuItem.to"
+          @click.stop
+        >
+          <template #prepend>
+            <v-icon color="primaryDark" class="ml-1 opacity-100" />
+          </template>
+        </v-list-item>
+        <v-list-group
+          v-else
+          :value="menuItem.title || false"
+          @update:value="(val) => (menuItem.title = val)"
+        >
+          <template #activator="{ props }">
+            <v-list-item
+              class="mb-0"
+              active-class="openSubMenu"
+              active-color="primaryDark"
+              rounded="0"
+              v-bind="props"
+              :title="menuItem.title"
+              :prepend-icon="menuItem.icon"
+              @click.stop
+            >
+              <template #prepend>
+                <v-icon color="primaryDark" class="ml-1 opacity-100" />
+              </template>
+            </v-list-item>
+          </template>
+          <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
+            <v-list-item
+              class="mb-0"
+              active-color="primaryDark"
+              rounded="0"
+              :title="subLink.title"
+              :to="subLink.to"
+              @click.stop
+            />
+          </template>
+        </v-list-group>
+      </template>
     </v-list>
   </v-navigation-drawer>
 </template>
