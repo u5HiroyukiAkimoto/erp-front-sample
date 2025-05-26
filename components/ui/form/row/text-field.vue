@@ -21,7 +21,7 @@ const modelValue = defineModel<string | number>()
 </script>
 
 <template>
-  <label class="text-sm flex items-center !border-gray">
+  <div class="text-sm flex items-center !border-gray">
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56"
     >
@@ -58,7 +58,7 @@ const modelValue = defineModel<string | number>()
         <span class="text-gray-500">{{ appendText }}</span>
       </template>
     </v-text-field>
-  </label>
+  </div>
 </template>
 <style scoped>
 :deep(.v-input__details) {
