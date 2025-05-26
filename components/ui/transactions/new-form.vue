@@ -1,27 +1,36 @@
 <script setup lang="ts">
 // フォームデータの型定義
 interface FormData {
+  // 部門情報
   departmentCode: string
   departmentName: string
+  // プロジェクト情報
   projectCode: string
   projectName: string
+  // 注文情報
   orderNumber: string
   siteId: string
   orderId: string
+  // 顧客情報
   customerCode: string
   customerName: string
   workName: string
-  invoiceAmount: string
+  // 金額情報
+  amountExTax: string // 請求金額（税別）
   taxRate: '10%' | '8%' | '非課税'
-  communicationNumber: string
-  invoiceDate: string
-  accountingDate: string
-  paymentDueDate: string
+  amountIncTax: string // 請求金額（税込）
+  // 請求情報
+  communicationNumber: string // 適格事業者番号
+  invoiceNumber: string // 請求書番号
+  invoiceDate: string // 請求日
+  accountingDate: string // 計上日
+  paymentDueDate: string // 入金予定日
+  // 分類情報
   invoiceType: '着手金' | '中間金' | '完成'
-  subject: '未成工事受入金' | '完成工事高'
+  accountSubject: '未成工事受入金' | '完成工事高'
   paymentMethod: '現金振込' | 'でんさい' | '手形' | 'サイト'
-  siteValue: string
-  siteDays: string
+  accountCode: string
+  // その他
   remarks: string
 }
 
@@ -38,17 +47,18 @@ const formData = defineModel<FormData>({
     customerCode: '',
     customerName: '',
     workName: '',
-    invoiceAmount: '',
+    amountExTax: '',
     taxRate: '10%',
+    amountIncTax: '',
     communicationNumber: '',
+    invoiceNumber: '',
     invoiceDate: '',
     accountingDate: '',
     paymentDueDate: '',
     invoiceType: '着手金',
-    subject: '未成工事受入金',
+    accountSubject: '未成工事受入金',
     paymentMethod: '現金振込',
-    siteValue: '',
-    siteDays: '',
+    accountCode: '',
     remarks: '',
   }),
 })
@@ -82,6 +92,153 @@ const handleSubmit = () => {
         label="部門名"
         tooltip="部門名を入力または検索"
         placeholder="例: 営業部"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.projectCode"
+        label="プロジェクトコード"
+        tooltip="プロジェクトコードを入力または検索"
+        placeholder="例: P001"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.projectName"
+        label="プロジェクト名"
+        tooltip="プロジェクト名を入力または検索"
+        placeholder="例: 新規開発プロジェクト"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.orderNumber"
+        label="注文書番号"
+        tooltip="受注書番号を入力"
+        placeholder="例: 123456"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.siteId"
+        label="サイトID"
+        tooltip="サイトIDを入力"
+        placeholder="例: site123"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.orderId"
+        label="オーダーID/物件ID"
+        tooltip="オーダーIDまたは物件IDを入力"
+        placeholder="例: order123"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.customerCode"
+        label="顧客コード"
+        tooltip="顧客コードを入力または検索"
+        placeholder="例: C001"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.customerName"
+        label="顧客名"
+        tooltip="顧客名を入力または検索"
+        placeholder="例: 株式会社ABC"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.workName"
+        label="工事名"
+        tooltip="工事名を入力"
+        placeholder="例: オフィスビル建設"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.amountExTax"
+        label="請求金額（税別）"
+        tooltip="請求金額（税別）を入力"
+        placeholder="例: 1000000"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.taxRate"
+        label="税率"
+        tooltip="税率を選択"
+        placeholder="例: 10%"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.amountIncTax"
+        label="請求金額（税込）"
+        tooltip="請求金額（税込）を入力"
+        placeholder="例: 1000000"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.communicationNumber"
+        label="適格事業者番号"
+        tooltip="適格事業者番号を入力"
+        placeholder="例: 1234567890"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.invoiceNumber"
+        label="請求書番号"
+        tooltip="請求書番号を入力"
+        placeholder="例: INV-2023-001"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.invoiceDate"
+        label="請求日"
+        tooltip="請求日を入力"
+        placeholder="例: 2023-10-01"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.accountingDate"
+        label="計上日"
+        tooltip="計上日を入力"
+        placeholder="例: 2023-10-31"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.paymentDueDate"
+        label="入金予定日"
+        tooltip="入金予定日を入力"
+        placeholder="例: 2023-11-30"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.invoiceType"
+        label="請求の種別"
+        tooltip="請求の種別を選択"
+        placeholder="例: 着手金"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.accountSubject"
+        label="科目名"
+        tooltip="科目名を選択"
+        placeholder="例: 未成工事受入金"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.paymentMethod"
+        label="入金方法"
+        tooltip="入金方法を選択"
+        placeholder="例: 現金振込"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.accountCode"
+        label="科目コード"
+        tooltip="科目コードを入力"
+        placeholder="例: 30"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.remarks"
+        label="備考"
+        tooltip="備考を入力"
+        placeholder="例: 特記事項など"
       />
     </div>
   </form>
