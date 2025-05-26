@@ -5,44 +5,10 @@ import {
   SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-
-// フォームデータの型定義
-interface FormData {
-  // 部門情報
-  departmentCode: string
-  departmentName: string
-  // プロジェクト情報
-  projectCode: string
-  projectName: string
-  // 注文情報
-  orderNumber: string
-  siteId: string
-  orderId: string
-  // 顧客情報
-  customerCode: string
-  customerName: string
-  workName: string
-  // 金額情報
-  amountExTax: string // 請求金額（税別）
-  taxRate: '10%' | '8%' | '非課税'
-  amountIncTax: string // 請求金額（税込）
-  // 請求情報
-  communicationNumber: string // 適格事業者番号
-  invoiceNumber: string // 請求書番号
-  invoiceDate: string // 請求日
-  accountingDate: string // 計上日
-  paymentDueDate: string // 入金予定日
-  // 分類情報
-  invoiceType: '着手金' | '中間金' | '完成'
-  accountSubject: '未成工事受入金' | '完成工事高'
-  paymentMethod: '現金振込' | 'でんさい' | '手形' | 'サイト'
-  accountCode: string
-  // その他
-  remarks: string
-}
+import type { TransactionFormData } from '@/components/containers/transactions/types'
 
 // defineModelを使用して双方向バインディングを実装
-const formData = defineModel<FormData>({
+const formData = defineModel<TransactionFormData>({
   default: () => ({
     departmentCode: '',
     departmentName: '',
@@ -64,7 +30,7 @@ const formData = defineModel<FormData>({
     paymentDueDate: '',
     invoiceType: '着手金',
     accountSubject: '未成工事受入金',
-    paymentMethod: '現金振込',
+    paymentMethod: ['現金振込'],
     accountCode: '',
     remarks: '',
   }),
@@ -268,14 +234,28 @@ const handleSubmit = () => {
         class="border-b border-r"
       />
 
-      <UiFormRowRadio
+      <UiFormRowCheckbox
         v-model="formData.paymentMethod"
         :required="true"
-        label="入金方法"
-        tooltip="入金方法を選択"
         :options="PAYMENT_METHOD_OPTIONS"
+        label="入金方法"
+        tooltip="入金方法を選択（複数選択可）"
         class="border-b border-r border-l"
-      />
+      >
+        <div class="flex items-center gap-2">
+          サイト
+          <v-text-field
+            v-model="formData.siteData"
+            color="primaryDark"
+            bg-color="white"
+            variant="outlined"
+            density="compact"
+            placeholder="00"
+            class="w-16"
+          />
+          日
+        </div>
+      </UiFormRowCheckbox>
 
       <UiFormRowTextField
         v-model="formData.accountCode"

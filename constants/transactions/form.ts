@@ -27,5 +27,4 @@ export const PAYMENT_METHOD_OPTIONS = [
   { label: '現金振込', value: '現金振込' },
   { label: 'でんさい', value: 'でんさい' },
   { label: '手形', value: '手形' },
-  { label: 'サイト', value: 'サイト' },
 ] as const
