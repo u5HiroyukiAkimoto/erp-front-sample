@@ -55,10 +55,7 @@ const modelValue = defineModel<string | number>()
       :placeholder="placeholder"
     >
       <template v-if="appendText" #append>
-        <font-awesome-icon
-          :icon="['fas', 'pencil-alt']"
-          class="text-gray-400"
-        />
+        <span class="text-gray-500">{{ appendText }}</span>
       </template>
     </v-text-field>
   </label>

@@ -176,6 +176,7 @@ const handleSubmit = () => {
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
         class="border-b border-r border-l"
+        append-text="円"
       />
 
       <UiFormRowTextField
@@ -194,6 +195,7 @@ const handleSubmit = () => {
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
         class="border-b border-r border-l"
+        append-text="円"
       />
 
       <UiFormRowTextField
