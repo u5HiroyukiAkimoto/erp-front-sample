@@ -79,13 +79,14 @@ const handleSubmit = () => {
 
 <template>
   <form @submit.prevent="handleSubmit">
-    <div class="grid grid-cols-1 md:grid-cols-2 p-4">
+    <div class="grid grid-cols-1 md:grid-cols-2">
       <UiFormRowTextField
         v-model="formData.departmentCode"
         :required="true"
         label="部門コード"
         tooltip="部門コードを入力または検索"
         placeholder="例: 001"
+        class="border"
       />
 
       <UiFormRowTextField
@@ -94,6 +95,7 @@ const handleSubmit = () => {
         label="部門名"
         tooltip="部門名を入力または検索"
         placeholder="例: 営業部"
+        class="border-r border-b border-t"
       />
 
       <UiFormRowTextField
@@ -102,6 +104,7 @@ const handleSubmit = () => {
         label="プロジェクトコード"
         tooltip="プロジェクトコードを入力または検索"
         placeholder="例: P001"
+        class="border-r border-b border-l"
       />
 
       <UiFormRowTextField
@@ -110,6 +113,7 @@ const handleSubmit = () => {
         label="プロジェクト名"
         tooltip="プロジェクト名を入力または検索"
         placeholder="例: 新規開発プロジェクト"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
@@ -118,6 +122,7 @@ const handleSubmit = () => {
         label="注文書番号"
         tooltip="受注書番号を入力"
         placeholder="例: 123456"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -125,11 +130,13 @@ const handleSubmit = () => {
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: site123"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
         v-model="formData.orderId"
         :required="true"
+        class="col-span-2 border-b border-r border-l"
         label="オーダーID/物件ID"
         tooltip="オーダーIDまたは物件IDを入力"
         placeholder="例: order123"
@@ -141,6 +148,7 @@ const handleSubmit = () => {
         label="顧客コード"
         tooltip="顧客コードを入力または検索"
         placeholder="例: C001"
+        class="border-r border-b border-l"
       />
 
       <UiFormRowTextField
@@ -149,11 +157,13 @@ const handleSubmit = () => {
         label="顧客名"
         tooltip="顧客名を入力または検索"
         placeholder="例: 株式会社ABC"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
         v-model="formData.workName"
         :required="true"
+        class="col-span-2 border-b border-r border-l"
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: オフィスビル建設"
@@ -165,6 +175,7 @@ const handleSubmit = () => {
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -173,6 +184,7 @@ const handleSubmit = () => {
         label="税率"
         tooltip="税率を選択"
         placeholder="例: 10%"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
@@ -181,6 +193,7 @@ const handleSubmit = () => {
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -189,6 +202,7 @@ const handleSubmit = () => {
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
@@ -197,6 +211,7 @@ const handleSubmit = () => {
         label="請求書番号"
         tooltip="請求書番号を入力"
         placeholder="例: INV-2023-001"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -205,6 +220,7 @@ const handleSubmit = () => {
         label="請求日"
         tooltip="請求日を入力"
         placeholder="例: 2023-10-01"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
@@ -213,6 +229,7 @@ const handleSubmit = () => {
         label="計上日"
         tooltip="計上日を入力"
         placeholder="例: 2023-10-31"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -221,6 +238,7 @@ const handleSubmit = () => {
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023-11-30"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
@@ -229,6 +247,7 @@ const handleSubmit = () => {
         label="請求の種別"
         tooltip="請求の種別を選択"
         placeholder="例: 着手金"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -237,6 +256,7 @@ const handleSubmit = () => {
         label="科目名"
         tooltip="科目名を選択"
         placeholder="例: 未成工事受入金"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
@@ -245,6 +265,7 @@ const handleSubmit = () => {
         label="入金方法"
         tooltip="入金方法を選択"
         placeholder="例: 現金振込"
+        class="border-b border-r border-l"
       />
 
       <UiFormRowTextField
@@ -253,10 +274,12 @@ const handleSubmit = () => {
         label="科目コード"
         tooltip="科目コードを入力"
         placeholder="例: 30"
+        class="border-b border-r"
       />
 
       <UiFormRowTextField
         v-model="formData.remarks"
+        class="col-span-2 border-b border-r border-l"
         label="備考"
         tooltip="備考を入力"
         placeholder="例: 特記事項など"

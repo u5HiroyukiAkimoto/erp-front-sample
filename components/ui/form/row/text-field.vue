@@ -21,15 +21,16 @@ const modelValue = defineModel<string | number>()
 </script>
 
 <template>
-  <label class="text-sm flex items-center border">
+  <label class="text-sm flex items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-60"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
         <v-tooltip location="top" :text="tooltip">
-          <template #activator>
+          <template #activator="{ props: tooltipProps }">
             <font-awesome-icon
+              v-bind="tooltipProps"
               :icon="['fas', 'question-circle']"
               class="text-gray-400 ml-1 hover:text-gray-600"
             />
@@ -46,7 +47,7 @@ const modelValue = defineModel<string | number>()
 
     <v-text-field
       v-model="modelValue"
-      class="m-2"
+      class="p-2"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
