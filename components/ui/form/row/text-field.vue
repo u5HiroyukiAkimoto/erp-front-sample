@@ -23,7 +23,7 @@ const modelValue = defineModel<string | number>()
 <template>
   <div class="text-sm flex items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
