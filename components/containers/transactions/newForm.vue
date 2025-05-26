@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { TransactionFormData } from '@/components/containers/transactions/types'
+const snackbarStore = useSnackbarStore()
+const { showSuccess, showError } = snackbarStore
 
 // フォームデータの初期値
 const formData = ref<TransactionFormData>({
@@ -69,13 +71,15 @@ const onSubmit = async () => {
     await new Promise((resolve) => setTimeout(resolve, 1000)) // 仮の遅延
 
     // 送信成功後の処理
-    alert('入金情報を登録しました')
+    showSuccess('入金情報を登録しました')
 
     // 一覧画面に戻る
-    navigateTo('/transactions')
+    setTimeout(() => {
+      navigateTo('/transactions')
+    }, 1000) // スナックバーの表示を少し待ってから遷移
   } catch (error) {
     console.error('登録エラー:', error)
-    alert('登録に失敗しました')
+    showError('登録に失敗しました')
   } finally {
     isSubmitting.value = false
   }
