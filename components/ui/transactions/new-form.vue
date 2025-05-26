@@ -290,7 +290,6 @@ const handleSubmit = () => {
         v-model="formData.remarks"
         class="col-span-2 border-b border-r border-l"
         label="備考"
-        tooltip="備考を入力"
         placeholder="例: 特記事項など"
         :rows="4"
       />

@@ -27,7 +27,7 @@ const modelValue = defineModel<string>()
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
-        <v-tooltip location="top" :text="tooltip">
+        <v-tooltip v-if="tooltip" location="top" :text="tooltip">
           <template #activator="{ props: tooltipProps }">
             <font-awesome-icon
               v-bind="tooltipProps"
@@ -61,10 +61,5 @@ const modelValue = defineModel<string>()
 <style scoped>
 :deep(.v-input__details) {
   display: none; /* エラーメッセージ非表示 */
-}
-
-:deep(.v-textarea .v-field__input) {
-  min-height: auto;
-  padding-top: 8px;
 }
 </style>

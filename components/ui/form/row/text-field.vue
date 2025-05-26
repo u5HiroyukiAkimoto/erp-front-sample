@@ -27,7 +27,7 @@ const modelValue = defineModel<string | number>()
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
-        <v-tooltip location="top" :text="tooltip">
+        <v-tooltip v-if="tooltip" location="top" :text="tooltip">
           <template #activator="{ props: tooltipProps }">
             <font-awesome-icon
               v-bind="tooltipProps"
