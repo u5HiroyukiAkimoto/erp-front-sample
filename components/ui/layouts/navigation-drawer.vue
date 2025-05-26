@@ -170,5 +170,4 @@ const menuItems = [
     @apply bg-primary-light;
   }
 }
-/* .openSubMenu {} */
 </style>
