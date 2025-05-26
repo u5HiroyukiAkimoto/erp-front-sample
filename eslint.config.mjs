@@ -9,5 +9,6 @@ export default withNuxt({
     '@stylistic/comma-dangle': 'off',
     'vue/singleline-html-element-content-newline': 'off',
     'vue/max-attributes-per-line': 'off',
+    'vue/no-multiple-template-root': 'off',
   },
 })
