@@ -3,10 +3,18 @@ interface Props {
   label: string
   tooltip?: string
   placeholder?: string
+  required?: boolean
+  appendText?: string
 }
 
 const props = defineProps<Props>()
-const { tooltip = '', label, placeholder = '' } = props
+const {
+  tooltip = '',
+  label,
+  placeholder = '',
+  required,
+  appendText = '',
+} = props
 
 // defineModelを使用して双方向バインディングを実装
 const modelValue = defineModel<string | number>()
@@ -15,10 +23,10 @@ const modelValue = defineModel<string | number>()
 <template>
   <label class="text-sm flex items-center border">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-3 w-48"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-60"
     >
       <div class="flex items-center bg-gray-200">
-        <div class="max-w-28">{{ label }}</div>
+        <span>{{ label }}</span>
         <v-tooltip location="top" :text="tooltip">
           <template #activator>
             <font-awesome-icon
@@ -29,9 +37,11 @@ const modelValue = defineModel<string | number>()
         </v-tooltip>
       </div>
 
-      <div class="flex items-center">
-        <span class="pt-1 text-red-500 text-lg">*</span>
-      </div>
+      <font-awesome-icon
+        v-if="required"
+        :icon="['fas', 'asterisk']"
+        class="text-xs text-red-500"
+      />
     </div>
 
     <v-text-field
@@ -42,7 +52,14 @@ const modelValue = defineModel<string | number>()
       variant="outlined"
       density="compact"
       :placeholder="placeholder"
-    />
+    >
+      <template v-if="appendText" #append>
+        <font-awesome-icon
+          :icon="['fas', 'pencil-alt']"
+          class="text-gray-400"
+        />
+      </template>
+    </v-text-field>
   </label>
 </template>
 <style scoped>
