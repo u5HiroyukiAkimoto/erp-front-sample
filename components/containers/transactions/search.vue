@@ -62,7 +62,7 @@ const onClickTransactionRegisterNewCreate = () => {
         <v-icon class="mr-2">mdi-magnify</v-icon>
         <v-tabs
           v-model="tab"
-          color="primary"
+          color="primaryDark"
           background-color="white"
           class="rounded-lg shadow-sm"
         >
@@ -73,7 +73,7 @@ const onClickTransactionRegisterNewCreate = () => {
 
       <!-- 入出金情報の登録ボタン -->
       <div>
-        <v-btn color="primary" @click="onClickTransactionRegisterNewCreate">
+        <v-btn color="primaryDark" @click="onClickTransactionRegisterNewCreate">
           入出金情報登録
           <v-icon class="ml-2">mdi-plus</v-icon>
         </v-btn>
@@ -177,7 +177,7 @@ const onClickTransactionRegisterNewCreate = () => {
         </v-col>
       </v-row>
       <v-col class="flex justify-center">
-        <v-btn color="primary" size="large" width="120" type="submit">
+        <v-btn color="primaryDark" size="large" width="120" type="submit">
           検索
         </v-btn>
         <v-btn
