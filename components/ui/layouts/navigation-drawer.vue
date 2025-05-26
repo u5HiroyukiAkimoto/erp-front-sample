@@ -1,6 +1,71 @@
 <script setup lang="ts">
 const drawer = ref(true)
 const rail = ref(true)
+
+const menuItems = [
+  {
+    title: 'トップページ',
+    icon: 'mdi-home',
+    to: '/',
+  },
+  {
+    title: '入出金管理',
+    icon: 'mdi-currency-jpy',
+    subLinks: [
+      {
+        title: '入出金一覧・検索',
+        to: '/',
+      },
+      {
+        title: '入出金報告書',
+        to: '/',
+      },
+    ],
+  },
+  {
+    title: '報告書管理',
+    icon: 'mdi-note-text',
+    subLinks: [
+      {
+        title: '報告書出力',
+        to: '/',
+      },
+      {
+        title: '完成未成報告書',
+        to: '/',
+      },
+      {
+        title: '当月原価予測',
+        to: '/',
+      },
+    ],
+  },
+  {
+    title: '工事台帳管理',
+    icon: 'mdi-notebook',
+    to: '/transactions',
+  },
+  {
+    title: '電報法ストレージ',
+    icon: 'mdi-layers-triple',
+    to: '/hogehoge',
+  },
+  {
+    title: '在庫データ取り込み',
+    icon: 'mdi-database-import',
+    to: '/hogehoge',
+  },
+  {
+    title: '管理者管理',
+    icon: 'mdi-account-circle',
+    to: '/hogehoge',
+  },
+  {
+    title: 'マスター管理',
+    icon: 'mdi-database-cog',
+    to: '/hogehoge',
+  },
+]
 </script>
 
 <template>
@@ -32,43 +97,39 @@ const rail = ref(true)
 
     <v-divider />
 
-    <v-list open-strategy="single" density="default" nav class="pa-0">
+    <v-list
+      v-for="(menuItem, index) in menuItems"
+      :key="index"
+      class="pa-0"
+      open-strategy="single"
+      density="default"
+      nav
+    >
       <v-list-item
+        v-if="!menuItem.subLinks"
         class="mb-0"
-        prepend-icon="mdi-home-city"
         active-class="currentMenu"
-        title="下階層なしリンク1"
-        rounded="0"
         active-color="white"
-        to="/"
+        rounded="0"
+        :title="menuItem.title"
+        :prepend-icon="menuItem.icon"
+        :to="menuItem.to"
         @click.stop
       >
         <template #prepend>
           <v-icon color="primaryDark" class="ml-1 opacity-100" />
         </template>
       </v-list-item>
-      <v-list-item
-        class="mb-0"
-        prepend-icon="mdi-home-city"
-        active-class="currentMenu"
-        title="下階層なしリンク2"
-        rounded="0"
-        active-color="white"
-        to="/transactions"
-        @click.stop
-      >
-        <template #prepend>
-          <v-icon color="primaryDark" class="ml-1 opacity-100" />
-        </template>
-      </v-list-item>
-      <v-list-group value="グループ1">
+      <v-list-group v-else :value="menuItem.title">
         <template #activator="{ props }">
           <v-list-item
             class="mb-0"
-            prepend-icon="mdi-home-city"
-            title="下階層なしリンク1"
+            active-class="openSubMenu"
+            active-color="primaryDark"
             rounded="0"
             v-bind="props"
+            :title="menuItem.title"
+            :prepend-icon="menuItem.icon"
             @click.stop
           >
             <template #prepend>
@@ -76,27 +137,16 @@ const rail = ref(true)
             </template>
           </v-list-item>
         </template>
-        <v-list-item
-          class="mb-0 pl-50"
-          active-color="primaryDark"
-          to="/"
-          title="Home"
-          @click.stop
-        />
-        <v-list-item
-          class="mb-0 pl-50"
-          active-color="primaryDark"
-          to="/transactions"
-          title="Component"
-          @click.stop
-        />
-      </v-list-group>
-
-      <v-list-group value="グループ2">
-        <template #activator="{ props }">
-          <v-list-item v-bind="props" title="グループ2" />
+        <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
+          <v-list-item
+            class="mb-0"
+            active-color="primaryDark"
+            rounded="0"
+            :title="subLink.title"
+            :to="subLink.to"
+            @click.stop
+          />
         </template>
-        <v-list-item link title="Test" />
       </v-list-group>
     </v-list>
   </v-navigation-drawer>
@@ -120,4 +170,5 @@ const rail = ref(true)
     @apply bg-primary-light;
   }
 }
+/* .openSubMenu {} */
 </style>
