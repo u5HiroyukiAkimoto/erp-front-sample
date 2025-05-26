@@ -1,37 +1,59 @@
 <script setup lang="ts">
-interface Props {
-  // フォームデータ
-  formData: {
-    departmentCode: string
-    departmentName: string
-    projectCode: string
-    projectName: string
-    orderNumber: string
-    siteId: string
-    orderId: string
-    customerCode: string
-    customerName: string
-    workName: string
-    invoiceAmount: string
-    taxRate: '10%' | '8%' | '非課税'
-    communicationNumber: string
-    invoiceDate: string
-    accountingDate: string
-    paymentDueDate: string
-    invoiceType: '着手金' | '中間金' | '完成'
-    subject: '未成工事受入金' | '完成工事高'
-    paymentMethod: '現金振込' | 'でんさい' | '手形' | 'サイト'
-    siteValue: string
-    siteDays: string
-    remarks: string
-  }
+// フォームデータの型定義
+interface FormData {
+  departmentCode: string
+  departmentName: string
+  projectCode: string
+  projectName: string
+  orderNumber: string
+  siteId: string
+  orderId: string
+  customerCode: string
+  customerName: string
+  workName: string
+  invoiceAmount: string
+  taxRate: '10%' | '8%' | '非課税'
+  communicationNumber: string
+  invoiceDate: string
+  accountingDate: string
+  paymentDueDate: string
+  invoiceType: '着手金' | '中間金' | '完成'
+  subject: '未成工事受入金' | '完成工事高'
+  paymentMethod: '現金振込' | 'でんさい' | '手形' | 'サイト'
+  siteValue: string
+  siteDays: string
+  remarks: string
 }
 
-const props = defineProps<Props>()
-const { formData } = props
+// defineModelを使用して双方向バインディングを実装
+const formData = defineModel<FormData>({
+  default: () => ({
+    departmentCode: '',
+    departmentName: '',
+    projectCode: '',
+    projectName: '',
+    orderNumber: '',
+    siteId: '',
+    orderId: '',
+    customerCode: '',
+    customerName: '',
+    workName: '',
+    invoiceAmount: '',
+    taxRate: '10%',
+    communicationNumber: '',
+    invoiceDate: '',
+    accountingDate: '',
+    paymentDueDate: '',
+    invoiceType: '着手金',
+    subject: '未成工事受入金',
+    paymentMethod: '現金振込',
+    siteValue: '',
+    siteDays: '',
+    remarks: '',
+  }),
+})
 
 const emit = defineEmits([
-  'update:formData',
   'submit',
   'cancel',
   'searchDepartment',
@@ -43,7 +65,6 @@ const emit = defineEmits([
 const handleSubmit = () => {
   emit('submit')
 }
-
 </script>
 
 <template>

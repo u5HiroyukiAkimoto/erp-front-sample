@@ -1,6 +1,5 @@
 <script setup lang="ts">
 interface Props {
-  modelValue: string | number
   label: string
   tooltip?: string
   placeholder?: string
@@ -9,7 +8,8 @@ interface Props {
 const props = defineProps<Props>()
 const { tooltip = '', label, placeholder = '' } = props
 
-const emit = defineEmits(['update:modelValue'])
+// defineModelを使用して双方向バインディングを実装
+const modelValue = defineModel<string | number>()
 </script>
 
 <template>
@@ -35,14 +35,13 @@ const emit = defineEmits(['update:modelValue'])
     </div>
 
     <v-text-field
-      :model-value="modelValue"
+      v-model="modelValue"
       class="m-2"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
       density="compact"
       :placeholder="placeholder"
-      @update:model-value="emit('update:modelValue', $event)"
     />
   </label>
 </template>

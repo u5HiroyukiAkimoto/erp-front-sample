@@ -1,4 +1,5 @@
 <script setup lang="ts">
+
 // トランザクションデータの型定義
 interface TransactionFormData {
   departmentCode: string
@@ -111,5 +112,5 @@ const handleSubmit = async () => {
 
 <template>
   <!-- プレゼンテーションコンポーネント -->
-  <UiTransactionsNewForm :form-data="formData" @submit="handleSubmit" />
+  <UiTransactionsNewForm v-model="formData" @submit="handleSubmit" />
 </template>
