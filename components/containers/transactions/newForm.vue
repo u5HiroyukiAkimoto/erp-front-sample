@@ -83,6 +83,5 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <!-- プレゼンテーションコンポーネント -->
   <UiTransactionsNewForm v-model="formData" @submit="handleSubmit" />
 </template>
