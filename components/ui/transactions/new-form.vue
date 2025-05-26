@@ -36,13 +36,7 @@ const formData = defineModel<TransactionFormData>({
   }),
 })
 
-const emit = defineEmits([
-  'submit',
-  'cancel',
-  'searchDepartment',
-  'searchProject',
-  'searchCustomer',
-])
+const emit = defineEmits(['submit', 'cancel'])
 
 // フォーム送信
 const handleSubmit = () => {
@@ -273,6 +267,11 @@ const handleSubmit = () => {
         placeholder="例: 特記事項など"
         :rows="4"
       />
+    </div>
+
+    <div class="flex justify-center gap-10 my-10">
+      <v-btn color="primaryDark" type="submit">登録</v-btn>
+      <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
     </div>
   </form>
 </template>

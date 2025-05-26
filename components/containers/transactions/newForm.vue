@@ -56,7 +56,7 @@ const formData = ref<TransactionFormData>({
 
 const isSubmitting = ref(false)
 // フォーム送信ハンドラー
-const handleSubmit = async () => {
+const onSubmit = async () => {
   // if (!validateForm()) {
   // alert('必須項目を入力してください')
   // return
@@ -80,8 +80,17 @@ const handleSubmit = async () => {
     isSubmitting.value = false
   }
 }
+
+const onClickCancel = () => {
+  // キャンセル時の処理
+  navigateTo('/transactions')
+}
 </script>
 
 <template>
-  <UiTransactionsNewForm v-model="formData" @submit="handleSubmit" />
+  <UiTransactionsNewForm
+    v-model="formData"
+    @submit="onSubmit"
+    @cancel="onClickCancel"
+  />
 </template>
