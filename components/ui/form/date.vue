@@ -29,6 +29,7 @@ const emit = defineEmits(['update:modelValue'])
       :model-value="modelValue"
       bg-color="white"
       prepend-icon=""
+      color="primaryDark"
       variant="outlined"
       density="compact"
       :placeholder="placeholder"

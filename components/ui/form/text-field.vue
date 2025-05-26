@@ -37,6 +37,7 @@ const emit = defineEmits(['update:modelValue'])
 
     <v-text-field
       :model-value="modelValue"
+      color="primaryDark"
       bg-color="white"
       variant="outlined"
       density="compact"

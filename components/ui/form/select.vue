@@ -28,6 +28,7 @@ const emit = defineEmits(['update:modelValue'])
     <v-select
       :model-value="modelValue"
       :items="items"
+      color="primaryDark"
       bg-color="white"
       variant="outlined"
       density="compact"

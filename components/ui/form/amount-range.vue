@@ -37,6 +37,7 @@ const maxValueLocal = computed({
     <div class="flex gap-2 items-center">
       <v-text-field
         v-model="minValueLocal"
+        color="primaryDark"
         bg-color="white"
         variant="outlined"
         type="number"
@@ -52,6 +53,7 @@ const maxValueLocal = computed({
       </v-text-field>
       <v-text-field
         v-model="maxValueLocal"
+        color="primaryDark"
         bg-color="white"
         variant="outlined"
         type="number"
