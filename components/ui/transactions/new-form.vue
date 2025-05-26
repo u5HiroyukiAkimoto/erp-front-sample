@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import {
+  TAX_RATE_OPTIONS,
+  INVOICE_TYPE_OPTIONS,
+  SUBJECT_OPTIONS,
+  PAYMENT_METHOD_OPTIONS,
+} from '~/constants/transactions/form'
+
 // フォームデータの型定義
 interface FormData {
   // 部門情報
@@ -179,12 +186,12 @@ const handleSubmit = () => {
         append-text="円"
       />
 
-      <UiFormRowTextField
+      <UiFormRowRadio
         v-model="formData.taxRate"
         :required="true"
         label="税率"
         tooltip="税率を選択"
-        placeholder="例: 10%"
+        :options="TAX_RATE_OPTIONS"
         class="border-b border-r"
       />
 
@@ -243,30 +250,30 @@ const handleSubmit = () => {
         class="border-b border-r"
       />
 
-      <UiFormRowTextField
+      <UiFormRowRadio
         v-model="formData.invoiceType"
         :required="true"
         label="請求の種別"
         tooltip="請求の種別を選択"
-        placeholder="例: 着手金"
+        :options="INVOICE_TYPE_OPTIONS"
         class="border-b border-r border-l"
       />
 
-      <UiFormRowTextField
+      <UiFormRowRadio
         v-model="formData.accountSubject"
         :required="true"
         label="科目名"
         tooltip="科目名を選択"
-        placeholder="例: 未成工事受入金"
+        :options="SUBJECT_OPTIONS"
         class="border-b border-r"
       />
 
-      <UiFormRowTextField
+      <UiFormRowRadio
         v-model="formData.paymentMethod"
         :required="true"
         label="入金方法"
         tooltip="入金方法を選択"
-        placeholder="例: 現金振込"
+        :options="PAYMENT_METHOD_OPTIONS"
         class="border-b border-r border-l"
       />
 

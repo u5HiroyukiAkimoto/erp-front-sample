@@ -1,0 +1,68 @@
+<script setup lang="ts">
+interface Option {
+  value: string
+  label: string
+}
+
+interface Props {
+  label: string
+  tooltip?: string
+  options: Option[]
+  required?: boolean
+  column?: boolean // ラジオボタンを縦並びにするかどうか
+}
+
+const props = defineProps<Props>()
+const { tooltip = '', label, options = [], required, column = false } = props
+
+const modelValue = defineModel<string>()
+</script>
+
+<template>
+  <div class="text-sm flex items-center !border-gray">
+    <div
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56"
+    >
+      <div class="flex items-center bg-gray-200">
+        <span>{{ label }}</span>
+        <v-tooltip location="top" :text="tooltip">
+          <template #activator="{ props: tooltipProps }">
+            <font-awesome-icon
+              v-bind="tooltipProps"
+              :icon="['fas', 'question-circle']"
+              class="text-gray-400 ml-1 hover:text-gray-600"
+            />
+          </template>
+        </v-tooltip>
+      </div>
+
+      <font-awesome-icon
+        v-if="required"
+        :icon="['fas', 'asterisk']"
+        class="text-xs text-red-500"
+      />
+    </div>
+
+    <div class="p-2 flex-grow">
+      <v-radio-group
+        v-model="modelValue"
+        :inline="!column"
+        color="primaryDark"
+        density="compact"
+      >
+        <v-radio
+          v-for="option in options"
+          :key="option.value"
+          :label="option.label"
+          :value="option.value"
+          class="mr-4"
+        />
+      </v-radio-group>
+    </div>
+  </div>
+</template>
+<style scoped>
+:deep(.v-input__details) {
+  display: none; /* エラーメッセージ非表示 */
+}
+</style>
