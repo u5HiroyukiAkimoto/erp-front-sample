@@ -78,14 +78,11 @@ describe('UiFormRowDate', () => {
     const wrapper = await mountSuspended(DateComponent, {
       props: {
         label: 'ラベル',
+        modelValue: initialValue
       },
     })
 
-    // v-date-inputにダイレクトにsetValueするのは難しいので、modelValueを直接設定
-    await wrapper.setProps({ modelValue: initialValue })
-
-    // モデル値が更新されているか確認
-    await wrapper.vm.$nextTick()
+    // モデル値が正しく設定されているか確認
     expect(
       wrapper.findComponent({ name: 'v-date-input' }).props('modelValue')
     ).toBe(initialValue)
