@@ -1,71 +1,8 @@
 <script setup lang="ts">
+import { MENU_ITEMS } from '@/constants/navigation'
+
 const drawer = ref(true)
 const rail = ref(true)
-
-const menuItems = ref([
-  {
-    title: 'トップページ',
-    icon: 'mdi-home',
-    to: '/',
-  },
-  {
-    title: '入出金管理',
-    icon: 'mdi-currency-jpy',
-    subLinks: [
-      {
-        title: '入出金一覧・検索',
-        to: '/',
-      },
-      {
-        title: '入出金報告書',
-        to: '/hogehoge',
-      },
-    ],
-  },
-  {
-    title: '報告書管理',
-    icon: 'mdi-note-text',
-    subLinks: [
-      {
-        title: '報告書出力',
-        to: '/hogehoge',
-      },
-      {
-        title: '完成未成報告書',
-        to: '/hogehoge',
-      },
-      {
-        title: '当月原価予測',
-        to: '/hogehoge',
-      },
-    ],
-  },
-  {
-    title: '工事台帳管理',
-    icon: 'mdi-notebook',
-    to: '/transactions',
-  },
-  {
-    title: '電報法ストレージ',
-    icon: 'mdi-layers-triple',
-    to: '/hogehoge',
-  },
-  {
-    title: '在庫データ取り込み',
-    icon: 'mdi-database-import',
-    to: '/hogehoge',
-  },
-  {
-    title: '管理者管理',
-    icon: 'mdi-account-circle',
-    to: '/hogehoge',
-  },
-  {
-    title: 'マスター管理',
-    icon: 'mdi-database-cog',
-    to: '/hogehoge',
-  },
-])
 </script>
 
 <template>
@@ -98,7 +35,7 @@ const menuItems = ref([
     <v-divider />
 
     <v-list class="pa-0" open-strategy="single" density="default" nav>
-      <template v-for="menuItem in menuItems" :key="menuItem.title">
+      <template v-for="menuItem in MENU_ITEMS" :key="menuItem.title">
         <v-list-item
           v-if="!menuItem.subLinks"
           class="mb-0"
