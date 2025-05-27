@@ -9,7 +9,8 @@ interface Props {
 const props = defineProps<Props>()
 const { tooltip = '', label, placeholder = 'YYYY/MM/DD', required } = props
 
-const modelValue = defineModel<string>()
+// 文字列またはDateオブジェクトを受け付けるように変更
+const modelValue = defineModel<string | Date>()
 </script>
 
 <template>
