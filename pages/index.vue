@@ -13,33 +13,33 @@ onMounted(() => {
 
 const doubleValue = computed(() => doubleCount)
 
-const items = [
+const breadcrumbs = [
   {
-    text: 'Dashboard',
-    disabled: false,
-    href: 'breadcrumbs_dashboard',
+    title: 'Dashboard',
+    to: 'breadcrumbs_dashboard',
   },
   {
-    text: 'Link 1',
-    disabled: false,
-    href: 'breadcrumbs_link_1',
+    title: 'Link 1',
+    to: 'breadcrumbs_link_1',
   },
   {
-    text: 'Link 2',
-    disabled: true,
-    href: 'breadcrumbs_link_2',
+    title: 'Link 2',
+    to: '/',
   },
 ]
 </script>
 
 <template>
-  <div>
-    <v-breadcrumbs :items="items">
-      <template v-slot:item="{ item }">
-        <v-breadcrumbs-item :href="item.href" :disabled="item.disabled">
-          {{ item.text.toUpperCase() }}
-        </v-breadcrumbs-item>
-      </template>
-    </v-breadcrumbs>
+  <ContainersBreadcrumbs :items="breadcrumbs" icon="mdi-heart" />
+
+  <div class="mt-10">
+    <font-awesome-icon :icon="['fas', 'user-secret']" />
+    <!-- dayjsのテストコード -->
+    <div>test dayjs: {{ $dayjs('2025-02-12').format('YYYY-MM-DD') }}</div>
+
+    <v-btn> test Button </v-btn>s
+
+    <!-- piniaテストコード -->
+    <div class="m-10 text-gray-600">pinia test: {{ doubleValue }}</div>
   </div>
 </template>
