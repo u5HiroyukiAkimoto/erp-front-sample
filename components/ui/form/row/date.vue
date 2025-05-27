@@ -36,17 +36,15 @@ const modelValue = defineModel<string>()
         class="text-xs text-red-500"
       />
     </div>
-    <v-locale-provider locale="ja">
-      <v-date-input
-        v-model="modelValue"
-        class="p-2 flex-grow"
-        color="primaryDark"
-        bg-color="white"
-        variant="outlined"
-        density="compact"
-        :placeholder="placeholder"
-      />
-    </v-locale-provider>
+    <v-date-input
+      v-model="modelValue"
+      class="p-2 flex-grow"
+      color="primaryDark"
+      bg-color="white"
+      variant="outlined"
+      density="compact"
+      :placeholder="placeholder"
+    />
   </div>
 </template>
 <style scoped>
