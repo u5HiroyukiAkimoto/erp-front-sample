@@ -2,7 +2,7 @@
 import { MENU_ITEMS } from '@/constants/navigation'
 
 const drawer = ref(true)
-const rail = ref(true)
+const rail = ref(false)
 </script>
 
 <template>
@@ -37,7 +37,7 @@ const rail = ref(true)
     <v-list class="pa-0" open-strategy="single" density="default" nav>
       <template v-for="menuItem in MENU_ITEMS" :key="menuItem.title">
         <v-list-item
-          v-if="!menuItem.subLinks"
+          v-if="!menuItem.subLinks || rail"
           class="mb-0"
           active-class="currentMenu text-white"
           rounded="0"
