@@ -8,6 +8,10 @@ module.exports = {
           DEFAULT: '#CFE4FC',
           dark: '#0360C3',
         },
+        danger: {
+          light: '#fde5e5',
+          DEFAULT: '#FF0000',
+        },
       },
     },
   },
