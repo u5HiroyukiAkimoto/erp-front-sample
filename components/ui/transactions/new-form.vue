@@ -183,30 +183,30 @@ const handleSubmit = () => {
         class="border-b border-r border-l"
       />
 
-      <UiFormRowTextField
+      <UiFormRowDate
         v-model="formData.invoiceDate"
         :required="true"
         label="請求日"
         tooltip="請求日を入力"
-        placeholder="例: 2023-10-01"
+        placeholder="例: 2023/10/01"
         class="border-b border-r"
       />
 
-      <UiFormRowTextField
+      <UiFormRowDate
         v-model="formData.accountingDate"
         :required="true"
         label="計上日"
         tooltip="計上日を入力"
-        placeholder="例: 2023-10-31"
+        placeholder="例: 2023/10/31"
         class="border-b border-r border-l"
       />
 
-      <UiFormRowTextField
+      <UiFormRowDate
         v-model="formData.paymentDueDate"
         :required="true"
         label="入金予定日"
         tooltip="入金予定日を入力"
-        placeholder="例: 2023-11-30"
+        placeholder="例: 2023/11/30"
         class="border-b border-r"
       />
 
