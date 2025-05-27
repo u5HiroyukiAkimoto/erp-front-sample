@@ -16,7 +16,6 @@ const {
   rows = 3, // デフォルトの行数
 } = props
 
-// defineModelを使用して双方向バインディングを実装
 const modelValue = defineModel<string>()
 </script>
 

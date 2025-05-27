@@ -16,7 +16,6 @@ const {
   appendText = '',
 } = props
 
-// defineModelを使用して双方向バインディングを実装
 const modelValue = defineModel<string | number>()
 </script>
 
