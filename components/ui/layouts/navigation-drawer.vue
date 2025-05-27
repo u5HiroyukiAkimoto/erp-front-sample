@@ -152,21 +152,19 @@ const menuItems = ref([
 </template>
 
 <style scoped>
-::v-deep {
-  .v-list-item__overlay {
-    @apply bg-primary-dark;
-  }
-  .currentMenu {
-    @apply bg-primary-dark opacity-100;
-  }
-  .currentMenu .v-list-item__overlay {
-    @apply bg-white opacity-0;
-  }
-  .currentMenu .v-icon::before {
-    @apply text-white;
-  }
-  .v-list-group__items {
-    @apply bg-primary-light;
-  }
+:deep(.v-list-item__overlay) {
+  @apply bg-primary-dark;
+}
+:deep(.currentMenu) {
+  @apply bg-primary-dark opacity-100;
+}
+:deep(.currentMenu .v-list-item__overlay) {
+  @apply bg-white opacity-0;
+}
+:deep(.currentMenu .v-icon::before) {
+  @apply text-white;
+}
+:deep(.v-list-group__items) {
+  @apply bg-primary-light;
 }
 </style>
