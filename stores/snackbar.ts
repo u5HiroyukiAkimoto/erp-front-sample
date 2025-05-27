@@ -4,26 +4,26 @@ export const useSnackbarStore = defineStore('snackbar', () => {
   const color = ref('success')
   const timeout = ref(3000)
 
-  function showMessage(
+  const showMessage = (
     newMessage: string,
     newColor = 'success',
     newTimeout = 3000
-  ) {
+  ) => {
     message.value = newMessage
     color.value = newColor
     timeout.value = newTimeout
     visible.value = true
   }
 
-  function showSuccess(newMessage: string, newTimeout = 3000) {
+  const showSuccess = (newMessage: string, newTimeout = 3000) => {
     showMessage(newMessage, 'success', newTimeout)
   }
 
-  function showError(newMessage: string, newTimeout = 3000) {
+  const showError = (newMessage: string, newTimeout = 3000) => {
     showMessage(newMessage, 'error', newTimeout)
   }
 
-  function hideMessage() {
+  const hideMessage = () => {
     visible.value = false
   }
 
