@@ -18,7 +18,7 @@ const menuItems = ref([
       },
       {
         title: '入出金報告書',
-        to: '/',
+        to: '/hogehoge',
       },
     ],
   },
@@ -28,15 +28,15 @@ const menuItems = ref([
     subLinks: [
       {
         title: '報告書出力',
-        to: '/',
+        to: '/hogehoge',
       },
       {
         title: '完成未成報告書',
-        to: '/',
+        to: '/hogehoge',
       },
       {
         title: '当月原価予測',
-        to: '/',
+        to: '/hogehoge',
       },
     ],
   },
@@ -78,7 +78,7 @@ const menuItems = ref([
     @click.stop="rail = !rail"
   >
     <v-list>
-      <v-list-item :class="rail ? 'flex justify-center' : ''">
+      <v-list-item :class="{ 'flex justify-center': rail }">
         <span v-show="!rail" class="block pr-3 text-right text-sm text-nowrap"
           >メニューを閉じる</span
         >
@@ -114,11 +114,7 @@ const menuItems = ref([
             <v-icon color="primaryDark" class="ml-1 opacity-100" />
           </template>
         </v-list-item>
-        <v-list-group
-          v-else
-          :value="menuItem.title || false"
-          @update:value="(val) => (menuItem.title = val)"
-        >
+        <v-list-group v-else :value="menuItem.title">
           <template #activator="{ props }">
             <v-list-item
               class="mb-0"
