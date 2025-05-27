@@ -10,11 +10,11 @@ export const MENU_ITEMS = [
     subLinks: [
       {
         title: '入出金一覧・検索',
-        to: '/',
+        to: '',
       },
       {
         title: '入出金報告書',
-        to: '/hogehoge',
+        to: '',
       },
     ],
   },
@@ -24,15 +24,15 @@ export const MENU_ITEMS = [
     subLinks: [
       {
         title: '報告書出力',
-        to: '/hogehoge',
+        to: '',
       },
       {
         title: '完成未成報告書',
-        to: '/hogehoge',
+        to: '',
       },
       {
         title: '当月原価予測',
-        to: '/hogehoge',
+        to: '',
       },
     ],
   },
@@ -44,21 +44,21 @@ export const MENU_ITEMS = [
   {
     title: '電報法ストレージ',
     icon: 'mdi-layers-triple',
-    to: '/hogehoge',
+    to: '',
   },
   {
     title: '在庫データ取り込み',
     icon: 'mdi-database-import',
-    to: '/hogehoge',
+    to: '',
   },
   {
     title: '管理者管理',
     icon: 'mdi-account-circle',
-    to: '/hogehoge',
+    to: '',
   },
   {
     title: 'マスター管理',
     icon: 'mdi-database-cog',
-    to: '/hogehoge',
+    to: '',
   },
 ] as const

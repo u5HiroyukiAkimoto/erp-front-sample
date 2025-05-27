@@ -39,8 +39,7 @@ const rail = ref(true)
         <v-list-item
           v-if="!menuItem.subLinks"
           class="mb-0"
-          active-class="currentMenu"
-          active-color="white"
+          active-class="currentMenu text-white"
           rounded="0"
           :title="menuItem.title"
           :prepend-icon="menuItem.icon"
@@ -56,7 +55,6 @@ const rail = ref(true)
             <v-list-item
               class="mb-0"
               active-class="openSubMenu"
-              active-color="primaryDark"
               rounded="0"
               v-bind="props"
               :title="menuItem.title"
@@ -71,7 +69,7 @@ const rail = ref(true)
           <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
             <v-list-item
               class="mb-0"
-              active-color="primaryDark"
+              active-class="text-primaryDark"
               rounded="0"
               :title="subLink.title"
               :to="subLink.to"
