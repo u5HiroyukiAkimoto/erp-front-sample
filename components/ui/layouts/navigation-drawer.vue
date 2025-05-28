@@ -37,7 +37,7 @@ const rail = ref(false)
     <v-list class="pa-0" open-strategy="single" density="default" nav>
       <template v-for="menuItem in MENU_ITEMS" :key="menuItem.title">
         <v-list-item
-          v-if="!menuItem.subLinks || rail"
+          v-if="!('subLinks' in menuItem) || rail"
           class="mb-0"
           active-class="currentMenu text-white"
           rounded="0"
