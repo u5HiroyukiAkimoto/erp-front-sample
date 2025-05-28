@@ -27,8 +27,15 @@ const breadcrumbs = [
       has-icon
     />
 
-    <UiButtonPrimary text="ボタン 通常" href="/" />
+    <div class="mb-10">
+      <UiButtonPrimary text="ボタン 通常" href="/" />
+    </div>
 
-    <UiButtonPrimary text="別タブボタン 通常" href="/" is-target-blank />
+    <div class="mb-10">
+      <UiButtonPrimary text="別タブボタン 通常" href="/" is-target-blank />
+    </div>
+    <div class="mb-10">
+      <ContainersTransactionsOcrNotice />
+    </div>
   </div>
 </template>
