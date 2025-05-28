@@ -3,7 +3,7 @@
     <v-layout class="flex-wrap">
       <UiLayoutsHeader />
       <UiLayoutsNavigationDrawer />
-      <v-main class="m-0" height="1000">
+      <v-main class="m-0">
         <div class="p-4">
           <slot />
         </div>
