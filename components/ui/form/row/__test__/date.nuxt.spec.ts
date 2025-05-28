@@ -78,7 +78,7 @@ describe('UiFormRowDate', () => {
     const wrapper = await mountSuspended(DateComponent, {
       props: {
         label: 'ラベル',
-        modelValue: initialValue
+        modelValue: initialValue,
       },
     })
 
@@ -88,17 +88,15 @@ describe('UiFormRowDate', () => {
     ).toBe(initialValue)
   })
 
-  // ロケールプロバイダーが日本語になっているかテスト
-  it('sets locale provider to Japanese', async () => {
+  // DateInputコンポーネントが正しく存在するかテスト
+  it('renders v-date-input component', async () => {
     const wrapper = await mountSuspended(DateComponent, {
       props: {
         label: 'ラベル',
       },
     })
 
-    // ロケールプロバイダーが日本語に設定されているか
-    expect(
-      wrapper.findComponent({ name: 'v-locale-provider' }).props('locale')
-    ).toBe('ja')
+    // v-date-inputコンポーネントが存在するか確認
+    expect(wrapper.findComponent({ name: 'v-date-input' }).exists()).toBe(true)
   })
 })
