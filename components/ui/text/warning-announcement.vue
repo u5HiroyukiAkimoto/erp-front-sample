@@ -1,7 +1,7 @@
 <script setup lang="ts">
 type Props = {
   text: string
-  hasIcon?: boolean | undefined
+  hasIcon?: boolean
 }
 
 const { text, hasIcon } = defineProps<Props>()
