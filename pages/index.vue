@@ -26,5 +26,9 @@ const breadcrumbs = [
       text="選択したファイルを削除します。削除したファイルは復元できません。"
       has-icon
     />
+
+    <UiButtonPrimary text="ボタン 通常" href="/" />
+
+    <UiButtonPrimary text="別タブボタン 通常" href="/" is-target-blank />
   </div>
 </template>
