@@ -1,71 +1,8 @@
 <script setup lang="ts">
-const drawer = ref(true)
-const rail = ref(true)
+import { MENU_ITEMS } from '@/constants/navigation'
 
-const menuItems = ref([
-  {
-    title: 'トップページ',
-    icon: 'mdi-home',
-    to: '/',
-  },
-  {
-    title: '入出金管理',
-    icon: 'mdi-currency-jpy',
-    subLinks: [
-      {
-        title: '入出金一覧・検索',
-        to: '/',
-      },
-      {
-        title: '入出金報告書',
-        to: '/',
-      },
-    ],
-  },
-  {
-    title: '報告書管理',
-    icon: 'mdi-note-text',
-    subLinks: [
-      {
-        title: '報告書出力',
-        to: '/',
-      },
-      {
-        title: '完成未成報告書',
-        to: '/',
-      },
-      {
-        title: '当月原価予測',
-        to: '/',
-      },
-    ],
-  },
-  {
-    title: '工事台帳管理',
-    icon: 'mdi-notebook',
-    to: '/transactions',
-  },
-  {
-    title: '電報法ストレージ',
-    icon: 'mdi-layers-triple',
-    to: '/hogehoge',
-  },
-  {
-    title: '在庫データ取り込み',
-    icon: 'mdi-database-import',
-    to: '/hogehoge',
-  },
-  {
-    title: '管理者管理',
-    icon: 'mdi-account-circle',
-    to: '/hogehoge',
-  },
-  {
-    title: 'マスター管理',
-    icon: 'mdi-database-cog',
-    to: '/hogehoge',
-  },
-])
+const drawer = ref(true)
+const rail = ref(false)
 </script>
 
 <template>
@@ -78,7 +15,7 @@ const menuItems = ref([
     @click.stop="rail = !rail"
   >
     <v-list>
-      <v-list-item :class="rail ? 'flex justify-center' : ''">
+      <v-list-item :class="{ 'flex justify-center': rail }">
         <span v-show="!rail" class="block pr-3 text-right text-sm text-nowrap"
           >メニューを閉じる</span
         >
@@ -98,12 +35,11 @@ const menuItems = ref([
     <v-divider />
 
     <v-list class="pa-0" open-strategy="single" density="default" nav>
-      <template v-for="menuItem in menuItems" :key="menuItem.title">
+      <template v-for="menuItem in MENU_ITEMS" :key="menuItem.title">
         <v-list-item
-          v-if="!menuItem.subLinks"
+          v-if="!('subLinks' in menuItem) || rail"
           class="mb-0"
-          active-class="currentMenu"
-          active-color="white"
+          active-class="currentMenu text-white"
           rounded="0"
           :title="menuItem.title"
           :prepend-icon="menuItem.icon"
@@ -114,16 +50,11 @@ const menuItems = ref([
             <v-icon color="primaryDark" class="ml-1 opacity-100" />
           </template>
         </v-list-item>
-        <v-list-group
-          v-else
-          :value="menuItem.title || false"
-          @update:value="(val) => (menuItem.title = val)"
-        >
+        <v-list-group v-else :value="menuItem.title">
           <template #activator="{ props }">
             <v-list-item
               class="mb-0"
               active-class="openSubMenu"
-              active-color="primaryDark"
               rounded="0"
               v-bind="props"
               :title="menuItem.title"
@@ -138,7 +69,7 @@ const menuItems = ref([
           <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
             <v-list-item
               class="mb-0"
-              active-color="primaryDark"
+              active-class="text-primaryDark"
               rounded="0"
               :title="subLink.title"
               :to="subLink.to"
@@ -152,21 +83,19 @@ const menuItems = ref([
 </template>
 
 <style scoped>
-::v-deep {
-  .v-list-item__overlay {
-    @apply bg-primary-dark;
-  }
-  .currentMenu {
-    @apply bg-primary-dark opacity-100;
-  }
-  .currentMenu .v-list-item__overlay {
-    @apply bg-white opacity-0;
-  }
-  .currentMenu .v-icon::before {
-    @apply text-white;
-  }
-  .v-list-group__items {
-    @apply bg-primary-light;
-  }
+:deep(.v-list-item__overlay) {
+  @apply bg-primary-dark;
+}
+:deep(.currentMenu) {
+  @apply bg-primary-dark opacity-100;
+}
+:deep(.currentMenu .v-list-item__overlay) {
+  @apply bg-white opacity-0;
+}
+:deep(.currentMenu .v-icon::before) {
+  @apply text-white;
+}
+:deep(.v-list-group__items) {
+  @apply bg-primary-light;
 }
 </style>
