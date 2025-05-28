@@ -23,7 +23,11 @@ jobs:
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
 
-      - name: テストの実行
+      - name: 静的テストの実行
+        run: |
+          pnpm run lint
+
+      - name: ユニットテストの実行
         run: |
           pnpm run test
 
