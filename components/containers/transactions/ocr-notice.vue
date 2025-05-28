@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>
+  <div class="px-10">
     <UiBoxNotice bg-color="gray" icon="mdi-heart">
       <template #header>
         <p>帳票読み取り機能（AI-OCR）のご案内</p>
@@ -11,7 +11,7 @@
           AI-OCRを利用して入金データ一括登録用のCSVファイルが出力ができます。
           CSVデータを出力後、この画面に戻りCSVファイルをアップロードしてください。
         </div>
-        <div class="w-1/4">
+        <div class="w-1/4 flex flex-wrap justify-end">
           <UiButtonPrimary text="AI-OCRを開く" href="" is-target-blank />
           <p class="mt-2 text-xs text-right">＊別タブが開きます</p>
         </div>

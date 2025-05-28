@@ -5,16 +5,20 @@ type Props = {
 }
 
 const { icon, bgColor } = defineProps<Props>()
+
+const wrapperClass = computed(() => [
+  'border-2',
+  'border-primary-dark',
+  'py-3',
+  'px-5',
+  'rounded-md',
+  'max-w-full',
+  bgColor && `bg-${bgColor}`,
+])
 </script>
 
 <template>
-  <div
-    :class="
-      !bgColor
-        ? 'border-2 border-primary-dark py-3 px-5 rounded-md'
-        : 'border-2 border-primary-dark py-3 px-5 rounded-md ' + 'bg-' + bgColor
-    "
-  >
+  <div :class="wrapperClass">
     <div
       class="flex justify-start align-center text-lg font-bold text-primary-dark"
     >
