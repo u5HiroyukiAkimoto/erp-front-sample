@@ -29,5 +29,8 @@ const breadcrumbs = [
     <div class="mb-10">
       <ContainersTransactionsOcrNotice />
     </div>
+    <div class="mb-10">
+      <ContainersTransactionsOcrNotice />
+    </div>
   </div>
 </template>
