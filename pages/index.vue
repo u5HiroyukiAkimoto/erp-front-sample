@@ -19,14 +19,6 @@ const breadcrumbs = [
   <div>
     <ContainersBreadcrumbs :items="breadcrumbs" icon="mdi-heart" />
 
-    <UiTextWarningAnnouncement
-      text="すでに登録されているデータが含まれるためデータ登録ができませんでした。お手数ですが最初からやり直してください。"
-    />
-    <UiTextWarningAnnouncement
-      text="選択したファイルを削除します。削除したファイルは復元できません。"
-      has-icon
-    />
-
     <div class="mb-10">
       <UiButtonPrimary text="ボタン 通常" href="/" />
     </div>
