@@ -1,10 +1,10 @@
 <script setup lang="ts">
-const fileInputRef = ref()
+const fileInputRef = ref<HTMLInputElement | null>(null)
 const errorMessage = ref('')
 const fileData = ref<File | null>(null)
 
 const triggerFileSelect = () => {
-  fileInputRef.value?.$el.querySelector('input[type="file"]')?.click()
+  fileInputRef.value?.click()
 }
 const resetFileValue = () => {
   fileInputRef.value?.reset()
