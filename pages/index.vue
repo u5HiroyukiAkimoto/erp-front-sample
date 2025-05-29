@@ -30,7 +30,7 @@ const breadcrumbs = [
       <ContainersTransactionsOcrNotice />
     </div>
     <div class="mb-10">
-      <ContainersTransactionsOcrNotice />
+      <ContainersCsvFileUpload />
     </div>
   </div>
 </template>
