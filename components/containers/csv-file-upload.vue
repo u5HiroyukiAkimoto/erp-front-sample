@@ -1,32 +1,4 @@
-<script setup lang="ts">
-const fileInputRef = ref()
-const errorMessage = ref('')
-const fileData = ref<File | null>(null)
-
-const triggerFileSelect = () => {
-  fileInputRef.value?.$el.querySelector('input[type="file"]')?.click()
-}
-const resetFileValue = () => {
-  fileInputRef.value?.reset()
-  fileData.value = null
-  errorMessage.value = ''
-}
-
-// validation
-const handleFileChange = (files: File[]) => {
-  const file = Array.isArray(files) ? files[0] : files
-  if (!file) {
-    errorMessage.value = ''
-    return
-  }
-
-  if (!file.name.endsWith('.csv')) {
-    errorMessage.value = 'CSVファイルを選択してください。'
-  } else {
-    errorMessage.value = ''
-  }
-}
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div class="px-10">
@@ -39,7 +11,7 @@ const handleFileChange = (files: File[]) => {
           <UiFormCsvUpload />
         </div>
         <div class="w-1/4 flex flex-wrap justify-end">
-          <UiButtonPrimary text="CSVアップロード" href="" is-target-blank />
+          <UiButtonUpload text="CSVアップロード" />
         </div>
       </div>
     </UiBoxInfo>

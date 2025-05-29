@@ -47,8 +47,8 @@ const handleFileChange = (files: File[]) => {
         <v-btn
           tile
           flat
-          :disabled="{ true: fileData }"
           class="h-auto bg-primaryLight"
+          :disabled="!fileData ? true : false"
           @click="resetFileValue"
           >取消</v-btn
         >
@@ -71,7 +71,7 @@ const handleFileChange = (files: File[]) => {
 
 <style scoped>
 :deep(.v-field__input) {
-  @apply py-4 px-2;
+  @apply py-4 px-3;
 }
 :deep(.v-btn--disabled .v-btn__overlay) {
   @apply bg-white;
