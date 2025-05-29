@@ -20,7 +20,7 @@ const wrapperClass = computed(() => [
 <template>
   <div :class="wrapperClass">
     <div
-      class="flex justify-start align-center text-lg font-bold text-primary-dark"
+      class="flex justify-start items-center text-lg font-bold text-primary-dark"
     >
       <template v-if="icon">
         <div class="mr-2">

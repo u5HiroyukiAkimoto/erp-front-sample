@@ -6,7 +6,7 @@
       <template #header>
         <p>帳票読み取り機能（AI-OCR）のご案内</p>
       </template>
-      <div class="flex justify-start align-center">
+      <div class="flex justify-start items-center">
         <div class="w-3/4 pr-10">
           AI-OCRを利用して入金データ一括登録用のCSVファイルが出力ができます。
           CSVデータを出力後、この画面に戻りCSVファイルをアップロードしてください。
