@@ -2,7 +2,7 @@
 
 <template>
   <div class="px-10">
-    <UiBoxInfo bg-color="white" icon="mdi-tray-arrow-up">
+    <UiBoxInfo bg-color="white" icon="mdi-file-pdf">
       <template #header>
         <p>帳票読み取り機能（AI-OCR）のご案内</p>
       </template>
