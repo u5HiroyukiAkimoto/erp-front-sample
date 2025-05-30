@@ -7,13 +7,12 @@ const triggerFileSelect = () => {
   fileInputRef.value?.click()
 }
 const resetFileValue = () => {
-  fileInputRef.value?.reset()
   fileData.value = null
   errorMessage.value = ''
 }
 
 // validation
-const handleFileChange = (files: File[]) => {
+const handleFileChange = (files: File | File[]) => {
   const file = Array.isArray(files) ? files[0] : files
   if (!file) {
     errorMessage.value = ''
@@ -41,14 +40,14 @@ const handleFileChange = (files: File[]) => {
         prepend-icon=""
         :clearable="false"
         hide-details="auto"
-        @update:modelValue="handleFileChange"
+        @update:model-value="handleFileChange"
       />
       <div class="flex items-stretch border-l">
         <v-btn
           tile
           flat
           class="h-auto bg-primaryLight"
-          :disabled="!fileData ? true : false"
+          :disabled="!fileData"
           @click="resetFileValue"
           >取消</v-btn
         >

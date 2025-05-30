@@ -11,7 +11,11 @@
           <UiFormCsvUpload />
         </div>
         <div class="w-1/4 flex flex-wrap justify-end">
-          <UiButtonUpload text="CSVアップロード" />
+          <v-btn color="primaryDark" text="CSVアップロード" size="large">
+            <template #prepend>
+              <v-icon icon="mdi-upload" />
+            </template>
+          </v-btn>
         </div>
       </div>
     </UiBoxInfo>
