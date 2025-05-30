@@ -12,7 +12,7 @@
           CSVデータを出力後、この画面に戻りCSVファイルをアップロードしてください。
         </div>
         <div class="w-1/4 flex flex-wrap justify-end">
-          <UiButtonPrimary text="AI-OCRを開く" href="" is-target-blank />
+          <UiButton text="AI-OCRを開く" href="" is-target-blank />
           <p class="mt-2 text-xs text-right">＊別タブが開きます</p>
         </div>
       </div>

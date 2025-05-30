@@ -2,10 +2,11 @@
 type Props = {
   text: string
   href?: string
+  color?: string
   isTargetBlank?: boolean
 }
 
-const { text, href, isTargetBlank } = defineProps<Props>()
+const { text, href, color, isTargetBlank } = defineProps<Props>()
 </script>
 
 <template>
@@ -13,7 +14,7 @@ const { text, href, isTargetBlank } = defineProps<Props>()
     <v-btn
       class="w-full py-4 h-auto"
       size="large"
-      color="primaryDark"
+      :color="color ? color : 'primaryDark'"
       :text="text"
       :href="href"
       :target="!isTargetBlank ? '_self' : '_blank'"

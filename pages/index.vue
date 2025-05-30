@@ -23,11 +23,11 @@ definePageMeta({
     <div>ダッシュボード</div>
 
     <div class="mb-10">
-      <UiButtonPrimary text="ボタン 通常" href="/" />
+      <UiButton text="ボタン 通常" href="/" />
     </div>
 
     <div class="mb-10">
-      <UiButtonPrimary text="別タブボタン 通常" href="/" is-target-blank />
+      <UiButton text="別タブボタン 通常" href="/" is-target-blank />
     </div>
     <div class="mb-10">
       <ContainersTransactionsOcrNotice />
