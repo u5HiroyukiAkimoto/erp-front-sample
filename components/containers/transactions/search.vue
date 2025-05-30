@@ -49,10 +49,6 @@ const resetForm = () => {
 }
 
 const tab = ref(0)
-const onClickTransactionRegisterNewCreate = () => {
-  // 入出金情報登録ページへ遷移
-  navigateTo({ path: '/transactions/new' })
-}
 </script>
 
 <template>
@@ -69,14 +65,6 @@ const onClickTransactionRegisterNewCreate = () => {
           <v-tab>入金情報</v-tab>
           <v-tab>支払情報</v-tab>
         </v-tabs>
-      </div>
-
-      <!-- 入出金情報の登録ボタン -->
-      <div>
-        <v-btn color="primaryDark" @click="onClickTransactionRegisterNewCreate">
-          入出金情報登録
-          <v-icon class="ml-2">mdi-plus</v-icon>
-        </v-btn>
       </div>
     </div>
 
