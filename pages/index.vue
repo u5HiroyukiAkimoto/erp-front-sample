@@ -1,23 +1,26 @@
 <script setup lang="ts">
-const breadcrumbs = [
-  {
-    title: 'Dashboard',
-    to: 'breadcrumbs_dashboard',
-  },
-  {
-    title: 'Link 1',
-    to: 'breadcrumbs_link_1',
-  },
-  {
-    title: 'Link 2',
-    to: '/',
-  },
-]
+definePageMeta({
+  pageIcon: 'mdi-account-box',
+  breadcrumbs: [
+    {
+      title: 'ホーム',
+      to: 'breadcrumbs_dashboard',
+    },
+    {
+      title: 'リンク1',
+      to: 'breadcrumbs_link_1',
+    },
+    {
+      title: 'リンク2',
+      to: '/',
+    },
+  ],
+})
 </script>
 
 <template>
   <div>
-    <ContainersBreadcrumbs :items="breadcrumbs" icon="mdi-heart" />
+    <div>ダッシュボード</div>
 
     <div class="mb-10">
       <UiButtonPrimary text="ボタン 通常" href="/" />
