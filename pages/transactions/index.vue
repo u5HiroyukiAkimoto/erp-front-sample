@@ -1,10 +1,10 @@
 <script setup lang="ts">
-const onClickRegisterDeposit = () => {
+const onClickDepositPage = () => {
   navigateTo('/transactions/deposit/new')
 }
 
-const onClickRegisterWithdrawal = () => {
-  navigateTo('/transactions/withdrawal/new')
+const onClickSalesPage = () => {
+  navigateTo('/transactions/sales/new')
 }
 </script>
 
@@ -17,12 +17,12 @@ const onClickRegisterWithdrawal = () => {
   <!-- 入出金情報の登録ボタン -->
   <div class="mb-4">
     <div class="flex justify-end gap-2">
-      <v-btn color="primaryDark" @click="onClickRegisterDeposit">
+      <v-btn color="primaryDark" @click="onClickDepositPage">
         入金新規登録
         <v-icon class="ml-2">mdi-plus</v-icon>
       </v-btn>
 
-      <v-btn color="primaryDark" @click="onClickRegisterWithdrawal">
+      <v-btn color="primaryDark" @click="onClickSalesPage">
         出金新規登録
         <v-icon class="ml-2">mdi-plus</v-icon>
       </v-btn>
