@@ -5,6 +5,7 @@
       <UiLayoutsNavigationDrawer />
       <v-main class="m-0">
         <div class="p-4">
+          <ContainersBreadcrumbs />
           <slot />
         </div>
         <UiLayoutsFooter />
