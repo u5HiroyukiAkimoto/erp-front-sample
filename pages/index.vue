@@ -20,15 +20,8 @@ definePageMeta({
 
 <template>
   <div>
-    <div>ダッシュボード</div>
+    <div class="mb-10">ダッシュボード</div>
 
-    <div class="mb-10">
-      <UiButton text="ボタン 通常" href="/" />
-    </div>
-
-    <div class="mb-10">
-      <UiButton text="別タブボタン 通常" href="/" is-target-blank />
-    </div>
     <div class="mb-10">
       <ContainersTransactionsOcrNotice />
     </div>
