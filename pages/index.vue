@@ -37,7 +37,7 @@ definePageMeta({
     </div>
 
     <div class="mb-10">
-      <UiBoxInfo bg-color="primary-light" isTile>
+      <UiBoxInfo bg-color="primary-light" is-tile>
         <template #header>
           <p class="text-black">サンプル見出し アイコン無し＋線無し</p>
         </template>
