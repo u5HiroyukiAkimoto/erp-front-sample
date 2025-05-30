@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PER_PAGE_OPTIONS } from '@/constants/transactions'
+import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
   department: string
