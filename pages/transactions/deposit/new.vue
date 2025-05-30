@@ -17,7 +17,7 @@ const onClickToList = () => {
         </span>
       </v-card-title>
 
-      <ContainersTransactionsNewForm />
+      <ContainersTransactionsDepositForm />
     </v-card-item>
   </v-card>
 
