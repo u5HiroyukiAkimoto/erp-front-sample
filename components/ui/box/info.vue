@@ -2,17 +2,18 @@
 type Props = {
   icon?: string
   bgColor?: string
+  isTile?: boolean
 }
 
-const { icon, bgColor } = defineProps<Props>()
+const { icon, isTile, bgColor } = defineProps<Props>()
 
 const wrapperClass = computed(() => [
-  'border-2',
-  'border-primary-dark',
+  'max-w-full',
   'py-3',
   'px-5',
-  'rounded-md',
-  'max-w-full',
+  !isTile && `border-2`,
+  !isTile && `border-primary-dark`,
+  !isTile && `rounded-md`,
   bgColor && `bg-${bgColor}`,
 ])
 </script>
