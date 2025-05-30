@@ -14,5 +14,31 @@ export default defineVuetifyConfiguration({
       },
     },
   },
+  locale: {
+    locale: 'ja',
+    fallback: 'en',
+    messages: {
+      ja: {
+        input: {
+          prependAction: '前に追加',
+          appendAction: '後に追加',
+          clear: 'クリア',
+        },
+        datePicker: {
+          title: '日付選択',
+          header: '日付選択',
+          prevMonthAriaLabel: '前月',
+          nextMonthAriaLabel: '翌月',
+          prevYearAriaLabel: '前年',
+          nextYearAriaLabel: '翌年',
+        },
+        confirmEdit: {
+          cancel: 'キャンセル',
+          ok: '確定',
+        },
+      },
+    },
+  },
+  localeMessages: ['zhHans', 'pl'],
   defaults: {},
 })
