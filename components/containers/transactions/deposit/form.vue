@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { TransactionFormData } from '@/components/containers/transactions/types'
+import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
 // フォームデータの初期値
-const formData = ref<TransactionFormData>({
+const formData = ref<TransactionDepositFormData>({
   departmentCode: '',
   departmentName: '',
   projectCode: '',
@@ -33,7 +33,7 @@ const formData = ref<TransactionFormData>({
 
 // 必須項目の検証
 // const validateForm = (): boolean => {
-//   const requiredFields: (keyof TransactionFormData)[] = [
+//   const requiredFields: (keyof TransactionDepositFormData)[] = [
 //     'departmentCode',
 //     'projectCode',
 //     'projectName',
@@ -92,7 +92,7 @@ const onClickCancel = () => {
 </script>
 
 <template>
-  <UiTransactionsNewForm
+  <UiTransactionsDepositForm
     v-model="formData"
     @submit="onSubmit"
     @cancel="onClickCancel"

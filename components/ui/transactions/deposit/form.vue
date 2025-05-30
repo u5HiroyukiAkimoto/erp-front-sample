@@ -5,10 +5,10 @@ import {
   SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionFormData } from '@/components/containers/transactions/types'
+import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
 
 // defineModelを使用して双方向バインディングを実装
-const formData = defineModel<TransactionFormData>({
+const formData = defineModel<TransactionDepositFormData>({
   default: () => ({
     departmentCode: '',
     departmentName: '',

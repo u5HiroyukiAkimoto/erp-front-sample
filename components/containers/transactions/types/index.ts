@@ -1,4 +1,4 @@
-export type TransactionFormData = {
+export type TransactionDepositFormData = {
   // 部門情報
   departmentCode: string
   departmentName: string
