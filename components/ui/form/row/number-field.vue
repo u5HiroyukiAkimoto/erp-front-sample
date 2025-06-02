@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { tooltip, label, placeholder, required, precision, isEditable } = props
 
-const modelValue = defineModel<number>()
+const modelValue = defineModel<number | null>()
 </script>
 
 <template>

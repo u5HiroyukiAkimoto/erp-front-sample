@@ -33,7 +33,7 @@ const formData = defineModel<TransactionDepositFormData>({
     subjectName: '未成工事受入金',
     paymentMethod: ['現金振込'],
     paymentRatio: 0,
-    siteData: 0,
+    siteData: null,
     paymentDate: '',
     SBRelatedWork: false,
     remarks: '',
@@ -261,6 +261,7 @@ const handleSubmit = () => {
         :required="true"
         label="サイト日"
         tooltip="サイト日を入力"
+        placeholder="例: 30"
         class="border-b border-r"
       />
 
