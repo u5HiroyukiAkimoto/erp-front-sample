@@ -44,7 +44,7 @@ definePageMeta({
           density="compact"
           clearable
           title="ドラックアンドドロップまたはファイルを選択"
-          :icon="mdi - upload"
+          icon="mdi-upload"
         >
           <template #item="{ props: itemProps }">
             <v-file-upload-item v-bind="itemProps" lines="one" nav>
