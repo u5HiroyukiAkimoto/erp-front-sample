@@ -59,7 +59,7 @@ const modelValue = defineModel<string | number>()
     <template v-if="isEditable">
       <v-text-field
         v-model="modelValue"
-        class="p-2 mt-4"
+        class="px-2 mt-4"
         color="primaryDark"
         bg-color="white"
         variant="outlined"

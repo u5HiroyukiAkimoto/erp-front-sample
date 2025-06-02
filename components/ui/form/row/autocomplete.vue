@@ -7,6 +7,7 @@ interface Props {
   items: string[]
   readonly?: boolean
   isEditable?: boolean
+  maxlength?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -15,6 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   readonly: false,
   isEditable: true,
+  maxlength: 100,
 })
 const { tooltip, label, placeholder, required, items, readonly, isEditable } =
   props
@@ -55,8 +57,12 @@ const modelValue = defineModel<string>()
         bg-color="white"
         variant="outlined"
         density="compact"
-        class="p-2"
+        class="px-2"
         hide-details
+        :rules="[
+          (value: string) => required ? !!value || '必須項目です' : true,
+          (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
+        ]"
       />
     </template>
     <template v-else>
@@ -66,8 +72,3 @@ const modelValue = defineModel<string>()
     </template>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

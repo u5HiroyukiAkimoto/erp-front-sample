@@ -5,16 +5,17 @@ interface Props {
   placeholder?: string
   required?: boolean
   rows?: number
+  maxlength?: number
 }
 
-const props = defineProps<Props>()
-const {
-  tooltip = '',
-  label,
-  placeholder = '',
-  required,
-  rows = 3, // デフォルトの行数
-} = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  placeholder: '',
+  required: false,
+  rows: 3, // デフォルトの行数
+  maxlength: 100, // デフォルトの最大文字数
+})
+const { tooltip, label, placeholder, required, rows, maxlength } = props
 
 const modelValue = defineModel<string>()
 </script>
@@ -46,7 +47,7 @@ const modelValue = defineModel<string>()
 
     <v-textarea
       v-model="modelValue"
-      class="p-2 flex-grow"
+      class="px-2 mt-4"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
@@ -54,11 +55,10 @@ const modelValue = defineModel<string>()
       :placeholder="placeholder"
       :rows="rows"
       auto-grow
+      :rules="[
+        (value: string) => required ? !!value || '必須項目です' : true,
+        (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
+      ]"
     />
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

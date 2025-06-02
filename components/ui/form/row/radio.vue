@@ -43,7 +43,7 @@ const modelValue = defineModel<string | number | boolean>()
       />
     </div>
 
-    <div class="p-2 flex-grow">
+    <div class="px-2 mt-4">
       <v-radio-group
         v-model="modelValue"
         :inline="!column"
@@ -56,13 +56,12 @@ const modelValue = defineModel<string | number | boolean>()
           :label="option.label"
           :value="option.value"
           class="mr-4"
+          :rules="[
+            (value: string | number | boolean) =>
+              required ? !!value || '必須項目です' : true,
+          ]"
         />
       </v-radio-group>
     </div>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

@@ -11,8 +11,12 @@ interface Props {
   required?: boolean
 }
 
-const props = defineProps<Props>()
-const { tooltip = '', label, options = [], required } = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  options: () => [],
+  required: false,
+})
+const { tooltip, label, options, required } = props
 
 // 複数選択可能なので配列で管理
 const modelValue = defineModel<string[]>()
@@ -52,14 +56,12 @@ const modelValue = defineModel<string[]>()
         :value="option.value"
         color="primaryDark"
         density="compact"
+        :rules="[
+          (value: string) => required ? !!value || '必須項目です' : true,
+        ]"
       />
 
       <slot />
     </div>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

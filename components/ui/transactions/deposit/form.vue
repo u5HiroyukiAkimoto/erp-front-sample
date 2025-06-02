@@ -246,19 +246,23 @@ const handleSubmit = () => {
         class="border-b border-r border-l"
       >
         <div class="flex items-center gap-2">
-          比率
+          <span>比率</span>
           <v-number-input
             v-model="formData.paymentRatio"
             color="primaryDark"
-            class="w-24"
+            class="w-28"
             bg-color="white"
             density="compact"
             variant="outlined"
             control-variant="hidden"
             placeholder="99.99"
             :precision="2"
+            :rules="[
+              (value: number) => value >= 0 && value <= 100 || '0〜100の範囲で入力してください',
+              (value: number) => !!value || '必須項目です'
+            ]"
           />
-          %
+          <span>%</span>
         </div>
       </UiFormRowCheckbox>
 

@@ -39,17 +39,15 @@ const modelValue = defineModel<string | Date>()
     </div>
     <v-date-input
       v-model="modelValue"
-      class="p-2 flex-grow"
+      class="px-2 mt-4"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
       density="compact"
       :placeholder="placeholder"
+      :rules="[
+        (value: string) => required ? !!value || '必須項目です' : true,
+      ]"
     />
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

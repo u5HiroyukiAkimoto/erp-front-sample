@@ -7,6 +7,7 @@ interface Props {
   readonly?: boolean
   isEditable?: boolean
   precision?: number
+  maxlength?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -16,6 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
   readonly: false,
   isEditable: true,
   precision: 0,
+  maxlength: 100,
 })
 const { tooltip, label, placeholder, required, precision, isEditable } = props
 
@@ -49,7 +51,7 @@ const modelValue = defineModel<number>()
     <template v-if="isEditable">
       <v-number-input
         v-model="modelValue"
-        class="p-2"
+        class="px-2 mt-4"
         color="primaryDark"
         bg-color="white"
         density="compact"
@@ -57,6 +59,10 @@ const modelValue = defineModel<number>()
         control-variant="hidden"
         :placeholder
         :precision
+        :rules="[
+          (value: string) => required ? !!value || '必須項目です' : true,
+          (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
+        ]"
       />
     </template>
 
@@ -67,8 +73,3 @@ const modelValue = defineModel<number>()
     </template>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>
