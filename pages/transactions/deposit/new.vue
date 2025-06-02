@@ -1,5 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
+  pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
     {
       title: '入出金管理',
@@ -20,8 +21,10 @@ const onClickToList = () => {
 <template>
   <v-card class="mb-4">
     <v-card-item>
-      <v-card-title class="mb-2"
-        >登録データ詳細
+      <v-card-title class="mb-2">
+        <span class="border-l-4 border-primary-dark pl-2 mr-2">
+          登録データ詳細
+        </span>
         <span class="text-red-500 mr-1 text-sm">
           <font-awesome-icon
             :icon="['fas', 'asterisk']"
