@@ -11,6 +11,12 @@ const { tooltip = '', label, placeholder = 'YYYY/MM/DD', required } = props
 
 // 文字列またはDateオブジェクトを受け付けるように変更
 const modelValue = defineModel<string | Date>()
+const rules = [
+  (value: string | Date | undefined) => {
+    const val = value ? String(value) : ''
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+]
 </script>
 
 <template>
@@ -45,9 +51,7 @@ const modelValue = defineModel<string | Date>()
       variant="outlined"
       density="compact"
       :placeholder="placeholder"
-      :rules="[
-        (value: string) => required ? !!value || '必須項目です' : true,
-      ]"
+      :rules
     />
   </div>
 </template>

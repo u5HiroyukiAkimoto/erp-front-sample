@@ -19,6 +19,18 @@ const props = withDefaults(defineProps<Props>(), {
 const { placeholder, required, precision, isEditable } = props
 
 const modelValue = defineModel<number>()
+
+const rules = [
+  (value: number | undefined) => {
+    return (
+      (value != null && value >= 0 && value <= 100) ||
+      '0〜100の範囲で入力してください'
+    )
+  },
+  (value: number | undefined) => {
+    return value != null || '必須項目です'
+  },
+]
 </script>
 
 <template>
@@ -34,10 +46,7 @@ const modelValue = defineModel<number>()
       :required
       :placeholder
       :precision
-      :rules="[
-        (value: number) => value >= 0 && value <= 100 || '0〜100の範囲で入力してください',
-        (value: number) => !!value || '必須項目です'
-      ]"
+      :rules
     />
   </template>
 

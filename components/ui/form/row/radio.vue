@@ -16,6 +16,11 @@ const props = defineProps<Props>()
 const { tooltip = '', label, options = [], required, column = false } = props
 
 const modelValue = defineModel<string | number | boolean>()
+const rules = [
+  (value: string | number | boolean | undefined) => {
+    return required ? !!value || '必須項目です' : true
+  },
+]
 </script>
 
 <template>
@@ -56,10 +61,7 @@ const modelValue = defineModel<string | number | boolean>()
           :label="option.label"
           :value="option.value"
           class="mr-4"
-          :rules="[
-            (value: string | number | boolean) =>
-              required ? !!value || '必須項目です' : true,
-          ]"
+          :rules
         />
       </v-radio-group>
     </div>

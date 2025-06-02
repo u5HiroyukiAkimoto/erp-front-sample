@@ -19,9 +19,28 @@ const props = withDefaults(defineProps<Props>(), {
   precision: 0,
   maxlength: 100,
 })
-const { tooltip, label, placeholder, required, precision, isEditable } = props
+const {
+  tooltip,
+  label,
+  placeholder,
+  required,
+  precision,
+  isEditable,
+  maxlength,
+} = props
 
 const modelValue = defineModel<number | null>()
+
+const rules = [
+  (value: string | number | undefined) => {
+    const val = value == null ? '' : String(value)
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+  (value: string | number | undefined) => {
+    const val = value == null ? '' : String(value)
+    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+  },
+]
 </script>
 
 <template>
@@ -59,10 +78,7 @@ const modelValue = defineModel<number | null>()
         control-variant="hidden"
         :placeholder
         :precision
-        :rules="[
-          (value: string) => required ? !!value || '必須項目です' : true,
-          (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
-        ]"
+        :rules
       />
     </template>
 

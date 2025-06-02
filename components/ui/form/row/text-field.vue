@@ -27,9 +27,21 @@ const {
   appendText,
   readonly,
   isEditable,
+  maxlength,
 } = props
 
 const modelValue = defineModel<string | number>()
+
+const rules = [
+  (value: string | number | undefined) => {
+    const val = value == null ? '' : String(value)
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+  (value: string | number | undefined) => {
+    const val = value == null ? '' : String(value)
+    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+  },
+]
 </script>
 
 <template>
@@ -66,10 +78,7 @@ const modelValue = defineModel<string | number>()
         density="compact"
         :readonly
         :placeholder
-        :rules="[
-          (value: string) => required ? !!value || '必須項目です' : true,
-          (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
-        ]"
+        :rules
       >
         <template v-if="appendText" #append>
           <span class="text-gray-500">{{ appendText }}</span>

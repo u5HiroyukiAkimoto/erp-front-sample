@@ -18,10 +18,29 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
   maxlength: 100,
 })
-const { tooltip, label, placeholder, required, items, readonly, isEditable } =
-  props
+const {
+  tooltip,
+  label,
+  placeholder,
+  required,
+  items,
+  readonly,
+  isEditable,
+  maxlength,
+} = props
 
 const modelValue = defineModel<string>()
+
+const rules = [
+  (value: string | undefined) => {
+    const val = value || ''
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+  (value: string | undefined) => {
+    const val = value || ''
+    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+  },
+]
 </script>
 
 <template>
@@ -59,10 +78,7 @@ const modelValue = defineModel<string>()
         density="compact"
         class="px-2"
         hide-details
-        :rules="[
-          (value: string) => required ? !!value || '必須項目です' : true,
-          (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
-        ]"
+        :rules
       />
     </template>
     <template v-else>

@@ -20,6 +20,11 @@ const { tooltip, label, options, required } = props
 
 // 複数選択可能なので配列で管理
 const modelValue = defineModel<string[]>()
+const rules = [
+  (value: string[]) => {
+    return required ? value.length > 0 || '必須項目です' : true
+  },
+]
 </script>
 
 <template>
@@ -56,9 +61,7 @@ const modelValue = defineModel<string[]>()
         :value="option.value"
         color="primaryDark"
         density="compact"
-        :rules="[
-          (value: string) => required ? !!value || '必須項目です' : true,
-        ]"
+        :rules
       />
 
       <slot />
