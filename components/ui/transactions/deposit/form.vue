@@ -78,13 +78,18 @@ const handleSubmit = () => {
         class="border-r border-b border-l"
       />
 
-      <UiFormRowTextField
+      <UiFormRowAutocomplete
         v-model="formData.projectName"
         :required="true"
         label="プロジェクト名"
         tooltip="プロジェクト名を入力または検索"
         placeholder="例: 新規開発プロジェクト"
         class="border-b border-r"
+        :items="[
+          '新規開発プロジェクト',
+          '保守運用プロジェクト',
+          'リニューアルプロジェクト',
+        ]"
       />
 
       <UiFormRowTextField
