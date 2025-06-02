@@ -7,6 +7,9 @@ definePageMeta({
     },
   ],
 })
+
+const fileData = ref<File[]>([])
+const errorMessage = ref('')
 </script>
 
 <template>
@@ -37,7 +40,10 @@ definePageMeta({
     </div>
 
     <div class="mb-10">
-      <ContainersCsvFileUpload />
+      <UiFormCsvUpload
+        v-model:file-data="fileData"
+        v-model:error-message="errorMessage"
+      />
     </div>
   </div>
 </template>
