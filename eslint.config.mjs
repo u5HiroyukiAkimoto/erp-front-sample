@@ -4,7 +4,7 @@ export default withNuxt({
   ignores: ['**/coverage', '.vscode/**'],
   rules: {
     'no-unused-vars': 'error',
-    'no-extra-parens': 1,
+    'no-extra-parens': 'off',
     'no-multi-spaces': 2,
     '@stylistic/comma-dangle': 'off',
     'vue/singleline-html-element-content-newline': 'off',

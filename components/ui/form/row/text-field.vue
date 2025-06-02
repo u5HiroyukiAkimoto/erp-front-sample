@@ -7,6 +7,7 @@ interface Props {
   appendText?: string
   readonly?: boolean
   isEditable?: boolean
+  maxlength?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -16,6 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
   appendText: '',
   readonly: false,
   isEditable: true,
+  maxlength: 100,
 })
 const {
   tooltip,
@@ -64,6 +66,10 @@ const modelValue = defineModel<string | number>()
         density="compact"
         :readonly
         :placeholder
+        :rules="[
+          (value: string) => required ? !!value || '必須項目です' : true,
+          (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
+        ]"
       >
         <template v-if="appendText" #append>
           <span class="text-gray-500">{{ appendText }}</span>
