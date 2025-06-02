@@ -32,7 +32,7 @@ const formData = defineModel<TransactionDepositFormData>({
     subjectName: '未成工事受入金',
     paymentMethod: ['現金振込'],
     paymentRatio: 0,
-    siteData: '',
+    siteData: 0,
     paymentDate: '',
     accountCode: '',
     remarks: '',
@@ -256,11 +256,10 @@ const handleSubmit = () => {
         </div>
       </UiFormRowCheckbox>
 
-      <UiFormRowTextField
-        v-model="formData.accountCode"
-        :is-editable="false"
-        label="科目コード"
-        tooltip="科目コードを入力"
+      <UiFormRowNumberField
+        v-model="formData.siteData"
+        label="サイト日"
+        tooltip="サイト日を入力"
         class="border-b border-r"
       />
 

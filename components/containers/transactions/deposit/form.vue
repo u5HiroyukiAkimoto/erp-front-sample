@@ -28,7 +28,7 @@ const formData = ref<TransactionDepositFormData>({
   paymentMethod: [],
   paymentRatio: 0,
   paymentDate: '',
-  siteData: '',
+  siteData: 0,
   accountCode: '',
   remarks: '',
 })

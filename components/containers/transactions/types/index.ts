@@ -29,7 +29,7 @@ export type TransactionDepositFormData = {
   paymentMethod: string[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
   paymentDate: string // 支払日（オプション）
-  siteData: string // 支払サイト（オプション）
+  siteData: number // 支払サイト（オプション）
   accountCode: string
   // その他
   remarks: string
