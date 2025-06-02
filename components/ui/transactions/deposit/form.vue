@@ -259,6 +259,7 @@ const handleSubmit = () => {
 
       <UiFormRowNumberField
         v-model="formData.siteData"
+        :required="true"
         label="サイト日"
         tooltip="サイト日を入力"
         class="border-b border-r"
