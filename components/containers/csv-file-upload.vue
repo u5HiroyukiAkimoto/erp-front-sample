@@ -1,4 +1,7 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const fileData = ref<File[]>([])
+const errorMessage = ref('')
+</script>
 
 <template>
   <div class="px-10">
@@ -6,17 +9,23 @@
       <template #header>
         <p>CSVファイルを選択してアップロードしてください</p>
       </template>
-      <div class="flex justify-start items-start">
-        <div class="w-3/4 pr-10">
-          <UiFormCsvUpload />
-        </div>
-        <div class="w-1/4 flex flex-wrap justify-end">
-          <v-btn color="primaryDark" text="CSVアップロード" size="large">
-            <template #prepend>
-              <v-icon icon="mdi-upload" />
-            </template>
-          </v-btn>
-        </div>
+
+      <UiFormCsvUpload
+        v-model:file-data="fileData"
+        v-model:error-message="errorMessage"
+      />
+
+      <div class="w-full flex flex-wrap justify-center mt-3">
+        <v-btn
+          color="primaryDark"
+          text="アップロード"
+          size="large"
+          :disabled="!fileData.length || errorMessage.length > 1"
+        >
+          <template #prepend>
+            <v-icon icon="mdi-upload" />
+          </template>
+        </v-btn>
       </div>
     </UiCardInfo>
   </div>

@@ -22,7 +22,7 @@
               <v-icon icon="mdi-open-in-new" />
             </template>
           </v-btn>
-          <p class="s-full mt-2 text-xs text-right">＊別タブが開きます</p>
+          <p class="w-full mt-2 text-xs text-right">＊別タブが開きます</p>
         </div>
       </div>
     </UiCardInfo>

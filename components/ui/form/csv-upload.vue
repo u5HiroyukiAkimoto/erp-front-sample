@@ -1,78 +1,55 @@
 <script setup lang="ts">
-const fileInputRef = ref<HTMLInputElement | null>(null)
-const errorMessage = ref('')
-const fileData = ref<File | null>(null)
+const props = defineProps<{
+  fileData: File[]
+  errorMessage: string
+}>()
+const emit = defineEmits<{
+  'update:fileData': [value: File[] | []]
+  'update:errorMessage': [value: string | '']
+}>()
 
-const triggerFileSelect = () => {
-  fileInputRef.value?.click()
-}
-const resetFileValue = () => {
-  fileData.value = null
-  errorMessage.value = ''
-}
+const internalFileData = computed({
+  get: () => props.fileData,
+  set: (val) => emit('update:fileData', val),
+})
 
 // validation
-const handleFileChange = (files: File | File[]) => {
-  const file = Array.isArray(files) ? files[0] : files
+const handleFileChange = (files: File[]) => {
+  const file = files[0]
   if (!file) {
-    errorMessage.value = ''
+    emit('update:fileData', [])
+    emit('update:errorMessage', '')
     return
   }
 
   if (!file.name.endsWith('.csv')) {
-    errorMessage.value = 'CSVファイルを選択してください。'
+    emit('update:errorMessage', 'CSVファイルを選択してください。')
   } else {
-    errorMessage.value = ''
+    emit('update:errorMessage', '')
   }
 }
 </script>
 <template>
-  <div>
-    <div class="flex border rounded-md overflow-hidden">
-      <v-file-input
-        ref="fileInputRef"
-        v-model="fileData"
-        accept=".csv"
-        tile
-        class="overflow-hidden bg-white"
-        center-affix
-        variant="plain"
-        prepend-icon=""
-        :clearable="false"
-        hide-details="auto"
-        @update:model-value="handleFileChange"
-      />
-      <div class="flex items-stretch border-l">
-        <v-btn
-          tile
-          flat
-          class="h-auto bg-primaryLight"
-          :disabled="!fileData"
-          @click="resetFileValue"
-          >取消</v-btn
-        >
-      </div>
-      <div class="flex items-stretch border-l">
-        <v-btn
-          tile
-          flat
-          class="h-auto bg-primaryLight"
-          @click="triggerFileSelect"
-          >参照</v-btn
-        >
-      </div>
-    </div>
-    <p v-if="errorMessage" class="text-red-500 text-sm mt-2">
-      {{ errorMessage }}
-    </p>
-  </div>
+  <v-file-upload
+    v-model="internalFileData"
+    density="compact"
+    clearable
+    accept=".csv"
+    title="ドラックアンドドロップまたはファイルを選択"
+    icon="mdi-upload"
+    @update:model-value="handleFileChange"
+  >
+    <template #item="{ props: itemProps }">
+      <v-file-upload-item v-bind="itemProps" lines="one" nav>
+        <template #clear="{ props: clearProps }">
+          <v-btn color="danger" v-bind="clearProps" />
+        </template>
+      </v-file-upload-item>
+    </template>
+  </v-file-upload>
+  <p v-if="props.errorMessage" class="text-red-500 text-sm mt-2">
+    {{ props.errorMessage }}
+  </p>
 </template>
 
-<style scoped>
-:deep(.v-field__input) {
-  @apply py-4 px-3;
-}
-:deep(.v-btn--disabled .v-btn__overlay) {
-  @apply bg-white;
-}
-</style>
+<style scoped></style>
