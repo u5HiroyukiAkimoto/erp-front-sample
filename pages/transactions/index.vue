@@ -11,8 +11,13 @@ definePageMeta({
 </script>
 
 <template>
+  <UiTransactionsEachNewcreateButtons />
+
   <div class="mb-4">
     <ContainersTransactionsSearch />
   </div>
-  <ContainersTransactionsTable />
+  <div class="mb-10">
+    <ContainersTransactionsTable />
+  </div>
+  <ContainersTransactionsCsvDownload />
 </template>
