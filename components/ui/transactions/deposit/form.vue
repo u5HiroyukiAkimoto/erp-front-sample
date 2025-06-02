@@ -46,6 +46,19 @@ const emit = defineEmits(['submit', 'cancel'])
 const handleSubmit = () => {
   emit('submit')
 }
+
+const projectItems = [
+  '新規開発プロジェクト',
+  '保守運用プロジェクト',
+  'リニューアルプロジェクト',
+]
+
+const DEPARTMENT_MAX_LENGTH = 99
+const DEPARTMENT_NAME_MAX_LENGTH = 20
+const PROJECT_NAME_MAX_LENGTH = 50
+const CUSTOMER_NAME_MAX_LENGTH = 50
+const WORK_NAME_MAX_LENGTH = 100
+const TEXT_AREA_MAX_LENGTH = 512
 </script>
 
 <template>
@@ -58,6 +71,7 @@ const handleSubmit = () => {
         tooltip="部門コードを入力または検索"
         placeholder="99"
         class="border"
+        :maxlength="DEPARTMENT_MAX_LENGTH"
       />
 
       <UiFormRowTextField
@@ -67,14 +81,15 @@ const handleSubmit = () => {
         tooltip="部門名を入力または検索"
         placeholder="例: 営業部"
         class="border-r border-b border-t"
+        :maxlength="DEPARTMENT_NAME_MAX_LENGTH"
       />
 
       <UiFormRowTextField
         v-model="formData.projectCode"
         :required="true"
+        :is-editable="false"
         label="プロジェクトコード"
-        tooltip="プロジェクトコードを入力または検索"
-        placeholder="例: P001"
+        tooltip="プロジェクトコードはプロジェクト選択後に自動入力されます"
         class="border-r border-b border-l"
       />
 
@@ -85,11 +100,8 @@ const handleSubmit = () => {
         tooltip="プロジェクト名を入力または検索"
         placeholder="例: 新規開発プロジェクト"
         class="border-b border-r"
-        :items="[
-          '新規開発プロジェクト',
-          '保守運用プロジェクト',
-          'リニューアルプロジェクト',
-        ]"
+        :items="projectItems"
+        :maxlength="PROJECT_NAME_MAX_LENGTH"
       />
 
       <UiFormRowTextField
@@ -134,6 +146,7 @@ const handleSubmit = () => {
         tooltip="顧客名を入力または検索"
         placeholder="例: 株式会社ABC"
         class="border-b border-r"
+        :maxlength="CUSTOMER_NAME_MAX_LENGTH"
       />
 
       <UiFormRowTextField
@@ -143,6 +156,7 @@ const handleSubmit = () => {
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: オフィスビル建設"
+        :maxlength="WORK_NAME_MAX_LENGTH"
       />
 
       <UiFormRowTextField
@@ -289,6 +303,7 @@ const handleSubmit = () => {
         label="備考"
         placeholder="例: 特記事項など"
         :rows="4"
+        :maxlength="TEXT_AREA_MAX_LENGTH"
       />
     </div>
 
