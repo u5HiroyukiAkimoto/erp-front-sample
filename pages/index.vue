@@ -44,7 +44,7 @@ definePageMeta({
           density="compact"
           clearable
           title="ドラックアンドドロップまたはファイルを選択"
-          icon="mdi-upload"
+          :icon="mdi - upload"
         >
           <template #item="{ props: itemProps }">
             <v-file-upload-item v-bind="itemProps" lines="one" nav>
@@ -55,8 +55,8 @@ definePageMeta({
           </template>
         </v-file-upload>
 
-        <div class="w-full flex flex-wrap justify-center">
-          <v-btn color="primaryDark" text="CSVアップロード" size="large">
+        <div class="w-full flex flex-wrap justify-center mt-3">
+          <v-btn color="primaryDark" text="アップロード" size="large">
             <template #prepend>
               <v-icon icon="mdi-upload" />
             </template>
