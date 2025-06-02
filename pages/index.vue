@@ -1,28 +1,39 @@
 <script setup lang="ts">
-import { useCounterStore } from '@/stores/test'
-
-const { $dayjs } = useNuxtApp()
-
-const counterStore = useCounterStore()
-const { increment } = counterStore
-const { doubleCount } = storeToRefs(counterStore)
-
-onMounted(() => {
-  increment()
+definePageMeta({
+  breadcrumbs: [
+    {
+      title: 'ホーム',
+      to: '/',
+    },
+  ],
 })
-
-const doubleValue = computed(() => doubleCount)
 </script>
 
 <template>
   <div>
-    <font-awesome-icon :icon="['fas', 'user-secret']" />
-    <!-- dayjsのテストコード -->
-    <div>test dayjs: {{ $dayjs('2025-02-12').format('YYYY-MM-DD') }}</div>
+    <div class="mb-10">
+      <UiCardOcrNotice />
+    </div>
+    <div class="mb-10">
+      <UiCardInfo bg-color="white">
+        <template #header>
+          <p>サンプル見出し アイコン無し</p>
+        </template>
+        <div class="flex justify-start items-center">
+          内容が入ります内容が入ります内容が入ります内容が入ります内容が入ります
+        </div>
+      </UiCardInfo>
+    </div>
 
-    <v-btn> test Button </v-btn>
-
-    <!-- piniaテストコード -->
-    <div class="m-10 text-gray-600">pinia test: {{ doubleValue }}</div>
+    <div class="mb-10">
+      <UiCardInfo bg-color="primary-light" is-tile>
+        <template #header>
+          <p class="text-black">サンプル見出し アイコン無し＋線無し</p>
+        </template>
+        <div class="flex justify-start items-center">
+          内容が入ります内容が入ります内容が入ります内容が入ります内容が入ります
+        </div>
+      </UiCardInfo>
+    </div>
   </div>
 </template>

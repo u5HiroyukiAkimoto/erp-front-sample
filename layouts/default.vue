@@ -12,6 +12,7 @@ const { hideMessage } = snackbarStore
       <UiLayoutsNavigationDrawer />
       <v-main class="m-0">
         <div class="p-4">
+          <UiLayoutsBreadcrumbs />
           <slot />
         </div>
         <UiLayoutsFooter />
