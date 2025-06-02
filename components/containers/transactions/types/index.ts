@@ -30,7 +30,7 @@ export type TransactionDepositFormData = {
   paymentRatio: number // 支払比率（オプション）
   paymentDate: string // 支払日（オプション）
   siteData: number // 支払サイト（オプション）
-  accountCode: string
+  SBRelatedWork: boolean // SB関連工事かどうか
   // その他
   remarks: string
 }

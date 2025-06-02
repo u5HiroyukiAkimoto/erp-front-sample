@@ -28,3 +28,8 @@ export const PAYMENT_METHOD_OPTIONS = [
   { label: 'でんさい', value: 'でんさい' },
   { label: '手形', value: '手形' },
 ] as const
+
+export const SB_RELATED_WORK_OPTIONS = [
+  { label: 'SB関連工事', value: true },
+  { label: 'SB関連工事ではない', value: false },
+] as const

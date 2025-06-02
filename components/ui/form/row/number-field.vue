@@ -49,7 +49,7 @@ const modelValue = defineModel<number>()
     <template v-if="isEditable">
       <v-number-input
         v-model="modelValue"
-        class="p-2 w-24"
+        class="p-2"
         color="primaryDark"
         bg-color="white"
         density="compact"

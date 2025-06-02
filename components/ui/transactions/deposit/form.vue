@@ -4,6 +4,7 @@ import {
   INVOICE_TYPE_OPTIONS,
   SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
+  SB_RELATED_WORK_OPTIONS,
 } from '~/constants/transactions/form'
 import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
 
@@ -34,7 +35,7 @@ const formData = defineModel<TransactionDepositFormData>({
     paymentRatio: 0,
     siteData: 0,
     paymentDate: '',
-    accountCode: '',
+    SBRelatedWork: false,
     remarks: '',
   }),
 })
@@ -260,6 +261,24 @@ const handleSubmit = () => {
         v-model="formData.siteData"
         label="サイト日"
         tooltip="サイト日を入力"
+        class="border-b border-r"
+      />
+
+      <UiFormRowDate
+        v-model="formData.paymentDate"
+        :required="true"
+        label="支払期日"
+        tooltip="支払期日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b border-r border-l"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.SBRelatedWork"
+        :required="true"
+        label="SB関連工事"
+        tooltip="SB関連工事を選択"
+        :options="SB_RELATED_WORK_OPTIONS"
         class="border-b border-r"
       />
 

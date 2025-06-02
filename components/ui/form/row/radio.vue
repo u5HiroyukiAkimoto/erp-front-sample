@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface Option {
-  value: string
+  value: string | number | boolean
   label: string
 }
 
@@ -15,7 +15,7 @@ interface Props {
 const props = defineProps<Props>()
 const { tooltip = '', label, options = [], required, column = false } = props
 
-const modelValue = defineModel<string>()
+const modelValue = defineModel<string | number | boolean>()
 </script>
 
 <template>
@@ -52,7 +52,7 @@ const modelValue = defineModel<string>()
       >
         <v-radio
           v-for="option in options"
-          :key="option.value"
+          :key="`${option.value}`"
           :label="option.label"
           :value="option.value"
           class="mr-4"
