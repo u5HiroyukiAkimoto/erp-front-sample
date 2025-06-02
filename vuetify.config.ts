@@ -36,6 +36,7 @@ export default defineVuetifyConfiguration({
           cancel: 'キャンセル',
           ok: '確定',
         },
+        open: '開く',
       },
     },
   },
