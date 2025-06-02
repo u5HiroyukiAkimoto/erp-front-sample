@@ -18,6 +18,17 @@ const props = withDefaults(defineProps<Props>(), {
 const { tooltip, label, placeholder, required, rows, maxlength } = props
 
 const modelValue = defineModel<string>()
+
+const rules = [
+  (value: string | undefined) => {
+    const val = value || ''
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+  (value: string | undefined) => {
+    const val = value || ''
+    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+  },
+]
 </script>
 
 <template>
@@ -52,13 +63,10 @@ const modelValue = defineModel<string>()
       bg-color="white"
       variant="outlined"
       density="compact"
-      :placeholder="placeholder"
-      :rows="rows"
+      :rows
+      :rules
+      :placeholder
       auto-grow
-      :rules="[
-        (value: string) => required ? !!value || '必須項目です' : true,
-        (value: string) => value.length <= maxlength || `最大文字数は${maxlength}文字です`
-      ]"
     />
   </div>
 </template>
