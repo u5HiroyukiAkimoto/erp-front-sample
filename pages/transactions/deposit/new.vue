@@ -1,4 +1,17 @@
 <script setup lang="ts">
+definePageMeta({
+  breadcrumbs: [
+    {
+      title: '入出金管理',
+      to: '/transactions',
+    },
+    {
+      title: '入金の新規登録',
+      to: '',
+    },
+  ],
+})
+
 const onClickToList = () => {
   navigateTo('/transactions')
 }
