@@ -37,6 +37,7 @@ export default defineVuetifyConfiguration({
           ok: '確定',
         },
         open: '開く',
+        close: '閉じる',
       },
     },
   },
