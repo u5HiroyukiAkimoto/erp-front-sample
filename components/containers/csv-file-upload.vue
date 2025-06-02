@@ -2,7 +2,7 @@
 
 <template>
   <div class="px-10">
-    <UiBoxInfo bg-color="gray-light" icon="mdi-upload">
+    <UiCardInfo bg-color="gray-light" icon="mdi-upload">
       <template #header>
         <p>CSVファイルを選択してアップロードしてください</p>
       </template>
@@ -18,6 +18,6 @@
           </v-btn>
         </div>
       </div>
-    </UiBoxInfo>
+    </UiCardInfo>
   </div>
 </template>
