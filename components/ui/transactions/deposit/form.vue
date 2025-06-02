@@ -53,7 +53,7 @@ const projectItems = [
   'リニューアルプロジェクト',
 ]
 
-const DEPARTMENT_MAX_LENGTH = 99
+const DEPARTMENT_MAX_LENGTH = 2
 const DEPARTMENT_NAME_MAX_LENGTH = 20
 const PROJECT_NAME_MAX_LENGTH = 50
 const CUSTOMER_NAME_MAX_LENGTH = 50
