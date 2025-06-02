@@ -34,37 +34,84 @@ const formData = ref<TransactionDepositFormData>({
 })
 
 // 必須項目の検証
-// const validateForm = (): boolean => {
-//   const requiredFields: (keyof TransactionDepositFormData)[] = [
-//     'departmentCode',
-//     'projectCode',
-//     'projectName',
-//     'orderNumber',
-//     'orderId',
-//     'customerCode',
-//     'customerName',
-//     'workName',
-//     'amountExTax',
-//     'invoiceNumber',
-//     'invoiceDate',
-//     'accountingDate',
-//     'paymentDueDate',
-//   ]
+const REQUIRED_FIELDS = [
+  'departmentCode',
+  'departmentName',
+  'projectCode',
+  'projectName',
+  'orderNumber',
+  'orderId',
+  'customerCode',
+  'customerName',
+  'workName',
+  'amountExTax',
+  'taxRate',
+  'amountIncTax',
+  'communicationNumber',
+  'invoiceNumber',
+  'invoiceDate',
+  'accountingDate',
+  'paymentDueDate',
+  'invoiceType',
+  'subjectName',
+  'paymentMethod',
+  'paymentRatio',
+  'paymentDate',
+  'siteData',
+  'SBRelatedWork',
+] as const
 
-//   let isValid = true
+const FIELD_LABELS: Record<string, string> = {
+  departmentCode: '部門コード',
+  departmentName: '部門名',
+  projectCode: 'プロジェクトコード',
+  projectName: 'プロジェクト名',
+  orderNumber: '注文書番号',
+  siteId: 'サイトID',
+  orderId: 'オーダーID/物件ID',
+  customerCode: '顧客コード',
+  customerName: '顧客名',
+  workName: '工事名',
+  amountExTax: '請求金額（税別）',
+  taxRate: '税率',
+  amountIncTax: '請求金額（税込）',
+  communicationNumber: '適格事業者番号',
+  invoiceNumber: '請求書番号',
+  invoiceDate: '請求日',
+  accountingDate: '計上日',
+  paymentDueDate: '入金予定日',
+  invoiceType: '請求の種別',
+  subjectName: '科目名',
+  paymentMethod: '入金方法',
+  paymentRatio: '支払比率',
+  paymentDate: '支払期日',
+  siteData: 'サイト日',
+  SBRelatedWork: 'SB関連工事',
+}
 
-//   // 必須項目チェック
-
-//   return isValid
-// }
+const validateForm = () => {
+  const errors: string[] = []
+  for (const field of REQUIRED_FIELDS) {
+    const value = formData.value[field]
+    if (
+      value === '' ||
+      value === null ||
+      (Array.isArray(value) && value.length === 0)
+    ) {
+      errors.push(FIELD_LABELS[field] || field)
+    }
+  }
+  return errors
+}
 
 const isSubmitting = ref(false)
 // フォーム送信ハンドラー
 const onSubmit = async () => {
-  // if (!validateForm()) {
-  // alert('必須項目を入力してください')
-  // return
-  // }
+  const errors = validateForm()
+  if (errors.length > 0) {
+    showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
+    return
+  }
 
   try {
     isSubmitting.value = true
