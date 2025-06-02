@@ -29,8 +29,11 @@ const formData = defineModel<TransactionDepositFormData>({
     accountingDate: '',
     paymentDueDate: '',
     invoiceType: '着手金',
-    accountSubject: '未成工事受入金',
+    subjectName: '未成工事受入金',
     paymentMethod: ['現金振込'],
+    paymentRatio: 0,
+    siteData: '',
+    paymentDate: '',
     accountCode: '',
     remarks: '',
   }),
@@ -52,7 +55,7 @@ const handleSubmit = () => {
         :required="true"
         label="部門コード"
         tooltip="部門コードを入力または検索"
-        placeholder="例: 001"
+        placeholder="99"
         class="border"
       />
 
@@ -220,7 +223,7 @@ const handleSubmit = () => {
       />
 
       <UiFormRowRadio
-        v-model="formData.accountSubject"
+        v-model="formData.subjectName"
         :required="true"
         label="科目名"
         tooltip="科目名を選択"
@@ -237,26 +240,27 @@ const handleSubmit = () => {
         class="border-b border-r border-l"
       >
         <div class="flex items-center gap-2">
-          サイト
-          <v-text-field
-            v-model="formData.siteData"
+          比率
+          <v-number-input
+            v-model="formData.paymentRatio"
             color="primaryDark"
+            class="w-24"
             bg-color="white"
-            variant="outlined"
             density="compact"
-            placeholder="00"
-            class="w-16"
+            variant="outlined"
+            control-variant="hidden"
+            placeholder="99.99"
+            :precision="2"
           />
-          日
+          %
         </div>
       </UiFormRowCheckbox>
 
       <UiFormRowTextField
         v-model="formData.accountCode"
-        :required="true"
+        :is-editable="false"
         label="科目コード"
         tooltip="科目コードを入力"
-        placeholder="例: 30"
         class="border-b border-r"
       />
 

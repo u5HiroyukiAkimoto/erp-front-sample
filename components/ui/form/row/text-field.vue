@@ -5,15 +5,26 @@ interface Props {
   placeholder?: string
   required?: boolean
   appendText?: string
+  readonly?: boolean
+  isEditable?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  placeholder: '',
+  required: false,
+  appendText: '',
+  readonly: false,
+  isEditable: true,
+})
 const {
-  tooltip = '',
+  tooltip,
   label,
-  placeholder = '',
+  placeholder,
   required,
-  appendText = '',
+  appendText,
+  readonly,
+  isEditable,
 } = props
 
 const modelValue = defineModel<string | number>()
@@ -43,20 +54,28 @@ const modelValue = defineModel<string | number>()
         class="text-xs text-red-500"
       />
     </div>
+    <template v-if="isEditable">
+      <v-text-field
+        v-model="modelValue"
+        class="p-2"
+        color="primaryDark"
+        bg-color="white"
+        variant="outlined"
+        density="compact"
+        :readonly
+        :placeholder
+      >
+        <template v-if="appendText" #append>
+          <span class="text-gray-500">{{ appendText }}</span>
+        </template>
+      </v-text-field>
+    </template>
 
-    <v-text-field
-      v-model="modelValue"
-      class="p-2"
-      color="primaryDark"
-      bg-color="white"
-      variant="outlined"
-      density="compact"
-      :placeholder="placeholder"
-    >
-      <template v-if="appendText" #append>
-        <span class="text-gray-500">{{ appendText }}</span>
-      </template>
-    </v-text-field>
+    <template v-else>
+      <span class="p-2 text-gray-700">
+        {{ modelValue }}
+      </span>
+    </template>
   </div>
 </template>
 <style scoped>

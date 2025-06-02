@@ -25,9 +25,11 @@ export type TransactionDepositFormData = {
   paymentDueDate: string // 入金予定日
   // 分類情報
   invoiceType: '着手金' | '中間金' | '完成'
-  accountSubject: '未成工事受入金' | '完成工事高'
+  subjectName: '未成工事受入金' | '完成工事高'
   paymentMethod: string[] // 複数選択可能
-  siteData?: string // 支払サイト（オプション）
+  paymentRatio: number // 支払比率（オプション）
+  paymentDate: string // 支払日（オプション）
+  siteData: string // 支払サイト（オプション）
   accountCode: string
   // その他
   remarks: string
