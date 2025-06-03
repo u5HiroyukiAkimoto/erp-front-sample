@@ -43,7 +43,16 @@ const formData = defineModel<TransactionDepositFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel'])
+const emit = defineEmits(['submit', 'cancel', 'delete'])
+
+const router = useRouter()
+const route = useRoute()
+const onClickToEditPage = () => {
+  router.push({
+    name: 'transactions-deposit-id-edit',
+    params: { id: route.params.id },
+  })
+}
 
 // フォーム送信
 const handleSubmit = () => {
@@ -286,9 +295,22 @@ const TEXT_AREA_MAX_LENGTH = 512
         class="lg:col-span-2 border-b lg:border-r lg:border-l"
       />
 
-      <div class="lg:col-span-2 flex justify-center gap-10 my-10">
-        <v-btn color="primaryDark" type="submit">登録</v-btn>
-        <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
+      <div
+        class="lg:col-span-2 flex gap-10 my-10"
+        :class="isEditable ? 'justify-center' : 'justify-between'"
+      >
+        <template v-if="isEditable">
+          <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
+          <v-btn color="primaryDark" type="submit">登録</v-btn>
+        </template>
+        <template v-else>
+          <v-btn color="error" @click="emit('delete')">
+            <span class="text-white font-bold px-4">削除</span>
+          </v-btn>
+          <v-btn color="primaryDark" @click="onClickToEditPage">
+            <span class="font-bold px-4">編集</span>
+          </v-btn>
+        </template>
       </div>
     </div>
   </form>
