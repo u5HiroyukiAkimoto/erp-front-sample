@@ -92,6 +92,7 @@ const rules = [
     <template v-else>
       <span class="p-2 text-gray-700">
         {{ modelValue }}
+        <span v-if="appendText" class="ml-1">{{ appendText }} </span>
       </span>
     </template>
   </div>

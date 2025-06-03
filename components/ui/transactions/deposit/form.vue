@@ -91,6 +91,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowAutocomplete
         v-model="formData.orderId"
         :required="true"
+        :is-editable
         label="オーダー名"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
@@ -112,6 +113,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowTextField
         v-model="formData.workName"
         :required="true"
+        :is-editable
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: オフィスビル建設"
@@ -234,6 +236,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
         :required="true"
+        :is-editable
         label="比率"
         tooltip="比率を入力"
         :precision="2"
@@ -250,6 +253,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         tooltip="サイト日を入力"
         placeholder="例: 30"
         class="border-b lg:border-r"
+        append-text="日"
       />
 
       <UiFormRowDate
@@ -274,12 +278,12 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextarea
         v-model="formData.remarks"
-        class="lg:col-span-2 border-b lg:border-r lg:border-l"
-        label="備考"
-        placeholder="例: 特記事項など"
+        :is-editable
         :rows="4"
         :maxlength="TEXT_AREA_MAX_LENGTH"
-        :is-editable
+        label="備考"
+        placeholder="例: 特記事項など"
+        class="lg:col-span-2 border-b lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex justify-center gap-10 my-10">

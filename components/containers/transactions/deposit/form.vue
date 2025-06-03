@@ -9,12 +9,12 @@ const isEditable = route.name !== 'transactions-deposit-id-show'
 
 // フォームデータの初期値
 const formData = ref<TransactionDepositFormData>({
-  orderNumber: '',
-  siteId: '',
-  orderId: '',
-  customerName: '',
-  workName: '',
-  amountExTax: '',
+  orderNumber: '123231',
+  siteId: 'site456',
+  orderId: 'order123',
+  customerName: '株式会社サンプル',
+  workName: 'サンプル工事',
+  amountExTax: '1000000',
   taxRate: '10%',
   amountIncTax: '1100000',
   communicationNumber: '1234567890',
@@ -25,9 +25,9 @@ const formData = ref<TransactionDepositFormData>({
   invoiceType: '着手金',
   subjectName: '未成工事受入金',
   paymentMethod: ['現金振込'],
-  paymentRatio: 0,
-  inspectionDate: '',
-  siteData: 0,
+  paymentRatio: 10,
+  inspectionDate: '2023-10-15',
+  siteData: 20,
   SBRelatedWork: false,
   remarks: '特記事項など',
 })
