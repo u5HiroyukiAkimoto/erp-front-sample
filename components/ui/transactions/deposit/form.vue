@@ -28,7 +28,7 @@ const formData = defineModel<TransactionDepositFormData>({
     paymentMethod: ['現金振込'],
     paymentRatio: 0,
     siteData: null,
-    paymentDate: '',
+    inspectionDate: '',
     SBRelatedWork: false,
     remarks: '',
   },
@@ -230,10 +230,10 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDate"
+        v-model="formData.inspectionDate"
         :required="true"
-        label="支払期日"
-        tooltip="支払期日を入力"
+        label="検収日"
+        tooltip="検収日を入力"
         placeholder="例: 2023/11/30"
         class="border-b lg:border-r lg:border-l"
       />

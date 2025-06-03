@@ -22,7 +22,7 @@ const formData = ref<TransactionDepositFormData>({
   subjectName: '未成工事受入金',
   paymentMethod: [],
   paymentRatio: 0,
-  paymentDate: '',
+  inspectionDate: '',
   siteData: 0,
   SBRelatedWork: false,
   remarks: '',
@@ -46,7 +46,7 @@ const REQUIRED_FIELDS = [
   'subjectName',
   'paymentMethod',
   'paymentRatio',
-  'paymentDate',
+  'inspectionDate',
   'siteData',
   'SBRelatedWork',
 ] as const

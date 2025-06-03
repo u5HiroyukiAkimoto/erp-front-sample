@@ -21,7 +21,7 @@ export type TransactionDepositFormData = {
   subjectName: '未成工事受入金' | '完成工事高' // 請求科目
   paymentMethod: string[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
-  paymentDate: string // 支払日（オプション）
+  inspectionDate: string // 研修日（オプション）
   siteData: number // 支払サイト（オプション）
   SBRelatedWork: boolean // SB関連工事かどうか
   // その他
