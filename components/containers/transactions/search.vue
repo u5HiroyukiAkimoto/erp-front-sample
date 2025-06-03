@@ -80,11 +80,11 @@ const tab = ref(0)
           />
         </v-col>
 
-        <!-- P/J名 -->
+        <!-- プロジェクト名 -->
         <v-col cols="12" md="8">
           <UiFormTextField
             v-model="projectName"
-            label="P/J名"
+            label="プロジェクト名"
             tooltip="プロジェクト名を入力してください"
           />
         </v-col>
