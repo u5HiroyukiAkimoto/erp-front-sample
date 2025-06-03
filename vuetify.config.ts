@@ -1,4 +1,5 @@
 import { defineVuetifyConfiguration } from 'vuetify-nuxt-module/custom-configuration'
+import ja from './locales/ja'
 
 export default defineVuetifyConfiguration({
   theme: {
@@ -9,8 +10,10 @@ export default defineVuetifyConfiguration({
           primary: '#CFE4FC',
           primaryDark: '#0360C3',
           primaryLight: '#E0EEFD',
-          dangerlight: '#FDE5E5',
+          dangerLight: '#FDE5E5',
           danger: '#FF0000',
+          gray: '#707070',
+          grayLight: '#F2F2F2',
         },
       },
     },
@@ -19,25 +22,7 @@ export default defineVuetifyConfiguration({
     locale: 'ja',
     fallback: 'en',
     messages: {
-      ja: {
-        input: {
-          prependAction: '前に追加',
-          appendAction: '後に追加',
-          clear: 'クリア',
-        },
-        datePicker: {
-          title: '日付選択',
-          header: '日付選択',
-          prevMonthAriaLabel: '前月',
-          nextMonthAriaLabel: '翌月',
-          prevYearAriaLabel: '前年',
-          nextYearAriaLabel: '翌年',
-        },
-        confirmEdit: {
-          cancel: 'キャンセル',
-          ok: '確定',
-        },
-      },
+      ja,
     },
   },
   localeMessages: ['zhHans', 'pl'],

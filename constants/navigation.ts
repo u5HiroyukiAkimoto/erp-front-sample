@@ -11,7 +11,7 @@ export const MENU_ITEMS = [
     subLinks: [
       {
         title: '入出金一覧・検索',
-        to: '',
+        to: '/transactions',
       },
       {
         title: '入出金報告書',
@@ -41,7 +41,7 @@ export const MENU_ITEMS = [
   {
     title: '工事台帳管理',
     icon: 'mdi-notebook',
-    to: '/transactions',
+    to: '',
   },
   {
     title: '電報法ストレージ',
