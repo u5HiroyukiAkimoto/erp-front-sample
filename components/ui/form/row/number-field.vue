@@ -8,6 +8,7 @@ interface Props {
   isEditable?: boolean
   precision?: number
   maxlength?: number
+  appendText?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
   precision: 0,
   maxlength: 100,
+  appendText: '',
 })
 const {
   tooltip,
@@ -27,6 +29,7 @@ const {
   precision,
   isEditable,
   maxlength,
+  appendText,
 } = props
 
 const modelValue = defineModel<number | null>()
@@ -79,7 +82,11 @@ const rules = [
         :placeholder
         :precision
         :rules
-      />
+      >
+        <template v-if="appendText" #append>
+          <span class="text-gray-700">{{ appendText }}</span>
+        </template>
+      </v-number-input>
     </template>
 
     <template v-else>

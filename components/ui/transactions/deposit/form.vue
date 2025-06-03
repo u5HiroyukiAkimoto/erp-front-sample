@@ -258,17 +258,18 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="入金方法"
         tooltip="入金方法を選択（複数選択可）"
         class="border-b border-r border-l"
-      >
-        <div class="flex items-center gap-2">
-          <span>比率</span>
-          <UiFormRowInnerNumberField
-            v-model="formData.paymentRatio"
-            :required="true"
-            :precision="2"
-          />
-          <span>%</span>
-        </div>
-      </UiFormRowCheckbox>
+      />
+
+      <UiFormRowNumberField
+        v-model="formData.paymentRatio"
+        :required="true"
+        label="比率"
+        tooltip="比率を入力"
+        :precision="2"
+        placeholder="例: 30"
+        class="border-b border-r"
+        append-text="%"
+      />
 
       <UiFormRowNumberField
         v-model="formData.siteData"
@@ -276,7 +277,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="サイト日"
         tooltip="サイト日を入力"
         placeholder="例: 30"
-        class="border-b border-r"
+        class="border-b border-l border-r"
       />
 
       <UiFormRowDate
@@ -285,7 +286,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b border-r border-l"
+        class="border-b border-r"
       />
 
       <UiFormRowRadio
@@ -305,11 +306,11 @@ const TEXT_AREA_MAX_LENGTH = 512
         :rows="4"
         :maxlength="TEXT_AREA_MAX_LENGTH"
       />
-    </div>
 
-    <div class="flex justify-center gap-10 my-10">
-      <v-btn color="primaryDark" type="submit">登録</v-btn>
-      <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
+      <div class="flex justify-center gap-10 my-10">
+        <v-btn color="primaryDark" type="submit">登録</v-btn>
+        <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
+      </div>
     </div>
   </form>
 </template>
