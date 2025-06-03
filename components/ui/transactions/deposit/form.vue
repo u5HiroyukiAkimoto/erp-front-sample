@@ -16,7 +16,6 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
 })
 const { isEditable } = props
-
 // defineModelを使用して双方向バインディングを実装
 const formData = defineModel<TransactionDepositFormData>({
   default: {
@@ -79,7 +78,7 @@ const TEXT_AREA_MAX_LENGTH = 512
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowTextField
         v-model="formData.orderNumber"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="注文書番号"
         tooltip="受注書番号を入力"
@@ -99,7 +98,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowAutocomplete
         v-model="formData.orderId"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="オーダー名"
         tooltip="オーダー名を選択または入力"
@@ -110,7 +109,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextField
         v-model="formData.customerName"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="顧客名"
         tooltip="顧客名を入力または検索"
@@ -121,7 +120,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextField
         v-model="formData.workName"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="工事名"
         tooltip="工事名を入力"
@@ -132,7 +131,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextField
         v-model="formData.amountExTax"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
@@ -143,7 +142,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowRadio
         v-model="formData.taxRate"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="税率"
         tooltip="税率を選択"
@@ -153,7 +152,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextField
         v-model="formData.amountIncTax"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
@@ -164,7 +163,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextField
         v-model="formData.communicationNumber"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
@@ -174,7 +173,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextField
         v-model="formData.invoiceNumber"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="請求書番号"
         tooltip="請求書番号を入力"
@@ -184,7 +183,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowDate
         v-model="formData.invoiceDate"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="請求日"
         tooltip="請求日を入力"
@@ -194,7 +193,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowDate
         v-model="formData.accountingDate"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="計上日"
         tooltip="計上日を入力"
@@ -204,7 +203,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="入金予定日"
         tooltip="入金予定日を入力"
@@ -214,7 +213,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowRadio
         v-model="formData.invoiceType"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="請求の種別"
         tooltip="請求の種別を選択"
@@ -224,7 +223,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowRadio
         v-model="formData.subjectName"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="科目名"
         tooltip="科目名を選択"
@@ -234,7 +233,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowCheckbox
         v-model="formData.paymentMethod"
-        :required="true"
+        :required="isEditable"
         :is-editable
         :options="PAYMENT_METHOD_OPTIONS"
         label="入金方法"
@@ -244,7 +243,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="比率"
         tooltip="比率を入力"
@@ -256,7 +255,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowNumberField
         v-model="formData.siteData"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="サイト日"
         tooltip="サイト日を入力"
@@ -267,7 +266,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowDate
         v-model="formData.inspectionDate"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="検収日"
         tooltip="検収日を入力"
@@ -277,7 +276,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowRadio
         v-model="formData.SBRelatedWork"
-        :required="true"
+        :required="isEditable"
         :is-editable
         label="SB関連工事"
         tooltip="SB関連工事を選択"

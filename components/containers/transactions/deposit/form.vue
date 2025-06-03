@@ -3,9 +3,14 @@ import type { TransactionDepositFormData } from '@/components/containers/transac
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
-// 詳細ページかどうかチェックする
-const route = useRoute()
-const isEditable = route.name !== 'transactions-deposit-id-show'
+type Props = {
+  isEditable: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  isEditable: true,
+})
+const { isEditable } = props
 
 // フォームデータの初期値
 const formData = ref<TransactionDepositFormData>({

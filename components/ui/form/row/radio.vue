@@ -7,7 +7,7 @@ type Option = {
 type Props = {
   label: string
   tooltip?: string
-  options: Option[]
+  options: Option[] | readonly Option[]
   required?: boolean
   column?: boolean // ラジオボタンを縦並びにするかどうか
   isEditable?: boolean // 編集可能かどうか
