@@ -1,10 +1,15 @@
 <script setup lang="ts">
+type Items = {
+  value: string
+  title: string
+}
+
 interface Props {
   label: string
   tooltip?: string
   placeholder?: string
   required?: boolean
-  items: string[]
+  items: Items[]
   readonly?: boolean
   isEditable?: boolean
   maxlength?: number

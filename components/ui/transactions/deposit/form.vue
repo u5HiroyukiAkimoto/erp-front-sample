@@ -11,14 +11,8 @@ import type { TransactionDepositFormData } from '@/components/containers/transac
 // defineModelを使用して双方向バインディングを実装
 const formData = defineModel<TransactionDepositFormData>({
   default: () => ({
-    departmentCode: '',
-    departmentName: '',
-    projectCode: '',
-    projectName: '',
-    orderNumber: '',
     siteId: '',
     orderId: '',
-    customerCode: '',
     customerName: '',
     workName: '',
     amountExTax: '',
@@ -47,15 +41,16 @@ const handleSubmit = () => {
   emit('submit')
 }
 
-const projectItems = [
-  '新規開発プロジェクト',
-  '保守運用プロジェクト',
-  'リニューアルプロジェクト',
+// dummy
+const siteItems = [
+  { value: 'site123', title: 'サイトA' },
+  { value: 'site456', title: 'サイトB' },
+]
+const orderItems = [
+  { value: 'order123', title: 'オーダーA' },
+  { value: 'order456', title: 'オーダーB' },
 ]
 
-const DEPARTMENT_MAX_LENGTH = 2
-const DEPARTMENT_NAME_MAX_LENGTH = 20
-const PROJECT_NAME_MAX_LENGTH = 50
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const WORK_NAME_MAX_LENGTH = 100
 const TEXT_AREA_MAX_LENGTH = 512
@@ -65,78 +60,32 @@ const TEXT_AREA_MAX_LENGTH = 512
   <form @submit.prevent="handleSubmit">
     <div class="grid grid-cols-1 md:grid-cols-2">
       <UiFormRowTextField
-        v-model="formData.departmentCode"
-        :required="true"
-        label="部門コード"
-        tooltip="部門コードを入力または検索"
-        placeholder="99"
-        class="border"
-        :maxlength="DEPARTMENT_MAX_LENGTH"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.departmentName"
-        :required="true"
-        label="部門名"
-        tooltip="部門名を入力または検索"
-        placeholder="例: 営業部"
-        class="border-r border-b border-t"
-        :maxlength="DEPARTMENT_NAME_MAX_LENGTH"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.projectCode"
-        :required="true"
-        :is-editable="false"
-        label="プロジェクトコード"
-        tooltip="プロジェクトコードはプロジェクト選択後に自動入力されます"
-        class="border-r border-b border-l"
-      />
-
-      <UiFormRowAutocomplete
-        v-model="formData.projectName"
-        :required="true"
-        label="プロジェクト名"
-        tooltip="プロジェクト名を入力または検索"
-        placeholder="例: 新規開発プロジェクト"
-        class="border-b border-r"
-        :items="projectItems"
-        :maxlength="PROJECT_NAME_MAX_LENGTH"
-      />
-
-      <UiFormRowTextField
         v-model="formData.orderNumber"
         :required="true"
         label="注文書番号"
         tooltip="受注書番号を入力"
         placeholder="例: 123456"
-        class="border-b border-r border-l"
+        class="border-b border-r border-l border-t"
       />
 
-      <UiFormRowTextField
+      <UiFormRowAutocomplete
         v-model="formData.siteId"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: site123"
-        class="border-b border-r"
+        class="border-b border-r border-t"
+        :required="true"
+        :items="siteItems"
       />
 
-      <UiFormRowTextField
+      <UiFormRowAutocomplete
         v-model="formData.orderId"
         :required="true"
-        class="col-span-2 border-b border-r border-l"
+        class="border-b border-r border-l"
         label="オーダーID/物件ID"
         tooltip="オーダーIDまたは物件IDを入力"
         placeholder="例: order123"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.customerCode"
-        :required="true"
-        label="顧客コード"
-        tooltip="顧客コードを入力または検索"
-        placeholder="例: C001"
-        class="border-r border-b border-l"
+        :items="orderItems"
       />
 
       <UiFormRowTextField
@@ -152,7 +101,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowTextField
         v-model="formData.workName"
         :required="true"
-        class="col-span-2 border-b border-r border-l"
+        class="border-b border-r border-l"
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: オフィスビル建設"
@@ -165,7 +114,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
-        class="border-b border-r border-l"
+        class="border-b border-r"
         append-text="円"
       />
 
@@ -184,7 +133,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
-        class="border-b border-r border-l"
+        class="border-b border-r"
         append-text="円"
       />
 
@@ -203,7 +152,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="請求書番号"
         tooltip="請求書番号を入力"
         placeholder="例: INV-2023-001"
-        class="border-b border-r border-l"
+        class="border-b border-r"
       />
 
       <UiFormRowDate
@@ -221,7 +170,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="計上日"
         tooltip="計上日を入力"
         placeholder="例: 2023/10/31"
-        class="border-b border-r border-l"
+        class="border-b border-r"
       />
 
       <UiFormRowDate
@@ -239,7 +188,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="請求の種別"
         tooltip="請求の種別を選択"
         :options="INVOICE_TYPE_OPTIONS"
-        class="border-b border-r border-l"
+        class="border-b border-r"
       />
 
       <UiFormRowRadio
@@ -257,7 +206,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         :options="PAYMENT_METHOD_OPTIONS"
         label="入金方法"
         tooltip="入金方法を選択（複数選択可）"
-        class="border-b border-r border-l"
+        class="border-b border-r"
       />
 
       <UiFormRowNumberField
@@ -277,7 +226,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="サイト日"
         tooltip="サイト日を入力"
         placeholder="例: 30"
-        class="border-b border-l border-r"
+        class="border-b border-r"
       />
 
       <UiFormRowDate
