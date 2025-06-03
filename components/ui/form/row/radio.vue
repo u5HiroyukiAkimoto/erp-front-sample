@@ -7,7 +7,7 @@ type Option = {
 type Props = {
   label: string
   tooltip?: string
-  options: readonly Option[] | Option[]
+  options: Option[]
   required?: boolean
   column?: boolean // ラジオボタンを縦並びにするかどうか
   isEditable?: boolean // 編集可能かどうか
@@ -15,7 +15,6 @@ type Props = {
 
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
-  options: () => [],
   required: false,
   column: false,
   isEditable: true,
