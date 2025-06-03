@@ -1,16 +1,9 @@
 export type TransactionDepositFormData = {
-  // 部門情報
-  departmentCode: string // 部門コード
-  departmentName: string // 部門名
-  // プロジェクト情報
-  projectCode: string // プロジェクトコード
-  projectName: string // プロジェクト名
   // 注文情報
   orderNumber: string // 注文番号
   siteId: string // サイトID
   orderId: string // 注文ID
   // 顧客情報
-  customerCode: string // 顧客コード
   customerName: string // 顧客名
   workName: string // 工事名
   // 金額情報

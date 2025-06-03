@@ -5,14 +5,9 @@ const { showSuccess, showError } = snackbarStore
 
 // フォームデータの初期値
 const formData = ref<TransactionDepositFormData>({
-  departmentCode: '',
-  departmentName: '',
-  projectCode: '',
-  projectName: '',
   orderNumber: '',
   siteId: '',
   orderId: '',
-  customerCode: '',
   customerName: '',
   workName: '',
   amountExTax: '',
@@ -35,13 +30,8 @@ const formData = ref<TransactionDepositFormData>({
 
 // 必須項目の検証
 const REQUIRED_FIELDS = [
-  'departmentCode',
-  'departmentName',
-  'projectCode',
-  'projectName',
   'orderNumber',
   'orderId',
-  'customerCode',
   'customerName',
   'workName',
   'amountExTax',
@@ -62,14 +52,9 @@ const REQUIRED_FIELDS = [
 ] as const
 
 const FIELD_LABELS: Record<string, string> = {
-  departmentCode: '部門コード',
-  departmentName: '部門名',
-  projectCode: 'プロジェクトコード',
-  projectName: 'プロジェクト名',
   orderNumber: '注文書番号',
   siteId: 'サイトID',
   orderId: 'オーダーID/物件ID',
-  customerCode: '顧客コード',
   customerName: '顧客名',
   workName: '工事名',
   amountExTax: '請求金額（税別）',

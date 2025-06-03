@@ -10,7 +10,7 @@ import type { TransactionDepositFormData } from '@/components/containers/transac
 
 // defineModelを使用して双方向バインディングを実装
 const formData = defineModel<TransactionDepositFormData>({
-  default: () => ({
+  default: {
     siteId: '',
     orderId: '',
     customerName: '',
@@ -31,7 +31,7 @@ const formData = defineModel<TransactionDepositFormData>({
     paymentDate: '',
     SBRelatedWork: false,
     remarks: '',
-  }),
+  },
 })
 
 const emit = defineEmits(['submit', 'cancel'])
