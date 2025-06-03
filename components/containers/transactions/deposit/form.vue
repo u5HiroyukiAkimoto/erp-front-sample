@@ -3,6 +3,10 @@ import type { TransactionDepositFormData } from '@/components/containers/transac
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
+// 詳細ページかどうかチェックする
+const route = useRoute()
+const isEditable = route.name !== 'transactions-deposit-id-show'
+
 // フォームデータの初期値
 const formData = ref<TransactionDepositFormData>({
   departmentCode: '',
@@ -143,6 +147,7 @@ const onClickCancel = () => {
 <template>
   <UiTransactionsDepositForm
     v-model="formData"
+    :is-editable="isEditable"
     @submit="onSubmit"
     @cancel="onClickCancel"
   />
