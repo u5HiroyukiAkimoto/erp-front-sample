@@ -84,7 +84,6 @@ const TEXT_AREA_MAX_LENGTH = 512
         placeholder="例: site123"
         label="サイト名"
         tooltip="サイト名を選択または入力"
-        :required="true"
         :items="siteItems"
         class="border-b lg:border-r lg:border-t"
       />
