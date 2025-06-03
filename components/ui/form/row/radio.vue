@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface Option {
-  value: string
+  value: string | number | boolean
   label: string
 }
 
@@ -15,13 +15,18 @@ interface Props {
 const props = defineProps<Props>()
 const { tooltip = '', label, options = [], required, column = false } = props
 
-const modelValue = defineModel<string>()
+const modelValue = defineModel<string | number | boolean>()
+const rules = [
+  (value: string | number | boolean | undefined) => {
+    return required ? !!value || '必須項目です' : true
+  },
+]
 </script>
 
 <template>
-  <div class="text-sm flex items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -43,7 +48,7 @@ const modelValue = defineModel<string>()
       />
     </div>
 
-    <div class="p-2 flex-grow">
+    <div class="px-2 mt-4 col-span-2">
       <v-radio-group
         v-model="modelValue"
         :inline="!column"
@@ -52,17 +57,13 @@ const modelValue = defineModel<string>()
       >
         <v-radio
           v-for="option in options"
-          :key="option.value"
+          :key="`${option.value}`"
           :label="option.label"
           :value="option.value"
           class="mr-4"
+          :rules
         />
       </v-radio-group>
     </div>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

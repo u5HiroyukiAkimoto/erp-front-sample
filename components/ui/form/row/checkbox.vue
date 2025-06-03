@@ -11,17 +11,26 @@ interface Props {
   required?: boolean
 }
 
-const props = defineProps<Props>()
-const { tooltip = '', label, options = [], required } = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  options: () => [],
+  required: false,
+})
+const { tooltip, label, options, required } = props
 
 // 複数選択可能なので配列で管理
 const modelValue = defineModel<string[]>()
+const rules = [
+  (value: string[]) => {
+    return required ? value.length > 0 || '必須項目です' : true
+  },
+]
 </script>
 
 <template>
-  <div class="text-sm flex items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -43,7 +52,7 @@ const modelValue = defineModel<string[]>()
       />
     </div>
 
-    <div class="p-2 flex items-center flex-grow">
+    <div class="p-2 flex items-center col-span-2">
       <v-checkbox-btn
         v-for="option in options"
         :key="option.value"
@@ -52,14 +61,10 @@ const modelValue = defineModel<string[]>()
         :value="option.value"
         color="primaryDark"
         density="compact"
+        :rules
       />
 
       <slot />
     </div>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

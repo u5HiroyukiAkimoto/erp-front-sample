@@ -5,24 +5,36 @@ interface Props {
   placeholder?: string
   required?: boolean
   rows?: number
+  maxlength?: number
 }
 
-const props = defineProps<Props>()
-const {
-  tooltip = '',
-  label,
-  placeholder = '',
-  required,
-  rows = 3, // デフォルトの行数
-} = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  placeholder: '',
+  required: false,
+  rows: 3, // デフォルトの行数
+  maxlength: 100, // デフォルトの最大文字数
+})
+const { tooltip, label, placeholder, required, rows, maxlength } = props
 
 const modelValue = defineModel<string>()
+
+const rules = [
+  (value: string | undefined) => {
+    const val = value || ''
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+  (value: string | undefined) => {
+    const val = value || ''
+    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+  },
+]
 </script>
 
 <template>
-  <div class="text-sm flex items-start !border-gray">
+  <div class="text-sm items-start !border-gray grid grid-cols-6">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full col-span-2 lg:col-span-1"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -46,19 +58,15 @@ const modelValue = defineModel<string>()
 
     <v-textarea
       v-model="modelValue"
-      class="p-2 flex-grow"
+      class="px-2 mt-4 col-span-4 lg:col-span-5"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
       density="compact"
-      :placeholder="placeholder"
-      :rows="rows"
+      :rows
+      :rules
+      :placeholder
       auto-grow
     />
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>

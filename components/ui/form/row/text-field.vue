@@ -5,24 +5,49 @@ interface Props {
   placeholder?: string
   required?: boolean
   appendText?: string
+  readonly?: boolean
+  isEditable?: boolean
+  maxlength?: number
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  placeholder: '',
+  required: false,
+  appendText: '',
+  readonly: false,
+  isEditable: true,
+  maxlength: 100,
+})
 const {
-  tooltip = '',
+  tooltip,
   label,
-  placeholder = '',
+  placeholder,
   required,
-  appendText = '',
+  appendText,
+  readonly,
+  isEditable,
+  maxlength,
 } = props
 
 const modelValue = defineModel<string | number>()
+
+const rules = [
+  (value: string | number | undefined) => {
+    const val = value == null ? '' : String(value)
+    return required ? val.length > 0 || '必須項目です' : true
+  },
+  (value: string | number | undefined) => {
+    const val = value == null ? '' : String(value)
+    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+  },
+]
 </script>
 
 <template>
-  <div class="text-sm flex items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -43,24 +68,28 @@ const modelValue = defineModel<string | number>()
         class="text-xs text-red-500"
       />
     </div>
+    <template v-if="isEditable">
+      <v-text-field
+        v-model="modelValue"
+        class="px-2 mt-4 col-span-2"
+        color="primaryDark"
+        bg-color="white"
+        variant="outlined"
+        density="compact"
+        :readonly
+        :placeholder
+        :rules
+      >
+        <template v-if="appendText" #append>
+          <span class="text-gray-500">{{ appendText }}</span>
+        </template>
+      </v-text-field>
+    </template>
 
-    <v-text-field
-      v-model="modelValue"
-      class="p-2"
-      color="primaryDark"
-      bg-color="white"
-      variant="outlined"
-      density="compact"
-      :placeholder="placeholder"
-    >
-      <template v-if="appendText" #append>
-        <span class="text-gray-500">{{ appendText }}</span>
-      </template>
-    </v-text-field>
+    <template v-else>
+      <span class="p-2 text-gray-700">
+        {{ modelValue }}
+      </span>
+    </template>
   </div>
 </template>
-<style scoped>
-:deep(.v-input__details) {
-  display: none; /* エラーメッセージ非表示 */
-}
-</style>
