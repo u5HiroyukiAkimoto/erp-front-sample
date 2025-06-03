@@ -1,10 +1,15 @@
 <script setup lang="ts">
+type Items = {
+  value: string
+  title: string
+}
+
 interface Props {
   label: string
   tooltip?: string
   placeholder?: string
   required?: boolean
-  items: string[]
+  items: Items[]
   readonly?: boolean
   isEditable?: boolean
   maxlength?: number
@@ -44,9 +49,9 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm flex items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -76,7 +81,7 @@ const rules = [
         bg-color="white"
         variant="outlined"
         density="compact"
-        class="px-2"
+        class="px-2 col-span-2"
         hide-details
         :rules
       />

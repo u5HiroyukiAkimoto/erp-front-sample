@@ -26,9 +26,9 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm flex items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -49,22 +49,15 @@ const rules = [
         class="text-xs text-red-500"
       />
     </div>
-    <template v-if="isEditable">
-      <v-date-input
-        v-model="modelValue"
-        class="px-2 mt-4"
-        color="primaryDark"
-        bg-color="white"
-        variant="outlined"
-        density="compact"
-        :placeholder="placeholder"
-        :rules
-      />
-    </template>
-    <template v-else>
-      <div class="px-2 text-gray-700">
-        {{ modelValue ? String(modelValue) : '未設定' }}
-      </div>
-    </template>
+    <v-date-input
+      v-model="modelValue"
+      class="px-2 mt-4 col-span-2"
+      color="primaryDark"
+      bg-color="white"
+      variant="outlined"
+      density="compact"
+      :placeholder="placeholder"
+      :rules
+    />
   </div>
 </template>

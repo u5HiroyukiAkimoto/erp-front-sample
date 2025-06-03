@@ -1,16 +1,9 @@
 export type TransactionDepositFormData = {
-  // 部門情報
-  departmentCode: string // 部門コード
-  departmentName: string // 部門名
-  // プロジェクト情報
-  projectCode: string // プロジェクトコード
-  projectName: string // プロジェクト名
   // 注文情報
   orderNumber: string // 注文番号
   siteId: string // サイトID
   orderId: string // 注文ID
   // 顧客情報
-  customerCode: string // 顧客コード
   customerName: string // 顧客名
   workName: string // 工事名
   // 金額情報
@@ -28,8 +21,8 @@ export type TransactionDepositFormData = {
   subjectName: '未成工事受入金' | '完成工事高' // 請求科目
   paymentMethod: string[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
-  paymentDate: string // 支払日（オプション）
-  siteData: number | null // 支払サイト（オプション）
+  inspectionDate: string // 研修日（オプション）
+  siteData: number // 支払サイト（オプション）
   SBRelatedWork: boolean // SB関連工事かどうか
   // その他
   remarks: string
