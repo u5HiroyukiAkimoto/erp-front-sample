@@ -256,7 +256,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <div class="lg:col-span-2 flex justify-center gap-10 my-10">
         <v-btn color="primaryDark" type="submit">登録</v-btn>
-        <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
+        <v-btn color="grayLight" @click="emit('cancel')">キャンセル</v-btn>
       </div>
     </div>
   </form>
