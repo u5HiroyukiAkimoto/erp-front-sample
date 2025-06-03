@@ -50,6 +50,7 @@ const rules = [
       />
     </div>
     <v-date-input
+      v-if="isEditable"
       v-model="modelValue"
       class="px-2 mt-4 col-span-2"
       color="primaryDark"
@@ -59,5 +60,9 @@ const rules = [
       :placeholder="placeholder"
       :rules
     />
+
+    <div v-else class="px-2 col-span-2">
+      <span>{{ modelValue ? String(modelValue) : '未設定' }}</span>
+    </div>
   </div>
 </template>

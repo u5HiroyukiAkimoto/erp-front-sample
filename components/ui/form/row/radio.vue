@@ -55,7 +55,7 @@ const rules = [
       />
     </div>
 
-    <div v-if="isEditable" class="px-2 mt-4">
+    <div v-if="isEditable" class="px-2 mt-4 col-span-2">
       <v-radio-group
         v-model="modelValue"
         :inline="!column"
