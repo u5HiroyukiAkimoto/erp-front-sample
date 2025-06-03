@@ -4,7 +4,7 @@ const onClickTransactionRegisterDepositNewCreate = () => {
   navigateTo({ path: '/transactions/deposit/new' })
 }
 const onClickTransactionRegisterPaymentNewCreate = () => {
-  // 出勤情報登録ページへ遷移
+  // 出金情報登録ページへ遷移
   navigateTo({ path: '/transactions/payment/new' })
 }
 const onClickTransactionRegisterBulkCSVCreate = () => {
