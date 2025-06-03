@@ -7,7 +7,7 @@ definePageMeta({
       to: '/transactions',
     },
     {
-      title: '入金の新規登録',
+      title: '入金の詳細',
       to: '',
     },
   ],
