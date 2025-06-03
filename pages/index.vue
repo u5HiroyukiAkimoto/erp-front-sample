@@ -2,11 +2,14 @@
 definePageMeta({
   breadcrumbs: [
     {
-      title: 'ホーム',
+      title: 'ダッシュボード',
       to: '/',
     },
   ],
 })
+
+const fileData = ref<File[]>([])
+const errorMessage = ref('')
 </script>
 
 <template>
@@ -34,6 +37,13 @@ definePageMeta({
           内容が入ります内容が入ります内容が入ります内容が入ります内容が入ります
         </div>
       </UiCardInfo>
+    </div>
+
+    <div class="mb-10">
+      <UiFormCsvUpload
+        v-model:file-data="fileData"
+        v-model:error-message="errorMessage"
+      />
     </div>
   </div>
 </template>

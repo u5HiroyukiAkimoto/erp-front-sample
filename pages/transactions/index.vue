@@ -1,4 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+definePageMeta({
+  pageIcon: 'mdi-currency-jpy',
+  breadcrumbs: [
+    {
+      title: '入出金管理',
+      to: '/transactions',
+    },
+  ],
+})
+</script>
 
 <template>
   <div class="flex items-center mb-4">
