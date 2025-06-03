@@ -6,11 +6,6 @@ const errorMessage = defineModel<string>('errorMessage', {
   default: '',
 })
 
-const internalFileData = computed({
-  get: () => fileData.value,
-  set: (val) => (fileData.value = val),
-})
-
 // validation
 const handleFileChange = (files: File[]) => {
   const file = files[0]
@@ -33,7 +28,7 @@ const handleFileChange = (files: File[]) => {
       <p>CSVファイルを選択してアップロードしてください</p>
     </template>
     <v-file-upload
-      v-model="internalFileData"
+      v-model="fileData"
       density="compact"
       clearable
       accept=".csv"
