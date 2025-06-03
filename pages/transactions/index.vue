@@ -19,5 +19,7 @@ definePageMeta({
   <div class="mb-10">
     <ContainersTransactionsTable />
   </div>
-  <ContainersTransactionsCsvDownload />
+  <div class="px-10">
+    <ContainersTransactionsCsvDownload />
+  </div>
 </template>
