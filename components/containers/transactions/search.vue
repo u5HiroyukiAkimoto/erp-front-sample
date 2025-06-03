@@ -9,12 +9,12 @@ const workName = ref('')
 const amountMin = ref('')
 const amountMax = ref('')
 const dueDate = ref('')
-const invoiceType = ref('着手金') // デフォルト値を設定
+const invoiceType = ref('') // デフォルト値を設定
 const remarks = ref('')
 
 // 部門のオプション例
 const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
-const invoiceTypeOptions = ['着手金', '中間金', '完了金', 'その他']
+const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その他']
 
 // 検索実行関数
 const executeSearch = () => {
@@ -44,7 +44,7 @@ const resetForm = () => {
   amountMin.value = ''
   amountMax.value = ''
   dueDate.value = ''
-  invoiceType.value = '着手金'
+  invoiceType.value = ''
   remarks.value = ''
 }
 
