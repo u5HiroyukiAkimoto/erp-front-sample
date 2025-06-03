@@ -1,78 +1,63 @@
 <script setup lang="ts">
-const fileInputRef = ref<HTMLInputElement | null>(null)
-const errorMessage = ref('')
-const fileData = ref<File | null>(null)
-
-const triggerFileSelect = () => {
-  fileInputRef.value?.click()
-}
-const resetFileValue = () => {
-  fileData.value = null
-  errorMessage.value = ''
-}
+const fileData = defineModel<File[]>('fileData', {
+  default: () => [],
+})
+const errorMessage = defineModel<string>('errorMessage', {
+  default: '',
+})
 
 // validation
-const handleFileChange = (files: File | File[]) => {
-  const file = Array.isArray(files) ? files[0] : files
+const handleFileChange = (files: File[]) => {
+  const file = files[0]
   if (!file) {
+    fileData.value = []
     errorMessage.value = ''
     return
   }
 
   if (!file.name.endsWith('.csv')) {
-    errorMessage.value = 'CSVファイルを選択してください。'
+    errorMessage.value = 'SVファイルを選択してください。'
   } else {
     errorMessage.value = ''
   }
 }
 </script>
 <template>
-  <div>
-    <div class="flex border rounded-md overflow-hidden">
-      <v-file-input
-        ref="fileInputRef"
-        v-model="fileData"
-        accept=".csv"
-        tile
-        class="overflow-hidden bg-white"
-        center-affix
-        variant="plain"
-        prepend-icon=""
-        :clearable="false"
-        hide-details="auto"
-        @update:model-value="handleFileChange"
-      />
-      <div class="flex items-stretch border-l">
-        <v-btn
-          tile
-          flat
-          class="h-auto bg-primaryLight"
-          :disabled="!fileData"
-          @click="resetFileValue"
-          >取消</v-btn
-        >
-      </div>
-      <div class="flex items-stretch border-l">
-        <v-btn
-          tile
-          flat
-          class="h-auto bg-primaryLight"
-          @click="triggerFileSelect"
-          >参照</v-btn
-        >
-      </div>
-    </div>
+  <UiCardInfo bg-color="gray-light" icon="mdi-upload">
+    <template #header>
+      <p>CSVファイルを選択してアップロードしてください</p>
+    </template>
+    <v-file-upload
+      v-model="fileData"
+      density="compact"
+      clearable
+      accept=".csv"
+      title="ドラックアンドドロップまたはファイルを選択"
+      icon="mdi-upload"
+      @update:model-value="handleFileChange"
+    >
+      <template #item="{ props: itemProps }">
+        <v-file-upload-item v-bind="itemProps" lines="one" nav>
+          <template #clear="{ props: clearProps }">
+            <v-btn color="danger" v-bind="clearProps" />
+          </template>
+        </v-file-upload-item>
+      </template>
+    </v-file-upload>
     <p v-if="errorMessage" class="text-red-500 text-sm mt-2">
       {{ errorMessage }}
     </p>
-  </div>
+    <div class="w-full flex flex-wrap justify-center mt-3">
+      <v-btn
+        color="primaryDark"
+        text="アップロード"
+        size="large"
+        :disabled="!fileData.length || errorMessage.length > 1"
+      >
+        <template #prepend>
+          <v-icon icon="mdi-upload" />
+        </template>
+      </v-btn>
+    </div>
+  </UiCardInfo>
 </template>
-
-<style scoped>
-:deep(.v-field__input) {
-  @apply py-4 px-3;
-}
-:deep(.v-btn--disabled .v-btn__overlay) {
-  @apply bg-white;
-}
-</style>
