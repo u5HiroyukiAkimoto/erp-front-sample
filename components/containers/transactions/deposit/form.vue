@@ -132,6 +132,15 @@ const onClickCancel = () => {
   // キャンセル時の処理
   navigateTo('/transactions')
 }
+const route = useRoute()
+const onClickToEditPage = () => {
+  // 編集ページへ遷移
+  navigateTo(`/transactions/deposit/${route.params.id}/edit`)
+}
+const onClickDelete = () => {
+  // 削除処理の実装
+  showError('削除機能はまだ実装されていません')
+}
 </script>
 
 <template>
@@ -140,5 +149,7 @@ const onClickCancel = () => {
     :is-editable="isEditable"
     @submit="onSubmit"
     @cancel="onClickCancel"
+    @to-edit-page="onClickToEditPage"
+    @delete="onClickDelete"
   />
 </template>

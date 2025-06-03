@@ -16,6 +16,9 @@ definePageMeta({
 const onClickToList = () => {
   navigateTo('/transactions')
 }
+// 詳細ページかどうかチェックする
+const route = useRoute()
+const isEditable = route.name !== 'transactions-deposit-id-show'
 </script>
 
 <template>
@@ -33,7 +36,7 @@ const onClickToList = () => {
         </span>
       </v-card-title>
 
-      <ContainersTransactionsDepositForm />
+      <ContainersTransactionsDepositForm :is-editable />
     </v-card-item>
   </v-card>
 

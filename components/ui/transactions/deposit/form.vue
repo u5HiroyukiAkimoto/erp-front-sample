@@ -42,15 +42,10 @@ const formData = defineModel<TransactionDepositFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel', 'delete'])
+const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
-const router = useRouter()
-const route = useRoute()
 const onClickToEditPage = () => {
-  router.push({
-    name: 'transactions-deposit-id-edit',
-    params: { id: route.params.id },
-  })
+  emit('toEditPage')
 }
 
 // フォーム送信
