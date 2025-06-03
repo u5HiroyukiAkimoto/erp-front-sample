@@ -28,9 +28,9 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm flex items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -52,7 +52,7 @@ const rules = [
       />
     </div>
 
-    <div class="p-2 flex items-center flex-grow">
+    <div class="p-2 flex items-center col-span-2">
       <v-checkbox-btn
         v-for="option in options"
         :key="option.value"

@@ -32,9 +32,9 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm flex items-start !border-gray">
+  <div class="text-sm items-start !border-gray grid grid-cols-6">
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 w-56 h-full"
+      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
@@ -58,7 +58,7 @@ const rules = [
 
     <v-textarea
       v-model="modelValue"
-      class="px-2 mt-4"
+      class="px-2 mt-4 col-span-5"
       color="primaryDark"
       bg-color="white"
       variant="outlined"

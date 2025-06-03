@@ -58,7 +58,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 
 <template>
   <form @submit.prevent="handleSubmit">
-    <div class="grid grid-cols-1 md:grid-cols-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 p-4">
       <UiFormRowTextField
         v-model="formData.orderNumber"
         :required="true"
