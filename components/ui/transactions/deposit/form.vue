@@ -81,9 +81,9 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowAutocomplete
         v-model="formData.siteId"
         :is-editable
-        label="サイトID"
-        tooltip="サイトIDを入力"
         placeholder="例: site123"
+        label="サイト名"
+        tooltip="サイト名を選択または入力"
         :required="true"
         :items="siteItems"
         class="border-b lg:border-r lg:border-t"
@@ -92,8 +92,8 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowAutocomplete
         v-model="formData.orderId"
         :required="true"
-        label="オーダーID/物件ID"
-        tooltip="オーダーIDまたは物件IDを入力"
+        label="オーダー名"
+        tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
         :items="orderItems"
         class="border-b lg:border-r lg:border-l"
