@@ -249,14 +249,14 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowTextarea
         v-model="formData.remarks"
-        class="col-span-2 border-b lg:border-r lg:border-l"
+        class="lg:col-span-2 border-b lg:border-r lg:border-l"
         label="備考"
         placeholder="例: 特記事項など"
         :rows="4"
         :maxlength="TEXT_AREA_MAX_LENGTH"
       />
 
-      <div class="flex justify-center gap-10 my-10">
+      <div class="lg:col-span-2 flex justify-center gap-10 my-10">
         <v-btn color="primaryDark" type="submit">登録</v-btn>
         <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
       </div>
