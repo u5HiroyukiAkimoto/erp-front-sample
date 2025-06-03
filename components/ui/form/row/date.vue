@@ -4,10 +4,16 @@ interface Props {
   tooltip?: string
   placeholder?: string
   required?: boolean
+  isEditable: boolean
 }
 
-const props = defineProps<Props>()
-const { tooltip = '', label, placeholder = 'YYYY/MM/DD', required } = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  placeholder: 'YYYY/MM/DD',
+  required: false,
+  isEditable: true,
+})
+const { label, tooltip, placeholder, required, isEditable } = props
 
 // 文字列またはDateオブジェクトを受け付けるように変更
 const modelValue = defineModel<string | Date>()
@@ -43,15 +49,22 @@ const rules = [
         class="text-xs text-red-500"
       />
     </div>
-    <v-date-input
-      v-model="modelValue"
-      class="px-2 mt-4"
-      color="primaryDark"
-      bg-color="white"
-      variant="outlined"
-      density="compact"
-      :placeholder="placeholder"
-      :rules
-    />
+    <template v-if="isEditable">
+      <v-date-input
+        v-model="modelValue"
+        class="px-2 mt-4"
+        color="primaryDark"
+        bg-color="white"
+        variant="outlined"
+        density="compact"
+        :placeholder="placeholder"
+        :rules
+      />
+    </template>
+    <template v-else>
+      <div class="px-2 text-gray-700">
+        {{ modelValue ? String(modelValue) : '未設定' }}
+      </div>
+    </template>
   </div>
 </template>
