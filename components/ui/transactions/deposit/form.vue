@@ -72,7 +72,6 @@ const TEXT_AREA_MAX_LENGTH = 512
         v-model="formData.siteId"
         label="サイト名"
         tooltip="サイト名を選択または入力"
-        :required="true"
         :items="siteItems"
         class="border-b lg:border-r lg:border-t"
       />
