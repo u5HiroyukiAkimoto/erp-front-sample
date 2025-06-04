@@ -207,9 +207,8 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="isEditable && isHandNoteSelected"
+        :required="isEditable"
         :is-editable
-        :disabled="!isHandNoteSelected"
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023/11/30"
@@ -249,6 +248,7 @@ const isHandNoteSelected = computed(() =>
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
         :required="isEditable"
+        :disabled="!isDenSaisSelected && !isHandNoteSelected"
         :is-editable
         label="比率"
         tooltip="比率を入力"
@@ -260,8 +260,8 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowNumberField
         v-model="formData.siteData"
-        :required="isEditable && isDenSaisSelected"
-        :disabled="!isDenSaisSelected"
+        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
+        :disabled="!isDenSaisSelected && !isHandNoteSelected"
         :is-editable
         label="サイト日"
         tooltip="サイト日を入力"

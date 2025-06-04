@@ -40,11 +40,9 @@ const formData = ref<TransactionDepositFormData>({
 watch(
   () => formData.value.paymentMethod,
   (newVal) => {
-    if (!newVal.includes('手形')) {
-      formData.value.paymentDueDate = ''
-    }
-    if (!newVal.includes('でんさい')) {
+    if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
       formData.value.siteData = 0
+      formData.value.paymentRatio = 0
     }
   }
 )
@@ -95,6 +93,7 @@ const FIELD_LABELS: Record<string, string> = {
   SBRelatedWork: 'SB関連工事',
 }
 
+// paymentMethodで’でんさい’や’手形’が選択されている場合はsiteDataとpaymentRatioを必須にする
 const validateForm = () => {
   const errors: string[] = []
   for (const field of REQUIRED_FIELDS) {
