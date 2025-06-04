@@ -37,6 +37,18 @@ const formData = ref<TransactionDepositFormData>({
   remarks: '特記事項など',
 })
 
+watch(
+  () => formData.value.paymentMethod,
+  (newVal) => {
+    if (!newVal.includes('手形')) {
+      formData.value.paymentDueDate = ''
+    }
+    if (!newVal.includes('でんさい')) {
+      formData.value.siteData = 0
+    }
+  }
+)
+
 // 必須項目の検証
 const REQUIRED_FIELDS = [
   'orderNumber',

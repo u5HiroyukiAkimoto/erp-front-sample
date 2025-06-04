@@ -13,17 +13,19 @@ type Props = {
   isEditable?: boolean // 編集可能かどうか
 }
 
-const { required } = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   required: false,
   column: false,
   isEditable: true,
 })
 
+const { options, required } = toRefs(props)
+
 const modelValue = defineModel<string | number | boolean>()
 const rules = [
   (value: string | number | boolean | undefined) => {
-    return required ? !!value || '必須項目です' : true
+    return required.value ? !!value || '必須項目です' : true
   },
 ]
 </script>

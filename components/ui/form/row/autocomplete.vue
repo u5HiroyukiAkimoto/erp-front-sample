@@ -15,7 +15,7 @@ type Props = {
   maxlength?: number
 }
 
-const { required, maxlength } = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
   required: false,
@@ -24,16 +24,20 @@ const { required, maxlength } = withDefaults(defineProps<Props>(), {
   maxlength: 100,
 })
 
+const { required, maxlength } = toRefs(props)
+
 const modelValue = defineModel<string>()
 
 const rules = [
   (value: string | undefined) => {
     const val = value || ''
-    return required ? val.length > 0 || '必須項目です' : true
+    return required.value ? val.length > 0 || '必須項目です' : true
   },
   (value: string | undefined) => {
     const val = value || ''
-    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+    return (
+      val.length <= maxlength.value || `最大文字数は${maxlength.value}文字です`
+    )
   },
 ]
 </script>

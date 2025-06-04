@@ -205,10 +205,9 @@ const isHandNoteSelected = computed(() =>
         class="border-b lg:border-r"
       />
 
-      isHandNoteSelected: {{ isHandNoteSelected }}
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="isEditable"
+        :required="isEditable && isHandNoteSelected"
         :is-editable
         :disabled="!isHandNoteSelected"
         label="入金予定日"
@@ -261,7 +260,7 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowNumberField
         v-model="formData.siteData"
-        :required="isEditable"
+        :required="isEditable && isDenSaisSelected"
         :disabled="!isDenSaisSelected"
         :is-editable
         label="サイト日"

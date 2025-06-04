@@ -12,18 +12,20 @@ type Props = {
   isEditable: boolean // 編集可能かどうか
 }
 
-const { required } = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   options: () => [],
   required: false,
   isEditable: true,
 })
 
+const { required } = toRefs(props)
+
 // 複数選択可能なので配列で管理
 const modelValue = defineModel<string[]>()
 const rules = [
   (value: string[]) => {
-    return required ? value.length > 0 || '必須項目です' : true
+    return required.value ? value.length > 0 || '必須項目です' : true
   },
 ]
 </script>
