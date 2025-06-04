@@ -62,6 +62,7 @@ const tab = ref(0)
           background-color="white"
           class="rounded-lg shadow-sm"
         >
+          <v-tab>入出金情報</v-tab>
           <v-tab>入金情報</v-tab>
           <v-tab>支払情報</v-tab>
         </v-tabs>
