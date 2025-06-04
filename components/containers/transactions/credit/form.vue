@@ -166,7 +166,7 @@ const onClickCancel = () => {
 const route = useRoute()
 const onClickToEditPage = () => {
   // 編集ページへ遷移
-  navigateTo(`/transactions/Credit/${route.params.id}/edit`)
+  navigateTo(`/transactions/credit/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
   // 削除処理の実装

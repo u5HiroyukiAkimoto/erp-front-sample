@@ -10,7 +10,7 @@ definePageMeta({
 })
 
 const onClickCreditPage = () => {
-  navigateTo('/transactions/Credit/new')
+  navigateTo('/transactions/credit/new')
 }
 
 const onClickSalesPage = () => {
