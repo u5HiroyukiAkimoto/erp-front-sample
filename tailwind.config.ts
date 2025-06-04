@@ -1,5 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  safelist: [
+    { pattern: /^border-/ },
+    { pattern: /^bg-/ },
+    { pattern: /^text-/ },
+  ],
   theme: {
     extend: {
       colors: {
@@ -9,6 +14,7 @@ module.exports = {
           dark: '#0360C3',
         },
         gray: {
+          light: '#F2F2F2',
           DEFAULT: '#707070',
         },
         danger: {

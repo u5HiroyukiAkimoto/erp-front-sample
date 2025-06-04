@@ -1,0 +1,44 @@
+const ja = {
+  input: {
+    prependAction: '前に追加',
+    appendAction: '後に追加',
+    clear: 'クリア',
+  },
+  datePicker: {
+    title: '日付選択',
+    header: '日付選択',
+    prevMonthAriaLabel: '前月',
+    nextMonthAriaLabel: '翌月',
+    prevYearAriaLabel: '前年',
+    nextYearAriaLabel: '翌年',
+  },
+  confirmEdit: {
+    cancel: 'キャンセル',
+    ok: '確定',
+  },
+  open: '開く',
+  close: '閉じる',
+  dataFooter: {
+    itemsPerPageText: 'ページあたりの件数:',
+    itemsPerPageAll: 'すべて',
+    nextPage: '次のページ',
+    prevPage: '前のページ',
+    firstPage: '最初のページ',
+    lastPage: '最後のページ',
+    pageText: '{0}-{1} 件目 / 全 {2} 件',
+    noResultsText: '該当するデータがありません',
+    next: '次',
+    prev: '前',
+  },
+  pagination: {
+    ariaLabel: {
+      root: 'ページネーションナビゲーション',
+      previous: '前のページ',
+      next: '次のページ',
+      first: '最初のページ',
+      last: '最後のページ',
+    },
+  },
+}
+
+export default ja

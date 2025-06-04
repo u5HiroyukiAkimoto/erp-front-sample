@@ -1,4 +1,14 @@
 <script setup lang="ts">
+definePageMeta({
+  pageIcon: 'mdi-currency-jpy',
+  breadcrumbs: [
+    {
+      title: '入出金管理',
+      to: '/transactions',
+    },
+  ],
+})
+
 const onClickDepositPage = () => {
   navigateTo('/transactions/deposit/new')
 }
