@@ -9,9 +9,10 @@ type Props = {
   precision?: number
   maxlength?: number
   appendText?: string
+  disabled?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { required, maxlength } = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
   required: false,
@@ -20,17 +21,8 @@ const props = withDefaults(defineProps<Props>(), {
   precision: 0,
   maxlength: 100,
   appendText: '',
+  disabled: false,
 })
-const {
-  tooltip,
-  label,
-  placeholder,
-  required,
-  precision,
-  isEditable,
-  maxlength,
-  appendText,
-} = props
 
 const modelValue = defineModel<number | null>()
 
@@ -79,6 +71,7 @@ const rules = [
         density="compact"
         variant="outlined"
         control-variant="hidden"
+        :disabled
         :placeholder
         :precision
         :rules

@@ -15,7 +15,7 @@ type Props = {
   maxlength?: number
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { required, maxlength } = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
   required: false,
@@ -23,16 +23,6 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
   maxlength: 100,
 })
-const {
-  tooltip,
-  label,
-  placeholder,
-  required,
-  items,
-  readonly,
-  isEditable,
-  maxlength,
-} = props
 
 const modelValue = defineModel<string>()
 

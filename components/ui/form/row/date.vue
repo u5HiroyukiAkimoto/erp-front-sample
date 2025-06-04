@@ -5,15 +5,16 @@ type Props = {
   placeholder?: string
   required?: boolean
   isEditable: boolean
+  disabled?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { required } = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: 'YYYY/MM/DD',
   required: false,
   isEditable: true,
+  disabled: false,
 })
-const { label, tooltip, placeholder, required, isEditable } = props
 
 // 文字列またはDateオブジェクトを受け付けるように変更
 const modelValue = defineModel<string | Date>()
@@ -49,6 +50,7 @@ const rules = [
         class="text-xs text-red-500"
       />
     </div>
+    disabled: {{ disabled }}
     <v-date-input
       v-if="isEditable"
       v-model="modelValue"
@@ -57,8 +59,9 @@ const rules = [
       bg-color="white"
       variant="outlined"
       density="compact"
-      :placeholder="placeholder"
       :rules
+      :disabled
+      :placeholder
     />
 
     <div v-else class="px-2 col-span-2">

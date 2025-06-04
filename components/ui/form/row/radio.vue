@@ -13,13 +13,12 @@ type Props = {
   isEditable?: boolean // 編集可能かどうか
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { required } = withDefaults(defineProps<Props>(), {
   tooltip: '',
   required: false,
   column: false,
   isEditable: true,
 })
-const { label, tooltip, options, required, column, isEditable } = props
 
 const modelValue = defineModel<string | number | boolean>()
 const rules = [

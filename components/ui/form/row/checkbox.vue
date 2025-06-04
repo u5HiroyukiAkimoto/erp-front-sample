@@ -12,13 +12,12 @@ type Props = {
   isEditable: boolean // 編集可能かどうか
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { required } = withDefaults(defineProps<Props>(), {
   tooltip: '',
   options: () => [],
   required: false,
   isEditable: true,
 })
-const { tooltip, label, options, required } = props
 
 // 複数選択可能なので配列で管理
 const modelValue = defineModel<string[]>()

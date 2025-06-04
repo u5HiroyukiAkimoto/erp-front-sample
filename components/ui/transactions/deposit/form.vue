@@ -66,6 +66,15 @@ const orderItems = [
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const WORK_NAME_MAX_LENGTH = 100
 const TEXT_AREA_MAX_LENGTH = 512
+
+// でんさいが選択されているか
+const isDenSaisSelected = computed(() =>
+  formData.value.paymentMethod.includes('でんさい')
+)
+// 手形が選択されているか
+const isHandNoteSelected = computed(() =>
+  formData.value.paymentMethod.includes('手形')
+)
 </script>
 
 <template>
@@ -196,10 +205,12 @@ const TEXT_AREA_MAX_LENGTH = 512
         class="border-b lg:border-r"
       />
 
+      isHandNoteSelected: {{ isHandNoteSelected }}
       <UiFormRowDate
         v-model="formData.paymentDueDate"
         :required="isEditable"
         :is-editable
+        :disabled="!isHandNoteSelected"
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023/11/30"
@@ -251,6 +262,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowNumberField
         v-model="formData.siteData"
         :required="isEditable"
+        :disabled="!isDenSaisSelected"
         :is-editable
         label="サイト日"
         tooltip="サイト日を入力"

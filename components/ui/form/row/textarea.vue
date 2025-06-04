@@ -9,7 +9,7 @@ type Props = {
   isEditable?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { required, maxlength } = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
   required: false,
@@ -17,8 +17,6 @@ const props = withDefaults(defineProps<Props>(), {
   maxlength: 100, // デフォルトの最大文字数
   isEditable: true,
 })
-const { tooltip, label, placeholder, required, rows, maxlength, isEditable } =
-  props
 
 const modelValue = defineModel<string>()
 
