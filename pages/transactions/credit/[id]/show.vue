@@ -7,7 +7,7 @@ definePageMeta({
       to: '/transactions',
     },
     {
-      title: '入金の編集',
+      title: '入金の詳細',
       to: '',
     },
   ],
@@ -25,15 +25,9 @@ const onClickToList = () => {
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
           登録データ詳細
         </span>
-        <span class="text-red-500 mr-1 text-sm">
-          <font-awesome-icon
-            :icon="['fas', 'asterisk']"
-            class="text-xs mr-1"
-          />は必須項目です
-        </span>
       </v-card-title>
 
-      <ContainersTransactionsDepositForm :is-editable="true" />
+      <ContainersTransactionsCreditForm :is-editable="false" />
     </v-card-item>
   </v-card>
 

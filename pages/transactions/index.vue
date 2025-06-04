@@ -9,8 +9,8 @@ definePageMeta({
   ],
 })
 
-const onClickDepositPage = () => {
-  navigateTo('/transactions/deposit/new')
+const onClickCreditPage = () => {
+  navigateTo('/transactions/Credit/new')
 }
 
 const onClickSalesPage = () => {
@@ -27,7 +27,7 @@ const onClickSalesPage = () => {
   <!-- 入出金情報の登録ボタン -->
   <div class="mb-4">
     <div class="flex justify-end gap-2">
-      <v-btn color="primaryDark" @click="onClickDepositPage">
+      <v-btn color="primaryDark" @click="onClickCreditPage">
         入金新規登録
         <v-icon class="ml-2">mdi-plus</v-icon>
       </v-btn>

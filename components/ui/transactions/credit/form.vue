@@ -6,7 +6,7 @@ import {
   PAYMENT_METHOD_OPTIONS,
   SB_RELATED_WORK_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
+import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = props
 // defineModelを使用して双方向バインディングを実装
-const formData = defineModel<TransactionDepositFormData>({
+const formData = defineModel<TransactionCreditFormData>({
   default: {
     siteId: '',
     orderId: '',

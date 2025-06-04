@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
+import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<Props>(), {
 const { isEditable } = props
 
 // フォームデータの初期値
-const formData = ref<TransactionDepositFormData>({
+const formData = ref<TransactionCreditFormData>({
   orderNumber: '123231',
   siteId: 'site456',
   orderId: 'order123',
@@ -166,7 +166,7 @@ const onClickCancel = () => {
 const route = useRoute()
 const onClickToEditPage = () => {
   // 編集ページへ遷移
-  navigateTo(`/transactions/deposit/${route.params.id}/edit`)
+  navigateTo(`/transactions/Credit/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
   // 削除処理の実装
@@ -175,7 +175,7 @@ const onClickDelete = () => {
 </script>
 
 <template>
-  <UiTransactionsDepositForm
+  <UiTransactionsCreditForm
     v-model="formData"
     :is-editable="isEditable"
     @submit="onSubmit"

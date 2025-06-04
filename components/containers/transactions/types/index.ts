@@ -1,4 +1,4 @@
-export type TransactionDepositFormData = {
+export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   siteId: string // サイトID
