@@ -93,10 +93,14 @@ const FIELD_LABELS: Record<string, string> = {
   SBRelatedWork: 'SB関連工事',
 }
 
-// paymentMethodで’でんさい’や’手形’が選択されている場合はsiteDataとpaymentRatioを必須にする
+// FIXME: コードが長くなりすぎているので、バリデーションロジックを別のファイルに分割することを検討
 const validateForm = () => {
   const errors: string[] = []
   for (const field of REQUIRED_FIELDS) {
+    // 'siteData' と 'paymentRatio' は条件付き必須項目のため、ここではチェックしない
+    if (field === 'siteData' || field === 'paymentRatio') {
+      continue
+    }
     const value = formData.value[field]
     if (
       value === '' ||
@@ -104,6 +108,22 @@ const validateForm = () => {
       (Array.isArray(value) && value.length === 0)
     ) {
       errors.push(FIELD_LABELS[field] || field)
+    }
+  }
+
+  // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
+  if (
+    formData.value.paymentMethod.includes('でんさい') ||
+    formData.value.paymentMethod.includes('手形')
+  ) {
+    if (formData.value.siteData === null || formData.value.siteData === 0) {
+      errors.push(FIELD_LABELS.siteData || 'siteData')
+    }
+    if (
+      formData.value.paymentRatio === null ||
+      formData.value.paymentRatio === 0
+    ) {
+      errors.push(FIELD_LABELS.paymentRatio || 'paymentRatio')
     }
   }
   return errors
