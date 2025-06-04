@@ -294,7 +294,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         :class="isEditable ? 'justify-center' : 'justify-between'"
       >
         <template v-if="isEditable">
-          <v-btn color="secondary" @click="emit('cancel')">キャンセル</v-btn>
+          <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
           <v-btn color="primaryDark" type="submit">登録</v-btn>
         </template>
         <template v-else>
