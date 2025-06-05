@@ -2,7 +2,7 @@
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
 type Props = {
-  openData: TransactionDebitFormData
+  openData: TransactionDebitFormData | null
 }
 
 const props = defineProps<Props>()
@@ -18,7 +18,12 @@ const isOpen = defineModel<boolean>('isOpen')
       @update:model-value="isOpen = $event"
     >
       <template #default>
-        <UiTransactionsDebitForm v-model="openData" :is-editable="false" />
+        <template v-if="openData">
+          <UiTransactionsDebitForm v-model="openData" :is-editable="false" />
+        </template>
+        <template v-else>
+          <p>データがありません。</p>
+        </template>
       </template>
     </v-dialog>
   </div>

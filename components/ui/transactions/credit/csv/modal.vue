@@ -2,7 +2,7 @@
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 type Props = {
-  openData: TransactionCreditFormData
+  openData: TransactionCreditFormData | null
 }
 
 const props = defineProps<Props>()
@@ -18,7 +18,12 @@ const isOpen = defineModel<boolean>('isOpen')
       @update:model-value="isOpen = $event"
     >
       <template #default>
-        <UiTransactionsCreditForm v-model="openData" :is-editable="false" />
+        <template v-if="openData">
+          <UiTransactionsCreditForm v-model="openData" :is-editable="false" />
+        </template>
+        <template v-else>
+          <p>データがありません。</p>
+        </template>
       </template>
     </v-dialog>
   </div>

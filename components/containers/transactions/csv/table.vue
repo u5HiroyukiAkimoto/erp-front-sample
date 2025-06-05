@@ -14,7 +14,7 @@ const isModalOpen = ref(false)
 
 const isCredit = ref(true)
 const creditData = ref<TransactionCreditFormData | null>(null)
-const debitData = ref<TransactionDebitFormData>()
+const debitData = ref<TransactionDebitFormData | null>(null)
 const onClickRow = (item: UiTransactionsTableItem) => {
   console.log(item)
   isModalOpen.value = true
@@ -30,7 +30,7 @@ const onClickRow = (item: UiTransactionsTableItem) => {
     />
   </template>
   <template v-else>
-    <UiTransactionsCsvDebitModal
+    <UiTransactionsDebitCsvModal
       v-model:is-open="isModalOpen"
       :open-data="debitData"
     />
