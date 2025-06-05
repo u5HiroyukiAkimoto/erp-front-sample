@@ -18,12 +18,19 @@ const isOpen = defineModel<boolean>('isOpen')
       @update:model-value="isOpen = $event"
     >
       <template #default>
-        <template v-if="openData">
-          <UiTransactionsCreditForm v-model="openData" :is-editable="false" />
-        </template>
-        <template v-else>
-          <p>データがありません。</p>
-        </template>
+        <v-card title="取引のCSVデータ詳細">
+          <div class="p-4">
+            <template v-if="openData">
+              <UiTransactionsCreditForm
+                v-model="openData"
+                :is-editable="false"
+              />
+            </template>
+            <template v-else>
+              <p>データが取得できませんでした。</p>
+            </template>
+          </div>
+        </v-card>
       </template>
     </v-dialog>
   </div>
