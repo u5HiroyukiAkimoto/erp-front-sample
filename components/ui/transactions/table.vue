@@ -32,37 +32,32 @@ const headers = [
     title: '入/出',
     value: 'type',
     sortable: true,
-    cellProps: { class: 'fixed-col-1' },
-    headerProps: { class: '!bg-primary-light fixed-col-1' },
+    headerProps: { class: '!bg-primary-light' },
   },
   {
     title: '部門',
     value: 'department',
     sortable: true,
-    cellProps: { class: 'fixed-col-2' },
-    headerProps: { class: '!bg-primary-light fixed-col-2' },
+    headerProps: { class: '!bg-primary-light' },
   },
   {
     title: 'プロジェクト名',
     value: 'project',
     sortable: true,
     color: 'primary',
-    cellProps: { class: 'fixed-col-3' },
-    headerProps: { class: '!bg-primary-light fixed-col-3' },
+    headerProps: { class: '!bg-primary-light' },
   },
   {
     title: 'サイトID',
     value: 'siteId',
     sortable: true,
-    cellProps: { class: 'fixed-col-4' },
-    headerProps: { class: '!bg-primary-light fixed-col-4' },
+    headerProps: { class: '!bg-primary-light' },
   },
   {
     title: 'オーダーID',
     value: 'orderId',
     sortable: true,
-    cellProps: { class: 'fixed-col-5' },
-    headerProps: { class: '!bg-primary-light fixed-col-5' },
+    headerProps: { class: '!bg-primary-light' },
   },
   {
     title: '工事名',
@@ -266,33 +261,31 @@ const pageText = (page: number, itemsPerPage: number) => {
 </script>
 
 <template>
-  <div class="overflow-x-auto">
-    <v-data-table
-      :items
-      :loading
-      :headers
-      :items-per-page="perPage"
-      multi-sort
-      hover
-      fixed-header
-      item-selectable
-      hide-default-footer
-      @click:row="onClickSelect"
-    >
-      <template #top="{ page, itemsPerPage }">
-        <v-data-table-footer
-          :items-per-page-options="PER_PAGE_OPTIONS"
-          items-per-page-text="表示件数"
-          :page-text="pageText(page, itemsPerPage)"
-          :items-per-page="perPage"
-          :items-length="items.length"
-        />
-      </template>
-      <template #[`item.note`]="{ item }">
-        <span class="truncate block max-w-xs">{{ item.note }}</span>
-      </template>
-    </v-data-table>
-  </div>
+  <v-data-table
+    :items
+    :loading
+    :headers
+    :items-per-page="perPage"
+    multi-sort
+    hover
+    fixed-header
+    item-selectable
+    hide-default-footer
+    @click:row="onClickSelect"
+  >
+    <template #top="{ page, itemsPerPage }">
+      <v-data-table-footer
+        :items-per-page-options="PER_PAGE_OPTIONS"
+        items-per-page-text="表示件数"
+        :page-text="pageText(page, itemsPerPage)"
+        :items-per-page="perPage"
+        :items-length="items.length"
+      />
+    </template>
+    <template #[`item.note`]="{ item }">
+      <span class="truncate block max-w-xs">{{ item.note }}</span>
+    </template>
+  </v-data-table>
 </template>
 
 <style scoped>
