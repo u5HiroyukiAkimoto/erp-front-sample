@@ -67,8 +67,20 @@ const executeSearch = () => {
     ...tabSpecificData,
   }
 
-  // 検索処理を実装
-  console.log('検索実行', searchData)
+  // 値があるものだけ抽出してクエリパラメータに変換
+  const filtered = Object.entries(searchData)
+    .filter((entry) => {
+      const val = entry[1]
+      return val !== '' && val !== null && val !== undefined
+    })
+    .reduce<Record<string, string>>((acc, [key, val]) => {
+      acc[key] = String(val)
+      return acc
+    }, {})
+
+  const queryParams = new URLSearchParams(filtered).toString()
+
+  console.log('検索条件用パラメーター:', queryParams)
 }
 
 // 入力リセット関数
