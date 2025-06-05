@@ -1,3 +1,5 @@
+export type PaymentMethod = 'でんさい' | '現金振込' | '手形'
+
 // 入金
 export type TransactionCreditFormData = {
   // 注文情報
@@ -41,7 +43,7 @@ export type TransactionDebitFormData = {
   amountIncTax: string // 支払金額（税込）
   taxRate: '10%' | '8%' | '非課税' // 税率
   // 請求情報(請求書発行日、計上日、支払予定日)
-  paymentMethod: 'でんさい' | '現金振込' | '手形' // 支払方法（複数選択可能）
+  paymentMethod: PaymentMethod[] // 支払方法（複数選択可能）
   siteData: number // 支払サイト（でんさい選択時入力必須）
   paymentDueDate: string // 支払期日（手形選択時入力必須）
   paymentRatio: number // 支払比率（でんさいや手形での受け入れがある場合入職必須）

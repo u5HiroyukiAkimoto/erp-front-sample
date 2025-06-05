@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
+import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -13,25 +13,16 @@ const props = withDefaults(defineProps<Props>(), {
 const { isEditable } = props
 
 // フォームデータの初期値
-const formData = ref<TransactionCreditFormData>({
+const formData = ref<TransactionDebitFormData>({
   orderNumber: '123231',
-  siteId: 'site456',
   orderId: 'order123',
-  customerName: '株式会社サンプル',
-  workName: 'サンプル工事',
+  payeeName: '株式会社サンプル',
   amountExTax: '1000000',
-  taxRate: '10%',
   amountIncTax: '1100000',
-  communicationNumber: '1234567890',
-  invoiceNumber: 'INV-2023-001',
-  invoiceDate: '2023-10-01',
-  accountingDate: '2023-10-31',
+  taxRate: '10%',
   paymentDueDate: '2023-11-30',
-  invoiceType: '着手金',
-  subjectName: '未成工事受入金',
   paymentMethod: ['現金振込'],
   paymentRatio: 10,
-  inspectionDate: '2023-10-15',
   siteData: 20,
   SBRelatedWork: false,
   remarks: '特記事項など',
@@ -51,46 +42,30 @@ watch(
 const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
-  'customerName',
-  'workName',
+  'payeeName',
   'amountExTax',
-  'taxRate',
   'amountIncTax',
-  'communicationNumber',
-  'invoiceNumber',
-  'invoiceDate',
-  'accountingDate',
+  'taxRate',
   'paymentDueDate',
-  'invoiceType',
-  'subjectName',
   'paymentMethod',
   'paymentRatio',
-  'inspectionDate',
   'siteData',
   'SBRelatedWork',
 ] as const
 
 const FIELD_LABELS: Record<string, string> = {
-  orderNumber: '注文書番号',
-  siteId: 'サイトID',
-  orderId: 'オーダーID/物件ID',
-  customerName: '顧客名',
-  workName: '工事名',
-  amountExTax: '請求金額（税別）',
+  orderNumber: '注文番号',
+  orderId: '注文ID',
+  payeeName: '受取人名',
+  amountExTax: '税抜金額',
+  amountIncTax: '税込金額',
   taxRate: '税率',
-  amountIncTax: '請求金額（税込）',
-  communicationNumber: '適格事業者番号',
-  invoiceNumber: '請求書番号',
-  invoiceDate: '請求日',
-  accountingDate: '計上日',
-  paymentDueDate: '入金予定日',
-  invoiceType: '請求の種別',
-  subjectName: '科目名',
-  paymentMethod: '入金方法',
+  paymentDueDate: '支払期日',
+  paymentMethod: '支払方法',
   paymentRatio: '支払比率',
-  paymentDate: '支払期日',
-  siteData: 'サイト日',
-  SBRelatedWork: 'SB関連工事',
+  siteData: 'サイトデータ',
+  SBRelatedWork: 'SB関連作業',
+  remarks: '備考',
 }
 
 // FIXME: コードが長くなりすぎているので、バリデーションロジックを別のファイルに分割することを検討
@@ -175,7 +150,7 @@ const onClickDelete = () => {
 </script>
 
 <template>
-  <UiTransactionsCreditForm
+  <UiTransactionsDebitForm
     v-model="formData"
     :is-editable="isEditable"
     @submit="onSubmit"
