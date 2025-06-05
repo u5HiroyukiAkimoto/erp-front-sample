@@ -144,6 +144,7 @@ const isHandNoteSelected = computed(() =>
       <UiFormRowDate
         v-model="formData.paymentDueDate"
         :required="isEditable"
+        :disabled="!isHandNoteSelected"
         :is-editable
         label="支払期日"
         tooltip="支払期日を入力"

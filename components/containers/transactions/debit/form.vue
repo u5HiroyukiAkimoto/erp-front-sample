@@ -35,6 +35,9 @@ watch(
       formData.value.siteData = 0
       formData.value.paymentRatio = 0
     }
+    if (!newVal.includes('手形')) {
+      formData.value.paymentDueDate = ''
+    }
   }
 )
 
@@ -72,8 +75,12 @@ const FIELD_LABELS: Record<string, string> = {
 const validateForm = () => {
   const errors: string[] = []
   for (const field of REQUIRED_FIELDS) {
-    // 'siteData' と 'paymentRatio' は条件付き必須項目のため、ここではチェックしない
-    if (field === 'siteData' || field === 'paymentRatio') {
+    // 'siteData' と 'paymentRatio' と 'paymentDueDate' は特定の条件下でのみ必須
+    if (
+      field === 'siteData' ||
+      field === 'paymentRatio' ||
+      field === 'paymentDueDate'
+    ) {
       continue
     }
     const value = formData.value[field]
@@ -101,6 +108,13 @@ const validateForm = () => {
       errors.push(FIELD_LABELS.paymentRatio || 'paymentRatio')
     }
   }
+  // 手形が選択されている場合、支払期日も必須
+  if (formData.value.paymentMethod.includes('手形')) {
+    if (!formData.value.paymentDueDate) {
+      errors.push(FIELD_LABELS.paymentDueDate || 'paymentDueDate')
+    }
+  }
+
   return errors
 }
 
