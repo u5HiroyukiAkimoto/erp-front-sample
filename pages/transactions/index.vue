@@ -16,6 +16,9 @@ const onClickCreditPage = () => {
 const onClickDebitPage = () => {
   navigateTo('/transactions/debit/new')
 }
+const onClickCsvPage = () => {
+  navigateTo('/transactions/csv')
+}
 </script>
 
 <template>
@@ -34,6 +37,11 @@ const onClickDebitPage = () => {
 
       <v-btn color="primaryDark" @click="onClickDebitPage">
         出金新規登録
+        <v-icon class="ml-2">mdi-plus</v-icon>
+      </v-btn>
+
+      <v-btn color="primaryDark" @click="onClickCsvPage">
+        CSVインポート
         <v-icon class="ml-2">mdi-plus</v-icon>
       </v-btn>
     </div>
