@@ -308,8 +308,11 @@ const pageText = (page: number, itemsPerPage: number) => {
         :items-length="items.length"
       />
     </template>
-    <template #[`item.note`]="{ item }">
-      <span class="truncate block max-w-xs">{{ item.note }}</span>
+    <template #[`item.creditNote`]="{ item }">
+      <span class="truncate block max-w-xs">{{ item.creditNote }}</span>
+    </template>
+    <template #[`item.paymentNote`]="{ item }">
+      <span class="truncate block max-w-xs">{{ item.paymentNote }}</span>
     </template>
   </v-data-table>
 </template>
