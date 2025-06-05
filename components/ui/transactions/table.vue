@@ -32,218 +32,219 @@ const headers = [
     title: '入/出',
     value: 'type',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: '部門',
     value: 'department',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    cellProps: { class: 'text-nowrap' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: 'プロジェクト名',
     value: 'project',
     sortable: true,
     color: 'primary',
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: 'サイトID',
     value: 'siteId',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: 'オーダーID',
     value: 'orderId',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: '工事名',
     value: 'constructionName',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: '入金情報',
     align: 'center',
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
     children: [
       {
         title: '顧客名',
         value: 'creditSupplierName',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '客先の注文書番号',
         value: 'creditOrderNumber',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '請求金額(税別)',
         value: 'creditInvoiceAmountPreTax',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '請求金額(税込)',
         value: 'creditInvoiceAmountWithTax',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '課税区分',
         value: 'creditTaxCategory',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '税率',
         value: 'creditTaxRate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: 'MTI発行した請求書番号',
         value: 'creditInvoiceNumber',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '請求日',
         value: 'creditInvoiceDate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '検収日',
         value: 'creditAcceptanceDate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '計上日',
         value: 'creditRecordingDate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '入金予定日',
         value: 'creditExpectedPaymentDate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '科目名',
         value: 'creditCategoryName',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: 'SB関連工事か否か',
         value: 'creditIsSbRelated',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: 'でんさい/手形',
         value: 'creditElectronicBill',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '備考',
         value: 'creditNote',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '更新日時',
         value: 'creditUpdatedAt',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
     ],
   },
   {
     title: '出金情報',
     align: 'center',
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
     children: [
       {
         title: '支払先名',
         value: 'paymentSupplierName',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '適格事業者番号',
         value: 'paymentqualifiedBusinessNumber',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '科目名',
         value: 'paymentCategoryName',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '支払金額(税別)',
         value: 'paymentAmountPreTax',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '支払金額(税込)',
         value: 'paymentAmountWithTax',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '課税区分',
         value: 'paymentTaxCategory',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '税率',
         value: 'paymentTaxRate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '計上日',
         value: 'paymentRecordingDate',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '支払予定日',
         value: 'paymentExpected_payment_date',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: 'でんさい/手形',
         value: 'paymentElectronicBill',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '備考',
         value: 'paymentNote',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
         title: '更新日時',
         value: 'paymentUpdatedAt',
         sortable: true,
-        headerProps: { class: '!bg-primary-light' },
+        headerProps: { class: '!bg-primary-light text-nowrap' },
       },
     ],
   },
@@ -288,38 +289,4 @@ const pageText = (page: number, itemsPerPage: number) => {
   </v-data-table>
 </template>
 
-<style scoped>
-:deep(
-    .v-table.v-table--hover
-      > .v-table__wrapper
-      > table
-      > tbody
-      > tr
-      > td[class*='fixed-col']
-  ),
-:deep(
-    .v-table.v-table--hover
-      > .v-table__wrapper
-      > table
-      > thead
-      > tr
-      > th[class*='fixed-col']
-  ) {
-  @apply sticky bg-white z-[10];
-}
-:deep(.fixed-col-1) {
-  @apply min-w-[100px];
-}
-:deep(.fixed-col-2) {
-  @apply min-w-[130px] left-[100px];
-}
-:deep(.fixed-col-3) {
-  @apply min-w-[150px] left-[230px];
-}
-:deep(.fixed-col-4) {
-  @apply min-w-[160px] left-[380px];
-}
-:deep(.fixed-col-5) {
-  @apply min-w-[160px] left-[540px];
-}
-</style>
+<style scoped></style>
