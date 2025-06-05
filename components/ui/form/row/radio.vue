@@ -11,6 +11,7 @@ type Props = {
   required?: boolean
   column?: boolean // ラジオボタンを縦並びにするかどうか
   isEditable?: boolean // 編集可能かどうか
+  col?: number // カラム数
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   column: false,
   isEditable: true,
+  col: 3,
 })
 
 const { options, required } = toRefs(props)
@@ -31,7 +33,7 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center !border-gray">
+  <div class="text-sm grid items-center !border-gray" :class="`grid-cols-${col}`">
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >

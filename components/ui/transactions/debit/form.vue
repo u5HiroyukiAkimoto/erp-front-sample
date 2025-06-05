@@ -74,7 +74,7 @@ const isHandNoteSelected = computed(() =>
         label="注文書番号"
         tooltip="受注書番号を入力"
         placeholder="例: 123456"
-        class="border-b lg:border-r lg:border-l border-t"
+        class="border-b lg:border-l border-t"
       />
 
       <UiFormRowAutocomplete
@@ -85,7 +85,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
         :items="orderItems"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-t lg:border-r lg:border-l"
       />
 
       <UiFormRowAutocomplete
@@ -96,7 +96,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
         :items="payeeNameItems"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-l"
       />
 
       <UiFormRowTextField
@@ -107,7 +107,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowRadio
@@ -117,7 +117,7 @@ const isHandNoteSelected = computed(() =>
         label="税率"
         tooltip="税率を選択"
         :options="TAX_RATE_OPTIONS"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-l"
       />
 
       <UiFormRowTextField
@@ -128,7 +128,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowCheckbox
@@ -138,7 +138,7 @@ const isHandNoteSelected = computed(() =>
         :options="PAYMENT_METHOD_OPTIONS"
         label="入金方法"
         tooltip="入金方法を選択（複数選択可）"
-        class="border-b lg:border-r"
+        class="border-b lg:border-l"
       />
 
       <UiFormRowDate
@@ -160,7 +160,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="比率を入力"
         :precision="2"
         placeholder="例: 30"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-l"
         append-text="%"
       />
 
@@ -172,7 +172,7 @@ const isHandNoteSelected = computed(() =>
         label="サイト日"
         tooltip="サイト日を入力"
         placeholder="例: 30"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
         append-text="日"
       />
 
@@ -183,7 +183,8 @@ const isHandNoteSelected = computed(() =>
         label="SB関連工事"
         tooltip="SB関連工事を選択"
         :options="SB_RELATED_WORK_OPTIONS"
-        class="border-b lg:border-r"
+        :col="6"
+        class="border-b lg:border-l lg:border-r lg:col-span-2"
       />
 
       <UiFormRowTextarea
