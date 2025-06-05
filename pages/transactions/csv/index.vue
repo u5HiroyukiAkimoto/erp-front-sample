@@ -19,17 +19,9 @@ const onClickCreditPage = () => {
 const onClickDebitPage = () => {
   navigateTo('/transactions/debit/new')
 }
-
-const fileData = ref<File[]>([])
-const errorMessage = ref('')
 </script>
 
 <template>
-  <div class="flex items-center mb-4">
-    <v-icon class="mr-2" color="primary">mdi-cash-multiple</v-icon>
-    <h1 class="text-2xl font-bold">入出金管理</h1>
-  </div>
-
   <!-- 入出金情報の登録ボタン -->
   <div class="mb-4">
     <div class="flex justify-end gap-2">
@@ -46,10 +38,7 @@ const errorMessage = ref('')
   </div>
 
   <div class="mb-4">
-    <UiFormCsvUpload
-      v-model:file-data="fileData"
-      v-model:error-message="errorMessage"
-    />
+    <ContainersTransactionsCsvImport />
   </div>
   <ContainersTransactionsCsvTable />
 </template>
