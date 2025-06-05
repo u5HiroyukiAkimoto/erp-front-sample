@@ -12,10 +12,6 @@ definePageMeta({
     },
   ],
 })
-
-const onClickToList = () => {
-  navigateTo('/transactions')
-}
 </script>
 
 <template>
@@ -32,7 +28,7 @@ const onClickToList = () => {
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" @click="onClickToList">
+    <v-btn color="primaryDark" class="mt-4" to="/transactions">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       一覧へ戻る
     </v-btn>
