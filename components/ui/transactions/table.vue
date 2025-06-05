@@ -25,14 +25,14 @@ export type Item = {
   creditNote: string
   creditUpdatedAt: string
   paymentSupplierName: string
-  paymentqualifiedBusinessNumber: string
+  paymentQualifiedBusinessNumber: string
   paymentCategoryName: string
   paymentAmountPreTax: string
   paymentAmountWithTax: string
   paymentTaxCategory: string
   paymentTaxRate: string
   paymentRecordingDate: string
-  paymentExpected_payment_date: string
+  paymentExpectedDate: string
   paymentElectronicBill: string
   paymentNote: string
   paymentUpdatedAt: string
@@ -207,7 +207,7 @@ const headers = [
       },
       {
         title: '適格事業者番号',
-        value: 'paymentqualifiedBusinessNumber',
+        value: 'paymentQualifiedBusinessNumber',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
       },
@@ -249,7 +249,7 @@ const headers = [
       },
       {
         title: '支払予定日',
-        value: 'paymentExpected_payment_date',
+        value: 'paymentExpectedDate',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
       },
