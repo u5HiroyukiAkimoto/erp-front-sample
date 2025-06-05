@@ -2,15 +2,40 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
+  type: string
   department: string
   project: string
   siteId: string
-  client: string
-  construction: string
-  amount: string
-  scheduledDate: string
-  billingType: string
-  note: string
+  orderId: string
+  constructionName: string
+  creditSupplierName: string
+  creditOrderNumber: string
+  creditInvoiceAmountPreTax: string
+  creditInvoiceAmountWithTax: string
+  creditTaxCategory: string
+  creditTaxRate: string
+  creditInvoiceNumber: string
+  creditInvoiceDate: string
+  creditAcceptanceDate: string
+  creditRecordingDate: string
+  creditExpectedPaymentDate: string
+  creditCategoryName: string
+  creditIsSbRelated: string
+  creditElectronicBill: string
+  creditNote: string
+  creditUpdatedAt: string
+  paymentSupplierName: string
+  paymentqualifiedBusinessNumber: string
+  paymentCategoryName: string
+  paymentAmountPreTax: string
+  paymentAmountWithTax: string
+  paymentTaxCategory: string
+  paymentTaxRate: string
+  paymentRecordingDate: string
+  paymentExpected_payment_date: string
+  paymentElectronicBill: string
+  paymentNote: string
+  paymentUpdatedAt: string
 }
 
 type Props = {

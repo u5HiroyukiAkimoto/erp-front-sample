@@ -67,6 +67,8 @@ const executeSearch = () => {
     ...tabSpecificData,
   }
 
+  console.log('検索条件:', searchData)
+
   // 値があるものだけ抽出してクエリパラメータに変換
   const filtered = Object.entries(searchData)
     .filter((entry) => {
