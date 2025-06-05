@@ -11,7 +11,8 @@ const customerName = ref('')
 const dueDate = ref('')
 const dueMonth = ref('')
 const categoryName = ref('')
-const isSbconstruction = ref('')
+const isSbRelated = ref('')
+const debitsDate = ref('')
 const amountMin = ref('')
 const amountMax = ref('')
 const invoiceType = ref('') // デフォルト値を設定
@@ -20,27 +21,54 @@ const remarks = ref('')
 // 部門のオプション例
 const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
 const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その他']
+const isSbRelatedTypeOptions = ['', 'SB関連工事']
 
 // 検索実行関数
 const executeSearch = () => {
-  // 検索処理を実装
-  console.log('検索実行', {
+  const baseData = {
     branchName: branchName.value,
     department: department.value,
     projectName: projectName.value,
     siteId: siteId.value,
     orderId: orderId.value,
-    orderName: orderName.value,
     workName: workName.value,
-    customerName: customerName.value,
-    dueDate: dueDate.value,
-    dueMonth: dueMonth.value,
     categoryName: categoryName.value,
-    isSbconstruction: isSbconstruction.value,
     amountRange: [amountMin.value, amountMax.value],
-    invoiceType: invoiceType.value,
     remarks: remarks.value,
-  })
+  }
+
+  let tabSpecificData = {}
+
+  if (tab.value === 'credit') {
+    tabSpecificData = {
+      customerName: customerName.value,
+      dueDate: dueDate.value,
+    }
+  } else if (tab.value === 'debits') {
+    tabSpecificData = {
+      orderName: orderName.value,
+      debitsDate: debitsDate.value,
+      invoiceType: invoiceType.value,
+    }
+  } else if (tab.value === 'all') {
+    tabSpecificData = {
+      customerName: customerName.value,
+      orderName: orderName.value,
+      dueDate: dueDate.value,
+      dueMonth: dueMonth.value,
+      debitsDate: debitsDate.value,
+      invoiceType: invoiceType.value,
+      isSbRelated: isSbRelated.value,
+    }
+  }
+
+  const searchData = {
+    ...baseData,
+    ...tabSpecificData,
+  }
+
+  // 検索処理を実装
+  console.log('検索実行', searchData)
 }
 
 // 入力リセット関数
@@ -56,7 +84,8 @@ const resetForm = () => {
   dueDate.value = ''
   dueMonth.value = ''
   categoryName.value = ''
-  isSbconstruction.value = ''
+  isSbRelated.value = ''
+  debitsDate.value = ''
   amountMin.value = ''
   amountMax.value = ''
   invoiceType.value = ''
@@ -82,7 +111,6 @@ const tab = ref<'all' | 'credit' | 'debits'>('all')
           <v-tab :value="'debits'">出金情報</v-tab>
         </v-tabs>
       </div>
-      {{ tab }}
     </div>
 
     <v-form @submit.prevent="executeSearch">
@@ -205,7 +233,7 @@ const tab = ref<'all' | 'credit' | 'debits'>('all')
           <!-- 支払予定日 -->
           <v-col cols="12" md="3">
             <UiFormDate
-              v-model="dueDate"
+              v-model="debitsDate"
               label="支払予定日"
               tooltip="支払予定日を選択してください"
             />
@@ -226,10 +254,10 @@ const tab = ref<'all' | 'credit' | 'debits'>('all')
         <template v-if="tab === 'all'">
           <v-col cols="12" md="3">
             <UiFormSelect
-              v-model="isSbconstruction"
+              v-model="isSbRelated"
               label="SB関連工事か否か"
               tooltip="SB関連工事か否かを選択してください"
-              :items="invoiceTypeOptions"
+              :items="isSbRelatedTypeOptions"
             />
           </v-col>
         </template>
