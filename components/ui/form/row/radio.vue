@@ -1,19 +1,25 @@
 <script setup lang="ts">
-interface Option {
+type Option = {
   value: string | number | boolean
   label: string
 }
 
-interface Props {
+type Props = {
   label: string
   tooltip?: string
-  options: readonly Option[] | Option[]
+  options: Option[] | readonly Option[]
   required?: boolean
   column?: boolean // ラジオボタンを縦並びにするかどうか
+  isEditable?: boolean // 編集可能かどうか
 }
 
-const props = defineProps<Props>()
-const { tooltip = '', label, options = [], required, column = false } = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  required: false,
+  column: false,
+  isEditable: true,
+})
+const { label, tooltip, options, required, column, isEditable } = props
 
 const modelValue = defineModel<string | number | boolean>()
 const rules = [
@@ -48,7 +54,7 @@ const rules = [
       />
     </div>
 
-    <div class="px-2 mt-4 col-span-2">
+    <div v-if="isEditable" class="px-2 mt-4 col-span-2">
       <v-radio-group
         v-model="modelValue"
         :inline="!column"
@@ -64,6 +70,12 @@ const rules = [
           :rules
         />
       </v-radio-group>
+    </div>
+
+    <div v-else class="px-2">
+      <span class="text-gray-700">
+        {{ options.find((o) => o.value === modelValue)?.label || '未選択' }}
+      </span>
     </div>
   </div>
 </template>

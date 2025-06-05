@@ -1,20 +1,22 @@
 <script setup lang="ts">
-interface Option {
+type Option = {
   value: string
   label: string
 }
 
-interface Props {
+type Props = {
   label: string
   tooltip?: string
   options: readonly Option[] | Option[]
   required?: boolean
+  isEditable: boolean // 編集可能かどうか
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   options: () => [],
   required: false,
+  isEditable: true,
 })
 const { tooltip, label, options, required } = props
 
@@ -52,7 +54,7 @@ const rules = [
       />
     </div>
 
-    <div class="p-2 flex items-center col-span-2">
+    <div v-if="isEditable" class="p-2 flex items-center col-span-2">
       <v-checkbox-btn
         v-for="option in options"
         :key="option.value"
@@ -65,6 +67,14 @@ const rules = [
       />
 
       <slot />
+    </div>
+
+    <div v-else class="p-2 flex items-center flex-grow">
+      <span v-for="(value, index) in modelValue" :key="index" class="mr-2">
+        {{ value }}
+
+        <slot />
+      </span>
     </div>
   </div>
 </template>
