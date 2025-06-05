@@ -19,6 +19,9 @@ const onClickCreditPage = () => {
 const onClickDebitPage = () => {
   navigateTo('/transactions/debit/new')
 }
+
+const fileData = ref<File[]>([])
+const errorMessage = ref('')
 </script>
 
 <template>
@@ -43,7 +46,10 @@ const onClickDebitPage = () => {
   </div>
 
   <div class="mb-4">
-    <ContainersTransactionsSearch />
+    <UiFormCsvUpload
+      v-model:file-data="fileData"
+      v-model:error-message="errorMessage"
+    />
   </div>
-  <ContainersTransactionsTable />
+  <ContainersTransactionsCsvTable />
 </template>
