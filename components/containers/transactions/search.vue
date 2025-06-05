@@ -1,14 +1,19 @@
 <script setup lang="ts">
 // 検索フォームのためのデータ
+const branchName = ref('')
 const department = ref('')
 const projectName = ref('')
 const siteId = ref('')
 const orderId = ref('')
-const client = ref('')
+const orderName = ref('')
 const workName = ref('')
+const customerName = ref('')
+const dueDate = ref('')
+const dueMonth = ref('')
+const categoryName = ref('')
+const isSbconstruction = ref('')
 const amountMin = ref('')
 const amountMax = ref('')
-const dueDate = ref('')
 const invoiceType = ref('') // デフォルト値を設定
 const remarks = ref('')
 
@@ -20,14 +25,19 @@ const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その�
 const executeSearch = () => {
   // 検索処理を実装
   console.log('検索実行', {
+    branchName: branchName.value,
     department: department.value,
     projectName: projectName.value,
     siteId: siteId.value,
     orderId: orderId.value,
-    client: client.value,
+    orderName: orderName.value,
     workName: workName.value,
-    amountRange: [amountMin.value, amountMax.value],
+    customerName: customerName.value,
     dueDate: dueDate.value,
+    dueMonth: dueMonth.value,
+    categoryName: categoryName.value,
+    isSbconstruction: isSbconstruction.value,
+    amountRange: [amountMin.value, amountMax.value],
     invoiceType: invoiceType.value,
     remarks: remarks.value,
   })
@@ -35,20 +45,25 @@ const executeSearch = () => {
 
 // 入力リセット関数
 const resetForm = () => {
+  branchName.value = ''
   department.value = ''
   projectName.value = ''
   siteId.value = ''
   orderId.value = ''
-  client.value = ''
+  orderName.value = ''
   workName.value = ''
+  customerName.value = ''
+  dueDate.value = ''
+  dueMonth.value = ''
+  categoryName.value = ''
+  isSbconstruction.value = ''
   amountMin.value = ''
   amountMax.value = ''
-  dueDate.value = ''
   invoiceType.value = ''
   remarks.value = ''
 }
 
-const tab = ref(0)
+const tab = ref<'all' | 'credit' | 'debits'>('all')
 </script>
 
 <template>
@@ -62,27 +77,37 @@ const tab = ref(0)
           background-color="white"
           class="rounded-lg shadow-sm"
         >
-          <v-tab>入出金情報</v-tab>
-          <v-tab>入金情報</v-tab>
-          <v-tab>支払情報</v-tab>
+          <v-tab :value="'all'">入出金情報</v-tab>
+          <v-tab :value="'credit'">入金情報</v-tab>
+          <v-tab :value="'debits'">出金情報</v-tab>
         </v-tabs>
       </div>
+      {{ tab }}
     </div>
 
     <v-form @submit.prevent="executeSearch">
       <v-row dense>
-        <!-- 部門 -->
-        <v-col cols="12" md="4">
+        <!-- 支社名/支店名 -->
+        <v-col cols="12" md="5">
+          <UiFormTextField
+            v-model="branchName"
+            label="支社名/支店名"
+            tooltip="支社名または支店名を入力してください"
+          />
+        </v-col>
+
+        <!-- 部門名/部門略称 -->
+        <v-col cols="12" md="2">
           <UiFormSelect
             v-model="department"
-            label="部門"
-            tooltip="部門を選択してください"
+            label="部門名/部門略称"
+            tooltip="部門名または部門略称を選択してください"
             :items="departmentOptions"
           />
         </v-col>
 
         <!-- プロジェクト名 -->
-        <v-col cols="12" md="8">
+        <v-col cols="12" md="5">
           <UiFormTextField
             v-model="projectName"
             label="プロジェクト名"
@@ -91,7 +116,7 @@ const tab = ref(0)
         </v-col>
 
         <!-- サイトID -->
-        <v-col cols="12" md="4">
+        <v-col cols="12" md="3">
           <UiFormTextField
             v-model="siteId"
             label="サイトID"
@@ -100,7 +125,7 @@ const tab = ref(0)
         </v-col>
 
         <!-- オーダーID/物件ID -->
-        <v-col cols="12" md="6">
+        <v-col cols="12" md="3">
           <UiFormTextField
             v-model="orderId"
             label="オーダーID/物件ID"
@@ -108,23 +133,54 @@ const tab = ref(0)
           />
         </v-col>
 
-        <!-- 取引先 -->
-        <v-col cols="12" md="4">
-          <UiFormTextField
-            v-model="client"
-            label="取引先"
-            tooltip="取引先を選択してください"
-          />
-        </v-col>
-
         <!-- 工事名 -->
-        <v-col cols="12" md="8">
+        <v-col cols="12" md="6">
           <UiFormTextField
             v-model="workName"
             label="工事名"
             tooltip="工事名を入力してください"
           />
         </v-col>
+
+        <!-- 科目名 -->
+        <v-col cols="12" md="5">
+          <UiFormTextField
+            v-model="categoryName"
+            label="科目名"
+            tooltip="科目名を入力してください"
+          />
+        </v-col>
+
+        <!-- 顧客名 -->
+        <template v-if="tab === 'credit'">
+          <v-col cols="12" md="5">
+            <UiFormTextField
+              v-model="customerName"
+              label="顧客名"
+              tooltip="顧客名を入力してください"
+            />
+          </v-col>
+
+          <!-- 計上日（計上月） -->
+          <v-col cols="12" md="4">
+            <UiFormDate
+              v-model="dueDate"
+              label="計上日（計上月）"
+              tooltip="計上日（計上月）を選択してください"
+            />
+          </v-col>
+        </template>
+
+        <!-- 計上月 -->
+        <template v-if="tab === 'all'">
+          <v-col cols="12" md="4">
+            <UiFormDate
+              v-model="dueMonth"
+              label="計上月"
+              tooltip="計上月を選択してください"
+            />
+          </v-col>
+        </template>
 
         <!-- 金額範囲 -->
         <v-col cols="12" md="4">
@@ -136,24 +192,47 @@ const tab = ref(0)
           />
         </v-col>
 
-        <!-- 入金予定日 -->
-        <v-col cols="12" md="2">
-          <UiFormDate
-            v-model="dueDate"
-            label="入金予定日"
-            tooltip="入金予定日を選択してください"
-          />
-        </v-col>
+        <!-- 支払先名 -->
+        <template v-if="tab === 'debits'">
+          <v-col cols="12" md="6">
+            <UiFormTextField
+              v-model="orderName"
+              label="支払先名"
+              tooltip="支払先名を入力してください"
+            />
+          </v-col>
 
-        <!-- 請求の種別 -->
-        <v-col cols="12" md="2">
-          <UiFormSelect
-            v-model="invoiceType"
-            label="請求の種別"
-            tooltip="請求の種別を選択してください"
-            :items="invoiceTypeOptions"
-          />
-        </v-col>
+          <!-- 支払予定日 -->
+          <v-col cols="12" md="3">
+            <UiFormDate
+              v-model="dueDate"
+              label="支払予定日"
+              tooltip="支払予定日を選択してください"
+            />
+          </v-col>
+
+          <!-- 支払方法 -->
+          <v-col cols="12" md="3">
+            <UiFormSelect
+              v-model="invoiceType"
+              label="支払方法"
+              tooltip="支払方法を選択してください"
+              :items="invoiceTypeOptions"
+            />
+          </v-col>
+        </template>
+
+        <!-- SB関連工事か否か -->
+        <template v-if="tab === 'all'">
+          <v-col cols="12" md="3">
+            <UiFormSelect
+              v-model="isSbconstruction"
+              label="SB関連工事か否か"
+              tooltip="SB関連工事か否かを選択してください"
+              :items="invoiceTypeOptions"
+            />
+          </v-col>
+        </template>
 
         <!-- 備考 -->
         <v-col cols="12">
