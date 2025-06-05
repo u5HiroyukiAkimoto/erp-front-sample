@@ -4,7 +4,7 @@ type Items = {
   title: string
 }
 
-interface Props {
+type Props = {
   label: string
   tooltip?: string
   placeholder?: string

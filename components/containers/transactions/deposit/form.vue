@@ -3,29 +3,38 @@ import type { TransactionDepositFormData } from '@/components/containers/transac
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
+type Props = {
+  isEditable: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  isEditable: true,
+})
+const { isEditable } = props
+
 // フォームデータの初期値
 const formData = ref<TransactionDepositFormData>({
-  orderNumber: '',
-  siteId: '',
-  orderId: '',
-  customerName: '',
-  workName: '',
-  amountExTax: '',
+  orderNumber: '123231',
+  siteId: 'site456',
+  orderId: 'order123',
+  customerName: '株式会社サンプル',
+  workName: 'サンプル工事',
+  amountExTax: '1000000',
   taxRate: '10%',
-  amountIncTax: '',
-  communicationNumber: '',
-  invoiceNumber: '',
-  invoiceDate: '',
-  accountingDate: '',
-  paymentDueDate: '',
+  amountIncTax: '1100000',
+  communicationNumber: '1234567890',
+  invoiceNumber: 'INV-2023-001',
+  invoiceDate: '2023-10-01',
+  accountingDate: '2023-10-31',
+  paymentDueDate: '2023-11-30',
   invoiceType: '着手金',
   subjectName: '未成工事受入金',
-  paymentMethod: [],
-  paymentRatio: 0,
-  inspectionDate: '',
-  siteData: 0,
+  paymentMethod: ['現金振込'],
+  paymentRatio: 10,
+  inspectionDate: '2023-10-15',
+  siteData: 20,
   SBRelatedWork: false,
-  remarks: '',
+  remarks: '特記事項など',
 })
 
 // 必須項目の検証
@@ -123,12 +132,24 @@ const onClickCancel = () => {
   // キャンセル時の処理
   navigateTo('/transactions')
 }
+const route = useRoute()
+const onClickToEditPage = () => {
+  // 編集ページへ遷移
+  navigateTo(`/transactions/deposit/${route.params.id}/edit`)
+}
+const onClickDelete = () => {
+  // 削除処理の実装
+  showError('削除機能はまだ実装されていません')
+}
 </script>
 
 <template>
   <UiTransactionsDepositForm
     v-model="formData"
+    :is-editable="isEditable"
     @submit="onSubmit"
     @cancel="onClickCancel"
+    @to-edit-page="onClickToEditPage"
+    @delete="onClickDelete"
   />
 </template>
