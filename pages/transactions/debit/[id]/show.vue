@@ -23,7 +23,7 @@ definePageMeta({
         </span>
       </v-card-title>
 
-      <ContainersTransactionsCreditForm :is-editable="false" />
+      <ContainersTransactionsDebitForm :is-editable="false" />
     </v-card-item>
   </v-card>
 
