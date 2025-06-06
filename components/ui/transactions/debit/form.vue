@@ -2,7 +2,6 @@
 import {
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
-  SB_RELATED_WORK_OPTIONS,
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
@@ -26,7 +25,6 @@ const formData = defineModel<TransactionDebitFormData>({
     paymentMethod: ['現金振込'],
     paymentRatio: 0,
     siteData: null,
-    SBRelatedWork: false,
     remarks: '',
   },
 })
@@ -175,17 +173,6 @@ const isHandNoteSelected = computed(() =>
         placeholder="例: 30"
         class="border-b lg:border-r lg:border-l"
         append-text="日"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.SBRelatedWork"
-        :required="isEditable"
-        :is-editable
-        label="SB関連工事"
-        tooltip="SB関連工事を選択"
-        :options="SB_RELATED_WORK_OPTIONS"
-        :col="6"
-        class="border-b lg:border-l lg:border-r lg:col-span-2"
       />
 
       <UiFormRowTextarea

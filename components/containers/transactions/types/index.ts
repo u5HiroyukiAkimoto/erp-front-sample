@@ -45,7 +45,6 @@ export type TransactionDebitFormData = {
   siteData: number // 支払サイト（でんさい選択時入力必須）
   paymentDueDate: string // 支払期日（手形選択時入力必須）
   paymentRatio: number // 支払比率（でんさいや手形での受け入れがある場合入職必須）
-  SBRelatedWork: boolean // SB関連工事かどうか
   // 備考
   remarks: string
 }

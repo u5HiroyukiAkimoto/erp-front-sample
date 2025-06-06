@@ -24,7 +24,6 @@ const formData = ref<TransactionDebitFormData>({
   paymentMethod: ['現金振込'],
   paymentRatio: 10,
   siteData: 20,
-  SBRelatedWork: false,
   remarks: '特記事項など',
 })
 
@@ -53,7 +52,6 @@ const REQUIRED_FIELDS = [
   'paymentMethod',
   'paymentRatio',
   'siteData',
-  'SBRelatedWork',
 ] as const
 
 const FIELD_LABELS: Record<string, string> = {
@@ -67,7 +65,6 @@ const FIELD_LABELS: Record<string, string> = {
   paymentMethod: '支払方法',
   paymentRatio: '支払比率',
   siteData: 'サイトデータ',
-  SBRelatedWork: 'SB関連作業',
   remarks: '備考',
 }
 
