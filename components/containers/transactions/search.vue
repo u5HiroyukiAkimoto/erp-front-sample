@@ -9,7 +9,6 @@ const orderName = ref('')
 const workName = ref('')
 const customerName = ref('')
 const dueDate = ref('')
-const dueMonth = ref('')
 const categoryName = ref('')
 const isSbRelated = ref('')
 const debitsDate = ref('')
@@ -32,6 +31,7 @@ const executeSearch = () => {
     siteId: siteId.value,
     orderId: orderId.value,
     workName: workName.value,
+    dueDate: dueDate.value,
     categoryName: categoryName.value,
     amountRange: [amountMin.value, amountMax.value],
     remarks: remarks.value,
@@ -54,8 +54,6 @@ const executeSearch = () => {
     tabSpecificData = {
       customerName: customerName.value,
       orderName: orderName.value,
-      dueDate: dueDate.value,
-      dueMonth: dueMonth.value,
       debitsDate: debitsDate.value,
       invoiceType: invoiceType.value,
       isSbRelated: isSbRelated.value,
@@ -96,7 +94,6 @@ const resetForm = () => {
   workName.value = ''
   customerName.value = ''
   dueDate.value = ''
-  dueMonth.value = ''
   categoryName.value = ''
   isSbRelated.value = ''
   debitsDate.value = ''
@@ -185,11 +182,40 @@ const tab = ref<'all' | 'credit' | 'debits'>('all')
         </v-col>
 
         <!-- 科目名 -->
-        <v-col cols="12" md="5">
+        <v-col cols="12" md="3">
           <UiFormTextField
             v-model="categoryName"
             label="科目名"
             tooltip="科目名を入力してください"
+          />
+        </v-col>
+
+        <!-- 計上月 -->
+        <v-col cols="12" md="2">
+          <UiFormDate
+            v-model="dueDate"
+            label="計上月"
+            tooltip="計上月を選択してください"
+          />
+        </v-col>
+
+        <!-- SB関連工事か否か -->
+        <v-col cols="12" md="2">
+          <UiFormSelect
+            v-model="isSbRelated"
+            label="SB関連工事か否か"
+            tooltip="SB関連工事か否かを選択してください"
+            :items="isSbRelatedTypeOptions"
+          />
+        </v-col>
+
+        <!-- 金額範囲 -->
+        <v-col cols="12" md="4">
+          <UiFormAmountRange
+            v-model:min-value="amountMin"
+            v-model:max-value="amountMax"
+            label="金額範囲"
+            tooltip="金額範囲を入力してください"
           />
         </v-col>
 
@@ -202,37 +228,7 @@ const tab = ref<'all' | 'credit' | 'debits'>('all')
               tooltip="顧客名を入力してください"
             />
           </v-col>
-
-          <!-- 計上日（計上月） -->
-          <v-col cols="12" md="4">
-            <UiFormDate
-              v-model="dueDate"
-              label="計上日（計上月）"
-              tooltip="計上日（計上月）を選択してください"
-            />
-          </v-col>
         </template>
-
-        <!-- 計上月 -->
-        <template v-if="tab === 'all'">
-          <v-col cols="12" md="4">
-            <UiFormDate
-              v-model="dueMonth"
-              label="計上月"
-              tooltip="計上月を選択してください"
-            />
-          </v-col>
-        </template>
-
-        <!-- 金額範囲 -->
-        <v-col cols="12" md="4">
-          <UiFormAmountRange
-            v-model:min-value="amountMin"
-            v-model:max-value="amountMax"
-            label="金額範囲"
-            tooltip="金額範囲を入力してください"
-          />
-        </v-col>
 
         <!-- 支払先名 -->
         <template v-if="tab === 'debits'">
@@ -260,18 +256,6 @@ const tab = ref<'all' | 'credit' | 'debits'>('all')
               label="支払方法"
               tooltip="支払方法を選択してください"
               :items="invoiceTypeOptions"
-            />
-          </v-col>
-        </template>
-
-        <!-- SB関連工事か否か -->
-        <template v-if="tab === 'all'">
-          <v-col cols="12" md="3">
-            <UiFormSelect
-              v-model="isSbRelated"
-              label="SB関連工事か否か"
-              tooltip="SB関連工事か否かを選択してください"
-              :items="isSbRelatedTypeOptions"
             />
           </v-col>
         </template>
