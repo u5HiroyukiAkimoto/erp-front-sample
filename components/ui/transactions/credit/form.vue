@@ -55,12 +55,12 @@ const handleSubmit = () => {
 
 // dummy
 const siteItems = [
-  { value: 'site123', title: 'サイトA' },
-  { value: 'site456', title: 'サイトB' },
+  { value: 'site123', title: 'site123' },
+  { value: 'site456', title: 'site456' },
 ]
 const orderItems = [
-  { value: 'order123', title: 'オーダーA' },
-  { value: 'order456', title: 'オーダーB' },
+  { value: 'order123', title: 'order123' },
+  { value: 'order456', title: 'order456' },
 ]
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
@@ -94,7 +94,7 @@ const isHandNoteSelected = computed(() =>
         v-model="formData.siteId"
         :is-editable
         placeholder="例: site123"
-        label="サイト名"
+        label="サイトID"
         tooltip="サイト名を選択または入力"
         :items="siteItems"
         class="border-b lg:border-r lg:border-t"
@@ -104,7 +104,7 @@ const isHandNoteSelected = computed(() =>
         v-model="formData.orderId"
         :required="isEditable"
         :is-editable
-        label="オーダー名"
+        label="オーダーID/物件ID"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
         :items="orderItems"
