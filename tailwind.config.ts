@@ -4,6 +4,9 @@ module.exports = {
     { pattern: /^border-/ },
     { pattern: /^bg-/ },
     { pattern: /^text-/ },
+    {
+      pattern: /^grid-cols-([1-9]|1[0-2])$/,
+    },
   ],
   theme: {
     extend: {
