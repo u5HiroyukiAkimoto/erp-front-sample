@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
+import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -13,79 +13,76 @@ const props = withDefaults(defineProps<Props>(), {
 const { isEditable } = props
 
 // フォームデータの初期値
-const formData = ref<TransactionDepositFormData>({
+const formData = ref<TransactionDebitFormData>({
   orderNumber: '123231',
-  siteId: 'site456',
   orderId: 'order123',
-  customerName: '株式会社サンプル',
-  workName: 'サンプル工事',
+  payeeName: '株式会社サンプル',
   amountExTax: '1000000',
-  taxRate: '10%',
   amountIncTax: '1100000',
-  communicationNumber: '1234567890',
-  invoiceNumber: 'INV-2023-001',
-  invoiceDate: '2023-10-01',
-  accountingDate: '2023-10-31',
+  taxRate: '10%',
   paymentDueDate: '2023-11-30',
-  invoiceType: '着手金',
-  subjectName: '未成工事受入金',
   paymentMethod: ['現金振込'],
   paymentRatio: 10,
-  inspectionDate: '2023-10-15',
   siteData: 20,
   SBRelatedWork: false,
   remarks: '特記事項など',
 })
 
+watch(
+  () => formData.value.paymentMethod,
+  (newVal) => {
+    if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
+      formData.value.siteData = 0
+      formData.value.paymentRatio = 0
+    }
+    if (!newVal.includes('手形')) {
+      formData.value.paymentDueDate = ''
+    }
+  }
+)
+
 // 必須項目の検証
 const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
-  'customerName',
-  'workName',
+  'payeeName',
   'amountExTax',
-  'taxRate',
   'amountIncTax',
-  'communicationNumber',
-  'invoiceNumber',
-  'invoiceDate',
-  'accountingDate',
+  'taxRate',
   'paymentDueDate',
-  'invoiceType',
-  'subjectName',
   'paymentMethod',
   'paymentRatio',
-  'inspectionDate',
   'siteData',
   'SBRelatedWork',
 ] as const
 
 const FIELD_LABELS: Record<string, string> = {
-  orderNumber: '注文書番号',
-  siteId: 'サイトID',
-  orderId: 'オーダーID/物件ID',
-  customerName: '顧客名',
-  workName: '工事名',
-  amountExTax: '請求金額（税別）',
+  orderNumber: '注文番号',
+  orderId: 'オーダーID',
+  payeeName: '受取人名',
+  amountExTax: '支払金額（税別）',
+  amountIncTax: '支払金額（税込）',
   taxRate: '税率',
-  amountIncTax: '請求金額（税込）',
-  communicationNumber: '適格事業者番号',
-  invoiceNumber: '請求書番号',
-  invoiceDate: '請求日',
-  accountingDate: '計上日',
-  paymentDueDate: '入金予定日',
-  invoiceType: '請求の種別',
-  subjectName: '科目名',
-  paymentMethod: '入金方法',
+  paymentDueDate: '支払期日',
+  paymentMethod: '支払方法',
   paymentRatio: '支払比率',
-  paymentDate: '支払期日',
-  siteData: 'サイト日',
-  SBRelatedWork: 'SB関連工事',
+  siteData: 'サイトデータ',
+  SBRelatedWork: 'SB関連作業',
+  remarks: '備考',
 }
 
+// FIXME: コードが長くなりすぎているので、バリデーションロジックを別のファイルに分割することを検討
 const validateForm = () => {
   const errors: string[] = []
   for (const field of REQUIRED_FIELDS) {
+    // 'siteData' と 'paymentRatio' と 'paymentDueDate' は特定の条件下でのみ必須
+    if (
+      field === 'siteData' ||
+      field === 'paymentRatio' ||
+      field === 'paymentDueDate'
+    ) {
+      continue
+    }
     const value = formData.value[field]
     if (
       value === '' ||
@@ -95,6 +92,29 @@ const validateForm = () => {
       errors.push(FIELD_LABELS[field] || field)
     }
   }
+
+  // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
+  if (
+    formData.value.paymentMethod.includes('でんさい') ||
+    formData.value.paymentMethod.includes('手形')
+  ) {
+    if (formData.value.siteData === null || formData.value.siteData === 0) {
+      errors.push(FIELD_LABELS.siteData || 'siteData')
+    }
+    if (
+      formData.value.paymentRatio === null ||
+      formData.value.paymentRatio === 0
+    ) {
+      errors.push(FIELD_LABELS.paymentRatio || 'paymentRatio')
+    }
+  }
+  // 手形が選択されている場合、支払期日も必須
+  if (formData.value.paymentMethod.includes('手形')) {
+    if (!formData.value.paymentDueDate) {
+      errors.push(FIELD_LABELS.paymentDueDate || 'paymentDueDate')
+    }
+  }
+
   return errors
 }
 
@@ -135,7 +155,7 @@ const onClickCancel = () => {
 const route = useRoute()
 const onClickToEditPage = () => {
   // 編集ページへ遷移
-  navigateTo(`/transactions/deposit/${route.params.id}/edit`)
+  navigateTo(`/transactions/debit/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
   // 削除処理の実装
@@ -144,7 +164,7 @@ const onClickDelete = () => {
 </script>
 
 <template>
-  <UiTransactionsDepositForm
+  <UiTransactionsDebitForm
     v-model="formData"
     :is-editable="isEditable"
     @submit="onSubmit"

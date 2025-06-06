@@ -23,27 +23,21 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
   maxlength: 100,
 })
-const {
-  tooltip,
-  label,
-  placeholder,
-  required,
-  items,
-  readonly,
-  isEditable,
-  maxlength,
-} = props
+
+const { required, maxlength } = toRefs(props)
 
 const modelValue = defineModel<string>()
 
 const rules = [
   (value: string | undefined) => {
     const val = value || ''
-    return required ? val.length > 0 || '必須項目です' : true
+    return required.value ? val.length > 0 || '必須項目です' : true
   },
   (value: string | undefined) => {
     const val = value || ''
-    return val.length <= maxlength || `最大文字数は${maxlength}文字です`
+    return (
+      val.length <= maxlength.value || `最大文字数は${maxlength.value}文字です`
+    )
   },
 ]
 </script>

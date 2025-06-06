@@ -11,7 +11,13 @@ definePageMeta({
 </script>
 
 <template>
-  <UiTransactionsEachNewcreateButtons />
+  <div class="flex items-center mb-4">
+    <v-icon class="mr-2" color="primary">mdi-cash-multiple</v-icon>
+    <h1 class="text-2xl font-bold">入出金管理</h1>
+  </div>
+
+  <!-- 入出金情報の登録ボタン -->
+  <UiTransactionsCreateButtons />
 
   <div class="mb-4">
     <ContainersTransactionsSearch />

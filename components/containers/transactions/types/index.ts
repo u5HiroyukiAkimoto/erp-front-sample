@@ -1,4 +1,7 @@
-export type TransactionDepositFormData = {
+export type PaymentMethod = 'でんさい' | '現金振込' | '手形'
+
+// 入金
+export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   siteId: string // サイトID
@@ -25,5 +28,26 @@ export type TransactionDepositFormData = {
   siteData: number // 支払サイト（オプション）
   SBRelatedWork: boolean // SB関連工事かどうか
   // その他
+  remarks: string
+}
+
+// 出金
+export type TransactionDebitFormData = {
+  // 注文情報
+  orderNumber: string // 注文番号
+  orderId: string // 注文ID
+  // 支払い先情報
+  payeeName: string // 支払い先名
+  // 金額情報
+  amountExTax: string // 支払金額（税別）
+  amountIncTax: string // 支払金額（税込）
+  taxRate: '10%' | '8%' | '非課税' // 税率
+  // 請求情報(請求書発行日、計上日、支払予定日)
+  paymentMethod: PaymentMethod[] // 支払方法（複数選択可能）
+  siteData: number // 支払サイト（でんさい選択時入力必須）
+  paymentDueDate: string // 支払期日（手形選択時入力必須）
+  paymentRatio: number // 支払比率（でんさいや手形での受け入れがある場合入職必須）
+  SBRelatedWork: boolean // SB関連工事かどうか
+  // 備考
   remarks: string
 }

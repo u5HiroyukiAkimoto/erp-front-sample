@@ -6,7 +6,7 @@ import {
   PAYMENT_METHOD_OPTIONS,
   SB_RELATED_WORK_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
+import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = props
 // defineModelを使用して双方向バインディングを実装
-const formData = defineModel<TransactionDepositFormData>({
+const formData = defineModel<TransactionCreditFormData>({
   default: {
     siteId: '',
     orderId: '',
@@ -66,6 +66,15 @@ const orderItems = [
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const WORK_NAME_MAX_LENGTH = 100
 const TEXT_AREA_MAX_LENGTH = 512
+
+// でんさいが選択されているか
+const isDenSaisSelected = computed(() =>
+  formData.value.paymentMethod.includes('でんさい')
+)
+// 手形が選択されているか
+const isHandNoteSelected = computed(() =>
+  formData.value.paymentMethod.includes('手形')
+)
 </script>
 
 <template>
@@ -239,6 +248,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
         :required="isEditable"
+        :disabled="!isDenSaisSelected && !isHandNoteSelected"
         :is-editable
         label="比率"
         tooltip="比率を入力"
@@ -250,7 +260,8 @@ const TEXT_AREA_MAX_LENGTH = 512
 
       <UiFormRowNumberField
         v-model="formData.siteData"
-        :required="isEditable"
+        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
+        :disabled="!isDenSaisSelected && !isHandNoteSelected"
         :is-editable
         label="サイト日"
         tooltip="サイト日を入力"

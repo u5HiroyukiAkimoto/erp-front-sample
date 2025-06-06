@@ -18,13 +18,14 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   isEditable: true,
 })
-const { tooltip, label, options, required } = props
+
+const { required } = toRefs(props)
 
 // 複数選択可能なので配列で管理
 const modelValue = defineModel<string[]>()
 const rules = [
   (value: string[]) => {
-    return required ? value.length > 0 || '必須項目です' : true
+    return required.value ? value.length > 0 || '必須項目です' : true
   },
 ]
 </script>
