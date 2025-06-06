@@ -7,7 +7,7 @@ export const MENU_ITEMS = [
   {
     title: '入出金管理',
     icon: 'mdi-currency-jpy',
-    to: '',
+    to: '/transactions',
     subLinks: [
       {
         title: '入出金一覧・検索',
