@@ -1,7 +1,6 @@
 export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
-  siteId: string // サイトID
   orderId: string // 注文ID
   // 顧客情報
   customerName: string // 顧客名
@@ -23,7 +22,6 @@ export type TransactionCreditFormData = {
   paymentRatio: number // 支払比率（オプション）
   inspectionDate: string // 研修日（オプション）
   siteData: number // 支払サイト（オプション）
-  SBRelatedWork: boolean // SB関連工事かどうか
   // その他
   remarks: string
 }
