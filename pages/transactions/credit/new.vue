@@ -7,18 +7,11 @@ definePageMeta({
       to: '/transactions',
     },
     {
-      title: '入金の編集',
+      title: '入金の新規登録',
       to: '',
     },
   ],
 })
-
-const onClickToList = () => {
-  navigateTo('/transactions')
-}
-// 詳細ページかどうかチェックする
-const route = useRoute()
-const isEditable = route.name !== 'transactions-deposit-id-show'
 </script>
 
 <template>
@@ -36,12 +29,12 @@ const isEditable = route.name !== 'transactions-deposit-id-show'
         </span>
       </v-card-title>
 
-      <ContainersTransactionsDepositForm :is-editable />
+      <ContainersTransactionsCreditForm :is-editable="true" />
     </v-card-item>
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" @click="onClickToList">
+    <v-btn color="primaryDark" class="mt-4" to="/transactions">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       一覧へ戻る
     </v-btn>

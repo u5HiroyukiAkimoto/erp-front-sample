@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TransactionDepositFormData } from '@/components/containers/transactions/types'
+import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<Props>(), {
 const { isEditable } = props
 
 // フォームデータの初期値
-const formData = ref<TransactionDepositFormData>({
+const formData = ref<TransactionCreditFormData>({
   orderNumber: '123231',
   siteId: 'site456',
   orderId: 'order123',
@@ -36,6 +36,16 @@ const formData = ref<TransactionDepositFormData>({
   SBRelatedWork: false,
   remarks: '特記事項など',
 })
+
+watch(
+  () => formData.value.paymentMethod,
+  (newVal) => {
+    if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
+      formData.value.siteData = 0
+      formData.value.paymentRatio = 0
+    }
+  }
+)
 
 // 必須項目の検証
 const REQUIRED_FIELDS = [
@@ -83,9 +93,14 @@ const FIELD_LABELS: Record<string, string> = {
   SBRelatedWork: 'SB関連工事',
 }
 
+// FIXME: コードが長くなりすぎているので、バリデーションロジックを別のファイルに分割することを検討
 const validateForm = () => {
   const errors: string[] = []
   for (const field of REQUIRED_FIELDS) {
+    // 'siteData' と 'paymentRatio' は条件付き必須項目のため、ここではチェックしない
+    if (field === 'siteData' || field === 'paymentRatio') {
+      continue
+    }
     const value = formData.value[field]
     if (
       value === '' ||
@@ -93,6 +108,22 @@ const validateForm = () => {
       (Array.isArray(value) && value.length === 0)
     ) {
       errors.push(FIELD_LABELS[field] || field)
+    }
+  }
+
+  // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
+  if (
+    formData.value.paymentMethod.includes('でんさい') ||
+    formData.value.paymentMethod.includes('手形')
+  ) {
+    if (formData.value.siteData === null || formData.value.siteData === 0) {
+      errors.push(FIELD_LABELS.siteData || 'siteData')
+    }
+    if (
+      formData.value.paymentRatio === null ||
+      formData.value.paymentRatio === 0
+    ) {
+      errors.push(FIELD_LABELS.paymentRatio || 'paymentRatio')
     }
   }
   return errors
@@ -135,7 +166,7 @@ const onClickCancel = () => {
 const route = useRoute()
 const onClickToEditPage = () => {
   // 編集ページへ遷移
-  navigateTo(`/transactions/deposit/${route.params.id}/edit`)
+  navigateTo(`/transactions/credit/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
   // 削除処理の実装
@@ -144,7 +175,7 @@ const onClickDelete = () => {
 </script>
 
 <template>
-  <UiTransactionsDepositForm
+  <UiTransactionsCreditForm
     v-model="formData"
     :is-editable="isEditable"
     @submit="onSubmit"

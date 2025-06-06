@@ -5,6 +5,7 @@ type Props = {
   placeholder?: string
   required?: boolean
   isEditable: boolean
+  disabled?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -12,15 +13,17 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: 'YYYY/MM/DD',
   required: false,
   isEditable: true,
+  disabled: false,
 })
-const { label, tooltip, placeholder, required, isEditable } = props
+
+const { required } = toRefs(props)
 
 // 文字列またはDateオブジェクトを受け付けるように変更
 const modelValue = defineModel<string | Date>()
 const rules = [
   (value: string | Date | undefined) => {
     const val = value ? String(value) : ''
-    return required ? val.length > 0 || '必須項目です' : true
+    return required.value ? val.length > 0 || '必須項目です' : true
   },
 ]
 </script>
@@ -42,7 +45,6 @@ const rules = [
           </template>
         </v-tooltip>
       </div>
-
       <font-awesome-icon
         v-if="required"
         :icon="['fas', 'asterisk']"
@@ -57,8 +59,9 @@ const rules = [
       bg-color="white"
       variant="outlined"
       density="compact"
-      :placeholder="placeholder"
       :rules
+      :disabled
+      :placeholder
     />
 
     <div v-else class="px-2 col-span-2">

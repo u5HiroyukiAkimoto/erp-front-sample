@@ -7,7 +7,7 @@ definePageMeta({
       to: '/transactions',
     },
     {
-      title: '入金の新規登録',
+      title: '入金の編集',
       to: '',
     },
   ],
@@ -29,7 +29,7 @@ definePageMeta({
         </span>
       </v-card-title>
 
-      <ContainersTransactionsDepositForm />
+      <ContainersTransactionsCreditForm :is-editable="true" />
     </v-card-item>
   </v-card>
 
