@@ -35,14 +35,14 @@ const headers = [
     headerProps: { class: '!bg-primary-light' },
   },
   {
-    title: 'PJ名',
+    title: 'プロジェクト名',
     value: 'project',
     sortable: true,
     color: 'primary',
     headerProps: { class: '!bg-primary-light' },
   },
   {
-    title: 'サイトID',
+    title: 'オーダーID',
     value: 'siteId',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },

@@ -40,8 +40,8 @@ describe('UiTransactionsTable', () => {
     })
     // ヘッダー
     expect(wrapper.text()).toContain('部門')
-    expect(wrapper.text()).toContain('PJ名')
-    expect(wrapper.text()).toContain('サイトID')
+    expect(wrapper.text()).toContain('プロジェクト名')
+    expect(wrapper.text()).toContain('オーダーID')
     expect(wrapper.text()).toContain('取引先')
     expect(wrapper.text()).toContain('工事名')
     expect(wrapper.text()).toContain('金額(税別)')

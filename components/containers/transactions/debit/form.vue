@@ -58,10 +58,10 @@ const REQUIRED_FIELDS = [
 
 const FIELD_LABELS: Record<string, string> = {
   orderNumber: '注文番号',
-  orderId: '注文ID',
+  orderId: 'オーダーID',
   payeeName: '受取人名',
-  amountExTax: '税抜金額',
-  amountIncTax: '税込金額',
+  amountExTax: '支払金額（税別）',
+  amountIncTax: '支払金額（税込）',
   taxRate: '税率',
   paymentDueDate: '支払期日',
   paymentMethod: '支払方法',

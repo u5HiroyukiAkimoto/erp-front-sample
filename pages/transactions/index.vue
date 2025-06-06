@@ -8,17 +8,6 @@ definePageMeta({
     },
   ],
 })
-
-const onClickCreditPage = () => {
-  navigateTo('/transactions/credit/new')
-}
-
-const onClickDebitPage = () => {
-  navigateTo('/transactions/debit/new')
-}
-const onClickCsvPage = () => {
-  navigateTo('/transactions/csv')
-}
 </script>
 
 <template>
@@ -28,27 +17,15 @@ const onClickCsvPage = () => {
   </div>
 
   <!-- 入出金情報の登録ボタン -->
-  <div class="mb-4">
-    <div class="flex justify-end gap-2">
-      <v-btn color="primaryDark" @click="onClickCreditPage">
-        入金新規登録
-        <v-icon class="ml-2">mdi-plus</v-icon>
-      </v-btn>
-
-      <v-btn color="primaryDark" @click="onClickDebitPage">
-        出金新規登録
-        <v-icon class="ml-2">mdi-plus</v-icon>
-      </v-btn>
-
-      <v-btn color="primaryDark" @click="onClickCsvPage">
-        CSVインポート
-        <v-icon class="ml-2">mdi-plus</v-icon>
-      </v-btn>
-    </div>
-  </div>
+  <UiTransactionsCreateButtons />
 
   <div class="mb-4">
     <ContainersTransactionsSearch />
   </div>
-  <ContainersTransactionsTable />
+  <div class="mb-10">
+    <ContainersTransactionsTable />
+  </div>
+  <div class="px-10">
+    <ContainersTransactionsCsvDownload />
+  </div>
 </template>

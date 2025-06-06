@@ -44,8 +44,8 @@ const handleSubmit = () => {
 
 // dummy
 const orderItems = [
-  { value: 'order123', title: 'オーダーA' },
-  { value: 'order456', title: 'オーダーB' },
+  { value: 'order123', title: 'order123' },
+  { value: 'order456', title: 'order456' },
 ]
 const payeeNameItems = [
   { value: '株式会社サンプル', title: '株式会社サンプル' },
@@ -81,8 +81,8 @@ const isHandNoteSelected = computed(() =>
         v-model="formData.orderId"
         :required="isEditable"
         :is-editable
-        label="オーダー名"
-        tooltip="オーダー名を選択または入力"
+        label="オーダーID"
+        tooltip="オーダーIDを選択または入力"
         placeholder="例: order123"
         :items="orderItems"
         class="border-b lg:border-t lg:border-r lg:border-l"
@@ -103,8 +103,8 @@ const isHandNoteSelected = computed(() =>
         v-model="formData.amountExTax"
         :required="isEditable"
         :is-editable
-        label="請求金額（税別）"
-        tooltip="請求金額（税別）を入力"
+        label="支払金額（税別）"
+        tooltip="支払金額（税別）を入力"
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r lg:border-l"
@@ -124,8 +124,8 @@ const isHandNoteSelected = computed(() =>
         v-model="formData.amountIncTax"
         :required="isEditable"
         :is-editable
-        label="請求金額（税込）"
-        tooltip="請求金額（税込）を入力"
+        label="支払金額（税込）"
+        tooltip="支払金額（税込）を入力"
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r lg:border-l"
@@ -136,8 +136,8 @@ const isHandNoteSelected = computed(() =>
         :required="isEditable"
         :is-editable
         :options="PAYMENT_METHOD_OPTIONS"
-        label="入金方法"
-        tooltip="入金方法を選択（複数選択可）"
+        label="支払方法"
+        tooltip="支払方法を選択（複数選択可）"
         class="border-b lg:border-l"
       />
 
