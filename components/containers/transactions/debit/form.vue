@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-import type {
-  ApiResponse,
-  DebitRecord,
-} from '@/components/containers/transactions/types/api'
+import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -124,7 +121,35 @@ const validateForm = () => {
 }
 
 const isSubmitting = ref(false)
-// フォーム送信ハンドラー
+type DebitRecord = {}
+const postDebitData = async () => {
+  try {
+    isSubmitting.value = true
+
+    // APIへの送信処理
+    const runtimeConfig = useRuntimeConfig()
+    const { error } = await useFetch<DebitRecord, ApiErrorResponse>('/debits', {
+      method: 'POST',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: formData.value,
+    })
+
+    if (error.value) {
+      // エラー時
+      throw new Error(
+        `${error.value.message} (エラーコード: ${error.value.meta})`
+      )
+    }
+    showSuccess('出金情報を登録しました')
+    navigateTo('/transactions')
+  } catch (error) {
+    console.error(error)
+    showError('登録に失敗しました')
+  } finally {
+    isSubmitting.value = false
+  }
+}
+
 const onSubmit = async () => {
   const errors = validateForm()
   if (errors.length > 0) {
@@ -132,36 +157,7 @@ const onSubmit = async () => {
     return
   }
 
-  try {
-    isSubmitting.value = true
-
-    // APIへの送信処理
-    const { error: fetchError } = await useFetch<ApiResponse<DebitRecord>>(
-      '/debits',
-      {
-        method: 'POST',
-        body: formData.value,
-      }
-    )
-
-    if (fetchError.value) {
-      console.error(fetchError.value)
-      showError('出金の登録に失敗しました')
-    }
-
-    // 送信成功後の処理
-    showSuccess('出金情報を登録しました')
-
-    // 一覧画面に戻る
-    setTimeout(() => {
-      navigateTo('/transactions')
-    }, 1000) // スナックバーの表示を少し待ってから遷移
-  } catch (error) {
-    console.error('登録エラー:', error)
-    showError('登録に失敗しました')
-  } finally {
-    isSubmitting.value = false
-  }
+  await postDebitData()
 }
 
 const onClickCancel = () => {

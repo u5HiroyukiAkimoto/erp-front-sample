@@ -1,4 +1,4 @@
-// エラー時レスポンス
+// ── 失敗時のレスポンス ──
 export type ApiErrorResponse = {
   /** エラーコード (例: "5001") */
   meta: string
@@ -6,10 +6,12 @@ export type ApiErrorResponse = {
   message: string
 }
 
-// 成功時レスポンス
-export type ApiSuccessResponse<T> = T
+// ── 成功時のレスポンス ──
+// T が何であれ、meta/message は絶対に含まれないと明示
+export type ApiSuccessResponse<T> = T & {
+  meta?: undefined
+  message?: undefined
+}
 
-export type DebitRecord = ''
-
-// エラー／成功どちらの形でも受け取れる汎用レスポンス型
+// ── 汎用レスポンス ──
 export type ApiResponse<T> = ApiErrorResponse | ApiSuccessResponse<T>
