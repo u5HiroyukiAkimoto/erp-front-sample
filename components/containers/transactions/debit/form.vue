@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
+import type {
+  ApiResponse,
+  DebitRecord,
+} from '@/components/containers/transactions/types/api'
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -132,7 +136,18 @@ const onSubmit = async () => {
     isSubmitting.value = true
 
     // APIへの送信処理
-    await new Promise((resolve) => setTimeout(resolve, 1000)) // 仮の遅延
+    const { error: fetchError } = await useFetch<ApiResponse<DebitRecord>>(
+      '/debits',
+      {
+        method: 'POST',
+        body: formData.value,
+      }
+    )
+
+    if (fetchError.value) {
+      console.error(fetchError.value)
+      showError('出金の登録に失敗しました')
+    }
 
     // 送信成功後の処理
     showSuccess('出金情報を登録しました')

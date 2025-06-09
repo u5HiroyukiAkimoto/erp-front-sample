@@ -9,6 +9,7 @@ export default defineNuxtConfig({
     public: {
       config: {
         environment: process.env.NODE_ENV || 'development',
+        baseURL: process.env.NUXT_PUBLIC_API_BASE || '',
       },
     },
   },
