@@ -102,6 +102,15 @@ const onClickDelete = () => {
 </script>
 
 <template>
+  <v-overlay
+    v-model="isSubmitting"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <UiTransactionsDebitForm
     v-model="formData"
     :is-editable="isEditable"
