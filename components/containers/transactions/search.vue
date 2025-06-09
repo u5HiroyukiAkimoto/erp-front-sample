@@ -41,7 +41,7 @@ const searchConditions = ref<searchConditions>({
 })
 
 // 検索実行関数
-const executeSearch = () => {
+const onSearch = () => {
   const baseData = {
     branchName: searchConditions.value.branchName,
     department: searchConditions.value.department,
@@ -78,7 +78,7 @@ const executeSearch = () => {
     ...tabSpecificData,
   }
 
-  console.log('検索条件:', searchData)
+  console.log('payload:', searchData)
 
   // 値があるものだけ抽出してクエリパラメータに変換
   const filtered = Object.entries(searchData)
@@ -94,26 +94,6 @@ const executeSearch = () => {
   const queryParams = new URLSearchParams(filtered).toString()
 
   console.log('検索条件用パラメーター:', queryParams)
-}
-
-// 入力リセット関数
-const resetForm = () => {
-  searchConditions.value.branchName = ''
-  searchConditions.value.department = ''
-  searchConditions.value.projectName = ''
-  searchConditions.value.siteId = ''
-  searchConditions.value.orderId = ''
-  searchConditions.value.orderName = ''
-  searchConditions.value.workName = ''
-  searchConditions.value.customerName = ''
-  searchConditions.value.dueDate = ''
-  searchConditions.value.categoryName = ''
-  searchConditions.value.isSbRelated = ''
-  searchConditions.value.debitsDate = ''
-  searchConditions.value.amountMin = ''
-  searchConditions.value.amountMax = ''
-  searchConditions.value.invoiceType = ''
-  searchConditions.value.remarks = ''
 }
 </script>
 
@@ -135,23 +115,7 @@ const resetForm = () => {
       </div>
     </div>
 
-    <v-form @submit.prevent="executeSearch">
-      <UiTransactionsSearchFormFields v-model="searchConditions" />
-      <v-col class="flex justify-center">
-        <v-btn color="primaryDark" size="large" width="120" type="submit">
-          検索
-        </v-btn>
-        <v-btn
-          color="grey-lighten-1"
-          size="large"
-          width="120"
-          class="ml-4"
-          @click="resetForm"
-        >
-          リセット
-        </v-btn>
-      </v-col>
-    </v-form>
+    <UiTransactionsSearch v-model="searchConditions" @submit="onSearch" />
   </div>
 </template>
 
