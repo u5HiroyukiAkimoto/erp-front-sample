@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
@@ -86,6 +87,16 @@ const isHandNoteSelected = computed(() =>
         class="border-b lg:border-t lg:border-r lg:border-l"
       />
 
+      <UiFormRowTextField
+        v-model="formData.constructionName"
+        :required="isEditable"
+        :is-editable="false"
+        label="工事名"
+        tooltip="工事名を入力"
+        placeholder="例: 〇〇工事"
+        class="border-b lg:border-l"
+      />
+
       <UiFormRowAutocomplete
         v-model="formData.payeeName"
         :required="isEditable"
@@ -94,6 +105,16 @@ const isHandNoteSelected = computed(() =>
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
         :items="payeeNameItems"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.subjectName"
+        :required="isEditable"
+        :is-editable
+        label="科目名"
+        tooltip="科目名を選択"
+        :options="SUBJECT_OPTIONS"
         class="border-b lg:border-l"
       />
 

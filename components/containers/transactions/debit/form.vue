@@ -16,6 +16,8 @@ const { isEditable } = props
 const formData = ref<TransactionDebitFormData>({
   orderNumber: '123231',
   orderId: 'order123',
+  subjectName: '未成工事受入金',
+  constructionName: '〇〇工事',
   payeeName: '株式会社サンプル',
   amountExTax: '1000000',
   amountIncTax: '1100000',
@@ -45,6 +47,7 @@ const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
   'payeeName',
+  'subjectName',
   'amountExTax',
   'amountIncTax',
   'taxRate',
@@ -57,6 +60,7 @@ const REQUIRED_FIELDS = [
 const FIELD_LABELS: Record<string, string> = {
   orderNumber: '注文番号',
   orderId: 'オーダーID',
+  subjectName: '科目名',
   payeeName: '受取人名',
   amountExTax: '支払金額（税別）',
   amountIncTax: '支払金額（税込）',
@@ -131,7 +135,7 @@ const onSubmit = async () => {
     await new Promise((resolve) => setTimeout(resolve, 1000)) // 仮の遅延
 
     // 送信成功後の処理
-    showSuccess('入金情報を登録しました')
+    showSuccess('出金情報を登録しました')
 
     // 一覧画面に戻る
     setTimeout(() => {
