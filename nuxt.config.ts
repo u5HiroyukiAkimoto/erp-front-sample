@@ -20,6 +20,12 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     'vuetify-nuxt-module',
   ],
+  imports: {
+    dirs: [
+      // Scan top-level composables
+      '~/composables',
+    ],
+  },
   devtools: { enabled: true },
   css: ['@fortawesome/fontawesome-svg-core/styles.css'],
   vuetify: {
