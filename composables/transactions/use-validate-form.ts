@@ -12,7 +12,7 @@ export const REQUIRED_FIELDS = [
   'paymentMethod',
   'paymentRatio',
   'siteData',
-] as const
+] as (keyof TransactionDebitFormData)[]
 
 export const FIELD_LABELS = {
   orderNumber: '注文番号',
@@ -27,7 +27,7 @@ export const FIELD_LABELS = {
   paymentRatio: '支払比率',
   siteData: 'サイトデータ',
   remarks: '備考',
-} as const
+} as Record<(typeof REQUIRED_FIELDS)[number], string>
 
 export const useValidateDebitForm = (
   formData: Readonly<Ref<TransactionDebitFormData>>
