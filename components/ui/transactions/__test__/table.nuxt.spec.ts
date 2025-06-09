@@ -5,26 +5,76 @@ import Table from '~/components/ui/transactions/table.vue'
 
 const items = [
   {
-    department: '部門A',
-    project: 'PJ1',
-    siteId: 'SITE-001',
-    client: 'クライアントA',
-    construction: '工事A',
-    amount: '100,000円',
-    scheduledDate: '2025/05/20',
-    billingType: '着手金',
-    note: 'テスト備考',
+    type: '入金',
+    department: '部門名A一部...',
+    project: '************',
+    siteId: '999999999999999...',
+    orderId: 'dummy',
+    constructionName: 'dummy',
+    creditSupplierName: 'dummy',
+    creditOrderNumber: 'dummy',
+    creditInvoiceAmountPreTax: 'dummy',
+    creditInvoiceAmountWithTax: 'dummy',
+    creditTaxCategory: 'dummy',
+    creditTaxRate: 'dummy',
+    creditInvoiceNumber: 'dummy',
+    creditInvoiceDate: 'dummy',
+    creditAcceptanceDate: 'dummy',
+    creditRecordingDate: 'dummy',
+    creditExpectedPaymentDate: 'dummy',
+    creditCategoryName: 'dummy',
+    creditIsSbRelated: 'dummy',
+    creditElectronicBill: 'dummy',
+    creditNote: 'dummy',
+    creditUpdatedAt: 'dummy',
+    paymentSupplierName: 'dummy',
+    paymentQualifiedBusinessNumber: 'dummy',
+    paymentCategoryName: 'dummy',
+    paymentAmountPreTax: 'dummy',
+    paymentAmountWithTax: 'dummy',
+    paymentTaxCategory: 'dummy',
+    paymentTaxRate: 'dummy',
+    paymentRecordingDate: 'dummy',
+    paymentExpectedDate: 'dummy',
+    paymentElectronicBill: 'dummy',
+    paymentNote: 'dummy',
+    paymentUpdatedAt: 'dummy',
   },
   {
-    department: '部門B',
-    project: 'PJ2',
-    siteId: 'SITE-002',
-    client: 'クライアントB',
-    construction: '工事B',
-    amount: '200,000円',
-    scheduledDate: '2025/05/21',
-    billingType: '中間金',
-    note: '備考2',
+    type: '入金',
+    department: '部門名A一部...',
+    project: '************',
+    siteId: '999999999999999...',
+    orderId: 'dummy',
+    constructionName: 'dummy',
+    creditSupplierName: 'dummy',
+    creditOrderNumber: 'dummy',
+    creditInvoiceAmountPreTax: 'dummy',
+    creditInvoiceAmountWithTax: 'dummy',
+    creditTaxCategory: 'dummy',
+    creditTaxRate: 'dummy',
+    creditInvoiceNumber: 'dummy',
+    creditInvoiceDate: 'dummy',
+    creditAcceptanceDate: 'dummy',
+    creditRecordingDate: 'dummy',
+    creditExpectedPaymentDate: 'dummy',
+    creditCategoryName: 'dummy',
+    creditIsSbRelated: 'dummy',
+    creditElectronicBill: 'dummy',
+    creditNote: 'dummy',
+    creditUpdatedAt: 'dummy',
+    paymentSupplierName: 'dummy',
+    paymentQualifiedBusinessNumber: 'dummy',
+    paymentCategoryName: 'dummy',
+    paymentAmountPreTax: 'dummy',
+    paymentAmountWithTax: 'dummy',
+    paymentTaxCategory: 'dummy',
+    paymentTaxRate: 'dummy',
+    paymentRecordingDate: 'dummy',
+    paymentExpectedDate: 'dummy',
+    paymentElectronicBill: 'dummy',
+    paymentNote: 'dummy',
+    paymentUpdatedAt: 'dummy',
   },
 ]
 
@@ -39,25 +89,76 @@ describe('UiTransactionsTable', () => {
       },
     })
     // ヘッダー
+    expect(wrapper.text()).toContain('入/出')
     expect(wrapper.text()).toContain('部門')
     expect(wrapper.text()).toContain('プロジェクト名')
+    expect(wrapper.text()).toContain('サイトID')
     expect(wrapper.text()).toContain('オーダーID')
-    expect(wrapper.text()).toContain('取引先')
     expect(wrapper.text()).toContain('工事名')
-    expect(wrapper.text()).toContain('金額(税別)')
+    expect(wrapper.text()).toContain('顧客名')
+    expect(wrapper.text()).toContain('客先の注文書番号')
+    expect(wrapper.text()).toContain('請求金額(税別)')
+    expect(wrapper.text()).toContain('請求金額(税込)')
+    expect(wrapper.text()).toContain('課税区分')
+    expect(wrapper.text()).toContain('税率')
+    expect(wrapper.text()).toContain('MTI発行した請求書番号')
+    expect(wrapper.text()).toContain('請求日')
+    expect(wrapper.text()).toContain('検収日')
+    expect(wrapper.text()).toContain('計上日')
     expect(wrapper.text()).toContain('入金予定日')
-    expect(wrapper.text()).toContain('請求の種別')
+    expect(wrapper.text()).toContain('科目名')
+    expect(wrapper.text()).toContain('SB関連工事か否か')
+    expect(wrapper.text()).toContain('でんさい/手形')
     expect(wrapper.text()).toContain('備考')
+    expect(wrapper.text()).toContain('更新日時')
+    expect(wrapper.text()).toContain('支払先名')
+    expect(wrapper.text()).toContain('適格事業者番号')
+    expect(wrapper.text()).toContain('科目名')
+    expect(wrapper.text()).toContain('支払金額(税別)')
+    expect(wrapper.text()).toContain('支払金額(税込)')
+    expect(wrapper.text()).toContain('課税区分')
+    expect(wrapper.text()).toContain('税率')
+    expect(wrapper.text()).toContain('計上日')
+    expect(wrapper.text()).toContain('支払予定日')
+    expect(wrapper.text()).toContain('でんさい/手形')
+    expect(wrapper.text()).toContain('備考')
+    expect(wrapper.text()).toContain('更新日時')
+
     // データ
-    expect(wrapper.text()).toContain('部門A')
-    expect(wrapper.text()).toContain('PJ1')
-    expect(wrapper.text()).toContain('SITE-001')
-    expect(wrapper.text()).toContain('クライアントA')
-    expect(wrapper.text()).toContain('工事A')
-    expect(wrapper.text()).toContain('100,000円')
-    expect(wrapper.text()).toContain('2025/05/20')
-    expect(wrapper.text()).toContain('着手金')
-    expect(wrapper.text()).toContain('テスト備考')
+    expect(wrapper.text()).toContain('入金')
+    expect(wrapper.text()).toContain('部門名A一部...')
+    expect(wrapper.text()).toContain('************')
+    expect(wrapper.text()).toContain('999999999999999...')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
+    expect(wrapper.text()).toContain('dummy')
   })
 
   it('emits click event when row is clicked', async () => {

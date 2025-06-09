@@ -22,10 +22,14 @@ definePageMeta({
   <div class="mb-4">
     <ContainersTransactionsSearch />
   </div>
-  <div class="mb-10">
+  <div class="mb-4">
     <ContainersTransactionsTable />
   </div>
-  <div class="px-10">
-    <ContainersTransactionsCsvDownload />
+  <div class="flex justify-end">
+    <v-btn color="primaryDark" text="CSVダウンロード">
+      <template #prepend>
+        <v-icon icon="mdi-download" color="white" />
+      </template>
+    </v-btn>
   </div>
 </template>
