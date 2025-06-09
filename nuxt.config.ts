@@ -21,10 +21,7 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module',
   ],
   imports: {
-    dirs: [
-      // Scan top-level composables
-      '~/composables',
-    ],
+    dirs: ['~/composables/**'],
   },
   devtools: { enabled: true },
   css: ['@fortawesome/fontawesome-svg-core/styles.css'],
