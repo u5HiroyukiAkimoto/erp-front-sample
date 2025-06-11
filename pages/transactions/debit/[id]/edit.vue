@@ -63,6 +63,8 @@ const onSubmit = async () => {
     navigateTo('/transactions')
   } catch (err) {
     const error = err as ApiErrorResponse
+    console.log(error);
+    
     console.error('API Error:', error)
     const errorMessage = error.message || '不明なエラーが発生しました'
     showError(`${errorMessage} エラーコード: ${error.meta}`)

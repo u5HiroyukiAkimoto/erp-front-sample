@@ -80,24 +80,36 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
-    const postDebit = useFetch<unknown, ApiErrorResponse>('/debits', {
+    const { error } = await useFetch<unknown, ApiErrorResponse>('/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
       body: formData.value,
     })
 
-    return await postDebit
+    if (error.value) {
+      console.error(error.value)
+      return Promise.reject(error.value)
+    }
+
+    return Promise.resolve()
   }
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    const putDebit = useFetch<unknown, ApiErrorResponse>(`/debits/${id}`, {
-      method: 'PUT',
-      baseURL: runtimeConfig.public.config.baseURL,
-      body: formData.value,
-    })
+    const { error } = await useFetch<unknown, ApiErrorResponse>(
+      `/debits/${id}`,
+      {
+        method: 'PUT',
+        baseURL: runtimeConfig.public.config.baseURL,
+        body: formData.value,
+      }
+    )
 
-    return await putDebit
+    if (error.value) {
+      return Promise.reject(error.value)
+    }
+
+    return Promise.resolve()
   }
 
   return {
