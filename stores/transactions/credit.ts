@@ -67,7 +67,6 @@ export const useCreditStore = defineStore('credit', () => {
         baseURL: runtimeConfig.public.config.baseURL,
         body: formData.value,
       })
-      return Promise.resolve()
     } catch (error) {
       return Promise.reject(error)
     }
