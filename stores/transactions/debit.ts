@@ -1,9 +1,5 @@
-import { defineStore } from 'pinia'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-import type {
-  // ApiErrorResponse, // $fetchがエラーをスローするため、ここでは直接使用しない
-  DebitApiResponse,
-} from '@/components/containers/transactions/types/api'
+import type { DebitApiResponse } from '@/components/containers/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionDebitFormData = {
@@ -25,6 +21,22 @@ const initialFormData: TransactionDebitFormData = {
 export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
+
+  watch(
+    () => formData.value.paymentMethod,
+    (newVal) => {
+      // FIXME: paymentMethodが変更されたときの処理
+      if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
+      if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
+        formData.value.siteData = 0
+        formData.value.paymentRatio = 0
+      }
+      if (!newVal.includes('手形')) {
+        formData.value.paymentDueDate = ''
+      }
+    },
+    { deep: true }
+  )
 
   // フォームデータを初期値にリセット
   const resetForm = () => {

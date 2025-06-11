@@ -21,21 +21,6 @@ type Emit = {
 }
 const emit = defineEmits<Emit>()
 
-// watch処理をコンポーネントに移動
-watch(
-  () => formData.value.paymentMethod,
-  (newVal) => {
-    if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
-      formData.value.siteData = 0
-      formData.value.paymentRatio = 0
-    }
-    if (!newVal.includes('手形')) {
-      formData.value.paymentDueDate = ''
-    }
-  },
-  { deep: true }
-)
-
 const onSubmit = async () => {
   const errors = useValidateDebitForm(formData)
   if (errors.length > 0) {
