@@ -34,7 +34,7 @@ const onSubmit = async () => {
     showSuccess('入金データを新規登録しました')
     navigateTo('/transactions')
   } catch (err) {
-    handleApiError(err, '出金データの登録に失敗しました。')
+    handleApiError(err, '入金データの登録に失敗しました。')
   }
   isSubmitting.value = false
 }
