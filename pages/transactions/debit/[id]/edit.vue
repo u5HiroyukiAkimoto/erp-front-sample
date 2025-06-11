@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useApiErrorHandling } from '@/composables/useApiErrorHandling'
-
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
