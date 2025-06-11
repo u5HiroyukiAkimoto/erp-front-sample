@@ -1,5 +1,6 @@
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
+// FIXME: 必須項目の精査
 export const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
@@ -14,6 +15,7 @@ export const REQUIRED_FIELDS = [
   'siteData',
 ] as (keyof TransactionDebitFormData)[]
 
+// FIXME: ラベルの精査
 export const FIELD_LABELS = {
   orderNumber: '注文番号',
   orderId: 'オーダーID',
@@ -34,6 +36,7 @@ export const useValidateDebitForm = (
 ) => {
   const errors: string[] = []
   for (const field of REQUIRED_FIELDS) {
+    // FIXME: 条件式が変更になる
     // 'siteData' と 'paymentRatio' と 'paymentDueDate' は特定の条件下でのみ必須
     if (
       field === 'siteData' ||
