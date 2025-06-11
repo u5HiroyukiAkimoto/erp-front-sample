@@ -1,6 +1,9 @@
 import { defineStore } from 'pinia'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
+import type {
+  ApiErrorResponse,
+  DebitApiResponse,
+} from '@/components/containers/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionDebitFormData = {
@@ -34,19 +37,45 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = { ...data }
   }
 
-  // 出勤情報を取得 (GET)
-  const getDebitData = async (id: string) => {
-    const getDebit = useFetch<TransactionDebitFormData, ApiErrorResponse>(
-      `/debits/${id}`,
-      {
-        method: 'GET',
-        baseURL: runtimeConfig.public.config.baseURL,
-        query: {
-          include: 'siteData',
-        },
-      }
-    )
-    return await getDebit
+  // 出金情報を取得 (GET)
+  const getDebitData = async (id: string): Promise<void> => {
+    const { data: apiResponseRef, error } = await useFetch<
+      DebitApiResponse,
+      ApiErrorResponse
+    >(`/debits/${id}`, {
+      method: 'GET',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
+
+    if (error.value) {
+      console.error(error.value)
+      resetForm() // エラー時はフォームをリセット
+      return Promise.reject(error.value)
+    }
+
+    const apiData = apiResponseRef.value
+    if (!apiData) {
+      resetForm()
+      return Promise.reject(new Error('データが取得できませんでした'))
+    }
+
+    // APIレスポンスからフォームデータへ変換してformData stateを更新
+    formData.value = {
+      orderNumber: apiData.order_number,
+      orderId: String(apiData.order_id),
+      subjectName: apiData.category_name,
+      constructionName: '', // FIXME: APIレスポンス待ち（工事名）
+      payeeName: apiData.supplier_name,
+      amountExTax: String(apiData.amount_pre_tax),
+      amountIncTax: String(apiData.amount_with_tax),
+      taxRate: apiData.tax_rate,
+      paymentDueDate: apiData.expected_debit_date,
+      paymentMethod: initialFormData.paymentMethod, // FIXME: APIレスポンス待ち（支払方法）
+      paymentRatio: apiData.electronic_bill_ratio,
+      siteData: apiData.site_days,
+      remarks: apiData.remarks,
+    }
+    return Promise.resolve()
   }
 
   // 出金情報を登録 (POST)
