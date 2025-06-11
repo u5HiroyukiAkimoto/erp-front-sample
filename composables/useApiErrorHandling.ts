@@ -7,8 +7,6 @@ export const useApiErrorHandling = () => {
     defaultMessage: string = '不明なエラーが発生しました。',
     defaultCode: string = 'N/A'
   ) => {
-    console.error('Raw API Error:', err)
-
     let errorMessage = defaultMessage
     let errorCode = defaultCode
 
