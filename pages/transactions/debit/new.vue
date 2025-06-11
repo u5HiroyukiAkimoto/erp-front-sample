@@ -29,7 +29,6 @@ const isSubmitting = ref(false)
 const onSubmit = async () => {
   try {
     isSubmitting.value = true
-
     await postDebitData()
 
     showSuccess('出金データを新規登録しました')
@@ -37,7 +36,6 @@ const onSubmit = async () => {
   } catch (err) {
     handleApiError(err, '出金データの登録に失敗しました。')
   }
-
   isSubmitting.value = false
 }
 </script>

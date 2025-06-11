@@ -17,7 +17,6 @@ const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
 
 const creditStore = useCreditStore()
-const { formData } = storeToRefs(creditStore)
 const { resetForm, postCreditData } = creditStore
 
 const { handleApiError } = useApiErrorHandling()
@@ -28,16 +27,8 @@ onMounted(() => {
 
 const isSubmitting = ref(false)
 const onSubmit = async () => {
-  isSubmitting.value = true
   try {
-    // TODO: バリデーション処理 (必要であれば useValidateCreditForm のような composable を作成)
-    // const errors = useValidateCreditForm(formData)
-    // if (errors.length > 0) {
-    //   showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
-    //   isSubmitting.value = false // return 前に false にする
-    //   return
-    // }
-
+    isSubmitting.value = true
     await postCreditData()
 
     showSuccess('入金データを新規登録しました')
@@ -74,7 +65,6 @@ const onSubmit = async () => {
       </v-card-title>
 
       <ContainersTransactionsCreditForm
-        v-model="formData"
         :is-editable="true"
         @submit="onSubmit"
       />
