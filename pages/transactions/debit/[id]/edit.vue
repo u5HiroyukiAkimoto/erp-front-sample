@@ -12,9 +12,68 @@ definePageMeta({
     },
   ],
 })
+
+const snackbarStore = useSnackbarStore()
+const { showSuccess } = snackbarStore
+
+const debitStore = useDebitStore()
+const { resetForm, getDebitData, putDebitData } = debitStore
+const { handleApiError } = useApiErrorHandling()
+
+const route = useRoute()
+const { id } = route.params
+
+onMounted(async () => {
+  resetForm()
+  await fetchData()
+})
+
+const isSubmitting = ref(false)
+const fetchData = async () => {
+  if (!id || typeof id !== 'string') {
+    handleApiError(new Error('出金データのIDが見つかりません。'))
+    return
+  }
+
+  isSubmitting.value = true
+  try {
+    await getDebitData(id)
+  } catch (err) {
+    handleApiError(err, '出金データの取得に失敗しました。')
+    resetForm()
+    navigateTo('/transactions')
+  }
+  isSubmitting.value = false
+}
+
+const onSubmit = async () => {
+  if (!id || typeof id !== 'string') {
+    handleApiError(new Error('出金データのIDが見つかりません。'))
+    return
+  }
+
+  try {
+    isSubmitting.value = true
+    await putDebitData(id)
+    showSuccess('出金データを更新しました')
+    navigateTo('/transactions')
+  } catch (err) {
+    handleApiError(err, '出金データの更新に失敗しました。') // composable を使用してエラー処理
+  }
+  isSubmitting.value = false
+}
 </script>
 
 <template>
+  <v-overlay
+    v-model="isSubmitting"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -29,7 +88,7 @@ definePageMeta({
         </span>
       </v-card-title>
 
-      <ContainersTransactionsDebitForm :is-editable="true" />
+      <ContainersTransactionsDebitForm :is-editable="true" @submit="onSubmit" />
     </v-card-item>
   </v-card>
 
