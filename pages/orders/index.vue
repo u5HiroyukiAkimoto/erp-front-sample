@@ -17,14 +17,13 @@ definePageMeta({
     <h1 class="text-2xl font-bold">オーダーID管理</h1>
   </div>
 
-  <!-- 入出金情報の登録ボタン -->
   <div class="flex justify-end items-center gap-2 mb-4">
     <v-btn color="primaryDark" to="/orders/new">
-      新規オーダーID登録
+      個別登録
       <v-icon class="ml-1">mdi-plus</v-icon>
     </v-btn>
     <v-btn color="primaryDark" to="/orders/csv">
-      CSV一括登録
+      CSV新規登録
       <v-icon class="ml-1">mdi-plus</v-icon>
     </v-btn>
   </div>
