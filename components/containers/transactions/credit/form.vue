@@ -15,7 +15,6 @@ const { isEditable } = props
 // フォームデータの初期値
 const formData = ref<TransactionCreditFormData>({
   orderNumber: '123231',
-  siteId: 'site456',
   orderId: 'order123',
   customerName: '株式会社サンプル',
   workName: 'サンプル工事',
@@ -33,7 +32,6 @@ const formData = ref<TransactionCreditFormData>({
   paymentRatio: 10,
   inspectionDate: '2023-10-15',
   siteData: 20,
-  SBRelatedWork: false,
   remarks: '特記事項など',
 })
 
@@ -67,12 +65,10 @@ const REQUIRED_FIELDS = [
   'paymentRatio',
   'inspectionDate',
   'siteData',
-  'SBRelatedWork',
 ] as const
 
 const FIELD_LABELS: Record<string, string> = {
   orderNumber: '注文書番号',
-  siteId: 'サイトID',
   orderId: 'オーダーID/物件ID',
   customerName: '顧客名',
   workName: '工事名',
@@ -90,7 +86,6 @@ const FIELD_LABELS: Record<string, string> = {
   paymentRatio: '支払比率',
   paymentDate: '支払期日',
   siteData: 'サイト日',
-  SBRelatedWork: 'SB関連工事',
 }
 
 // FIXME: コードが長くなりすぎているので、バリデーションロジックを別のファイルに分割することを検討
