@@ -39,8 +39,8 @@ const fetchData = async () => {
   try {
     await getDebitData(id)
   } catch (err) {
-    handleApiError(err, '出金データの取得に失敗しました。') // composable を使用してエラー処理
-    resetForm() // エラー時にフォームをリセット
+    handleApiError(err, '出金データの取得に失敗しました。')
+    resetForm()
     navigateTo('/transactions')
   }
   isSubmitting.value = false
