@@ -14,6 +14,7 @@ module.exports = {
         primary: {
           light: '#E0EEFD',
           DEFAULT: '#CFE4FC',
+          ldark: '#C9E0F7', // little dark
           dark: '#0360C3',
         },
         gray: {
