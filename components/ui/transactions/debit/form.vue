@@ -36,6 +36,9 @@ const onClickToEditPage = () => {
   emit('toEditPage')
 }
 
+const route = useRoute()
+const isNewPage = computed(() => route.name === 'transactions-debit-new')
+
 // フォーム送信
 const handleSubmit = () => {
   emit('submit')
@@ -212,7 +215,9 @@ const isHandNoteSelected = computed(() =>
       >
         <template v-if="isEditable">
           <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
-          <v-btn color="primaryDark" type="submit">登録</v-btn>
+          <v-btn color="primaryDark" type="submit">{{
+            isNewPage ? '登録' : '更新'
+          }}</v-btn>
         </template>
         <template v-else>
           <v-btn color="error" @click="emit('delete')">
