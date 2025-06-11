@@ -4,7 +4,6 @@ import {
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -14,21 +13,9 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
 })
 const { isEditable } = props
-// defineModelを使用して双方向バインディングを実装
-const formData = defineModel<TransactionDebitFormData>({
-  default: {
-    orderId: '',
-    payeeName: '',
-    amountExTax: '',
-    amountIncTax: '',
-    taxRate: '10%',
-    paymentDueDate: '',
-    paymentMethod: ['現金振込'],
-    paymentRatio: 0,
-    siteData: null,
-    remarks: '',
-  },
-})
+
+const debitStore = useDebitStore()
+const { formData } = storeToRefs(debitStore)
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
-
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
@@ -21,6 +19,8 @@ const { showError } = snackbarStore
 const debitStore = useDebitStore()
 const { resetForm, getDebitData } = debitStore
 
+const { handleApiError } = useApiErrorHandling()
+
 const route = useRoute()
 const { id } = route.params
 
@@ -38,11 +38,8 @@ const fetchData = async () => {
   try {
     await getDebitData(id)
   } catch (err) {
-    const error = err as ApiErrorResponse
-    console.error('API Error:', error)
-    const errorMessage = error.message || '不明なエラーが発生しました'
-    showError(`${errorMessage} エラーコード: ${error.meta}`)
-
+    handleApiError(err, '出金データの取得に失敗しました。')
+    resetForm()
     navigateTo('/transactions')
   }
 }

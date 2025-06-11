@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
-
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
@@ -16,12 +14,13 @@ definePageMeta({
 })
 
 const snackbarStore = useSnackbarStore()
-const { showSuccess, showError } = snackbarStore
+const { showSuccess } = snackbarStore
 
 const debitStore = useDebitStore()
 const { resetForm, postDebitData } = debitStore
 
-// フォームデータの初期値設定とリセット
+const { handleApiError } = useApiErrorHandling()
+
 onMounted(() => {
   resetForm()
 })
@@ -36,10 +35,9 @@ const onSubmit = async () => {
     showSuccess('出金データを新規登録しました')
     navigateTo('/transactions')
   } catch (err) {
-    const error = err as ApiErrorResponse
-    console.error('API Error:', error)
-    const errorMessage = error.message || '不明なエラーが発生しました'
-    showError(`${errorMessage} エラーコード: ${error.meta}`)
+    handleApiError(err, '出金データの登録に失敗しました。')
+    resetForm()
+    navigateTo('/transactions')
   }
 
   isSubmitting.value = false
