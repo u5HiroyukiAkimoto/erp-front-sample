@@ -10,5 +10,6 @@ export default withNuxt({
     'vue/singleline-html-element-content-newline': 'off',
     'vue/max-attributes-per-line': 'off',
     'vue/no-multiple-template-root': 'off',
+    '@typescript-eslint/no-empty-object-type': 'off',
   },
 })
