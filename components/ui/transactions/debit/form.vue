@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {
+  SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
-  SB_RELATED_WORK_OPTIONS,
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
@@ -26,7 +26,6 @@ const formData = defineModel<TransactionDebitFormData>({
     paymentMethod: ['現金振込'],
     paymentRatio: 0,
     siteData: null,
-    SBRelatedWork: false,
     remarks: '',
   },
 })
@@ -88,6 +87,16 @@ const isHandNoteSelected = computed(() =>
         class="border-b lg:border-t lg:border-r lg:border-l"
       />
 
+      <UiFormRowTextField
+        v-model="formData.constructionName"
+        :required="isEditable"
+        :is-editable="false"
+        label="工事名"
+        tooltip="工事名を入力"
+        placeholder="例: 〇〇工事"
+        class="border-b lg:border-l"
+      />
+
       <UiFormRowAutocomplete
         v-model="formData.payeeName"
         :required="isEditable"
@@ -96,6 +105,16 @@ const isHandNoteSelected = computed(() =>
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
         :items="payeeNameItems"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.subjectName"
+        :required="isEditable"
+        :is-editable
+        label="科目名"
+        tooltip="科目名を選択"
+        :options="SUBJECT_OPTIONS"
         class="border-b lg:border-l"
       />
 
@@ -175,17 +194,6 @@ const isHandNoteSelected = computed(() =>
         placeholder="例: 30"
         class="border-b lg:border-r lg:border-l"
         append-text="日"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.SBRelatedWork"
-        :required="isEditable"
-        :is-editable
-        label="SB関連工事"
-        tooltip="SB関連工事を選択"
-        :options="SB_RELATED_WORK_OPTIONS"
-        :col="6"
-        class="border-b lg:border-l lg:border-r lg:col-span-2"
       />
 
       <UiFormRowTextarea

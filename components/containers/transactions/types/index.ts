@@ -1,10 +1,10 @@
 export type PaymentMethod = 'でんさい' | '現金振込' | '手形'
+export type SubjectName = '未成工事受入金' | '完成工事高'
 
 // 入金
 export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
-  siteId: string // サイトID
   orderId: string // 注文ID
   // 顧客情報
   customerName: string // 顧客名
@@ -21,12 +21,11 @@ export type TransactionCreditFormData = {
   paymentDueDate: string // 入金予定日
   // 分類情報
   invoiceType: '着手金' | '中間金' | '完成' // 請求種別
-  subjectName: '未成工事受入金' | '完成工事高' // 請求科目
+  subjectName: SubjectName // 請求科目
   paymentMethod: string[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
   inspectionDate: string // 研修日（オプション）
   siteData: number // 支払サイト（オプション）
-  SBRelatedWork: boolean // SB関連工事かどうか
   // その他
   remarks: string
 }
@@ -36,6 +35,8 @@ export type TransactionDebitFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   orderId: string // 注文ID
+  subjectName: SubjectName // 科目
+  constructionName: string // 工事名
   // 支払い先情報
   payeeName: string // 支払い先名
   // 金額情報
@@ -47,7 +48,6 @@ export type TransactionDebitFormData = {
   siteData: number // 支払サイト（でんさい選択時入力必須）
   paymentDueDate: string // 支払期日（手形選択時入力必須）
   paymentRatio: number // 支払比率（でんさいや手形での受け入れがある場合入職必須）
-  SBRelatedWork: boolean // SB関連工事かどうか
   // 備考
   remarks: string
 }

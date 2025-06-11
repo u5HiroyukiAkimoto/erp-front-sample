@@ -4,7 +4,6 @@ import {
   INVOICE_TYPE_OPTIONS,
   SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
-  SB_RELATED_WORK_OPTIONS,
 } from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
@@ -19,7 +18,6 @@ const { isEditable } = props
 // defineModelを使用して双方向バインディングを実装
 const formData = defineModel<TransactionCreditFormData>({
   default: {
-    siteId: '',
     orderId: '',
     customerName: '',
     workName: '',
@@ -37,7 +35,6 @@ const formData = defineModel<TransactionCreditFormData>({
     paymentRatio: 0,
     siteData: null,
     inspectionDate: '',
-    SBRelatedWork: false,
     remarks: '',
   },
 })
@@ -54,13 +51,9 @@ const handleSubmit = () => {
 }
 
 // dummy
-const siteItems = [
-  { value: 'site123', title: 'サイトA' },
-  { value: 'site456', title: 'サイトB' },
-]
 const orderItems = [
-  { value: 'order123', title: 'オーダーA' },
-  { value: 'order456', title: 'オーダーB' },
+  { value: 'order123', title: 'order123' },
+  { value: 'order456', title: 'order456' },
 ]
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
@@ -91,24 +84,14 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.siteId"
-        :is-editable
-        placeholder="例: site123"
-        label="サイト名"
-        tooltip="サイト名を選択または入力"
-        :items="siteItems"
-        class="border-b lg:border-r lg:border-t"
-      />
-
-      <UiFormRowAutocomplete
         v-model="formData.orderId"
         :required="isEditable"
         :is-editable
-        label="オーダー名"
+        label="オーダーID/物件ID"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
         :items="orderItems"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r lg:border-t"
       />
 
       <UiFormRowTextField
@@ -119,7 +102,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="顧客名を入力または検索"
         placeholder="例: 株式会社ABC"
         :maxlength="CUSTOMER_NAME_MAX_LENGTH"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
@@ -130,7 +113,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="工事名を入力"
         placeholder="例: オフィスビル建設"
         :maxlength="WORK_NAME_MAX_LENGTH"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowTextField
@@ -141,7 +124,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowRadio
@@ -151,7 +134,7 @@ const isHandNoteSelected = computed(() =>
         label="税率"
         tooltip="税率を選択"
         :options="TAX_RATE_OPTIONS"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowTextField
@@ -162,7 +145,7 @@ const isHandNoteSelected = computed(() =>
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
@@ -172,7 +155,7 @@ const isHandNoteSelected = computed(() =>
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowTextField
@@ -182,7 +165,7 @@ const isHandNoteSelected = computed(() =>
         label="請求書番号"
         tooltip="請求書番号を入力"
         placeholder="例: INV-2023-001"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowDate
@@ -192,7 +175,7 @@ const isHandNoteSelected = computed(() =>
         label="請求日"
         tooltip="請求日を入力"
         placeholder="例: 2023/10/01"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowDate
@@ -202,7 +185,7 @@ const isHandNoteSelected = computed(() =>
         label="計上日"
         tooltip="計上日を入力"
         placeholder="例: 2023/10/31"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowDate
@@ -212,7 +195,7 @@ const isHandNoteSelected = computed(() =>
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowRadio
@@ -222,7 +205,7 @@ const isHandNoteSelected = computed(() =>
         label="請求の種別"
         tooltip="請求の種別を選択"
         :options="INVOICE_TYPE_OPTIONS"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowRadio
@@ -232,7 +215,7 @@ const isHandNoteSelected = computed(() =>
         label="科目名"
         tooltip="科目名を選択"
         :options="SUBJECT_OPTIONS"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowCheckbox
@@ -242,7 +225,7 @@ const isHandNoteSelected = computed(() =>
         :options="PAYMENT_METHOD_OPTIONS"
         label="入金方法"
         tooltip="入金方法を選択（複数選択可）"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowNumberField
@@ -254,8 +237,8 @@ const isHandNoteSelected = computed(() =>
         tooltip="比率を入力"
         :precision="2"
         placeholder="例: 30"
-        class="border-b lg:border-r lg:border-l"
         append-text="%"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowNumberField
@@ -266,8 +249,8 @@ const isHandNoteSelected = computed(() =>
         label="サイト日"
         tooltip="サイト日を入力"
         placeholder="例: 30"
-        class="border-b lg:border-r"
         append-text="日"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowDate
@@ -277,16 +260,6 @@ const isHandNoteSelected = computed(() =>
         label="検収日"
         tooltip="検収日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.SBRelatedWork"
-        :required="isEditable"
-        :is-editable
-        label="SB関連工事"
-        tooltip="SB関連工事を選択"
-        :options="SB_RELATED_WORK_OPTIONS"
         class="border-b lg:border-r"
       />
 
