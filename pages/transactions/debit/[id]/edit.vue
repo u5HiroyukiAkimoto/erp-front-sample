@@ -49,10 +49,6 @@ const fetchData = async () => {
 }
 
 const onSubmit = async () => {
-  console.log('====================')
-  console.log('onSubmit called')
-  console.log('====================')
-
   if (!id || typeof id !== 'string') {
     handleApiError(new Error('出金データのIDが見つかりません。'))
     return
