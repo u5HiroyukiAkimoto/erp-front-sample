@@ -48,29 +48,23 @@ export const useDebitStore = defineStore('debit', () => {
     })
 
     if (error.value) {
-      console.error(error.value)
-      resetForm() // エラー時はフォームをリセット
       return Promise.reject(error.value)
     }
 
     const apiData = apiResponseRef.value
-    if (!apiData) {
-      resetForm()
-      return Promise.reject(new Error('データが取得できませんでした'))
-    }
+    if (!apiData) return Promise.resolve()
 
-    // APIレスポンスからフォームデータへ変換してformData stateを更新
     formData.value = {
       orderNumber: apiData.order_number,
       orderId: String(apiData.order_id),
       subjectName: apiData.category_name,
-      constructionName: '', // FIXME: APIレスポンス待ち（工事名）
+      constructionName: apiData.order_name,
       payeeName: apiData.supplier_name,
       amountExTax: String(apiData.amount_pre_tax),
       amountIncTax: String(apiData.amount_with_tax),
       taxRate: apiData.tax_rate,
       paymentDueDate: apiData.expected_debit_date,
-      paymentMethod: initialFormData.paymentMethod, // FIXME: APIレスポンス待ち（支払方法）
+      paymentMethod: initialFormData.paymentMethod,
       paymentRatio: apiData.electronic_bill_ratio,
       siteData: apiData.site_days,
       remarks: apiData.remarks,
@@ -80,23 +74,24 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
-    const { error } = await useFetch<unknown, ApiErrorResponse>('/debits', {
-      method: 'POST',
-      baseURL: runtimeConfig.public.config.baseURL,
-      body: formData.value,
-    })
+    const { data, error } = await useFetch<unknown, ApiErrorResponse>(
+      '/debits',
+      {
+        method: 'POST',
+        baseURL: runtimeConfig.public.config.baseURL,
+        body: formData.value,
+      }
+    )
 
     if (error.value) {
-      console.error(error.value)
       return Promise.reject(error.value)
     }
-
-    return Promise.resolve()
+    return Promise.resolve(data.value)
   }
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    const { error } = await useFetch<unknown, ApiErrorResponse>(
+    const { data, error } = await useFetch<unknown, ApiErrorResponse>(
       `/debits/${id}`,
       {
         method: 'PUT',
@@ -108,8 +103,7 @@ export const useDebitStore = defineStore('debit', () => {
     if (error.value) {
       return Promise.reject(error.value)
     }
-
-    return Promise.resolve()
+    return Promise.resolve(data.value)
   }
 
   return {

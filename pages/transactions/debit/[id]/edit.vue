@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
+import { useApiErrorHandling } from '@/composables/useApiErrorHandling'
 
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
@@ -16,10 +16,11 @@ definePageMeta({
 })
 
 const snackbarStore = useSnackbarStore()
-const { showSuccess, showError } = snackbarStore
+const { showSuccess } = snackbarStore
 
 const debitStore = useDebitStore()
 const { resetForm, getDebitData, putDebitData } = debitStore
+const { handleApiError } = useApiErrorHandling()
 
 const route = useRoute()
 const { id } = route.params
@@ -29,47 +30,38 @@ onMounted(async () => {
   await fetchData()
 })
 
+const isSubmitting = ref(false)
 const fetchData = async () => {
   if (!id || typeof id !== 'string') {
-    showError('出金データのIDが見つかりません。')
+    handleApiError(new Error('出金データのIDが見つかりません。'))
     return
   }
 
+  isSubmitting.value = true
   try {
     await getDebitData(id)
   } catch (err) {
-    const error = err as ApiErrorResponse
-    console.error('API Error:', error)
-    const errorMessage = error.message || '不明なエラーが発生しました'
-    showError(`${errorMessage} エラーコード: ${error.meta}`)
-
+    handleApiError(err, '出金データの取得に失敗しました。') // composable を使用してエラー処理
+    resetForm() // エラー時にフォームをリセット
     navigateTo('/transactions')
   }
+  isSubmitting.value = false
 }
 
-const isSubmitting = ref(false)
 const onSubmit = async () => {
   if (!id || typeof id !== 'string') {
-    showError('出金データのIDが見つかりません。')
+    handleApiError(new Error('出金データのIDが見つかりません。'))
     return
   }
 
   try {
     isSubmitting.value = true
-
     await putDebitData(id)
-
     showSuccess('出金データを更新しました')
     navigateTo('/transactions')
   } catch (err) {
-    const error = err as ApiErrorResponse
-    console.log(error);
-    
-    console.error('API Error:', error)
-    const errorMessage = error.message || '不明なエラーが発生しました'
-    showError(`${errorMessage} エラーコード: ${error.meta}`)
+    handleApiError(err, '出金データの更新に失敗しました。') // composable を使用してエラー処理
   }
-
   isSubmitting.value = false
 }
 </script>
