@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type {
-  ApiErrorResponse,
+  // ApiErrorResponse, // $fetchがエラーをスローするため、ここでは直接使用しない
   DebitApiResponse,
 } from '@/components/containers/transactions/types/api'
 
@@ -24,7 +24,6 @@ const initialFormData: TransactionDebitFormData = {
 
 export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
-
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
   // フォームデータを初期値にリセット
@@ -39,71 +38,58 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
-    const { data: apiResponseRef, error } = await useFetch<
-      DebitApiResponse,
-      ApiErrorResponse
-    >(`/debits/${id}`, {
-      method: 'GET',
-      baseURL: runtimeConfig.public.config.baseURL,
-    })
+    try {
+      const apiData = await $fetch<DebitApiResponse>(`/debits/${id}`, {
+        method: 'GET',
+        baseURL: runtimeConfig.public.config.baseURL,
+      })
 
-    if (error.value) {
-      return Promise.reject(error.value)
+      formData.value = {
+        orderNumber: apiData.order_number,
+        orderId: String(apiData.order_id),
+        subjectName: apiData.category_name,
+        constructionName: '', // FIXME: API修正待ち
+        payeeName: apiData.supplier_name,
+        amountExTax: String(apiData.amount_pre_tax),
+        amountIncTax: String(apiData.amount_with_tax),
+        taxRate: apiData.tax_rate,
+        paymentDueDate: apiData.expected_debit_date,
+        paymentMethod: formData.value.paymentMethod, // FIXME: API修正待ち
+        paymentRatio: apiData.electronic_bill_ratio,
+        siteData: apiData.site_days,
+        remarks: apiData.remarks,
+      }
+    } catch (error) {
+      return Promise.reject(error)
     }
-
-    const apiData = apiResponseRef.value
-    if (!apiData) return Promise.resolve()
-
-    formData.value = {
-      orderNumber: apiData.order_number,
-      orderId: String(apiData.order_id),
-      subjectName: apiData.category_name,
-      constructionName: apiData.order_name,
-      payeeName: apiData.supplier_name,
-      amountExTax: String(apiData.amount_pre_tax),
-      amountIncTax: String(apiData.amount_with_tax),
-      taxRate: apiData.tax_rate,
-      paymentDueDate: apiData.expected_debit_date,
-      paymentMethod: initialFormData.paymentMethod,
-      paymentRatio: apiData.electronic_bill_ratio,
-      siteData: apiData.site_days,
-      remarks: apiData.remarks,
-    }
-    return Promise.resolve()
   }
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
-    const { data, error } = await useFetch<unknown, ApiErrorResponse>(
-      '/debits',
-      {
+    try {
+      const responseData = await $fetch<{}>('/debits', {
         method: 'POST',
         baseURL: runtimeConfig.public.config.baseURL,
         body: formData.value,
-      }
-    )
-
-    if (error.value) {
-      return Promise.reject(error.value)
+      })
+      return responseData
+    } catch (error) {
+      return Promise.reject(error)
     }
-    return Promise.resolve(data.value)
   }
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    const { data, error } = await useFetch<unknown, ApiErrorResponse>(
-      `/debits/${id}`,
-      {
+    try {
+      const responseData = await $fetch<{}>(`/debits/${id}`, {
         method: 'PUT',
         baseURL: runtimeConfig.public.config.baseURL,
         body: formData.value,
-      }
-    )
-
-    if (error.value) {
-      return Promise.reject(error.value)
+      })
+      return responseData
+    } catch (error) {
+      return Promise.reject(error)
     }
-    return Promise.resolve(data.value)
   }
 
   return {
