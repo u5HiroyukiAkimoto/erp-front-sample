@@ -16,10 +16,10 @@ definePageMeta({
 })
 
 const snackbarStore = useSnackbarStore()
-const { showError } = snackbarStore
+const { showSuccess, showError } = snackbarStore
 
 const debitStore = useDebitStore()
-const { resetForm, getDebitData } = debitStore
+const { resetForm, getDebitData, putDebitData } = debitStore
 
 const route = useRoute()
 const { id } = route.params
@@ -46,9 +46,42 @@ const fetchData = async () => {
     navigateTo('/transactions')
   }
 }
+
+const isSubmitting = ref(false)
+const onSubmit = async () => {
+  if (!id || typeof id !== 'string') {
+    showError('出金データのIDが見つかりません。')
+    return
+  }
+
+  try {
+    isSubmitting.value = true
+
+    await putDebitData(id)
+
+    showSuccess('出金データを更新しました')
+    navigateTo('/transactions')
+  } catch (err) {
+    const error = err as ApiErrorResponse
+    console.error('API Error:', error)
+    const errorMessage = error.message || '不明なエラーが発生しました'
+    showError(`${errorMessage} エラーコード: ${error.meta}`)
+  }
+
+  isSubmitting.value = false
+}
 </script>
 
 <template>
+  <v-overlay
+    v-model="isSubmitting"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -63,7 +96,7 @@ const fetchData = async () => {
         </span>
       </v-card-title>
 
-      <ContainersTransactionsDebitForm :is-editable="true" />
+      <ContainersTransactionsDebitForm :is-editable="true" @submit="onSubmit" />
     </v-card-item>
   </v-card>
 
