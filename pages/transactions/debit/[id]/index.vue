@@ -24,10 +24,8 @@ const { resetForm, getDebitData } = debitStore
 const route = useRoute()
 const { id } = route.params
 
-// フォームデータの初期値設定とリセット
 onMounted(async () => {
   resetForm()
-
   await fetchData()
 })
 
