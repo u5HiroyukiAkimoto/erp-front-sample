@@ -62,7 +62,6 @@ export const useCreditStore = defineStore('credit', () => {
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
     try {
-      // APIレスポンスの型が決まり次第、適切な型を指定する
       await $fetch<{}>('/credits', {
         method: 'POST',
         baseURL: runtimeConfig.public.config.baseURL,
