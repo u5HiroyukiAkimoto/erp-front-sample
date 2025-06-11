@@ -5,7 +5,6 @@ import {
   SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -15,29 +14,9 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
 })
 const { isEditable } = props
-// defineModelを使用して双方向バインディングを実装
-const formData = defineModel<TransactionCreditFormData>({
-  default: {
-    orderId: '',
-    customerName: '',
-    workName: '',
-    amountExTax: '',
-    taxRate: '10%',
-    amountIncTax: '',
-    communicationNumber: '',
-    invoiceNumber: '',
-    invoiceDate: '',
-    accountingDate: '',
-    paymentDueDate: '',
-    invoiceType: '着手金',
-    subjectName: '未成工事受入金',
-    paymentMethod: ['現金振込'],
-    paymentRatio: 0,
-    siteData: null,
-    inspectionDate: '',
-    remarks: '',
-  },
-})
+
+const creditStore = useCreditStore()
+const { formData } = storeToRefs(creditStore)
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
