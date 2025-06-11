@@ -206,7 +206,7 @@ const headers = [
     align: 'center',
     headerProps: {
       class:
-        '!bg-primary-light text-nowrap !border-l border-gray-300 !border-separate left-auto',
+        '!bg-primary-light text-nowrap !border-l border-gray-300 !border-separate !left-auto',
     },
     children: [
       {
