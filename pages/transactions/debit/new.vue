@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// types
 import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
+
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
@@ -26,8 +26,11 @@ onMounted(() => {
   resetForm()
 })
 
+const isSubmitting = ref(false)
 const onSubmit = async () => {
   try {
+    isSubmitting.value = true
+
     await postDebitData()
 
     showSuccess('出金データを新規登録しました')
@@ -38,10 +41,21 @@ const onSubmit = async () => {
     const errorMessage = error.message || '不明なエラーが発生しました'
     showError(`${errorMessage} エラーコード: ${error.meta}`)
   }
+
+  isSubmitting.value = false
 }
 </script>
 
 <template>
+  <v-overlay
+    v-model="isSubmitting"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
