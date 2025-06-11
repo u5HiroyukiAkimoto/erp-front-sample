@@ -34,6 +34,21 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = { ...data }
   }
 
+  // 出勤情報を取得 (GET)
+  const getDebitData = async (id: string) => {
+    const getDebit = useFetch<TransactionDebitFormData, ApiErrorResponse>(
+      `/debits/${id}`,
+      {
+        method: 'GET',
+        baseURL: runtimeConfig.public.config.baseURL,
+        query: {
+          include: 'siteData',
+        },
+      }
+    )
+    return await getDebit
+  }
+
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
     const postDebit = useFetch<unknown, ApiErrorResponse>('/debits', {
@@ -60,6 +75,7 @@ export const useDebitStore = defineStore('debit', () => {
     formData,
     resetForm,
     setFormData,
+    getDebitData,
     postDebitData,
     putDebitData,
   }
