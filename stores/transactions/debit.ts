@@ -23,7 +23,6 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
 
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
-  const isSubmitting = ref(false)
 
   // フォームデータを初期値にリセット
   const resetForm = () => {
@@ -36,51 +35,29 @@ export const useDebitStore = defineStore('debit', () => {
   }
 
   // 出金情報を登録 (POST)
-  const postDebitData = () => {
-    isSubmitting.value = true
-    const fetchPromise = useFetch<unknown, ApiErrorResponse>('/debits', {
+  const postDebitData = async () => {
+    const postDebit = useFetch<unknown, ApiErrorResponse>('/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
       body: formData.value,
     })
 
-    return fetchPromise
-      .then(({ data, error }) => {
-        if (error.value) {
-          throw error.value // エラーオブジェクトをそのまま投げる
-        }
-        resetForm() // 成功したらフォームをリセット
-        return data.value // 成功時はデータを返す
-      })
-      .finally(() => {
-        isSubmitting.value = false
-      })
+    return await postDebit
   }
 
   // 出金情報を更新 (PUT)
-  const putDebitData = (id: string) => {
-    isSubmitting.value = true
-    const fetchPromise = useFetch<unknown, ApiErrorResponse>(`/debits/${id}`, {
+  const putDebitData = async (id: string) => {
+    const putDebit = useFetch<unknown, ApiErrorResponse>(`/debits/${id}`, {
       method: 'PUT',
       baseURL: runtimeConfig.public.config.baseURL,
       body: formData.value,
     })
 
-    return fetchPromise
-      .then(({ data, error }) => {
-        if (error.value) {
-          throw error.value // エラーオブジェクトをそのまま投げる
-        }
-        return data.value // 成功時はデータを返す
-      })
-      .finally(() => {
-        isSubmitting.value = false
-      })
+    return await putDebit
   }
 
   return {
     formData,
-    isSubmitting,
     resetForm,
     setFormData,
     postDebitData,

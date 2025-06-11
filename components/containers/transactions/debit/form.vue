@@ -1,35 +1,25 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia'
 import { useValidateDebitForm } from '~/composables/transactions/use-validate-form'
-import { useDebitStore } from '~/stores/transactions/debit'
-// types
-import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
-
 const snackbarStore = useSnackbarStore()
-const { showSuccess, showError } = snackbarStore
+const { showError } = snackbarStore
 const route = useRoute()
 
-// Piniaストアのセットアップ
 const debitStore = useDebitStore()
-const { formData, isSubmitting } = storeToRefs(debitStore)
+const { formData } = storeToRefs(debitStore)
 
 type Props = {
   isEditable: boolean
-  isEditMode?: boolean
-  debitId?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
-  isEditMode: false,
-  debitId: undefined,
 })
-const { isEditable, isEditMode, debitId } = props
+const { isEditable } = props
 
-// フォームデータの初期値設定とリセット
-if (!isEditMode) {
-  debitStore.resetForm()
+type Emit = {
+  submit: []
 }
+const emit = defineEmits<Emit>()
 
 // watch処理をコンポーネントに移動
 watch(
@@ -46,6 +36,7 @@ watch(
   { deep: true }
 )
 
+const isSubmitting = ref(false)
 const onSubmit = async () => {
   const errors = useValidateDebitForm(formData)
   if (errors.length > 0) {
@@ -53,22 +44,7 @@ const onSubmit = async () => {
     return
   }
 
-  try {
-    if (isEditMode && debitId) {
-      showError(
-        '更新処理はまだ実装されていません。putDebitDataをストアに追加し、ここで呼び出してください。'
-      )
-    } else {
-      await debitStore.postDebitData()
-      showSuccess('出金情報を登録しました')
-      navigateTo('/transactions')
-    }
-  } catch (err) {
-    const error = err as ApiErrorResponse
-    console.error('API Error:', error)
-    const errorMessage = error.message || '不明なエラーが発生しました'
-    showError(`${errorMessage} エラーコード: ${error.meta}`)
-  }
+  emit('submit')
 }
 
 const onClickCancel = () => {

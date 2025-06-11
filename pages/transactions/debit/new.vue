@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// types
+import type { ApiErrorResponse } from '@/components/containers/transactions/types/api'
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
@@ -12,6 +14,31 @@ definePageMeta({
     },
   ],
 })
+
+const snackbarStore = useSnackbarStore()
+const { showSuccess, showError } = snackbarStore
+
+const debitStore = useDebitStore()
+const { resetForm, postDebitData } = debitStore
+
+// フォームデータの初期値設定とリセット
+onMounted(() => {
+  resetForm()
+})
+
+const onSubmit = async () => {
+  try {
+    await postDebitData()
+
+    showSuccess('出金データを新規登録しました')
+    navigateTo('/transactions')
+  } catch (err) {
+    const error = err as ApiErrorResponse
+    console.error('API Error:', error)
+    const errorMessage = error.message || '不明なエラーが発生しました'
+    showError(`${errorMessage} エラーコード: ${error.meta}`)
+  }
+}
 </script>
 
 <template>
@@ -29,7 +56,7 @@ definePageMeta({
         </span>
       </v-card-title>
 
-      <ContainersTransactionsDebitForm :is-editable="true" />
+      <ContainersTransactionsDebitForm :is-editable="true" @submit="onSubmit" />
     </v-card-item>
   </v-card>
 
