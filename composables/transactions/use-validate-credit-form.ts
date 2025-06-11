@@ -42,10 +42,8 @@ const FIELD_LABELS: Record<string, string> = {
   siteData: 'サイト日',
 } as Record<(typeof REQUIRED_FIELDS)[number], string>
 
-export const useValidateCreditForm = (
-  formData: Ref<TransactionCreditFormData>
-) => {
-  const validate = () => {
+export const useValidateCreditForm = () => {
+  const validate = (formData: Ref<TransactionCreditFormData>) => {
     const errors: string[] = []
     for (const field of REQUIRED_FIELDS) {
       const value = formData.value[field as keyof TransactionCreditFormData]

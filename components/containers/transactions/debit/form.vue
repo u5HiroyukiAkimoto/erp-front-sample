@@ -22,10 +22,10 @@ type Emit = {
 }
 const emit = defineEmits<Emit>()
 
-const { validate } = useValidateDebitForm(formData)
+const { validate } = useValidateDebitForm()
 
 const onSubmit = async () => {
-  const errors = validate()
+  const errors = validate(formData)
   if (errors.length > 0) {
     showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
     return

@@ -31,10 +31,8 @@ export const FIELD_LABELS = {
   remarks: '備考',
 } as Record<(typeof REQUIRED_FIELDS)[number], string>
 
-export const useValidateDebitForm = (
-  formData: Readonly<Ref<TransactionDebitFormData>>
-) => {
-  const validate = () => {
+export const useValidateDebitForm = () => {
+  const validate = (formData: Readonly<Ref<TransactionDebitFormData>>) => {
     const errors: string[] = []
     for (const field of REQUIRED_FIELDS) {
       // FIXME: 条件式が変更になる

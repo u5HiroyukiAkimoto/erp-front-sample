@@ -19,10 +19,10 @@ const creditStore = useCreditStore()
 const { formData } = storeToRefs(creditStore)
 const { showError } = useSnackbarStore()
 
-const { validate } = useValidateCreditForm(formData)
+const { validate } = useValidateCreditForm()
 
 const onSubmit = async () => {
-  const errors = validate()
+  const errors = validate(formData)
   if (errors.length > 0) {
     showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
     return
