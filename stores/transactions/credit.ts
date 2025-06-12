@@ -69,7 +69,7 @@ export const useCreditStore = defineStore('credit', () => {
         expectedCreditDate: apiData.expected_credit_date,
         invoiceType: apiData.invoice_type,
         categoryName: apiData.category_name,
-        paymentMethod: [], // FIXME: APIレスポンスに該当なし。API修正待ち
+        paymentMethod: [apiData.credit_category], // FIXME: APIレスポンスに該当なし。API修正待ち
         paymentRatio: apiData.electronic_bill_ratio,
         inspectionDate: apiData.acceptance_date, // FIXME: 適切か確認する。acceptance_date を inspectionDate にマッピング
         siteData: apiData.site_days,

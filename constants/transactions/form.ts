@@ -24,9 +24,9 @@ export const SUBJECT_OPTIONS = [
 ] as const
 
 export const PAYMENT_METHOD_OPTIONS = [
-  { label: '現金振込', value: '現金振込' },
-  { label: 'でんさい', value: 'でんさい' },
-  { label: '手形', value: '手形' },
+  { label: '現金振込', value: 1 },
+  { label: 'でんさい', value: 2 },
+  { label: '手形', value: 3 },
 ] as const
 
 export const SB_RELATED_WORK_OPTIONS = [

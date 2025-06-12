@@ -1,13 +1,13 @@
 <script setup lang="ts">
 type Option = {
-  value: string
+  value: string | number
   label: string
 }
 
 type Props = {
   label: string
   tooltip?: string
-  options: readonly Option[] | Option[]
+  options: Option[]
   required?: boolean
   isEditable: boolean // 編集可能かどうか
 }
