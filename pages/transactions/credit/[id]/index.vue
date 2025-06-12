@@ -42,8 +42,9 @@ const fetchData = async () => {
     handleApiError(err, '入金データの取得に失敗しました。')
     resetForm()
     navigateTo('/transactions')
+  } finally {
+    isSubmitting.value = false
   }
-  isSubmitting.value = false
 }
 </script>
 
