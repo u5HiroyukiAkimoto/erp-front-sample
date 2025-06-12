@@ -5,7 +5,7 @@ export const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
   'payeeName',
-  'categoryName',
+  'categoryId',
   'amountExTax',
   'amountIncTax',
   'taxRate',
@@ -19,7 +19,7 @@ export const REQUIRED_FIELDS = [
 export const FIELD_LABELS = {
   orderNumber: '注文番号',
   orderId: 'オーダーID',
-  categoryName: '科目名',
+  categoryId: '科目名',
   payeeName: '受取人名',
   amountExTax: '支払金額（税別）',
   amountIncTax: '支払金額（税込）',
@@ -55,9 +55,11 @@ export const useValidateDebitForm = () => {
     }
 
     // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
+    const DENSAI_NUM = 2 // でんさいの選択数
+    const HAND_NOTE_NUM = 3 // 手形の選択数
     if (
-      formData.value.paymentMethod.includes('でんさい') ||
-      formData.value.paymentMethod.includes('手形')
+      formData.value.paymentMethod.includes(DENSAI_NUM) ||
+      formData.value.paymentMethod.includes(HAND_NOTE_NUM)
     ) {
       if (formData.value.siteData === null || formData.value.siteData === 0) {
         errors.push(FIELD_LABELS.siteData || 'siteData')
@@ -70,7 +72,7 @@ export const useValidateDebitForm = () => {
       }
     }
     // 手形が選択されている場合、支払期日も必須
-    if (formData.value.paymentMethod.includes('手形')) {
+    if (formData.value.paymentMethod.includes(HAND_NOTE_NUM)) {
       if (!formData.value.expectedCreditDate) {
         errors.push(FIELD_LABELS.expectedCreditDate || 'expectedCreditDate')
       }
