@@ -117,7 +117,7 @@ export const useCreditStore = defineStore('credit', () => {
     }
   }
 
-  const deleteCredit = async (id: string): Promise<void> => {
+  const deleteCreditData = async (id: string): Promise<void> => {
     try {
       await $fetch(`/credits/${id}`, {
         method: 'DELETE',
@@ -135,6 +135,6 @@ export const useCreditStore = defineStore('credit', () => {
     getCreditData,
     postCreditData,
     putCreditData,
-    deleteCredit,
+    deleteCreditData,
   }
 })

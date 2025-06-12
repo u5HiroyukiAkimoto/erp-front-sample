@@ -16,7 +16,7 @@ const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
 const creditStore = useCreditStore()
-const { resetForm, getCreditData, deleteCredit } = creditStore
+const { resetForm, getCreditData, deleteCreditData } = creditStore
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -55,7 +55,7 @@ const onClickDelete = async () => {
 
   isSubmitting.value = true
   try {
-    await deleteCredit(id)
+    await deleteCreditData(id)
     showSuccess('入金データを削除しました。')
     navigateTo('/transactions')
   } catch (err) {

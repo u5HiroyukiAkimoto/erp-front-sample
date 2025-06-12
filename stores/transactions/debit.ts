@@ -107,6 +107,18 @@ export const useDebitStore = defineStore('debit', () => {
     }
   }
 
+  // 出金情報を削除 (DELETE)
+  const deleteDebitData = async (id: string): Promise<void> => {
+    try {
+      await $fetch(`/debits/${id}`, {
+        method: 'DELETE',
+        baseURL: runtimeConfig.public.config.baseURL,
+      })
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }
+
   return {
     formData,
     resetForm,
@@ -114,5 +126,6 @@ export const useDebitStore = defineStore('debit', () => {
     getDebitData,
     postDebitData,
     putDebitData,
+    deleteDebitData,
   }
 })
