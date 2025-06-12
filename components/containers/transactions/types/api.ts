@@ -1,6 +1,7 @@
 import type {
   TaxRate,
   SubjectName,
+  InvoiceType,
 } from '@/components/containers/transactions/types'
 
 // ── 失敗時のレスポンス ──
@@ -74,10 +75,11 @@ export type CreditApiResponse = {
   project_name: string
   project_code: string
   order_number: string
+  order_name: string // 工事名
   site_id: number
   site_code: string
-  supplier_id: number // customer_id の方が適切かもしれませんが、レスポンスに合わせています
-  supplier_name: string // customer_name の方が適切かもしれませんが、レスポンスに合わせています
+  supplier_id: number // 取引先ID
+  supplier_name: string // 取引先名
   category_id: number
   category_code: number
   category_name: SubjectName
@@ -87,15 +89,15 @@ export type CreditApiResponse = {
   tax_category: string
   tax_rate: TaxRate
   qualified_business_number: number
-  invoice_number: string // レスポンスでは数値ですが、文字列の方が扱いやすい場合があるため
+  invoice_number: string // 請求書番号
   invoice_date: string
   acceptance_date: string // inspectionDate に対応
   recording_date: string // accountingDate に対応
-  expected_credit_date: string // paymentDueDate に対応
-  invoice_type: string // invoiceType に対応。型を別途定義することも検討
-  credit_category: number // 用途不明なため、一旦そのまま定義
+  expected_credit_date: string
+  invoice_type: InvoiceType
+  credit_category: number // FIXME: 用途不明なため、一旦そのまま定義
   site_days: number // siteData に対応
-  credit_due_date: string // 用途不明なため、一旦そのまま定義
+  credit_due_date: string // FIXME: 用途不明なため、一旦そのまま定義
   electronic_bill_ratio: number // paymentRatio に対応
   remarks: string
   employee_id: number

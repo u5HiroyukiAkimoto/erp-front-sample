@@ -128,7 +128,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowTextField
-        v-model="formData.communicationNumber"
+        v-model="formData.qualifiedBusinessNumber"
         :required="isEditable"
         :is-editable
         label="適格事業者番号"
@@ -168,7 +168,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.expectedCreditDate"
         :required="isEditable"
         :is-editable
         label="入金予定日"

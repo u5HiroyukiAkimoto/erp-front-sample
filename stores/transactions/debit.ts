@@ -11,7 +11,7 @@ const initialFormData: TransactionDebitFormData = {
   amountExTax: '',
   amountIncTax: '',
   taxRate: '10%',
-  paymentDueDate: '',
+  expectedCreditDate: '',
   paymentMethod: [],
   paymentRatio: 0,
   siteData: 0,
@@ -32,7 +32,7 @@ export const useDebitStore = defineStore('debit', () => {
         formData.value.paymentRatio = 0
       }
       if (!newVal.includes('手形')) {
-        formData.value.paymentDueDate = ''
+        formData.value.expectedCreditDate = ''
       }
     },
     { deep: true }
@@ -65,7 +65,7 @@ export const useDebitStore = defineStore('debit', () => {
         amountExTax: String(apiData.amount_pre_tax),
         amountIncTax: String(apiData.amount_with_tax),
         taxRate: apiData.tax_rate,
-        paymentDueDate: apiData.expected_debit_date,
+        expectedCreditDate: apiData.expected_debit_date,
         paymentMethod: formData.value.paymentMethod, // FIXME: API修正待ち
         paymentRatio: apiData.electronic_bill_ratio,
         siteData: apiData.site_days,

@@ -151,7 +151,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.expectedCreditDate"
         :required="isEditable"
         :disabled="!isHandNoteSelected"
         :is-editable
