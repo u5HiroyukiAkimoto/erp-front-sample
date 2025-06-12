@@ -1,25 +1,13 @@
 <script setup lang="ts">
 interface Props {
-  minValue: string | number
-  maxValue: string | number
   label: string
   tooltip?: string
 }
 
-const props = defineProps<Props>()
+defineProps<Props>()
 
-const emit = defineEmits(['update:minValue', 'update:maxValue'])
-
-// リアクティブな内部状態
-const minValueLocal = computed({
-  get: () => props.minValue,
-  set: (val) => emit('update:minValue', val),
-})
-
-const maxValueLocal = computed({
-  get: () => props.maxValue,
-  set: (val) => emit('update:maxValue', val),
-})
+const minValue = defineModel<string | number>('minValue')
+const maxValue = defineModel<string | number>('maxValue')
 </script>
 
 <template>
@@ -36,7 +24,7 @@ const maxValueLocal = computed({
     </v-tooltip>
     <div class="flex gap-2 items-center">
       <v-text-field
-        v-model="minValueLocal"
+        v-model="minValue"
         color="primaryDark"
         bg-color="white"
         variant="outlined"
@@ -52,7 +40,7 @@ const maxValueLocal = computed({
         </template>
       </v-text-field>
       <v-text-field
-        v-model="maxValueLocal"
+        v-model="maxValue"
         color="primaryDark"
         bg-color="white"
         variant="outlined"
