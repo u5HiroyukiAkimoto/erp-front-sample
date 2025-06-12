@@ -1,5 +1,5 @@
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
-// import type { CreditApiResponse } from '@/components/containers/transactions/types/api' // APIレスポンスの型は未定義のためコメントアウト
+import type { CreditApiResponse } from '@/components/containers/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionCreditFormData = {
@@ -47,17 +47,17 @@ export const useCreditStore = defineStore('credit', () => {
   }
 
   // 入金情報を取得 (GET) - APIレスポンスの型が決まり次第実装
-  // const getCreditData = async (id: string): Promise<void> => {
-  //   try {
-  //     const apiData = await $fetch<CreditApiResponse>(`/credits/${id}`, {
-  //       method: 'GET',
-  //       baseURL: runtimeConfig.public.config.baseURL,
-  //     })
-  //     // formData.value = { ... } // APIデータに基づいてformDataを更新
-  //   } catch (error) {
-  //     return Promise.reject(error)
-  //   }
-  // }
+  const getCreditData = async (id: string): Promise<void> => {
+    try {
+      const apiData = await $fetch<CreditApiResponse>(`/credits/${id}`, {
+        method: 'GET',
+        baseURL: runtimeConfig.public.config.baseURL,
+      })
+      // formData.value = { ... } // APIデータに基づいてformDataを更新
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }
 
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
@@ -90,7 +90,7 @@ export const useCreditStore = defineStore('credit', () => {
     formData,
     resetForm,
     setFormData,
-    // getCreditData, // 実装後にコメントアウト解除
+    getCreditData,
     postCreditData,
     // putCreditData, // 実装後にコメントアウト解除
   }
