@@ -1,5 +1,5 @@
 export type PaymentMethod = 'でんさい' | '現金振込' | '手形'
-export type SubjectName = '未成工事受入金' | '完成工事高'
+export type CategoryName = '未成工事受入金' | '完成工事高'
 export type TaxRate = '10%' | '8%' | '非課税'
 export type InvoiceType = '着手金' | '中間金' | '完成'
 
@@ -23,7 +23,7 @@ export type TransactionCreditFormData = {
   expectedCreditDate: string // 入金予定日
   // 分類情報
   invoiceType: InvoiceType // 請求種別
-  categoryName: SubjectName // 請求科目
+  categoryName: CategoryName // 請求科目
   paymentMethod: string[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
   inspectionDate: string // 研修日（オプション）
@@ -37,7 +37,7 @@ export type TransactionDebitFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   orderId: string // 注文ID
-  categoryName: SubjectName // 科目
+  categoryName: CategoryName // 科目
   constructionName: string // 工事名
   // 支払い先情報
   payeeName: string // 支払い先名

@@ -1,5 +1,5 @@
 import type {
-  SubjectName,
+  CategoryName,
   InvoiceType,
 } from '@/components/containers/transactions/types'
 
@@ -39,7 +39,7 @@ export type DebitApiResponse = {
   order_name: string
   category_id: number
   category_code: number
-  category_name: SubjectName
+  category_name: CategoryName
   is_sb_related: boolean
   amount_pre_tax: number
   amount_with_tax: number
@@ -81,7 +81,7 @@ export type CreditApiResponse = {
   supplier_name: string // 取引先名
   category_id: number
   category_code: number
-  category_name: SubjectName
+  category_name: CategoryName
   is_sb_related: boolean
   amount_pre_tax: number
   amount_with_tax: number
