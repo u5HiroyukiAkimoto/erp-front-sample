@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Tabs } from '@/components/containers/transactions/types/search'
+import type { LocationQuery } from 'vue-router'
 
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
@@ -27,10 +28,11 @@ const fetchTransactionsList = async () => {
   }
 }
 
-const reFetchTransactionsList = async (tab: Tabs) => {
+const reFetchTransactionsList = async (query: LocationQuery) => {
   try {
     fetching.value = true
-    await reFetchTransactions(tab)
+    const tab = (query.tab as Tabs) || 'all'
+    await reFetchTransactions(query, tab)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
   } finally {
@@ -47,10 +49,8 @@ onMounted(async () => {
 const route = useRoute()
 watch(
   () => route.query,
-  async () => {
-    // tabがの値を確認
-    const tab = (route.query.tab as Tabs) || 'all'
-    await reFetchTransactionsList(tab)
+  async (newQuery) => {
+    await reFetchTransactionsList(newQuery)
   },
   { immediate: true }
 )

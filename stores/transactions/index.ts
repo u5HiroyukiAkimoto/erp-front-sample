@@ -1,10 +1,11 @@
+import dayjs from 'dayjs'
+import type { LocationQuery } from 'vue-router'
 import type {
   CreditApiResponse,
   DebitApiResponse,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
 import type { Tabs } from '@/components/containers/transactions/types/search'
-import dayjs from 'dayjs'
 
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
@@ -12,16 +13,18 @@ export const useTransactionStore = defineStore('transaction', () => {
   const credits = ref<CreditApiResponse[]>([])
   const debits = ref<DebitApiResponse[]>([])
 
-  const fetchTransactions = async () => {
+  const fetchTransactions = async (query?: LocationQuery) => {
     try {
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<CreditApiResponse[]>('/credits', {
           method: 'GET',
           baseURL: BASE_URL,
+          params: query,
         }),
         $fetch<DebitApiResponse[]>('/debits', {
           method: 'GET',
           baseURL: BASE_URL,
+          params: query,
         }),
       ])
       credits.value = creditsResponse
@@ -31,30 +34,37 @@ export const useTransactionStore = defineStore('transaction', () => {
     }
   }
 
-  const fetchCredits = async () => {
+  const fetchCredits = async (query?: LocationQuery) => {
     credits.value = await $fetch<CreditApiResponse[]>('/credits', {
       method: 'GET',
       baseURL: BASE_URL,
+      params: query,
     })
   }
 
-  const fetchDebits = async () => {
+  const fetchDebits = async (query?: LocationQuery) => {
     debits.value = await $fetch<DebitApiResponse[]>('/debits', {
       method: 'GET',
       baseURL: BASE_URL,
+      params: query,
     })
   }
 
-  const reFetchTransactions = async (tab: Tabs) => {
+  const reFetchTransactions = async (query: LocationQuery, tab: Tabs) => {
     try {
+      // query オブジェクトから 'tab' プロパティを除外
+      const restQuery = Object.fromEntries(
+        Object.entries(query).filter(([key]) => key !== 'tab')
+      )
+
       if (tab === 'credit') {
-        await fetchCredits()
+        await fetchCredits(restQuery)
         debits.value = []
       } else if (tab === 'debits') {
-        await fetchDebits()
+        await fetchDebits(restQuery)
         credits.value = []
       } else {
-        await fetchTransactions()
+        await fetchTransactions(restQuery)
       }
     } catch (e) {
       Promise.reject(e)
