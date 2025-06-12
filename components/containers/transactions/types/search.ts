@@ -1,5 +1,7 @@
+export type Tabs = 'all' | 'credit' | 'debits'
+
 export type SearchConditions = {
-  tab: 'all' | 'credit' | 'debits'
+  tab: Tabs
   branchName: string
   department: string
   projectName: string

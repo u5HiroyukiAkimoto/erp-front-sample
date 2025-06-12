@@ -35,7 +35,9 @@ const route = useRoute()
 watch(
   () => route.query,
   async () => {
-    await fetchTransactionsList()
+    // tabがの値を確認
+    const tab = route.query.tab as string || 'all'
+    await reFetchTransactionsList(tab)
   },
   { immediate: true }
 )

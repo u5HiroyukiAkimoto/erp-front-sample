@@ -3,6 +3,7 @@ import type {
   DebitApiResponse,
 } from '@/components/containers/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+// import type { Tabs } from '@/components/containers/transactions/types/search'
 import dayjs from 'dayjs'
 
 export const useTransactionStore = defineStore('transaction', () => {
@@ -29,6 +30,15 @@ export const useTransactionStore = defineStore('transaction', () => {
       Promise.reject(e)
     }
   }
+
+  // const reFetchTransactionsList = async (tab: Tabs) => {
+  //   try {
+  //     await fetchTransactions()
+  //   } catch (e) {
+  //     console.error('Failed to re-fetch transactions:', e)
+  //     throw e
+  //   }
+  // }
 
   const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
     const formatDate = (dateString: string | null | undefined) => {

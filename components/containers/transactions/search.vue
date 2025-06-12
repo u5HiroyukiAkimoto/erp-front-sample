@@ -24,6 +24,7 @@ const searchConditions = ref<SearchConditions>({
 // 検索実行関数
 const onSearch = () => {
   const baseData = {
+    tab: searchConditions.value.tab,
     branchName: searchConditions.value.branchName,
     department: searchConditions.value.department,
     projectName: searchConditions.value.projectName,
