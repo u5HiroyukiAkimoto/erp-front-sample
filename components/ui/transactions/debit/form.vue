@@ -4,7 +4,6 @@ import {
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -14,21 +13,9 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
 })
 const { isEditable } = props
-// defineModelを使用して双方向バインディングを実装
-const formData = defineModel<TransactionDebitFormData>({
-  default: {
-    orderId: '',
-    payeeName: '',
-    amountExTax: '',
-    amountIncTax: '',
-    taxRate: '10%',
-    paymentDueDate: '',
-    paymentMethod: ['現金振込'],
-    paymentRatio: 0,
-    siteData: null,
-    remarks: '',
-  },
-})
+
+const debitStore = useDebitStore()
+const { formData } = storeToRefs(debitStore)
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
@@ -36,12 +23,15 @@ const onClickToEditPage = () => {
   emit('toEditPage')
 }
 
+const route = useRoute()
+const isNewPage = computed(() => route.name === 'transactions-debit-new')
+
 // フォーム送信
 const handleSubmit = () => {
   emit('submit')
 }
 
-// dummy
+// FIXME: dummy
 const orderItems = [
   { value: 'order123', title: 'order123' },
   { value: 'order456', title: 'order456' },
@@ -212,7 +202,9 @@ const isHandNoteSelected = computed(() =>
       >
         <template v-if="isEditable">
           <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
-          <v-btn color="primaryDark" type="submit">登録</v-btn>
+          <v-btn color="primaryDark" type="submit">{{
+            isNewPage ? '登録' : '更新'
+          }}</v-btn>
         </template>
         <template v-else>
           <v-btn color="error" @click="emit('delete')">

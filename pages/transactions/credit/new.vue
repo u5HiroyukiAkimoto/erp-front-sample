@@ -12,9 +12,44 @@ definePageMeta({
     },
   ],
 })
+
+const snackbarStore = useSnackbarStore()
+const { showSuccess } = snackbarStore
+
+const creditStore = useCreditStore()
+const { resetForm, postCreditData } = creditStore
+
+const { handleApiError } = useApiErrorHandling()
+
+onMounted(() => {
+  resetForm()
+})
+
+const isSubmitting = ref(false)
+const onSubmit = async () => {
+  try {
+    isSubmitting.value = true
+    await postCreditData()
+
+    showSuccess('入金データを新規登録しました')
+    navigateTo('/transactions')
+  } catch (err) {
+    handleApiError(err, '入金データの登録に失敗しました。')
+  }
+  isSubmitting.value = false
+}
 </script>
 
 <template>
+  <v-overlay
+    v-model="isSubmitting"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -29,7 +64,10 @@ definePageMeta({
         </span>
       </v-card-title>
 
-      <ContainersTransactionsCreditForm :is-editable="true" />
+      <ContainersTransactionsCreditForm
+        :is-editable="true"
+        @submit="onSubmit"
+      />
     </v-card-item>
   </v-card>
 

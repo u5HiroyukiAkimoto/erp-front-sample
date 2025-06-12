@@ -12,6 +12,37 @@ definePageMeta({
     },
   ],
 })
+
+const snackbarStore = useSnackbarStore()
+const { showError } = snackbarStore
+
+const debitStore = useDebitStore()
+const { resetForm, getDebitData } = debitStore
+
+const { handleApiError } = useApiErrorHandling()
+
+const route = useRoute()
+const { id } = route.params
+
+onMounted(async () => {
+  resetForm()
+  await fetchData()
+})
+
+const fetchData = async () => {
+  if (!id || typeof id !== 'string') {
+    showError('出金データのIDが見つかりません。')
+    return
+  }
+
+  try {
+    await getDebitData(id)
+  } catch (err) {
+    handleApiError(err, '出金データの取得に失敗しました。')
+    resetForm()
+    navigateTo('/transactions')
+  }
+}
 </script>
 
 <template>

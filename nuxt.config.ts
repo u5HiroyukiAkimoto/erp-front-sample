@@ -9,6 +9,7 @@ export default defineNuxtConfig({
     public: {
       config: {
         environment: process.env.NODE_ENV || 'development',
+        baseURL: process.env.NUXT_PUBLIC_API_BASE || '',
       },
     },
   },
@@ -19,6 +20,9 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     'vuetify-nuxt-module',
   ],
+  imports: {
+    dirs: ['~/composables/**'],
+  },
   devtools: { enabled: true },
   css: ['@fortawesome/fontawesome-svg-core/styles.css'],
   vuetify: {
