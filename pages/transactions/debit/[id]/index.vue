@@ -29,12 +29,14 @@ onMounted(async () => {
   await fetchData()
 })
 
+const isSubmitting = ref(false)
 const fetchData = async () => {
   if (!id || typeof id !== 'string') {
     showError('出金データのIDが見つかりません。')
     return
   }
 
+  isSubmitting.value = true
   try {
     await getDebitData(id)
   } catch (err) {
@@ -42,10 +44,20 @@ const fetchData = async () => {
     resetForm()
     navigateTo('/transactions')
   }
+  isSubmitting.value = false
 }
 </script>
 
 <template>
+  <v-overlay
+    v-model="isSubmitting"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
