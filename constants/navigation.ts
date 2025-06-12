@@ -20,6 +20,11 @@ export const MENU_ITEMS = [
     ],
   },
   {
+    title: 'オーダーID管理',
+    icon: 'mdi-order-bool-descending-variant',
+    to: '/orders',
+  },
+  {
     title: '報告書管理',
     icon: 'mdi-note-text',
     to: '',
