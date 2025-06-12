@@ -48,17 +48,17 @@ const fetchData = async () => {
 
 const onSubmit = async () => {
   if (!id || typeof id !== 'string') {
-    handleApiError(new Error('出金データのIDが見つかりません。'))
+    handleApiError(new Error('入金データのIDが見つかりません。'))
     return
   }
 
   try {
     isSubmitting.value = true
     await putCreditData(id)
-    showSuccess('出金データを更新しました')
+    showSuccess('入金データを更新しました')
     navigateTo('/transactions')
   } catch (err) {
-    handleApiError(err, '出金データの更新に失敗しました。')
+    handleApiError(err, '入金データの更新に失敗しました。')
   }
   isSubmitting.value = false
 }
