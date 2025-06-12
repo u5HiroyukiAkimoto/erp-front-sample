@@ -59,8 +59,9 @@ const onSubmit = async () => {
     navigateTo('/transactions')
   } catch (err) {
     handleApiError(err, '入金データの更新に失敗しました。')
+  } finally {
+    isSubmitting.value = false
   }
-  isSubmitting.value = false
 }
 </script>
 
