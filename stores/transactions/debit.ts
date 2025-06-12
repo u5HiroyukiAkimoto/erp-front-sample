@@ -22,16 +22,18 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
+  const DENSAI_NUM = 2 // でんさいの選択数
+  const HAND_NOTE_NUM = 3 // 手形の選択数
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
       // FIXME: paymentMethodが変更されたときの処理
       if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
-      if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
+      if (!newVal.includes(HAND_NOTE_NUM) && !newVal.includes(DENSAI_NUM)) {
         formData.value.siteData = 0
         formData.value.paymentRatio = 0
       }
-      if (!newVal.includes('手形')) {
+      if (!newVal.includes(HAND_NOTE_NUM)) {
         formData.value.expectedCreditDate = ''
       }
     },

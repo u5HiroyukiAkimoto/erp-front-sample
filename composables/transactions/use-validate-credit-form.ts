@@ -14,7 +14,7 @@ const REQUIRED_FIELDS = [
   'recordingDate',
   'expectedCreditDate',
   'invoiceType',
-  'categoryName',
+  'categoryId',
   'paymentMethod',
   // 'paymentRatio', // 条件付き必須
   // 'inspectionDate', // 条件付き必須
@@ -35,7 +35,7 @@ const FIELD_LABELS: Record<string, string> = {
   recordingDate: '計上日',
   expectedCreditDate: '入金予定日',
   invoiceType: '請求の種別',
-  categoryName: '科目名',
+  categoryId: '科目名',
   paymentMethod: '入金方法',
   paymentRatio: '支払比率',
   inspectionDate: '検収日',
@@ -56,10 +56,12 @@ export const useValidateCreditForm = () => {
       }
     }
 
+    const DENSAI_NUM = 2 // でんさいの選択数
+    const HAND_NOTE_NUM = 3 // 手形の選択数
     // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
     if (
-      formData.value.paymentMethod.includes('でんさい') ||
-      formData.value.paymentMethod.includes('手形')
+      formData.value.paymentMethod.includes(DENSAI_NUM) ||
+      formData.value.paymentMethod.includes(HAND_NOTE_NUM)
     ) {
       if (formData.value.siteData === null || formData.value.siteData === 0) {
         errors.push(FIELD_LABELS.siteData || 'siteData')

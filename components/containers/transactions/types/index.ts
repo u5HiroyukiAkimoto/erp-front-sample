@@ -22,7 +22,7 @@ export type TransactionCreditFormData = {
   expectedCreditDate: string // 入金予定日
   // 分類情報
   invoiceType: InvoiceType // 請求種別
-  categoryName: CategoryName // 請求科目
+  categoryId: number // 科目ID
   paymentMethod: number[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
   inspectionDate: string // 研修日（オプション）

@@ -19,8 +19,8 @@ export const INVOICE_TYPE_OPTIONS = [
 ] as const
 
 export const SUBJECT_OPTIONS = [
-  { label: '未成工事受入金', value: '未成工事受入金' },
-  { label: '完成工事高', value: '完成工事高' },
+  { label: '未成工事受入金', value: 1 },
+  { label: '完成工事高', value: 2 },
 ] as const
 
 export const PAYMENT_METHOD_OPTIONS = [

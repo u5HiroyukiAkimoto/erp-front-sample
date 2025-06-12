@@ -190,7 +190,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowRadio
-        v-model="formData.categoryName"
+        v-model="formData.categoryId"
         :required="isEditable"
         :is-editable
         label="科目名"
