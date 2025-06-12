@@ -34,10 +34,16 @@ const errorMessage = ref('')
       <template #header>
         <p>専用のCSVファイルを作成してください</p>
       </template>
-      <div class="flex justify-start items-center">
-        複数のオーダーIDをまとめて登録する場合は、専用CSVファイルが必要です。
+      <div class="flex justify-between flex-wrap items-center">
+        <span>
+          複数のオーダーIDをまとめて登録する場合は、専用CSVファイルが必要です。
+        </span>
+        <v-btn color="primaryDark" text="一括登録用CSVテンプレート">
+          <template #prepend>
+            <v-icon icon="mdi-download" color="white" />
+          </template>
+        </v-btn>
       </div>
-      オーダーID一括登録用CSVテンプレート
     </UiCardInfo>
   </div>
 
