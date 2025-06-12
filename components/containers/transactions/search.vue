@@ -5,7 +5,7 @@ const projectName = ref('')
 const siteId = ref('')
 const orderId = ref('')
 const client = ref('')
-const workName = ref('')
+const constructionName = ref('')
 const amountMin = ref('')
 const amountMax = ref('')
 const dueDate = ref('')
@@ -25,7 +25,7 @@ const executeSearch = () => {
     siteId: siteId.value,
     orderId: orderId.value,
     client: client.value,
-    workName: workName.value,
+    constructionName: constructionName.value,
     amountRange: [amountMin.value, amountMax.value],
     dueDate: dueDate.value,
     invoiceType: invoiceType.value,
@@ -40,7 +40,7 @@ const resetForm = () => {
   siteId.value = ''
   orderId.value = ''
   client.value = ''
-  workName.value = ''
+  constructionName.value = ''
   amountMin.value = ''
   amountMax.value = ''
   dueDate.value = ''
@@ -119,7 +119,7 @@ const tab = ref(0)
         <!-- 工事名 -->
         <v-col cols="12" md="8">
           <UiFormTextField
-            v-model="workName"
+            v-model="constructionName"
             label="工事名"
             tooltip="工事名を入力してください"
           />

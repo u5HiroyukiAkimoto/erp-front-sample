@@ -6,7 +6,7 @@ const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
   orderId: '',
   customerName: '',
-  workName: '',
+  constructionName: '',
   amountExTax: '',
   taxRate: '10%',
   amountIncTax: '',
@@ -53,7 +53,28 @@ export const useCreditStore = defineStore('credit', () => {
         method: 'GET',
         baseURL: runtimeConfig.public.config.baseURL,
       })
-      // formData.value = { ... } // APIデータに基づいてformDataを更新
+      formData.value = {
+        orderNumber: apiData.order_number,
+        orderId: '', // FIXME: debit.tsでは order_id を使っているが、credit のレスポンスには存在しないため空文字列に設定
+        customerName: apiData.supplier_name, // supplier_name を customerName にマッピング
+        constructionName: '', // FIXME: APIレスポンスに該当なし。必要であればAPI修正待ち
+        amountExTax: String(apiData.amount_pre_tax),
+        taxRate: apiData.tax_rate,
+        amountIncTax: String(apiData.amount_with_tax),
+        communicationNumber: '', // APIレスポンスに該当なし
+        invoiceNumber: String(apiData.invoice_number),
+        invoiceDate: apiData.invoice_date,
+        accountingDate: apiData.recording_date, // recording_date を accountingDate にマッピング
+        paymentDueDate: apiData.expected_credit_date, // expected_credit_date を paymentDueDate にマッピング
+        invoiceType:
+          apiData.invoice_type as TransactionCreditFormData['invoiceType'], // 型アサーションを追加
+        subjectName: apiData.category_name as SubjectName, // 型アサーションを追加
+        paymentMethod: [], // APIレスポンスに該当なし。API修正待ちか、別途取得ロジックが必要
+        paymentRatio: apiData.electronic_bill_ratio,
+        inspectionDate: apiData.acceptance_date, // acceptance_date を inspectionDate にマッピング
+        siteData: apiData.site_days,
+        remarks: apiData.remarks,
+      }
     } catch (error) {
       return Promise.reject(error)
     }

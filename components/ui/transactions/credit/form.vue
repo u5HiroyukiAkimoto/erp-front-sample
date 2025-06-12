@@ -85,7 +85,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowTextField
-        v-model="formData.workName"
+        v-model="formData.constructionName"
         :required="isEditable"
         :is-editable
         label="工事名"
