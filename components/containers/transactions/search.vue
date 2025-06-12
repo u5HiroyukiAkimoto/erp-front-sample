@@ -1,26 +1,7 @@
 <script setup lang="ts">
-// 検索フォームのためのデータ
-type searchConditions = {
-  tab: 'all' | 'credit' | 'debits'
-  branchName: string
-  department: string
-  projectName: string
-  siteId: string
-  orderId: string
-  orderName: string
-  workName: string
-  customerName: string
-  dueDate: string
-  categoryName: string
-  isSbRelated: string
-  debitsDate: string
-  amountMin: string
-  amountMax: string
-  invoiceType: string
-  remarks: string
-}
+import type { SearchConditions } from './types/search'
 
-const searchConditions = ref<searchConditions>({
+const searchConditions = ref<SearchConditions>({
   tab: 'all',
   branchName: '',
   department: '',
@@ -78,22 +59,46 @@ const onSearch = () => {
     ...tabSpecificData,
   }
 
-  console.log('payload:', searchData)
-
   // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.entries(searchData)
-    .filter((entry) => {
-      const val = entry[1]
-      return val !== '' && val !== null && val !== undefined
+  const filtered = Object.fromEntries(
+    Object.entries(searchData).filter(([, value]) => {
+      if (Array.isArray(value)) {
+        return value.some(
+          (item) => item !== '' && item !== null && item !== undefined
+        )
+      }
+      return value !== '' && value !== null && value !== undefined
     })
-    .reduce<Record<string, string>>((acc, [key, val]) => {
-      acc[key] = String(val)
-      return acc
-    }, {})
+  )
 
-  const queryParams = new URLSearchParams(filtered).toString()
+  const queryParams = new URLSearchParams(
+    Object.entries(filtered).reduce((acc, [key, value]) => {
+      if (Array.isArray(value)) {
+        // amountRange の場合は amountMin と amountMax に分割
+        if (key === 'amountRange') {
+          if (value[0] !== '' && value[0] !== null && value[0] !== undefined) {
+            acc.amountMin = String(value[0])
+          }
+          if (value[1] !== '' && value[1] !== null && value[1] !== undefined) {
+            acc.amountMax = String(value[1])
+          }
+        } else {
+          // 配列の場合はカンマ区切りの文字列に変換
+          acc[key] = value.join(',')
+        }
+      } else {
+        acc[key] = String(value)
+      }
+      return acc
+    }, {} as Record<string, string>)
+  ).toString()
 
   console.log('検索条件用パラメーター:', queryParams)
+
+  // TODO: APIエンドポイントとメソッドを指定して検索を実行する
+  // 例:
+  // const router = useRouter()
+  // router.push(`/transactions?${queryParams}`)
 }
 </script>
 
