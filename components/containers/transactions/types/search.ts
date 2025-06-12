@@ -8,10 +8,10 @@ export type SearchConditions = {
   orderName: string
   workName: string
   customerName: string
-  dueDate: string
+  dueDate: string | Date
   categoryName: string
   isSbRelated: string
-  debitsDate: string
+  debitsDate: string | Date
   amountMin: string
   amountMax: string
   invoiceType: string

@@ -1,29 +1,11 @@
 <script setup lang="ts">
+import type { SearchConditions } from '@/components/containers/transactions/types/search'
+
 const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
 const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その他']
 const isSbRelatedTypeOptions = ['', 'SB関連工事']
 
-type searchConditions = {
-  tab: 'all' | 'credit' | 'debits'
-  branchName: string
-  department: string
-  projectName: string
-  siteId: string
-  orderId: string
-  orderName: string
-  workName: string
-  customerName: string
-  dueDate: string
-  categoryName: string
-  isSbRelated: string
-  debitsDate: string
-  amountMin: string
-  amountMax: string
-  invoiceType: string
-  remarks: string
-}
-
-const searchConditions = defineModel<searchConditions>({
+const searchConditions = defineModel<SearchConditions>({
   default: {
     tab: 'all',
     branchName: '',
