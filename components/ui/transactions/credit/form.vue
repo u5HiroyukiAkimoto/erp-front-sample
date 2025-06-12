@@ -20,6 +20,9 @@ const { formData } = storeToRefs(creditStore)
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
+const route = useRoute()
+const isNewPage = computed(() => route.name === 'transactions-credit-new')
+
 const onClickToEditPage = () => {
   emit('toEditPage')
 }
@@ -36,16 +39,17 @@ const orderItems = [
 ]
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
-const WORK_NAME_MAX_LENGTH = 100
 const TEXT_AREA_MAX_LENGTH = 512
 
 // でんさいが選択されているか
+const DENSAI_NUM = 2
 const isDenSaisSelected = computed(() =>
-  formData.value.paymentMethod.includes('でんさい')
+  formData.value.paymentMethod.includes(DENSAI_NUM)
 )
 // 手形が選択されているか
+const HAND_NOTE_NUM = 3
 const isHandNoteSelected = computed(() =>
-  formData.value.paymentMethod.includes('手形')
+  formData.value.paymentMethod.includes(HAND_NOTE_NUM)
 )
 </script>
 
@@ -85,13 +89,11 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowTextField
-        v-model="formData.workName"
-        :required="isEditable"
-        :is-editable
+        v-model="formData.constructionName"
+        :is-editable="false"
         label="工事名"
         tooltip="工事名を入力"
-        placeholder="例: オフィスビル建設"
-        :maxlength="WORK_NAME_MAX_LENGTH"
+        placeholder="例: 〇〇工事"
         class="border-b lg:border-r"
       />
 
@@ -128,7 +130,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowTextField
-        v-model="formData.communicationNumber"
+        v-model="formData.qualifiedBusinessNumber"
         :required="isEditable"
         :is-editable
         label="適格事業者番号"
@@ -158,7 +160,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.accountingDate"
+        v-model="formData.recordingDate"
         :required="isEditable"
         :is-editable
         label="計上日"
@@ -168,7 +170,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.expectedCreditDate"
         :required="isEditable"
         :is-editable
         label="入金予定日"
@@ -188,7 +190,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowRadio
-        v-model="formData.subjectName"
+        v-model="formData.categoryId"
         :required="isEditable"
         :is-editable
         label="科目名"
@@ -258,7 +260,9 @@ const isHandNoteSelected = computed(() =>
       >
         <template v-if="isEditable">
           <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
-          <v-btn color="primaryDark" type="submit">登録</v-btn>
+          <v-btn color="primaryDark" type="submit">{{
+            isNewPage ? '登録' : '更新'
+          }}</v-btn>
         </template>
         <template v-else>
           <v-btn color="error" @click="emit('delete')">

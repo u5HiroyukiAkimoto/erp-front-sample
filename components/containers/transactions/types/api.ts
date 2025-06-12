@@ -1,6 +1,6 @@
 import type {
-  TaxRate,
-  SubjectName,
+  CategoryName,
+  InvoiceType,
 } from '@/components/containers/transactions/types'
 
 // ── 失敗時のレスポンス ──
@@ -39,12 +39,12 @@ export type DebitApiResponse = {
   order_name: string
   category_id: number
   category_code: number
-  category_name: SubjectName
+  category_name: CategoryName
   is_sb_related: boolean
   amount_pre_tax: number
   amount_with_tax: number
   tax_category: string
-  tax_rate: TaxRate
+  tax_rate: 8 | 10
   qualified_business_number: number
   invoice_issue_date: string
   recording_date: string
@@ -53,6 +53,51 @@ export type DebitApiResponse = {
   site_days: number
   debit_due_date: string
   electronic_bill_ratio: number
+  remarks: string
+  employee_id: number
+  employee_number: number
+  last_name: string
+  first_name: string
+  email: string
+  created_at: string
+  updated_at: string
+  deleted_at: string | null
+}
+
+// ── 入金APIレスポンス ──
+export type CreditApiResponse = {
+  id: number
+  department_id: number
+  department_code: string
+  department_name: string
+  project_id: number
+  project_name: string
+  project_code: string
+  order_number: string
+  order_name: string // 工事名
+  site_id: number
+  site_code: string
+  supplier_id: number // 取引先ID
+  supplier_name: string // 取引先名
+  category_id: number
+  category_code: number
+  category_name: CategoryName
+  is_sb_related: boolean
+  amount_pre_tax: number
+  amount_with_tax: number
+  tax_category: string
+  tax_rate: 8 | 10
+  qualified_business_number: number
+  invoice_number: string // 請求書番号
+  invoice_date: string
+  acceptance_date: string // inspectionDate に対応
+  recording_date: string // recordingDate に対応
+  expected_credit_date: string
+  invoice_type: InvoiceType
+  credit_category: number // FIXME: 用途不明なため、一旦そのまま定義
+  site_days: number // siteData に対応
+  credit_due_date: string // FIXME: 用途不明なため、一旦そのまま定義
+  electronic_bill_ratio: number // 比率
   remarks: string
   employee_id: number
   employee_number: number

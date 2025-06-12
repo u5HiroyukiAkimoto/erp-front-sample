@@ -1,15 +1,15 @@
 <script setup lang="ts">
 type Option = {
-  value: string
+  value: string | number
   label: string
 }
 
 type Props = {
   label: string
   tooltip?: string
-  options: readonly Option[] | Option[]
+  options: readonly Option[]
   required?: boolean
-  isEditable: boolean // 編集可能かどうか
+  isEditable: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -22,9 +22,9 @@ const props = withDefaults(defineProps<Props>(), {
 const { required } = toRefs(props)
 
 // 複数選択可能なので配列で管理
-const modelValue = defineModel<string[]>()
+const modelValue = defineModel<string | number[]>()
 const rules = [
-  (value: string[]) => {
+  (value: string | number[]) => {
     return required.value ? value.length > 0 || '必須項目です' : true
   },
 ]

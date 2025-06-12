@@ -4,17 +4,17 @@ const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
   'customerName',
-  'workName',
+  'constructionName',
   'amountExTax',
   'taxRate',
   'amountIncTax',
-  'communicationNumber',
+  'qualifiedBusinessNumber',
   'invoiceNumber',
   'invoiceDate',
-  'accountingDate',
-  'paymentDueDate',
+  'recordingDate',
+  'expectedCreditDate',
   'invoiceType',
-  'subjectName',
+  'categoryId',
   'paymentMethod',
   // 'paymentRatio', // 条件付き必須
   // 'inspectionDate', // 条件付き必須
@@ -25,17 +25,17 @@ const FIELD_LABELS: Record<string, string> = {
   orderNumber: '注文書番号',
   orderId: 'オーダーID/物件ID',
   customerName: '顧客名',
-  workName: '工事名',
+  constructionName: '工事名',
   amountExTax: '請求金額（税別）',
   taxRate: '税率',
   amountIncTax: '請求金額（税込）',
-  communicationNumber: '適格事業者番号',
+  qualifiedBusinessNumber: '適格事業者番号',
   invoiceNumber: '請求書番号',
   invoiceDate: '請求日',
-  accountingDate: '計上日',
-  paymentDueDate: '入金予定日',
+  recordingDate: '計上日',
+  expectedCreditDate: '入金予定日',
   invoiceType: '請求の種別',
-  subjectName: '科目名',
+  categoryId: '科目名',
   paymentMethod: '入金方法',
   paymentRatio: '支払比率',
   inspectionDate: '検収日',
@@ -56,10 +56,12 @@ export const useValidateCreditForm = () => {
       }
     }
 
+    const DENSAI_NUM = 2 // でんさいの選択数
+    const HAND_NOTE_NUM = 3 // 手形の選択数
     // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
     if (
-      formData.value.paymentMethod.includes('でんさい') ||
-      formData.value.paymentMethod.includes('手形')
+      formData.value.paymentMethod.includes(DENSAI_NUM) ||
+      formData.value.paymentMethod.includes(HAND_NOTE_NUM)
     ) {
       if (formData.value.siteData === null || formData.value.siteData === 0) {
         errors.push(FIELD_LABELS.siteData || 'siteData')

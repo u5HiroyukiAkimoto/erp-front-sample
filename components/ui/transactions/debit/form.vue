@@ -44,12 +44,14 @@ const payeeNameItems = [
 const TEXT_AREA_MAX_LENGTH = 512
 
 // でんさいが選択されているか
+const DENSAI_NUM = 2
 const isDenSaisSelected = computed(() =>
-  formData.value.paymentMethod.includes('でんさい')
+  formData.value.paymentMethod.includes(DENSAI_NUM)
 )
 // 手形が選択されているか
+const HAND_NOTE_NUM = 3
 const isHandNoteSelected = computed(() =>
-  formData.value.paymentMethod.includes('手形')
+  formData.value.paymentMethod.includes(HAND_NOTE_NUM)
 )
 </script>
 
@@ -79,7 +81,6 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowTextField
         v-model="formData.constructionName"
-        :required="isEditable"
         :is-editable="false"
         label="工事名"
         tooltip="工事名を入力"
@@ -99,7 +100,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowRadio
-        v-model="formData.subjectName"
+        v-model="formData.categoryId"
         :required="isEditable"
         :is-editable
         label="科目名"
@@ -151,7 +152,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.expectedCreditDate"
         :required="isEditable"
         :disabled="!isHandNoteSelected"
         :is-editable

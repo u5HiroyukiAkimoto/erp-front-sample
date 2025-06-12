@@ -5,13 +5,13 @@ import type { DebitApiResponse } from '@/components/containers/transactions/type
 const initialFormData: TransactionDebitFormData = {
   orderNumber: '',
   orderId: '',
-  subjectName: '未成工事受入金',
+  categoryId: 1,
   constructionName: '',
   payeeName: '',
   amountExTax: '',
   amountIncTax: '',
   taxRate: '10%',
-  paymentDueDate: '',
+  expectedCreditDate: '',
   paymentMethod: [],
   paymentRatio: 0,
   siteData: 0,
@@ -22,17 +22,19 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
+  const DENSAI_NUM = 2 // でんさいの選択数
+  const HAND_NOTE_NUM = 3 // 手形の選択数
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
       // FIXME: paymentMethodが変更されたときの処理
       if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
-      if (!newVal.includes('手形') && !newVal.includes('でんさい')) {
+      if (!newVal.includes(HAND_NOTE_NUM) && !newVal.includes(DENSAI_NUM)) {
         formData.value.siteData = 0
         formData.value.paymentRatio = 0
       }
-      if (!newVal.includes('手形')) {
-        formData.value.paymentDueDate = ''
+      if (!newVal.includes(HAND_NOTE_NUM)) {
+        formData.value.expectedCreditDate = ''
       }
     },
     { deep: true }
@@ -59,14 +61,15 @@ export const useDebitStore = defineStore('debit', () => {
       formData.value = {
         orderNumber: apiData.order_number,
         orderId: String(apiData.order_id),
-        subjectName: apiData.category_name,
+        categoryId: apiData.category_id,
         constructionName: '', // FIXME: API修正待ち
         payeeName: apiData.supplier_name,
         amountExTax: String(apiData.amount_pre_tax),
         amountIncTax: String(apiData.amount_with_tax),
-        taxRate: apiData.tax_rate,
-        paymentDueDate: apiData.expected_debit_date,
-        paymentMethod: formData.value.paymentMethod, // FIXME: API修正待ち
+        taxRate:
+          apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税',
+        expectedCreditDate: apiData.expected_debit_date,
+        paymentMethod: [apiData.debit_category], // FIXME: APIレスポンス配列か確認
         paymentRatio: apiData.electronic_bill_ratio,
         siteData: apiData.site_days,
         remarks: apiData.remarks,
