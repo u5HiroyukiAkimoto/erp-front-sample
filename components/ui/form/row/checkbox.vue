@@ -7,9 +7,9 @@ type Option = {
 type Props = {
   label: string
   tooltip?: string
-  options: readonly Option[] // Option[] から readonly Option[] に変更
+  options: readonly Option[]
   required?: boolean
-  isEditable: boolean // 編集可能かどうか
+  isEditable: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
