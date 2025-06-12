@@ -29,17 +29,13 @@ const isSubmitting = ref(false)
 const onSubmit = async () => {
   try {
     isSubmitting.value = true
-
     await postDebitData()
 
     showSuccess('出金データを新規登録しました')
     navigateTo('/transactions')
   } catch (err) {
     handleApiError(err, '出金データの登録に失敗しました。')
-    resetForm()
-    navigateTo('/transactions')
   }
-
   isSubmitting.value = false
 }
 </script>

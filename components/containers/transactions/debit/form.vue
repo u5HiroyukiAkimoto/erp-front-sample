@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useValidateDebitForm } from '~/composables/transactions/use-validate-form'
+import { useValidateDebitForm } from '~/composables/transactions/use-validate-debit-form'
+
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 const route = useRoute()
@@ -21,8 +22,10 @@ type Emit = {
 }
 const emit = defineEmits<Emit>()
 
+const { validate } = useValidateDebitForm()
+
 const onSubmit = async () => {
-  const errors = useValidateDebitForm(formData)
+  const errors = validate(formData)
   if (errors.length > 0) {
     showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
     return
