@@ -31,6 +31,15 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
+    const formatDate = (dateString: string | null | undefined) => {
+      if (!dateString) return '-'
+
+      const d = dayjs(dateString, 'YYYY-MM-DD')
+      if (!d.isValid()) return '-'
+
+      return d.format('YYYY/MM/DD')
+    }
+
     const combined = [
       ...credits.value.map((c) => ({
         type: '入金' as const,
@@ -46,19 +55,10 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditTaxCategory: c.tax_category,
         creditTaxRate: `${c.tax_rate}%`,
         creditInvoiceNumber: c.invoice_number,
-        creditInvoiceDate: dayjs(c.invoice_date, 'YYYY-MM-DD').format(
-          'YYYY/MM/DD'
-        ),
-        creditAcceptanceDate: dayjs(c.acceptance_date, 'YYYY-MM-DD').format(
-          'YYYY/MM/DD'
-        ),
-        creditRecordingDate: dayjs(c.recording_date, 'YYYY-MM-DD').format(
-          'YYYY/MM/DD'
-        ),
-        creditExpectedPaymentDate: dayjs(
-          c.expected_credit_date,
-          'YYYY-MM-DD'
-        ).format('YYYY/MM/DD'),
+        creditInvoiceDate: formatDate(c.invoice_date),
+        creditAcceptanceDate: formatDate(c.acceptance_date),
+        creditRecordingDate: formatDate(c.recording_date),
+        creditExpectedPaymentDate: formatDate(c.expected_credit_date),
         creditCategoryName: c.category_name,
         creditIsSbRelated: c.is_sb_related ? 'SB関連工事' : '-',
         creditElectronicBill:
@@ -66,7 +66,7 @@ export const useTransactionStore = defineStore('transaction', () => {
             ? `${c.electronic_bill_ratio * 100}%`
             : '-',
         creditNote: c.remarks,
-        creditUpdatedAt: dayjs(c.updated_at, 'YYYY-MM-DD').format('YYYY/MM/DD'),
+        creditUpdatedAt: formatDate(c.updated_at),
         paymentSupplierName: '-',
         paymentQualifiedBusinessNumber: '-',
         paymentCategoryName: '-',
@@ -111,20 +111,14 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentAmountWithTax: String(d.amount_with_tax),
         paymentTaxCategory: d.tax_category,
         paymentTaxRate: `${d.tax_rate}%`,
-        paymentRecordingDate: dayjs(d.recording_date, 'YYYY-MM-DD').format(
-          'YYYY/MM/DD'
-        ),
-        paymentExpectedDate: dayjs(d.expected_debit_date, 'YYYY-MM-DD').format(
-          'YYYY/MM/DD'
-        ),
+        paymentRecordingDate: formatDate(d.recording_date),
+        paymentExpectedDate: formatDate(d.expected_debit_date),
         paymentElectronicBill:
           d.electronic_bill_ratio !== undefined
             ? `${d.electronic_bill_ratio * 100}%`
             : '-',
         paymentNote: d.remarks,
-        paymentUpdatedAt: dayjs(d.updated_at, 'YYYY-MM-DD').format(
-          'YYYY/MM/DD'
-        ),
+        paymentUpdatedAt: formatDate(d.updated_at),
         createdAt: d.created_at, // ソート用のキー
       })),
     ]
