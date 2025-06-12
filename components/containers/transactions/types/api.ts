@@ -97,7 +97,7 @@ export type CreditApiResponse = {
   credit_category: number // FIXME: 用途不明なため、一旦そのまま定義
   site_days: number // siteData に対応
   credit_due_date: string // FIXME: 用途不明なため、一旦そのまま定義
-  electronic_bill_ratio: number // paymentRatio に対応
+  electronic_bill_ratio: number // 比率
   remarks: string
   employee_id: number
   employee_number: number
