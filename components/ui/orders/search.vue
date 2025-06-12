@@ -1,47 +1,23 @@
 <script setup lang="ts">
-const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
-const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その他']
-const isSbRelatedTypeOptions = ['', 'SB関連工事']
-
 type searchConditions = {
-  tab: 'all' | 'credit' | 'debits'
-  branchName: string
-  department: string
-  projectName: string
-  siteId: string
+  projectCode: string
   orderId: string
-  orderName: string
+  projectName: string
   workName: string
-  customerName: string
-  dueDate: string
-  categoryName: string
-  isSbRelated: string
-  debitsDate: string
   amountMin: string
   amountMax: string
-  invoiceType: string
-  remarks: string
+  creditsDate: string
 }
 
 const searchConditions = defineModel<searchConditions>({
   default: {
-    tab: 'all',
-    branchName: '',
-    department: '',
-    projectName: '',
-    siteId: '',
+    projectCode: '',
     orderId: '',
-    orderName: '',
+    projectName: '',
     workName: '',
-    customerName: '',
-    dueDate: '',
-    categoryName: '',
-    isSbRelated: '',
-    debitsDate: '',
     amountMin: '',
     amountMax: '',
-    invoiceType: '',
-    remarks: '',
+    creditsDate: '',
   },
 })
 
@@ -53,67 +29,30 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
-  searchConditions.value.branchName = ''
-  searchConditions.value.department = ''
-  searchConditions.value.projectName = ''
-  searchConditions.value.siteId = ''
+  searchConditions.value.projectCode = ''
   searchConditions.value.orderId = ''
-  searchConditions.value.orderName = ''
+  searchConditions.value.projectName = ''
   searchConditions.value.workName = ''
-  searchConditions.value.customerName = ''
-  searchConditions.value.dueDate = ''
-  searchConditions.value.categoryName = ''
-  searchConditions.value.isSbRelated = ''
-  searchConditions.value.debitsDate = ''
   searchConditions.value.amountMin = ''
   searchConditions.value.amountMax = ''
-  searchConditions.value.invoiceType = ''
-  searchConditions.value.remarks = ''
+  searchConditions.value.creditsDate = ''
 }
 </script>
 
 <template>
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
-      <!-- 支社名/支店名 -->
-      <v-col cols="12" md="5">
+      <!-- プロジェクトコード -->
+      <v-col cols="12" md="6">
         <UiFormTextField
-          v-model="searchConditions.branchName"
-          label="支社名/支店名"
-          tooltip="支社名または支店名を入力してください"
-        />
-      </v-col>
-
-      <!-- 部門名/部門略称 -->
-      <v-col cols="12" md="2">
-        <UiFormSelect
-          v-model="searchConditions.department"
-          label="部門名/部門略称"
-          tooltip="部門名または部門略称を選択してください"
-          :items="departmentOptions"
-        />
-      </v-col>
-
-      <!-- プロジェクト名 -->
-      <v-col cols="12" md="5">
-        <UiFormTextField
-          v-model="searchConditions.projectName"
-          label="プロジェクト名"
-          tooltip="プロジェクト名を入力してください"
-        />
-      </v-col>
-
-      <!-- サイトID -->
-      <v-col cols="12" md="3">
-        <UiFormTextField
-          v-model="searchConditions.siteId"
-          label="サイトID"
-          tooltip="サイトIDを入力してください"
+          v-model="searchConditions.projectCode"
+          label="プロジェクトコード"
+          tooltip="プロジェクトコードを入力してください"
         />
       </v-col>
 
       <!-- オーダーID/物件ID -->
-      <v-col cols="12" md="3">
+      <v-col cols="12" md="6">
         <UiFormTextField
           v-model="searchConditions.orderId"
           label="オーダーID/物件ID"
@@ -121,8 +60,17 @@ const resetForm = () => {
         />
       </v-col>
 
+      <!-- プロジェクト名 -->
+      <v-col cols="12" md="12">
+        <UiFormTextField
+          v-model="searchConditions.projectName"
+          label="プロジェクト名"
+          tooltip="プロジェクト名を入力してください"
+        />
+      </v-col>
+
       <!-- 工事名 -->
-      <v-col cols="12" md="6">
+      <v-col cols="12" md="12">
         <UiFormTextField
           v-model="searchConditions.workName"
           label="工事名"
@@ -130,92 +78,22 @@ const resetForm = () => {
         />
       </v-col>
 
-      <!-- 科目名 -->
-      <v-col cols="12" md="3">
-        <UiFormTextField
-          v-model="searchConditions.categoryName"
-          label="科目名"
-          tooltip="科目名を入力してください"
-        />
-      </v-col>
-
-      <!-- 計上月 -->
-      <v-col cols="12" md="2">
-        <UiFormDate
-          v-model="searchConditions.dueDate"
-          label="計上月"
-          tooltip="計上月を選択してください"
-        />
-      </v-col>
-
-      <!-- SB関連工事か否か -->
-      <v-col cols="12" md="2">
-        <UiFormSelect
-          v-model="searchConditions.isSbRelated"
-          label="SB関連工事か否か"
-          tooltip="SB関連工事か否かを選択してください"
-          :items="isSbRelatedTypeOptions"
-        />
-      </v-col>
-
-      <!-- 金額範囲 -->
-      <v-col cols="12" md="4">
+      <!-- 金額（税別） -->
+      <v-col cols="12" md="5">
         <UiFormAmountRange
           v-model:min-value="searchConditions.amountMin"
           v-model:max-value="searchConditions.amountMax"
-          label="金額範囲"
-          tooltip="金額範囲を入力してください"
+          label="金額（税別）"
+          tooltip="金額（税別）を入力してください"
         />
       </v-col>
 
-      <!-- 顧客名 -->
-      <template v-if="searchConditions.tab === 'credit'">
-        <v-col cols="12" md="5">
-          <UiFormTextField
-            v-model="searchConditions.customerName"
-            label="顧客名"
-            tooltip="顧客名を入力してください"
-          />
-        </v-col>
-      </template>
-
-      <!-- 支払先名 -->
-      <template v-if="searchConditions.tab === 'debits'">
-        <v-col cols="12" md="6">
-          <UiFormTextField
-            v-model="searchConditions.orderName"
-            label="支払先名"
-            tooltip="支払先名を入力してください"
-          />
-        </v-col>
-
-        <!-- 支払予定日 -->
-        <v-col cols="12" md="3">
-          <UiFormDate
-            v-model="searchConditions.debitsDate"
-            label="支払予定日"
-            tooltip="支払予定日を選択してください"
-          />
-        </v-col>
-
-        <!-- 支払方法 -->
-        <v-col cols="12" md="3">
-          <UiFormSelect
-            v-model="searchConditions.invoiceType"
-            label="支払方法"
-            tooltip="支払方法を選択してください"
-            :items="invoiceTypeOptions"
-          />
-        </v-col>
-      </template>
-
-      <!-- 備考 -->
-      <v-col cols="12">
-        <UiFormTextField
-          v-model="searchConditions.remarks"
-          label="備考"
-          tooltip="備考を入力してください"
-          rows="2"
+      <!-- 入金予定日 -->
+      <v-col cols="12" md="3">
+        <UiFormDate
+          v-model="searchConditions.creditsDate"
+          label="入金予定日"
+          tooltip="入金予定日を選択してください"
         />
       </v-col>
     </v-row>

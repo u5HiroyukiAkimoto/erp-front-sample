@@ -2,40 +2,13 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
-  type: string
-  department: string
-  project: string
-  siteId: string
   orderId: string
+  siteId: string
+  projectName: string
+  SupplierName: string
   constructionName: string
-  creditSupplierName: string
-  creditOrderNumber: string
-  creditInvoiceAmountPreTax: string
-  creditInvoiceAmountWithTax: string
-  creditTaxCategory: string
-  creditTaxRate: string
-  creditInvoiceNumber: string
-  creditInvoiceDate: string
-  creditAcceptanceDate: string
-  creditRecordingDate: string
-  creditExpectedPaymentDate: string
-  creditCategoryName: string
-  creditIsSbRelated: string
-  creditElectronicBill: string
-  creditNote: string
-  creditUpdatedAt: string
-  paymentSupplierName: string
-  paymentQualifiedBusinessNumber: string
-  paymentCategoryName: string
-  paymentAmountPreTax: string
-  paymentAmountWithTax: string
-  paymentTaxCategory: string
-  paymentTaxRate: string
-  paymentRecordingDate: string
-  paymentExpectedDate: string
-  paymentElectronicBill: string
-  paymentNote: string
-  paymentUpdatedAt: string
+  credits: string
+  debits: string
 }
 
 type Props = {
@@ -54,34 +27,34 @@ const emit = defineEmits<Emit>()
 // テーブルのカラム定義
 const headers = [
   {
-    title: '入/出',
-    value: 'type',
-    sortable: true,
+    title: '選択',
+    align: 'center',
+    value: 'checkbox',
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '部門',
-    value: 'department',
+    title: 'オーダーID/物件ID',
+    value: 'orderId',
     sortable: true,
     cellProps: { class: 'text-nowrap' },
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: 'プロジェクト名',
-    value: 'project',
-    sortable: true,
-    color: 'primary',
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
     title: 'サイトID',
     value: 'siteId',
     sortable: true,
+    color: 'primary',
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: 'オーダーID',
-    value: 'orderId',
+    title: 'プロジェクト名',
+    value: 'projectName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '取引先',
+    value: 'SupplierName',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
@@ -92,186 +65,17 @@ const headers = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '入金情報',
-    align: 'center',
+    title: '入金データ',
+    value: 'credits',
+    sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
-    children: [
-      {
-        title: '顧客名',
-        value: 'creditSupplierName',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '客先の注文書番号',
-        value: 'creditOrderNumber',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '請求金額(税別)',
-        value: 'creditInvoiceAmountPreTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '請求金額(税込)',
-        value: 'creditInvoiceAmountWithTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '課税区分',
-        value: 'creditTaxCategory',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '税率',
-        value: 'creditTaxRate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: 'MTI発行した請求書番号',
-        value: 'creditInvoiceNumber',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '請求日',
-        value: 'creditInvoiceDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '検収日',
-        value: 'creditAcceptanceDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '計上日',
-        value: 'creditRecordingDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '入金予定日',
-        value: 'creditExpectedPaymentDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '科目名',
-        value: 'creditCategoryName',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: 'SB関連工事か否か',
-        value: 'creditIsSbRelated',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: 'でんさい/手形',
-        value: 'creditElectronicBill',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '備考',
-        value: 'creditNote',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '更新日時',
-        value: 'creditUpdatedAt',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-    ],
+    cellProps: { class: 'justify-center' },
   },
   {
-    title: '出金情報',
-    align: 'center',
+    title: '出金データ',
+    value: 'debits',
     headerProps: { class: '!bg-primary-light text-nowrap' },
-    children: [
-      {
-        title: '支払先名',
-        value: 'paymentSupplierName',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '適格事業者番号',
-        value: 'paymentQualifiedBusinessNumber',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '科目名',
-        value: 'paymentCategoryName',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払金額(税別)',
-        value: 'paymentAmountPreTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払金額(税込)',
-        value: 'paymentAmountWithTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '課税区分',
-        value: 'paymentTaxCategory',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '税率',
-        value: 'paymentTaxRate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '計上日',
-        value: 'paymentRecordingDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払予定日',
-        value: 'paymentExpectedDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: 'でんさい/手形',
-        value: 'paymentElectronicBill',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '備考',
-        value: 'paymentNote',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '更新日時',
-        value: 'paymentUpdatedAt',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-    ],
+    cellProps: { class: 'justify-center' },
   },
 ] as const
 
@@ -287,34 +91,38 @@ const pageText = (page: number, itemsPerPage: number) => {
 </script>
 
 <template>
-  <v-data-table
-    :items
-    :loading
-    :headers
-    :items-per-page="perPage"
-    multi-sort
-    hover
-    fixed-header
-    item-selectable
-    hide-default-footer
-    @click:row="onClickSelect"
-  >
-    <template #top="{ page, itemsPerPage }">
-      <v-data-table-footer
-        :items-per-page-options="PER_PAGE_OPTIONS"
-        items-per-page-text="表示件数"
-        :page-text="pageText(page, itemsPerPage)"
-        :items-per-page="perPage"
-        :items-length="items.length"
-      />
-    </template>
-    <template #[`item.creditNote`]="{ item }">
-      <span class="truncate block max-w-xs">{{ item.creditNote }}</span>
-    </template>
-    <template #[`item.paymentNote`]="{ item }">
-      <span class="truncate block max-w-xs">{{ item.paymentNote }}</span>
-    </template>
-  </v-data-table>
+  <div>
+    <v-data-table
+      :items
+      :loading
+      :headers
+      :items-per-page="perPage"
+      multi-sort
+      hover
+      fixed-header
+      item-selectable
+      hide-default-footer
+      @click:row="onClickSelect"
+    >
+      <template #top="{ page, itemsPerPage }">
+        <v-data-table-footer
+          :items-per-page-options="PER_PAGE_OPTIONS"
+          items-per-page-text="表示件数"
+          :page-text="pageText(page, itemsPerPage)"
+          :items-per-page="perPage"
+          :items-length="items.length"
+        />
+      </template>
+      <template #[`item.checkbox`]>
+        <v-checkbox color="primaryDark" hide-details />
+      </template>
+      <template #[`item.credits`]="{ item }"> {{ item.credits }}件 </template>
+      <template #[`item.debits`]="{ item }"> {{ item.debits }}件 </template>
+    </v-data-table>
+    <div class="flex justify-center mt-10">
+      <v-btn color="primaryDark" size="large" text="確認・編集" type="submit" />
+    </div>
+  </div>
 </template>
 
 <style scoped></style>
