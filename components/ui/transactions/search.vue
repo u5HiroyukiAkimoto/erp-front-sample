@@ -123,7 +123,7 @@ const resetForm = () => {
 
       <!-- 計上月 -->
       <v-col cols="12" md="2">
-        <UiFormDate
+        <UiFormDateMonthly
           v-model="searchConditions.dueDate"
           label="計上月"
           tooltip="計上月を選択してください"
