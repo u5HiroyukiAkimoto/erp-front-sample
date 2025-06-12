@@ -22,10 +22,10 @@ const searchConditions = ref<searchConditions>({
 
 // 検索実行関数
 const onSearch = () => {
-  console.log('payload:', searchConditions)
+  console.log('payload:', searchConditions.value)
 
   // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.entries(searchConditions)
+  const filtered = Object.entries(searchConditions.value)
     .filter((entry) => {
       const val = entry[1]
       return val !== '' && val !== null && val !== undefined
