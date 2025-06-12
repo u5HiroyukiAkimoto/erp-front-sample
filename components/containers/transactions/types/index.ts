@@ -1,4 +1,3 @@
-export type PaymentMethod = 'でんさい' | '現金振込' | '手形'
 export type CategoryName = '未成工事受入金' | '完成工事高'
 export type TaxRate = '10%' | '8%' | '非課税'
 export type InvoiceType = '着手金' | '中間金' | '完成'

@@ -42,12 +42,14 @@ const CUSTOMER_NAME_MAX_LENGTH = 50
 const TEXT_AREA_MAX_LENGTH = 512
 
 // でんさいが選択されているか
+const DENSAI_NUM = 2
 const isDenSaisSelected = computed(() =>
-  formData.value.paymentMethod.includes('でんさい')
+  formData.value.paymentMethod.includes(DENSAI_NUM)
 )
 // 手形が選択されているか
+const HAND_NOTE_NUM = 3
 const isHandNoteSelected = computed(() =>
-  formData.value.paymentMethod.includes('手形')
+  formData.value.paymentMethod.includes(HAND_NOTE_NUM)
 )
 </script>
 
