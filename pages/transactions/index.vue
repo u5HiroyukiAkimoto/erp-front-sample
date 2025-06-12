@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Tabs } from '@/components/containers/transactions/types/search'
+
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
@@ -10,7 +12,7 @@ definePageMeta({
 })
 
 const transactionStore = useTransactionStore()
-const { fetchTransactions } = transactionStore
+const { fetchTransactions, reFetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = ref(false)
@@ -20,6 +22,17 @@ const fetchTransactionsList = async () => {
     await fetchTransactions()
   } catch (error) {
     handleApiError(error, '入出金データの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+const reFetchTransactionsList = async (tab: Tabs) => {
+  try {
+    fetching.value = true
+    await reFetchTransactions(tab)
+  } catch (error) {
+    handleApiError(error, '入出金データの再取得に失敗しました。')
   } finally {
     fetching.value = false
   }
@@ -36,12 +49,11 @@ watch(
   () => route.query,
   async () => {
     // tabがの値を確認
-    const tab = route.query.tab as string || 'all'
+    const tab = (route.query.tab as Tabs) || 'all'
     await reFetchTransactionsList(tab)
   },
   { immediate: true }
 )
-
 </script>
 
 <template>

@@ -3,7 +3,7 @@ import type {
   DebitApiResponse,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-// import type { Tabs } from '@/components/containers/transactions/types/search'
+import type { Tabs } from '@/components/containers/transactions/types/search'
 import dayjs from 'dayjs'
 
 export const useTransactionStore = defineStore('transaction', () => {
@@ -31,14 +31,35 @@ export const useTransactionStore = defineStore('transaction', () => {
     }
   }
 
-  // const reFetchTransactionsList = async (tab: Tabs) => {
-  //   try {
-  //     await fetchTransactions()
-  //   } catch (e) {
-  //     console.error('Failed to re-fetch transactions:', e)
-  //     throw e
-  //   }
-  // }
+  const fetchCredits = async () => {
+    credits.value = await $fetch<CreditApiResponse[]>('/credits', {
+      method: 'GET',
+      baseURL: BASE_URL,
+    })
+  }
+
+  const fetchDebits = async () => {
+    debits.value = await $fetch<DebitApiResponse[]>('/debits', {
+      method: 'GET',
+      baseURL: BASE_URL,
+    })
+  }
+
+  const reFetchTransactions = async (tab: Tabs) => {
+    try {
+      if (tab === 'credit') {
+        await fetchCredits()
+        debits.value = []
+      } else if (tab === 'debits') {
+        await fetchDebits()
+        credits.value = []
+      } else {
+        await fetchTransactions()
+      }
+    } catch (e) {
+      Promise.reject(e)
+    }
+  }
 
   const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
     const formatDate = (dateString: string | null | undefined) => {
@@ -143,6 +164,7 @@ export const useTransactionStore = defineStore('transaction', () => {
     credits,
     debits,
     fetchTransactions,
-    processedTransactions, // 加工済みデータを公開
+    reFetchTransactions,
+    processedTransactions,
   }
 })
