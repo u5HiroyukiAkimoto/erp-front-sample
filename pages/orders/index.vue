@@ -10,16 +10,8 @@ definePageMeta({
 })
 </script>
 <template>
-  <div class="flex justify-end items-center gap-2 mb-4">
-    <v-btn color="primaryDark" to="/orders/new">
-      個別登録
-      <v-icon class="ml-1">mdi-plus</v-icon>
-    </v-btn>
-    <v-btn color="primaryDark" to="/orders/csv">
-      CSV新規登録
-      <v-icon class="ml-1">mdi-plus</v-icon>
-    </v-btn>
-  </div>
+  <!-- オーダーID情報の登録ボタン -->
+  <UiOrdersCreateButtons />
 
   <div class="mb-4">
     <ContainersOrdersSearch />
