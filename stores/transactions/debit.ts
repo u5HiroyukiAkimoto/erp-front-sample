@@ -69,7 +69,7 @@ export const useDebitStore = defineStore('debit', () => {
         taxRate:
           apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税',
         expectedCreditDate: apiData.expected_debit_date,
-        paymentMethod: formData.value.paymentMethod, // FIXME: API修正待ち
+        paymentMethod: [apiData.debit_category], // FIXME: APIレスポンス配列か確認
         paymentRatio: apiData.electronic_bill_ratio,
         siteData: apiData.site_days,
         remarks: apiData.remarks,
