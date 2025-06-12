@@ -5,7 +5,7 @@ import type { DebitApiResponse } from '@/components/containers/transactions/type
 const initialFormData: TransactionDebitFormData = {
   orderNumber: '',
   orderId: '',
-  subjectName: '未成工事受入金',
+  categoryName: '未成工事受入金',
   constructionName: '',
   payeeName: '',
   amountExTax: '',
@@ -59,7 +59,7 @@ export const useDebitStore = defineStore('debit', () => {
       formData.value = {
         orderNumber: apiData.order_number,
         orderId: String(apiData.order_id),
-        subjectName: apiData.category_name,
+        categoryName: apiData.category_name,
         constructionName: '', // FIXME: API修正待ち
         payeeName: apiData.supplier_name,
         amountExTax: String(apiData.amount_pre_tax),

@@ -14,7 +14,7 @@ const REQUIRED_FIELDS = [
   'recordingDate',
   'expectedCreditDate',
   'invoiceType',
-  'subjectName',
+  'categoryName',
   'paymentMethod',
   // 'paymentRatio', // 条件付き必須
   // 'inspectionDate', // 条件付き必須
@@ -35,7 +35,7 @@ const FIELD_LABELS: Record<string, string> = {
   recordingDate: '計上日',
   expectedCreditDate: '入金予定日',
   invoiceType: '請求の種別',
-  subjectName: '科目名',
+  categoryName: '科目名',
   paymentMethod: '入金方法',
   paymentRatio: '支払比率',
   inspectionDate: '検収日',

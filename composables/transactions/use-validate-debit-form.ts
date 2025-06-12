@@ -5,7 +5,7 @@ export const REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
   'payeeName',
-  'subjectName',
+  'categoryName',
   'amountExTax',
   'amountIncTax',
   'taxRate',
@@ -19,7 +19,7 @@ export const REQUIRED_FIELDS = [
 export const FIELD_LABELS = {
   orderNumber: '注文番号',
   orderId: 'オーダーID',
-  subjectName: '科目名',
+  categoryName: '科目名',
   payeeName: '受取人名',
   amountExTax: '支払金額（税別）',
   amountIncTax: '支払金額（税込）',

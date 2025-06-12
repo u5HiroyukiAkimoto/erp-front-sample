@@ -23,7 +23,7 @@ export type TransactionCreditFormData = {
   expectedCreditDate: string // 入金予定日
   // 分類情報
   invoiceType: InvoiceType // 請求種別
-  subjectName: SubjectName // 請求科目
+  categoryName: SubjectName // 請求科目
   paymentMethod: string[] // 複数選択可能
   paymentRatio: number // 支払比率（オプション）
   inspectionDate: string // 研修日（オプション）
@@ -37,7 +37,7 @@ export type TransactionDebitFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   orderId: string // 注文ID
-  subjectName: SubjectName // 科目
+  categoryName: SubjectName // 科目
   constructionName: string // 工事名
   // 支払い先情報
   payeeName: string // 支払い先名
