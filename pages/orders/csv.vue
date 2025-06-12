@@ -48,6 +48,8 @@ const errorMessage = ref('')
     />
   </div>
 
+  <ContainersOrdersTable />
+
   <div>
     <v-btn color="primaryDark" class="mt-4" to="/orders">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
