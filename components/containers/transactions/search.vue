@@ -93,12 +93,9 @@ const onSearch = () => {
     }, {} as Record<string, string>)
   ).toString()
 
-  console.log('検索条件用パラメーター:', queryParams)
-
   // TODO: APIエンドポイントとメソッドを指定して検索を実行する
-  // 例:
-  // const router = useRouter()
-  // router.push(`/transactions?${queryParams}`)
+  const router = useRouter()
+  router.push(`/transactions?${queryParams}`)
 }
 </script>
 

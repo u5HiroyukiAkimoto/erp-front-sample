@@ -29,6 +29,17 @@ const fetchTransactionsList = async () => {
 onMounted(async () => {
   await fetchTransactionsList()
 })
+
+// routeをwatchして、queryパラメータが変わったときに再取得
+const route = useRoute()
+watch(
+  () => route.query,
+  async () => {
+    await fetchTransactionsList()
+  },
+  { immediate: true }
+)
+
 </script>
 
 <template>
