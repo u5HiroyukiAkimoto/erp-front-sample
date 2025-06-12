@@ -6,14 +6,21 @@ import type { Item as UiTransactionsTableItem } from '@/components/ui/transactio
 
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
+  const BASE_URL = runtimeConfig.public.config.baseURL
   const credits = ref<CreditApiResponse[]>([])
   const debits = ref<DebitApiResponse[]>([])
 
   const fetchTransactions = async () => {
     try {
       const [creditsResponse, debitsResponse] = await Promise.all([
-        $fetch<CreditApiResponse[]>(`${runtimeConfig.public.apiBase}/credits`),
-        $fetch<DebitApiResponse[]>(`${runtimeConfig.public.apiBase}/debits`),
+        $fetch<CreditApiResponse[]>('/credits', {
+          method: 'GET',
+          baseURL: BASE_URL,
+        }),
+        $fetch<DebitApiResponse[]>('/debits', {
+          method: 'GET',
+          baseURL: BASE_URL,
+        }),
       ])
       credits.value = creditsResponse
       debits.value = debitsResponse
