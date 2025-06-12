@@ -1,7 +1,7 @@
 import type {
   CreditApiResponse,
   DebitApiResponse,
-} from '@/components/containers/transactions/types/api'
+} from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
 // import type { Tabs } from '@/components/containers/transactions/types/search'
 import dayjs from 'dayjs'
