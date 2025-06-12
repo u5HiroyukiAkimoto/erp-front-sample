@@ -46,7 +46,7 @@ export const useCreditStore = defineStore('credit', () => {
     formData.value = { ...data }
   }
 
-  // 入金情報を取得 (GET) - APIレスポンスの型が決まり次第実装
+  // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
     try {
       const apiData = await $fetch<CreditApiResponse>(`/credits/${id}`, {
@@ -59,7 +59,8 @@ export const useCreditStore = defineStore('credit', () => {
         customerName: apiData.supplier_name, // supplier_name を customerName にマッピング
         constructionName: apiData.order_name, // FIXME: APIレスポンスに該当なし。API修正待ち（swaggerには記載あり「order_name」）
         amountExTax: String(apiData.amount_pre_tax),
-        taxRate: apiData.tax_rate,
+        taxRate:
+          apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税', // tax_category と tax_rate を組み合わせて表示
         amountIncTax: String(apiData.amount_with_tax),
         qualifiedBusinessNumber: `${apiData.qualified_business_number}`,
         invoiceNumber: String(apiData.invoice_number),

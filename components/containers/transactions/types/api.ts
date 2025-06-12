@@ -1,5 +1,4 @@
 import type {
-  TaxRate,
   SubjectName,
   InvoiceType,
 } from '@/components/containers/transactions/types'
@@ -45,7 +44,7 @@ export type DebitApiResponse = {
   amount_pre_tax: number
   amount_with_tax: number
   tax_category: string
-  tax_rate: TaxRate
+  tax_rate: 8 | 10
   qualified_business_number: number
   invoice_issue_date: string
   recording_date: string
@@ -87,7 +86,7 @@ export type CreditApiResponse = {
   amount_pre_tax: number
   amount_with_tax: number
   tax_category: string
-  tax_rate: TaxRate
+  tax_rate: 8 | 10
   qualified_business_number: number
   invoice_number: string // 請求書番号
   invoice_date: string
