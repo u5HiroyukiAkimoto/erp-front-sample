@@ -9,15 +9,14 @@ const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: 'YYYY/MM',
 })
-const { tooltip, placeholder } = props
 
-const modelValue = defineModel<string | Date>()
+const modelValue = defineModel<Date | string | null>()
 </script>
 
 <template>
   <label class="text-gray text-sm w-full">
-    <span>{{ label }}</span>
-    <v-tooltip v-if="tooltip" location="top" :text="tooltip">
+    <span>{{ props.label }}</span>
+    <v-tooltip v-if="props.tooltip" location="top" :text="props.tooltip">
       <template #activator="{ props: tooltipProps }">
         <font-awesome-icon
           v-bind="tooltipProps"
@@ -34,7 +33,10 @@ const modelValue = defineModel<string | Date>()
       color="primaryDark"
       variant="outlined"
       density="compact"
-      :placeholder="placeholder"
+      :placeholder="props.placeholder"
+      format="yyyy/MM"
+      return-value-type="date"
+      :picker-props="{ type: 'month' }"
     />
   </label>
 </template>
