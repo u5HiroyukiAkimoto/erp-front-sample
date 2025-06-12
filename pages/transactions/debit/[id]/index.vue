@@ -49,6 +49,9 @@ const fetchData = async () => {
 }
 
 const onClickDelete = async () => {
+  if (isSubmitting.value) return
+  if (!confirm('出金データを削除しますか？')) return
+
   if (!id || typeof id !== 'string') {
     showError('出金データのIDが見つかりません。')
     return

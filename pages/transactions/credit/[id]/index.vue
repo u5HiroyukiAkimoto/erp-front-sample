@@ -48,6 +48,9 @@ const fetchData = async () => {
 }
 
 const onClickDelete = async () => {
+  if (isSubmitting.value) return
+  if (!confirm('入金データを削除しますか？')) return
+
   if (!id || typeof id !== 'string') {
     showError('入金データのIDが見つかりません。')
     return

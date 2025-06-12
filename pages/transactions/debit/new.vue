@@ -27,6 +27,8 @@ onMounted(() => {
 
 const isSubmitting = ref(false)
 const onSubmit = async () => {
+  if (isSubmitting.value) return
+
   try {
     isSubmitting.value = true
     await postDebitData()
