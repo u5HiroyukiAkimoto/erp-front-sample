@@ -2,6 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
+  select: boolean
   orderId: string
   siteId: string
   projectName: string
@@ -29,7 +30,7 @@ const headers = [
   {
     title: '選択',
     align: 'center',
-    value: 'checkbox',
+    value: 'select',
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
@@ -98,6 +99,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       :headers
       :items-per-page="perPage"
       multi-sort
+      class="max-h-[600px]"
       hover
       fixed-header
       item-selectable
@@ -105,16 +107,25 @@ const pageText = (page: number, itemsPerPage: number) => {
       @click:row="onClickSelect"
     >
       <template #top="{ page, itemsPerPage }">
-        <v-data-table-footer
-          :items-per-page-options="PER_PAGE_OPTIONS"
-          items-per-page-text="表示件数"
-          :page-text="pageText(page, itemsPerPage)"
-          :items-per-page="perPage"
-          :items-length="items.length"
-        />
+        <div class="flex justify-between items-center">
+          <p class="text-gray text-sm">
+            詳細を確認・編集したい行にチェックをつけて「確認・編集」ボタンを押してください。
+          </p>
+          <v-data-table-footer
+            :items-per-page-options="PER_PAGE_OPTIONS"
+            items-per-page-text="表示件数"
+            :page-text="pageText(page, itemsPerPage)"
+            :items-per-page="perPage"
+            :items-length="items.length"
+          />
+        </div>
       </template>
-      <template #[`item.checkbox`]>
-        <v-checkbox color="primaryDark" hide-details />
+      <template #[`item.checkbox`]="{ item }">
+        <v-checkbox-btn
+          v-model="item.select"
+          color="primaryDark"
+          hide-details
+        />
       </template>
       <template #[`item.credits`]="{ item }"> {{ item.credits }}件 </template>
       <template #[`item.debits`]="{ item }"> {{ item.debits }}件 </template>

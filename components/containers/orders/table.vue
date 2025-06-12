@@ -4,6 +4,7 @@ import type { Item as UiOrdersTableItem } from '@/components/ui/orders/table.vue
 // サンプルデータ
 const items = [
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -13,6 +14,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -22,6 +24,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -31,6 +34,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -40,6 +44,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -49,6 +54,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -58,6 +64,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -67,6 +74,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -76,6 +84,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -85,6 +94,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
@@ -94,6 +104,7 @@ const items = [
     debits: '1',
   },
   {
+    select: false,
     orderId: '999999999',
     siteId: '999999999999999...',
     projectName: '************',
