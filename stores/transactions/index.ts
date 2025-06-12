@@ -1,4 +1,121 @@
+import type {
+  CreditApiResponse,
+  DebitApiResponse,
+} from '@/components/containers/transactions/types/api'
+import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
-  return {}
+  const credits = ref<CreditApiResponse[]>([])
+  const debits = ref<DebitApiResponse[]>([])
+
+  const fetchTransactions = async () => {
+    try {
+      const [creditsResponse, debitsResponse] = await Promise.all([
+        $fetch<CreditApiResponse[]>(`${runtimeConfig.public.apiBase}/credits`),
+        $fetch<DebitApiResponse[]>(`${runtimeConfig.public.apiBase}/debits`),
+      ])
+      credits.value = creditsResponse
+      debits.value = debitsResponse
+    } catch (e) {
+      Promise.reject(e)
+    }
+  }
+
+  const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
+    const combined = [
+      ...credits.value.map((c) => ({
+        type: '入金' as const,
+        department: c.department_name,
+        project: c.project_name,
+        siteId: String(c.site_id),
+        orderId: c.order_number,
+        constructionName: c.order_name,
+        creditSupplierName: c.supplier_name,
+        creditOrderNumber: c.order_number,
+        creditInvoiceAmountPreTax: String(c.amount_pre_tax),
+        creditInvoiceAmountWithTax: String(c.amount_with_tax),
+        creditTaxCategory: c.tax_category,
+        creditTaxRate: `${c.tax_rate}%`,
+        creditInvoiceNumber: c.invoice_number,
+        creditInvoiceDate: c.invoice_date,
+        creditAcceptanceDate: c.acceptance_date,
+        creditRecordingDate: c.recording_date,
+        creditExpectedPaymentDate: c.expected_credit_date,
+        creditCategoryName: c.category_name,
+        creditIsSbRelated: c.is_sb_related ? 'SB関連工事' : '',
+        creditElectronicBill:
+          c.electronic_bill_ratio !== undefined
+            ? `${c.electronic_bill_ratio * 100}%`
+            : '',
+        creditNote: c.remarks,
+        creditUpdatedAt: c.updated_at,
+        paymentSupplierName: '',
+        paymentQualifiedBusinessNumber: '',
+        paymentCategoryName: '',
+        paymentAmountPreTax: '',
+        paymentAmountWithTax: '',
+        paymentTaxCategory: '',
+        paymentTaxRate: '',
+        paymentRecordingDate: '',
+        paymentExpectedDate: '',
+        paymentElectronicBill: '',
+        paymentNote: '',
+        paymentUpdatedAt: '',
+        createdAt: c.created_at, // ソート用のキー
+      })),
+      ...debits.value.map((d) => ({
+        type: '出金' as const,
+        department: d.department_name,
+        project: d.project_name,
+        siteId: String(d.site_id),
+        orderId: d.order_number,
+        constructionName: d.order_name,
+        creditSupplierName: '',
+        creditOrderNumber: '',
+        creditInvoiceAmountPreTax: '',
+        creditInvoiceAmountWithTax: '',
+        creditTaxCategory: '',
+        creditTaxRate: '',
+        creditInvoiceNumber: '',
+        creditInvoiceDate: '',
+        creditAcceptanceDate: '',
+        creditRecordingDate: '',
+        creditExpectedPaymentDate: '',
+        creditCategoryName: '',
+        creditIsSbRelated: '',
+        creditElectronicBill: '',
+        creditNote: '',
+        creditUpdatedAt: '',
+        paymentSupplierName: d.supplier_name,
+        paymentQualifiedBusinessNumber: String(d.qualified_business_number),
+        paymentCategoryName: d.category_name,
+        paymentAmountPreTax: String(d.amount_pre_tax),
+        paymentAmountWithTax: String(d.amount_with_tax),
+        paymentTaxCategory: d.tax_category,
+        paymentTaxRate: `${d.tax_rate}%`,
+        paymentRecordingDate: d.recording_date,
+        paymentExpectedDate: d.expected_debit_date,
+        paymentElectronicBill:
+          d.electronic_bill_ratio !== undefined
+            ? `${d.electronic_bill_ratio * 100}%`
+            : '',
+        paymentNote: d.remarks,
+        paymentUpdatedAt: d.updated_at,
+        createdAt: d.created_at, // ソート用のキー
+      })),
+    ]
+    // 作成日（降順）でソート
+    return combined.sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
+  })
+
+  return {
+    credits,
+    debits,
+    fetchTransactions,
+    processedTransactions, // 加工済みデータを公開
+  }
 })

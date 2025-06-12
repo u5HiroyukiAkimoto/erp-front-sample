@@ -8,9 +8,39 @@ definePageMeta({
     },
   ],
 })
+
+const transactionStore = useTransactionStore()
+const { fetchTransactions } = transactionStore
+const { handleApiError } = useApiErrorHandling()
+
+const fetching = ref(false)
+const fetchTransactionsList = async () => {
+  try {
+    fetching.value = true
+    await fetchTransactions()
+  } catch (error) {
+    handleApiError(error, '入出金データの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+// APIから入出金データを取得
+onMounted(async () => {
+  await fetchTransactionsList()
+})
 </script>
 
 <template>
+  <v-overlay
+    v-model="fetching"
+    class="align-center justify-center"
+    persistent
+    scrim="blue-grey-darken-1"
+  >
+    <v-progress-circular :size="50" color="primaryDark" indeterminate />
+  </v-overlay>
+
   <div class="flex items-center mb-4">
     <v-icon class="mr-2" color="primary">mdi-cash-multiple</v-icon>
     <h1 class="text-2xl font-bold">入出金管理</h1>
@@ -23,7 +53,7 @@ definePageMeta({
     <ContainersTransactionsSearch />
   </div>
   <div class="mb-4">
-    <ContainersTransactionsTable />
+    <ContainersTransactionsTable :loading="fetching" />
   </div>
   <div class="flex justify-end">
     <v-btn color="primaryDark" text="CSVダウンロード">
