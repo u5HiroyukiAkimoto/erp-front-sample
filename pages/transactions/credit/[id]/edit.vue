@@ -13,10 +13,10 @@ definePageMeta({
   ],
 })
 const snackbarStore = useSnackbarStore()
-const { showError } = snackbarStore
+const { showSuccess, showError } = snackbarStore
 
 const creditStore = useCreditStore()
-const { resetForm, getCreditData } = creditStore
+const { resetForm, getCreditData, putCreditData } = creditStore
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -42,6 +42,23 @@ const fetchData = async () => {
     handleApiError(err, '入金データの取得に失敗しました。')
     resetForm()
     navigateTo('/transactions')
+  }
+  isSubmitting.value = false
+}
+
+const onSubmit = async () => {
+  if (!id || typeof id !== 'string') {
+    handleApiError(new Error('出金データのIDが見つかりません。'))
+    return
+  }
+
+  try {
+    isSubmitting.value = true
+    await putCreditData(id)
+    showSuccess('出金データを更新しました')
+    navigateTo('/transactions')
+  } catch (err) {
+    handleApiError(err, '出金データの更新に失敗しました。')
   }
   isSubmitting.value = false
 }
@@ -71,7 +88,10 @@ const fetchData = async () => {
         </span>
       </v-card-title>
 
-      <ContainersTransactionsCreditForm :is-editable="true" />
+      <ContainersTransactionsCreditForm
+        :is-editable="true"
+        @submit="onSubmit"
+      />
     </v-card-item>
   </v-card>
 

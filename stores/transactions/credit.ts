@@ -92,19 +92,19 @@ export const useCreditStore = defineStore('credit', () => {
     }
   }
 
-  // 入金情報を更新 (PUT) - APIレスポンスの型が決まり次第実装
-  // const putCreditData = async (id: string) => {
-  //   try {
-  //     const responseData = await $fetch<{ }>(`/credits/${id}`, {
-  //       method: 'PUT',
-  //       baseURL: runtimeConfig.public.config.baseURL,
-  //       body: formData.value,
-  //     })
-  //     return responseData
-  //   } catch (error) {
-  //     return Promise.reject(error)
-  //   }
-  // }
+  // 入金情報を更新 (PUT)
+  const putCreditData = async (id: string) => {
+    try {
+      const responseData = await $fetch<{}>(`/credits/${id}`, {
+        method: 'PUT',
+        baseURL: runtimeConfig.public.config.baseURL,
+        body: formData.value,
+      })
+      return responseData
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }
 
   return {
     formData,
@@ -112,6 +112,6 @@ export const useCreditStore = defineStore('credit', () => {
     setFormData,
     getCreditData,
     postCreditData,
-    // putCreditData, // 実装後にコメントアウト解除
+    putCreditData,
   }
 })
