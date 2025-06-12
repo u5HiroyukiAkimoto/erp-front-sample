@@ -312,6 +312,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     fixed-header
     item-selectable
     hide-default-footer
+    no-data-text="データがありません"
     @click:row="onClickSelect"
   >
     <template #top="{ page, itemsPerPage }">
