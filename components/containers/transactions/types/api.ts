@@ -91,7 +91,7 @@ export type CreditApiResponse = {
   invoice_number: string // 請求書番号
   invoice_date: string
   acceptance_date: string // inspectionDate に対応
-  recording_date: string // accountingDate に対応
+  recording_date: string // recordingDate に対応
   expected_credit_date: string
   invoice_type: InvoiceType
   credit_category: number // FIXME: 用途不明なため、一旦そのまま定義

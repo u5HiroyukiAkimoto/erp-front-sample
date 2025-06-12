@@ -13,7 +13,7 @@ const initialFormData: TransactionCreditFormData = {
   qualifiedBusinessNumber: '',
   invoiceNumber: '',
   invoiceDate: '',
-  accountingDate: '',
+  recordingDate: '',
   expectedCreditDate: '',
   invoiceType: '着手金',
   subjectName: '未成工事受入金',
@@ -65,11 +65,11 @@ export const useCreditStore = defineStore('credit', () => {
         qualifiedBusinessNumber: `${apiData.qualified_business_number}`,
         invoiceNumber: String(apiData.invoice_number),
         invoiceDate: apiData.invoice_date,
-        accountingDate: apiData.recording_date, // FIXME: 適切か確認する。 recording_date を accountingDate にマッピング
+        recordingDate: apiData.recording_date,
         expectedCreditDate: apiData.expected_credit_date,
-        invoiceType: apiData.invoice_type, // 型アサーションを追加
-        subjectName: apiData.category_name, // 型アサーションを追加
-        paymentMethod: [], // APIレスポンスに該当なし。API修正待ちか、別途取得ロジックが必要
+        invoiceType: apiData.invoice_type,
+        subjectName: apiData.category_name,
+        paymentMethod: [], // FIXME: APIレスポンスに該当なし。API修正待ち
         paymentRatio: apiData.electronic_bill_ratio,
         inspectionDate: apiData.acceptance_date, // FIXME: 適切か確認する。acceptance_date を inspectionDate にマッピング
         siteData: apiData.site_days,

@@ -158,7 +158,7 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.accountingDate"
+        v-model="formData.recordingDate"
         :required="isEditable"
         :is-editable
         label="計上日"

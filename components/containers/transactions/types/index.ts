@@ -19,7 +19,7 @@ export type TransactionCreditFormData = {
   qualifiedBusinessNumber: string // 適格事業者番号
   invoiceNumber: string // 請求書番号
   invoiceDate: string // 請求日
-  accountingDate: string // 計上日
+  recordingDate: string // 計上日
   expectedCreditDate: string // 入金予定日
   // 分類情報
   invoiceType: InvoiceType // 請求種別
