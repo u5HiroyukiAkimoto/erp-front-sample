@@ -39,7 +39,6 @@ const orderItems = [
 ]
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
-const WORK_NAME_MAX_LENGTH = 100
 const TEXT_AREA_MAX_LENGTH = 512
 
 // でんさいが選択されているか
@@ -89,12 +88,10 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowTextField
         v-model="formData.constructionName"
-        :required="isEditable"
-        :is-editable
+        :is-editable="false"
         label="工事名"
         tooltip="工事名を入力"
-        placeholder="例: オフィスビル建設"
-        :maxlength="WORK_NAME_MAX_LENGTH"
+        placeholder="例: 〇〇工事"
         class="border-b lg:border-r"
       />
 
