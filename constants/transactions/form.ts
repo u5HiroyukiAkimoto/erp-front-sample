@@ -35,8 +35,8 @@ export const SB_RELATED_WORK_OPTIONS = [
 ] as const
 
 export const CASH_NUM = 1
-export const DENSAI_NUM = 2
-export const HAND_NOTE_NUM = 3
+export const ERMC_NUM = 2
+export const NOTE_PAYMENT_NUM = 3
 
 export const SITE_OPTIONS = [
   { label: '30日', value: 30 },

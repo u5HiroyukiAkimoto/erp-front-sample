@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {
   CASH_NUM,
-  DENSAI_NUM,
-  HAND_NOTE_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
   SITE_OPTIONS,
   SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
@@ -49,14 +49,14 @@ const paymentMethods = computed(() =>
   // 手形が選択されている場合、でんさいは選択できないので手形のactiveをfalseにする
   PAYMENT_METHOD_OPTIONS.map((option) => {
     if (
-      option.value === DENSAI_NUM &&
-      formData.value.paymentMethod.includes(HAND_NOTE_NUM)
+      option.value === ERMC_NUM &&
+      formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
     ) {
       return { ...option, active: false }
     }
     if (
-      option.value === HAND_NOTE_NUM &&
-      formData.value.paymentMethod.includes(DENSAI_NUM)
+      option.value === NOTE_PAYMENT_NUM &&
+      formData.value.paymentMethod.includes(ERMC_NUM)
     ) {
       return { ...option, active: false }
     }
@@ -68,39 +68,43 @@ const paymentMethods = computed(() =>
 const isCashSelected = computed(() =>
   formData.value.paymentMethod.includes(CASH_NUM)
 )
-const isDenSaisSelected = computed(() =>
-  formData.value.paymentMethod.includes(DENSAI_NUM)
+const isErmcSelected = computed(() =>
+  // isDenSaisSelected を isErmcSelected に変更
+  formData.value.paymentMethod.includes(ERMC_NUM)
 )
-const isHandNoteSelected = computed(() =>
-  formData.value.paymentMethod.includes(HAND_NOTE_NUM)
+const isNotePaymentSelected = computed(() =>
+  // isHandNoteSelected を isNotePaymentSelected に変更
+  formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
 )
 const paymentMethodCount = computed(() => formData.value.paymentMethod.length)
 
 const isCashOnly = computed(
   () => isCashSelected.value && paymentMethodCount.value === 1
 )
-const isDensaiOnly = computed(
-  () => isDenSaisSelected.value && paymentMethodCount.value === 1
+const isErmcOnly = computed(
+  () => isErmcSelected.value && paymentMethodCount.value === 1
 )
-const isHandNoteOnly = computed(
-  () => isHandNoteSelected.value && paymentMethodCount.value === 1
+const isNotePaymentOnly = computed(
+  // isHandNoteOnly を isNotePaymentOnly に変更
+  () => isNotePaymentSelected.value && paymentMethodCount.value === 1
 )
-const isCashAndDensai = computed(
+const isCashAndErmc = computed(
   () =>
     isCashSelected.value &&
-    isDenSaisSelected.value &&
+    isErmcSelected.value &&
     paymentMethodCount.value === 2
 )
-const isCashAndHandNote = computed(
+const isCashAndNotePayment = computed(
+  // isCashAndHandNote を isCashAndNotePayment に変更
   () =>
     isCashSelected.value &&
-    isHandNoteSelected.value &&
+    isNotePaymentSelected.value &&
     paymentMethodCount.value === 2
 )
 
 const expectedCreditDateConfig = computed(() => {
   const visibleAndApplicable =
-    isCashOnly.value || isCashAndDensai.value || isCashAndHandNote.value
+    isCashOnly.value || isCashAndErmc.value || isCashAndNotePayment.value
   return {
     required: props.isEditable && visibleAndApplicable,
     isEditable: props.isEditable && visibleAndApplicable,
@@ -109,10 +113,10 @@ const expectedCreditDateConfig = computed(() => {
 
 const occurrenceDateConfig = computed(() => {
   const visibleAndApplicable =
-    isDensaiOnly.value ||
-    isHandNoteOnly.value ||
-    isCashAndDensai.value ||
-    isCashAndHandNote.value
+    isErmcOnly.value ||
+    isNotePaymentOnly.value ||
+    isCashAndErmc.value ||
+    isCashAndNotePayment.value
   return {
     required: props.isEditable && visibleAndApplicable,
     isEditable: props.isEditable && visibleAndApplicable,
@@ -121,10 +125,10 @@ const occurrenceDateConfig = computed(() => {
 
 const siteDataConfig = computed(() => {
   const visibleAndApplicable =
-    isDensaiOnly.value ||
-    isHandNoteOnly.value ||
-    isCashAndDensai.value ||
-    isCashAndHandNote.value
+    isErmcOnly.value ||
+    isNotePaymentOnly.value ||
+    isCashAndErmc.value ||
+    isCashAndNotePayment.value
   return {
     required: props.isEditable && visibleAndApplicable,
     isEditable: props.isEditable && visibleAndApplicable, // :disabled の逆
@@ -133,10 +137,10 @@ const siteDataConfig = computed(() => {
 
 const paymentDueDateConfig = computed(() => {
   const visibleAndApplicable =
-    isDensaiOnly.value ||
-    isHandNoteOnly.value ||
-    isCashAndDensai.value ||
-    isCashAndHandNote.value
+    isErmcOnly.value ||
+    isNotePaymentOnly.value ||
+    isCashAndErmc.value ||
+    isCashAndNotePayment.value
   return {
     required: props.isEditable && visibleAndApplicable,
     isEditable: props.isEditable && visibleAndApplicable,
@@ -145,10 +149,10 @@ const paymentDueDateConfig = computed(() => {
 
 const paymentRatioConfig = computed(() => {
   const visibleAndApplicable =
-    isDensaiOnly.value ||
-    isHandNoteOnly.value ||
-    isCashAndDensai.value ||
-    isCashAndHandNote.value
+    isErmcOnly.value ||
+    isNotePaymentOnly.value ||
+    isCashAndErmc.value ||
+    isCashAndNotePayment.value
   return {
     required: props.isEditable && visibleAndApplicable,
     isEditable: props.isEditable && visibleAndApplicable, // :disabled の逆

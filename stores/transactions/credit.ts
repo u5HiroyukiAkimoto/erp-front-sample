@@ -32,8 +32,8 @@ export const useCreditStore = defineStore('credit', () => {
   const formData = ref<TransactionCreditFormData>({ ...initialFormData })
 
   const CASH_NUM = 1
-  const DENSAI_NUM = 2
-  const HAND_NOTE_NUM = 3
+  const ERMC_NUM = 2
+  const NOTE_PAYMENT_NUM = 3 // HAND_NOTE_NUM を NOTE_PAYMENT_NUM に変更
 
   watch(
     () => formData.value.paymentMethod,
@@ -41,8 +41,8 @@ export const useCreditStore = defineStore('credit', () => {
       if (newVal === undefined) return
 
       const newIncludesCash = newVal.includes(CASH_NUM)
-      const newIncludesDensai = newVal.includes(DENSAI_NUM)
-      const newIncludesHandNote = newVal.includes(HAND_NOTE_NUM)
+      const newIncludesDensai = newVal.includes(ERMC_NUM)
+      const newIncludesHandNote = newVal.includes(NOTE_PAYMENT_NUM) // HAND_NOTE_NUM を NOTE_PAYMENT_NUM に変更
 
       // 現金のみ、または現金と何か、の場合、入金予定日をクリアしない
       // それ以外（手形のみ、でんさいのみ）はクリア
