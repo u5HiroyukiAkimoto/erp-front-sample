@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { SearchConditions } from './types/search'
 
 const searchConditions = ref<SearchConditions>({
@@ -87,6 +88,9 @@ const onSearch = () => {
           // 配列の場合はカンマ区切りの文字列に変換
           acc[key] = value.join(',')
         }
+      } else if (value instanceof Date) {
+        // Date型の場合、YYYY-MM-DD に変換
+        acc[key] = dayjs(value).format('YYYY-MM-DD')
       } else {
         acc[key] = String(value)
       }
