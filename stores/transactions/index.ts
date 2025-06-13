@@ -78,16 +78,14 @@ export const useTransactionStore = defineStore('transaction', () => {
     params: SearchConditions
   ): Promise<void> => {
     try {
-      const query: LocationQuery = {
-        departmentId: params.department,
-        projectId: params.projectName, // FIXME: プロパティ名をAPIのパラメータベースに統一する
-        siteId: params.siteId,
-        orderId: params.orderId,
-        supplierId: params.customerName, // FIXME: プロパティ名をAPIのパラメータベースに統一する
-        categoryId: params.categoryName, // FIXME: プロパティ名をAPIのパラメータベースに統一する
-      }
+      // query オブジェクトから 値がないプロパティを除外
+      const restQuery = Object.fromEntries(
+        Object.entries(params).filter(
+          ([, value]) => value !== '' && value !== null
+        )
+      ) as LocationQuery
 
-      await fetchTransactions(query, params.tab)
+      await fetchTransactions(restQuery, params.tab)
     } catch (e) {
       Promise.reject(e)
     }
