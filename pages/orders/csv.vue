@@ -12,9 +12,6 @@ definePageMeta({
     },
   ],
 })
-
-const fileData = ref<File[]>([])
-const errorMessage = ref('')
 </script>
 
 <template>
@@ -26,6 +23,7 @@ const errorMessage = ref('')
   >
     <v-progress-circular :size="50" color="primaryDark" indeterminate />
   </v-overlay> -->
+
   <!-- オーダーID情報の登録ボタン -->
   <UiOrdersCreateButtons />
 
@@ -48,13 +46,10 @@ const errorMessage = ref('')
   </div>
 
   <div class="mb-4">
-    <UiFormCsvUpload
-      v-model:file-data="fileData"
-      v-model:error-message="errorMessage"
-    />
+    <ContainersOrdersCsvImport />
   </div>
 
-  <ContainersOrdersTable />
+  <ContainersOrdersCsvTable />
 
   <div>
     <v-btn color="primaryDark" class="mt-4" to="/orders">
