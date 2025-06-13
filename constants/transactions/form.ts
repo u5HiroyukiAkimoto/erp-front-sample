@@ -33,3 +33,10 @@ export const SB_RELATED_WORK_OPTIONS = [
   { label: 'SB関連工事', value: true },
   { label: 'SB関連工事ではない', value: false },
 ] as const
+
+export const SITE_OPTIONS = [
+  { label: '30日', value: 30 },
+  { label: '60日', value: 60 },
+  { label: '90日', value: 90 },
+  { label: '120日', value: 120 },
+] as const

@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import {
+  SITE_OPTIONS,
+  SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   INVOICE_TYPE_OPTIONS,
-  SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
 import { computed } from 'vue' // computedを明示的にインポート
@@ -306,11 +307,12 @@ const paymentRatioConfig = computed(() => {
         class="border-b lg:border-r"
       />
 
-      <UiFormRowNumberField
+      <UiFormRowRadio
         v-model="formData.siteData"
         :required="siteDataConfig.required"
         :is-editable="siteDataConfig.isEditable"
         :disabled="!siteDataConfig.isEditable"
+        :options="SITE_OPTIONS"
         label="サイト"
         tooltip="サイトを30, 60, 90, 120日から選択または入力"
         placeholder="例: 30"
