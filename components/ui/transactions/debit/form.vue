@@ -4,6 +4,9 @@ import {
   SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
+  CASH_NUM, // 追加
+  ERMC_NUM, // 追加
+  NOTE_PAYMENT_NUM, // 追加
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
@@ -62,15 +65,82 @@ const payeeNameItems = [
 
 const TEXT_AREA_MAX_LENGTH = 512
 
+// 追加: 支払方法の制御ロジック
+const paymentMethods = computed(() =>
+  PAYMENT_METHOD_OPTIONS.map((option) => {
+    if (
+      option.value === ERMC_NUM &&
+      formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
+    ) {
+      return { ...option, active: false }
+    }
+    if (
+      option.value === NOTE_PAYMENT_NUM &&
+      formData.value.paymentMethod.includes(ERMC_NUM)
+    ) {
+      return { ...option, active: false }
+    }
+    return option
+  })
+)
+
 // でんさいが選択されているか
-const DENSAI_NUM = 2
-const isDenSaisSelected = computed(() =>
-  formData.value.paymentMethod.includes(DENSAI_NUM)
+// const DENSAI_NUM = 2 // ERMC_NUM を使用するため削除
+const isErmcSelected = computed(() =>
+  // isDenSaisSelected を isErmcSelected に変更
+  formData.value.paymentMethod.includes(ERMC_NUM)
 )
 // 手形が選択されているか
-const HAND_NOTE_NUM = 3
-const isHandNoteSelected = computed(() =>
-  formData.value.paymentMethod.includes(HAND_NOTE_NUM)
+// const HAND_NOTE_NUM = 3 // NOTE_PAYMENT_NUM を使用するため削除
+const isNotePaymentSelected = computed(() =>
+  // isHandNoteSelected を isNotePaymentSelected に変更
+  formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
+)
+
+// 現金が選択されているか
+const isCashSelected = computed(() =>
+  formData.value.paymentMethod.includes(CASH_NUM)
+)
+
+// 支払方法の数をカウント
+const paymentMethodCount = computed(() => formData.value.paymentMethod.length)
+
+// 現金のみ選択されているか
+const isCashOnly = computed(
+  () => isCashSelected.value && paymentMethodCount.value === 1
+)
+// でんさいのみ選択されているか
+const isErmcOnly = computed(
+  () => isErmcSelected.value && paymentMethodCount.value === 1
+)
+// 手形のみ選択されているか
+const isNotePaymentOnly = computed(
+  () => isNotePaymentSelected.value && paymentMethodCount.value === 1
+)
+// 現金とでんさいが選択されているか
+const isCashAndErmc = computed(
+  () =>
+    isCashSelected.value &&
+    isErmcSelected.value &&
+    paymentMethodCount.value === 2
+)
+// 現金と手形が選択されているか
+const isCashAndNotePayment = computed(
+  () =>
+    isCashSelected.value &&
+    isNotePaymentSelected.value &&
+    paymentMethodCount.value === 2
+)
+
+const isExpectedDebitDateApplicable = computed(
+  () => isCashOnly.value || isCashAndErmc.value || isCashAndNotePayment.value
+)
+const areDetailedPaymentFieldsApplicable = computed(
+  () =>
+    isErmcOnly.value ||
+    isNotePaymentOnly.value ||
+    isCashAndErmc.value ||
+    isCashAndNotePayment.value
 )
 </script>
 
@@ -163,18 +233,17 @@ const isHandNoteSelected = computed(() =>
       <UiFormRowCheckbox
         v-model="formData.paymentMethod"
         :required="isEditable"
-        :is-editable
-        :options="PAYMENT_METHOD_OPTIONS"
+        :is-editable="isEditable"
+        :options="paymentMethods"
         label="支払方法"
-        tooltip="支払方法を選択（複数選択可）"
         class="border-b lg:border-l"
       />
 
       <UiFormRowDate
         v-model="formData.expectedDebitDate"
-        :required="isEditable"
-        :disabled="!isHandNoteSelected"
-        :is-editable
+        :required="isEditable && isExpectedDebitDateApplicable"
+        :disabled="!isExpectedDebitDateApplicable"
+        :is-editable="isEditable"
         label="支払予定日"
         tooltip="支払予定日を入力"
         placeholder="例: 2023/11/30"
@@ -183,6 +252,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowDate
         v-model="formData.occurrenceDate"
+        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
+        :is-editable="isEditable"
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
@@ -191,6 +263,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowRadio
         v-model="formData.siteData"
+        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :is-editable="areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
         :options="SITE_OPTIONS"
         label="サイト"
         tooltip="サイトを30, 60, 90, 120日から選択または入力"
@@ -201,9 +276,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="isEditable"
-        :disabled="!isHandNoteSelected"
-        :is-editable
+        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
+        :is-editable="isEditable"
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
@@ -212,9 +287,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
-        :required="isEditable"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
+        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
+        :is-editable="isEditable"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
