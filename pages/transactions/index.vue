@@ -25,7 +25,6 @@ const handleSearchSubmit = async () => {
   try {
     fetching.value = true
     const tab = (query.tab as Tabs) || 'all'
-    // reFetchTransactions を呼び出す
     await reFetchTransactions(query, tab)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
