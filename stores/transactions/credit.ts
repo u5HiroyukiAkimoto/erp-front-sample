@@ -117,6 +117,17 @@ export const useCreditStore = defineStore('credit', () => {
     }
   }
 
+  const deleteCreditData = async (id: string): Promise<void> => {
+    try {
+      await $fetch(`/credits/${id}`, {
+        method: 'DELETE',
+        baseURL: runtimeConfig.public.config.baseURL,
+      })
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }
+
   return {
     formData,
     resetForm,
@@ -124,5 +135,6 @@ export const useCreditStore = defineStore('credit', () => {
     getCreditData,
     postCreditData,
     putCreditData,
+    deleteCreditData,
   }
 })

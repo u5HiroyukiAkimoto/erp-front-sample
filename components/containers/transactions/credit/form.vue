@@ -12,6 +12,7 @@ const { isEditable } = toRefs(props)
 
 type Emit = {
   submit: []
+  delete: []
 }
 const emit = defineEmits<Emit>()
 
@@ -31,15 +32,12 @@ const onSubmit = async () => {
   emit('submit')
 }
 
-const onClickCancel = () => {
-  navigateTo('/transactions')
-}
 const route = useRoute()
 const onClickToEditPage = () => {
   navigateTo(`/transactions/credit/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
-  showError('削除機能はまだ実装されていません')
+  emit('delete')
 }
 </script>
 
@@ -48,7 +46,6 @@ const onClickDelete = () => {
     v-model="formData"
     :is-editable="isEditable"
     @submit="onSubmit"
-    @cancel="onClickCancel"
     @to-edit-page="onClickToEditPage"
     @delete="onClickDelete"
   />
