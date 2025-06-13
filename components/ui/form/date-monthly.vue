@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed } from 'vue'
 import dayjs from 'dayjs'
+import VueDatePicker from '@vuepic/vue-datepicker'
 
 interface Props {
   label: string
@@ -13,50 +14,38 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: 'YYYY/MM',
 })
 
-// v-model 用
+// parent との v-model バインド用
 const modelValue = defineModel<Date | string | null>()
 
-// 表示用フォーマッタ
-const format = (date: Date | string | null) => {
-  if (!date) return ''
-  return dayjs(date).format('YYYY/MM')
-}
-
-// メニューの開閉
-const menu = ref(false)
-// テキストフィールドに表示する YYYY/MM
-const display = ref(format(modelValue))
-// 年・月の選択 state
-const year = ref<number>(
-  modelValue.value
-    ? new Date(modelValue as Date).getFullYear()
-    : new Date().getFullYear()
-)
-const month = ref<number>(
-  modelValue.value
-    ? new Date(modelValue as Date).getMonth() + 1
-    : new Date().getMonth() + 1
-)
-
-// 月を選んだら modelValue に Date をセットしてメニューを閉じる
-function onSelect(m: number) {
-  const d = new Date(year.value, m - 1, 1)
-  display.value = format(d)
-  // defineModel のリアクティブ代入
-  modelValue.value = d
-  menu.value = false
-}
-
-// 親から modelValue が変わってきたときにも同期
-watch(modelValue, (val) => {
-  if (val) {
-    const d = new Date(val as Date)
-    year.value = d.getFullYear()
-    month.value = d.getMonth() + 1
-    display.value = format(d)
-  } else {
-    display.value = ''
-  }
+// VueDatePicker とのバインド用 computed プロパティ
+const datePickerModel = computed({
+  get: () => {
+    if (modelValue.value) {
+      // modelValue.value が Date オブジェクトか、パース可能な文字列 (YYYY/MM など) であることを期待
+      const date = dayjs(modelValue.value)
+      if (date.isValid()) {
+        return { month: date.month(), year: date.year() }
+      }
+    }
+    return null
+  },
+  set: (newValue: { month: number; year: number } | null) => {
+    if (
+      newValue &&
+      typeof newValue.month === 'number' &&
+      typeof newValue.year === 'number'
+    ) {
+      // Date オブジェクトとして modelValue を更新 (その月の1日とする)
+      modelValue.value = dayjs()
+        .year(newValue.year)
+        .month(newValue.month)
+        .date(1)
+        .startOf('month')
+        .toDate()
+    } else {
+      modelValue.value = null
+    }
+  },
 })
 </script>
 
@@ -73,33 +62,22 @@ watch(modelValue, (val) => {
       </template>
     </v-tooltip>
 
-    <v-menu
-      v-model="menu"
-      :close-on-content-click="false"
-      offset-y
-      max-width="300"
-    >
-      <template #activator="{ props: menuProps }">
-        <v-text-field
-          v-bind="menuProps"
-          v-model="display"
-          :placeholder="props.placeholder"
-          readonly
-          bg-color="white"
-          prepend-icon=""
-          color="primaryDark"
-          variant="outlined"
-          density="compact"
-        />
-      </template>
-
-      <v-date-picker-months
-        v-model:year="year"
-        v-model:month="month"
-        color="primaryDark"
-        locale="ja-JP"
-        @update:month="onSelect"
-      />
-    </v-menu>
+    <!-- vue3datepicker を月選択モードで利用 -->
+    <VueDatePicker
+      v-model="datePickerModel"
+      month-picker
+      :placeholder="placeholder"
+      auto-apply
+      locale="ja"
+      :clearable="true"
+      format="yyyy/MM"
+      :enable-time-picker="false"
+    />
   </label>
 </template>
+
+<style scoped>
+:deep(.dp__input) {
+  @apply w-full text-gray-800 border !border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+</style>

@@ -24,7 +24,10 @@ export default defineNuxtConfig({
     dirs: ['~/composables/**'],
   },
   devtools: { enabled: true },
-  css: ['@fortawesome/fontawesome-svg-core/styles.css'],
+  css: [
+    '@fortawesome/fontawesome-svg-core/styles.css',
+    '@vuepic/vue-datepicker/dist/main.css',
+  ],
   vuetify: {
     moduleOptions: {
       /**

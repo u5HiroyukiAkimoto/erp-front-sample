@@ -22,6 +22,7 @@
     "@nuxt/eslint": "1.0.1",
     "@nuxtjs/tailwindcss": "6.13.1",
     "@pinia/nuxt": "^0.10.0",
+    "@vuepic/vue-datepicker": "^11.0.2",
     "dayjs": "^1.11.13",
     "eslint": "^9.0.0",
     "import-in-the-middle": "^1.13.1",
