@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import dayjs from 'dayjs'
-// MEMO: Vuetifyでは月選択のコンポーネントがないため、VueDatePickerを利用
+/**
+ * NOTE:
+ * Vuetifyでは月選択のコンポーネントがないため、VueDatePickerを利用
+ * https://vue3datepicker.com/
+ */
 import VueDatePicker from '@vuepic/vue-datepicker'
 
 interface Props {
