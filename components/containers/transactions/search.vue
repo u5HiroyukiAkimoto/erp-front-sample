@@ -2,8 +2,6 @@
 import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
-const emit = defineEmits(['submit'])
-
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
@@ -42,13 +40,28 @@ onMounted(() => {
     }
   }
 })
-
+const transactionStore = useTransactionStore()
+const { fetchTransactionsFromSearch } = transactionStore
 const { buildQueryParams } = useTransactionSearchQuery()
+const { handleApiError } = useApiErrorHandling()
 
-const onSearch = () => {
+const fetching = defineModel<boolean>()
+
+const reFetchTransactionsList = async () => {
+  try {
+    fetching.value = true
+    await fetchTransactionsFromSearch(searchConditions.value)
+  } catch (error) {
+    handleApiError(error, '入出金データの再取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+const onSearch = async () => {
   const queryParams = buildQueryParams(searchConditions.value)
   router.push(`/transactions?${queryParams}`)
-  emit('submit', searchConditions.value)
+  await reFetchTransactionsList()
 }
 </script>
 

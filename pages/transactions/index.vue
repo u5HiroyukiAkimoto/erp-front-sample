@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import type {
-  Tabs,
-  SearchConditions,
-} from '@/components/containers/transactions/types/search'
+import type { Tabs } from '@/components/containers/transactions/types/search'
 import type { LocationQuery } from 'vue-router'
 
 definePageMeta({
@@ -16,7 +13,7 @@ definePageMeta({
 })
 
 const transactionStore = useTransactionStore()
-const { fetchTransactions, fetchTransactionsForParams } = transactionStore
+const { fetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
 const route = useRoute()
@@ -34,24 +31,9 @@ const fetchTransactionsList = async () => {
   }
 }
 
-const reFetchTransactionsList = async (params: SearchConditions) => {
-  try {
-    fetching.value = true
-    await fetchTransactionsForParams(params)
-  } catch (error) {
-    handleApiError(error, '入出金データの再取得に失敗しました。')
-  } finally {
-    fetching.value = false
-  }
-}
-
 onMounted(async () => {
   await fetchTransactionsList()
 })
-
-const onSearchSubmit = async (params: SearchConditions) => {
-  await reFetchTransactionsList(params)
-}
 </script>
 
 <template>
@@ -64,7 +46,7 @@ const onSearchSubmit = async (params: SearchConditions) => {
   <UiTransactionsCreateButtons />
 
   <div class="mb-4">
-    <ContainersTransactionsSearch @submit="onSearchSubmit" />
+    <ContainersTransactionsSearch v-model="fetching" />
   </div>
   <div class="mb-4">
     <ContainersTransactionsTable :loading="fetching" />

@@ -74,7 +74,7 @@ export const useTransactionStore = defineStore('transaction', () => {
     }
   }
 
-  const fetchTransactionsForParams = async (
+  const fetchTransactionsFromSearch = async (
     params: SearchConditions
   ): Promise<void> => {
     try {
@@ -195,6 +195,6 @@ export const useTransactionStore = defineStore('transaction', () => {
     credits,
     processedTransactions,
     fetchTransactions,
-    fetchTransactionsForParams,
+    fetchTransactionsFromSearch,
   }
 })
