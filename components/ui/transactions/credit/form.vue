@@ -89,35 +89,40 @@ const paymentMethods = computed(() =>
 )
 
 // 選択された支払い方法に関するcomputedプロパティ
+// 入金予定日が選択されているか
 const isCashSelected = computed(() =>
   formData.value.paymentMethod.includes(CASH_NUM)
 )
+// でんさいが選択されているか
 const isErmcSelected = computed(() =>
-  // isDenSaisSelected を isErmcSelected に変更
   formData.value.paymentMethod.includes(ERMC_NUM)
 )
+// 手形が選択されているか
 const isNotePaymentSelected = computed(() =>
-  // isHandNoteSelected を isNotePaymentSelected に変更
   formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
 )
+// 入金方法の数をカウント
 const paymentMethodCount = computed(() => formData.value.paymentMethod.length)
-
+// 入金方法のみ選択されているか
 const isCashOnly = computed(
   () => isCashSelected.value && paymentMethodCount.value === 1
 )
+// でんさいのみ選択されているか
 const isErmcOnly = computed(
   () => isErmcSelected.value && paymentMethodCount.value === 1
 )
+// 手形のみ選択されているか
 const isNotePaymentOnly = computed(
-  // isHandNoteOnly を isNotePaymentOnly に変更
   () => isNotePaymentSelected.value && paymentMethodCount.value === 1
 )
+// 現金とでんさいが選択されているか
 const isCashAndErmc = computed(
   () =>
     isCashSelected.value &&
     isErmcSelected.value &&
     paymentMethodCount.value === 2
 )
+// 現金と手形が選択されているか
 const isCashAndNotePayment = computed(
   // isCashAndHandNote を isCashAndNotePayment に変更
   () =>
@@ -126,62 +131,19 @@ const isCashAndNotePayment = computed(
     paymentMethodCount.value === 2
 )
 
-const expectedCreditDateConfig = computed(() => {
-  const visibleAndApplicable =
-    isCashOnly.value || isCashAndErmc.value || isCashAndNotePayment.value
-  return {
-    required: props.isEditable && visibleAndApplicable,
-    isEditable: props.isEditable && visibleAndApplicable,
-  }
-})
-
-const occurrenceDateConfig = computed(() => {
-  const visibleAndApplicable =
+const visibleAndApplicable1 = computed(
+  () =>
+    isCashOnly.value ||
+    isCashAndErmc.value ||
+    (isCashAndNotePayment.value && props.isEditable)
+)
+const visibleAndApplicable2 = computed(
+  () =>
     isErmcOnly.value ||
     isNotePaymentOnly.value ||
     isCashAndErmc.value ||
-    isCashAndNotePayment.value
-  return {
-    required: props.isEditable && visibleAndApplicable,
-    isEditable: props.isEditable && visibleAndApplicable,
-  }
-})
-
-const siteDataConfig = computed(() => {
-  const visibleAndApplicable =
-    isErmcOnly.value ||
-    isNotePaymentOnly.value ||
-    isCashAndErmc.value ||
-    isCashAndNotePayment.value
-  return {
-    required: props.isEditable && visibleAndApplicable,
-    isEditable: props.isEditable && visibleAndApplicable, // :disabled の逆
-  }
-})
-
-const paymentDueDateConfig = computed(() => {
-  const visibleAndApplicable =
-    isErmcOnly.value ||
-    isNotePaymentOnly.value ||
-    isCashAndErmc.value ||
-    isCashAndNotePayment.value
-  return {
-    required: props.isEditable && visibleAndApplicable,
-    isEditable: props.isEditable && visibleAndApplicable,
-  }
-})
-
-const paymentRatioConfig = computed(() => {
-  const visibleAndApplicable =
-    isErmcOnly.value ||
-    isNotePaymentOnly.value ||
-    isCashAndErmc.value ||
-    isCashAndNotePayment.value
-  return {
-    required: props.isEditable && visibleAndApplicable,
-    isEditable: props.isEditable && visibleAndApplicable, // :disabled の逆
-  }
-})
+    (isCashAndNotePayment.value && props.isEditable)
+)
 </script>
 
 <template>
@@ -332,9 +294,9 @@ const paymentRatioConfig = computed(() => {
 
       <UiFormRowDate
         v-model="formData.expectedCreditDate"
-        :required="expectedCreditDateConfig.required"
-        :is-editable="expectedCreditDateConfig.isEditable"
-        :disabled="!expectedCreditDateConfig.isEditable"
+        :required="visibleAndApplicable1"
+        :is-editable="visibleAndApplicable1"
+        :disabled="!visibleAndApplicable1"
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023/11/30"
@@ -343,9 +305,9 @@ const paymentRatioConfig = computed(() => {
 
       <UiFormRowDate
         v-model="formData.occurrenceDate"
-        :required="occurrenceDateConfig.required"
-        :is-editable="occurrenceDateConfig.isEditable"
-        :disabled="!occurrenceDateConfig.isEditable"
+        :required="visibleAndApplicable2"
+        :is-editable="visibleAndApplicable2"
+        :disabled="!visibleAndApplicable2"
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
@@ -354,9 +316,9 @@ const paymentRatioConfig = computed(() => {
 
       <UiFormRowRadio
         v-model="formData.siteData"
-        :required="siteDataConfig.required"
-        :is-editable="siteDataConfig.isEditable"
-        :disabled="!siteDataConfig.isEditable"
+        :required="visibleAndApplicable2"
+        :is-editable="visibleAndApplicable2"
+        :disabled="!visibleAndApplicable2"
         :options="SITE_OPTIONS"
         label="サイト"
         tooltip="サイトを30, 60, 90, 120日から選択または入力"
@@ -367,9 +329,9 @@ const paymentRatioConfig = computed(() => {
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="paymentDueDateConfig.required"
-        :is-editable="paymentDueDateConfig.isEditable"
-        :disabled="!paymentDueDateConfig.isEditable"
+        :required="visibleAndApplicable2"
+        :is-editable="visibleAndApplicable2"
+        :disabled="!visibleAndApplicable2"
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
@@ -378,9 +340,9 @@ const paymentRatioConfig = computed(() => {
 
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
-        :required="paymentRatioConfig.required"
-        :is-editable="paymentRatioConfig.isEditable"
-        :disabled="!paymentRatioConfig.isEditable"
+        :required="visibleAndApplicable2"
+        :is-editable="visibleAndApplicable2"
+        :disabled="!visibleAndApplicable2"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
