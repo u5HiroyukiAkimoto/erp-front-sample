@@ -45,10 +45,7 @@ const onSubmit = async () => {
         </span>
       </v-card-title>
 
-      <ContainersTransactionsCreditForm
-        :is-editable="true"
-        @submit="onSubmit"
-      />
+      <ContainersOrdersNewForm :is-editable="true" @submit="onSubmit" />
     </v-card-item>
   </v-card>
 
