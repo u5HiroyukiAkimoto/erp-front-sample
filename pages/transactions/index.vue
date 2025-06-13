@@ -17,10 +17,10 @@ const { fetchTransactions, reFetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = ref(false)
-const fetchTransactionsList = async () => {
+const fetchTransactionsList = async (query: LocationQuery) => {
   try {
     fetching.value = true
-    await fetchTransactions()
+    await fetchTransactions(query)
   } catch (error) {
     handleApiError(error, '入出金データの取得に失敗しました。')
   } finally {
@@ -40,13 +40,14 @@ const reFetchTransactionsList = async (query: LocationQuery) => {
   }
 }
 
+const route = useRoute()
 // APIから入出金データを取得
 onMounted(async () => {
-  await fetchTransactionsList()
+  const query = route.query as LocationQuery
+  await fetchTransactionsList(query)
 })
 
 // routeをwatchして、queryパラメータが変わったときに再取得
-const route = useRoute()
 watch(
   () => route.query,
   async (newQuery) => {
