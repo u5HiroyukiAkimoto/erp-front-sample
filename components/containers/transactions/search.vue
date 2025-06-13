@@ -28,6 +28,7 @@ const searchConditions = ref<SearchConditions>({
 const router = useRouter()
 
 onMounted(() => {
+  // 初期化時にURLのクエリパラメータから検索条件を設定
   const query = router.currentRoute.value.query as Record<string, string>
   for (const key in searchConditions.value) {
     if (
