@@ -1,9 +1,13 @@
 import dayjs from 'dayjs'
-import type { SearchConditions } from '@/components/containers/transactions/types/search'
+import type {
+  TabSpecificData,
+  SearchConditions,
+  BaseTransactionSearchData,
+} from '@/components/containers/transactions/types/search'
 
 export const useTransactionSearchQuery = () => {
   const buildQueryParams = (searchConditions: SearchConditions) => {
-    const baseData: Record<string, any> = {
+    const baseData: BaseTransactionSearchData = {
       tab: searchConditions.tab,
       branchName: searchConditions.branchName,
       department: searchConditions.department,
@@ -18,7 +22,7 @@ export const useTransactionSearchQuery = () => {
       remarks: searchConditions.remarks,
     }
 
-    let tabSpecificData = {}
+    let tabSpecificData: TabSpecificData = {}
 
     if (searchConditions.tab === 'credit') {
       tabSpecificData = {
