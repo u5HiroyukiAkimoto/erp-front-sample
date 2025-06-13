@@ -61,13 +61,18 @@ const rules = [
         v-for="option in options"
         :key="option.value"
         v-model="modelValue"
-        :label="option.label"
         :value="option.value"
-        :active="option.active"
+        :disabled="!option.active"
         color="primaryDark"
         density="compact"
         :rules
-      />
+      >
+        <template #label>
+          <span :class="{ 'line-through opacity-60': !option.active }">
+            {{ option.label }}
+          </span>
+        </template>
+      </v-checkbox-btn>
 
       <slot />
     </div>

@@ -48,19 +48,23 @@ const DENSAI_NUM = 2
 const HAND_NOTE_NUM = 3
 
 const paymentMethods = computed(() =>
-  // でんさいが選択されている場合、手形は選択できない
-  // 逆も同様
-  props.isEditable
-    ? PAYMENT_METHOD_OPTIONS.filter((option) => {
-        if (formData.value.paymentMethod.includes(DENSAI_NUM)) {
-          return option.value !== HAND_NOTE_NUM
-        }
-        if (formData.value.paymentMethod.includes(HAND_NOTE_NUM)) {
-          return option.value !== DENSAI_NUM
-        }
-        return true
-      })
-    : PAYMENT_METHOD_OPTIONS.filter((option) => option.value !== HAND_NOTE_NUM)
+  // でんさいが選択されている場合、手形は選択できないので手形のactiveをfalseにする
+  // 手形が選択されている場合、でんさいは選択できないので手形のactiveをfalseにする
+  PAYMENT_METHOD_OPTIONS.map((option) => {
+    if (
+      option.value === DENSAI_NUM &&
+      formData.value.paymentMethod.includes(HAND_NOTE_NUM)
+    ) {
+      return { ...option, active: false }
+    }
+    if (
+      option.value === HAND_NOTE_NUM &&
+      formData.value.paymentMethod.includes(DENSAI_NUM)
+    ) {
+      return { ...option, active: false }
+    }
+    return option
+  })
 )
 
 // 選択された支払い方法に関するcomputedプロパティ
