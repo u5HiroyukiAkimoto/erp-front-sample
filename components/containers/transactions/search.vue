@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
 import type { SearchConditions } from './types/search'
-import { useTransactionSearchQuery } from '@/composables/useTransactionSearchQuery' // useTransactionSearchQuery をインポート
 
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
@@ -22,12 +22,10 @@ const searchConditions = ref<SearchConditions>({
   remarks: '',
 })
 
+const router = useRouter()
 const { buildQueryParams } = useTransactionSearchQuery()
-// 検索実行関数
 const onSearch = () => {
   const queryParams = buildQueryParams(searchConditions.value)
-
-  const router = useRouter()
   router.push(`/transactions?${queryParams}`)
 }
 </script>
