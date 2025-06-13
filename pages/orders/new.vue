@@ -15,15 +15,7 @@ definePageMeta({
 
 // const isSubmitting = ref(false)
 const onSubmit = async () => {
-  // try {
-  //   isSubmitting.value = true
-  //   await postCreditData()
-  //   showSuccess('入金データを新規登録しました')
-  //   navigateTo('/transactions')
-  // } catch (err) {
-  //   handleApiError(err, '入金データの登録に失敗しました。')
-  // }
-  // isSubmitting.value = false
+  // void
 }
 </script>
 <template>

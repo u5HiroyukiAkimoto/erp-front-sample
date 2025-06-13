@@ -57,6 +57,4 @@ definePageMeta({
       一覧へ戻る
     </v-btn>
   </div>
-
-  <div class="px-10"></div>
 </template>
