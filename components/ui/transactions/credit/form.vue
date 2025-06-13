@@ -131,18 +131,18 @@ const isCashAndNotePayment = computed(
     paymentMethodCount.value === 2
 )
 
-const visibleAndApplicable1 = computed(
+const isExpectedCreditDateApplicable = computed(
   () =>
-    isCashOnly.value ||
-    isCashAndErmc.value ||
-    (isCashAndNotePayment.value && props.isEditable)
+    (isCashOnly.value || isCashAndErmc.value || isCashAndNotePayment.value) &&
+    props.isEditable
 )
-const visibleAndApplicable2 = computed(
+const areDetailedPaymentFieldsApplicable = computed(
   () =>
-    isErmcOnly.value ||
-    isNotePaymentOnly.value ||
-    isCashAndErmc.value ||
-    (isCashAndNotePayment.value && props.isEditable)
+    (isErmcOnly.value ||
+      isNotePaymentOnly.value ||
+      isCashAndErmc.value ||
+      isCashAndNotePayment.value) &&
+    props.isEditable
 )
 </script>
 
@@ -294,9 +294,9 @@ const visibleAndApplicable2 = computed(
 
       <UiFormRowDate
         v-model="formData.expectedCreditDate"
-        :required="visibleAndApplicable1"
-        :is-editable="visibleAndApplicable1"
-        :disabled="!visibleAndApplicable1"
+        :required="isExpectedCreditDateApplicable"
+        :is-editable="isExpectedCreditDateApplicable"
+        :disabled="!isExpectedCreditDateApplicable"
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023/11/30"
@@ -305,9 +305,9 @@ const visibleAndApplicable2 = computed(
 
       <UiFormRowDate
         v-model="formData.occurrenceDate"
-        :required="visibleAndApplicable2"
-        :is-editable="visibleAndApplicable2"
-        :disabled="!visibleAndApplicable2"
+        :required="areDetailedPaymentFieldsApplicable"
+        :is-editable="areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
@@ -316,9 +316,9 @@ const visibleAndApplicable2 = computed(
 
       <UiFormRowRadio
         v-model="formData.siteData"
-        :required="visibleAndApplicable2"
-        :is-editable="visibleAndApplicable2"
-        :disabled="!visibleAndApplicable2"
+        :required="areDetailedPaymentFieldsApplicable"
+        :is-editable="areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
         :options="SITE_OPTIONS"
         label="サイト"
         tooltip="サイトを30, 60, 90, 120日から選択または入力"
@@ -329,9 +329,9 @@ const visibleAndApplicable2 = computed(
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="visibleAndApplicable2"
-        :is-editable="visibleAndApplicable2"
-        :disabled="!visibleAndApplicable2"
+        :required="areDetailedPaymentFieldsApplicable"
+        :is-editable="areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
@@ -340,9 +340,9 @@ const visibleAndApplicable2 = computed(
 
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
-        :required="visibleAndApplicable2"
-        :is-editable="visibleAndApplicable2"
-        :disabled="!visibleAndApplicable2"
+        :required="areDetailedPaymentFieldsApplicable"
+        :is-editable="areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
