@@ -32,7 +32,7 @@ const formData = defineModel<Item>({
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'transactions-credit-new')
+const isNewPage = computed(() => route.name === 'order-new')
 
 // dummy
 const orderItems = [

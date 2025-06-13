@@ -25,7 +25,6 @@ type Emit = {
 
 const { items, perPage, isSearch } = defineProps<Props>()
 const emit = defineEmits<Emit>()
-console.log(isSearch)
 // テーブルのカラム定義
 const headers = computed(() => {
   const base = [
