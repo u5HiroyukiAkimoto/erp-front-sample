@@ -2,6 +2,7 @@
 type Option = {
   value: string | number
   label: string
+  active?: boolean // 活性非活性制御
 }
 
 type Props = {
@@ -62,6 +63,7 @@ const rules = [
         v-model="modelValue"
         :label="option.label"
         :value="option.value"
+        :active="option.active"
         color="primaryDark"
         density="compact"
         :rules

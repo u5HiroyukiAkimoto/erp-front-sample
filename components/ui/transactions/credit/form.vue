@@ -47,6 +47,22 @@ const CASH_NUM = 1
 const DENSAI_NUM = 2
 const HAND_NOTE_NUM = 3
 
+const paymentMethods = computed(() =>
+  // でんさいが選択されている場合、手形は選択できない
+  // 逆も同様
+  props.isEditable
+    ? PAYMENT_METHOD_OPTIONS.filter((option) => {
+        if (formData.value.paymentMethod.includes(DENSAI_NUM)) {
+          return option.value !== HAND_NOTE_NUM
+        }
+        if (formData.value.paymentMethod.includes(HAND_NOTE_NUM)) {
+          return option.value !== DENSAI_NUM
+        }
+        return true
+      })
+    : PAYMENT_METHOD_OPTIONS.filter((option) => option.value !== HAND_NOTE_NUM)
+)
+
 // 選択された支払い方法に関するcomputedプロパティ
 const isCashSelected = computed(() =>
   formData.value.paymentMethod.includes(CASH_NUM)
@@ -279,7 +295,7 @@ const paymentRatioConfig = computed(() => {
         v-model="formData.paymentMethod"
         :required="isEditable"
         :is-editable
-        :options="PAYMENT_METHOD_OPTIONS"
+        :options="paymentMethods"
         label="入金方法"
         tooltip="入金方法を選択（複数選択可）"
         class="border-b lg:border-r lg:border-l"
