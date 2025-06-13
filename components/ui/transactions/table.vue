@@ -315,6 +315,9 @@ const pageText = (page: number, itemsPerPage: number) => {
     no-data-text="データがありません"
     @click:row="onClickSelect"
   >
+    <template #loading>
+      <v-skeleton-loader type="table-row@10" />
+    </template>
     <template #top="{ page, itemsPerPage }">
       <v-data-table-footer
         :items-per-page-options="PER_PAGE_OPTIONS"
