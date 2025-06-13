@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
+
 interface Props {
   label: string
   tooltip?: string
@@ -11,6 +13,10 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const modelValue = defineModel<Date | string | null>()
+const format = (date: Date | string | null) => {
+  if (!date) return ''
+  return dayjs(date).format('YYYY/MM')
+}
 </script>
 
 <template>
@@ -33,10 +39,8 @@ const modelValue = defineModel<Date | string | null>()
       color="primaryDark"
       variant="outlined"
       density="compact"
-      :placeholder="props.placeholder"
-      format="yyyy/MM"
-      return-value-type="date"
-      :picker-props="{ type: 'month' }"
+      :placeholder="placeholder"
+      :display-format="format"
     />
   </label>
 </template>
