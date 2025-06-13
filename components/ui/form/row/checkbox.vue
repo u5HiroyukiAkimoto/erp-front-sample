@@ -10,7 +10,7 @@ type Props = {
   tooltip?: string
   options: readonly Option[]
   required?: boolean
-  isEditable: boolean
+  isEditable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {

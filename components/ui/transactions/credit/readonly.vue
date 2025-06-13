@@ -114,13 +114,13 @@ const onClickToEditPage = () => {
 
     <UiFormRowDisplay
       v-model="formData.invoiceType"
-      label="請求書区分"
+      label="請求の種別"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.categoryId"
-      label="科目"
+      label="科目名"
       class="border-b lg:border-r"
     />
 
@@ -144,7 +144,7 @@ const onClickToEditPage = () => {
 
     <UiFormRowDisplay
       v-model="formData.siteData"
-      label="期日"
+      label="サイト"
       class="border-b lg:border-r lg:border-l"
     />
 
@@ -156,7 +156,7 @@ const onClickToEditPage = () => {
 
     <UiFormRowDisplay
       v-model="formData.paymentRatio"
-      label="決済比率"
+      label="比率"
       class="border-b lg:border-r"
     />
 

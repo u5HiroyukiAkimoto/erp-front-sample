@@ -4,7 +4,7 @@ type Props = {
   tooltip?: string
   placeholder?: string
   required?: boolean
-  isEditable: boolean
+  isEditable?: boolean
   disabled?: boolean
 }
 
