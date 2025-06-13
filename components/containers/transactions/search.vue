@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
-import type { SearchConditions } from './types/search'
+import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
 const emit = defineEmits(['submit'])
 
+// FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
   branchName: '',
@@ -46,7 +47,7 @@ const { buildQueryParams } = useTransactionSearchQuery()
 const onSearch = () => {
   const queryParams = buildQueryParams(searchConditions.value)
   router.push(`/transactions?${queryParams}`)
-  emit('submit')
+  emit('submit', searchConditions.value)
 }
 </script>
 

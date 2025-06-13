@@ -5,7 +5,10 @@ import type {
   DebitApiResponse,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-import type { Tabs } from '@/components/containers/transactions/types/search'
+import type {
+  Tabs,
+  SearchConditions,
+} from '@/components/containers/transactions/types/search'
 
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
@@ -66,6 +69,25 @@ export const useTransactionStore = defineStore('transaction', () => {
       } else {
         await fetchTransactionsData(restQuery)
       }
+    } catch (e) {
+      Promise.reject(e)
+    }
+  }
+
+  const fetchTransactionsForParams = async (
+    params: SearchConditions
+  ): Promise<void> => {
+    try {
+      const query: LocationQuery = {
+        departmentId: params.department,
+        projectId: params.projectName, // FIXME: プロパティ名をAPIのパラメータベースに統一する
+        siteId: params.siteId,
+        orderId: params.orderId,
+        supplierId: params.customerName, // FIXME: プロパティ名をAPIのパラメータベースに統一する
+        categoryId: params.categoryName, // FIXME: プロパティ名をAPIのパラメータベースに統一する
+      }
+
+      await fetchTransactions(query, params.tab)
     } catch (e) {
       Promise.reject(e)
     }
@@ -171,9 +193,10 @@ export const useTransactionStore = defineStore('transaction', () => {
   })
 
   return {
-    credits,
     debits,
-    fetchTransactions,
+    credits,
     processedTransactions,
+    fetchTransactions,
+    fetchTransactionsForParams,
   }
 })

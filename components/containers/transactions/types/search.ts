@@ -1,5 +1,6 @@
 export type Tabs = 'all' | 'credit' | 'debits'
 
+ // FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
   tab: Tabs
   branchName: string
