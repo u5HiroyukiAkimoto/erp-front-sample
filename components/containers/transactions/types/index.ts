@@ -23,7 +23,7 @@ export type TransactionCreditFormData = {
   invoiceType: InvoiceType // 請求種別
   categoryId: number // 科目ID
   paymentMethod: number[] // 複数選択可能
-  expectedCreditDate: string // 支払予定日
+  expectedCreditDate: string // 入金予定日
   occurrenceDate: string // 発生日
   siteData: number // サイト
   paymentDueDate: string // 支払期日
@@ -47,10 +47,12 @@ export type TransactionDebitFormData = {
   amountIncTax: string // 支払金額（税込）
   taxRate: TaxRate // 税率
   // 請求情報(請求書発行日、計上日、支払予定日)
-  paymentMethod: number[] // 支払方法（複数選択可能）
-  siteData: number // 支払サイト（でんさい選択時入力必須）
-  expectedCreditDate: string // 支払期日（手形選択時入力必須）
-  paymentRatio: number // 支払比率（でんさいや手形での受け入れがある場合入職必須）
+  paymentMethod: number[] // 複数選択可能
+  expectedDebitDate: string // 支払予定日
+  occurrenceDate: string // 発生日
+  siteData: number // サイト
+  paymentDueDate: string // 支払期日
+  paymentRatio: number // 比率
   // 備考
   remarks: string
 }

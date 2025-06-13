@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  SITE_OPTIONS,
   SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
@@ -15,20 +16,24 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = props
 
-const formData = ref<TransactionDebitFormData>({
-  orderNumber: '',
-  orderId: '',
-  categoryId: 1,
-  constructionName: '',
-  payeeName: '',
-  amountExTax: '',
-  amountIncTax: '',
-  taxRate: '10%',
-  expectedCreditDate: '',
-  paymentMethod: [],
-  paymentRatio: 0,
-  siteData: 0,
-  remarks: '',
+const formData = defineModel<TransactionDebitFormData>({
+  default: {
+    orderNumber: '',
+    orderId: '',
+    categoryId: 1,
+    constructionName: '',
+    payeeName: '',
+    amountExTax: '',
+    amountIncTax: '',
+    taxRate: '10%',
+    paymentMethod: [],
+    expectedDebitDate: '',
+    occurrenceDate: '',
+    siteData: 0,
+    paymentDueDate: '',
+    paymentRatio: 0,
+    remarks: '',
+  },
 })
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
@@ -166,7 +171,36 @@ const isHandNoteSelected = computed(() =>
       />
 
       <UiFormRowDate
-        v-model="formData.expectedCreditDate"
+        v-model="formData.expectedDebitDate"
+        :required="isEditable"
+        :disabled="!isHandNoteSelected"
+        :is-editable
+        label="支払予定日"
+        tooltip="支払予定日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.occurrenceDate"
+        label="発生日"
+        tooltip="発生日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.siteData"
+        :options="SITE_OPTIONS"
+        label="サイト"
+        tooltip="サイトを30, 60, 90, 120日から選択または入力"
+        placeholder="例: 30"
+        append-text="日"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.paymentDueDate"
         :required="isEditable"
         :disabled="!isHandNoteSelected"
         :is-editable
@@ -187,18 +221,6 @@ const isHandNoteSelected = computed(() =>
         placeholder="例: 30"
         class="border-b lg:border-l"
         append-text="%"
-      />
-
-      <UiFormRowNumberField
-        v-model="formData.siteData"
-        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
-        label="サイト日"
-        tooltip="サイト日を入力"
-        placeholder="例: 30"
-        class="border-b lg:border-r lg:border-l"
-        append-text="日"
       />
 
       <UiFormRowTextarea
