@@ -5,6 +5,7 @@ import {
   SUBJECT_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
+import { computed } from 'vue' // computedを明示的にインポート
 
 type Props = {
   isEditable?: boolean
@@ -13,7 +14,6 @@ type Props = {
 const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
 })
-const { isEditable } = props
 
 const creditStore = useCreditStore()
 const { formData } = storeToRefs(creditStore)
@@ -41,16 +41,101 @@ const orderItems = [
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const TEXT_AREA_MAX_LENGTH = 512
 
-// でんさいが選択されているか
+// 支払い方法の定数 (ストアや共通ファイルで定義するのが望ましいが、ここではローカルに定義)
+const CASH_NUM = 1
 const DENSAI_NUM = 2
+const HAND_NOTE_NUM = 3
+
+// 選択された支払い方法に関するcomputedプロパティ
+const isCashSelected = computed(() =>
+  formData.value.paymentMethod.includes(CASH_NUM)
+)
 const isDenSaisSelected = computed(() =>
   formData.value.paymentMethod.includes(DENSAI_NUM)
 )
-// 手形が選択されているか
-const HAND_NOTE_NUM = 3
 const isHandNoteSelected = computed(() =>
   formData.value.paymentMethod.includes(HAND_NOTE_NUM)
 )
+const paymentMethodCount = computed(() => formData.value.paymentMethod.length)
+
+const isCashOnly = computed(
+  () => isCashSelected.value && paymentMethodCount.value === 1
+)
+const isDensaiOnly = computed(
+  () => isDenSaisSelected.value && paymentMethodCount.value === 1
+)
+const isHandNoteOnly = computed(
+  () => isHandNoteSelected.value && paymentMethodCount.value === 1
+)
+const isCashAndDensai = computed(
+  () =>
+    isCashSelected.value &&
+    isDenSaisSelected.value &&
+    paymentMethodCount.value === 2
+)
+const isCashAndHandNote = computed(
+  () =>
+    isCashSelected.value &&
+    isHandNoteSelected.value &&
+    paymentMethodCount.value === 2
+)
+
+const expectedCreditDateConfig = computed(() => {
+  const visibleAndApplicable =
+    isCashOnly.value || isCashAndDensai.value || isCashAndHandNote.value
+  return {
+    required: props.isEditable && visibleAndApplicable,
+    isEditable: props.isEditable && visibleAndApplicable,
+  }
+})
+
+const occurrenceDateConfig = computed(() => {
+  const visibleAndApplicable =
+    isDensaiOnly.value ||
+    isHandNoteOnly.value ||
+    isCashAndDensai.value ||
+    isCashAndHandNote.value
+  return {
+    required: props.isEditable && visibleAndApplicable,
+    isEditable: props.isEditable && visibleAndApplicable,
+  }
+})
+
+const siteDataConfig = computed(() => {
+  const visibleAndApplicable =
+    isDensaiOnly.value ||
+    isHandNoteOnly.value ||
+    isCashAndDensai.value ||
+    isCashAndHandNote.value
+  return {
+    required: props.isEditable && visibleAndApplicable,
+    isEditable: props.isEditable && visibleAndApplicable, // :disabled の逆
+  }
+})
+
+const paymentDueDateConfig = computed(() => {
+  const visibleAndApplicable =
+    isDensaiOnly.value ||
+    isHandNoteOnly.value ||
+    isCashAndDensai.value ||
+    isCashAndHandNote.value
+  return {
+    required: props.isEditable && visibleAndApplicable,
+    isEditable: props.isEditable && visibleAndApplicable,
+  }
+})
+
+const paymentRatioConfig = computed(() => {
+  const visibleAndApplicable =
+    isDensaiOnly.value ||
+    isHandNoteOnly.value ||
+    isCashAndDensai.value ||
+    isCashAndHandNote.value
+  return {
+    required: props.isEditable && visibleAndApplicable,
+    isEditable: props.isEditable && visibleAndApplicable, // :disabled の逆
+  }
+})
 </script>
 
 <template>
@@ -201,8 +286,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowDate
         v-model="formData.expectedCreditDate"
-        :required="isEditable"
-        :is-editable
+        :required="expectedCreditDateConfig.required"
+        :is-editable="expectedCreditDateConfig.isEditable"
+        :disabled="!expectedCreditDateConfig.isEditable"
         label="入金予定日"
         tooltip="入金予定日を入力"
         placeholder="例: 2023/11/30"
@@ -211,8 +297,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowDate
         v-model="formData.occurrenceDate"
-        :required="isEditable"
-        :is-editable
+        :required="occurrenceDateConfig.required"
+        :is-editable="occurrenceDateConfig.isEditable"
+        :disabled="!occurrenceDateConfig.isEditable"
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
@@ -221,11 +308,11 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowNumberField
         v-model="formData.siteData"
-        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
+        :required="siteDataConfig.required"
+        :is-editable="siteDataConfig.isEditable"
+        :disabled="!siteDataConfig.isEditable"
         label="サイト"
-        tooltip="サイトを入力"
+        tooltip="サイトを30, 60, 90, 120日から選択または入力"
         placeholder="例: 30"
         append-text="日"
         class="border-b lg:border-r lg:border-l"
@@ -233,8 +320,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="isEditable"
-        :is-editable
+        :required="paymentDueDateConfig.required"
+        :is-editable="paymentDueDateConfig.isEditable"
+        :disabled="!paymentDueDateConfig.isEditable"
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
@@ -243,9 +331,9 @@ const isHandNoteSelected = computed(() =>
 
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
-        :required="isEditable"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
+        :required="paymentRatioConfig.required"
+        :is-editable="paymentRatioConfig.isEditable"
+        :disabled="!paymentRatioConfig.isEditable"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
@@ -270,7 +358,7 @@ const isHandNoteSelected = computed(() =>
         :rows="4"
         :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
-        placeholder="例: 特記事項など"
+        tooltip="備考を入力"
         class="lg:col-span-2 border-b lg:border-r lg:border-l"
       />
 
