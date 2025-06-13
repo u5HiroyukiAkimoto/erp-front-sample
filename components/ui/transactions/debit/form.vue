@@ -4,6 +4,7 @@ import {
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
+import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -14,8 +15,21 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = props
 
-const debitStore = useDebitStore()
-const { formData } = storeToRefs(debitStore)
+const formData = ref<TransactionDebitFormData>({
+  orderNumber: '',
+  orderId: '',
+  categoryId: 1,
+  constructionName: '',
+  payeeName: '',
+  amountExTax: '',
+  amountIncTax: '',
+  taxRate: '10%',
+  expectedCreditDate: '',
+  paymentMethod: [],
+  paymentRatio: 0,
+  siteData: 0,
+  remarks: '',
+})
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
