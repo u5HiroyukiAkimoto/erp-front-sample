@@ -76,6 +76,7 @@ const datePickerModel = computed({
       :clearable="true"
       format="yyyy/MM"
       :enable-time-picker="false"
+      hide-input-icon
     />
   </label>
 </template>
