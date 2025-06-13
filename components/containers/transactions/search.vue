@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import dayjs from 'dayjs'
 import type { SearchConditions } from './types/search'
+import { useTransactionSearchQuery } from '@/composables/useTransactionSearchQuery' // useTransactionSearchQuery をインポート
 
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
@@ -22,81 +22,10 @@ const searchConditions = ref<SearchConditions>({
   remarks: '',
 })
 
+const { buildQueryParams } = useTransactionSearchQuery()
 // 検索実行関数
 const onSearch = () => {
-  const baseData = {
-    tab: searchConditions.value.tab,
-    branchName: searchConditions.value.branchName,
-    department: searchConditions.value.department,
-    projectName: searchConditions.value.projectName,
-    siteId: searchConditions.value.siteId,
-    orderId: searchConditions.value.orderId,
-    workName: searchConditions.value.workName,
-    categoryName: searchConditions.value.categoryName,
-    dueDate: searchConditions.value.dueDate,
-    isSbRelated: searchConditions.value.isSbRelated,
-    amountRange: [
-      searchConditions.value.amountMin,
-      searchConditions.value.amountMax,
-    ],
-    remarks: searchConditions.value.remarks,
-  }
-
-  let tabSpecificData = {}
-
-  if (searchConditions.value.tab === 'credit') {
-    tabSpecificData = {
-      customerName: searchConditions.value.customerName,
-    }
-  } else if (searchConditions.value.tab === 'debits') {
-    tabSpecificData = {
-      orderName: searchConditions.value.orderName,
-      debitsDate: searchConditions.value.debitsDate,
-      invoiceType: searchConditions.value.invoiceType,
-    }
-  }
-
-  const searchData = {
-    ...baseData,
-    ...tabSpecificData,
-  }
-
-  // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.fromEntries(
-    Object.entries(searchData).filter(([, value]) => {
-      if (Array.isArray(value)) {
-        return value.some(
-          (item) => item !== '' && item !== null && item !== undefined
-        )
-      }
-      return value !== '' && value !== null && value !== undefined
-    })
-  )
-
-  const queryParams = new URLSearchParams(
-    Object.entries(filtered).reduce((acc, [key, value]) => {
-      if (Array.isArray(value)) {
-        // amountRange の場合は amountMin と amountMax に分割
-        if (key === 'amountRange') {
-          if (value[0] !== '' && value[0] !== null && value[0] !== undefined) {
-            acc.amountMin = String(value[0])
-          }
-          if (value[1] !== '' && value[1] !== null && value[1] !== undefined) {
-            acc.amountMax = String(value[1])
-          }
-        } else {
-          // 配列の場合はカンマ区切りの文字列に変換
-          acc[key] = value.join(',')
-        }
-      } else if (value instanceof Date) {
-        // Date型の場合、YYYY-MM-DD に変換
-        acc[key] = dayjs(value).format('YYYY-MM-DD')
-      } else {
-        acc[key] = String(value)
-      }
-      return acc
-    }, {} as Record<string, string>)
-  ).toString()
+  const queryParams = buildQueryParams(searchConditions.value)
 
   const router = useRouter()
   router.push(`/transactions?${queryParams}`)
