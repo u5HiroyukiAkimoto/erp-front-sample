@@ -24,8 +24,24 @@ const searchConditions = ref<SearchConditions>({
   remarks: '',
 })
 
-const { buildQueryParams } = useTransactionSearchQuery()
 const router = useRouter()
+
+onMounted(() => {
+  const query = router.currentRoute.value.query as Record<string, string>
+  for (const key in searchConditions.value) {
+    if (
+      Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
+      query[key] !== undefined
+    ) {
+      const value = query[key] || ''
+      const searchKey = key as keyof SearchConditions
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ;(searchConditions.value[searchKey] as any) = value
+    }
+  }
+})
+
+const { buildQueryParams } = useTransactionSearchQuery()
 
 const onSearch = () => {
   const queryParams = buildQueryParams(searchConditions.value)
