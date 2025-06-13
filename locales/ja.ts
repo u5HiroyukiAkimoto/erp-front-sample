@@ -47,6 +47,7 @@ const ja = {
       last: '最後のページ',
     },
   },
+  loading: '読み込み中...',
 }
 
 export default ja
