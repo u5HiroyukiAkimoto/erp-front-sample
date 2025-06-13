@@ -169,16 +169,6 @@ const isHandNoteSelected = computed(() =>
         class="border-b lg:border-r lg:border-l"
       />
 
-      <UiFormRowDate
-        v-model="formData.expectedCreditDate"
-        :required="isEditable"
-        :is-editable
-        label="入金予定日"
-        tooltip="入金予定日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
-      />
-
       <UiFormRowRadio
         v-model="formData.invoiceType"
         :required="isEditable"
@@ -209,6 +199,48 @@ const isHandNoteSelected = computed(() =>
         class="border-b lg:border-r lg:border-l"
       />
 
+      <UiFormRowDate
+        v-model="formData.expectedCreditDate"
+        :required="isEditable"
+        :is-editable
+        label="入金予定日"
+        tooltip="入金予定日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowDate
+        v-model="formData.occurrenceDate"
+        :required="isEditable"
+        :is-editable
+        label="発生日"
+        tooltip="発生日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowNumberField
+        v-model="formData.siteData"
+        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
+        :disabled="!isDenSaisSelected && !isHandNoteSelected"
+        :is-editable
+        label="サイト"
+        tooltip="サイトを入力"
+        placeholder="例: 30"
+        append-text="日"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.paymentDueDate"
+        :required="isEditable"
+        :is-editable
+        label="支払期日"
+        tooltip="支払期日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r"
+      />
+
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
         :required="isEditable"
@@ -220,18 +252,6 @@ const isHandNoteSelected = computed(() =>
         placeholder="例: 30"
         append-text="%"
         class="border-b lg:border-r"
-      />
-
-      <UiFormRowNumberField
-        v-model="formData.siteData"
-        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
-        label="サイト日"
-        tooltip="サイト日を入力"
-        placeholder="例: 30"
-        append-text="日"
-        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowDate

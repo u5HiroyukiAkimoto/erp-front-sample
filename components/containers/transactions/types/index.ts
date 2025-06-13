@@ -19,14 +19,16 @@ export type TransactionCreditFormData = {
   invoiceNumber: string // 請求書番号
   invoiceDate: string // 請求日
   recordingDate: string // 計上日
-  expectedCreditDate: string // 入金予定日
   // 分類情報
   invoiceType: InvoiceType // 請求種別
   categoryId: number // 科目ID
   paymentMethod: number[] // 複数選択可能
-  paymentRatio: number // 支払比率（オプション）
-  inspectionDate: string // 研修日（オプション）
-  siteData: number // 支払サイト（オプション）
+  expectedCreditDate: string // 支払予定日
+  occurrenceDate: string // 発生日
+  siteData: number // サイト
+  paymentDueDate: string // 支払期日
+  paymentRatio: number // 比率
+  inspectionDate: string // 検収日
   // その他
   remarks: string
 }

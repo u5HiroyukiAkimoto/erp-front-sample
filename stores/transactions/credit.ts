@@ -14,13 +14,16 @@ const initialFormData: TransactionCreditFormData = {
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
-  expectedCreditDate: '',
   invoiceType: '着手金',
   categoryId: 1,
+  // 入金方法
   paymentMethod: [],
+  expectedCreditDate: '',
+  occurrenceDate: '', // 発生日
+  siteData: 0,
+  paymentDueDate: '', // 支払期日
   paymentRatio: 0,
   inspectionDate: '',
-  siteData: 0,
   remarks: '',
 }
 
@@ -76,13 +79,15 @@ export const useCreditStore = defineStore('credit', () => {
         invoiceNumber: String(apiData.invoice_number),
         invoiceDate: apiData.invoice_date,
         recordingDate: apiData.recording_date,
-        expectedCreditDate: apiData.expected_credit_date,
         invoiceType: apiData.invoice_type,
         categoryId: apiData.category_id,
         paymentMethod: [apiData.credit_category], // FIXME: APIレスポンス配列か確認
+        expectedCreditDate: apiData.expected_credit_date,
+        occurrenceDate: '', // 発生日 FIXME: APIレスポンスに該当なし。API修正待ち
+        siteData: apiData.site_days,
+        paymentDueDate: '', // 支払期日 FIXME: APIレスポンスに該当なし。API修正待ち
         paymentRatio: apiData.electronic_bill_ratio,
         inspectionDate: apiData.acceptance_date, // FIXME: 適切か確認する。acceptance_date を inspectionDate にマッピング
-        siteData: apiData.site_days,
         remarks: apiData.remarks,
       }
     } catch (error) {
