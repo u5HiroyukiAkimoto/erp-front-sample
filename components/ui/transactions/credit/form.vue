@@ -9,6 +9,7 @@ import {
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
+import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable?: boolean
@@ -18,8 +19,31 @@ const props = withDefaults(defineProps<Props>(), {
   isEditable: true,
 })
 
-const creditStore = useCreditStore()
-const { formData } = storeToRefs(creditStore)
+const formData = defineModel<TransactionCreditFormData>({
+  default: {
+    orderNumber: '',
+    orderId: '',
+    customerName: '',
+    constructionName: '',
+    amountExTax: null,
+    taxRate: null,
+    amountIncTax: null,
+    qualifiedBusinessNumber: '',
+    invoiceNumber: '',
+    invoiceDate: null,
+    recordingDate: null,
+    invoiceType: null,
+    categoryId: null,
+    paymentMethod: [],
+    expectedCreditDate: null,
+    occurrenceDate: null,
+    siteData: null,
+    paymentDueDate: null,
+    paymentRatio: null,
+    inspectionDate: null,
+    remarks: '',
+  },
+})
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
