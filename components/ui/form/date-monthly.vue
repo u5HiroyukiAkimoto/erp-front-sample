@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import dayjs from 'dayjs'
+// MEMO: Vuetifyでは月選択のコンポーネントがないため、VueDatePickerを利用
 import VueDatePicker from '@vuepic/vue-datepicker'
 
 interface Props {
@@ -14,7 +15,6 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: 'YYYY/MM',
 })
 
-// parent との v-model バインド用
 const modelValue = defineModel<Date | string | null>()
 
 // VueDatePicker とのバインド用 computed プロパティ
@@ -66,7 +66,7 @@ const datePickerModel = computed({
     <VueDatePicker
       v-model="datePickerModel"
       month-picker
-      :placeholder="placeholder"
+      :placeholder
       auto-apply
       locale="ja"
       :clearable="true"
@@ -78,6 +78,6 @@ const datePickerModel = computed({
 
 <style scoped>
 :deep(.dp__input) {
-  @apply w-full text-gray-800 border !border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500;
+  @apply w-full text-gray-800 border !border-gray-400 py-1.5 pb-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500;
 }
 </style>
