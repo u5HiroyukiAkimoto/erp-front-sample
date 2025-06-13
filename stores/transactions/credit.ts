@@ -1,5 +1,5 @@
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
-import type { CreditApiResponse } from '~/stores/transactions/types/api'
+import type { CreditApiResponse } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionCreditFormData = {
