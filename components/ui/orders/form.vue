@@ -1,11 +1,4 @@
 <script setup lang="ts">
-import {
-  TAX_RATE_OPTIONS,
-  INVOICE_TYPE_OPTIONS,
-  SUBJECT_OPTIONS,
-  PAYMENT_METHOD_OPTIONS,
-} from '~/constants/transactions/form'
-
 type Props = {
   isEditable?: boolean
 }
@@ -15,13 +8,37 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = props
 
-const creditStore = useCreditStore()
-const { formData } = storeToRefs(creditStore)
+// const creditStore = useCreditStore()
+// const { formData } = storeToRefs(creditStore)
+
+// 後に削除される型宣言
+export type Item = {
+  projectCode: string
+  orderId: string
+  siteId: string
+  projectName: string
+  constructionName: string
+}
+const formData = defineModel<Item>({
+  default: {
+    projectCode: '',
+    orderId: '',
+    projectName: '',
+    siteId: '',
+    constructionName: '',
+  },
+})
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-credit-new')
+
+// dummy
+const orderItems = [
+  { value: 'order123', title: 'order123' },
+  { value: 'order456', title: 'order456' },
+]
 
 const onClickToEditPage = () => {
   emit('toEditPage')
@@ -31,227 +48,60 @@ const onClickToEditPage = () => {
 const handleSubmit = () => {
   emit('submit')
 }
-
-// dummy
-const orderItems = [
-  { value: 'order123', title: 'order123' },
-  { value: 'order456', title: 'order456' },
-]
-
-const CUSTOMER_NAME_MAX_LENGTH = 50
-const TEXT_AREA_MAX_LENGTH = 512
-
-// でんさいが選択されているか
-const DENSAI_NUM = 2
-const isDenSaisSelected = computed(() =>
-  formData.value.paymentMethod.includes(DENSAI_NUM)
-)
-// 手形が選択されているか
-const HAND_NOTE_NUM = 3
-const isHandNoteSelected = computed(() =>
-  formData.value.paymentMethod.includes(HAND_NOTE_NUM)
-)
 </script>
 
 <template>
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
-      <UiFormRowTextField
-        v-model="formData.orderNumber"
-        :required="isEditable"
-        :is-editable
-        label="注文書番号"
-        tooltip="受注書番号を入力"
-        placeholder="例: 123456"
-        class="border-b lg:border-r lg:border-l border-t"
-      />
-
       <UiFormRowAutocomplete
         v-model="formData.orderId"
         :required="isEditable"
         :is-editable
-        label="オーダーID/物件ID"
+        label="オーダーID"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
         :items="orderItems"
+        class="lg:border-l lg:border-r border-t"
+      />
+    </div>
+    <div class="flex-col lg:grid lg:grid-cols-2">
+      <UiFormRowTextField
+        v-model="formData.projectCode"
+        :required="isEditable"
+        :is-editable
+        label="プロジェクトコード"
+        tooltip="プロジェクトコードを入力"
+        placeholder="例: 123456"
+        class="border-b lg:border-r lg:border-l border-t"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.projectName"
+        :required="isEditable"
+        :is-editable
+        label="プロジェクト名"
+        tooltip="プロジェクトコードを入力すると表示されます"
+        placeholder="例: プロジェクト XXX"
         class="border-b lg:border-r lg:border-t"
       />
 
       <UiFormRowTextField
-        v-model="formData.customerName"
+        v-model="formData.siteId"
         :required="isEditable"
         :is-editable
-        label="顧客名"
-        tooltip="顧客名を入力または検索"
-        placeholder="例: 株式会社ABC"
-        :maxlength="CUSTOMER_NAME_MAX_LENGTH"
-        class="border-b lg:border-r lg:border-l"
+        label="サイトID"
+        tooltip="サイトIDを入力"
+        placeholder="例: 123456"
+        class="border-b lg:border-r lg:border-l lg:border-b"
       />
 
       <UiFormRowTextField
         v-model="formData.constructionName"
-        :is-editable="false"
+        :is-editable
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: 〇〇工事"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.amountExTax"
-        :required="isEditable"
-        :is-editable
-        label="請求金額（税別）"
-        tooltip="請求金額（税別）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.taxRate"
-        :required="isEditable"
-        :is-editable
-        label="税率"
-        tooltip="税率を選択"
-        :options="TAX_RATE_OPTIONS"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.amountIncTax"
-        :required="isEditable"
-        :is-editable
-        label="請求金額（税込）"
-        tooltip="請求金額（税込）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.qualifiedBusinessNumber"
-        :required="isEditable"
-        :is-editable
-        label="適格事業者番号"
-        tooltip="適格事業者番号を入力"
-        placeholder="例: 1234567890"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.invoiceNumber"
-        :required="isEditable"
-        :is-editable
-        label="請求書番号"
-        tooltip="請求書番号を入力"
-        placeholder="例: INV-2023-001"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.invoiceDate"
-        :required="isEditable"
-        :is-editable
-        label="請求日"
-        tooltip="請求日を入力"
-        placeholder="例: 2023/10/01"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowDate
-        v-model="formData.recordingDate"
-        :required="isEditable"
-        :is-editable
-        label="計上日"
-        tooltip="計上日を入力"
-        placeholder="例: 2023/10/31"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.expectedCreditDate"
-        :required="isEditable"
-        :is-editable
-        label="入金予定日"
-        tooltip="入金予定日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.invoiceType"
-        :required="isEditable"
-        :is-editable
-        label="請求の種別"
-        tooltip="請求の種別を選択"
-        :options="INVOICE_TYPE_OPTIONS"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.categoryId"
-        :required="isEditable"
-        :is-editable
-        label="科目名"
-        tooltip="科目名を選択"
-        :options="SUBJECT_OPTIONS"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowCheckbox
-        v-model="formData.paymentMethod"
-        :required="isEditable"
-        :is-editable
-        :options="PAYMENT_METHOD_OPTIONS"
-        label="入金方法"
-        tooltip="入金方法を選択（複数選択可）"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowNumberField
-        v-model="formData.paymentRatio"
-        :required="isEditable"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
-        label="比率"
-        tooltip="比率を入力"
-        :precision="2"
-        placeholder="例: 30"
-        append-text="%"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowNumberField
-        v-model="formData.siteData"
-        :required="isEditable && (isDenSaisSelected || isHandNoteSelected)"
-        :disabled="!isDenSaisSelected && !isHandNoteSelected"
-        :is-editable
-        label="サイト日"
-        tooltip="サイト日を入力"
-        placeholder="例: 30"
-        append-text="日"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.inspectionDate"
-        :required="isEditable"
-        :is-editable
-        label="検収日"
-        tooltip="検収日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextarea
-        v-model="formData.remarks"
-        :is-editable
-        :rows="4"
-        :maxlength="TEXT_AREA_MAX_LENGTH"
-        label="備考"
-        placeholder="例: 特記事項など"
-        class="lg:col-span-2 border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r border-b"
       />
 
       <div

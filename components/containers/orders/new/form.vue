@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
-
 type Props = {
   isEditable: boolean
 }
@@ -10,33 +8,50 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = toRefs(props)
 
-type Emit = {
-  submit: []
+// type Emit = {
+//   submit: []
+// }
+// const emit = defineEmits<Emit>()
+
+// const creditStore = useCreditStore()
+// const { formData } = storeToRefs(creditStore)
+// const { showError } = useSnackbarStore()
+
+// const { validate } = useValidateCreditForm()
+
+// 後に削除される型宣言
+export type Item = {
+  projectCode: string
+  orderId: string
+  siteId: string
+  projectName: string
+  constructionName: string
 }
-const emit = defineEmits<Emit>()
-
-const creditStore = useCreditStore()
-const { formData } = storeToRefs(creditStore)
-const { showError } = useSnackbarStore()
-
-const { validate } = useValidateCreditForm()
+const formData = defineModel<Item>({
+  default: {
+    projectCode: '',
+    orderId: '',
+    projectName: '',
+    siteId: '',
+    constructionName: '',
+  },
+})
 
 const onSubmit = async () => {
-  const errors = validate(formData)
-  if (errors.length > 0) {
-    showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
-    return
-  }
-
-  emit('submit')
+  // const errors = validate(formData)
+  // if (errors.length > 0) {
+  //   showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
+  //   return
+  // }
+  // emit('submit')
 }
 
 const onClickCancel = () => {
-  navigateTo('/transactions')
+  navigateTo('/orders')
 }
 const route = useRoute()
 const onClickToEditPage = () => {
-  navigateTo(`/transactions/credit/${route.params.id}/edit`)
+  navigateTo(`/orders/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
   showError('削除機能はまだ実装されていません')
