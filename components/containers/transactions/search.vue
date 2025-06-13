@@ -2,6 +2,8 @@
 import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
 import type { SearchConditions } from './types/search'
 
+const emit = defineEmits(['submit'])
+
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
   branchName: '',
@@ -22,11 +24,13 @@ const searchConditions = ref<SearchConditions>({
   remarks: '',
 })
 
-const router = useRouter()
 const { buildQueryParams } = useTransactionSearchQuery()
+const router = useRouter()
+
 const onSearch = () => {
   const queryParams = buildQueryParams(searchConditions.value)
   router.push(`/transactions?${queryParams}`)
+  emit('submit')
 }
 </script>
 

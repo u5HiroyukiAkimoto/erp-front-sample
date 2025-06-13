@@ -16,22 +16,16 @@ const transactionStore = useTransactionStore()
 const { fetchTransactions, reFetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
-const fetching = ref(false)
-const fetchTransactionsList = async (query: LocationQuery) => {
-  try {
-    fetching.value = true
-    await fetchTransactions(query)
-  } catch (error) {
-    handleApiError(error, '入出金データの取得に失敗しました。')
-  } finally {
-    fetching.value = false
-  }
-}
+const route = useRoute()
 
-const reFetchTransactionsList = async (query: LocationQuery) => {
+const fetching = ref(false)
+
+const handleSearchSubmit = async () => {
+  const query = route.query as LocationQuery
   try {
     fetching.value = true
     const tab = (query.tab as Tabs) || 'all'
+    // reFetchTransactions を呼び出す
     await reFetchTransactions(query, tab)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
@@ -40,21 +34,22 @@ const reFetchTransactionsList = async (query: LocationQuery) => {
   }
 }
 
-const route = useRoute()
-// APIから入出金データを取得
-onMounted(async () => {
+const fetchInitialTransactions = async () => {
+  const route = useRoute()
   const query = route.query as LocationQuery
-  await fetchTransactionsList(query)
-})
+  try {
+    fetching.value = true
+    await fetchTransactions(query)
+  } catch (error) {
+    handleApiError(error, '入出金データの初期取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
 
-// routeをwatchして、queryパラメータが変わったときに再取得
-watch(
-  () => route.query,
-  async (newQuery) => {
-    await reFetchTransactionsList(newQuery)
-  },
-  { immediate: true }
-)
+onMounted(async () => {
+  await fetchInitialTransactions()
+})
 </script>
 
 <template>
@@ -67,7 +62,7 @@ watch(
   <UiTransactionsCreateButtons />
 
   <div class="mb-4">
-    <ContainersTransactionsSearch />
+    <ContainersTransactionsSearch @submit="handleSearchSubmit" />
   </div>
   <div class="mb-4">
     <ContainersTransactionsTable :loading="fetching" />
