@@ -7,6 +7,9 @@ module.exports = {
     {
       pattern: /^grid-cols-([1-9]|1[0-2])$/,
     },
+    {
+      pattern: /^col-span-([1-9]|1[0-2])$/,
+    },
   ],
   theme: {
     extend: {

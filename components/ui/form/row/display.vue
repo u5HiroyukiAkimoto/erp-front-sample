@@ -2,20 +2,28 @@
 type Props = {
   label: string
   tooltip?: string
+  cols?: string
+  col?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
+  cols: '3',
+  col: '1',
 })
 
-const modelValue = defineModel<string | number | string[]>()
+const modelValue = defineModel<string | number | string[] | number[]>()
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center !border-gray">
+  <div
+    class="text-sm grid items-center !border-gray"
+    :class="`grid-cols-${props.cols}`"
+  >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
+      :class="`col-span-${props.col}`"
     >
       <div class="flex items-center bg-gray-200">
         <span>{{ label }}</span>
