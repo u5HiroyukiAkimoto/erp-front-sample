@@ -13,19 +13,17 @@ definePageMeta({
 })
 
 const transactionStore = useTransactionStore()
-const { fetchTransactions, reFetchTransactions } = transactionStore
+const { fetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
 const route = useRoute()
-
 const fetching = ref(false)
-
-const handleSearchSubmit = async () => {
+const fetchTransactionsList = async () => {
   const query = route.query as LocationQuery
   try {
     fetching.value = true
     const tab = (query.tab as Tabs) || 'all'
-    await reFetchTransactions(query, tab)
+    await fetchTransactions(query, tab)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
   } finally {
@@ -33,22 +31,13 @@ const handleSearchSubmit = async () => {
   }
 }
 
-const fetchInitialTransactions = async () => {
-  const route = useRoute()
-  const query = route.query as LocationQuery
-  try {
-    fetching.value = true
-    await fetchTransactions(query)
-  } catch (error) {
-    handleApiError(error, '入出金データの初期取得に失敗しました。')
-  } finally {
-    fetching.value = false
-  }
-}
-
 onMounted(async () => {
-  await fetchInitialTransactions()
+  await fetchTransactionsList()
 })
+
+const onSearchSubmit = () => {
+  fetchTransactionsList()
+}
 </script>
 
 <template>
@@ -61,7 +50,7 @@ onMounted(async () => {
   <UiTransactionsCreateButtons />
 
   <div class="mb-4">
-    <ContainersTransactionsSearch @submit="handleSearchSubmit" />
+    <ContainersTransactionsSearch @submit="onSearchSubmit" />
   </div>
   <div class="mb-4">
     <ContainersTransactionsTable :loading="fetching" />

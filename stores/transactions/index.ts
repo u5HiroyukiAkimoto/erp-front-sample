@@ -13,7 +13,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   const credits = ref<CreditApiResponse[]>([])
   const debits = ref<DebitApiResponse[]>([])
 
-  const fetchTransactions = async (query?: LocationQuery) => {
+  const fetchTransactionsData = async (query?: LocationQuery) => {
     try {
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<CreditApiResponse[]>('/credits', {
@@ -50,7 +50,7 @@ export const useTransactionStore = defineStore('transaction', () => {
     })
   }
 
-  const reFetchTransactions = async (query: LocationQuery, tab: Tabs) => {
+  const fetchTransactions = async (query: LocationQuery, tab: Tabs) => {
     try {
       // query オブジェクトから 'tab' プロパティを除外
       const restQuery = Object.fromEntries(
@@ -64,7 +64,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         await fetchDebits(restQuery)
         credits.value = []
       } else {
-        await fetchTransactions(restQuery)
+        await fetchTransactionsData(restQuery)
       }
     } catch (e) {
       Promise.reject(e)
@@ -174,7 +174,6 @@ export const useTransactionStore = defineStore('transaction', () => {
     credits,
     debits,
     fetchTransactions,
-    reFetchTransactions,
     processedTransactions,
   }
 })
