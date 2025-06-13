@@ -130,8 +130,9 @@ const pageText = (page: number, itemsPerPage: number) => {
       </template>
       <template v-if="isSearch" #[`item.select`]="{ item }">
         <v-checkbox-btn
-          class="!flex-none"
           v-model="item.select"
+          :value="item.orderId"
+          class="!flex-none"
           color="primaryDark"
           hide-details
         />
@@ -139,7 +140,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       <template #[`item.credits`]="{ item }"> {{ item.credits }}件 </template>
       <template #[`item.debits`]="{ item }"> {{ item.debits }}件 </template>
     </v-data-table>
-    <div class="flex justify-center mt-10">
+    <div class="flex justify-center flex-wrap mt-10">
       <v-btn
         v-if="isSearch"
         color="primaryDark"
@@ -147,18 +148,12 @@ const pageText = (page: number, itemsPerPage: number) => {
         text="確認・編集"
         type="submit"
       />
-      <v-btn
-        v-else
-        color="primaryDark"
-        size="large"
-        text="登録"
-        type="submit"
-      />
+      <template v-else>
+        <p class="w-full mb-4 text-center">
+          このデータを登録しない場合は、再度CSVファイルをアップロードしてください
+        </p>
+        <v-btn color="primaryDark" size="large" text="登録" type="submit" />
+      </template>
     </div>
   </div>
 </template>
-
-<!-- <style scoped>
-:deep(.justify-center .v-selection-control) {
-  @apply flex
-}</style> -->
