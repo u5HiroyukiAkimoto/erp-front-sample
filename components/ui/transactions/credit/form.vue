@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import {
+  CASH_NUM,
+  DENSAI_NUM,
+  HAND_NOTE_NUM,
   SITE_OPTIONS,
   SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-import { computed } from 'vue' // computedを明示的にインポート
 
 type Props = {
   isEditable?: boolean
@@ -41,11 +43,6 @@ const orderItems = [
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const TEXT_AREA_MAX_LENGTH = 512
-
-// 支払い方法の定数 (ストアや共通ファイルで定義するのが望ましいが、ここではローカルに定義)
-const CASH_NUM = 1
-const DENSAI_NUM = 2
-const HAND_NOTE_NUM = 3
 
 const paymentMethods = computed(() =>
   // でんさいが選択されている場合、手形は選択できないので手形のactiveをfalseにする

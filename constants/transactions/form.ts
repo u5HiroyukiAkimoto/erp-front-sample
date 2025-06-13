@@ -34,6 +34,10 @@ export const SB_RELATED_WORK_OPTIONS = [
   { label: 'SB関連工事ではない', value: false },
 ] as const
 
+export const CASH_NUM = 1
+export const DENSAI_NUM = 2
+export const HAND_NOTE_NUM = 3
+
 export const SITE_OPTIONS = [
   { label: '30日', value: 30 },
   { label: '60日', value: 60 },
