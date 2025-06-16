@@ -33,7 +33,7 @@ export const useCreditStore = defineStore('credit', () => {
 
   const CASH_NUM = 1
   const ERMC_NUM = 2
-  const NOTE_PAYMENT_NUM = 3 // HAND_NOTE_NUM を NOTE_PAYMENT_NUM に変更
+  const NOTE_PAYMENT_NUM = 3
 
   watch(
     () => formData.value.paymentMethod,
@@ -41,21 +41,21 @@ export const useCreditStore = defineStore('credit', () => {
       if (newVal === undefined) return
 
       const newIncludesCash = newVal.includes(CASH_NUM)
-      const newIncludesDensai = newVal.includes(ERMC_NUM)
-      const newIncludesHandNote = newVal.includes(NOTE_PAYMENT_NUM) // HAND_NOTE_NUM を NOTE_PAYMENT_NUM に変更
+      const newIncludesERMC = newVal.includes(ERMC_NUM)
+      const newIncludesHandNote = newVal.includes(NOTE_PAYMENT_NUM)
 
       // 現金のみ、または現金と何か、の場合、入金予定日をクリアしない
       // それ以外（手形のみ、でんさいのみ）はクリア
       if (
         !(newIncludesCash && newVal.length > 0) &&
-        (newIncludesDensai || newIncludesHandNote) &&
+        (newIncludesERMC || newIncludesHandNote) &&
         newVal.length <= 1
       ) {
         formData.value.expectedCreditDate = ''
       }
 
       // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-      if (!newIncludesHandNote && !newIncludesDensai) {
+      if (!newIncludesHandNote && !newIncludesERMC) {
         formData.value.occurrenceDate = ''
         formData.value.siteData = 0
         formData.value.paymentDueDate = ''
