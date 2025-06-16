@@ -83,28 +83,28 @@ export const useCreditStore = defineStore('credit', () => {
         baseURL: runtimeConfig.public.config.baseURL,
       })
       formData.value = {
-        orderNumber: apiData.order_number,
+        orderNumber: apiData.order_number || '',
         orderId: '', // FIXME: debit.tsでは order_id を使っているが、credit のレスポンスには存在しないため空文字列に設定
-        customerName: apiData.supplier_name, // supplier_name を customerName にマッピング
-        constructionName: apiData.order_name, // FIXME: APIレスポンスに該当なし。API修正待ち（swaggerには記載あり「order_name」）
+        customerName: apiData.supplier_name || '', // supplier_name を customerName にマッピング
+        constructionName: apiData.order_name || '', // FIXME: APIレスポンスに該当なし。API修正待ち（swaggerには記載あり「order_name」）
         amountExTax: String(apiData.amount_pre_tax),
         taxRate:
           apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税', // tax_category と tax_rate を組み合わせて表示
         amountIncTax: String(apiData.amount_with_tax),
         qualifiedBusinessNumber: `${apiData.qualified_business_number}`,
         invoiceNumber: String(apiData.invoice_number),
-        invoiceDate: apiData.invoice_date,
-        recordingDate: apiData.recording_date,
-        invoiceType: apiData.invoice_type,
+        invoiceDate: apiData.invoice_date || '',
+        recordingDate: apiData.recording_date || '',
+        invoiceType: apiData.invoice_type || '',
         categoryId: apiData.category_id,
         paymentMethod: [apiData.credit_category], // FIXME: APIレスポンス配列か確認
-        expectedCreditDate: apiData.expected_credit_date,
+        expectedCreditDate: apiData.expected_credit_date || '',
         occurrenceDate: '', // 発生日 FIXME: APIレスポンスに該当なし。API修正待ち
         siteData: apiData.site_days,
         paymentDueDate: '', // 支払期日 FIXME: APIレスポンスに該当なし。API修正待ち
         paymentRatio: apiData.electronic_bill_ratio,
         inspectionDate: apiData.acceptance_date, // FIXME: 適切か確認する。acceptance_date を inspectionDate にマッピング
-        remarks: apiData.remarks,
+        remarks: apiData.remarks || '',
       }
     } catch (error) {
       return Promise.reject(error)

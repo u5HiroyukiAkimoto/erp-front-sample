@@ -61,22 +61,22 @@ export const useDebitStore = defineStore('debit', () => {
       })
 
       formData.value = {
-        orderNumber: apiData.order_number,
+        orderNumber: apiData.order_number || '',
         orderId: String(apiData.order_id),
         categoryId: apiData.category_id,
         constructionName: '', // FIXME: API修正待ち
-        payeeName: apiData.supplier_name,
+        payeeName: apiData.supplier_name || '',
         amountExTax: String(apiData.amount_pre_tax),
         amountIncTax: String(apiData.amount_with_tax),
         taxRate:
           apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税',
-        expectedDebitDate: apiData.expected_debit_date,
+        expectedDebitDate: apiData.expected_debit_date || '',
         paymentMethod: [apiData.debit_category], // FIXME: APIレスポンス配列か確認
         occurrenceDate: '', // FIXME: API修正待ち
         paymentDueDate: '', // FIXME: API修正待ち
-        paymentRatio: apiData.electronic_bill_ratio,
+        paymentRatio: apiData.electronic_bill_ratio || 0,
         siteData: apiData.site_days,
-        remarks: apiData.remarks,
+        remarks: apiData.remarks || '',
       }
     } catch (error) {
       return Promise.reject(error)
