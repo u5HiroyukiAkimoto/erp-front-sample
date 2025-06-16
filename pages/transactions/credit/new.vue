@@ -32,7 +32,7 @@ onMounted(async () => {
 const fetching = ref(false)
 const fetchOrderList = async () => {
   fetching.value = true
-  const departmentId = 1 // 仮の部署ID、必要に応じて変更
+  const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
   try {
     await fetchOrders(departmentId)
   } catch (err) {
@@ -57,11 +57,13 @@ const onSubmit = async () => {
   }
   isSubmitting.value = false
 }
+
+const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
   <v-overlay
-    v-model="isSubmitting"
+    v-model="apiFetching"
     class="align-center justify-center"
     persistent
     scrim="blue-grey-darken-1"
