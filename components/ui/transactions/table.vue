@@ -2,6 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
+  id: string
   type: string
   department: string
   project: string
@@ -45,7 +46,7 @@ type Props = {
 }
 
 type Emit = {
-  click: [item: Item]
+  click: [params: { type: string; id: string }]
 }
 
 const { items, perPage } = defineProps<Props>()
@@ -289,8 +290,10 @@ const headers = [
   },
 ] as const
 
-const onClickSelect = (item: Item) => {
-  emit('click', item)
+const onClickSelect = (e: Event, row: { item: Item }) => {
+  const typeEn = row.item.type === '入金' ? 'credit' : 'debit'
+  const params = { type: typeEn, id: row.item.id }
+  emit('click', params)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {
@@ -312,8 +315,12 @@ const pageText = (page: number, itemsPerPage: number) => {
     fixed-header
     item-selectable
     hide-default-footer
+    no-data-text="データがありません"
     @click:row="onClickSelect"
   >
+    <template #loading>
+      <v-skeleton-loader type="table-row@10" />
+    </template>
     <template #top="{ page, itemsPerPage }">
       <v-data-table-footer
         :items-per-page-options="PER_PAGE_OPTIONS"

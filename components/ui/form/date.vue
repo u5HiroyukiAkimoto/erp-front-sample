@@ -1,15 +1,17 @@
 <script setup lang="ts">
 interface Props {
-  modelValue: string
   label: string
   tooltip?: string
   placeholder?: string
 }
 
-const props = defineProps<Props>()
-const { tooltip = '', placeholder = 'YYYY/MM/DD' } = props
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  placeholder: 'YYYY/MM/DD',
+})
+const { tooltip, placeholder } = props
 
-const emit = defineEmits(['update:modelValue'])
+const modelValue = defineModel<string | Date>()
 </script>
 
 <template>
@@ -26,14 +28,13 @@ const emit = defineEmits(['update:modelValue'])
     </v-tooltip>
 
     <v-date-input
-      :model-value="modelValue"
+      v-model="modelValue"
       bg-color="white"
       prepend-icon=""
       color="primaryDark"
       variant="outlined"
       density="compact"
       :placeholder="placeholder"
-      @update:model-value="emit('update:modelValue', $event)"
     />
   </label>
 </template>

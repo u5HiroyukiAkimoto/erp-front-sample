@@ -1,26 +1,9 @@
 <script setup lang="ts">
-// 検索フォームのためのデータ
-type searchConditions = {
-  tab: 'all' | 'credit' | 'debits'
-  branchName: string
-  department: string
-  projectName: string
-  siteId: string
-  orderId: string
-  orderName: string
-  workName: string
-  customerName: string
-  dueDate: string
-  categoryName: string
-  isSbRelated: string
-  debitsDate: string
-  amountMin: string
-  amountMax: string
-  invoiceType: string
-  remarks: string
-}
+import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
+import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
-const searchConditions = ref<searchConditions>({
+// FIXME: プロパティ名をAPIのパラメータベースに統一する
+const searchConditions = ref<SearchConditions>({
   tab: 'all',
   branchName: '',
   department: '',
@@ -40,60 +23,45 @@ const searchConditions = ref<searchConditions>({
   remarks: '',
 })
 
-// 検索実行関数
-const onSearch = () => {
-  const baseData = {
-    branchName: searchConditions.value.branchName,
-    department: searchConditions.value.department,
-    projectName: searchConditions.value.projectName,
-    siteId: searchConditions.value.siteId,
-    orderId: searchConditions.value.orderId,
-    workName: searchConditions.value.workName,
-    categoryName: searchConditions.value.categoryName,
-    dueDate: searchConditions.value.dueDate,
-    isSbRelated: searchConditions.value.isSbRelated,
-    amountRange: [
-      searchConditions.value.amountMin,
-      searchConditions.value.amountMax,
-    ],
-    remarks: searchConditions.value.remarks,
-  }
+const router = useRouter()
 
-  let tabSpecificData = {}
-
-  if (searchConditions.value.tab === 'credit') {
-    tabSpecificData = {
-      customerName: searchConditions.value.customerName,
-    }
-  } else if (searchConditions.value.tab === 'debits') {
-    tabSpecificData = {
-      orderName: searchConditions.value.orderName,
-      debitsDate: searchConditions.value.debitsDate,
-      invoiceType: searchConditions.value.invoiceType,
+onMounted(() => {
+  // 初期化時にURLのクエリパラメータから検索条件を設定
+  const query = router.currentRoute.value.query as Record<string, string>
+  for (const key in searchConditions.value) {
+    if (
+      Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
+      query[key] !== undefined
+    ) {
+      const value = query[key] || ''
+      const searchKey = key as keyof SearchConditions
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ;(searchConditions.value[searchKey] as any) = value
     }
   }
+})
+const transactionStore = useTransactionStore()
+const { fetchTransactionsFromSearch } = transactionStore
+const { buildQueryParams } = useTransactionSearchQuery()
+const { handleApiError } = useApiErrorHandling()
 
-  const searchData = {
-    ...baseData,
-    ...tabSpecificData,
+const fetching = defineModel<boolean>()
+
+const reFetchTransactionsList = async () => {
+  try {
+    fetching.value = true
+    await fetchTransactionsFromSearch(searchConditions.value)
+  } catch (error) {
+    handleApiError(error, '入出金データの再取得に失敗しました。')
+  } finally {
+    fetching.value = false
   }
+}
 
-  console.log('payload:', searchData)
-
-  // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.entries(searchData)
-    .filter((entry) => {
-      const val = entry[1]
-      return val !== '' && val !== null && val !== undefined
-    })
-    .reduce<Record<string, string>>((acc, [key, val]) => {
-      acc[key] = String(val)
-      return acc
-    }, {})
-
-  const queryParams = new URLSearchParams(filtered).toString()
-
-  console.log('検索条件用パラメーター:', queryParams)
+const onSearch = async () => {
+  const queryParams = buildQueryParams(searchConditions.value)
+  router.push(`/transactions?${queryParams}`)
+  await reFetchTransactionsList()
 }
 </script>
 

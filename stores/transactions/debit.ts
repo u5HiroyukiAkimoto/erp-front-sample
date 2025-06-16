@@ -1,5 +1,5 @@
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-import type { DebitApiResponse } from '@/components/containers/transactions/types/api'
+import type { DebitApiResponse } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionDebitFormData = {

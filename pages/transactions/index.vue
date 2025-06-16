@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { Tabs } from '@/components/containers/transactions/types/search'
+import type { LocationQuery } from 'vue-router'
+
 definePageMeta({
   pageIcon: 'mdi-currency-jpy',
   breadcrumbs: [
@@ -7,6 +10,29 @@ definePageMeta({
       to: '/transactions',
     },
   ],
+})
+
+const transactionStore = useTransactionStore()
+const { fetchTransactions } = transactionStore
+const { handleApiError } = useApiErrorHandling()
+
+const route = useRoute()
+const fetching = ref(false)
+const fetchTransactionsList = async () => {
+  const query = route.query as LocationQuery
+  try {
+    fetching.value = true
+    const tab = (query.tab as Tabs) || 'all'
+    await fetchTransactions(query, tab)
+  } catch (error) {
+    handleApiError(error, '入出金データの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+onMounted(async () => {
+  await fetchTransactionsList()
 })
 </script>
 
@@ -20,10 +46,10 @@ definePageMeta({
   <UiTransactionsCreateButtons />
 
   <div class="mb-4">
-    <ContainersTransactionsSearch />
+    <ContainersTransactionsSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersTransactionsTable />
+    <ContainersTransactionsTable :loading="fetching" />
   </div>
   <div class="flex justify-end">
     <v-btn color="primaryDark" text="CSVダウンロード">

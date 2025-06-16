@@ -1,6 +1,6 @@
+<!-- eslint-disable @typescript-eslint/no-unused-vars -->
 <script setup lang="ts">
 interface Props {
-  modelValue: string | number
   label: string
   tooltip?: string
   prefix?: string
@@ -9,17 +9,16 @@ interface Props {
   appendText?: string
 }
 
-const props = defineProps<Props>()
-const {
-  tooltip = '',
-  label,
-  prefix = '',
-  type = 'text',
-  placeholder = '',
-  appendText = '',
-} = props
+// eslint-disable-next-line no-unused-vars
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  prefix: '',
+  type: 'text',
+  placeholder: '',
+  appendText: '',
+})
 
-const emit = defineEmits(['update:modelValue'])
+const modelValue = defineModel<string | number>()
 </script>
 
 <template>
@@ -36,7 +35,7 @@ const emit = defineEmits(['update:modelValue'])
     </v-tooltip>
 
     <v-text-field
-      :model-value="modelValue"
+      v-model="modelValue"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
@@ -44,11 +43,7 @@ const emit = defineEmits(['update:modelValue'])
       :prefix="prefix"
       :type="type"
       :placeholder="placeholder"
-      @update:model-value="emit('update:modelValue', $event)"
-    >
-      <template v-if="appendText" #append>
-        <span>{{ appendText }}</span>
-      </template>
-    </v-text-field>
+      :append-text="appendText"
+    />
   </label>
 </template>

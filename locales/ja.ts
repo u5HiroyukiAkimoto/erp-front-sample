@@ -16,6 +16,7 @@ const ja = {
     cancel: 'キャンセル',
     ok: '確定',
   },
+  noDataText: 'データがありません。',
   open: '開く',
   close: '閉じる',
   dataFooter: {
@@ -30,6 +31,13 @@ const ja = {
     next: '次',
     prev: '前',
   },
+  dataTable: {
+    loadingText: 'データを読み込んでいます...',
+  },
+  dataIterator: {
+    noDataText: 'データがありません。',
+    loadingText: 'データを読み込んでいます...',
+  },
   pagination: {
     ariaLabel: {
       root: 'ページネーションナビゲーション',
@@ -39,6 +47,7 @@ const ja = {
       last: '最後のページ',
     },
   },
+  loading: '読み込み中...',
 }
 
 export default ja
