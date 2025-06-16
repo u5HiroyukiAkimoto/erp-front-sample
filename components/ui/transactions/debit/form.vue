@@ -258,7 +258,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="border-b lg:border-l"
       />
 
       <UiFormRowRadio
@@ -282,7 +282,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-l"
       />
 
       <UiFormRowNumberField
@@ -294,7 +294,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         tooltip="比率を入力"
         :precision="2"
         placeholder="例: 30"
-        class="border-b lg:border-l"
+        class="border-b lg:border-r lg:border-l"
         append-text="%"
       />
 
