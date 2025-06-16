@@ -2,6 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
+  id: string
   type: string
   department: string
   project: string
@@ -45,7 +46,7 @@ type Props = {
 }
 
 type Emit = {
-  click: [item: Item]
+  click: [params: { type: string; id: string }]
 }
 
 const { items, perPage } = defineProps<Props>()
@@ -289,8 +290,10 @@ const headers = [
   },
 ] as const
 
-const onClickSelect = (item: Item) => {
-  emit('click', item)
+const onClickSelect = (e: Event, row: { item: Item }) => {
+  const typeEn = row.item.type === '入金' ? 'credit' : 'debit'
+  const params = { type: typeEn, id: row.item.id }
+  emit('click', params)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {
