@@ -18,7 +18,6 @@ const BASE_REQUIRED_FIELDS = [
   'invoiceNumber',
   'invoiceDate',
   'recordingDate',
-  'expectedCreditDate',
   'invoiceType',
   'categoryId',
   'paymentMethod',
@@ -61,8 +60,8 @@ const FIELD_LABELS: Record<string, string> = {
   paymentRatio: '支払比率',
   inspectionDate: '検収日',
   siteData: 'サイト日',
-  occurrenceDate: '発生日', // 追加
-  paymentDueDate: '支払期日', // 追加
+  occurrenceDate: '発生日',
+  paymentDueDate: '支払期日',
 }
 
 export const useValidateCreditForm = () => {
