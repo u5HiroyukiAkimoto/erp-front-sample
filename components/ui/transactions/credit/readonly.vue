@@ -1,5 +1,13 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
+import {
+  SITE_OPTIONS,
+  SUBJECT_OPTIONS,
+  TAX_RATE_OPTIONS,
+  INVOICE_TYPE_OPTIONS,
+  PAYMENT_METHOD_OPTIONS,
+} from '~/constants/transactions/form'
 
 const formData = defineModel<TransactionCreditFormData>({
   default: {
@@ -31,6 +39,53 @@ const emit = defineEmits(['delete', 'toEditPage'])
 
 const onClickToEditPage = () => {
   emit('toEditPage')
+}
+
+const subjectLabel = computed(() => {
+  const selectedSubject = SUBJECT_OPTIONS.find(
+    (option) => option.value === formData.value.categoryId
+  )
+  return selectedSubject ? selectedSubject.label : ''
+})
+
+const taxRateLabel = computed(() => {
+  const selectedTaxRate = TAX_RATE_OPTIONS.find(
+    (option) => option.value === formData.value.taxRate
+  )
+  return selectedTaxRate ? selectedTaxRate.label : ''
+})
+
+const paymentMethodLabels = computed(() => {
+  if (!formData.value.paymentMethod) return ''
+  return formData.value.paymentMethod
+    .map((value) => {
+      const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
+        (option) => option.value === value
+      )
+      return selectedMethod ? selectedMethod.label : ''
+    })
+    .filter((label) => label)
+    .join(', ')
+})
+
+const siteLabel = computed(() => {
+  const selectedSite = SITE_OPTIONS.find(
+    (option) => option.value === formData.value.siteData
+  )
+  return selectedSite ? selectedSite.label : ''
+})
+
+const invoiceTypeLabel = computed(() => {
+  const selectedInvoiceType = INVOICE_TYPE_OPTIONS.find(
+    (option) => option.value === formData.value.invoiceType
+  )
+  return selectedInvoiceType ? selectedInvoiceType.label : ''
+})
+
+const formatRecordingDate = (date: string | null) => {
+  console.log('formatRecordingDate called with:', date);
+  
+  return date ? dayjs(date).format('YYYY-MM-DD') : ''
 }
 </script>
 
@@ -72,7 +127,7 @@ const onClickToEditPage = () => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.taxRate"
+      :model-value="taxRateLabel"
       label="税率"
       tooltip="税率を選択"
       class="border-b lg:border-r"
@@ -107,25 +162,25 @@ const onClickToEditPage = () => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.recordingDate"
+      v-model="formatRecordingDate"
       label="計上日"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.invoiceType"
+      :model-value="invoiceTypeLabel"
       label="請求の種別"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      v-model="formData.categoryId"
+      :model-value="subjectLabel"
       label="科目名"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.paymentMethod"
+      :model-value="paymentMethodLabels"
       label="入金方法"
       class="border-b lg:border-r"
     />
@@ -143,7 +198,7 @@ const onClickToEditPage = () => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.siteData"
+      v-model="siteLabel"
       label="サイト"
       class="border-b lg:border-r lg:border-l"
     />
