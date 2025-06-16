@@ -24,6 +24,7 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
+  const CASH_NUM = 1 // 現金の選択数
   const DENSAI_NUM = 2 // でんさいの選択数
   const HAND_NOTE_NUM = 3 // 手形の選択数
   watch(
@@ -31,12 +32,27 @@ export const useDebitStore = defineStore('debit', () => {
     (newVal) => {
       // FIXME: paymentMethodが変更されたときの処理
       if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
-      if (!newVal.includes(HAND_NOTE_NUM) && !newVal.includes(DENSAI_NUM)) {
-        formData.value.siteData = 0
-        formData.value.paymentRatio = 0
-      }
-      if (!newVal.includes(HAND_NOTE_NUM)) {
+
+      const newIncludesCash = newVal.includes(CASH_NUM)
+      const newIncludesDENSAI = newVal.includes(DENSAI_NUM)
+      const newIncludesHandNote = newVal.includes(HAND_NOTE_NUM)
+
+      // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
+      // それ以外（手形のみ、でんさいのみ）はクリア
+      if (
+        !(newIncludesCash && newVal.length > 0) &&
+        (newIncludesDENSAI || newIncludesHandNote) &&
+        newVal.length <= 1
+      ) {
         formData.value.expectedDebitDate = ''
+      }
+
+      // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
+      if (!newIncludesHandNote && !newIncludesDENSAI) {
+        formData.value.occurrenceDate = ''
+        formData.value.siteData = 0
+        formData.value.paymentDueDate = ''
+        formData.value.paymentRatio = 0
       }
     },
     { deep: true }
