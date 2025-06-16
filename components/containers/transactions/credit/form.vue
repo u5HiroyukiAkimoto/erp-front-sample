@@ -18,7 +18,7 @@ const emit = defineEmits<Emit>()
 
 const creditStore = useCreditStore()
 const { formData } = storeToRefs(creditStore)
-const { updateConstructionName, resetForm } = creditStore
+const { updateConstructionName } = creditStore
 
 const orderStore = useOrderStore()
 const { orders } = storeToRefs(orderStore)
@@ -60,14 +60,12 @@ const onSubmit = async () => {
 
 const route = useRoute()
 const onClickToEditPage = () => {
-  resetForm()
   navigateTo(`/transactions/credit/${route.params.id}/edit`)
 }
 const onClickDelete = () => {
   emit('delete')
 }
 const onCancel = () => {
-  resetForm()
   navigateTo(`/transactions/credit/${route.params.id}`)
 }
 </script>

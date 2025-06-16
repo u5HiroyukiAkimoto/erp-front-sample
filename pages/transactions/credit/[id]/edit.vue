@@ -24,7 +24,6 @@ const route = useRoute()
 const { id } = route.params
 
 onMounted(async () => {
-  resetForm()
   await fetchData()
   await fetchOrderList()
 })
