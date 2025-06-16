@@ -179,13 +179,22 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowTextField
+        v-model="formData.branchCode"
+        :required="false"
+        label="枝番号"
+        tooltip="枝番号を入力"
+        placeholder="例: 001-支店"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowTextField
         v-model="formData.amountPreTax"
         :required="true"
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowRadio
@@ -194,7 +203,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="税率"
         tooltip="税率を選択"
         :options="TAX_RATE_OPTIONS"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
@@ -204,7 +213,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowTextField
@@ -213,7 +222,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
@@ -222,7 +231,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="請求書番号"
         tooltip="請求書番号を入力"
         placeholder="例: INV-2023-001"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowDate
@@ -231,7 +240,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="請求日"
         tooltip="請求日を入力"
         placeholder="例: 2023/10/01"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowDate
@@ -240,7 +249,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="計上日"
         tooltip="計上日を入力"
         placeholder="例: 2023/10/31"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowRadio
@@ -289,7 +298,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowRadio
@@ -302,7 +311,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         tooltip="サイトを30, 60, 90, 120日から選択または入力"
         placeholder="例: 30"
         append-text="日"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowDate
@@ -313,7 +322,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
@@ -335,7 +344,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="検収日"
         tooltip="検収日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="lg:border-r lg:border-l"
       />
 
       <UiFormRowTextarea
@@ -344,7 +353,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
         tooltip="備考を入力"
-        class="lg:col-span-2 border-b lg:border-r lg:border-l"
+        class="lg:col-span-2 border-t border-b lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

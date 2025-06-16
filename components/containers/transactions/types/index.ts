@@ -8,6 +8,7 @@ export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   orderId: number // 注文ID
+  branchCode: string // 枝番
   // 顧客情報
   customerName: string // 顧客名
   constructionName: string // 工事名
