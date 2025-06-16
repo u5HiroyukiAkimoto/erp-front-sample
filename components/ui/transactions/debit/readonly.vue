@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import {
   SITE_OPTIONS,
@@ -65,6 +66,24 @@ const siteLabel = computed(() => {
   )
   return selectedSite ? selectedSite.label : ''
 })
+
+const formatExpectedDebitDate = computed(() => {
+  return formData.value.expectedDebitDate
+    ? dayjs(formData.value.expectedDebitDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatOccurrenceDate = computed(() => {
+  return formData.value.occurrenceDate
+    ? dayjs(formData.value.occurrenceDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatPaymentDueDate = computed(() => {
+  return formData.value.paymentDueDate
+    ? dayjs(formData.value.paymentDueDate).format('YYYY/MM/DD')
+    : ''
+})
 </script>
 
 <template>
@@ -126,13 +145,13 @@ const siteLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.expectedDebitDate"
+      :model-value="formatExpectedDebitDate"
       label="支払予定日"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      v-model="formData.occurrenceDate"
+      :model-value="formatOccurrenceDate"
       label="発生日"
       class="border-b lg:border-r lg:border-l"
     />
@@ -145,7 +164,7 @@ const siteLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.paymentDueDate"
+      :model-value="formatPaymentDueDate"
       label="支払期日"
       class="border-b lg:border-r lg:border-l"
     />
