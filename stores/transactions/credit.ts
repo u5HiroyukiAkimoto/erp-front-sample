@@ -61,9 +61,9 @@ export const useCreditStore = defineStore('credit', () => {
 
       // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
       if (!newIncludesNotePayment && !newIncludesERMC) {
-        formData.value.billIssueDate = ''
+        formData.value.billIssueDate = '-'
         formData.value.siteData = 0
-        formData.value.billDueDate = ''
+        formData.value.billDueDate = '-'
         formData.value.billRatio = 0
       }
     },

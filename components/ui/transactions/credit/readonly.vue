@@ -15,9 +15,9 @@ const formData = defineModel<TransactionCreditFormData>({
     orderId: '',
     customerName: '',
     constructionName: '',
-    amountExTax: null,
+    amountPreTax: null,
     taxRate: null,
-    amountIncTax: null,
+    amountWithTax: null,
     qualifiedBusinessNumber: '',
     invoiceNumber: '',
     invoiceDate: null,
@@ -48,11 +48,13 @@ const subjectLabel = computed(() => {
   return selectedSubject ? selectedSubject.label : ''
 })
 
+// FIXME: taxRateLabelの計算を修正
 const taxRateLabel = computed(() => {
-  const selectedTaxRate = TAX_RATE_OPTIONS.find(
-    (option) => option.value === formData.value.taxRate
-  )
-  return selectedTaxRate ? selectedTaxRate.label : ''
+  // const selectedTaxRate = TAX_RATE_OPTIONS.find(
+  //   (option) => option.value === formData.value.taxRate
+  // )
+  // return selectedTaxRate ? selectedTaxRate.label : ''
+  return formData.value.taxRate
 })
 
 const paymentMethodLabels = computed(() => {
@@ -132,7 +134,7 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountExTax"
+      v-model="formData.amountPreTax"
       label="請求金額（税別）"
       tooltip="請求金額（税別）を入力"
       class="border-b lg:border-r lg:border-l"
@@ -146,7 +148,7 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountIncTax"
+      v-model="formData.amountWithTax"
       label="請求金額（税込）"
       tooltip="請求金額（税込）を入力"
       class="border-b lg:border-r lg:border-l"
@@ -180,7 +182,7 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      :model-value="invoiceTypeLabel"
+      :model-value="formData.invoiceType"
       label="請求の種別"
       class="border-b lg:border-r"
     />
