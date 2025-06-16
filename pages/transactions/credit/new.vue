@@ -19,11 +19,28 @@ const { showSuccess } = snackbarStore
 const creditStore = useCreditStore()
 const { resetForm, postCreditData } = creditStore
 
+const orderStore = useOrderStore()
+const { fetchOrders } = orderStore
+
 const { handleApiError } = useApiErrorHandling()
 
-onMounted(() => {
+onMounted(async () => {
   resetForm()
+  await fetchOrderList()
 })
+
+const fetching = ref(false)
+const fetchOrderList = async () => {
+  fetching.value = true
+  const departmentId = 1 // 仮の部署ID、必要に応じて変更
+  try {
+    await fetchOrders(departmentId)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
 
 const isSubmitting = ref(false)
 const onSubmit = async () => {
