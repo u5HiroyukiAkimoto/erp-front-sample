@@ -1,3 +1,8 @@
+import {
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
+} from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type { DebitApiResponse } from '@/stores/transactions/types/api'
 
@@ -24,31 +29,27 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
-  const CASH_NUM = 1 // 現金の選択数
-  const DENSAI_NUM = 2 // でんさいの選択数
-  const HAND_NOTE_NUM = 3 // 手形の選択数
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
-      // FIXME: paymentMethodが変更されたときの処理
-      if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
+      if (newVal === undefined) return
 
       const newIncludesCash = newVal.includes(CASH_NUM)
-      const newIncludesDENSAI = newVal.includes(DENSAI_NUM)
-      const newIncludesHandNote = newVal.includes(HAND_NOTE_NUM)
+      const newIncludesERMC = newVal.includes(ERMC_NUM)
+      const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
 
       // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
       // それ以外（手形のみ、でんさいのみ）はクリア
       if (
         !(newIncludesCash && newVal.length > 0) &&
-        (newIncludesDENSAI || newIncludesHandNote) &&
+        (newIncludesERMC || newIncludesNotePayment) &&
         newVal.length <= 1
       ) {
         formData.value.expectedDebitDate = ''
       }
 
       // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-      if (!newIncludesHandNote && !newIncludesDENSAI) {
+      if (!newIncludesNotePayment && !newIncludesERMC) {
         formData.value.occurrenceDate = ''
         formData.value.siteData = 0
         formData.value.paymentDueDate = ''

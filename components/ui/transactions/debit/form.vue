@@ -4,20 +4,11 @@ import {
   SUBJECT_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
-  CASH_NUM, // 追加
-  ERMC_NUM, // 追加
-  NOTE_PAYMENT_NUM, // 追加
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-
-type Props = {
-  isEditable?: boolean
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
-const { isEditable } = props
 
 const formData = defineModel<TransactionDebitFormData>({
   default: {
@@ -40,10 +31,6 @@ const formData = defineModel<TransactionDebitFormData>({
 })
 
 const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
-
-const onClickToEditPage = () => {
-  emit('toEditPage')
-}
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-debit-new')
@@ -85,26 +72,19 @@ const paymentMethods = computed(() =>
 )
 
 // でんさいが選択されているか
-// const DENSAI_NUM = 2 // ERMC_NUM を使用するため削除
 const isErmcSelected = computed(() =>
-  // isDenSaisSelected を isErmcSelected に変更
   formData.value.paymentMethod.includes(ERMC_NUM)
 )
 // 手形が選択されているか
-// const HAND_NOTE_NUM = 3 // NOTE_PAYMENT_NUM を使用するため削除
 const isNotePaymentSelected = computed(() =>
-  // isHandNoteSelected を isNotePaymentSelected に変更
   formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
 )
-
 // 現金が選択されているか
 const isCashSelected = computed(() =>
   formData.value.paymentMethod.includes(CASH_NUM)
 )
-
 // 支払方法の数をカウント
 const paymentMethodCount = computed(() => formData.value.paymentMethod.length)
-
 // 現金のみ選択されているか
 const isCashOnly = computed(
   () => isCashSelected.value && paymentMethodCount.value === 1
@@ -149,8 +129,7 @@ const areDetailedPaymentFieldsApplicable = computed(
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowTextField
         v-model="formData.orderNumber"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="注文書番号"
         tooltip="受注書番号を入力"
         placeholder="例: 123456"
@@ -159,8 +138,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowAutocomplete
         v-model="formData.orderId"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="オーダーID"
         tooltip="オーダーIDを選択または入力"
         placeholder="例: order123"
@@ -179,8 +157,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowAutocomplete
         v-model="formData.payeeName"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="支払先"
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
@@ -190,8 +167,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowRadio
         v-model="formData.categoryId"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="科目名"
         tooltip="科目名を選択"
         :options="SUBJECT_OPTIONS"
@@ -200,8 +176,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowTextField
         v-model="formData.amountExTax"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="支払金額（税別）"
         tooltip="支払金額（税別）を入力"
         placeholder="例: 1000000"
@@ -211,8 +186,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowRadio
         v-model="formData.taxRate"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="税率"
         tooltip="税率を選択"
         :options="TAX_RATE_OPTIONS"
@@ -221,8 +195,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowTextField
         v-model="formData.amountIncTax"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="支払金額（税込）"
         tooltip="支払金額（税込）を入力"
         placeholder="例: 1000000"
@@ -232,8 +205,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowCheckbox
         v-model="formData.paymentMethod"
-        :required="isEditable"
-        :is-editable="isEditable"
+        :required="true"
         :options="paymentMethods"
         label="支払方法"
         class="border-b lg:border-l"
@@ -241,9 +213,8 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowDate
         v-model="formData.expectedDebitDate"
-        :required="isEditable && isExpectedDebitDateApplicable"
+        :required="isExpectedDebitDateApplicable"
         :disabled="!isExpectedDebitDateApplicable"
-        :is-editable="isEditable"
         label="支払予定日"
         tooltip="支払予定日を入力"
         placeholder="例: 2023/11/30"
@@ -252,9 +223,8 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowDate
         v-model="formData.occurrenceDate"
-        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
-        :is-editable="isEditable"
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
@@ -263,7 +233,7 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowRadio
         v-model="formData.siteData"
-        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :required="areDetailedPaymentFieldsApplicable"
         :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         :options="SITE_OPTIONS"
@@ -276,9 +246,8 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowDate
         v-model="formData.paymentDueDate"
-        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
-        :is-editable="isEditable"
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
@@ -287,9 +256,8 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowNumberField
         v-model="formData.paymentRatio"
-        :required="isEditable && areDetailedPaymentFieldsApplicable"
+        :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
-        :is-editable="isEditable"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
@@ -300,7 +268,6 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowTextarea
         v-model="formData.remarks"
-        :is-editable
         :rows="4"
         :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
@@ -308,24 +275,11 @@ const areDetailedPaymentFieldsApplicable = computed(
         class="lg:col-span-2 border-b lg:border-r lg:border-l"
       />
 
-      <div
-        class="lg:col-span-2 flex gap-10 my-10"
-        :class="isEditable ? 'justify-center' : 'justify-between'"
-      >
-        <template v-if="isEditable">
-          <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
-          <v-btn color="primaryDark" type="submit">{{
-            isNewPage ? '登録' : '更新'
-          }}</v-btn>
-        </template>
-        <template v-else>
-          <v-btn color="error" @click="emit('delete')">
-            <span class="text-white font-bold px-4">削除</span>
-          </v-btn>
-          <v-btn color="primaryDark" @click="onClickToEditPage">
-            <span class="font-bold px-4">編集</span>
-          </v-btn>
-        </template>
+      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+        <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
+        <v-btn color="primaryDark" type="submit">{{
+          isNewPage ? '登録' : '更新'
+        }}</v-btn>
       </div>
     </div>
   </form>

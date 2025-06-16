@@ -1,3 +1,8 @@
+import {
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
+} from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 import type { CreditApiResponse } from '@/stores/transactions/types/api'
 
@@ -31,10 +36,6 @@ export const useCreditStore = defineStore('credit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionCreditFormData>({ ...initialFormData })
 
-  const CASH_NUM = 1
-  const ERMC_NUM = 2
-  const NOTE_PAYMENT_NUM = 3
-
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
@@ -42,20 +43,20 @@ export const useCreditStore = defineStore('credit', () => {
 
       const newIncludesCash = newVal.includes(CASH_NUM)
       const newIncludesERMC = newVal.includes(ERMC_NUM)
-      const newIncludesHandNote = newVal.includes(NOTE_PAYMENT_NUM)
+      const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
 
       // 現金のみ、または現金と何か、の場合、入金予定日をクリアしない
       // それ以外（手形のみ、でんさいのみ）はクリア
       if (
         !(newIncludesCash && newVal.length > 0) &&
-        (newIncludesERMC || newIncludesHandNote) &&
+        (newIncludesERMC || newIncludesNotePayment) &&
         newVal.length <= 1
       ) {
         formData.value.expectedCreditDate = ''
       }
 
       // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-      if (!newIncludesHandNote && !newIncludesERMC) {
+      if (!newIncludesNotePayment && !newIncludesERMC) {
         formData.value.occurrenceDate = ''
         formData.value.siteData = 0
         formData.value.paymentDueDate = ''
