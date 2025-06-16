@@ -29,12 +29,12 @@ const { required, maxlength } = toRefs(props)
 const modelValue = defineModel<string | number>()
 
 const rules = [
-  (value: string | undefined) => {
-    const val = value || ''
+  (value: string | number | undefined) => {
+    const val = value === undefined || value === null ? '' : String(value)
     return required.value ? val.length > 0 || '必須項目です' : true
   },
-  (value: string | undefined) => {
-    const val = value || ''
+  (value: string | number | undefined) => {
+    const val = value === undefined || value === null ? '' : String(value)
     return (
       val.length <= maxlength.value || `最大文字数は${maxlength.value}文字です`
     )
