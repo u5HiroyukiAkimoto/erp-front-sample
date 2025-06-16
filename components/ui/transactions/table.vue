@@ -2,7 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
-  id: string
+  id: number
   type: string
   department: string
   project: string

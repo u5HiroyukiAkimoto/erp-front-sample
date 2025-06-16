@@ -103,19 +103,20 @@ export const useTransactionStore = defineStore('transaction', () => {
 
     const combined = [
       ...credits.value.map((c) => ({
-        id: `${c.id}`,
+        id: Number(c.id),
         type: '入金' as const,
         department: c.department_name,
         project: c.project_name,
         siteId: String(c.site_id),
-        orderId: c.order_number,
+        orderId: String(c.order_id),
         constructionName: c.order_name,
         creditSupplierName: c.supplier_name,
         creditOrderNumber: c.order_number,
         creditInvoiceAmountPreTax: String(c.amount_pre_tax),
         creditInvoiceAmountWithTax: String(c.amount_with_tax),
         creditTaxCategory: c.tax_category,
-        creditTaxRate: c.tax_category === '課税' ? `${c.tax_rate}%` : '非課税',
+        creditTaxRate:
+          c.tax_category === 'TAXABLE_11' ? `${c.tax_rate}%` : '非課税',
         creditInvoiceNumber: c.invoice_number || '-',
         creditInvoiceDate: formatDate(c.invoice_date),
         creditAcceptanceDate: formatDate(c.acceptance_date),
@@ -123,11 +124,8 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditExpectedPaymentDate: formatDate(c.expected_credit_date),
         creditCategoryName: c.category_name,
         creditIsSbRelated: c.is_sb_related ? 'SB関連工事' : '-',
-        creditElectronicBill:
-          c.electronic_bill_ratio !== undefined
-            ? `${c.electronic_bill_ratio * 100}%`
-            : '-',
-        creditNote: c.remarks,
+        creditElectronicBill: String(c.credit_method),
+        creditNote: c.remarks ?? '-',
         creditUpdatedAt: formatDate(c.updated_at),
         paymentSupplierName: '-',
         paymentQualifiedBusinessNumber: '-',
@@ -144,12 +142,12 @@ export const useTransactionStore = defineStore('transaction', () => {
         createdAt: c.created_at, // ソート用のキー
       })),
       ...debits.value.map((d) => ({
-        id: `${d.id}`,
+        id: d.id,
         type: '出金' as const,
         department: d.department_name,
         project: d.project_name,
         siteId: String(d.site_id),
-        orderId: d.order_number,
+        orderId: String(d.order_id),
         constructionName: d.order_name,
         creditSupplierName: '-',
         creditOrderNumber: '-',
@@ -180,7 +178,7 @@ export const useTransactionStore = defineStore('transaction', () => {
           d.electronic_bill_ratio !== undefined
             ? `${d.electronic_bill_ratio * 100}%`
             : '-',
-        paymentNote: d.remarks,
+        paymentNote: d.remarks ?? '-',
         paymentUpdatedAt: formatDate(d.updated_at),
         createdAt: d.created_at, // ソート用のキー
       })),
