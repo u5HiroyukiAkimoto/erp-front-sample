@@ -103,6 +103,7 @@ export const useTransactionStore = defineStore('transaction', () => {
 
     const combined = [
       ...credits.value.map((c) => ({
+        id: `${c.id}`,
         type: '入金' as const,
         department: c.department_name,
         project: c.project_name,
@@ -143,6 +144,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         createdAt: c.created_at, // ソート用のキー
       })),
       ...debits.value.map((d) => ({
+        id: `${d.id}`,
         type: '出金' as const,
         department: d.department_name,
         project: d.project_name,

@@ -15,8 +15,12 @@ const { processedTransactions } = storeToRefs(transactionStore)
 
 const perPage = 5
 
-const onClickRow = (item: UiTransactionsTableItem) => {
-  console.log(item)
+const router = useRouter()
+const onClickRow = (item: {
+  type: UiTransactionsTableItem['type']
+  id: UiTransactionsTableItem['id']
+}) => {
+  router.push(`/transactions/${item.type}/${item.id}`)
 }
 </script>
 

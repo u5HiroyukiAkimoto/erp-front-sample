@@ -9,4 +9,14 @@ definePageMeta({
   ],
 })
 </script>
-<template>contents</template>
+<template>
+  <!-- オーダーID情報の登録ボタン -->
+  <UiOrdersCreateButtons />
+
+  <div class="mb-4">
+    <ContainersOrdersSearch />
+  </div>
+  <div class="mb-4">
+    <ContainersOrdersTable />
+  </div>
+</template>
