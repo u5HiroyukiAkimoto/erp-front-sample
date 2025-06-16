@@ -17,7 +17,7 @@ export type ApiSuccessResponse<T> = T & {
 export type ApiResponse<T> = ApiErrorResponse | ApiSuccessResponse<T>
   
 export type OrderApiResponse = {
-  id: string // オーダーID
+  id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
   site_code: string // サイトコード

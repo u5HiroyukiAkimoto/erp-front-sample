@@ -4,8 +4,7 @@ import type { TransactionCreditFormData } from '@/components/containers/transact
 import {
   SITE_OPTIONS,
   SUBJECT_OPTIONS,
-  TAX_RATE_OPTIONS,
-  INVOICE_TYPE_OPTIONS,
+  // TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
 
@@ -75,13 +74,6 @@ const siteLabel = computed(() => {
     (option) => option.value === formData.value.siteData
   )
   return selectedSite ? selectedSite.label : ''
-})
-
-const invoiceTypeLabel = computed(() => {
-  const selectedInvoiceType = INVOICE_TYPE_OPTIONS.find(
-    (option) => option.value === formData.value.invoiceType
-  )
-  return selectedInvoiceType ? selectedInvoiceType.label : ''
 })
 
 const formatInvoiceDate = computed(() => {

@@ -29,7 +29,7 @@ export type TransactionCreditFormData = {
   billIssueDate: string // 発生日
   siteData: number | null // サイト
   billDueDate: string // 支払期日
-  billRatio: number // 比率
+  billRatio: number | string // 比率
   acceptanceDate: string // 検収日
   // その他
   remarks: string

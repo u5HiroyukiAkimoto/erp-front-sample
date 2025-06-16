@@ -12,7 +12,7 @@ import {
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 type Order = {
-  value: string
+  value: number
   title: string
 }
 type Props = {
@@ -26,7 +26,7 @@ const props = withDefaults(defineProps<Props>(), {
 const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
-    orderId: '',
+    orderId: 0,
     customerName: '',
     constructionName: '',
     amountExTax: null,
@@ -316,7 +316,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         class="border-b lg:border-r"
       />
 
-      <UiFormRowNumberField
+      <UiFormRowTextField
         v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
         :is-editable="areDetailedPaymentFieldsApplicable"

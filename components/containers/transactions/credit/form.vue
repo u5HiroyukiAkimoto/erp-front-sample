@@ -24,22 +24,20 @@ const orderStore = useOrderStore()
 const { orders } = storeToRefs(orderStore)
 
 type Order = {
-  value: string
+  value: number
   title: string
 }
 const ordersList = computed<Order[]>(() => {
   return orders.value.map((order) => ({
-    value: `${order.id}`,
-    title: order.projectName,
+    value: order.id,
+    title: `${order.id}: (${order.projectName})`,
   }))
 })
 
 watch(
   () => formData.value.orderId,
   (newOrderId) => {
-    const selectedOrder = orders.value.find(
-      (order) => Number(order.id) === newOrderId
-    )
+    const selectedOrder = orders.value.find((order) => order.id === newOrderId)
 
     if (!selectedOrder) return
     updateConstructionName(selectedOrder.projectName)
