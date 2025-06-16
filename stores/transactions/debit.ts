@@ -4,7 +4,10 @@ import {
   NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-import type { DebitApiResponse } from '@/stores/transactions/types/api'
+import type {
+  DebitApiResponse,
+  // PaymentCategory,
+} from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionDebitFormData = {
@@ -69,6 +72,39 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = { ...data }
   }
 
+  // debit_category を number の配列に変換する
+  const convertDebitCategoryToNumbers = (debitCategory: string): number[] => {
+    const paymentMethod: number[] = []
+    if (debitCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
+    if (debitCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
+    if (debitCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+    return paymentMethod
+  }
+
+  // // debit_category を文字列に変換する
+  // const convertDebitCategoryToString = (paymentMethod: number[]): PaymentCategory | '' => {
+  //   const hasCash = paymentMethod.includes(CASH_NUM)
+  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
+  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+
+  //   if (hasCash && hasNotePayment && !hasERMC) {
+  //     return 'CASH_AND_BILL'
+  //   }
+  //   if (hasCash && hasERMC && !hasNotePayment) {
+  //     return 'CASH_AND_ELECTRONIC_BILL'
+  //   }
+  //   if (hasCash && !hasERMC && !hasNotePayment) {
+  //     return 'CASH'
+  //   }
+  //   if (!hasCash && hasERMC && !hasNotePayment) {
+  //     return 'ELECTRONIC_BILL'
+  //   }
+  //   if (!hasCash && !hasERMC && hasNotePayment) {
+  //     return 'BILL'
+  //   }
+  //   return ''
+  // }
+
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
     try {
@@ -76,6 +112,11 @@ export const useDebitStore = defineStore('debit', () => {
         method: 'GET',
         baseURL: runtimeConfig.public.config.baseURL,
       })
+
+      // apiData.debit_categoryをnumberの配列に変換する
+      const paymentMethod = convertDebitCategoryToNumbers(
+        apiData.debit_category
+      )
 
       formData.value = {
         orderNumber: apiData.order_number || '',
@@ -88,7 +129,7 @@ export const useDebitStore = defineStore('debit', () => {
         taxRate:
           apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税',
         expectedDebitDate: apiData.expected_debit_date || '',
-        paymentMethod: [apiData.debit_category], // FIXME: APIレスポンス配列か確認
+        paymentMethod,
         occurrenceDate: '', // FIXME: API修正待ち
         paymentDueDate: '', // FIXME: API修正待ち
         paymentRatio: apiData.electronic_bill_ratio || 0,

@@ -4,7 +4,10 @@ import {
   NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
-import type { CreditApiResponse } from '@/stores/transactions/types/api'
+import type {
+  CreditApiResponse,
+  // PaymentCategory,
+} from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionCreditFormData = {
@@ -76,6 +79,41 @@ export const useCreditStore = defineStore('credit', () => {
     formData.value = { ...data }
   }
 
+  // credit_category を number の配列に変換する
+  const convertCreditCategoryToNumbers = (creditCategory: string): number[] => {
+    const paymentMethod: number[] = []
+    if (creditCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
+    if (creditCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
+    if (creditCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+    return paymentMethod
+  }
+
+  // // credit_category を文字列に変換する
+  // const convertCreditCategoryToString = (
+  //   paymentMethod: number[]
+  // ): PaymentCategory | '' => {
+  //   const hasCash = paymentMethod.includes(CASH_NUM)
+  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
+  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+
+  //   if (hasCash && hasNotePayment && !hasERMC) {
+  //     return 'CASH_AND_BILL'
+  //   }
+  //   if (hasCash && hasERMC && !hasNotePayment) {
+  //     return 'CASH_AND_ELECTRONIC_BILL'
+  //   }
+  //   if (hasCash && !hasERMC && !hasNotePayment) {
+  //     return 'CASH'
+  //   }
+  //   if (!hasCash && hasERMC && !hasNotePayment) {
+  //     return 'ELECTRONIC_BILL'
+  //   }
+  //   if (!hasCash && !hasERMC && hasNotePayment) {
+  //     return 'BILL'
+  //   }
+  //   return ''
+  // }
+
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
     try {
@@ -83,6 +121,12 @@ export const useCreditStore = defineStore('credit', () => {
         method: 'GET',
         baseURL: runtimeConfig.public.config.baseURL,
       })
+
+      // apiData.debit_categoryをnumberの配列に変換する
+      const paymentMethod = convertCreditCategoryToNumbers(
+        apiData.credit_category
+      )
+
       formData.value = {
         orderNumber: apiData.order_number || '',
         orderId: '', // FIXME: debit.tsでは order_id を使っているが、credit のレスポンスには存在しないため空文字列に設定
@@ -98,7 +142,7 @@ export const useCreditStore = defineStore('credit', () => {
         recordingDate: apiData.recording_date || '',
         invoiceType: apiData.invoice_type || '',
         categoryId: apiData.category_id,
-        paymentMethod: [apiData.credit_category], // FIXME: APIレスポンス配列か確認
+        paymentMethod,
         expectedCreditDate: apiData.expected_credit_date || '',
         occurrenceDate: '', // 発生日 FIXME: APIレスポンスに該当なし。API修正待ち
         siteData: apiData.site_days,
