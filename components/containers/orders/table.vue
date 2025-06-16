@@ -2,7 +2,7 @@
 import type { Item as UiOrdersTableItem } from '@/components/ui/orders/table.vue'
 
 // サンプルデータ
-const items = [
+const items = ref<UiOrdersTableItem[]>([
   {
     select: false,
     orderId: '999999999',
@@ -33,90 +33,11 @@ const items = [
     credits: '20',
     debits: '1',
   },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-]
+])
 
 const perPage = 5
 const loading = ref(false)
+const isSearch = ref(true)
 
 const onClickRow = (item: UiOrdersTableItem) => {
   console.log(item)
@@ -124,5 +45,5 @@ const onClickRow = (item: UiOrdersTableItem) => {
 </script>
 
 <template>
-  <UiOrdersTable :items :per-page :loading @click="onClickRow" />
+  <UiOrdersTable :items :per-page :is-search :loading @click="onClickRow" />
 </template>
