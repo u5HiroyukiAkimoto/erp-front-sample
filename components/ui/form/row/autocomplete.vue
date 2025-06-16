@@ -1,6 +1,6 @@
 <script setup lang="ts">
 type Items = {
-  value: string
+  value: string | number
   title: string
 }
 
@@ -26,7 +26,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { required, maxlength } = toRefs(props)
 
-const modelValue = defineModel<string>()
+const modelValue = defineModel<string | number>()
 
 const rules = [
   (value: string | undefined) => {

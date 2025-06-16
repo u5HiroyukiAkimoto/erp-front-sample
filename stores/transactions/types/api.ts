@@ -62,7 +62,7 @@ export type DebitApiResponse = {
   amount_pre_tax: number
   amount_with_tax: number
   tax_category: string
-  tax_rate: 8 | 10
+  tax_rate: TaxRate
   qualified_business_number: number
   invoice_issue_date: string
   recording_date: string
@@ -106,8 +106,8 @@ export type CreditApiResponse = {
   branch_code: string // 枝番
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
-  tax_category: 'TAXABLE_11' | 'NON_TAXABLE_0' // 課税区分
-  tax_rate: 'STANDARD_8' | 'STANDARD_10' | 'REDUCED_8' // 税率
+  tax_category: TaxCategory // 課税区分
+  tax_rate: TaxRate // 税率
   qualified_business_number: number // 適格事業者番号
   invoice_number: string // 請求書番号
   invoice_date: string // 請求書発行日 (YYYY-MM-DD)

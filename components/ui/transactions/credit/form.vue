@@ -179,7 +179,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowTextField
-        v-model="formData.amountExTax"
+        v-model="formData.amountPreTax"
         :required="true"
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
@@ -198,7 +198,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowTextField
-        v-model="formData.amountIncTax"
+        v-model="formData.amountWithTax"
         :required="true"
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
