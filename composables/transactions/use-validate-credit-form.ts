@@ -25,17 +25,17 @@ const BASE_REQUIRED_FIELDS = [
 
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
   expectedCreditDate: [CASH_NUM] as const, // 入金予定日
-  occurrenceDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 発生日
+  billIssueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 発生日
   siteData: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // サイト
-  paymentDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 支払期日
-  paymentRatio: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 比率
+  billDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 支払期日
+  billRatio: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 比率
 } as const satisfies Record<
   keyof Pick<
     TransactionCreditFormData,
-    | 'occurrenceDate'
+    | 'billIssueDate'
     | 'siteData'
-    | 'paymentDueDate'
-    | 'paymentRatio'
+    | 'billDueDate'
+    | 'billRatio'
     | 'expectedCreditDate'
   >,
   readonly number[]
@@ -57,11 +57,11 @@ const FIELD_LABELS: Record<string, string> = {
   invoiceType: '請求の種別',
   categoryId: '科目名',
   paymentMethod: '入金方法',
-  paymentRatio: '支払比率',
-  inspectionDate: '検収日',
+  billRatio: '支払比率',
+  acceptanceDate: '検収日',
   siteData: 'サイト日',
-  occurrenceDate: '発生日',
-  paymentDueDate: '支払期日',
+  billIssueDate: '発生日',
+  billDueDate: '支払期日',
 }
 
 export const useValidateCreditForm = () => {
@@ -95,7 +95,7 @@ export const useValidateCreditForm = () => {
         if (
           value === '' ||
           value === null ||
-          // value === 0 のチェックを削除 (siteData, paymentRatio も同様)
+          // value === 0 のチェックを削除 (siteData, billRatio も同様)
           (Array.isArray(value) && value.length === 0)
         ) {
           errors.push(FIELD_LABELS[field] || field)

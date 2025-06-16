@@ -22,10 +22,10 @@ const formData = defineModel<TransactionDebitFormData>({
     taxRate: '10%',
     paymentMethod: [],
     expectedDebitDate: '',
-    occurrenceDate: '',
+    billIssueDate: '',
     siteData: 0,
-    paymentDueDate: '',
-    paymentRatio: 0,
+    billDueDate: '',
+    billRatio: 0,
     remarks: '',
   },
 })
@@ -222,7 +222,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.occurrenceDate"
+        v-model="formData.billIssueDate"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="発生日"
@@ -245,7 +245,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.billDueDate"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="支払期日"
@@ -255,7 +255,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowNumberField
-        v-model="formData.paymentRatio"
+        v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="比率"

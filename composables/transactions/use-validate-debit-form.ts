@@ -20,10 +20,10 @@ const BASE_REQUIRED_FIELDS = [
 // 条件付き必須項目と、それらが必須となる条件を定義
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
   expectedDebitDate: [CASH_NUM], // 支払予定日
-  occurrenceDate: [ERMC_NUM, NOTE_PAYMENT_NUM], // 発生日
+  billIssueDate: [ERMC_NUM, NOTE_PAYMENT_NUM], // 発生日
   siteData: [ERMC_NUM, NOTE_PAYMENT_NUM], // サイト
-  paymentDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM], // 支払期日
-  paymentRatio: [ERMC_NUM, NOTE_PAYMENT_NUM], // 比率
+  billDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM], // 支払期日
+  billRatio: [ERMC_NUM, NOTE_PAYMENT_NUM], // 比率
 } as const satisfies Record<string, number[]>
 
 // ラベルの定義
@@ -37,10 +37,10 @@ const FIELD_LABELS: Record<string, string> = {
   taxRate: '税率',
   paymentMethod: '支払方法',
   expectedDebitDate: '支払予定日',
-  occurrenceDate: '発生日',
+  billIssueDate: '発生日',
   siteData: 'サイト',
-  paymentDueDate: '支払期日',
-  paymentRatio: '比率',
+  billDueDate: '支払期日',
+  billRatio: '比率',
   remarks: '備考',
 }
 

@@ -12,13 +12,14 @@ import type {
 // フォームデータの初期値
 const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
-  orderId: '',
+  orderId: 0,
   customerName: '',
   constructionName: '',
-  amountExTax: '',
-  taxRate: '10%',
-  amountIncTax: '',
-  qualifiedBusinessNumber: '',
+  taxCategory: 'TAXABLE_11',
+  taxRate: 'STANDARD_8',
+  amountPreTax: 0,
+  amountWithTax: 0,
+  qualifiedBusinessNumber: 0,
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
@@ -27,11 +28,11 @@ const initialFormData: TransactionCreditFormData = {
   // 入金方法
   paymentMethod: [],
   expectedCreditDate: '',
-  occurrenceDate: '', // 発生日
+  billIssueDate: '', // 発生日
   siteData: 0,
-  paymentDueDate: '', // 支払期日
-  paymentRatio: 0,
-  inspectionDate: '',
+  billDueDate: '', // 支払期日
+  billRatio: 0,
+  acceptanceDate: '',
   remarks: '',
 }
 
@@ -60,10 +61,10 @@ export const useCreditStore = defineStore('credit', () => {
 
       // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
       if (!newIncludesNotePayment && !newIncludesERMC) {
-        formData.value.occurrenceDate = ''
+        formData.value.billIssueDate = ''
         formData.value.siteData = 0
-        formData.value.paymentDueDate = ''
-        formData.value.paymentRatio = 0
+        formData.value.billDueDate = ''
+        formData.value.billRatio = 0
       }
     },
     { deep: true }
@@ -128,31 +129,31 @@ export const useCreditStore = defineStore('credit', () => {
 
       // apiData.debit_categoryをnumberの配列に変換する
       const paymentMethod = convertCreditCategoryToNumbers(
-        apiData.credit_category
+        apiData.credit_method
       )
 
       formData.value = {
-        orderNumber: apiData.order_number || '',
-        orderId: '', // FIXME: debit.tsでは order_id を使っているが、credit のレスポンスには存在しないため空文字列に設定
-        customerName: apiData.supplier_name || '', // supplier_name を customerName にマッピング
-        constructionName: apiData.order_name || '', // FIXME: APIレスポンスに該当なし。API修正待ち（swaggerには記載あり「order_name」）
-        amountExTax: String(apiData.amount_pre_tax),
-        taxRate:
-          apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税', // tax_category と tax_rate を組み合わせて表示
-        amountIncTax: String(apiData.amount_with_tax),
-        qualifiedBusinessNumber: `${apiData.qualified_business_number}`,
-        invoiceNumber: String(apiData.invoice_number),
-        invoiceDate: apiData.invoice_date || '',
-        recordingDate: apiData.recording_date || '',
-        invoiceType: apiData.invoice_type || '',
+        orderNumber: apiData.order_number,
+        orderId: apiData.order_id,
+        customerName: apiData.supplier_name,
+        constructionName: apiData.order_name,
+        taxCategory: apiData.tax_category,
+        taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
+        amountPreTax: apiData.amount_pre_tax,
+        amountWithTax: apiData.amount_with_tax,
+        qualifiedBusinessNumber: apiData.qualified_business_number,
+        invoiceNumber: apiData.invoice_number,
+        invoiceDate: apiData.invoice_date,
+        recordingDate: apiData.recording_date,
+        invoiceType: apiData.invoice_type,
         categoryId: apiData.category_id,
         paymentMethod,
         expectedCreditDate: apiData.expected_credit_date || '',
-        occurrenceDate: '', // 発生日 FIXME: APIレスポンスに該当なし。API修正待ち
-        siteData: apiData.site_days,
-        paymentDueDate: '', // 支払期日 FIXME: APIレスポンスに該当なし。API修正待ち
-        paymentRatio: apiData.electronic_bill_ratio,
-        inspectionDate: apiData.acceptance_date, // FIXME: 適切か確認する。acceptance_date を inspectionDate にマッピング
+        billIssueDate: apiData.bill_issue_date || '', // 発生日
+        siteData: apiData.bill_site_days,
+        billDueDate: apiData.bill_due_date || '',
+        billRatio: apiData.bill_ratio || 0,
+        acceptanceDate: apiData.acceptance_date || '',
         remarks: apiData.remarks || '',
       }
     } catch (error) {

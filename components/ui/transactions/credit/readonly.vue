@@ -26,11 +26,11 @@ const formData = defineModel<TransactionCreditFormData>({
     categoryId: null,
     paymentMethod: [],
     expectedCreditDate: null,
-    occurrenceDate: null,
+    billIssueDate: null,
     siteData: null,
-    paymentDueDate: null,
-    paymentRatio: null,
-    inspectionDate: null,
+    billDueDate: null,
+    billRatio: null,
+    acceptanceDate: null,
     remarks: '',
   },
 })
@@ -204,7 +204,7 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.occurrenceDate"
+      v-model="formData.billIssueDate"
       label="発生日"
       class="border-b lg:border-r"
     />
@@ -216,19 +216,19 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.paymentDueDate"
+      v-model="formData.billDueDate"
       label="支払期日"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      v-model="formData.paymentRatio"
+      v-model="formData.billRatio"
       label="比率"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.inspectionDate"
+      v-model="formData.acceptanceDate"
       label="検収日"
       class="border-b lg:border-r"
     />

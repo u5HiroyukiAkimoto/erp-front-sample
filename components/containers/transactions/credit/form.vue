@@ -38,7 +38,7 @@ watch(
   () => formData.value.orderId,
   (newOrderId) => {
     const selectedOrder = orders.value.find(
-      (order) => `${order.id}` === newOrderId
+      (order) => Number(order.id) === newOrderId
     )
 
     if (!selectedOrder) return

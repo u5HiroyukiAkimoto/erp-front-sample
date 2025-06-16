@@ -40,11 +40,11 @@ const formData = defineModel<TransactionCreditFormData>({
     categoryId: null,
     paymentMethod: [],
     expectedCreditDate: null,
-    occurrenceDate: null,
+    billIssueDate: null,
     siteData: null,
-    paymentDueDate: null,
-    paymentRatio: null,
-    inspectionDate: null,
+    billDueDate: null,
+    billRatio: null,
+    acceptanceDate: null,
     remarks: '',
   },
 })
@@ -282,7 +282,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.occurrenceDate"
+        v-model="formData.billIssueDate"
         :required="areDetailedPaymentFieldsApplicable"
         :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
@@ -306,7 +306,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.billDueDate"
         :required="areDetailedPaymentFieldsApplicable"
         :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
@@ -317,7 +317,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowNumberField
-        v-model="formData.paymentRatio"
+        v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
         :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
@@ -330,7 +330,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.inspectionDate"
+        v-model="formData.acceptanceDate"
         :required="true"
         label="検収日"
         tooltip="検収日を入力"

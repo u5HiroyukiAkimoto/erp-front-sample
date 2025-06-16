@@ -1,21 +1,23 @@
+import type { TaxCategory, TaxRate } from '@/stores/transactions/types/api'
+
 export type CategoryName = '未成工事受入金' | '完成工事高'
-export type TaxRate = '10%' | '8%' | '非課税'
 export type InvoiceType = '着手金' | '中間金' | '完成'
 
 // 入金
 export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
-  orderId: string // 注文ID
+  orderId: number // 注文ID
   // 顧客情報
   customerName: string // 顧客名
   constructionName: string // 工事名
   // 金額情報
-  amountExTax: string // 請求金額（税別）
+  taxCategory: TaxCategory // 税区分
   taxRate: TaxRate // 税率
-  amountIncTax: string // 請求金額（税込）
+  amountPreTax: number // 請求金額（税別）
+  amountWithTax: number // 請求金額（税込）
   // 請求情報
-  qualifiedBusinessNumber: string // 適格事業者番号
+  qualifiedBusinessNumber: number // 適格事業者番号
   invoiceNumber: string // 請求書番号
   invoiceDate: string // 請求日
   recordingDate: string // 計上日
@@ -24,11 +26,11 @@ export type TransactionCreditFormData = {
   categoryId: number // 科目ID
   paymentMethod: number[] // 複数選択可能
   expectedCreditDate: string // 入金予定日
-  occurrenceDate: string // 発生日
-  siteData: number // サイト
-  paymentDueDate: string // 支払期日
-  paymentRatio: number // 比率
-  inspectionDate: string // 検収日
+  billIssueDate: string // 発生日
+  siteData: number | null // サイト
+  billDueDate: string // 支払期日
+  billRatio: number // 比率
+  acceptanceDate: string // 検収日
   // その他
   remarks: string
 }
@@ -37,7 +39,7 @@ export type TransactionCreditFormData = {
 export type TransactionDebitFormData = {
   // 注文情報
   orderNumber: string // 注文番号
-  orderId: string // 注文ID
+  orderId: number // 注文ID
   categoryId: number // 科目ID
   constructionName: string // 工事名
   // 支払い先情報
@@ -49,10 +51,10 @@ export type TransactionDebitFormData = {
   // 請求情報(請求書発行日、計上日、支払予定日)
   paymentMethod: number[] // 複数選択可能
   expectedDebitDate: string // 支払予定日
-  occurrenceDate: string // 発生日
-  siteData: number // サイト
-  paymentDueDate: string // 支払期日
-  paymentRatio: number // 比率
+  billIssueDate: string // 発生日
+  siteData: number | null // サイト
+  billDueDate: string // 支払期日
+  billRatio: number // 比率
   // 備考
   remarks: string
 }
