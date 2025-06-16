@@ -82,11 +82,23 @@ const invoiceTypeLabel = computed(() => {
   return selectedInvoiceType ? selectedInvoiceType.label : ''
 })
 
-const formatRecordingDate = (date: string | null) => {
-  console.log('formatRecordingDate called with:', date);
-  
-  return date ? dayjs(date).format('YYYY-MM-DD') : ''
-}
+const formatInvoiceDate = computed(() => {
+  return formData.value.invoiceDate
+    ? dayjs(formData.value.invoiceDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatRecordingDate = computed(() => {
+  return formData.value.recordingDate
+    ? dayjs(formData.value.recordingDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatExpectedCreditDate = computed(() => {
+  return formData.value.expectedCreditDate
+    ? dayjs(formData.value.expectedCreditDate).format('YYYY/MM/DD')
+    : ''
+})
 </script>
 
 <template>
@@ -155,14 +167,14 @@ const formatRecordingDate = (date: string | null) => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.invoiceDate"
+      v-model="formatInvoiceDate"
       label="請求日"
       tooltip="請求日を入力"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      v-model="formatRecordingDate"
+      :model-value="formatRecordingDate"
       label="計上日"
       class="border-b lg:border-r lg:border-l"
     />
@@ -186,7 +198,7 @@ const formatRecordingDate = (date: string | null) => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.expectedCreditDate"
+      v-model="formatExpectedCreditDate"
       label="入金予定日"
       class="border-b lg:border-r lg:border-l"
     />
