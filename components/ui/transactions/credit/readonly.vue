@@ -77,20 +77,37 @@ const siteLabel = computed(() => {
 })
 
 const formatInvoiceDate = computed(() => {
+  if (formData.value.invoiceDate === '-') return '-'
   return formData.value.invoiceDate
     ? dayjs(formData.value.invoiceDate).format('YYYY/MM/DD')
     : ''
 })
 
 const formatRecordingDate = computed(() => {
+  if (formData.value.recordingDate === '-') return '-'
   return formData.value.recordingDate
     ? dayjs(formData.value.recordingDate).format('YYYY/MM/DD')
     : ''
 })
 
 const formatExpectedCreditDate = computed(() => {
+  if (formData.value.expectedCreditDate === '-') return '-'
   return formData.value.expectedCreditDate
     ? dayjs(formData.value.expectedCreditDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatAcceptanceDate = computed(() => {
+  if (formData.value.acceptanceDate === '-') return '-'
+  return formData.value.acceptanceDate
+    ? dayjs(formData.value.acceptanceDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatBillIssueDate = computed(() => {
+  if (formData.value.billIssueDate === '-') return '-'
+  return formData.value.billIssueDate
+    ? dayjs(formData.value.billIssueDate).format('YYYY/MM/DD')
     : ''
 })
 </script>
@@ -205,7 +222,7 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.billIssueDate"
+      v-model="formatBillIssueDate"
       label="発生日"
       class="border-b lg:border-r lg:border-l"
     />
@@ -229,7 +246,7 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.acceptanceDate"
+      v-model="formatAcceptanceDate"
       label="検収日"
       class="lg:border-r lg:border-l"
     />
