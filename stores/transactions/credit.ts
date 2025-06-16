@@ -69,6 +69,10 @@ export const useCreditStore = defineStore('credit', () => {
     { deep: true }
   )
 
+  const updateConstructionName = (constructionName: string) => {
+    formData.value.constructionName = constructionName
+  }
+
   // フォームデータを初期値にリセット
   const resetForm = () => {
     formData.value = { ...initialFormData }
@@ -117,7 +121,7 @@ export const useCreditStore = defineStore('credit', () => {
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
     try {
-      const apiData = await $fetch<CreditApiResponse>(`/credits/${id}`, {
+      const apiData = await $fetch<CreditApiResponse>(`/v1/credits/${id}`, {
         method: 'GET',
         baseURL: runtimeConfig.public.config.baseURL,
       })
@@ -159,7 +163,7 @@ export const useCreditStore = defineStore('credit', () => {
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
     try {
-      await $fetch<{}>('/credits', {
+      await $fetch<{}>('/v1/credits', {
         method: 'POST',
         baseURL: runtimeConfig.public.config.baseURL,
         body: formData.value,
@@ -172,7 +176,7 @@ export const useCreditStore = defineStore('credit', () => {
   // 入金情報を更新 (PUT)
   const putCreditData = async (id: string) => {
     try {
-      const responseData = await $fetch<{}>(`/credits/${id}`, {
+      const responseData = await $fetch<{}>(`/v1/credits/${id}`, {
         method: 'PUT',
         baseURL: runtimeConfig.public.config.baseURL,
         body: formData.value,
@@ -185,7 +189,7 @@ export const useCreditStore = defineStore('credit', () => {
 
   const deleteCreditData = async (id: string): Promise<void> => {
     try {
-      await $fetch(`/credits/${id}`, {
+      await $fetch(`/v1/credits/${id}`, {
         method: 'DELETE',
         baseURL: runtimeConfig.public.config.baseURL,
       })
@@ -196,6 +200,7 @@ export const useCreditStore = defineStore('credit', () => {
 
   return {
     formData,
+    updateConstructionName,
     resetForm,
     setFormData,
     getCreditData,

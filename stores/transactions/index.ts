@@ -19,7 +19,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   const fetchTransactionsData = async (query?: LocationQuery) => {
     try {
       const [creditsResponse, debitsResponse] = await Promise.all([
-        $fetch<CreditApiResponse[]>('/credits', {
+        $fetch<CreditApiResponse[]>('/v1/credits', {
           method: 'GET',
           baseURL: BASE_URL,
           params: query,
@@ -38,7 +38,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchCredits = async (query?: LocationQuery) => {
-    credits.value = await $fetch<CreditApiResponse[]>('/credits', {
+    credits.value = await $fetch<CreditApiResponse[]>('/v1/credits', {
       method: 'GET',
       baseURL: BASE_URL,
       params: query,

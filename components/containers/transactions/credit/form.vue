@@ -18,6 +18,34 @@ const emit = defineEmits<Emit>()
 
 const creditStore = useCreditStore()
 const { formData } = storeToRefs(creditStore)
+const { updateConstructionName } = creditStore
+
+const orderStore = useOrderStore()
+const { orders } = storeToRefs(orderStore)
+
+type Order = {
+  value: string
+  title: string
+}
+const ordersList = computed<Order[]>(() => {
+  return orders.value.map((order) => ({
+    value: `${order.id}`,
+    title: order.projectName,
+  }))
+})
+
+watch(
+  () => formData.value.orderId,
+  (newOrderId) => {
+    const selectedOrder = orders.value.find(
+      (order) => `${order.id}` === newOrderId
+    )
+
+    if (!selectedOrder) return
+    updateConstructionName(selectedOrder.projectName)
+  }
+)
+
 const { showError } = useSnackbarStore()
 
 const { validate } = useValidateCreditForm()
@@ -45,6 +73,7 @@ const onClickDelete = () => {
   <UiTransactionsCreditForm
     v-if="isEditable"
     v-model="formData"
+    :orders="ordersList"
     @submit="onSubmit"
   />
 

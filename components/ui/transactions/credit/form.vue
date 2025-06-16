@@ -11,6 +11,18 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
+type Order = {
+  value: string
+  title: string
+}
+type Props = {
+  orders: Order[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  orders: () => [],
+})
+
 const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
@@ -46,12 +58,6 @@ const isNewPage = computed(() => route.name === 'transactions-credit-new')
 const handleSubmit = () => {
   emit('submit')
 }
-
-// dummy
-const orderItems = [
-  { value: 'order123', title: 'order123' },
-  { value: 'order456', title: 'order456' },
-]
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const TEXT_AREA_MAX_LENGTH = 512
@@ -149,7 +155,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="オーダーID/物件ID"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
-        :items="orderItems"
+        :items="props.orders"
         class="border-b lg:border-r lg:border-t"
       />
 
