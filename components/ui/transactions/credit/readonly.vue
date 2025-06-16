@@ -63,7 +63,7 @@ const paymentMethodLabels = computed(() => {
       const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
         (option) => option.value === value
       )
-      return selectedMethod ? selectedMethod.label : ''
+      return selectedMethod ? selectedMethod.label : '-'
     })
     .filter((label) => label)
     .join(', ')
@@ -73,7 +73,7 @@ const siteLabel = computed(() => {
   const selectedSite = SITE_OPTIONS.find(
     (option) => option.value === formData.value.siteData
   )
-  return selectedSite ? selectedSite.label : ''
+  return selectedSite ? selectedSite.label : '-'
 })
 
 const formatInvoiceDate = computed(() => {
@@ -126,112 +126,119 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
+      v-model="formData.branchCode"
+      label="枝番号"
+      tooltip="枝番号を入力"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
       v-model="formData.amountPreTax"
       label="請求金額（税別）"
       tooltip="請求金額（税別）を入力"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="taxRateLabel"
       label="税率"
       tooltip="税率を選択"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.amountWithTax"
       label="請求金額（税込）"
       tooltip="請求金額（税込）を入力"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formData.qualifiedBusinessNumber"
       label="適格事業者番号"
       tooltip="適格事業者番号を入力"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.invoiceNumber"
       label="請求書番号"
       tooltip="請求書番号を入力"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formatInvoiceDate"
       label="請求日"
       tooltip="請求日を入力"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       :model-value="formatRecordingDate"
       label="計上日"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="formData.invoiceType"
       label="請求の種別"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       :model-value="subjectLabel"
       label="科目名"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="paymentMethodLabels"
       label="入金方法"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formatExpectedCreditDate"
       label="入金予定日"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formData.billIssueDate"
       label="発生日"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="siteLabel"
       label="サイト"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formData.billDueDate"
       label="支払期日"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.billRatio"
       label="比率"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formData.acceptanceDate"
       label="検収日"
-      class="border-b lg:border-r"
+      class="lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
       cols="6"
-      class="border-b lg:border-r lg:border-l lg:col-span-2"
+      class="border-b border-t lg:border-r lg:border-l lg:col-span-2"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-between">
