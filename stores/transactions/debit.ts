@@ -1,5 +1,13 @@
+import {
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
+} from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
-import type { DebitApiResponse } from '@/stores/transactions/types/api'
+import type {
+  DebitApiResponse,
+  // PaymentCategory,
+} from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionDebitFormData = {
@@ -11,7 +19,9 @@ const initialFormData: TransactionDebitFormData = {
   amountExTax: '',
   amountIncTax: '',
   taxRate: '10%',
-  expectedCreditDate: '',
+  expectedDebitDate: '',
+  occurrenceDate: '',
+  paymentDueDate: '',
   paymentMethod: [],
   paymentRatio: 0,
   siteData: 0,
@@ -22,19 +32,31 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
-  const DENSAI_NUM = 2 // でんさいの選択数
-  const HAND_NOTE_NUM = 3 // 手形の選択数
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
-      // FIXME: paymentMethodが変更されたときの処理
-      if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
-      if (!newVal.includes(HAND_NOTE_NUM) && !newVal.includes(DENSAI_NUM)) {
-        formData.value.siteData = 0
-        formData.value.paymentRatio = 0
+      if (newVal === undefined) return
+
+      const newIncludesCash = newVal.includes(CASH_NUM)
+      const newIncludesERMC = newVal.includes(ERMC_NUM)
+      const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
+
+      // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
+      // それ以外（手形のみ、でんさいのみ）はクリア
+      if (
+        !(newIncludesCash && newVal.length > 0) &&
+        (newIncludesERMC || newIncludesNotePayment) &&
+        newVal.length <= 1
+      ) {
+        formData.value.expectedDebitDate = ''
       }
-      if (!newVal.includes(HAND_NOTE_NUM)) {
-        formData.value.expectedCreditDate = ''
+
+      // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
+      if (!newIncludesNotePayment && !newIncludesERMC) {
+        formData.value.occurrenceDate = ''
+        formData.value.siteData = 0
+        formData.value.paymentDueDate = ''
+        formData.value.paymentRatio = 0
       }
     },
     { deep: true }
@@ -50,6 +72,39 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = { ...data }
   }
 
+  // debit_category を number の配列に変換する
+  const convertDebitCategoryToNumbers = (debitCategory: string): number[] => {
+    const paymentMethod: number[] = []
+    if (debitCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
+    if (debitCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
+    if (debitCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+    return paymentMethod
+  }
+
+  // // debit_category を文字列に変換する
+  // const convertDebitCategoryToString = (paymentMethod: number[]): PaymentCategory | '' => {
+  //   const hasCash = paymentMethod.includes(CASH_NUM)
+  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
+  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+
+  //   if (hasCash && hasNotePayment && !hasERMC) {
+  //     return 'CASH_AND_BILL'
+  //   }
+  //   if (hasCash && hasERMC && !hasNotePayment) {
+  //     return 'CASH_AND_ELECTRONIC_BILL'
+  //   }
+  //   if (hasCash && !hasERMC && !hasNotePayment) {
+  //     return 'CASH'
+  //   }
+  //   if (!hasCash && hasERMC && !hasNotePayment) {
+  //     return 'ELECTRONIC_BILL'
+  //   }
+  //   if (!hasCash && !hasERMC && hasNotePayment) {
+  //     return 'BILL'
+  //   }
+  //   return ''
+  // }
+
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
     try {
@@ -58,21 +113,28 @@ export const useDebitStore = defineStore('debit', () => {
         baseURL: runtimeConfig.public.config.baseURL,
       })
 
+      // apiData.debit_categoryをnumberの配列に変換する
+      const paymentMethod = convertDebitCategoryToNumbers(
+        apiData.debit_category
+      )
+
       formData.value = {
-        orderNumber: apiData.order_number,
+        orderNumber: apiData.order_number || '',
         orderId: String(apiData.order_id),
         categoryId: apiData.category_id,
         constructionName: '', // FIXME: API修正待ち
-        payeeName: apiData.supplier_name,
+        payeeName: apiData.supplier_name || '',
         amountExTax: String(apiData.amount_pre_tax),
         amountIncTax: String(apiData.amount_with_tax),
         taxRate:
           apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税',
-        expectedCreditDate: apiData.expected_debit_date,
-        paymentMethod: [apiData.debit_category], // FIXME: APIレスポンス配列か確認
-        paymentRatio: apiData.electronic_bill_ratio,
+        expectedDebitDate: apiData.expected_debit_date || '',
+        paymentMethod,
+        occurrenceDate: '', // FIXME: API修正待ち
+        paymentDueDate: '', // FIXME: API修正待ち
+        paymentRatio: apiData.electronic_bill_ratio || 0,
         siteData: apiData.site_days,
-        remarks: apiData.remarks,
+        remarks: apiData.remarks || '',
       }
     } catch (error) {
       return Promise.reject(error)

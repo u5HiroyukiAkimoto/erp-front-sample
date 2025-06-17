@@ -3,6 +3,21 @@ import type {
   InvoiceType,
 } from '@/components/containers/transactions/types'
 
+/**
+ * 入金方法のカテゴリ
+ * CASH: 現金のみ
+ * BILL: 手形のみ
+ * ELECTRONIC_BILL: でんさいのみ
+ * CASH_AND_BILL: 現金と手形
+ * CASH_AND_ELECTRONIC_BILL: 現金とでんさい
+ */
+export type PaymentCategory =
+  | 'CASH'
+  | 'BILL'
+  | 'ELECTRONIC_BILL'
+  | 'CASH_AND_BILL'
+  | 'CASH_AND_ELECTRONIC_BILL'
+
 // ── 失敗時のレスポンス ──
 export type ApiErrorResponse = {
   /** エラーコード (例: "5001") */
@@ -49,7 +64,7 @@ export type DebitApiResponse = {
   invoice_issue_date: string
   recording_date: string
   expected_debit_date: string
-  debit_category: number
+  debit_category: PaymentCategory
   site_days: number
   debit_due_date: string
   electronic_bill_ratio: number
@@ -94,7 +109,7 @@ export type CreditApiResponse = {
   recording_date: string // recordingDate に対応
   expected_credit_date: string
   invoice_type: InvoiceType
-  credit_category: number // FIXME: 用途不明なため、一旦そのまま定義
+  credit_category: PaymentCategory // 入金方法のカテゴリ
   site_days: number // siteData に対応
   credit_due_date: string // FIXME: 用途不明なため、一旦そのまま定義
   electronic_bill_ratio: number // 比率

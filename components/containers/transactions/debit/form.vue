@@ -49,9 +49,14 @@ const onClickDelete = () => {
 
 <template>
   <UiTransactionsDebitForm
+    v-if="isEditable"
     v-model="formData"
-    :is-editable="isEditable"
     @submit="onSubmit"
+  />
+
+  <UiTransactionsDebitReadonly
+    v-else
+    v-model="formData"
     @to-edit-page="onClickToEditPage"
     @delete="onClickDelete"
   />

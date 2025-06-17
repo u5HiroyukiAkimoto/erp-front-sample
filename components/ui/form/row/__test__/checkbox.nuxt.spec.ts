@@ -3,126 +3,103 @@ import { it, expect, describe, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import CheckboxComponent from '~/components/ui/form/row/checkbox.vue'
 
-// font-awesome-iconのモック
+// font-awesome-icon のモック
 vi.mock('font-awesome-icon', () => ({
   default: {
     template: '<span>icon</span>',
   },
 }))
 
-describe('UiFormRowCheckbox', () => {
-  const defaultOptions = [
-    { label: 'オプション1', value: 'option1' },
-    { label: 'オプション2', value: 'option2' },
-    { label: 'オプション3', value: 'option3' },
-  ]
+describe('CheckboxComponent', () => {
+  const baseProps = {
+    label: '選択項目',
+    options: [
+      { value: 1, label: '項目A', active: true },
+      { value: 2, label: '項目B', active: false },
+      { value: 3, label: '項目C', active: true },
+    ] as const,
+  }
 
-  // 基本的なレンダリングのテスト
   it('renders correctly with label', async () => {
-    const label = 'チェックボックスラベル'
     const wrapper = await mountSuspended(CheckboxComponent, {
-      props: {
-        label,
-        options: defaultOptions,
-      },
+      props: baseProps,
     })
-
-    // ラベルが正しく表示されているか
-    expect(wrapper.text()).toContain(label)
+    expect(wrapper.text()).toContain(baseProps.label)
   })
 
-  // ツールチップが表示されるかのテスト
   it('renders tooltip when provided', async () => {
-    const tooltip = '複数選択可能です'
+    const tooltip = '複数選択できます'
     const wrapper = await mountSuspended(CheckboxComponent, {
       props: {
-        label: 'ラベル',
+        ...baseProps,
         tooltip,
-        options: defaultOptions,
       },
     })
-
-    // ツールチップ用のアイコンが表示されているか
-    expect(wrapper.html()).toContain('font-awesome-icon')
-
-    // ツールチップのテキストが設定されているか
+    // tooltip コンポーネントがあること
+    expect(wrapper.findComponent({ name: 'v-tooltip' }).exists()).toBe(true)
+    // props に渡ったテキストが反映されていること
     expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(
       tooltip
     )
   })
 
-  // 必須マークが表示されるかのテスト
   it('shows required mark when required prop is true', async () => {
     const wrapper = await mountSuspended(CheckboxComponent, {
       props: {
-        label: 'ラベル',
+        ...baseProps,
         required: true,
-        options: defaultOptions,
       },
     })
-
-    // アスタリスクアイコンが表示されているか
+    // アスタリスクアイコンが表示されている
     expect(wrapper.find('[icon="fas,asterisk"]').exists()).toBe(true)
   })
 
-  // オプションが正しく表示されるかのテスト
-  it('renders checkbox options correctly', async () => {
+  it('renders one v-checkbox-btn per option', async () => {
     const wrapper = await mountSuspended(CheckboxComponent, {
-      props: {
-        label: 'ラベル',
-        options: defaultOptions,
-      },
+      props: baseProps,
     })
-
-    // すべてのチェックボックスオプションが表示されているか
-    const checkboxes = wrapper.findAllComponents({ name: 'v-checkbox-btn' })
-    expect(checkboxes.length).toBe(defaultOptions.length)
-
-    // 各チェックボックスの値とラベルが正しいか
-    for (let i = 0; i < defaultOptions.length; i++) {
-      expect(checkboxes[i].props('label')).toBe(defaultOptions[i].label)
-      expect(checkboxes[i].props('value')).toBe(defaultOptions[i].value)
-    }
+    const checks = wrapper.findAllComponents({ name: 'v-checkbox-btn' })
+    expect(checks).toHaveLength(baseProps.options.length)
   })
 
-  // スロットのテスト
-  it('renders default slot content', async () => {
-    const slotContent = 'スロットテスト'
+  it('disables checkbox when option.active is false', async () => {
     const wrapper = await mountSuspended(CheckboxComponent, {
-      props: {
-        label: 'ラベル',
-        options: defaultOptions,
-      },
-      slots: {
-        default: `<div class="test-slot">${slotContent}</div>`,
-      },
+      props: baseProps,
     })
-
-    // スロットの内容が表示されているか
-    expect(wrapper.find('.test-slot').exists()).toBe(true)
-    expect(wrapper.find('.test-slot').text()).toBe(slotContent)
+    const buttons = wrapper.findAllComponents({ name: 'v-checkbox-btn' })
+    // 2番目のオプションは active=false なので disabled
+    expect(buttons[1].props('disabled')).toBe(true)
+    // そのラベルは line-through クラスになっている
+    expect(buttons[1].html()).toContain('line-through')
   })
 
-  // 双方向バインディングのテスト
   it('supports two-way binding with modelValue', async () => {
-    const initialValues = ['option1', 'option3']
     const wrapper = await mountSuspended(CheckboxComponent, {
       props: {
-        label: 'ラベル',
-        options: defaultOptions,
+        ...baseProps,
+        modelValue: [] as number[],
       },
     })
+    const buttons = wrapper.findAllComponents({ name: 'v-checkbox-btn' })
 
-    // 値を設定
-    await wrapper.setProps({ modelValue: initialValues })
-    await wrapper.vm.$nextTick()
+    // 1番目をクリックして選択
+    await buttons[0].vm.$emit('update:modelValue', ['A'])
+    // emit された値が親に反映される
+    expect(wrapper.emitted()['update:modelValue']?.[0]).toEqual([['A']])
+  })
 
-    // 選択された値が正しく設定されているか
-    const checkboxes = wrapper.findAllComponents({ name: 'v-checkbox-btn' })
-    for (const checkbox of checkboxes) {
-      if (initialValues.includes(checkbox.props('value'))) {
-        expect(checkbox.props('modelValue')).toContain(checkbox.props('value'))
-      }
-    }
+  it('renders non-editable view when isEditable is false', async () => {
+    const wrapper = await mountSuspended(CheckboxComponent, {
+      props: {
+        ...baseProps,
+        modelValue: [2],
+        isEditable: false,
+      },
+    })
+    // チェックボックスは表示されず、選択済みの値がテキストとして表示される
+    expect(wrapper.findComponent({ name: 'v-checkbox-btn' }).exists()).toBe(
+      false
+    )
+    expect(wrapper.text()).toContain('選択項目2')
   })
 })

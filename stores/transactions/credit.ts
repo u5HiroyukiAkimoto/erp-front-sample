@@ -1,5 +1,13 @@
+import {
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
+} from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
-import type { CreditApiResponse } from '@/stores/transactions/types/api'
+import type {
+  CreditApiResponse,
+  // PaymentCategory,
+} from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
 const initialFormData: TransactionCreditFormData = {
@@ -14,13 +22,16 @@ const initialFormData: TransactionCreditFormData = {
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
-  expectedCreditDate: '',
   invoiceType: '着手金',
   categoryId: 1,
+  // 入金方法
   paymentMethod: [],
+  expectedCreditDate: '',
+  occurrenceDate: '', // 発生日
+  siteData: 0,
+  paymentDueDate: '', // 支払期日
   paymentRatio: 0,
   inspectionDate: '',
-  siteData: 0,
   remarks: '',
 }
 
@@ -28,19 +39,31 @@ export const useCreditStore = defineStore('credit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionCreditFormData>({ ...initialFormData })
 
-  const DENSAI_NUM = 2 // でんさいの選択数
-  const HAND_NOTE_NUM = 3 // 手形の選択数
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
-      // FIXME: paymentMethodが変更されたときの処理
-      if (newVal === undefined) return // 追加: newValがundefinedの場合の早期リターン
-      if (!newVal.includes(HAND_NOTE_NUM) && !newVal.includes(DENSAI_NUM)) {
-        formData.value.siteData = 0
-        formData.value.paymentRatio = 0
-      }
-      if (!newVal.includes(HAND_NOTE_NUM)) {
+      if (newVal === undefined) return
+
+      const newIncludesCash = newVal.includes(CASH_NUM)
+      const newIncludesERMC = newVal.includes(ERMC_NUM)
+      const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
+
+      // 現金のみ、または現金と何か、の場合、入金予定日をクリアしない
+      // それ以外（手形のみ、でんさいのみ）はクリア
+      if (
+        !(newIncludesCash && newVal.length > 0) &&
+        (newIncludesERMC || newIncludesNotePayment) &&
+        newVal.length <= 1
+      ) {
         formData.value.expectedCreditDate = ''
+      }
+
+      // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
+      if (!newIncludesNotePayment && !newIncludesERMC) {
+        formData.value.occurrenceDate = ''
+        formData.value.siteData = 0
+        formData.value.paymentDueDate = ''
+        formData.value.paymentRatio = 0
       }
     },
     { deep: true }
@@ -56,6 +79,41 @@ export const useCreditStore = defineStore('credit', () => {
     formData.value = { ...data }
   }
 
+  // credit_category を number の配列に変換する
+  const convertCreditCategoryToNumbers = (creditCategory: string): number[] => {
+    const paymentMethod: number[] = []
+    if (creditCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
+    if (creditCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
+    if (creditCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+    return paymentMethod
+  }
+
+  // // credit_category を文字列に変換する
+  // const convertCreditCategoryToString = (
+  //   paymentMethod: number[]
+  // ): PaymentCategory | '' => {
+  //   const hasCash = paymentMethod.includes(CASH_NUM)
+  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
+  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+
+  //   if (hasCash && hasNotePayment && !hasERMC) {
+  //     return 'CASH_AND_BILL'
+  //   }
+  //   if (hasCash && hasERMC && !hasNotePayment) {
+  //     return 'CASH_AND_ELECTRONIC_BILL'
+  //   }
+  //   if (hasCash && !hasERMC && !hasNotePayment) {
+  //     return 'CASH'
+  //   }
+  //   if (!hasCash && hasERMC && !hasNotePayment) {
+  //     return 'ELECTRONIC_BILL'
+  //   }
+  //   if (!hasCash && !hasERMC && hasNotePayment) {
+  //     return 'BILL'
+  //   }
+  //   return ''
+  // }
+
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
     try {
@@ -63,27 +121,35 @@ export const useCreditStore = defineStore('credit', () => {
         method: 'GET',
         baseURL: runtimeConfig.public.config.baseURL,
       })
+
+      // apiData.debit_categoryをnumberの配列に変換する
+      const paymentMethod = convertCreditCategoryToNumbers(
+        apiData.credit_category
+      )
+
       formData.value = {
-        orderNumber: apiData.order_number,
+        orderNumber: apiData.order_number || '',
         orderId: '', // FIXME: debit.tsでは order_id を使っているが、credit のレスポンスには存在しないため空文字列に設定
-        customerName: apiData.supplier_name, // supplier_name を customerName にマッピング
-        constructionName: apiData.order_name, // FIXME: APIレスポンスに該当なし。API修正待ち（swaggerには記載あり「order_name」）
+        customerName: apiData.supplier_name || '', // supplier_name を customerName にマッピング
+        constructionName: apiData.order_name || '', // FIXME: APIレスポンスに該当なし。API修正待ち（swaggerには記載あり「order_name」）
         amountExTax: String(apiData.amount_pre_tax),
         taxRate:
           apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税', // tax_category と tax_rate を組み合わせて表示
         amountIncTax: String(apiData.amount_with_tax),
         qualifiedBusinessNumber: `${apiData.qualified_business_number}`,
         invoiceNumber: String(apiData.invoice_number),
-        invoiceDate: apiData.invoice_date,
-        recordingDate: apiData.recording_date,
-        expectedCreditDate: apiData.expected_credit_date,
-        invoiceType: apiData.invoice_type,
+        invoiceDate: apiData.invoice_date || '',
+        recordingDate: apiData.recording_date || '',
+        invoiceType: apiData.invoice_type || '',
         categoryId: apiData.category_id,
-        paymentMethod: [apiData.credit_category], // FIXME: APIレスポンス配列か確認
+        paymentMethod,
+        expectedCreditDate: apiData.expected_credit_date || '',
+        occurrenceDate: '', // 発生日 FIXME: APIレスポンスに該当なし。API修正待ち
+        siteData: apiData.site_days,
+        paymentDueDate: '', // 支払期日 FIXME: APIレスポンスに該当なし。API修正待ち
         paymentRatio: apiData.electronic_bill_ratio,
         inspectionDate: apiData.acceptance_date, // FIXME: 適切か確認する。acceptance_date を inspectionDate にマッピング
-        siteData: apiData.site_days,
-        remarks: apiData.remarks,
+        remarks: apiData.remarks || '',
       }
     } catch (error) {
       return Promise.reject(error)

@@ -1,6 +1,12 @@
+import {
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
+} from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
-const REQUIRED_FIELDS = [
+// 常に必須の項目
+const BASE_REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
   'customerName',
@@ -12,14 +18,28 @@ const REQUIRED_FIELDS = [
   'invoiceNumber',
   'invoiceDate',
   'recordingDate',
-  'expectedCreditDate',
   'invoiceType',
   'categoryId',
   'paymentMethod',
-  // 'paymentRatio', // 条件付き必須
-  // 'inspectionDate', // 条件付き必須
-  // 'siteData', // 条件付き必須
-] as (keyof TransactionCreditFormData)[]
+] as const
+
+const CONDITIONAL_REQUIRED_FIELDS_MAP = {
+  expectedCreditDate: [CASH_NUM] as const, // 入金予定日
+  occurrenceDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 発生日
+  siteData: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // サイト
+  paymentDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 支払期日
+  paymentRatio: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 比率
+} as const satisfies Record<
+  keyof Pick<
+    TransactionCreditFormData,
+    | 'occurrenceDate'
+    | 'siteData'
+    | 'paymentDueDate'
+    | 'paymentRatio'
+    | 'expectedCreditDate'
+  >,
+  readonly number[]
+>
 
 const FIELD_LABELS: Record<string, string> = {
   orderNumber: '注文書番号',
@@ -40,12 +60,16 @@ const FIELD_LABELS: Record<string, string> = {
   paymentRatio: '支払比率',
   inspectionDate: '検収日',
   siteData: 'サイト日',
-} as Record<(typeof REQUIRED_FIELDS)[number], string>
+  occurrenceDate: '発生日',
+  paymentDueDate: '支払期日',
+}
 
 export const useValidateCreditForm = () => {
   const validate = (formData: Ref<TransactionCreditFormData>) => {
     const errors: string[] = []
-    for (const field of REQUIRED_FIELDS) {
+
+    // 基本的な必須項目のバリデーション
+    for (const field of BASE_REQUIRED_FIELDS) {
       const value = formData.value[field as keyof TransactionCreditFormData]
       if (
         value === '' ||
@@ -56,28 +80,28 @@ export const useValidateCreditForm = () => {
       }
     }
 
-    const DENSAI_NUM = 2 // でんさいの選択数
-    const HAND_NOTE_NUM = 3 // 手形の選択数
-    // paymentMethodで’でんさい’や’手形’が選択されている場合の追加バリデーション
-    if (
-      formData.value.paymentMethod.includes(DENSAI_NUM) ||
-      formData.value.paymentMethod.includes(HAND_NOTE_NUM)
-    ) {
-      if (formData.value.siteData === null || formData.value.siteData === 0) {
-        errors.push(FIELD_LABELS.siteData || 'siteData')
+    // 条件付き必須項目のバリデーション
+    const selectedPaymentMethods = formData.value.paymentMethod
+    for (const field in CONDITIONAL_REQUIRED_FIELDS_MAP) {
+      const key = field as keyof typeof CONDITIONAL_REQUIRED_FIELDS_MAP
+      const requiredForMethods = CONDITIONAL_REQUIRED_FIELDS_MAP[key]
+
+      const isFieldRequired = requiredForMethods.some((method) =>
+        selectedPaymentMethods.includes(method)
+      )
+
+      if (isFieldRequired) {
+        const value = formData.value[key as keyof TransactionCreditFormData]
+        if (
+          value === '' ||
+          value === '-' ||
+          value === null ||
+          // value === 0 のチェックを削除 (siteData, paymentRatio も同様)
+          (Array.isArray(value) && value.length === 0)
+        ) {
+          errors.push(FIELD_LABELS[field] || field)
+        }
       }
-      if (
-        formData.value.paymentRatio === null ||
-        formData.value.paymentRatio === 0
-      ) {
-        errors.push(FIELD_LABELS.paymentRatio || 'paymentRatio')
-      }
-    }
-    if (
-      formData.value.invoiceType === '完成' &&
-      !formData.value.inspectionDate
-    ) {
-      errors.push(FIELD_LABELS.inspectionDate || 'inspectionDate')
     }
     return errors
   }
