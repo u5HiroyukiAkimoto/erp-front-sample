@@ -14,8 +14,14 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   searchResultType: 'all',
-  creditTotal: () => ({ preTax: 110000, withTax: 121000 }), // ダミーデータ
-  debitTotal: () => ({ preTax: 55000, withTax: 60500 }), // ダミーデータ
+  creditTotal: () => ({
+    preTax: 0,
+    withTax: 0,
+  }),
+  debitTotal: () => ({
+    preTax: 0,
+    withTax: 0,
+  }),
 })
 
 const formatCurrency = (value: number) => {
@@ -27,17 +33,17 @@ const formatCurrency = (value: number) => {
 </script>
 
 <template>
-  <v-card elevation="2" rounded="lg">
+  <v-card elevation="1">
     <v-card-title class="text-h6 bg-blue-grey-lighten-5">
       <v-icon
         start
         icon="mdi-calculator-variant-outline"
         color="blue-grey-darken-1"
       />
-      検索結果サマリー
+      入出金集計
     </v-card-title>
     <v-divider />
-    <v-list dense class="py-0">
+    <v-list dense class="py-4">
       <template
         v-if="
           props.searchResultType === 'credits' ||
@@ -62,7 +68,8 @@ const formatCurrency = (value: number) => {
 
       <template
         v-if="
-          props.searchResultType === 'debits' || props.searchResultType === 'all'
+          props.searchResultType === 'debits' ||
+          props.searchResultType === 'all'
         "
       >
         <v-divider
