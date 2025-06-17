@@ -17,12 +17,12 @@ export type SearchConditions = {
   workName: string
   customerName: string
   dueDate: string | Date
-  categoryName: CategoryName | ''
+  categoryName: CategoryName | string
   isSbRelated: boolean
   debitsDate: string | Date
   amountMin: number | null
   amountMax: number | null
-  invoiceType: InvoiceType | ''
+  invoiceType: InvoiceType | string
   remarks: string
   startDate: string | Date
   endDate: string | Date
@@ -38,7 +38,7 @@ export type BaseTransactionSearchData = Omit<
   | 'debitsDate'
   | 'invoiceType'
 > & {
-  amountRange: [string, string] // amountMin と amountMax を結合
+  amountRange: [number | null, number | null] // amountMin と amountMax を結合
 }
 
 export type TabSpecificData = Partial<

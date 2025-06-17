@@ -47,7 +47,10 @@ export const useTransactionSearchQuery = () => {
       Object.entries(searchData).filter(([, value]) => {
         if (Array.isArray(value)) {
           return value.some(
-            (item) => item !== '' && item !== null && item !== undefined
+            (item) =>
+              (typeof item === 'string' ? item !== '' : true) &&
+              item !== null &&
+              item !== undefined
           )
         }
         return value !== '' && value !== null && value !== undefined
@@ -58,18 +61,10 @@ export const useTransactionSearchQuery = () => {
       Object.entries(filtered).reduce((acc, [key, value]) => {
         if (Array.isArray(value)) {
           if (key === 'amountRange') {
-            if (
-              value[0] !== '' &&
-              value[0] !== null &&
-              value[0] !== undefined
-            ) {
+            if (value[0] !== null && value[0] !== undefined) {
               acc.amountMin = String(value[0])
             }
-            if (
-              value[1] !== '' &&
-              value[1] !== null &&
-              value[1] !== undefined
-            ) {
+            if (value[1] !== null && value[1] !== undefined) {
               acc.amountMax = String(value[1])
             }
           } else if (key === 'createAt') {

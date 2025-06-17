@@ -48,10 +48,29 @@ const setSearchConditionsFromQuery = () => {
         } else {
           searchConditions.value[searchKey] = 'all' // デフォルト値
         }
-        return
+        continue
       }
 
-      searchConditions.value[searchKey] = value
+      // 型に応じて値を変換
+      if (searchKey === 'isSbRelated') {
+        searchConditions.value[searchKey] = value === 'true'
+      } else if (searchKey === 'amountMin' || searchKey === 'amountMax') {
+        const numValue = Number.parseInt(value, 10)
+        searchConditions.value[searchKey] = Number.isNaN(numValue)
+          ? null
+          : numValue
+      } else {
+        if (
+          searchKey === 'dueDate' ||
+          searchKey === 'startDate' ||
+          searchKey === 'endDate' ||
+          searchKey === 'debitsDate'
+        ) {
+          searchConditions.value[searchKey] = value ? dayjs(value).toDate() : ''
+        } else {
+          searchConditions.value[searchKey] = value as string
+        }
+      }
     }
   }
 }

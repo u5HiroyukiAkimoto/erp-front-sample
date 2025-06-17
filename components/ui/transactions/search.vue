@@ -49,10 +49,10 @@ const resetForm = () => {
   searchConditions.value.startDate = ''
   searchConditions.value.endDate = ''
   searchConditions.value.categoryName = ''
-  searchConditions.value.isSbRelated = ''
+  searchConditions.value.isSbRelated = false
   searchConditions.value.debitsDate = ''
-  searchConditions.value.amountMin = ''
-  searchConditions.value.amountMax = ''
+  searchConditions.value.amountMin = null
+  searchConditions.value.amountMax = null
   searchConditions.value.invoiceType = ''
   searchConditions.value.remarks = ''
 }
