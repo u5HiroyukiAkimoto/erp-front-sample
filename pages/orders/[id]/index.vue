@@ -12,8 +12,8 @@ definePageMeta({
     },
   ],
 })
-const snackbarStore = useSnackbarStore()
-const { showError } = snackbarStore // showSuccessは一旦コメントアウト中のため消しています
+// const snackbarStore = useSnackbarStore()
+// const { showSuccess, showError } = snackbarStore
 
 // const creditStore = useCreditStore()
 // const { resetForm, getCreditData, deleteCreditData } = creditStore
@@ -46,29 +46,6 @@ const isSubmitting = ref(false) //
 //     isSubmitting.value = false
 //   }
 // }
-
-const onClickDelete = async () => {
-  showError('現在削除機能は実装されていません')
-
-  //   if (isSubmitting.value) return
-  //   if (!confirm('オーダーIDを削除しますか？')) return
-
-  //   if (!id || typeof id !== 'string') {
-  // showError('オーダーIDに紐づく情報が見つかりません。')
-  // return
-  //   }
-
-  //   isSubmitting.value = true
-  //   try {
-  //     await deleteCreditData(id)
-  //     showSuccess('オーダーIDを削除しました。')
-  //     navigateTo('/orders')
-  //   } catch (err) {
-  //     handleApiError(err, 'オーダーIDの削除に失敗しました。')
-  //   } finally {
-  //     isSubmitting.value = false
-  //   }
-}
 </script>
 
 <template>
