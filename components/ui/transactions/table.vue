@@ -2,7 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
-  id: string
+  id: number
   type: string
   department: string
   project: string
@@ -292,7 +292,7 @@ const headers = [
 
 const onClickSelect = (e: Event, row: { item: Item }) => {
   const typeEn = row.item.type === '入金' ? 'credit' : 'debit'
-  const params = { type: typeEn, id: row.item.id }
+  const params = { type: typeEn, id: `${row.item.id}` }
   emit('click', params)
 }
 

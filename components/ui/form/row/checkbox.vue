@@ -2,6 +2,7 @@
 type Option = {
   value: string | number
   label: string
+  active?: boolean // 活性非活性制御
 }
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
   tooltip?: string
   options: readonly Option[]
   required?: boolean
-  isEditable: boolean
+  isEditable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -60,12 +61,18 @@ const rules = [
         v-for="option in options"
         :key="option.value"
         v-model="modelValue"
-        :label="option.label"
         :value="option.value"
+        :disabled="!option.active"
         color="primaryDark"
         density="compact"
         :rules
-      />
+      >
+        <template #label>
+          <span :class="{ 'line-through opacity-60': !option.active }">
+            {{ option.label }}
+          </span>
+        </template>
+      </v-checkbox-btn>
 
       <slot />
     </div>

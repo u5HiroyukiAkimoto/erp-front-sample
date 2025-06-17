@@ -18,6 +18,32 @@ const emit = defineEmits<Emit>()
 
 const creditStore = useCreditStore()
 const { formData } = storeToRefs(creditStore)
+const { updateConstructionName, resetForm } = creditStore
+
+const orderStore = useOrderStore()
+const { orders } = storeToRefs(orderStore)
+
+type Order = {
+  value: number
+  title: string
+}
+const ordersList = computed<Order[]>(() => {
+  return orders.value.map((order) => ({
+    value: order.id,
+    title: `${order.id}: (${order.projectName})`,
+  }))
+})
+
+watch(
+  () => formData.value.orderId,
+  (newOrderId) => {
+    const selectedOrder = orders.value.find((order) => order.id === newOrderId)
+
+    if (!selectedOrder) return
+    updateConstructionName(selectedOrder.projectName)
+  }
+)
+
 const { showError } = useSnackbarStore()
 
 const { validate } = useValidateCreditForm()
@@ -35,17 +61,31 @@ const onSubmit = async () => {
 const route = useRoute()
 const onClickToEditPage = () => {
   navigateTo(`/transactions/credit/${route.params.id}/edit`)
+  resetForm()
 }
 const onClickDelete = () => {
   emit('delete')
+  resetForm()
+}
+const router = useRouter()
+const onCancel = () => {
+  router.go(-1)
+  resetForm()
 }
 </script>
 
 <template>
   <UiTransactionsCreditForm
+    v-if="isEditable"
     v-model="formData"
-    :is-editable="isEditable"
+    :orders="ordersList"
     @submit="onSubmit"
+    @cancel="onCancel"
+  />
+
+  <UiTransactionsCreditReadonly
+    v-else
+    v-model="formData"
     @to-edit-page="onClickToEditPage"
     @delete="onClickDelete"
   />

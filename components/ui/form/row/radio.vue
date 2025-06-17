@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { options, required } = toRefs(props)
 
-const modelValue = defineModel<string | number | boolean>()
+const modelValue = defineModel<string | number | boolean | null>()
 const rules = [
   (value: string | number | boolean | undefined) => {
     return required.value ? !!value || '必須項目です' : true
@@ -33,7 +33,10 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm grid items-center !border-gray" :class="`grid-cols-${col}`">
+  <div
+    class="text-sm grid items-center !border-gray"
+    :class="`grid-cols-${col}`"
+  >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
@@ -57,10 +60,11 @@ const rules = [
       />
     </div>
 
-    <div v-if="isEditable" class="px-2 mt-4 col-span-2">
+    <div class="px-2 mt-4 col-span-2">
       <v-radio-group
         v-model="modelValue"
         :inline="!column"
+        :disabled="!isEditable"
         color="primaryDark"
         density="compact"
       >
@@ -73,12 +77,6 @@ const rules = [
           :rules
         />
       </v-radio-group>
-    </div>
-
-    <div v-else class="px-2">
-      <span class="text-gray-700">
-        {{ options.find((o) => o.value === modelValue)?.label || '未選択' }}
-      </span>
     </div>
   </div>
 </template>

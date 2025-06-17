@@ -24,12 +24,23 @@ export const SUBJECT_OPTIONS = [
 ] as const
 
 export const PAYMENT_METHOD_OPTIONS = [
-  { label: '現金振込', value: 1 },
-  { label: 'でんさい', value: 2 },
-  { label: '手形', value: 3 },
+  { label: '現金振込', value: 1, active: true },
+  { label: 'でんさい', value: 2, active: true },
+  { label: '手形', value: 3, active: true },
 ] as const
 
 export const SB_RELATED_WORK_OPTIONS = [
   { label: 'SB関連工事', value: true },
   { label: 'SB関連工事ではない', value: false },
+] as const
+
+export const CASH_NUM = 1
+export const ERMC_NUM = 2
+export const NOTE_PAYMENT_NUM = 3
+
+export const SITE_OPTIONS = [
+  { label: '30日', value: 30 },
+  { label: '60日', value: 60 },
+  { label: '90日', value: 90 },
+  { label: '120日', value: 120 },
 ] as const
