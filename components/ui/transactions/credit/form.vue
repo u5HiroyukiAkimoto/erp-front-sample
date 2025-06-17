@@ -11,10 +11,22 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
+type Order = {
+  value: number
+  title: string
+}
+type Props = {
+  orders: Order[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  orders: () => [],
+})
+
 const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
-    orderId: '',
+    orderId: 0,
     customerName: '',
     constructionName: '',
     amountExTax: null,
@@ -28,11 +40,11 @@ const formData = defineModel<TransactionCreditFormData>({
     categoryId: null,
     paymentMethod: [],
     expectedCreditDate: null,
-    occurrenceDate: null,
+    billIssueDate: null,
     siteData: null,
-    paymentDueDate: null,
-    paymentRatio: null,
-    inspectionDate: null,
+    billDueDate: null,
+    billRatio: null,
+    acceptanceDate: null,
     remarks: '',
   },
 })
@@ -46,12 +58,6 @@ const isNewPage = computed(() => route.name === 'transactions-credit-new')
 const handleSubmit = () => {
   emit('submit')
 }
-
-// dummy
-const orderItems = [
-  { value: 'order123', title: 'order123' },
-  { value: 'order456', title: 'order456' },
-]
 
 const CUSTOMER_NAME_MAX_LENGTH = 50
 const TEXT_AREA_MAX_LENGTH = 512
@@ -149,7 +155,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="オーダーID/物件ID"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
-        :items="orderItems"
+        :items="props.orders"
         class="border-b lg:border-r lg:border-t"
       />
 
@@ -173,13 +179,22 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowTextField
-        v-model="formData.amountExTax"
+        v-model="formData.branchCode"
+        :required="false"
+        label="枝番号"
+        tooltip="枝番号を入力"
+        placeholder="例: 001-支店"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.amountPreTax"
         :required="true"
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowRadio
@@ -188,17 +203,17 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="税率"
         tooltip="税率を選択"
         :options="TAX_RATE_OPTIONS"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
-        v-model="formData.amountIncTax"
+        v-model="formData.amountWithTax"
         :required="true"
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
         placeholder="例: 1000000"
         append-text="円"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowTextField
@@ -207,7 +222,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowTextField
@@ -216,7 +231,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="請求書番号"
         tooltip="請求書番号を入力"
         placeholder="例: INV-2023-001"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowDate
@@ -225,7 +240,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="請求日"
         tooltip="請求日を入力"
         placeholder="例: 2023/10/01"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowDate
@@ -234,7 +249,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="計上日"
         tooltip="計上日を入力"
         placeholder="例: 2023/10/31"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowRadio
@@ -267,7 +282,6 @@ const areDetailedPaymentFieldsApplicable = computed(
       <UiFormRowDate
         v-model="formData.expectedCreditDate"
         :required="isExpectedCreditDateApplicable"
-        :is-editable="isExpectedCreditDateApplicable"
         :disabled="!isExpectedCreditDateApplicable"
         label="入金予定日"
         tooltip="入金予定日を入力"
@@ -276,14 +290,13 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.occurrenceDate"
+        v-model="formData.billIssueDate"
         :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="発生日"
         tooltip="発生日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowRadio
@@ -296,40 +309,38 @@ const areDetailedPaymentFieldsApplicable = computed(
         tooltip="サイトを30, 60, 90, 120日から選択または入力"
         placeholder="例: 30"
         append-text="日"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.billDueDate"
         :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="支払期日"
         tooltip="支払期日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="border-b lg:border-r lg:border-l"
       />
 
       <UiFormRowNumberField
-        v-model="formData.paymentRatio"
+        v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
         placeholder="例: 30"
-        append-text="%"
         class="border-b lg:border-r"
+        append-text="%"
       />
 
       <UiFormRowDate
-        v-model="formData.inspectionDate"
+        v-model="formData.acceptanceDate"
         :required="true"
         label="検収日"
         tooltip="検収日を入力"
         placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
+        class="lg:border-r lg:border-l"
       />
 
       <UiFormRowTextarea
@@ -338,7 +349,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
         tooltip="備考を入力"
-        class="lg:col-span-2 border-b lg:border-r lg:border-l"
+        class="lg:col-span-2 border-t border-b lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

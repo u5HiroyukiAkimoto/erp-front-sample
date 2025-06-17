@@ -10,6 +10,18 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
+type Order = {
+  value: number
+  title: string
+}
+type Props = {
+  orders: Order[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  orders: () => [],
+})
+
 const formData = defineModel<TransactionDebitFormData>({
   default: {
     orderNumber: '',
@@ -22,10 +34,10 @@ const formData = defineModel<TransactionDebitFormData>({
     taxRate: '10%',
     paymentMethod: [],
     expectedDebitDate: '',
-    occurrenceDate: '',
+    billIssueDate: '',
     siteData: 0,
-    paymentDueDate: '',
-    paymentRatio: 0,
+    billDueDate: '',
+    billRatio: 0,
     remarks: '',
   },
 })
@@ -41,10 +53,6 @@ const handleSubmit = () => {
 }
 
 // FIXME: dummy
-const orderItems = [
-  { value: 'order123', title: 'order123' },
-  { value: 'order456', title: 'order456' },
-]
 const payeeNameItems = [
   { value: '株式会社サンプル', title: '株式会社サンプル' },
   { value: '株式会社テスト', title: '株式会社テスト' },
@@ -142,7 +150,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         label="オーダーID"
         tooltip="オーダーIDを選択または入力"
         placeholder="例: order123"
-        :items="orderItems"
+        :items="props.orders"
         class="border-b lg:border-t lg:border-r lg:border-l"
       />
 
@@ -222,7 +230,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.occurrenceDate"
+        v-model="formData.billIssueDate"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="発生日"
@@ -245,7 +253,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowDate
-        v-model="formData.paymentDueDate"
+        v-model="formData.billDueDate"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="支払期日"
@@ -255,7 +263,7 @@ const areDetailedPaymentFieldsApplicable = computed(
       />
 
       <UiFormRowNumberField
-        v-model="formData.paymentRatio"
+        v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="比率"

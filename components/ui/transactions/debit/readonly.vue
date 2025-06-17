@@ -20,10 +20,10 @@ const formData = defineModel<TransactionDebitFormData>({
     taxRate: '10%',
     paymentMethod: [],
     expectedDebitDate: '',
-    occurrenceDate: '',
+    billIssueDate: '',
     siteData: 0,
-    paymentDueDate: '',
-    paymentRatio: 0,
+    billDueDate: '',
+    billRatio: 0,
     remarks: '',
   },
 })
@@ -73,15 +73,15 @@ const formatExpectedDebitDate = computed(() => {
     : ''
 })
 
-const formatOccurrenceDate = computed(() => {
-  return formData.value.occurrenceDate
-    ? dayjs(formData.value.occurrenceDate).format('YYYY/MM/DD')
+const formatbillIssueDate = computed(() => {
+  return formData.value.billIssueDate
+    ? dayjs(formData.value.billIssueDate).format('YYYY/MM/DD')
     : ''
 })
 
-const formatPaymentDueDate = computed(() => {
-  return formData.value.paymentDueDate
-    ? dayjs(formData.value.paymentDueDate).format('YYYY/MM/DD')
+const formatbillDueDate = computed(() => {
+  return formData.value.billDueDate
+    ? dayjs(formData.value.billDueDate).format('YYYY/MM/DD')
     : ''
 })
 </script>
@@ -151,7 +151,7 @@ const formatPaymentDueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      :model-value="formatOccurrenceDate"
+      :model-value="formatbillIssueDate"
       label="発生日"
       class="border-b lg:border-r lg:border-l"
     />
@@ -164,13 +164,13 @@ const formatPaymentDueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      :model-value="formatPaymentDueDate"
+      :model-value="formatbillDueDate"
       label="支払期日"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.paymentRatio"
+      v-model="formData.billRatio"
       label="比率"
       append-text="%"
       class="border-b lg:border-r"

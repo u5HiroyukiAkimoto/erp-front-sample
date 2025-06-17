@@ -18,12 +18,12 @@ const initialFormData: TransactionDebitFormData = {
   payeeName: '',
   amountExTax: '',
   amountIncTax: '',
-  taxRate: '10%',
+  taxRate: 'STANDARD_8',
   expectedDebitDate: '',
-  occurrenceDate: '',
-  paymentDueDate: '',
+  billIssueDate: '',
+  billDueDate: '',
   paymentMethod: [],
-  paymentRatio: 0,
+  billRatio: 0,
   siteData: 0,
   remarks: '',
 }
@@ -53,14 +53,18 @@ export const useDebitStore = defineStore('debit', () => {
 
       // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
       if (!newIncludesNotePayment && !newIncludesERMC) {
-        formData.value.occurrenceDate = ''
+        formData.value.billIssueDate = ''
         formData.value.siteData = 0
-        formData.value.paymentDueDate = ''
-        formData.value.paymentRatio = 0
+        formData.value.billDueDate = ''
+        formData.value.billRatio = 0
       }
     },
     { deep: true }
   )
+
+  const updateConstructionName = (constructionName: string) => {
+    formData.value.constructionName = constructionName
+  }
 
   // フォームデータを初期値にリセット
   const resetForm = () => {
@@ -120,19 +124,18 @@ export const useDebitStore = defineStore('debit', () => {
 
       formData.value = {
         orderNumber: apiData.order_number || '',
-        orderId: String(apiData.order_id),
+        orderId: apiData.order_id,
         categoryId: apiData.category_id,
         constructionName: '', // FIXME: API修正待ち
         payeeName: apiData.supplier_name || '',
         amountExTax: String(apiData.amount_pre_tax),
         amountIncTax: String(apiData.amount_with_tax),
-        taxRate:
-          apiData.tax_category === '課税' ? `${apiData.tax_rate}%` : '非課税',
+        taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
         expectedDebitDate: apiData.expected_debit_date || '',
         paymentMethod,
-        occurrenceDate: '', // FIXME: API修正待ち
-        paymentDueDate: '', // FIXME: API修正待ち
-        paymentRatio: apiData.electronic_bill_ratio || 0,
+        billIssueDate: '', // FIXME: API修正待ち
+        billDueDate: '', // FIXME: API修正待ち
+        billRatio: apiData.electronic_bill_ratio || 0,
         siteData: apiData.site_days,
         remarks: apiData.remarks || '',
       }
@@ -183,6 +186,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   return {
     formData,
+    updateConstructionName,
     resetForm,
     setFormData,
     getDebitData,

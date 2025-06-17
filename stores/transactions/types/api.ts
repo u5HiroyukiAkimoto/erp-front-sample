@@ -13,28 +13,13 @@ import type {
  */
 export type PaymentCategory =
   | 'CASH'
-  | 'BILL'
   | 'ELECTRONIC_BILL'
+  | 'BILL'
   | 'CASH_AND_BILL'
-  | 'CASH_AND_ELECTRONIC_BILL'
+  | 'CASH_AND_ELECTRONIC_BILL' // 入金方法
 
-// ── 失敗時のレスポンス ──
-export type ApiErrorResponse = {
-  /** エラーコード (例: "5001") */
-  meta: string
-  /** エラーメッセージ (例: "事業所IDが必須です。") */
-  message: string
-}
-
-// ── 成功時のレスポンス ──
-// T が何であれ、meta/message は絶対に含まれないと明示
-export type ApiSuccessResponse<T> = T & {
-  meta?: undefined
-  message?: undefined
-}
-
-// ── 汎用レスポンス ──
-export type ApiResponse<T> = ApiErrorResponse | ApiSuccessResponse<T>
+export type TaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0'
+export type TaxRate = 'STANDARD_8' | 'STANDARD_10' | 'REDUCED_8'
 
 // ── 出金APIレスポンス ──
 export type DebitApiResponse = {
@@ -59,7 +44,7 @@ export type DebitApiResponse = {
   amount_pre_tax: number
   amount_with_tax: number
   tax_category: string
-  tax_rate: 8 | 10
+  tax_rate: TaxRate
   qualified_business_number: number
   invoice_issue_date: string
   recording_date: string
@@ -81,45 +66,49 @@ export type DebitApiResponse = {
 
 // ── 入金APIレスポンス ──
 export type CreditApiResponse = {
-  id: number
-  department_id: number
-  department_code: string
-  department_name: string
-  project_id: number
-  project_name: string
-  project_code: string
-  order_number: string
+  id: string // 入金ID
+  department_id: number // 部門 ID オーダーが紐づく部門
+  department_code: string // 部門コード オーダーが紐づく部門
+  department_name: string // 部門名 オーダーが紐づく部門
+  project_id: number // プロジェクト ID
+  project_name: string // プロジェクト名
+  project_code: string // プロジェクトコード
+  order_id: number // オーダーID
+  order_code: string // オーダーコード
   order_name: string // 工事名
-  site_id: number
-  site_code: string
-  supplier_id: number // 取引先ID
+  is_sb_related: boolean // SB関連工事か否か
+  site_id: number // サイト ID
+  site_code: string // サイトコード
+  supplier_id: number // 取引先 ID
   supplier_name: string // 取引先名
-  category_id: number
-  category_code: number
-  category_name: CategoryName
-  is_sb_related: boolean
-  amount_pre_tax: number
-  amount_with_tax: number
-  tax_category: string
-  tax_rate: 8 | 10
-  qualified_business_number: number
+  category_id: number // 科目 ID
+  category_code: number // 科目コード
+  category_name: string // 科目名
+  order_number: string // 注文書番号
+  branch_code: string // 枝番
+  amount_pre_tax: number // 金額(税別)
+  amount_with_tax: number // 金額(税込)
+  tax_category: TaxCategory // 課税区分
+  tax_rate: TaxRate // 税率
+  qualified_business_number: number // 適格事業者番号
   invoice_number: string // 請求書番号
-  invoice_date: string
-  acceptance_date: string // inspectionDate に対応
-  recording_date: string // recordingDate に対応
-  expected_credit_date: string
-  invoice_type: InvoiceType
-  credit_category: PaymentCategory // 入金方法のカテゴリ
-  site_days: number // siteData に対応
-  credit_due_date: string // FIXME: 用途不明なため、一旦そのまま定義
-  electronic_bill_ratio: number // 比率
-  remarks: string
-  employee_id: number
-  employee_number: number
-  last_name: string
-  first_name: string
-  email: string
-  created_at: string
-  updated_at: string
-  deleted_at: string | null
+  invoice_date: string // 請求書発行日 (YYYY-MM-DD)
+  acceptance_date: string // 検収日 (YYYY-MM-DD)
+  recording_date: string // 計上日 (YYYY-MM-DD)
+  expected_credit_date: string // 入金予定日 (YYYY-MM-DD)
+  invoice_type: InvoiceType // 請求書種類
+  credit_method: PaymentCategory // 入金方法
+  bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
+  bill_site_days: number | null // サイト日数(手形の場合)
+  bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
+  bill_ratio: number | null // 手形比率
+  remarks: string | null // 備考
+  employee_id: number // 作成者 (社員 ID)
+  employee_number: number // 社員番号
+  last_name: string // 社員名 姓
+  first_name: string // 社員名 名
+  email: string // メールアドレス
+  created_at: string // 作成日時 (ISO 8601)
+  updated_at: string // 更新日時 (ISO 8601)
+  deleted_at: string | null // 削除日時 (ISO 8601)
 }

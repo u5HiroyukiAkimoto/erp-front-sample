@@ -21,9 +21,25 @@ const { resetForm, postDebitData } = debitStore
 
 const { handleApiError } = useApiErrorHandling()
 
-onMounted(() => {
+onMounted(async () => {
   resetForm()
+  await fetchOrderList()
 })
+
+const orderStore = useOrderStore()
+const { fetchOrders } = orderStore
+const fetching = ref(false)
+const fetchOrderList = async () => {
+  fetching.value = true
+  const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
+  try {
+    await fetchOrders(departmentId)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
 
 const isSubmitting = ref(false)
 const onSubmit = async () => {
@@ -40,11 +56,13 @@ const onSubmit = async () => {
   }
   isSubmitting.value = false
 }
+
+const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
   <v-overlay
-    v-model="isSubmitting"
+    v-model="apiFetching"
     class="align-center justify-center"
     persistent
     scrim="blue-grey-darken-1"

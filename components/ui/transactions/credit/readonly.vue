@@ -4,8 +4,7 @@ import type { TransactionCreditFormData } from '@/components/containers/transact
 import {
   SITE_OPTIONS,
   SUBJECT_OPTIONS,
-  TAX_RATE_OPTIONS,
-  INVOICE_TYPE_OPTIONS,
+  // TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
 
@@ -15,9 +14,9 @@ const formData = defineModel<TransactionCreditFormData>({
     orderId: '',
     customerName: '',
     constructionName: '',
-    amountExTax: null,
+    amountPreTax: null,
     taxRate: null,
-    amountIncTax: null,
+    amountWithTax: null,
     qualifiedBusinessNumber: '',
     invoiceNumber: '',
     invoiceDate: null,
@@ -26,11 +25,11 @@ const formData = defineModel<TransactionCreditFormData>({
     categoryId: null,
     paymentMethod: [],
     expectedCreditDate: null,
-    occurrenceDate: null,
+    billIssueDate: null,
     siteData: null,
-    paymentDueDate: null,
-    paymentRatio: null,
-    inspectionDate: null,
+    billDueDate: null,
+    billRatio: null,
+    acceptanceDate: null,
     remarks: '',
   },
 })
@@ -48,11 +47,13 @@ const subjectLabel = computed(() => {
   return selectedSubject ? selectedSubject.label : ''
 })
 
+// FIXME: taxRateLabelの計算を修正
 const taxRateLabel = computed(() => {
-  const selectedTaxRate = TAX_RATE_OPTIONS.find(
-    (option) => option.value === formData.value.taxRate
-  )
-  return selectedTaxRate ? selectedTaxRate.label : ''
+  // const selectedTaxRate = TAX_RATE_OPTIONS.find(
+  //   (option) => option.value === formData.value.taxRate
+  // )
+  // return selectedTaxRate ? selectedTaxRate.label : ''
+  return formData.value.taxRate
 })
 
 const paymentMethodLabels = computed(() => {
@@ -62,7 +63,7 @@ const paymentMethodLabels = computed(() => {
       const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
         (option) => option.value === value
       )
-      return selectedMethod ? selectedMethod.label : ''
+      return selectedMethod ? selectedMethod.label : '-'
     })
     .filter((label) => label)
     .join(', ')
@@ -72,31 +73,41 @@ const siteLabel = computed(() => {
   const selectedSite = SITE_OPTIONS.find(
     (option) => option.value === formData.value.siteData
   )
-  return selectedSite ? selectedSite.label : ''
-})
-
-const invoiceTypeLabel = computed(() => {
-  const selectedInvoiceType = INVOICE_TYPE_OPTIONS.find(
-    (option) => option.value === formData.value.invoiceType
-  )
-  return selectedInvoiceType ? selectedInvoiceType.label : ''
+  return selectedSite ? selectedSite.label : '-'
 })
 
 const formatInvoiceDate = computed(() => {
+  if (formData.value.invoiceDate === '-') return '-'
   return formData.value.invoiceDate
     ? dayjs(formData.value.invoiceDate).format('YYYY/MM/DD')
     : ''
 })
 
 const formatRecordingDate = computed(() => {
+  if (formData.value.recordingDate === '-') return '-'
   return formData.value.recordingDate
     ? dayjs(formData.value.recordingDate).format('YYYY/MM/DD')
     : ''
 })
 
 const formatExpectedCreditDate = computed(() => {
+  if (formData.value.expectedCreditDate === '-') return '-'
   return formData.value.expectedCreditDate
     ? dayjs(formData.value.expectedCreditDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatAcceptanceDate = computed(() => {
+  if (formData.value.acceptanceDate === '-') return '-'
+  return formData.value.acceptanceDate
+    ? dayjs(formData.value.acceptanceDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatBillIssueDate = computed(() => {
+  if (formData.value.billIssueDate === '-') return '-'
+  return formData.value.billIssueDate
+    ? dayjs(formData.value.billIssueDate).format('YYYY/MM/DD')
     : ''
 })
 </script>
@@ -132,112 +143,119 @@ const formatExpectedCreditDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountExTax"
+      v-model="formData.branchCode"
+      label="枝番号"
+      tooltip="枝番号を入力"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      v-model="formData.amountPreTax"
       label="請求金額（税別）"
       tooltip="請求金額（税別）を入力"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="taxRateLabel"
       label="税率"
       tooltip="税率を選択"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountIncTax"
+      v-model="formData.amountWithTax"
       label="請求金額（税込）"
       tooltip="請求金額（税込）を入力"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formData.qualifiedBusinessNumber"
       label="適格事業者番号"
       tooltip="適格事業者番号を入力"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.invoiceNumber"
       label="請求書番号"
       tooltip="請求書番号を入力"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formatInvoiceDate"
       label="請求日"
       tooltip="請求日を入力"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       :model-value="formatRecordingDate"
       label="計上日"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      :model-value="invoiceTypeLabel"
+      :model-value="formData.invoiceType"
       label="請求の種別"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       :model-value="subjectLabel"
       label="科目名"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="paymentMethodLabels"
       label="入金方法"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formatExpectedCreditDate"
       label="入金予定日"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      v-model="formData.occurrenceDate"
+      v-model="formatBillIssueDate"
       label="発生日"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="siteLabel"
       label="サイト"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      v-model="formData.paymentDueDate"
+      v-model="formData.billDueDate"
       label="支払期日"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      v-model="formData.paymentRatio"
-      label="比率"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.inspectionDate"
-      label="検収日"
+      v-model="formData.billRatio"
+      label="比率"
       class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
+      v-model="formatAcceptanceDate"
+      label="検収日"
+      class="lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
       cols="6"
-      class="border-b lg:border-r lg:border-l lg:col-span-2"
+      class="border-b border-t lg:border-r lg:border-l lg:col-span-2"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-between">
