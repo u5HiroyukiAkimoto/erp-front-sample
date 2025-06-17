@@ -75,7 +75,7 @@ export const useValidateDebitForm = () => {
           value === '' ||
           value === '-' ||
           value === null ||
-          value === 0 || // サイトや比率が0の場合もエラーとする
+          value === 0 ||
           (Array.isArray(value) && value.length === 0)
         ) {
           errors.push(FIELD_LABELS[field] || field)
