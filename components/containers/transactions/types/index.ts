@@ -46,10 +46,12 @@ export type TransactionDebitFormData = {
   // 支払い先情報
   payeeName: string // 支払い先名
   // 金額情報
+  taxCategory: TaxCategory | null // 税区分
+  taxRate: TaxRate | null // 税率
   amountExTax: string // 支払金額（税別）
   amountIncTax: string // 支払金額（税込）
-  taxRate: TaxRate // 税率
   // 請求情報(請求書発行日、計上日、支払予定日)
+  qualifiedBusinessNumber: number | string // 適格事業者番号
   paymentMethod: number[] // 複数選択可能
   expectedDebitDate: string // 支払予定日
   billIssueDate: string // 発生日

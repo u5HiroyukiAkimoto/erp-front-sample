@@ -18,7 +18,9 @@ const initialFormData: TransactionDebitFormData = {
   payeeName: '',
   amountExTax: '',
   amountIncTax: '',
-  taxRate: 'STANDARD_8',
+  taxCategory: null,
+  taxRate: null,
+  qualifiedBusinessNumber: '',
   expectedDebitDate: '',
   billIssueDate: '',
   billDueDate: '',
@@ -32,6 +34,28 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
+  // 税率の変更を監視
+  watch(
+    () => formData.value.taxRate,
+    (newVal) => {
+      if (newVal === 'NON_TAXABLE_0') {
+        formData.value.taxCategory = 'NON_TAXABLE_0'
+      } else {
+        formData.value.taxCategory = 'TAXABLE_11'
+      }
+    },
+    { immediate: true }
+  )
+  // 適格事業者番号の変更を監視
+  watch(
+    () => formData.value.qualifiedBusinessNumber,
+    (newVal) => {
+      if (newVal) return
+      formData.value.taxRate = null
+    },
+    { immediate: true }
+  )
+  // 入金方法の変更を監視
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
@@ -127,7 +151,9 @@ export const useDebitStore = defineStore('debit', () => {
       payeeName: apiData.supplier_name || '',
       amountExTax: String(apiData.amount_pre_tax),
       amountIncTax: String(apiData.amount_with_tax),
+      taxCategory: apiData.tax_category || null,
       taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
+      qualifiedBusinessNumber: apiData.qualified_business_number || '',
       expectedDebitDate: apiData.expected_debit_date || '',
       paymentMethod,
       billIssueDate: '', // FIXME: API修正待ち

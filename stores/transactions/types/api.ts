@@ -44,7 +44,7 @@ export type DebitApiResponse = {
   is_sb_related: boolean
   amount_pre_tax: number
   amount_with_tax: number
-  tax_category: string
+  tax_category: TaxCategory
   tax_rate: TaxRate
   qualified_business_number: number
   invoice_issue_date: string
