@@ -21,6 +21,7 @@ const BASE_REQUIRED_FIELDS = [
   'invoiceType',
   'categoryId',
   'paymentMethod',
+  'acceptanceDate',
 ] as const
 
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
@@ -96,7 +97,7 @@ export const useValidateCreditForm = () => {
           value === '' ||
           value === '-' ||
           value === null ||
-          // value === 0 のチェックを削除 (siteData, billRatio も同様)
+          value === 0 ||
           (Array.isArray(value) && value.length === 0)
         ) {
           errors.push(FIELD_LABELS[field] || field)

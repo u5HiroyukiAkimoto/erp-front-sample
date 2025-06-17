@@ -7,7 +7,7 @@
     "build-stg": "nuxt generate --dotenv .env.staging",
     "build-prod": "nuxt generate --dotenv .env.production",
     "dev": "nuxt dev --dotenv .env.development",
-    "generate": "nuxt generate",
+    "generate": "nuxt generate --dotenv .env.production",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",

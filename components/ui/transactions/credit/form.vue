@@ -282,7 +282,6 @@ const areDetailedPaymentFieldsApplicable = computed(
       <UiFormRowDate
         v-model="formData.expectedCreditDate"
         :required="isExpectedCreditDateApplicable"
-        :is-editable="isExpectedCreditDateApplicable"
         :disabled="!isExpectedCreditDateApplicable"
         label="入金予定日"
         tooltip="入金予定日を入力"
@@ -293,7 +292,6 @@ const areDetailedPaymentFieldsApplicable = computed(
       <UiFormRowDate
         v-model="formData.billIssueDate"
         :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="発生日"
         tooltip="発生日を入力"
@@ -317,7 +315,6 @@ const areDetailedPaymentFieldsApplicable = computed(
       <UiFormRowDate
         v-model="formData.billDueDate"
         :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="支払期日"
         tooltip="支払期日を入力"
@@ -325,17 +322,16 @@ const areDetailedPaymentFieldsApplicable = computed(
         class="border-b lg:border-r lg:border-l"
       />
 
-      <UiFormRowTextField
+      <UiFormRowNumberField
         v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
         label="比率"
         tooltip="比率を入力"
         :precision="2"
         placeholder="例: 30"
-        append-text="%"
         class="border-b lg:border-r"
+        append-text="%"
       />
 
       <UiFormRowDate
