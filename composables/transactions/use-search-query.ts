@@ -8,44 +8,97 @@ import type {
 import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
 export const useTransactionSearchQuery = () => {
+  // APIクエリパラメータキーからSearchConditionsキーへのマッピング
+  const apiToSearchMap: { [apiParam: string]: keyof SearchConditions } = {
+    type: 'tab',
+    'branch-name': 'branchName',
+    department: 'department',
+    'project-name': 'projectName',
+    'site-id': 'siteId',
+    'order-id': 'orderId',
+    'order-name': 'orderName',
+    'work-name': 'workName',
+    'customer-name': 'customerName',
+    'due-date': 'dueDate',
+    'start-date': 'startDate',
+    'end-date': 'endDate',
+    'category-name': 'categoryName',
+    'is-sb-related': 'isSbRelated',
+    'debits-date': 'debitsDate',
+    'amount-min': 'amountMin',
+    'amount-max': 'amountMax',
+    'invoice-type': 'invoiceType',
+    remarks: 'remarks',
+  }
+
   const setSearchConditionsFromQuery = (
     query: LocationQuery,
     searchConditions: Ref<SearchConditions>
   ) => {
-    for (const key in searchConditions.value) {
-      if (
-        Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
-        query[key] !== undefined
-      ) {
-        const value = query[key] as string // queryの値はstringかstring[]なのでstringにキャスト
-        const searchKey = key as keyof SearchConditions
+    // URLクエリのキーを反復処理
+    for (const queryApiKey in query) {
+      if (Object.prototype.hasOwnProperty.call(query, queryApiKey)) {
+        // APIキーをSearchConditionsのキーにマッピング
+        const searchConditionKey = apiToSearchMap[queryApiKey]
 
-        if (searchKey === 'tab') {
-          if (value === 'all' || value === 'credit' || value === 'debits') {
-            searchConditions.value[searchKey] = value as Tabs
-          } else {
-            searchConditions.value[searchKey] = 'all' // デフォルト値
-          }
-          continue
-        }
-
-        // 型に応じて値を変換
-        if (searchKey === 'isSbRelated') {
-          searchConditions.value[searchKey] = value === 'true'
-        } else if (searchKey === 'amountMin' || searchKey === 'amountMax') {
-          const numValue = Number.parseInt(value, 10)
-          searchConditions.value[searchKey] = Number.isNaN(numValue)
-            ? null
-            : numValue
-        } else if (
-          searchKey === 'dueDate' ||
-          searchKey === 'startDate' ||
-          searchKey === 'endDate' ||
-          searchKey === 'debitsDate'
+        if (
+          searchConditionKey &&
+          Object.prototype.hasOwnProperty.call(
+            searchConditions.value,
+            searchConditionKey
+          )
         ) {
-          searchConditions.value[searchKey] = value ? dayjs(value).toDate() : ''
-        } else {
-          searchConditions.value[searchKey] = value
+          const rawValue = query[queryApiKey]
+          // 値がnullまたはundefinedの場合はスキップ
+          if (rawValue === null || rawValue === undefined) {
+            continue
+          }
+
+          // 値が配列の場合は最初の要素を使用し、それ以外の場合はそのまま使用
+          const value = Array.isArray(rawValue) ? rawValue[0] : rawValue
+
+          // 後続の解析のために値を文字列に強制変換
+          const stringValue = String(value)
+
+          // 型固有の変換
+          if (searchConditionKey === 'tab') {
+            if (
+              stringValue === 'all' ||
+              stringValue === 'credit' ||
+              stringValue === 'debits'
+            ) {
+              searchConditions.value[searchConditionKey] = stringValue as Tabs
+            } else {
+              searchConditions.value[searchConditionKey] = 'all' // デフォルト値
+            }
+          } else if (searchConditionKey === 'isSbRelated') {
+            searchConditions.value[searchConditionKey] = stringValue === 'true'
+          } else if (
+            searchConditionKey === 'amountMin' ||
+            searchConditionKey === 'amountMax'
+          ) {
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
+          } else if (
+            searchConditionKey === 'dueDate' ||
+            searchConditionKey === 'startDate' ||
+            searchConditionKey === 'endDate' ||
+            searchConditionKey === 'debitsDate'
+          ) {
+            if (stringValue) {
+              const date = dayjs(stringValue) // YYYY-MM-DD形式を想定
+              searchConditions.value[searchConditionKey] = date.isValid()
+                ? date.toDate()
+                : ''
+            } else {
+              searchConditions.value[searchConditionKey] = ''
+            }
+          } else {
+            // 文字列プロパティのデフォルトケース
+            searchConditions.value[searchConditionKey] = stringValue
+          }
         }
       }
     }
