@@ -15,24 +15,20 @@ export const useTransactionStore = defineStore('transaction', () => {
   const debits = ref<DebitApiResponse[]>([])
 
   const fetchTransactionsData = async (query?: LocationQuery) => {
-    try {
-      const [creditsResponse, debitsResponse] = await Promise.all([
-        $fetch<CreditApiResponse[]>('/v1/credits', {
-          method: 'GET',
-          baseURL: BASE_URL,
-          params: query,
-        }),
-        $fetch<DebitApiResponse[]>('/debits', {
-          method: 'GET',
-          baseURL: BASE_URL,
-          params: query,
-        }),
-      ])
-      credits.value = creditsResponse
-      debits.value = debitsResponse
-    } catch (e) {
-      Promise.reject(e)
-    }
+    const [creditsResponse, debitsResponse] = await Promise.all([
+      $fetch<CreditApiResponse[]>('/v1/credits', {
+        method: 'GET',
+        baseURL: BASE_URL,
+        params: query,
+      }),
+      $fetch<DebitApiResponse[]>('/debits', {
+        method: 'GET',
+        baseURL: BASE_URL,
+        params: query,
+      }),
+    ])
+    credits.value = creditsResponse
+    debits.value = debitsResponse
   }
 
   const fetchCredits = async (query?: LocationQuery) => {
@@ -52,41 +48,33 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchTransactions = async (query: LocationQuery, tab: Tabs) => {
-    try {
-      // query オブジェクトから 'tab' プロパティを除外
-      const restQuery = Object.fromEntries(
-        Object.entries(query).filter(([key]) => key !== 'tab')
-      )
+    // query オブジェクトから 'tab' プロパティを除外
+    const restQuery = Object.fromEntries(
+      Object.entries(query).filter(([key]) => key !== 'tab')
+    )
 
-      if (tab === 'credits') {
-        await fetchCredits(restQuery)
-        debits.value = []
-      } else if (tab === 'debits') {
-        await fetchDebits(restQuery)
-        credits.value = []
-      } else {
-        await fetchTransactionsData(restQuery)
-      }
-    } catch (e) {
-      Promise.reject(e)
+    if (tab === 'credits') {
+      await fetchCredits(restQuery)
+      debits.value = []
+    } else if (tab === 'debits') {
+      await fetchDebits(restQuery)
+      credits.value = []
+    } else {
+      await fetchTransactionsData(restQuery)
     }
   }
 
   const fetchTransactionsFromSearch = async (
     params: TransactionApiRequest
   ): Promise<void> => {
-    try {
-      // query オブジェクトから 値がないプロパティを除外
-      const restQuery = Object.fromEntries(
-        Object.entries(params).filter(
-          ([, value]) => value !== '' && value !== null
-        )
-      ) as LocationQuery
+    // query オブジェクトから 値がないプロパティを除外
+    const restQuery = Object.fromEntries(
+      Object.entries(params).filter(
+        ([, value]) => value !== '' && value !== null
+      )
+    ) as LocationQuery
 
-      await fetchTransactions(restQuery, params.type)
-    } catch (e) {
-      Promise.reject(e)
-    }
+    await fetchTransactions(restQuery, params.type)
   }
 
   const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
