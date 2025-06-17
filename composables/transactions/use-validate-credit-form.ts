@@ -94,6 +94,7 @@ export const useValidateCreditForm = () => {
         const value = formData.value[key as keyof TransactionCreditFormData]
         if (
           value === '' ||
+          value === '-' ||
           value === null ||
           // value === 0 のチェックを削除 (siteData, billRatio も同様)
           (Array.isArray(value) && value.length === 0)
