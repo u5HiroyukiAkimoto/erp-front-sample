@@ -13,8 +13,8 @@ export type TransactionCreditFormData = {
   customerName: string // 顧客名
   constructionName: string // 工事名
   // 金額情報
-  taxCategory: TaxCategory // 税区分
-  taxRate: TaxRate // 税率
+  taxCategory: TaxCategory | null // 税区分
+  taxRate: TaxRate | null // 税率
   amountPreTax: number // 請求金額（税別）
   amountWithTax: number // 請求金額（税込）
   // 請求情報

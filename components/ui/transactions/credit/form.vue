@@ -135,6 +135,15 @@ const areDetailedPaymentFieldsApplicable = computed(
     isCashAndErmc.value ||
     isCashAndNotePayment.value
 )
+
+// 適格事業者番号が入力されている場合TAX_RATE_OPTIONSをそのまま使用
+// 入力されていない場合は{ label: '8%', value: 'STANDARD_8', active: true }のactiveをfalseにする
+const taxRateOptions = computed(() => {
+  if (formData.value.qualifiedBusinessNumber) return TAX_RATE_OPTIONS
+  return TAX_RATE_OPTIONS.map((option) =>
+    option.value === 'STANDARD_8' ? { ...option, active: false } : option
+  )
+})
 </script>
 
 <template>
@@ -202,7 +211,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         :required="true"
         label="税率"
         tooltip="税率を選択"
-        :options="TAX_RATE_OPTIONS"
+        :options="taxRateOptions"
         class="border-b lg:border-r lg:border-l"
       />
 
