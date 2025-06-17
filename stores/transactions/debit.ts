@@ -12,7 +12,7 @@ import type {
 // フォームデータの初期値
 const initialFormData: TransactionDebitFormData = {
   orderNumber: '',
-  orderId: 0,
+  orderId: '',
   categoryId: 1,
   constructionName: '',
   payeeName: '',
@@ -61,6 +61,10 @@ export const useDebitStore = defineStore('debit', () => {
     },
     { deep: true }
   )
+
+  const updateConstructionName = (constructionName: string) => {
+    formData.value.constructionName = constructionName
+  }
 
   // フォームデータを初期値にリセット
   const resetForm = () => {
@@ -182,6 +186,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   return {
     formData,
+    updateConstructionName,
     resetForm,
     setFormData,
     getDebitData,

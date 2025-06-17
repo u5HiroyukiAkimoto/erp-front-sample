@@ -40,7 +40,7 @@ export type TransactionCreditFormData = {
 export type TransactionDebitFormData = {
   // 注文情報
   orderNumber: string // 注文番号
-  orderId: number // 注文ID
+  orderId: number | string // 注文ID
   categoryId: number // 科目ID
   constructionName: string // 工事名
   // 支払い先情報

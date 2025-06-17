@@ -5,9 +5,6 @@ const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 const route = useRoute()
 
-const debitStore = useDebitStore()
-const { formData } = storeToRefs(debitStore)
-
 type Props = {
   isEditable: boolean
 }
@@ -22,6 +19,35 @@ type Emit = {
   delete: []
 }
 const emit = defineEmits<Emit>()
+
+const debitStore = useDebitStore()
+const { formData } = storeToRefs(debitStore)
+const { resetForm, updateConstructionName } = debitStore
+
+const orderStore = useOrderStore()
+const { orders } = storeToRefs(orderStore)
+
+type Order = {
+  value: number
+  title: string
+}
+const ordersList = computed<Order[]>(() => {
+  return orders.value.map((order) => ({
+    value: order.id,
+    title: `${order.id}: (${order.projectName})`,
+  }))
+})
+
+watch(
+  () => formData.value.orderId,
+  (newOrderId) => {
+    const selectedOrder = orders.value.find((order) => order.id === newOrderId)
+
+    if (!selectedOrder) return
+    updateConstructionName(selectedOrder.projectName)
+  }
+)
+
 
 const { validate } = useValidateDebitForm()
 
@@ -48,6 +74,7 @@ const onClickDelete = () => {
 const router = useRouter()
 const onCancel = () => {
   router.go(-1)
+  resetForm()
 }
 </script>
 
@@ -55,6 +82,7 @@ const onCancel = () => {
   <UiTransactionsDebitForm
     v-if="isEditable"
     v-model="formData"
+    :orders="ordersList"
     @submit="onSubmit"
     @cancel="onCancel"
   />

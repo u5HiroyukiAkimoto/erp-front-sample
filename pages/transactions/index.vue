@@ -16,11 +16,6 @@ const transactionStore = useTransactionStore()
 const { fetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
-const creditStore = useCreditStore()
-const { resetForm: resetCreditForm } = creditStore
-const debitStore = useDebitStore()
-const { resetForm: resetDebitForm } = debitStore
-
 const route = useRoute()
 const fetching = ref(false)
 const fetchTransactionsList = async () => {
@@ -37,8 +32,6 @@ const fetchTransactionsList = async () => {
 }
 
 onMounted(async () => {
-  resetCreditForm()
-  resetDebitForm()
   await fetchTransactionsList()
 })
 </script>
