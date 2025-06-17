@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
+import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = ref<SearchConditions>({
@@ -17,10 +19,10 @@ const searchConditions = ref<SearchConditions>({
   startDate: '',
   endDate: '',
   categoryName: '',
-  isSbRelated: '',
+  isSbRelated: false,
   debitsDate: '',
-  amountMin: '',
-  amountMax: '',
+  amountMin: null,
+  amountMax: null,
   invoiceType: '',
   remarks: '',
 })
@@ -68,7 +70,34 @@ const fetching = defineModel<boolean>()
 const reFetchTransactionsList = async () => {
   try {
     fetching.value = true
-    await fetchTransactionsFromSearch(searchConditions.value)
+
+    const params: TransactionApiRequest = {
+      type: searchConditions.value.tab,
+      'branch-name': searchConditions.value.branchName,
+      department: searchConditions.value.department,
+      'project-name': searchConditions.value.projectName,
+      'site-id': searchConditions.value.siteId,
+      'order-id': searchConditions.value.orderId,
+      'order-name': searchConditions.value.orderName,
+      'work-name': searchConditions.value.workName,
+      'customer-name': searchConditions.value.customerName,
+      'due-date': dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD'),
+      'start-date': dayjs(searchConditions.value.startDate).format(
+        'YYYY-MM-DD'
+      ),
+      'end-date': dayjs(searchConditions.value.endDate).format('YYYY-MM-DD'),
+      'category-name': searchConditions.value.categoryName || '',
+      'is-sb-related': searchConditions.value.isSbRelated,
+      'debits-date': dayjs(searchConditions.value.debitsDate).format(
+        'YYYY-MM-DD'
+      ),
+      'amount-min': searchConditions.value.amountMin || null,
+      'amount-max': searchConditions.value.amountMax || null,
+      'invoice-type': searchConditions.value.invoiceType || '',
+      remarks: searchConditions.value.remarks,
+    }
+
+    await fetchTransactionsFromSearch(params)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
   } finally {

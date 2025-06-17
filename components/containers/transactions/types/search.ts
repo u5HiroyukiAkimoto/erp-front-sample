@@ -1,3 +1,8 @@
+import type {
+  CategoryName,
+  InvoiceType,
+} from '@/components/containers/transactions/types'
+
 export type Tabs = 'all' | 'credit' | 'debits'
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
@@ -12,12 +17,12 @@ export type SearchConditions = {
   workName: string
   customerName: string
   dueDate: string | Date
-  categoryName: string
-  isSbRelated: string
+  categoryName: CategoryName | ''
+  isSbRelated: boolean
   debitsDate: string | Date
-  amountMin: string
-  amountMax: string
-  invoiceType: string
+  amountMin: number | null
+  amountMax: number | null
+  invoiceType: InvoiceType | ''
   remarks: string
   startDate: string | Date
   endDate: string | Date

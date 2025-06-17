@@ -2,6 +2,7 @@ import type {
   CategoryName,
   InvoiceType,
 } from '@/components/containers/transactions/types'
+import type { Tabs } from '@/components/containers/transactions/types/search'
 
 /**
  * 入金方法のカテゴリ
@@ -111,4 +112,26 @@ export type CreditApiResponse = {
   created_at: string // 作成日時 (ISO 8601)
   updated_at: string // 更新日時 (ISO 8601)
   deleted_at: string | null // 削除日時 (ISO 8601)
+}
+
+export type TransactionApiRequest = {
+  type: Tabs
+  'branch-name'?: string
+  department?: string
+  'project-name'?: string
+  'site-id'?: string
+  'order-id'?: string
+  'order-name'?: string
+  'work-name'?: string
+  'customer-name'?: string
+  'due-date'?: string // YYYY-MM-DD
+  'start-date'?: string // YYYY-MM-DD
+  'end-date'?: string // YYYY-MM-DD
+  'category-name'?: CategoryName | ''
+  'is-sb-related'?: boolean
+  'debits-date'?: string // YYYY-MM-DD
+  'amount-min'?: number | null
+  'amount-max'?: number | null
+  'invoice-type'?: InvoiceType | ''
+  remarks?: string
 }
