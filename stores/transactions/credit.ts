@@ -165,40 +165,28 @@ export const useCreditStore = defineStore('credit', () => {
 
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
-    try {
-      await $fetch<{}>('/v1/credits', {
-        method: 'POST',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    await $fetch<{}>('/v1/credits', {
+      method: 'POST',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: formData.value,
+    })
   }
 
   // 入金情報を更新 (PUT)
   const putCreditData = async (id: string) => {
-    try {
-      const responseData = await $fetch<{}>(`/v1/credits/${id}`, {
-        method: 'PUT',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-      return responseData
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const responseData = await $fetch<{}>(`/v1/credits/${id}`, {
+      method: 'PUT',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: formData.value,
+    })
+    return responseData
   }
 
   const deleteCreditData = async (id: string): Promise<void> => {
-    try {
-      await $fetch(`/v1/credits/${id}`, {
-        method: 'DELETE',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    await $fetch(`/v1/credits/${id}`, {
+      method: 'DELETE',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
   }
 
   return {

@@ -111,77 +111,59 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
-    try {
-      const apiData = await $fetch<DebitApiResponse>(`/debits/${id}`, {
-        method: 'GET',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
+    const apiData = await $fetch<DebitApiResponse>(`/debits/${id}`, {
+      method: 'GET',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
 
-      // apiData.debit_categoryをnumberの配列に変換する
-      const paymentMethod = convertDebitCategoryToNumbers(
-        apiData.debit_category
-      )
+    // apiData.debit_categoryをnumberの配列に変換する
+    const paymentMethod = convertDebitCategoryToNumbers(apiData.debit_category)
 
-      formData.value = {
-        orderNumber: apiData.order_number || '',
-        orderId: apiData.order_id,
-        categoryId: apiData.category_id,
-        constructionName: '', // FIXME: API修正待ち
-        payeeName: apiData.supplier_name || '',
-        amountExTax: String(apiData.amount_pre_tax),
-        amountIncTax: String(apiData.amount_with_tax),
-        taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
-        expectedDebitDate: apiData.expected_debit_date || '',
-        paymentMethod,
-        billIssueDate: '', // FIXME: API修正待ち
-        billDueDate: '', // FIXME: API修正待ち
-        billRatio: apiData.electronic_bill_ratio || 0,
-        siteData: apiData.site_days,
-        remarks: apiData.remarks || '',
-      }
-    } catch (error) {
-      return Promise.reject(error)
+    formData.value = {
+      orderNumber: apiData.order_number || '',
+      orderId: apiData.order_id,
+      categoryId: apiData.category_id,
+      constructionName: '', // FIXME: API修正待ち
+      payeeName: apiData.supplier_name || '',
+      amountExTax: String(apiData.amount_pre_tax),
+      amountIncTax: String(apiData.amount_with_tax),
+      taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
+      expectedDebitDate: apiData.expected_debit_date || '',
+      paymentMethod,
+      billIssueDate: '', // FIXME: API修正待ち
+      billDueDate: '', // FIXME: API修正待ち
+      billRatio: apiData.electronic_bill_ratio || 0,
+      siteData: apiData.site_days,
+      remarks: apiData.remarks || '',
     }
   }
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
-    try {
-      const responseData = await $fetch<{}>('/debits', {
-        method: 'POST',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-      return responseData
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const responseData = await $fetch<{}>('/debits', {
+      method: 'POST',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: formData.value,
+    })
+    return responseData
   }
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    try {
-      const responseData = await $fetch<{}>(`/debits/${id}`, {
-        method: 'PUT',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-      return responseData
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const responseData = await $fetch<{}>(`/debits/${id}`, {
+      method: 'PUT',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: formData.value,
+    })
+    return responseData
   }
 
   // 出金情報を削除 (DELETE)
   const deleteDebitData = async (id: string): Promise<void> => {
-    try {
-      await $fetch(`/debits/${id}`, {
-        method: 'DELETE',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    await $fetch(`/debits/${id}`, {
+      method: 'DELETE',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
   }
 
   return {

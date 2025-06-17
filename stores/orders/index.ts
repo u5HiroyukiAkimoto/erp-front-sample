@@ -14,25 +14,21 @@ export const useOrderStore = defineStore('order', () => {
       department_id: departmentId,
     }
 
-    try {
-      const response = await $fetch<OrderApiResponse[]>('/orders', {
-        method: 'GET',
-        baseURL: BASE_URL,
-        params,
-      })
+    const response = await $fetch<OrderApiResponse[]>('/orders', {
+      method: 'GET',
+      baseURL: BASE_URL,
+      params,
+    })
 
-      orders.value = response.map((order) => ({
-        id: order.id,
-        code: order.code,
-        name: order.name,
-        siteCode: order.site_code,
-        projectName: order.project_name,
-        createdAt: order.created_at,
-        updatedAt: order.updated_at,
-      }))
-    } catch (e) {
-      return Promise.reject(e)
-    }
+    orders.value = response.map((order) => ({
+      id: order.id,
+      code: order.code,
+      name: order.name,
+      siteCode: order.site_code,
+      projectName: order.project_name,
+      createdAt: order.created_at,
+      updatedAt: order.updated_at,
+    }))
   }
 
   return {
