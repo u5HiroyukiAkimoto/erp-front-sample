@@ -65,8 +65,9 @@ const onClickToEditPage = () => {
 const onClickDelete = () => {
   emit('delete')
 }
+const router = useRouter()
 const onCancel = () => {
-  navigateTo(`/transactions/credit/${route.params.id}`)
+  router.go(-1)
 }
 </script>
 
