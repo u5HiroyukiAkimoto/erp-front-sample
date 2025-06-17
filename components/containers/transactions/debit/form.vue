@@ -45,6 +45,10 @@ const onClickToEditPage = () => {
 const onClickDelete = () => {
   emit('delete')
 }
+const router = useRouter()
+const onCancel = () => {
+  router.go(-1)
+}
 </script>
 
 <template>
@@ -52,6 +56,7 @@ const onClickDelete = () => {
     v-if="isEditable"
     v-model="formData"
     @submit="onSubmit"
+    @cancel="onCancel"
   />
 
   <UiTransactionsDebitReadonly
