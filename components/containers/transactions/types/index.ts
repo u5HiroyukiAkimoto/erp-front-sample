@@ -7,7 +7,7 @@ export type InvoiceType = '着手金' | '中間金' | '完成'
 export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
-  orderId: number // 注文ID
+  orderId: number | string // 注文ID
   branchCode: string // 枝番
   // 顧客情報
   customerName: string // 顧客名
@@ -18,7 +18,7 @@ export type TransactionCreditFormData = {
   amountPreTax: number // 請求金額（税別）
   amountWithTax: number // 請求金額（税込）
   // 請求情報
-  qualifiedBusinessNumber: number // 適格事業者番号
+  qualifiedBusinessNumber: number | string // 適格事業者番号
   invoiceNumber: string // 請求書番号
   invoiceDate: string // 請求日
   recordingDate: string // 計上日

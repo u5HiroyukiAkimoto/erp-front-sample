@@ -18,24 +18,6 @@ export type PaymentCategory =
   | 'CASH_AND_BILL'
   | 'CASH_AND_ELECTRONIC_BILL' // 入金方法
 
-// ── 失敗時のレスポンス ──
-export type ApiErrorResponse = {
-  /** エラーコード (例: "5001") */
-  meta: string
-  /** エラーメッセージ (例: "事業所IDが必須です。") */
-  message: string
-}
-
-// ── 成功時のレスポンス ──
-// T が何であれ、meta/message は絶対に含まれないと明示
-export type ApiSuccessResponse<T> = T & {
-  meta?: undefined
-  message?: undefined
-}
-
-// ── 汎用レスポンス ──
-export type ApiResponse<T> = ApiErrorResponse | ApiSuccessResponse<T>
-
 export type TaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0'
 export type TaxRate = 'STANDARD_8' | 'STANDARD_10' | 'REDUCED_8'
 
