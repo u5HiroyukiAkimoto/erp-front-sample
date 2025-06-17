@@ -73,6 +73,7 @@ export const useValidateDebitForm = () => {
         const value = formData.value[key as keyof TransactionDebitFormData]
         if (
           value === '' ||
+          value === '-' ||
           value === null ||
           value === 0 || // サイトや比率が0の場合もエラーとする
           (Array.isArray(value) && value.length === 0)
