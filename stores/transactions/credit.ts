@@ -65,7 +65,7 @@ export const useCreditStore = defineStore('credit', () => {
         formData.value.billIssueDate = '-'
         formData.value.siteData = 0
         formData.value.billDueDate = '-'
-        formData.value.billRatio = '-'
+        formData.value.billRatio = 0
       }
     },
     { deep: true }
