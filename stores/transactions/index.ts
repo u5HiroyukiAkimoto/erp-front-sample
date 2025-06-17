@@ -3,12 +3,10 @@ import type { LocationQuery } from 'vue-router'
 import type {
   CreditApiResponse,
   DebitApiResponse,
+  TransactionApiRequest,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-import type {
-  Tabs,
-  SearchConditions,
-} from '@/components/containers/transactions/types/search'
+import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
@@ -75,7 +73,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchTransactionsFromSearch = async (
-    params: SearchConditions
+    params: TransactionApiRequest
   ): Promise<void> => {
     try {
       // query オブジェクトから 値がないプロパティを除外
@@ -85,7 +83,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         )
       ) as LocationQuery
 
-      await fetchTransactions(restQuery, params.tab)
+      await fetchTransactions(restQuery, params.type)
     } catch (e) {
       Promise.reject(e)
     }

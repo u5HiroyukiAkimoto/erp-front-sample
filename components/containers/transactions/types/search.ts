@@ -28,19 +28,6 @@ export type SearchConditions = {
   endDate: string | Date
 }
 
-// SearchConditions から amountMin, amountMax, 及びタブ固有のプロパティを除外し、amountRange を追加
-export type BaseTransactionSearchData = Omit<
-  SearchConditions,
-  | 'amountMin'
-  | 'amountMax'
-  | 'orderName'
-  | 'customerName'
-  | 'debitsDate'
-  | 'invoiceType'
-> & {
-  amountRange: [number | null, number | null] // amountMin と amountMax を結合
-}
-
 export type TabSpecificData = Partial<
   Pick<
     SearchConditions,

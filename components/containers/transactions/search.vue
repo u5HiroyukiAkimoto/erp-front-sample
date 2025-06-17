@@ -28,60 +28,18 @@ const searchConditions = ref<SearchConditions>({
 })
 
 const router = useRouter()
-
-/**
- * URLのクエリパラメータから検索条件を設定する関数
- */
-const setSearchConditionsFromQuery = () => {
-  const query = router.currentRoute.value.query as Record<string, string>
-  for (const key in searchConditions.value) {
-    if (
-      Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
-      query[key] !== undefined
-    ) {
-      const value = query[key]
-      const searchKey = key as keyof SearchConditions
-
-      if (searchKey === 'tab') {
-        if (value === 'all' || value === 'credit' || value === 'debits') {
-          searchConditions.value[searchKey] = value
-        } else {
-          searchConditions.value[searchKey] = 'all' // デフォルト値
-        }
-        continue
-      }
-
-      // 型に応じて値を変換
-      if (searchKey === 'isSbRelated') {
-        searchConditions.value[searchKey] = value === 'true'
-      } else if (searchKey === 'amountMin' || searchKey === 'amountMax') {
-        const numValue = Number.parseInt(value, 10)
-        searchConditions.value[searchKey] = Number.isNaN(numValue)
-          ? null
-          : numValue
-      } else {
-        if (
-          searchKey === 'dueDate' ||
-          searchKey === 'startDate' ||
-          searchKey === 'endDate' ||
-          searchKey === 'debitsDate'
-        ) {
-          searchConditions.value[searchKey] = value ? dayjs(value).toDate() : ''
-        } else {
-          searchConditions.value[searchKey] = value as string
-        }
-      }
-    }
-  }
-}
+const { setSearchConditionsFromQuery, buildQueryParams } =
+  useTransactionSearchQuery()
 
 onMounted(() => {
-  setSearchConditionsFromQuery()
+  setSearchConditionsFromQuery(
+    router.currentRoute.value.query,
+    searchConditions
+  )
 })
 
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
-const { buildQueryParams } = useTransactionSearchQuery()
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()

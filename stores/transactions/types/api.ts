@@ -127,11 +127,11 @@ export type TransactionApiRequest = {
   'due-date'?: string // YYYY-MM-DD
   'start-date'?: string // YYYY-MM-DD
   'end-date'?: string // YYYY-MM-DD
-  'category-name'?: CategoryName | ''
+  'category-name'?: CategoryName | string
   'is-sb-related'?: boolean
   'debits-date'?: string // YYYY-MM-DD
   'amount-min'?: number | null
   'amount-max'?: number | null
-  'invoice-type'?: InvoiceType | ''
+  'invoice-type'?: InvoiceType | string
   remarks?: string
 }

@@ -1,26 +1,73 @@
 import dayjs from 'dayjs'
+import type { LocationQuery } from 'vue-router'
 import type {
   TabSpecificData,
   SearchConditions,
-  BaseTransactionSearchData,
+  Tabs,
 } from '@/components/containers/transactions/types/search'
+import type { TransactionApiRequest } from '@/stores/transactions/types/api'
+import type { Ref } from 'vue'
 
 export const useTransactionSearchQuery = () => {
+  const setSearchConditionsFromQuery = (
+    query: LocationQuery,
+    searchConditions: Ref<SearchConditions>
+  ) => {
+    for (const key in searchConditions.value) {
+      if (
+        Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
+        query[key] !== undefined
+      ) {
+        const value = query[key] as string // queryの値はstringかstring[]なのでstringにキャスト
+        const searchKey = key as keyof SearchConditions
+
+        if (searchKey === 'tab') {
+          if (value === 'all' || value === 'credit' || value === 'debits') {
+            searchConditions.value[searchKey] = value as Tabs
+          } else {
+            searchConditions.value[searchKey] = 'all' // デフォルト値
+          }
+          continue
+        }
+
+        // 型に応じて値を変換
+        if (searchKey === 'isSbRelated') {
+          searchConditions.value[searchKey] = value === 'true'
+        } else if (searchKey === 'amountMin' || searchKey === 'amountMax') {
+          const numValue = Number.parseInt(value, 10)
+          searchConditions.value[searchKey] = Number.isNaN(numValue)
+            ? null
+            : numValue
+        } else if (
+          searchKey === 'dueDate' ||
+          searchKey === 'startDate' ||
+          searchKey === 'endDate' ||
+          searchKey === 'debitsDate'
+        ) {
+          searchConditions.value[searchKey] = value ? dayjs(value).toDate() : ''
+        } else {
+          searchConditions.value[searchKey] = value
+        }
+      }
+    }
+  }
+
   const buildQueryParams = (searchConditions: SearchConditions) => {
-    const baseData: BaseTransactionSearchData = {
-      tab: searchConditions.tab,
-      branchName: searchConditions.branchName,
+    const baseData: TransactionApiRequest = {
+      type: searchConditions.tab,
+      'branch-name': searchConditions.branchName,
       department: searchConditions.department,
-      projectName: searchConditions.projectName,
-      siteId: searchConditions.siteId,
-      orderId: searchConditions.orderId,
-      workName: searchConditions.workName,
-      categoryName: searchConditions.categoryName,
-      dueDate: searchConditions.dueDate,
-      isSbRelated: searchConditions.isSbRelated,
-      amountRange: [searchConditions.amountMin, searchConditions.amountMax],
-      startDate: searchConditions.startDate,
-      endDate: searchConditions.endDate,
+      'project-name': searchConditions.projectName,
+      'site-id': searchConditions.siteId,
+      'order-id': searchConditions.orderId,
+      'work-name': searchConditions.workName,
+      'category-name': searchConditions.categoryName,
+      'due-date': dayjs(searchConditions.dueDate).format('YYYY-MM-DD'),
+      'is-sb-related': searchConditions.isSbRelated,
+      'amount-min': searchConditions.amountMin,
+      'amount-max': searchConditions.amountMax,
+      'start-date': dayjs(searchConditions.startDate).format('YYYY-MM-DD'),
+      'end-date': dayjs(searchConditions.endDate).format('YYYY-MM-DD'),
       remarks: searchConditions.remarks,
     }
 
@@ -59,29 +106,7 @@ export const useTransactionSearchQuery = () => {
 
     return new URLSearchParams(
       Object.entries(filtered).reduce((acc, [key, value]) => {
-        if (Array.isArray(value)) {
-          if (key === 'amountRange') {
-            if (value[0] !== null && value[0] !== undefined) {
-              acc.amountMin = String(value[0])
-            }
-            if (value[1] !== null && value[1] !== undefined) {
-              acc.amountMax = String(value[1])
-            }
-          } else if (key === 'createAt') {
-            /**
-             * 開始日：start-date で YYYY-MM-DD 形式
-             * 終了日：end-date で YYYY-MM-DD 形式
-             */
-            acc['start-date'] = dayjs(value[0]).format('YYYY-MM-DD')
-            acc['end-date'] = dayjs(value[1]).format('YYYY-MM-DD')
-          } else {
-            acc[key] = value.join(',')
-          }
-        } else if (value instanceof Date) {
-          acc[key] = dayjs(value).format('YYYY-MM-DD')
-        } else {
-          acc[key] = String(value)
-        }
+        acc[key] = String(value)
         return acc
       }, {} as Record<string, string>)
     ).toString()
@@ -89,5 +114,6 @@ export const useTransactionSearchQuery = () => {
 
   return {
     buildQueryParams,
+    setSearchConditionsFromQuery,
   }
 }
