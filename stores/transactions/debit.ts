@@ -147,7 +147,7 @@ export const useDebitStore = defineStore('debit', () => {
       orderNumber: apiData.order_number || '',
       orderId: apiData.order_id,
       categoryId: apiData.category_id,
-      constructionName: '', // FIXME: API修正待ち
+      constructionName: apiData.order_name,
       payeeName: apiData.supplier_name || '',
       amountExTax: String(apiData.amount_pre_tax),
       amountIncTax: String(apiData.amount_with_tax),
@@ -166,6 +166,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
+    // FIXME: 税率は非課税の場合空文字に設定する
     const responseData = await $fetch<{}>('/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
