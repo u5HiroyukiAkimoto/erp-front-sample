@@ -1,9 +1,64 @@
 <script setup lang="ts">
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
-const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
-const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その他']
-const isSbRelatedTypeOptions = ['', 'SB関連工事']
+const departmentOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '営業部',
+    value: '営業部',
+  },
+  {
+    label: '技術部',
+    value: '技術部',
+  },
+  {
+    label: '管理部',
+    value: '管理部',
+  },
+  {
+    label: '総務部',
+    value: '総務部',
+  },
+]
+const invoiceTypeOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '振込',
+    value: '振込',
+  },
+  {
+    label: '口座振替',
+    value: '口座振替',
+  },
+  {
+    label: '現金',
+    value: '現金',
+  },
+  {
+    label: 'その他',
+    value: 'その他',
+  },
+]
+const isSbRelatedTypeOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: 'SB関連工事',
+    value: true,
+  },
+  {
+    label: 'SB非関連工事',
+    value: false,
+  },
+]
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = defineModel<SearchConditions>({
