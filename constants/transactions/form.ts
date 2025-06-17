@@ -7,9 +7,10 @@ export const DEPARTMENT_OPTIONS = [
 ] as const
 
 export const TAX_RATE_OPTIONS = [
-  { label: '10%', value: '10%' },
-  { label: '8%', value: '8%' },
-  { label: '非課税', value: '非課税' },
+  { label: '10%', value: 'STANDARD_10' },
+  { label: '軽減8%', value: 'REDUCED_8' },
+  { label: '8%', value: 'STANDARD_8' },
+  { label: '非課税', value: 'NON_TAXABLE_0' },
 ] as const
 
 export const INVOICE_TYPE_OPTIONS = [

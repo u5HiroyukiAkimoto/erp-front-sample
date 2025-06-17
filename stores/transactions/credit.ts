@@ -41,6 +41,20 @@ export const useCreditStore = defineStore('credit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionCreditFormData>({ ...initialFormData })
 
+  // 税率の変更を監視
+  watch(
+    () => formData.value.taxRate,
+    (newVal) => {
+      if (newVal === 'NON_TAXABLE_0') {
+        formData.value.taxCategory = 'NON_TAXABLE_0'
+      } else {
+        formData.value.taxCategory = 'TAXABLE_11'
+      }
+    },
+    { immediate: true }
+  )
+
+  // 入金方法の変更を監視
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
@@ -137,7 +151,7 @@ export const useCreditStore = defineStore('credit', () => {
       customerName: apiData.supplier_name,
       constructionName: apiData.order_name,
       taxCategory: apiData.tax_category,
-      taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
+      taxRate: apiData.tax_rate,
       amountPreTax: apiData.amount_pre_tax,
       amountWithTax: apiData.amount_with_tax,
       qualifiedBusinessNumber: apiData.qualified_business_number,
@@ -159,6 +173,8 @@ export const useCreditStore = defineStore('credit', () => {
 
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
+    // FIXME: 税率は非課税の場合空文字に設定する
+
     await $fetch<{}>('/v1/credits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,

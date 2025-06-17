@@ -19,8 +19,8 @@ export type PaymentCategory =
   | 'CASH_AND_BILL'
   | 'CASH_AND_ELECTRONIC_BILL' // 入金方法
 
-export type TaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0'
-export type TaxRate = 'STANDARD_8' | 'STANDARD_10' | 'REDUCED_8'
+export type TaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_11は課税、NON_TAXABLE_0は非課税
+export type TaxRate = 'STANDARD_8' | 'STANDARD_10' | 'REDUCED_8' | 'NON_TAXABLE_0' // 税率 STANDARD_8は8%、STANDARD_10は10%、REDUCED_8は軽減税率の8%
 
 // ── 出金APIレスポンス ──
 export type DebitApiResponse = {
@@ -65,6 +65,9 @@ export type DebitApiResponse = {
   deleted_at: string | null
 }
 
+/**
+ * 入金情報
+ */
 // ── 入金APIレスポンス ──
 export type CreditApiResponse = {
   id: string // 入金ID
