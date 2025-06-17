@@ -19,7 +19,8 @@ export const useTransactionSearchQuery = () => {
       dueDate: searchConditions.dueDate,
       isSbRelated: searchConditions.isSbRelated,
       amountRange: [searchConditions.amountMin, searchConditions.amountMax],
-      createAt: searchConditions.createAt,
+      startDate: searchConditions.startDate,
+      endDate: searchConditions.endDate,
       remarks: searchConditions.remarks,
     }
 

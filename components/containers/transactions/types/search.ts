@@ -19,7 +19,8 @@ export type SearchConditions = {
   amountMax: string
   invoiceType: string
   remarks: string
-  createAt: Date[] | null
+  startDate: string | Date
+  endDate: string | Date
 }
 
 // SearchConditions から amountMin, amountMax, 及びタブ固有のプロパティを除外し、amountRange を追加

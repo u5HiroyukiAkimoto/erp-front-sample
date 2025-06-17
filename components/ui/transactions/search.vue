@@ -46,7 +46,8 @@ const resetForm = () => {
   searchConditions.value.workName = ''
   searchConditions.value.customerName = ''
   searchConditions.value.dueDate = ''
-  searchConditions.value.createAt = null
+  searchConditions.value.startDate = ''
+  searchConditions.value.endDate = ''
   searchConditions.value.categoryName = ''
   searchConditions.value.isSbRelated = ''
   searchConditions.value.debitsDate = ''
@@ -127,7 +128,8 @@ const resetForm = () => {
       <!-- 作成日 -->
       <v-col cols="12" md="2">
         <UiFormDateRange
-          v-model="searchConditions.createAt"
+          v-model:start="searchConditions.startDate"
+          v-model:end="searchConditions.endDate"
           label="作成日"
           tooltip="作成日を選択してください"
         />
