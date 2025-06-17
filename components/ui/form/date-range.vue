@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { tooltip, placeholder } = props
 
-const modelValue = defineModel<string | Date>()
+const modelValue = defineModel<Date[] | null>()
 </script>
 
 <template>
@@ -34,6 +34,7 @@ const modelValue = defineModel<string | Date>()
       color="primaryDark"
       variant="outlined"
       density="compact"
+      multiple="range"
       :placeholder="placeholder"
     />
   </label>

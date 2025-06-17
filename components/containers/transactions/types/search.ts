@@ -1,6 +1,6 @@
 export type Tabs = 'all' | 'credit' | 'debits'
 
- // FIXME: プロパティ名をAPIのパラメータベースに統一する
+// FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
   tab: Tabs
   branchName: string
@@ -19,7 +19,7 @@ export type SearchConditions = {
   amountMax: string
   invoiceType: string
   remarks: string
-  createAt: string | Date
+  createAt: Date[] | null
 }
 
 // SearchConditions から amountMin, amountMax, 及びタブ固有のプロパティを除外し、amountRange を追加

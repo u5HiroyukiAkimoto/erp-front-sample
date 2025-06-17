@@ -18,6 +18,7 @@ const searchConditions = defineModel<SearchConditions>({
     workName: '',
     customerName: '',
     dueDate: '',
+    createAt: null,
     categoryName: '',
     isSbRelated: '',
     debitsDate: '',
@@ -45,6 +46,7 @@ const resetForm = () => {
   searchConditions.value.workName = ''
   searchConditions.value.customerName = ''
   searchConditions.value.dueDate = ''
+  searchConditions.value.createAt = null
   searchConditions.value.categoryName = ''
   searchConditions.value.isSbRelated = ''
   searchConditions.value.debitsDate = ''

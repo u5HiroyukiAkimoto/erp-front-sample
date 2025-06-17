@@ -14,6 +14,7 @@ const searchConditions = ref<SearchConditions>({
   workName: '',
   customerName: '',
   dueDate: '',
+  createAt: null,
   categoryName: '',
   isSbRelated: '',
   debitsDate: '',
@@ -25,21 +26,44 @@ const searchConditions = ref<SearchConditions>({
 
 const router = useRouter()
 
-onMounted(() => {
-  // 初期化時にURLのクエリパラメータから検索条件を設定
+/**
+ * URLのクエリパラメータから検索条件を設定する関数
+ */
+const setSearchConditionsFromQuery = () => {
   const query = router.currentRoute.value.query as Record<string, string>
   for (const key in searchConditions.value) {
     if (
       Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
       query[key] !== undefined
     ) {
-      const value = query[key] || ''
+      const value = query[key]
       const searchKey = key as keyof SearchConditions
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ;(searchConditions.value[searchKey] as any) = value
+      if (searchKey === 'createAt') {
+        if (typeof value === 'string' && value) {
+          // カンマ区切りの日付文字列を Date オブジェクトの配列に変換
+          searchConditions.value[searchKey] = value
+            .split(',')
+            .map((dateStr) => new Date(dateStr.trim()))
+        } else {
+          searchConditions.value[searchKey] = null
+        }
+      } else if (searchKey === 'tab') {
+        if (value === 'all' || value === 'credit' || value === 'debits') {
+          searchConditions.value[searchKey] = value
+        } else {
+          searchConditions.value[searchKey] = 'all' // デフォルト値
+        }
+      } else {
+        searchConditions.value[searchKey] = value
+      }
     }
   }
+}
+
+onMounted(() => {
+  setSearchConditionsFromQuery()
 })
+
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
 const { buildQueryParams } = useTransactionSearchQuery()
