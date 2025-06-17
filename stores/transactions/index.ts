@@ -58,7 +58,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         Object.entries(query).filter(([key]) => key !== 'tab')
       )
 
-      if (tab === 'credit') {
+      if (tab === 'credits') {
         await fetchCredits(restQuery)
         debits.value = []
       } else if (tab === 'debits') {
@@ -187,11 +187,35 @@ export const useTransactionStore = defineStore('transaction', () => {
     )
   })
 
+  const creditTotals = computed(() => {
+    return credits.value.reduce(
+      (totals, credit) => {
+        totals.preTax += credit.amount_pre_tax
+        totals.withTax += credit.amount_with_tax
+        return totals
+      },
+      { preTax: 0, withTax: 0 }
+    )
+  })
+
+  const debitTotals = computed(() => {
+    return debits.value.reduce(
+      (totals, debit) => {
+        totals.preTax += debit.amount_pre_tax
+        totals.withTax += debit.amount_with_tax
+        return totals
+      },
+      { preTax: 0, withTax: 0 }
+    )
+  })
+
   return {
     debits,
     credits,
     processedTransactions,
     fetchTransactions,
     fetchTransactionsFromSearch,
+    creditTotals,
+    debitTotals,
   }
 })

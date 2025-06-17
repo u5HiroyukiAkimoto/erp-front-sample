@@ -3,7 +3,7 @@ import type {
   InvoiceType,
 } from '@/components/containers/transactions/types'
 
-export type Tabs = 'all' | 'credit' | 'debits'
+export type Tabs = 'all' | 'credits' | 'debits'
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
