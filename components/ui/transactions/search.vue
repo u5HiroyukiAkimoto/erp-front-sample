@@ -122,6 +122,15 @@ const resetForm = () => {
         />
       </v-col>
 
+      <!-- 作成日 -->
+      <v-col cols="12" md="2">
+        <UiFormDateRange
+          v-model="searchConditions.createAt"
+          label="作成日"
+          tooltip="作成日を選択してください"
+        />
+      </v-col>
+
       <!-- 計上月 -->
       <v-col cols="12" md="2">
         <UiFormMonth
