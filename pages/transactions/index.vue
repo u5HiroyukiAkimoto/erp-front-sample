@@ -22,7 +22,7 @@ const fetchTransactionsList = async () => {
   const query = route.query as LocationQuery
   try {
     fetching.value = true
-    const tab = (query.tab as Tabs) || 'all'
+    const tab = (query.type as Tabs) || 'all'
     await fetchTransactions(query, tab)
   } catch (error) {
     handleApiError(error, '入出金データの取得に失敗しました。')

@@ -7,10 +7,17 @@ const ja = {
   datePicker: {
     title: '日付選択',
     header: '日付選択',
+    itemsSelected: '{0} 件選択',
     prevMonthAriaLabel: '前月',
     nextMonthAriaLabel: '翌月',
     prevYearAriaLabel: '前年',
     nextYearAriaLabel: '翌年',
+    todayAriaLabel: '今日',
+    cancelAriaLabel: 'キャンセル',
+    okAriaLabel: '確定',
+    dateButtonLabel: '日付を選択',
+    clearButtonLabel: 'クリア',
+    closeButtonLabel: '閉じる',
   },
   confirmEdit: {
     cancel: 'キャンセル',

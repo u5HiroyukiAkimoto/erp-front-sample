@@ -3,12 +3,10 @@ import type { LocationQuery } from 'vue-router'
 import type {
   CreditApiResponse,
   DebitApiResponse,
+  TransactionApiRequest,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-import type {
-  Tabs,
-  SearchConditions,
-} from '@/components/containers/transactions/types/search'
+import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
@@ -17,24 +15,20 @@ export const useTransactionStore = defineStore('transaction', () => {
   const debits = ref<DebitApiResponse[]>([])
 
   const fetchTransactionsData = async (query?: LocationQuery) => {
-    try {
-      const [creditsResponse, debitsResponse] = await Promise.all([
-        $fetch<CreditApiResponse[]>('/v1/credits', {
-          method: 'GET',
-          baseURL: BASE_URL,
-          params: query,
-        }),
-        $fetch<DebitApiResponse[]>('/debits', {
-          method: 'GET',
-          baseURL: BASE_URL,
-          params: query,
-        }),
-      ])
-      credits.value = creditsResponse
-      debits.value = debitsResponse
-    } catch (e) {
-      Promise.reject(e)
-    }
+    const [creditsResponse, debitsResponse] = await Promise.all([
+      $fetch<CreditApiResponse[]>('/v1/credits', {
+        method: 'GET',
+        baseURL: BASE_URL,
+        params: query,
+      }),
+      $fetch<DebitApiResponse[]>('/debits', {
+        method: 'GET',
+        baseURL: BASE_URL,
+        params: query,
+      }),
+    ])
+    credits.value = creditsResponse
+    debits.value = debitsResponse
   }
 
   const fetchCredits = async (query?: LocationQuery) => {
@@ -54,41 +48,33 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchTransactions = async (query: LocationQuery, tab: Tabs) => {
-    try {
-      // query オブジェクトから 'tab' プロパティを除外
-      const restQuery = Object.fromEntries(
-        Object.entries(query).filter(([key]) => key !== 'tab')
-      )
+    // query オブジェクトから 'tab' プロパティを除外
+    const restQuery = Object.fromEntries(
+      Object.entries(query).filter(([key]) => key !== 'tab')
+    )
 
-      if (tab === 'credit') {
-        await fetchCredits(restQuery)
-        debits.value = []
-      } else if (tab === 'debits') {
-        await fetchDebits(restQuery)
-        credits.value = []
-      } else {
-        await fetchTransactionsData(restQuery)
-      }
-    } catch (e) {
-      Promise.reject(e)
+    if (tab === 'credit') {
+      await fetchCredits(restQuery)
+      debits.value = []
+    } else if (tab === 'debits') {
+      await fetchDebits(restQuery)
+      credits.value = []
+    } else {
+      await fetchTransactionsData(restQuery)
     }
   }
 
   const fetchTransactionsFromSearch = async (
-    params: SearchConditions
+    params: TransactionApiRequest
   ): Promise<void> => {
-    try {
-      // query オブジェクトから 値がないプロパティを除外
-      const restQuery = Object.fromEntries(
-        Object.entries(params).filter(
-          ([, value]) => value !== '' && value !== null
-        )
-      ) as LocationQuery
+    // query オブジェクトから 値がないプロパティを除外
+    const restQuery = Object.fromEntries(
+      Object.entries(params).filter(
+        ([, value]) => value !== '' && value !== null
+      )
+    ) as LocationQuery
 
-      await fetchTransactions(restQuery, params.tab)
-    } catch (e) {
-      Promise.reject(e)
-    }
+    await fetchTransactions(restQuery, params.type)
   }
 
   const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
@@ -114,9 +100,8 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditOrderNumber: c.order_number,
         creditInvoiceAmountPreTax: String(c.amount_pre_tax),
         creditInvoiceAmountWithTax: String(c.amount_with_tax),
-        creditTaxCategory: c.tax_category,
-        creditTaxRate:
-          c.tax_category === 'TAXABLE_11' ? `${c.tax_rate}%` : '非課税',
+        creditTaxCategory: c.tax_category, // FIXME: 課税処理を修正するタイミングで実装する
+        creditTaxRate: c.tax_rate, // FIXME: 課税処理を修正するタイミングで実装する
         creditInvoiceNumber: c.invoice_number || '-',
         creditInvoiceDate: formatDate(c.invoice_date),
         creditAcceptanceDate: formatDate(c.acceptance_date),

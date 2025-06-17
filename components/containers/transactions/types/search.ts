@@ -1,6 +1,11 @@
+import type {
+  CategoryName,
+  InvoiceType,
+} from '@/components/containers/transactions/types'
+
 export type Tabs = 'all' | 'credit' | 'debits'
 
- // FIXME: プロパティ名をAPIのパラメータベースに統一する
+// FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
   tab: Tabs
   branchName: string
@@ -12,26 +17,15 @@ export type SearchConditions = {
   workName: string
   customerName: string
   dueDate: string | Date
-  categoryName: string
-  isSbRelated: string
+  categoryName: CategoryName | string
+  isSbRelated: boolean | null
   debitsDate: string | Date
-  amountMin: string
-  amountMax: string
-  invoiceType: string
+  amountMin: number | null
+  amountMax: number | null
+  invoiceType: InvoiceType | string
   remarks: string
-}
-
-// SearchConditions から amountMin, amountMax, 及びタブ固有のプロパティを除外し、amountRange を追加
-export type BaseTransactionSearchData = Omit<
-  SearchConditions,
-  | 'amountMin'
-  | 'amountMax'
-  | 'orderName'
-  | 'customerName'
-  | 'debitsDate'
-  | 'invoiceType'
-> & {
-  amountRange: [string, string] // amountMin と amountMax を結合
+  startDate: string | Date
+  endDate: string | Date
 }
 
 export type TabSpecificData = Partial<

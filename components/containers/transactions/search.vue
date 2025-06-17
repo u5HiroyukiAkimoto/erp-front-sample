@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
+import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = ref<SearchConditions>({
@@ -14,35 +16,30 @@ const searchConditions = ref<SearchConditions>({
   workName: '',
   customerName: '',
   dueDate: '',
+  startDate: '',
+  endDate: '',
   categoryName: '',
-  isSbRelated: '',
+  isSbRelated: false,
   debitsDate: '',
-  amountMin: '',
-  amountMax: '',
+  amountMin: null,
+  amountMax: null,
   invoiceType: '',
   remarks: '',
 })
 
 const router = useRouter()
+const { setSearchConditionsFromQuery, buildQueryParams } =
+  useTransactionSearchQuery()
 
 onMounted(() => {
-  // 初期化時にURLのクエリパラメータから検索条件を設定
-  const query = router.currentRoute.value.query as Record<string, string>
-  for (const key in searchConditions.value) {
-    if (
-      Object.prototype.hasOwnProperty.call(searchConditions.value, key) &&
-      query[key] !== undefined
-    ) {
-      const value = query[key] || ''
-      const searchKey = key as keyof SearchConditions
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ;(searchConditions.value[searchKey] as any) = value
-    }
-  }
+  setSearchConditionsFromQuery(
+    router.currentRoute.value.query,
+    searchConditions
+  )
 })
+
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
-const { buildQueryParams } = useTransactionSearchQuery()
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()
@@ -50,7 +47,38 @@ const fetching = defineModel<boolean>()
 const reFetchTransactionsList = async () => {
   try {
     fetching.value = true
-    await fetchTransactionsFromSearch(searchConditions.value)
+
+    const params: TransactionApiRequest = {
+      type: searchConditions.value.tab,
+      'branch-name': searchConditions.value.branchName,
+      department: searchConditions.value.department,
+      'project-name': searchConditions.value.projectName,
+      'site-id': searchConditions.value.siteId,
+      'order-id': searchConditions.value.orderId,
+      'order-name': searchConditions.value.orderName,
+      'work-name': searchConditions.value.workName,
+      'customer-name': searchConditions.value.customerName,
+      'due-date': searchConditions.value.dueDate
+        ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
+        : '',
+      'start-date': searchConditions.value.startDate
+        ? dayjs(searchConditions.value.startDate).format('YYYY-MM-DD')
+        : '',
+      'end-date': searchConditions.value.endDate
+        ? dayjs(searchConditions.value.endDate).format('YYYY-MM-DD')
+        : '',
+      'category-name': searchConditions.value.categoryName || '',
+      'is-sb-related': searchConditions.value.isSbRelated,
+      'debits-date': searchConditions.value.debitsDate
+        ? dayjs(searchConditions.value.debitsDate).format('YYYY-MM-DD')
+        : '',
+      'amount-min': searchConditions.value.amountMin || null,
+      'amount-max': searchConditions.value.amountMax || null,
+      'invoice-type': searchConditions.value.invoiceType || '',
+      remarks: searchConditions.value.remarks,
+    }
+
+    await fetchTransactionsFromSearch(params)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
   } finally {
