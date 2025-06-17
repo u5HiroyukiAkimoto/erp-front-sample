@@ -6,7 +6,6 @@ import type {
   Tabs,
 } from '@/components/containers/transactions/types/search'
 import type { TransactionApiRequest } from '@/stores/transactions/types/api'
-import type { Ref } from 'vue'
 
 export const useTransactionSearchQuery = () => {
   const setSearchConditionsFromQuery = (
@@ -62,12 +61,18 @@ export const useTransactionSearchQuery = () => {
       'order-id': searchConditions.orderId,
       'work-name': searchConditions.workName,
       'category-name': searchConditions.categoryName,
-      'due-date': dayjs(searchConditions.dueDate).format('YYYY-MM-DD'),
+      'due-date': searchConditions.dueDate
+        ? dayjs(searchConditions.dueDate).format('YYYY-MM-DD')
+        : '',
       'is-sb-related': searchConditions.isSbRelated,
       'amount-min': searchConditions.amountMin,
       'amount-max': searchConditions.amountMax,
-      'start-date': dayjs(searchConditions.startDate).format('YYYY-MM-DD'),
-      'end-date': dayjs(searchConditions.endDate).format('YYYY-MM-DD'),
+      'start-date': searchConditions.startDate
+        ? dayjs(searchConditions.startDate).format('YYYY-MM-DD')
+        : '',
+      'end-date': searchConditions.endDate
+        ? dayjs(searchConditions.endDate).format('YYYY-MM-DD')
+        : '',
       remarks: searchConditions.remarks,
     }
 

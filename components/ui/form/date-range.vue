@@ -59,7 +59,7 @@ const validateEndDate = (): boolean | string => {
       </template>
     </v-tooltip>
 
-    <div class="flex items-center gap-2 mt-1">
+    <div class="flex items-center gap-2">
       <v-date-input
         v-model="startValue"
         bg-color="white"

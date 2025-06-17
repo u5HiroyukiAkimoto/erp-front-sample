@@ -58,16 +58,20 @@ const reFetchTransactionsList = async () => {
       'order-name': searchConditions.value.orderName,
       'work-name': searchConditions.value.workName,
       'customer-name': searchConditions.value.customerName,
-      'due-date': dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD'),
-      'start-date': dayjs(searchConditions.value.startDate).format(
-        'YYYY-MM-DD'
-      ),
-      'end-date': dayjs(searchConditions.value.endDate).format('YYYY-MM-DD'),
+      'due-date': searchConditions.value.dueDate
+        ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
+        : '',
+      'start-date': searchConditions.value.startDate
+        ? dayjs(searchConditions.value.startDate).format('YYYY-MM-DD')
+        : '',
+      'end-date': searchConditions.value.endDate
+        ? dayjs(searchConditions.value.endDate).format('YYYY-MM-DD')
+        : '',
       'category-name': searchConditions.value.categoryName || '',
       'is-sb-related': searchConditions.value.isSbRelated,
-      'debits-date': dayjs(searchConditions.value.debitsDate).format(
-        'YYYY-MM-DD'
-      ),
+      'debits-date': searchConditions.value.debitsDate
+        ? dayjs(searchConditions.value.debitsDate).format('YYYY-MM-DD')
+        : '',
       'amount-min': searchConditions.value.amountMin || null,
       'amount-max': searchConditions.value.amountMax || null,
       'invoice-type': searchConditions.value.invoiceType || '',
