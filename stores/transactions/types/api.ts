@@ -20,28 +20,33 @@ export type PaymentCategory =
   | 'CASH_AND_ELECTRONIC_BILL' // 入金方法
 
 export type TaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_11は課税、NON_TAXABLE_0は非課税
-export type TaxRate = 'STANDARD_8' | 'STANDARD_10' | 'REDUCED_8' | 'NON_TAXABLE_0' // 税率 STANDARD_8は8%、STANDARD_10は10%、REDUCED_8は軽減税率の8%
+export type TaxRate =
+  | 'STANDARD_8'
+  | 'STANDARD_10'
+  | 'REDUCED_8'
+  | 'NON_TAXABLE_0' // 税率 STANDARD_8は8%、STANDARD_10は10%、REDUCED_8は軽減税率の8%
 
 // ── 出金APIレスポンス ──
 export type DebitApiResponse = {
   id: number
   department_id: number
-  department_code: string
+  department_code: number
   department_name: string
   project_id: number
   project_name: string
   project_code: string
-  order_number: string
   site_id: number
-  site_code: string
+  site_code: string // Added
   order_id: number
+  order_code: string // Added
+  order_name: string
+  is_sb_related: boolean
   supplier_id: number
   supplier_name: string
-  order_name: string
   category_id: number
   category_code: number
   category_name: CategoryName
-  is_sb_related: boolean
+  order_number: string
   amount_pre_tax: number
   amount_with_tax: number
   tax_category: TaxCategory
@@ -50,10 +55,11 @@ export type DebitApiResponse = {
   invoice_issue_date: string
   recording_date: string
   expected_debit_date: string
-  debit_category: PaymentCategory
-  site_days: number
-  debit_due_date: string
-  electronic_bill_ratio: number
+  debit_method: PaymentCategory
+  bill_issue_date: string
+  bill_site_days: number
+  bill_due_date: string
+  bill_ratio: number
   remarks: string
   employee_id: number
   employee_number: number
