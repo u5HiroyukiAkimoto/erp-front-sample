@@ -122,44 +122,38 @@ export const useCreditStore = defineStore('credit', () => {
 
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
-    try {
-      const apiData = await $fetch<CreditApiResponse>(`/v1/credits/${id}`, {
-        method: 'GET',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
+    const apiData = await $fetch<CreditApiResponse>(`/v1/credits/${id}`, {
+      method: 'GET',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
 
-      // apiData.debit_categoryをnumberの配列に変換する
-      const paymentMethod = convertCreditCategoryToNumbers(
-        apiData.credit_method
-      )
+    // apiData.debit_categoryをnumberの配列に変換する
+    const paymentMethod = convertCreditCategoryToNumbers(apiData.credit_method)
 
-      formData.value = {
-        orderNumber: apiData.order_number,
-        branchCode: apiData.branch_code,
-        orderId: apiData.order_id,
-        customerName: apiData.supplier_name,
-        constructionName: apiData.order_name,
-        taxCategory: apiData.tax_category,
-        taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
-        amountPreTax: apiData.amount_pre_tax,
-        amountWithTax: apiData.amount_with_tax,
-        qualifiedBusinessNumber: apiData.qualified_business_number,
-        invoiceNumber: apiData.invoice_number,
-        invoiceDate: apiData.invoice_date,
-        recordingDate: apiData.recording_date,
-        invoiceType: apiData.invoice_type,
-        categoryId: apiData.category_id,
-        paymentMethod,
-        expectedCreditDate: apiData.expected_credit_date || '',
-        billIssueDate: apiData.bill_issue_date || '', // 発生日
-        siteData: apiData.bill_site_days,
-        billDueDate: apiData.bill_due_date || '',
-        billRatio: apiData.bill_ratio || 0,
-        acceptanceDate: apiData.acceptance_date || '',
-        remarks: apiData.remarks || '',
-      }
-    } catch (error) {
-      return Promise.reject(error)
+    formData.value = {
+      orderNumber: apiData.order_number,
+      branchCode: apiData.branch_code,
+      orderId: apiData.order_id,
+      customerName: apiData.supplier_name,
+      constructionName: apiData.order_name,
+      taxCategory: apiData.tax_category,
+      taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
+      amountPreTax: apiData.amount_pre_tax,
+      amountWithTax: apiData.amount_with_tax,
+      qualifiedBusinessNumber: apiData.qualified_business_number,
+      invoiceNumber: apiData.invoice_number,
+      invoiceDate: apiData.invoice_date,
+      recordingDate: apiData.recording_date,
+      invoiceType: apiData.invoice_type,
+      categoryId: apiData.category_id,
+      paymentMethod,
+      expectedCreditDate: apiData.expected_credit_date || '',
+      billIssueDate: apiData.bill_issue_date || '', // 発生日
+      siteData: apiData.bill_site_days,
+      billDueDate: apiData.bill_due_date || '',
+      billRatio: apiData.bill_ratio || 0,
+      acceptanceDate: apiData.acceptance_date || '',
+      remarks: apiData.remarks || '',
     }
   }
 
