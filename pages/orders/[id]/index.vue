@@ -89,7 +89,7 @@ const onClickDelete = async () => {
         </span>
       </v-card-title>
 
-      <ContainersOrdersEditForm :is-editable="false" @delete="onClickDelete" />
+      <ContainersOrdersEditForm :is-editable="false" />
     </v-card-item>
   </v-card>
 
