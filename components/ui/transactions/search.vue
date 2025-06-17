@@ -126,7 +126,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 作成日 -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="5">
         <UiFormDateRange
           v-model:start="searchConditions.startDate"
           v-model:end="searchConditions.endDate"
@@ -136,7 +136,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 計上月 -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="4">
         <UiFormMonth
           v-model="searchConditions.dueDate"
           label="計上月"
@@ -145,7 +145,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- SB関連工事か否か -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="3">
         <UiFormSelect
           v-model="searchConditions.isSbRelated"
           label="SB関連工事か否か"

@@ -11,7 +11,12 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { tooltip, placeholder } = props
 
-const modelValue = defineModel<Date[] | null>()
+const startValue = defineModel<Date | string | null>('start', {
+  default: null,
+})
+const endValue = defineModel<Date | string | null>('end', {
+  default: null,
+})
 </script>
 
 <template>
@@ -27,15 +32,26 @@ const modelValue = defineModel<Date[] | null>()
       </template>
     </v-tooltip>
 
-    <v-date-input
-      v-model="modelValue"
-      bg-color="white"
-      prepend-icon=""
-      color="primaryDark"
-      variant="outlined"
-      density="compact"
-      multiple="range"
-      :placeholder="placeholder"
-    />
+    <div class="flex items-center gap-2">
+      <v-date-input
+        v-model="startValue"
+        bg-color="white"
+        prepend-icon=""
+        color="primaryDark"
+        variant="outlined"
+        density="compact"
+        :placeholder="placeholder"
+      />
+      <span class="ml-2">〜</span>
+      <v-date-input
+        v-model="endValue"
+        bg-color="white"
+        prepend-icon=""
+        color="primaryDark"
+        variant="outlined"
+        density="compact"
+        :placeholder="placeholder"
+      />
+    </div>
   </label>
 </template>
