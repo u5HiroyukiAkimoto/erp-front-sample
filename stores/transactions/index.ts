@@ -114,9 +114,8 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditOrderNumber: c.order_number,
         creditInvoiceAmountPreTax: String(c.amount_pre_tax),
         creditInvoiceAmountWithTax: String(c.amount_with_tax),
-        creditTaxCategory: c.tax_category,
-        creditTaxRate:
-          c.tax_category === 'TAXABLE_11' ? `${c.tax_rate}%` : '非課税',
+        creditTaxCategory: c.tax_category, // FIXME: 課税処理を修正するタイミングで実装する
+        creditTaxRate: c.tax_rate, // FIXME: 課税処理を修正するタイミングで実装する
         creditInvoiceNumber: c.invoice_number || '-',
         creditInvoiceDate: formatDate(c.invoice_date),
         creditAcceptanceDate: formatDate(c.acceptance_date),

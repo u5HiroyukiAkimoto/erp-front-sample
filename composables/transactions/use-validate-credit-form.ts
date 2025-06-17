@@ -57,9 +57,9 @@ const FIELD_LABELS: Record<string, string> = {
   invoiceType: '請求の種別',
   categoryId: '科目名',
   paymentMethod: '入金方法',
-  billRatio: '支払比率',
+  billRatio: '比率',
   acceptanceDate: '検収日',
-  siteData: 'サイト日',
+  siteData: 'サイト',
   billIssueDate: '発生日',
   billDueDate: '支払期日',
 }
@@ -94,6 +94,7 @@ export const useValidateCreditForm = () => {
         const value = formData.value[key as keyof TransactionCreditFormData]
         if (
           value === '' ||
+          value === '-' ||
           value === null ||
           // value === 0 のチェックを削除 (siteData, billRatio も同様)
           (Array.isArray(value) && value.length === 0)
