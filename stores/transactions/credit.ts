@@ -12,7 +12,7 @@ import type {
 // フォームデータの初期値
 const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
-  orderId: 0,
+  orderId: '',
   branchCode: '',
   customerName: '',
   constructionName: '',
@@ -20,7 +20,7 @@ const initialFormData: TransactionCreditFormData = {
   taxRate: 'STANDARD_8',
   amountPreTax: 0,
   amountWithTax: 0,
-  qualifiedBusinessNumber: 0,
+  qualifiedBusinessNumber: '',
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
