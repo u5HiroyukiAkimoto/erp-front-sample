@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
 })
 
-const modelValue = defineModel<string | number | boolean>()
+const modelValue = defineModel<string | number | boolean | null>()
 </script>
 
 <template>

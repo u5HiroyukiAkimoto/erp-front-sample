@@ -18,7 +18,7 @@ export type SearchConditions = {
   customerName: string
   dueDate: string | Date
   categoryName: CategoryName | string
-  isSbRelated: boolean
+  isSbRelated: boolean | null
   debitsDate: string | Date
   amountMin: number | null
   amountMax: number | null

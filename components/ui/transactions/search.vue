@@ -104,7 +104,7 @@ const resetForm = () => {
   searchConditions.value.startDate = ''
   searchConditions.value.endDate = ''
   searchConditions.value.categoryName = ''
-  searchConditions.value.isSbRelated = false
+  searchConditions.value.isSbRelated = null
   searchConditions.value.debitsDate = ''
   searchConditions.value.amountMin = null
   searchConditions.value.amountMax = null
