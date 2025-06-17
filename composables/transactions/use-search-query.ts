@@ -19,6 +19,7 @@ export const useTransactionSearchQuery = () => {
       dueDate: searchConditions.dueDate,
       isSbRelated: searchConditions.isSbRelated,
       amountRange: [searchConditions.amountMin, searchConditions.amountMax],
+      createAt: searchConditions.createAt,
       remarks: searchConditions.remarks,
     }
 
@@ -70,6 +71,13 @@ export const useTransactionSearchQuery = () => {
             ) {
               acc.amountMax = String(value[1])
             }
+          } else if (key === 'createAt') {
+            /**
+             * 開始日：start-date で YYYY-MM-DD 形式
+             * 終了日：end-date で YYYY-MM-DD 形式
+             */
+            acc['start-date'] = dayjs(value[0]).format('YYYY-MM-DD')
+            acc['end-date'] = dayjs(value[1]).format('YYYY-MM-DD')
           } else {
             acc[key] = value.join(',')
           }

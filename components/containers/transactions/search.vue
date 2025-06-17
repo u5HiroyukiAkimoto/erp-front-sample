@@ -38,6 +38,13 @@ const setSearchConditionsFromQuery = () => {
     ) {
       const value = query[key]
       const searchKey = key as keyof SearchConditions
+
+      /**
+       * 開始日：start-date で YYYY-MM-DD 形式
+       * 終了日：end-date で YYYY-MM-DD 形式
+       */
+      //  acc['start-date'] = dayjs(value[0]).format('YYYY-MM-DD')
+      // acc['end-date'] = dayjs(value[1]).format('YYYY-MM-DD')
       if (searchKey === 'createAt') {
         if (typeof value === 'string' && value) {
           // カンマ区切りの日付文字列を Date オブジェクトの配列に変換
