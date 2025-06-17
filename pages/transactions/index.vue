@@ -51,6 +51,11 @@ onMounted(async () => {
   <div class="mb-4">
     <ContainersTransactionsTable :loading="fetching" />
   </div>
+
+  <div class="mb-4">
+    <ContainersTransactionsResult />
+  </div>
+
   <div class="flex justify-end">
     <v-btn color="primaryDark" text="CSVダウンロード">
       <template #prepend>
