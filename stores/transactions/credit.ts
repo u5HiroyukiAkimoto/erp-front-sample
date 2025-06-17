@@ -53,6 +53,15 @@ export const useCreditStore = defineStore('credit', () => {
     },
     { immediate: true }
   )
+  // 適格事業者番号の変更を監視
+  watch(
+    () => formData.value.qualifiedBusinessNumber,
+    (newVal) => {
+      if (newVal) return
+      formData.value.taxRate = null
+    },
+    { immediate: true }
+  )
 
   // 入金方法の変更を監視
   watch(

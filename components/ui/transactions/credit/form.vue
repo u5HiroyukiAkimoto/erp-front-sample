@@ -136,8 +136,6 @@ const areDetailedPaymentFieldsApplicable = computed(
     isCashAndNotePayment.value
 )
 
-// 適格事業者番号が入力されている場合TAX_RATE_OPTIONSをそのまま使用
-// 入力されていない場合は{ label: '8%', value: 'STANDARD_8', active: true }のactiveをfalseにする
 const taxRateOptions = computed(() => {
   if (formData.value.qualifiedBusinessNumber) return TAX_RATE_OPTIONS
   return TAX_RATE_OPTIONS.map((option) =>
@@ -227,7 +225,6 @@ const taxRateOptions = computed(() => {
 
       <UiFormRowTextField
         v-model="formData.qualifiedBusinessNumber"
-        :required="true"
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
