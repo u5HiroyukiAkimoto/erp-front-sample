@@ -128,7 +128,7 @@ export type TransactionApiRequest = {
   'start-date'?: string // YYYY-MM-DD
   'end-date'?: string // YYYY-MM-DD
   'category-name'?: CategoryName | string
-  'is-sb-related'?: boolean
+  'is-sb-related'?: boolean | null
   'debits-date'?: string // YYYY-MM-DD
   'amount-min'?: number | null
   'amount-max'?: number | null

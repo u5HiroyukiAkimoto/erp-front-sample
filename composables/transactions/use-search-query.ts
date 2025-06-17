@@ -64,7 +64,7 @@ export const useTransactionSearchQuery = () => {
           if (searchConditionKey === 'tab') {
             if (
               stringValue === 'all' ||
-              stringValue === 'credit' ||
+              stringValue === 'credits' ||
               stringValue === 'debits'
             ) {
               searchConditions.value[searchConditionKey] = stringValue as Tabs
@@ -131,7 +131,7 @@ export const useTransactionSearchQuery = () => {
 
     let tabSpecificData: TabSpecificData = {}
 
-    if (searchConditions.tab === 'credit') {
+    if (searchConditions.tab === 'credits') {
       tabSpecificData = {
         customerName: searchConditions.customerName,
       }

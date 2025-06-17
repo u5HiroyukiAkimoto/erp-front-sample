@@ -220,7 +220,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 顧客名 -->
-      <template v-if="searchConditions.tab === 'credit'">
+      <template v-if="searchConditions.tab === 'credits'">
         <v-col cols="12" md="5">
           <UiFormTextField
             v-model="searchConditions.customerName"

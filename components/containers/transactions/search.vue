@@ -105,7 +105,7 @@ const onSearch = async () => {
           class="rounded-lg shadow-sm"
         >
           <v-tab :value="'all'">入出金情報</v-tab>
-          <v-tab :value="'credit'">入金情報</v-tab>
+          <v-tab :value="'credits'">入金情報</v-tab>
           <v-tab :value="'debits'">出金情報</v-tab>
         </v-tabs>
       </div>
