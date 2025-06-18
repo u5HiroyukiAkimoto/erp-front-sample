@@ -37,63 +37,46 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
-  // 税率の変更を監視
-  watch(
-    () => formData.value.taxRate,
-    (newVal) => {
-      if (newVal === 'NON_TAXABLE_0') {
-        formData.value.taxCategory = 'NON_TAXABLE_0'
-      } else {
-        formData.value.taxCategory = 'TAXABLE_31'
-      }
-    },
-    { immediate: true }
-  )
-  // 適格事業者番号の変更を監視
-  watch(
-    () => formData.value.qualifiedBusinessNumber,
-    (newVal) => {
-      if (newVal) return
-      // 8%を選択していたらリセット
-      if (formData.value.taxRate === 'STANDARD_8') {
-        formData.value.taxRate = null
-      }
-    },
-    { immediate: true }
-  )
-  // 入金方法の変更を監視
-  watch(
-    () => formData.value.paymentMethod,
-    (newVal) => {
-      if (newVal === undefined) return
-
-      const newIncludesCash = newVal.includes(CASH_NUM)
-      const newIncludesERMC = newVal.includes(ERMC_NUM)
-      const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
-
-      // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
-      // それ以外（手形のみ、でんさいのみ）はクリア
-      if (
-        !(newIncludesCash && newVal.length > 0) &&
-        (newIncludesERMC || newIncludesNotePayment) &&
-        newVal.length <= 1
-      ) {
-        formData.value.expectedDebitDate = ''
-      }
-
-      // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-      if (!newIncludesNotePayment && !newIncludesERMC) {
-        formData.value.billIssueDate = ''
-        formData.value.siteData = 0
-        formData.value.billDueDate = ''
-        formData.value.billRatio = 0
-      }
-    },
-    { deep: true }
-  )
-
   const updateConstructionName = (constructionName: string) => {
     formData.value.constructionName = constructionName
+  }
+
+  // 税区分を更新するアクション
+  const updateTaxCategory = (
+    taxCategory: TransactionDebitFormData['taxCategory']
+  ) => {
+    formData.value.taxCategory = taxCategory
+  }
+
+  // 税率を更新するアクション
+  const updateTaxRate = (taxRate: TransactionDebitFormData['taxRate']) => {
+    formData.value.taxRate = taxRate
+  }
+
+  // 支払予定日を更新するアクション
+  const updateExpectedDebitDate = (expectedDebitDate: string) => {
+    formData.value.expectedDebitDate = expectedDebitDate
+  }
+
+  // 手形関連フィールドを更新するアクション
+  const updateBillFields = (fields: {
+    billIssueDate?: string
+    siteData?: number
+    billDueDate?: string
+    billRatio?: number
+  }) => {
+    if (fields.billIssueDate !== undefined) {
+      formData.value.billIssueDate = fields.billIssueDate
+    }
+    if (fields.siteData !== undefined) {
+      formData.value.siteData = fields.siteData
+    }
+    if (fields.billDueDate !== undefined) {
+      formData.value.billDueDate = fields.billDueDate
+    }
+    if (fields.billRatio !== undefined) {
+      formData.value.billRatio = fields.billRatio
+    }
   }
 
   // フォームデータを初期値にリセット
@@ -247,6 +230,10 @@ export const useDebitStore = defineStore('debit', () => {
   return {
     formData,
     updateConstructionName,
+    updateTaxCategory,
+    updateTaxRate,
+    updateExpectedDebitDate,
+    updateBillFields,
     resetForm,
     setFormData,
     getDebitData,
