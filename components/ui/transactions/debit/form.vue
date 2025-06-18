@@ -231,6 +231,7 @@ const taxRateOptions = computed(() => {
         :required="true"
         :options="paymentMethods"
         label="支払方法"
+        tooltip="支払方法を選択"
         class="border-b lg:border-l lg:border-r"
       />
 

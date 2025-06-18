@@ -6,7 +6,7 @@ import {
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type {
   GetDebitApiResponse,
-  // PaymentCategory,
+  PostDebitApiRequest,
 } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
@@ -169,6 +169,27 @@ export const useDebitStore = defineStore('debit', () => {
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
     // FIXME: 税率は非課税の場合空文字に設定する
+    const params: PostDebitApiRequest = {
+      order_number: formData.value.orderNumber,
+      order_id: formData.value.orderId,
+      category_id: formData.value.categoryId,
+      order_name: formData.value.constructionName,
+      supplier_name: formData.value.supplierName,
+      amount_pre_tax: formData.value.amountExTax,
+      amount_with_tax: formData.value.amountIncTax,
+      tax_category: formData.value.taxCategory,
+      tax_rate: formData.value.taxRate,
+      qualified_business_number: formData.value.qualifiedBusinessNumber,
+      expected_debit_date: formData.value.expectedDebitDate,
+      debit_date: formData.value.debitDate,
+      debit_method: formData.value.paymentMethod.join(','),
+      bill_issue_date: formData.value.billIssueDate,
+      bill_due_date: formData.value.billDueDate,
+      bill_ratio: formData.value.billRatio,
+      bill_site_days: formData.value.siteData,
+      remarks: formData.value.remarks,
+    }
+
     const responseData = await $fetch<{}>('/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
