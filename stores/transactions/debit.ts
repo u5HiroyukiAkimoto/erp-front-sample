@@ -44,7 +44,7 @@ export const useDebitStore = defineStore('debit', () => {
       if (newVal === 'NON_TAXABLE_0') {
         formData.value.taxCategory = 'NON_TAXABLE_0'
       } else {
-        formData.value.taxCategory = 'TAXABLE_11'
+        formData.value.taxCategory = 'TAXABLE_31'
       }
     },
     { immediate: true }
