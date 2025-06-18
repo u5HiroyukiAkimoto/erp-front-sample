@@ -330,6 +330,15 @@ const pageText = (page: number, itemsPerPage: number) => {
         :items-length="items.length"
       />
     </template>
+    <template #[`item.type`]="{ item }">
+      <v-chip
+        :color="item.type === '入金' ? 'success' : 'error'"
+        class="text-capitalize"
+      >
+        {{ item.type }}
+      </v-chip>
+    </template>
+
     <template #[`item.creditNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.creditNote }}</span>
     </template>
