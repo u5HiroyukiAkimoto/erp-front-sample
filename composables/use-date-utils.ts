@@ -2,9 +2,9 @@ import dayjs from 'dayjs'
 import HolidayJp from '@holiday-jp/holiday_jp'
 
 /**
- * 営業日を計算するためのcomposable
+ * 日付・営業日関連のユーティリティcomposable
  */
-export const useBusinessDays = () => {
+export const useDateUtils = () => {
   /**
    * 指定された日付が営業日かどうかを判定
    * @param date 判定する日付
@@ -119,12 +119,57 @@ export const useBusinessDays = () => {
     return baseDate.format('YYYY-MM-DD')
   }
 
+  /**
+   * 支払先の支払日設定に基づいて支払予定日を計算
+   * @param paymentDay 支払日（1-31）
+   * @returns 支払予定日（YYYY-MM-DD形式）
+   */
+  const calculatePaymentDate = (paymentDay: number): string => {
+    const today = dayjs()
+    let paymentDate: dayjs.Dayjs
+
+    // 末日払いの場合（31日指定など）
+    if (paymentDay >= 28) {
+      // 当月の最終日を取得
+      const endOfCurrentMonth = today.endOf('month')
+      const adjustedPaymentDay = Math.min(paymentDay, endOfCurrentMonth.date())
+      paymentDate = today.date(adjustedPaymentDay)
+
+      // 支払日が過去の場合は来月にする
+      if (
+        paymentDate.isBefore(today, 'day') ||
+        paymentDate.isSame(today, 'day')
+      ) {
+        const endOfNextMonth = today.add(1, 'month').endOf('month')
+        const nextPaymentDay = Math.min(paymentDay, endOfNextMonth.date())
+        paymentDate = today.add(1, 'month').date(nextPaymentDay)
+      }
+    } else {
+      // 通常の日付の場合
+      paymentDate = today.date(paymentDay)
+
+      // 支払日が過去の場合は来月にする
+      if (
+        paymentDate.isBefore(today, 'day') ||
+        paymentDate.isSame(today, 'day')
+      ) {
+        paymentDate = paymentDate.add(1, 'month')
+      }
+    }
+
+    // 支払予定日を計算（休日の場合は前営業日）
+    return calculatePaymentDueDate(paymentDate.toDate())
+  }
+
   return {
+    // 営業日関連
     isBusinessDay,
     addBusinessDays,
     subtractBusinessDays,
     getNextBusinessDay,
     getPreviousBusinessDay,
     calculatePaymentDueDate,
+    // 支払予定日計算
+    calculatePaymentDate,
   }
 }

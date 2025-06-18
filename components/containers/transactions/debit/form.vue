@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import dayjs from 'dayjs'
 import { useValidateDebitForm } from '~/composables/transactions/use-validate-debit-form'
-import { useBusinessDays } from '~/composables/use-business-days'
+import { useDateUtils } from '~/composables/use-date-utils'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -52,7 +51,7 @@ const ordersList = computed<Order[]>(() => {
   }))
 })
 
-const { calculatePaymentDueDate } = useBusinessDays()
+const { calculatePaymentDate } = useDateUtils()
 
 // supplierIdのwatch処理を追加（支払先選択時に支払予定日を自動計算）
 watch(
@@ -70,47 +69,8 @@ watch(
 
     if (!selectedSupplier || !selectedSupplier.paymentDay) return
 
-    // 支払予定日の自動計算（dayjsを使用）
-    const today = dayjs()
-    let paymentDate: dayjs.Dayjs
-
-    // 末日払いの場合（31日指定など）
-    if (selectedSupplier.paymentDay >= 28) {
-      // 当月の最終日を取得
-      const endOfCurrentMonth = today.endOf('month')
-      const paymentDay = Math.min(
-        selectedSupplier.paymentDay,
-        endOfCurrentMonth.date()
-      )
-      paymentDate = today.date(paymentDay)
-
-      // 支払日が過去の場合は来月にする
-      if (
-        paymentDate.isBefore(today, 'day') ||
-        paymentDate.isSame(today, 'day')
-      ) {
-        const endOfNextMonth = today.add(1, 'month').endOf('month')
-        const nextPaymentDay = Math.min(
-          selectedSupplier.paymentDay,
-          endOfNextMonth.date()
-        )
-        paymentDate = today.add(1, 'month').date(nextPaymentDay)
-      }
-    } else {
-      // 通常の日付の場合
-      paymentDate = today.date(selectedSupplier.paymentDay)
-
-      // 支払日が過去の場合は来月にする
-      if (
-        paymentDate.isBefore(today, 'day') ||
-        paymentDate.isSame(today, 'day')
-      ) {
-        paymentDate = paymentDate.add(1, 'month')
-      }
-    }
-
-    // 支払予定日を計算（休日の場合は前営業日）
-    const dueDate = calculatePaymentDueDate(paymentDate.toDate())
+    // 支払予定日を計算
+    const dueDate = calculatePaymentDate(selectedSupplier.paymentDay)
     updateExpectedDebitDate(dueDate)
   }
 )
