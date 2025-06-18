@@ -4,7 +4,6 @@ import type {
   TransactionDebitFormData,
 } from '@/components/containers/transactions/types'
 import type { CommonItem as UiOrdersEditTableCommonItem } from '~/components/ui/orders/edit/form.vue'
-import type { Item as UiOrdersEditTableItem } from '~/components/ui/orders/edit/table.vue'
 
 type Props = {
   isEditable?: boolean
@@ -18,7 +17,6 @@ const { isEditable } = props
 // const creditStore = useCreditStore()
 // const { formData } = storeToRefs(creditStore)
 // const route = useRoute()
-const router = useRouter()
 const isCreditsModalOpen = ref(false)
 const isDebitsModalOpen = ref(false)
 const creditData = ref<TransactionCreditFormData | null>(null)
@@ -32,56 +30,6 @@ const commonItems: UiOrdersEditTableCommonItem = reactive({
   siteId: '12345',
   constructionName: '工事名工事名',
 })
-const items: UiOrdersEditTableItem[] = [
-  {
-    transaction: '入金',
-    partnerName: '株式会社XXXX',
-    january: '99,999,999',
-    february: '99,999,999',
-    march: '99,999,999',
-    april: '99,999,999',
-    may: '99,999,999',
-    june: '99,999,999',
-    july: '99,999,999',
-    august: '99,999,999',
-    september: '99,999,999',
-    october: '99,999,999',
-    november: '99,999,999',
-    december: '99,999,999',
-  },
-  {
-    transaction: '入金',
-    partnerName: '株式会社XXXX',
-    january: '99,999,999',
-    february: '99,999,999',
-    march: '99,999,999',
-    april: '99,999,999',
-    may: '99,999,999',
-    june: '99,999,999',
-    july: '99,999,999',
-    august: '99,999,999',
-    september: '99,999,999',
-    october: '99,999,999',
-    november: '99,999,999',
-    december: '99,999,999',
-  },
-  {
-    transaction: '入金',
-    partnerName: '株式会社XXXX',
-    january: '99,999,999',
-    february: '99,999,999',
-    march: '99,999,999',
-    april: '99,999,999',
-    may: '99,999,999',
-    june: '99,999,999',
-    july: '99,999,999',
-    august: '99,999,999',
-    september: '99,999,999',
-    october: '99,999,999',
-    november: '99,999,999',
-    december: '99,999,999',
-  },
-]
 
 const onClickToEditPage = () => {
   emit('toEditPage')
@@ -95,9 +43,6 @@ const handleSubmit = () => {
 const onClickRow = (item: UiOrdersEditTableItem) => {
   console.log(item)
   // isModalOpen.value = true
-}
-const onCancel = () => {
-  router.go(-1)
 }
 </script>
 
