@@ -3,8 +3,8 @@ import type {
   TransactionCreditFormData,
   TransactionDebitFormData,
 } from '@/components/containers/transactions/types'
-import type { CommonItem as UiOrdersEditTableCommonItem } from '@/components/ui/orders/edit/table.vue'
-import type { Item as UiOrdersEditTableItem } from '@/components/ui/orders/edit/data-table.vue'
+import type { CommonItem as UiOrdersEditTableCommonItem } from '~/components/ui/orders/edit/form.vue'
+import type { Item as UiOrdersEditTableItem } from '~/components/ui/orders/edit/table.vue'
 
 type Props = {
   isEditable?: boolean
@@ -103,35 +103,6 @@ const onCancel = () => {
 
 <template>
   <form @submit.prevent="handleSubmit">
-    <div class="mb-4">
-      <UiOrdersEditTable
-        v-model:common-items="commonItems"
-        :items
-        :is-editable
-      />
-    </div>
-    <UiOrdersEditDataTable :items :is-editable @click="onClickRow" />
-    <div class="flex-col lg:grid lg:grid-cols-2">
-      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-        <template v-if="isEditable">
-          <v-btn color="gray" @click="onCancel">キャンセル</v-btn>
-          <v-btn color="primaryDark" type="submit">更新</v-btn>
-        </template>
-        <template v-else>
-          <v-btn color="primaryDark" @click="onClickToEditPage">
-            <span class="font-bold px-4">編集</span>
-          </v-btn>
-        </template>
-      </div>
-    </div>
+    <UiOrdersEditTable v-model:common-items="commonItems" :items :is-editable />
   </form>
-
-  <UiTransactionsCreditCsvModal
-    v-model:is-open="isCreditsModalOpen"
-    :open-data="creditData"
-  />
-  <UiTransactionsDebitCsvModal
-    v-model:is-open="isDebitsModalOpen"
-    :open-data="debitData"
-  />
 </template>

@@ -13,34 +13,29 @@ definePageMeta({
   ],
 })
 
-const onSubmit = async () => {
-  // if (isSubmitting.value) return
-  // if (!id || typeof id !== 'string') {
-  //   handleApiError(new Error('入金データのIDが見つかりません。'))
-  //   return
-  // }
-  // try {
-  //   isSubmitting.value = true
-  //   await putCreditData(id)
-  //   showSuccess('入金データを更新しました')
-  //   navigateTo('/transactions')
-  // } catch (err) {
-  //   handleApiError(err, '入金データの更新に失敗しました。')
-  // } finally {
-  //   isSubmitting.value = false
-  // }
+const router = useRouter()
+const emit = defineEmits(['submit'])
+
+const onSubmit = () => {
+  emit('submit')
 }
+
+const onCancel = () => {
+  router.go(-1)
+}
+
+const isSubmitting = ref(false)
 </script>
 
 <template>
-  <!-- <v-overlay
+  <v-overlay
     v-model="isSubmitting"
     class="align-center justify-center"
     persistent
     scrim="blue-grey-darken-1"
   >
     <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay> -->
+  </v-overlay>
 
   <v-card class="mb-4">
     <v-card-item>
@@ -51,6 +46,15 @@ const onSubmit = async () => {
       </v-card-title>
 
       <ContainersOrdersEditForm :is-editable="true" @submit="onSubmit" />
+
+      <ContainersOrdersEditTable />
+
+      <div class="flex-col lg:grid lg:grid-cols-2">
+        <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+          <v-btn color="gray" @click="onCancel">キャンセル</v-btn>
+          <v-btn color="primaryDark" type="submit">更新</v-btn>
+        </div>
+      </div>
     </v-card-item>
   </v-card>
 

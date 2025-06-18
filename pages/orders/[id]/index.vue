@@ -12,40 +12,20 @@ definePageMeta({
     },
   ],
 })
-// const snackbarStore = useSnackbarStore()
-// const { showSuccess, showError } = snackbarStore
-
-// const creditStore = useCreditStore()
-// const { resetForm, getCreditData, deleteCreditData } = creditStore
-
-// const { handleApiError } = useApiErrorHandling()
-
-// const route = useRoute()
-// const { id } = route.params
 
 onMounted(async () => {
   //   resetForm()
   //   await fetchData()
 })
 
-const isSubmitting = ref(false)
-// const fetchData = async () => {
-//   if (!id || typeof id !== 'string') {
-//     showError('オーダーIDに紐づく情報が見つかりません。')
-//     return
-//   }
+// const route = useRoute()
+const onClickToEditPage = () => {
+  // navigateTo(`/order/${route.params.id}/edit`)
+  navigateTo(`/orders/123/edit`) // 仮
+  // resetForm()
+}
 
-//   isSubmitting.value = true
-//   try {
-//     await getCreditData(id)
-//   } catch (err) {
-//     handleApiError(err, 'オーダーID情報の取得に失敗しました。')
-//     resetForm()
-//     navigateTo('/orders')
-//   } finally {
-//     isSubmitting.value = false
-//   }
-// }
+const isSubmitting = ref(false)
 </script>
 
 <template>
@@ -66,7 +46,15 @@ const isSubmitting = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersOrdersEditForm :is-editable="false" />
+      <!-- <ContainersOrdersEditForm :is-editable="false" @submit="onSubmit" /> -->
+
+      <ContainersOrdersEditTable />
+
+      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+        <v-btn color="primaryDark" @click="onClickToEditPage">
+          <span class="font-bold px-4">編集</span>
+        </v-btn>
+      </div>
     </v-card-item>
   </v-card>
 
