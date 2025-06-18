@@ -18,7 +18,7 @@ export const useTransactionSearchQuery = () => {
     'order-id': 'orderId',
     'order-name': 'orderName',
     'work-name': 'workName',
-    'customer-name': 'customerName',
+    'customer-name': 'supplierName',
     'due-date': 'dueDate',
     'start-date': 'startDate',
     'end-date': 'endDate',
@@ -133,7 +133,7 @@ export const useTransactionSearchQuery = () => {
 
     if (searchConditions.tab === 'credits') {
       tabSpecificData = {
-        customerName: searchConditions.customerName,
+        supplierName: searchConditions.supplierName,
       }
     } else if (searchConditions.tab === 'debits') {
       tabSpecificData = {

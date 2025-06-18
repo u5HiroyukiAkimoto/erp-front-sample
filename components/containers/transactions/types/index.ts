@@ -10,7 +10,8 @@ export type TransactionCreditFormData = {
   orderId: number | string // 注文ID
   branchCode: string // 枝番
   // 顧客情報
-  customerName: string // 顧客名
+  supplierId: number | string // 顧客ID
+  supplierName: string // 顧客名
   constructionName: string // 工事名
   // 金額情報
   taxCategory: TaxCategory | null // 税区分
@@ -44,6 +45,7 @@ export type TransactionDebitFormData = {
   categoryId: number // 科目ID
   constructionName: string // 工事名
   // 支払い先情報
+  supplierId: number | string // 支払い先ID
   supplierName: string // 支払い先名
   // 金額情報
   taxCategory: TaxCategory | null // 税区分

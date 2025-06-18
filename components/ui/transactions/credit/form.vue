@@ -27,7 +27,7 @@ const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
     orderId: 0,
-    customerName: '',
+    supplierName: '',
     constructionName: '',
     amountExTax: null,
     taxRate: null,
@@ -167,7 +167,7 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.customerName"
+        v-model="formData.supplierName"
         :required="true"
         label="顧客名"
         tooltip="顧客名を入力または検索"

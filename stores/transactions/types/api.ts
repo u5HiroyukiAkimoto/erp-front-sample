@@ -72,8 +72,31 @@ export type GetDebitApiResponse = {
   deleted_at: string | null // 削除日時
 }
 
+// {
+//   "order_id": 1,
+//   "supplier_id": 1,
+//   "category_id": 1,
+//   "order_number": "ORD-2025-0001",
+//   "debit_date": "2025-01-01",
+//   "amount_pre_tax": 10000000,
+//   "amount_with_tax": 11000000,
+//   "tax_category": "TAXABLE_31",
+//   "tax_rate": "STANDARD_10",
+//   "qualified_business_number": 12345678,
+//   "invoice_issue_date": "2025-01-01",
+//   "recording_date": "2025-06-15",
+//   "expected_debit_date": "2025-07-15",
+//   "debit_method": "CASH_AND_ELECTRONIC_BILL",
+//   "bill_issue_date": "2025-01-01",
+//   "bill_site_days": 30,
+//   "bill_due_date": "2025-07-01",
+//   "bill_ratio": 0.7,
+//   "remarks": "2025年度予算から支出",
+//   "employee_id": 101
+// }
 export type PostDebitApiRequest = {
   order_id: number // オーダーID
+  supplier_id: number // 取引先 ID
   category_id: number // 科目 ID
   order_number: string // 注文書番号
   debit_date: string // 出金日 (YYYY-MM-DD)
@@ -91,6 +114,7 @@ export type PostDebitApiRequest = {
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
   bill_ratio: number | null // 手形比率
   remarks: string | null // 備考
+  employee_id: number // 作成者 (社員 ID)
 }
 
 /**

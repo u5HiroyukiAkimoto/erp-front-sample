@@ -71,7 +71,7 @@ const searchConditions = defineModel<SearchConditions>({
     orderId: '',
     orderName: '',
     workName: '',
-    customerName: '',
+    supplierName: '',
     dueDate: '',
     createAt: null,
     categoryName: '',
@@ -99,7 +99,7 @@ const resetForm = () => {
   searchConditions.value.orderId = ''
   searchConditions.value.orderName = ''
   searchConditions.value.workName = ''
-  searchConditions.value.customerName = ''
+  searchConditions.value.supplierName = ''
   searchConditions.value.dueDate = ''
   searchConditions.value.startDate = ''
   searchConditions.value.endDate = ''
@@ -223,7 +223,7 @@ const resetForm = () => {
       <template v-if="searchConditions.tab === 'credits'">
         <v-col cols="12" md="5">
           <UiFormTextField
-            v-model="searchConditions.customerName"
+            v-model="searchConditions.supplierName"
             label="顧客名"
             tooltip="顧客名を入力してください"
           />

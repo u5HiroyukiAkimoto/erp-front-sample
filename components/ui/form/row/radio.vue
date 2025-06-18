@@ -74,7 +74,7 @@ const rules = [
           :key="`${option.value}`"
           :label="option.label"
           :value="option.value"
-          :disabled="option.active === false"
+          :disabled="option.active === false || !isEditable"
           class="mr-4"
           :rules
         />

@@ -9,7 +9,7 @@ import type { TransactionCreditFormData } from '@/components/containers/transact
 const BASE_REQUIRED_FIELDS = [
   'orderNumber',
   'orderId',
-  'customerName',
+  'supplierId',
   'constructionName',
   'amountExTax',
   'taxRate',
@@ -44,7 +44,7 @@ const CONDITIONAL_REQUIRED_FIELDS_MAP = {
 const FIELD_LABELS: Record<string, string> = {
   orderNumber: '注文書番号',
   orderId: 'オーダーID/物件ID',
-  customerName: '顧客名',
+  supplierId: '顧客名',
   constructionName: '工事名',
   amountExTax: '請求金額（税別）',
   taxRate: '税率',

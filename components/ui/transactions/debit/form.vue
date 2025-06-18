@@ -55,8 +55,8 @@ const handleSubmit = () => {
 
 // FIXME: dummy
 const supplierNameItems = [
-  { value: '株式会社サンプル', title: '株式会社サンプル' },
-  { value: '株式会社テスト', title: '株式会社テスト' },
+  { value: 1, title: '株式会社サンプル' },
+  { value: 2, title: '株式会社テスト' },
 ]
 
 const TEXT_AREA_MAX_LENGTH = 512
@@ -171,7 +171,7 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.supplierName"
+        v-model="formData.supplierId"
         :required="true"
         label="支払先"
         tooltip="支払先を選択または入力"

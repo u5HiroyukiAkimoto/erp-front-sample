@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -15,6 +16,7 @@ const initialFormData: TransactionDebitFormData = {
   orderId: '',
   categoryId: 1,
   constructionName: '',
+  supplierId: '',
   supplierName: '',
   amountExTax: 0,
   amountIncTax: 0,
@@ -151,6 +153,7 @@ export const useDebitStore = defineStore('debit', () => {
       orderId: apiData.order_id,
       categoryId: apiData.category_id,
       constructionName: apiData.order_name,
+      supplierId: apiData.supplier_id,
       supplierName: apiData.supplier_name,
       amountExTax: apiData.amount_pre_tax,
       amountIncTax: apiData.amount_with_tax,
@@ -177,9 +180,16 @@ export const useDebitStore = defineStore('debit', () => {
       throw new Error('出金方法が選択されていません。')
     }
 
+    // YYYY-MM-DD形式の日付を変換
+    const convertDate = (date: string): string => {
+      if (!date) return ''
+      return dayjs(date).format('YYYY-MM-DD')
+    }
+
     const params: PostDebitApiRequest = {
       order_number: formData.value.orderNumber,
       order_id: Number(formData.value.orderId),
+      supplier_id: Number(formData.value.supplierId),
       category_id: formData.value.categoryId,
       amount_pre_tax: formData.value.amountExTax,
       amount_with_tax: formData.value.amountIncTax,
@@ -190,16 +200,17 @@ export const useDebitStore = defineStore('debit', () => {
           ? ''
           : (formData.value.taxRate as TaxRate),
       qualified_business_number: formData.value.qualifiedBusinessNumber,
-      expected_debit_date: formData.value.expectedDebitDate,
-      debit_date: formData.value.debitDate,
+      expected_debit_date: convertDate(formData.value.expectedDebitDate),
+      debit_date: convertDate(formData.value.debitDate),
       debit_method: debitMethod,
-      bill_issue_date: formData.value.billIssueDate,
-      bill_due_date: formData.value.billDueDate,
+      bill_issue_date: convertDate(formData.value.billIssueDate),
+      bill_due_date: convertDate(formData.value.billDueDate),
       bill_ratio: formData.value.billRatio,
       bill_site_days: formData.value.siteData,
-      invoice_issue_date: formData.value.billIssueDate,
-      recording_date: formData.value.debitDate,
+      invoice_issue_date: convertDate(formData.value.billIssueDate),
+      recording_date: convertDate(formData.value.debitDate),
       remarks: formData.value.remarks,
+      employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
     }
 
     const responseData = await $fetch<{}>('/v1/debits', {

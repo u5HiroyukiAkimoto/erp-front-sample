@@ -12,7 +12,7 @@ const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
     orderId: '',
-    customerName: '',
+    supplierName: '',
     constructionName: '',
     amountPreTax: null,
     taxRate: null,
@@ -129,7 +129,7 @@ const formatBillIssueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.customerName"
+      v-model="formData.supplierName"
       label="顧客名"
       tooltip="顧客名を入力または検索"
       class="border-b lg:border-r lg:border-l"

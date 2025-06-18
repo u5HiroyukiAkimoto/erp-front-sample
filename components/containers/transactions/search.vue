@@ -14,7 +14,7 @@ const searchConditions = ref<SearchConditions>({
   orderId: '',
   orderName: '',
   workName: '',
-  customerName: '',
+  supplierName: '',
   dueDate: '',
   startDate: '',
   endDate: '',
@@ -57,7 +57,7 @@ const reFetchTransactionsList = async () => {
       'order-id': searchConditions.value.orderId,
       'order-name': searchConditions.value.orderName,
       'work-name': searchConditions.value.workName,
-      'customer-name': searchConditions.value.customerName,
+      'customer-name': searchConditions.value.supplierName,
       'due-date': searchConditions.value.dueDate
         ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
         : '',
