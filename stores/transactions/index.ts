@@ -43,7 +43,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchDebits = async (query?: LocationQuery) => {
-    debits.value = await $fetch<GetDebitApiResponse[]>('/debits', {
+    debits.value = await $fetch<GetDebitApiResponse[]>('/v1/debits', {
       method: 'GET',
       baseURL: BASE_URL,
       params: query,

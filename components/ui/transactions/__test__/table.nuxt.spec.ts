@@ -108,7 +108,7 @@ describe('UiTransactionsTable', () => {
     expect(wrapper.text()).toContain('入金予定日')
     expect(wrapper.text()).toContain('科目名')
     expect(wrapper.text()).toContain('SB関連工事か否か')
-    expect(wrapper.text()).toContain('でんさい/手形')
+    expect(wrapper.text()).toContain('出金方法')
     expect(wrapper.text()).toContain('備考')
     expect(wrapper.text()).toContain('更新日時')
     expect(wrapper.text()).toContain('支払先名')
@@ -120,7 +120,7 @@ describe('UiTransactionsTable', () => {
     expect(wrapper.text()).toContain('税率')
     expect(wrapper.text()).toContain('計上日')
     expect(wrapper.text()).toContain('支払予定日')
-    expect(wrapper.text()).toContain('でんさい/手形')
+    expect(wrapper.text()).toContain('支払方法')
     expect(wrapper.text()).toContain('備考')
     expect(wrapper.text()).toContain('更新日時')
 
