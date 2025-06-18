@@ -76,7 +76,7 @@ export type PostDebitApiRequest = {
   order_id: number // オーダーID
   category_id: number // 科目 ID
   order_number: string // 注文書番号
-  debit_date: string // 出金日 (YYYY-MM-DD)   
+  debit_date: string // 出金日 (YYYY-MM-DD)
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
   tax_category: TaxCategory // 課税区分

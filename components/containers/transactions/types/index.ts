@@ -55,6 +55,7 @@ export type TransactionDebitFormData = {
   paymentMethod: number[] // 複数選択可能
   expectedDebitDate: string // 支払予定日
   billIssueDate: string // 発生日
+  debitDate: string // 出金日
   siteData: number | null // サイト
   billDueDate: string // 支払期日
   billRatio: number // 比率
