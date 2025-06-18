@@ -89,7 +89,7 @@ export const useTransactionStore = defineStore('transaction', () => {
 
     const combined = [
       ...credits.value.map((c) => ({
-        id: Number(c.id),
+        id: c.id,
         type: '入金' as const,
         department: c.department_name,
         project: c.project_name,
@@ -159,10 +159,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentTaxRate: `${d.tax_rate}%`,
         paymentRecordingDate: formatDate(d.recording_date),
         paymentExpectedDate: formatDate(d.expected_debit_date),
-        paymentElectronicBill:
-          d.electronic_bill_ratio !== undefined
-            ? `${d.electronic_bill_ratio * 100}%`
-            : '-',
+        paymentElectronicBill: d.debit_method,
         paymentNote: d.remarks ?? '-',
         paymentUpdatedAt: formatDate(d.updated_at),
         createdAt: d.created_at, // ソート用のキー
