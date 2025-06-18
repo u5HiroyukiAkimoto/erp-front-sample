@@ -111,28 +111,30 @@ export const useDebitStore = defineStore('debit', () => {
   }
 
   // // debit_category を文字列に変換する
-  // const convertDebitCategoryToString = (paymentMethod: number[]): PaymentCategory | '' => {
-  //   const hasCash = paymentMethod.includes(CASH_NUM)
-  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
-  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+  const convertDebitCategoryToString = (
+    paymentMethod: number[]
+  ): GetDebitApiResponse['debit_method'] | '' => {
+    const hasCash = paymentMethod.includes(CASH_NUM)
+    const hasERMC = paymentMethod.includes(ERMC_NUM)
+    const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
 
-  //   if (hasCash && hasNotePayment && !hasERMC) {
-  //     return 'CASH_AND_BILL'
-  //   }
-  //   if (hasCash && hasERMC && !hasNotePayment) {
-  //     return 'CASH_AND_ELECTRONIC_BILL'
-  //   }
-  //   if (hasCash && !hasERMC && !hasNotePayment) {
-  //     return 'CASH'
-  //   }
-  //   if (!hasCash && hasERMC && !hasNotePayment) {
-  //     return 'ELECTRONIC_BILL'
-  //   }
-  //   if (!hasCash && !hasERMC && hasNotePayment) {
-  //     return 'BILL'
-  //   }
-  //   return ''
-  // }
+    if (hasCash && hasNotePayment && !hasERMC) {
+      return 'CASH_AND_BILL'
+    }
+    if (hasCash && hasERMC && !hasNotePayment) {
+      return 'CASH_AND_ELECTRONIC_BILL'
+    }
+    if (hasCash && !hasERMC && !hasNotePayment) {
+      return 'CASH'
+    }
+    if (!hasCash && hasERMC && !hasNotePayment) {
+      return 'ELECTRONIC_BILL'
+    }
+    if (!hasCash && !hasERMC && hasNotePayment) {
+      return 'BILL'
+    }
+    return ''
+  }
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
@@ -168,32 +170,42 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
-    // FIXME: 税率は非課税の場合空文字に設定する
+    const debitMethod = convertDebitCategoryToString(
+      formData.value.paymentMethod
+    )
+    if (!debitMethod) {
+      throw new Error('出金方法が選択されていません。')
+    }
+
     const params: PostDebitApiRequest = {
       order_number: formData.value.orderNumber,
       order_id: Number(formData.value.orderId),
       category_id: formData.value.categoryId,
-      order_name: formData.value.constructionName,
-      supplier_name: formData.value.supplierName,
       amount_pre_tax: formData.value.amountExTax,
       amount_with_tax: formData.value.amountIncTax,
-      tax_category: formData.value.taxCategory,
-      tax_rate: formData.value.taxRate,
+      tax_category: formData.value
+        .taxCategory as GetDebitApiResponse['tax_category'],
+      tax_rate:
+        formData.value.taxCategory === 'NON_TAXABLE_0'
+          ? ''
+          : (formData.value.taxRate as TaxRate),
       qualified_business_number: formData.value.qualifiedBusinessNumber,
       expected_debit_date: formData.value.expectedDebitDate,
       debit_date: formData.value.debitDate,
-      debit_method: formData.value.paymentMethod.join(','),
+      debit_method: debitMethod,
       bill_issue_date: formData.value.billIssueDate,
       bill_due_date: formData.value.billDueDate,
       bill_ratio: formData.value.billRatio,
       bill_site_days: formData.value.siteData,
+      invoice_issue_date: formData.value.billIssueDate,
+      recording_date: formData.value.debitDate,
       remarks: formData.value.remarks,
     }
 
     const responseData = await $fetch<{}>('/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
-      body: formData.value,
+      body: params,
     })
     return responseData
   }

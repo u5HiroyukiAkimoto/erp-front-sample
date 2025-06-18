@@ -52,7 +52,7 @@ export type GetDebitApiResponse = {
   amount_with_tax: number // 金額(税込)
   tax_category: TaxCategory // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
   tax_rate: TaxRate // 税率 STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
-  qualified_business_number: number // 適格事業者番号
+  qualified_business_number: string // 適格事業者番号
   invoice_issue_date: string // 請求書発行日
   recording_date: string // 計上日
   expected_debit_date: string // 出金予定日
@@ -80,8 +80,8 @@ export type PostDebitApiRequest = {
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
   tax_category: TaxCategory // 課税区分
-  tax_rate: TaxRate // 税率
-  qualified_business_number: number // 適格事業者番号
+  tax_rate: TaxRate | '' // 税率
+  qualified_business_number: string | null // 適格事業者番号
   invoice_issue_date: string // 請求書発行日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_debit_date: string // 出金予定日 (YYYY-MM-DD)
@@ -91,11 +91,6 @@ export type PostDebitApiRequest = {
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
   bill_ratio: number | null // 手形比率
   remarks: string | null // 備考
-  employee_id: number // 作成者 (社員 ID)
-  employee_number: number // 社員番号
-  last_name: string // 社員名 姓
-  first_name: string // 社員名 名
-  email: string // メールアドレス
 }
 
 /**
@@ -127,7 +122,7 @@ export type GetCreditApiResponse = {
   amount_with_tax: number // 金額(税込)
   tax_category: TaxCategory // 課税区分
   tax_rate: TaxRate // 税率
-  qualified_business_number: number // 適格事業者番号
+  qualified_business_number: string // 適格事業者番号
   invoice_number: string // 請求書番号
   invoice_date: string // 請求書発行日 (YYYY-MM-DD)
   acceptance_date: string // 検収日 (YYYY-MM-DD)
