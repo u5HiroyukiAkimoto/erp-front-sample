@@ -3,6 +3,7 @@ import type { LocationQuery } from 'vue-router'
 import type {
   TaxRate,
   TaxCategory,
+  PaymentCategory,
   GetCreditApiResponse,
   GetDebitApiResponse,
   TransactionApiRequest,
@@ -114,6 +115,23 @@ export const useTransactionStore = defineStore('transaction', () => {
       }
     }
 
+    const paymentMethodLabel = (method: PaymentCategory) => {
+      switch (method) {
+        case 'CASH':
+          return '現金のみ'
+        case 'BILL':
+          return '手形のみ'
+        case 'ELECTRONIC_BILL':
+          return 'でんさいのみ'
+        case 'CASH_AND_BILL':
+          return '現金と手形'
+        case 'CASH_AND_ELECTRONIC_BILL':
+          return '現金とでんさい'
+        default:
+          return '-'
+      }
+    }
+
     const combined = [
       ...credits.value.map((c) => ({
         id: c.id,
@@ -136,7 +154,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditExpectedPaymentDate: formatDate(c.expected_credit_date),
         creditCategoryName: c.category_name,
         creditIsSbRelated: c.is_sb_related ? 'SB関連工事' : '-',
-        creditElectronicBill: String(c.credit_method),
+        creditElectronicBill: paymentMethodLabel(c.credit_method),
         creditNote: c.remarks ?? '-',
         creditUpdatedAt: formatDate(c.updated_at),
         paymentSupplierName: '-',
@@ -186,7 +204,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentTaxRate: taxRateLabel(d.tax_rate),
         paymentRecordingDate: formatDate(d.recording_date),
         paymentExpectedDate: formatDate(d.expected_debit_date),
-        paymentElectronicBill: d.debit_method,
+        paymentElectronicBill: paymentMethodLabel(d.debit_method),
         paymentNote: d.remarks ?? '-',
         paymentUpdatedAt: formatDate(d.updated_at),
         createdAt: d.created_at, // ソート用のキー

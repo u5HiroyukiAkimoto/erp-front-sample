@@ -183,7 +183,7 @@ const headers = [
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
       },
       {
-        title: 'でんさい/手形',
+        title: '出金方法',
         value: 'creditElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
@@ -269,7 +269,7 @@ const headers = [
         headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
-        title: 'でんさい/手形',
+        title: '支払方法',
         value: 'paymentElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
