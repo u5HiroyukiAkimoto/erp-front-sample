@@ -15,9 +15,9 @@ const initialFormData: TransactionDebitFormData = {
   orderId: '',
   categoryId: 1,
   constructionName: '',
-  payeeName: '',
-  amountExTax: '',
-  amountIncTax: '',
+  supplierName: '',
+  amountExTax: 0,
+  amountIncTax: 0,
   taxCategory: null,
   taxRate: null,
   qualifiedBusinessNumber: '',
@@ -141,26 +141,26 @@ export const useDebitStore = defineStore('debit', () => {
     })
 
     // apiData.debit_categoryをnumberの配列に変換する
-    const paymentMethod = convertDebitCategoryToNumbers(apiData.debit_category)
+    const paymentMethod = convertDebitCategoryToNumbers(apiData.debit_method)
 
     formData.value = {
-      orderNumber: apiData.order_number || '',
+      orderNumber: apiData.order_number,
       orderId: apiData.order_id,
       categoryId: apiData.category_id,
       constructionName: apiData.order_name,
-      payeeName: apiData.supplier_name || '',
-      amountExTax: String(apiData.amount_pre_tax),
-      amountIncTax: String(apiData.amount_with_tax),
-      taxCategory: apiData.tax_category || null,
-      taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
-      qualifiedBusinessNumber: apiData.qualified_business_number || '',
-      expectedDebitDate: apiData.expected_debit_date || '',
+      supplierName: apiData.supplier_name,
+      amountExTax: apiData.amount_pre_tax,
+      amountIncTax: apiData.amount_with_tax,
+      taxCategory: apiData.tax_category,
+      taxRate: apiData.tax_rate,
+      qualifiedBusinessNumber: apiData.qualified_business_number,
+      expectedDebitDate: apiData.expected_debit_date,
       paymentMethod,
-      billIssueDate: '', // FIXME: API修正待ち
-      billDueDate: '', // FIXME: API修正待ち
-      billRatio: apiData.electronic_bill_ratio || 0,
-      siteData: apiData.site_days,
-      remarks: apiData.remarks || '',
+      billIssueDate: apiData.bill_issue_date,
+      billDueDate: apiData.bill_due_date,
+      billRatio: apiData.bill_ratio,
+      siteData: apiData.bill_site_days,
+      remarks: apiData.remarks,
     }
   }
 

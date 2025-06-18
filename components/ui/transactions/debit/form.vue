@@ -28,7 +28,7 @@ const formData = defineModel<TransactionDebitFormData>({
     orderId: '',
     categoryId: 1,
     constructionName: '',
-    payeeName: '',
+    supplierName: '',
     amountExTax: '',
     amountIncTax: '',
     taxRate: null,
@@ -54,7 +54,7 @@ const handleSubmit = () => {
 }
 
 // FIXME: dummy
-const payeeNameItems = [
+const supplierNameItems = [
   { value: '株式会社サンプル', title: '株式会社サンプル' },
   { value: '株式会社テスト', title: '株式会社テスト' },
 ]
@@ -171,12 +171,12 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.payeeName"
+        v-model="formData.supplierName"
         :required="true"
         label="支払先"
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
-        :items="payeeNameItems"
+        :items="supplierNameItems"
         class="border-b lg:border-r lg:border-l"
       />
 

@@ -14,7 +14,7 @@ const formData = defineModel<TransactionDebitFormData>({
     orderId: '',
     categoryId: 1,
     constructionName: '',
-    payeeName: '',
+    supplierName: '',
     amountExTax: '',
     amountIncTax: '',
     taxRate: '10%',
@@ -107,7 +107,7 @@ const formatbillDueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.payeeName"
+      v-model="formData.supplierName"
       label="支払先"
       class="border-b lg:border-r"
     />
