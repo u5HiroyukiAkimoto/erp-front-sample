@@ -58,8 +58,7 @@ const { calculatePaymentDueDate } = useBusinessDays()
 watch(
   () => formData.value.supplierId,
   (newSupplierId) => {
-    // UIレイヤーのsupplierNameItemsから支払日情報を取得
-    // この処理は後でAPIレスポンスから取得するように変更予定
+    // FIXME: この処理は後でAPIレスポンスから取得するように変更予定
     const supplierNameItems = [
       { value: 1, title: '株式会社サンプル', paymentDay: 25 },
       { value: 2, title: '株式会社テスト', paymentDay: 31 },
