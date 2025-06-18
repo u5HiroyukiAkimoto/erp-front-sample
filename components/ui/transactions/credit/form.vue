@@ -360,7 +360,7 @@ const taxRateOptions = computed(() => {
         label="入金日"
         tooltip="入金日を入力"
         placeholder="例: 2023/11/30"
-        class="lg:border-r lg:border-l"
+        class="lg:border-r"
       />
 
       <UiFormRowTextarea

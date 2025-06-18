@@ -4,7 +4,8 @@ import type { TransactionCreditFormData } from '@/components/containers/transact
 import {
   SITE_OPTIONS,
   CATEGORY_OPTIONS,
-  // TAX_RATE_OPTIONS,
+  TAX_RATE_OPTIONS,
+  INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
 
@@ -47,13 +48,18 @@ const subjectLabel = computed(() => {
   return selectedSubject ? selectedSubject.label : ''
 })
 
-// FIXME: taxRateLabelの計算を修正
 const taxRateLabel = computed(() => {
-  // const selectedTaxRate = TAX_RATE_OPTIONS.find(
-  //   (option) => option.value === formData.value.taxRate
-  // )
-  // return selectedTaxRate ? selectedTaxRate.label : ''
-  return formData.value.taxRate
+  const selectedTaxRate = TAX_RATE_OPTIONS.find(
+    (option) => option.value === formData.value.taxRate
+  )
+  return selectedTaxRate ? selectedTaxRate.label : ''
+})
+
+const invoiceLabel = computed(() => {
+  const selectedInvoiceType = INVOICE_TYPE_OPTIONS.find(
+    (option) => option.value === formData.value.invoiceType
+  )
+  return selectedInvoiceType ? selectedInvoiceType.label : '-'
 })
 
 const paymentMethodLabels = computed(() => {
@@ -110,6 +116,18 @@ const formatBillIssueDate = computed(() => {
     ? dayjs(formData.value.billIssueDate).format('YYYY/MM/DD')
     : ''
 })
+
+const formatCreditDate = computed(() => {
+  if (formData.value.creditDate === '-') return '-'
+  return formData.value.creditDate
+    ? dayjs(formData.value.creditDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const billRatioLabel = computed(() => {
+  if (!formData.value.billRatio) return '-'
+  return `${formData.value.billRatio}%`
+})
 </script>
 
 <template>
@@ -154,6 +172,7 @@ const formatBillIssueDate = computed(() => {
       label="請求金額（税別）"
       tooltip="請求金額（税別）を入力"
       class="border-b lg:border-r"
+      append-text="円"
     />
 
     <UiFormRowDisplay
@@ -168,6 +187,7 @@ const formatBillIssueDate = computed(() => {
       label="請求金額（税込）"
       tooltip="請求金額（税込）を入力"
       class="border-b lg:border-r"
+      append-text="円"
     />
 
     <UiFormRowDisplay
@@ -198,7 +218,7 @@ const formatBillIssueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      :model-value="formData.invoiceType"
+      :model-value="invoiceLabel"
       label="請求の種別"
       class="border-b lg:border-r lg:border-l"
     />
@@ -240,7 +260,7 @@ const formatBillIssueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.billRatio"
+      v-model="billRatioLabel"
       label="比率"
       class="border-b lg:border-r"
     />
@@ -249,6 +269,12 @@ const formatBillIssueDate = computed(() => {
       v-model="formatAcceptanceDate"
       label="検収日"
       class="lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      v-model="formatCreditDate"
+      label="入金日"
+      class="lg:border-r"
     />
 
     <UiFormRowDisplay
