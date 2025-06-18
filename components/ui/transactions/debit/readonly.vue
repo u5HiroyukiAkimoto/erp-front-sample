@@ -3,7 +3,7 @@ import dayjs from 'dayjs'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import {
   SITE_OPTIONS,
-  SUBJECT_OPTIONS,
+  CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
@@ -35,7 +35,7 @@ const onClickToEditPage = () => {
 }
 
 const subjectLabel = computed(() => {
-  const selectedSubject = SUBJECT_OPTIONS.find(
+  const selectedSubject = CATEGORY_OPTIONS.find(
     (option) => option.value === formData.value.categoryId
   )
   return selectedSubject ? selectedSubject.label : ''

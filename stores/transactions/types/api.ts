@@ -72,6 +72,32 @@ export type GetDebitApiResponse = {
   deleted_at: string | null // 削除日時
 }
 
+export type PostDebitApiRequest = {
+  order_id: number // オーダーID
+  category_id: number // 科目 ID
+  order_number: string // 注文書番号
+  debit_date: string // 出金日 (YYYY-MM-DD)   
+  amount_pre_tax: number // 金額(税別)
+  amount_with_tax: number // 金額(税込)
+  tax_category: TaxCategory // 課税区分
+  tax_rate: TaxRate // 税率
+  qualified_business_number: number // 適格事業者番号
+  invoice_issue_date: string // 請求書発行日 (YYYY-MM-DD)
+  recording_date: string // 計上日 (YYYY-MM-DD)
+  expected_debit_date: string // 出金予定日 (YYYY-MM-DD)
+  debit_method: PaymentCategory // 出金方法
+  bill_issue_date: string | null // 発生日 (YYYY-MM-DD)
+  bill_site_days: number | null // サイト日数(手形の場合)
+  bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
+  bill_ratio: number | null // 手形比率
+  remarks: string | null // 備考
+  employee_id: number // 作成者 (社員 ID)
+  employee_number: number // 社員番号
+  last_name: string // 社員名 姓
+  first_name: string // 社員名 名
+  email: string // メールアドレス
+}
+
 /**
  * 入金情報
  */

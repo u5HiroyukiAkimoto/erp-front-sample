@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
   SITE_OPTIONS,
-  SUBJECT_OPTIONS,
+  CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
   CASH_NUM,
@@ -185,7 +185,7 @@ const taxRateOptions = computed(() => {
         :required="true"
         label="科目名"
         tooltip="科目名を選択"
-        :options="SUBJECT_OPTIONS"
+        :options="CATEGORY_OPTIONS"
         class="border-b lg:border-l"
       />
 
