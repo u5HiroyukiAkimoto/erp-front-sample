@@ -1,10 +1,4 @@
 <script setup lang="ts">
-// export type CommonItem = {
-//   orderId: string
-//   siteId: string
-//   constructionName: string
-// }
-
 export type Item = {
   transaction: string
   partnerName: string
@@ -149,6 +143,7 @@ const headers = [
 ] as const
 
 const onClickSelect = (item: Item) => {
+  console.log(item)
   emit('click', item)
 }
 </script>

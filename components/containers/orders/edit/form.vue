@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type {
-  Item as UiOrdersEditTableItem,
-  CommonItem as UiOrdersEditTableCommonItem,
-} from '@/components/ui/orders/edit/table.vue'
+  TransactionCreditFormData,
+  TransactionDebitFormData,
+} from '@/components/containers/transactions/types'
+import type { CommonItem as UiOrdersEditTableCommonItem } from '@/components/ui/orders/edit/table.vue'
+import type { Item as UiOrdersEditTableItem } from '@/components/ui/orders/edit/data-table.vue'
 
 type Props = {
   isEditable?: boolean
@@ -15,21 +17,16 @@ const { isEditable } = props
 
 // const creditStore = useCreditStore()
 // const { formData } = storeToRefs(creditStore)
+// const route = useRoute()
+const router = useRouter()
+const isCreditsModalOpen = ref(false)
+const isDebitsModalOpen = ref(false)
+const creditData = ref<TransactionCreditFormData | null>(null)
+const debitData = ref<TransactionDebitFormData | null>(null)
 
 const emit = defineEmits(['submit', 'cancel', 'toEditPage'])
 
-// const route = useRoute()
-
-const onClickToEditPage = () => {
-  emit('toEditPage')
-}
-
-// フォーム送信
-const handleSubmit = () => {
-  emit('submit')
-}
-
-// サンプルデータ 一覧と同等のものにしています
+// サンプルデータ
 const commonItems: UiOrdersEditTableCommonItem = reactive({
   orderId: '123',
   siteId: '12345',
@@ -85,16 +82,39 @@ const items: UiOrdersEditTableItem[] = [
     december: '99,999,999',
   },
 ]
+
+const onClickToEditPage = () => {
+  emit('toEditPage')
+}
+
+// フォーム送信
+const handleSubmit = () => {
+  emit('submit')
+}
+
+const onClickRow = (item: UiOrdersEditTableItem) => {
+  console.log(item)
+  // isModalOpen.value = true
+}
+const onCancel = () => {
+  router.go(-1)
+}
 </script>
 
 <template>
   <form @submit.prevent="handleSubmit">
-    <UiOrdersEditTable v-model:common-items="commonItems" :items :is-editable />
-
+    <div class="mb-4">
+      <UiOrdersEditTable
+        v-model:common-items="commonItems"
+        :items
+        :is-editable
+      />
+    </div>
+    <UiOrdersEditDataTable :items :is-editable @click="onClickRow" />
     <div class="flex-col lg:grid lg:grid-cols-2">
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <template v-if="isEditable">
-          <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
+          <v-btn color="gray" @click="onCancel">キャンセル</v-btn>
           <v-btn color="primaryDark" type="submit">更新</v-btn>
         </template>
         <template v-else>
@@ -105,4 +125,13 @@ const items: UiOrdersEditTableItem[] = [
       </div>
     </div>
   </form>
+
+  <UiTransactionsCreditCsvModal
+    v-model:is-open="isCreditsModalOpen"
+    :open-data="creditData"
+  />
+  <UiTransactionsDebitCsvModal
+    v-model:is-open="isDebitsModalOpen"
+    :open-data="debitData"
+  />
 </template>
