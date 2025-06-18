@@ -30,7 +30,7 @@ const initialFormData: TransactionCreditFormData = {
   invoiceType: 'INITIAL',
   categoryId: 1,
   // 入金方法
-  paymentMethod: [1],
+  paymentMethod: [CASH_NUM],
   expectedCreditDate: '',
   billIssueDate: '', // 発生日
   siteData: 0,

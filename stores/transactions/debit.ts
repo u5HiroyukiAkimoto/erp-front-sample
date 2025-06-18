@@ -27,7 +27,7 @@ const initialFormData: TransactionDebitFormData = {
   billIssueDate: '',
   billDueDate: '',
   debitDate: '',
-  paymentMethod: [1],
+  paymentMethod: [CASH_NUM],
   billRatio: 0,
   siteData: 0,
   remarks: '',
