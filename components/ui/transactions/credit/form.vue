@@ -27,7 +27,7 @@ const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
     orderId: 0,
-    supplierName: '',
+    supplierId: '',
     constructionName: '',
     amountExTax: null,
     taxRate: null,
@@ -60,7 +60,12 @@ const handleSubmit = () => {
   emit('submit')
 }
 
-const CUSTOMER_NAME_MAX_LENGTH = 50
+// FIXME: dummy
+const supplierNameItems = [
+  { value: 1, title: '株式会社サンプル' },
+  { value: 2, title: '株式会社テスト' },
+]
+
 const TEXT_AREA_MAX_LENGTH = 512
 
 const paymentMethods = computed(() =>
@@ -167,13 +172,13 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r lg:border-t"
       />
 
-      <UiFormRowTextField
-        v-model="formData.supplierName"
+      <UiFormRowAutocomplete
+        v-model="formData.supplierId"
         :required="true"
         label="顧客名"
-        tooltip="顧客名を入力または検索"
+        tooltip="顧客名を選択"
         placeholder="例: 株式会社ABC"
-        :maxlength="CUSTOMER_NAME_MAX_LENGTH"
+        :items="supplierNameItems"
         class="border-b lg:border-r lg:border-l"
       />
 
