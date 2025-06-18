@@ -18,10 +18,9 @@ onMounted(async () => {
   //   await fetchData()
 })
 
-// const route = useRoute()
+const route = useRoute()
 const onClickToEditPage = () => {
-  // navigateTo(`/order/${route.params.id}/edit`)
-  navigateTo(`/orders/123/edit`) // 仮
+  navigateTo(`/orders/${route.params.id}/edit`)
   // resetForm()
 }
 
@@ -46,7 +45,7 @@ const isSubmitting = ref(false)
         </span>
       </v-card-title>
 
-      <!-- <ContainersOrdersEditForm :is-editable="false" @submit="onSubmit" /> -->
+      <ContainersOrdersEditForm :is-editable="false" />
 
       <ContainersOrdersEditTable />
 
