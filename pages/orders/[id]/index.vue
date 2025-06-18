@@ -28,7 +28,7 @@ onMounted(async () => {
   //   await fetchData()
 })
 
-const isSubmitting = ref(false) //
+const isSubmitting = ref(false)
 // const fetchData = async () => {
 //   if (!id || typeof id !== 'string') {
 //     showError('オーダーIDに紐づく情報が見つかりません。')
