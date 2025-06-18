@@ -16,10 +16,7 @@ definePageMeta({
 const isSubmitting = ref(false)
 const router = useRouter()
 
-const formSubmitted = ref(false)
-
 const onSubmit = () => {
-  formSubmitted.value = true
   console.log('submit!!')
   // emit('submit')
 }
@@ -48,11 +45,7 @@ const onCancel = () => {
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm
-          :is-editable="true"
-          :form-submitted="formSubmitted"
-          @submit="onSubmit"
-        />
+        <ContainersOrdersEditForm :is-editable="true" @submit="onSubmit" />
       </div>
 
       <ContainersOrdersEditTable />
@@ -60,7 +53,7 @@ const onCancel = () => {
       <div class="flex-col lg:grid lg:grid-cols-2">
         <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
           <v-btn color="gray" @click="onCancel">キャンセル</v-btn>
-          <v-btn color="primaryDark" @click="formSubmitted = true">更新</v-btn>
+          <v-btn color="primaryDark" @click="onSubmit">更新</v-btn>
         </div>
       </div>
     </v-card-item>

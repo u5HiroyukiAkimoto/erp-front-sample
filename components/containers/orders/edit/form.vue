@@ -3,7 +3,6 @@ import type { CommonItem as UiOrdersEditTableCommonItem } from '~/components/ui/
 
 type Props = {
   isEditable?: boolean
-  formSubmitted?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -23,15 +22,6 @@ const emit = defineEmits(['submit'])
 const handleSubmit = () => {
   emit('submit')
 }
-
-watch(
-  () => props.formSubmitted,
-  (val) => {
-    if (val) {
-      emit('submit')
-    }
-  }
-)
 </script>
 
 <template>
