@@ -27,7 +27,7 @@ export type TaxRate =
   | 'NON_TAXABLE_0' // 税率 STANDARD_8は8%、STANDARD_10は10%、REDUCED_8は軽減税率の8%
 
 // ── 出金APIレスポンス ──
-export type DebitApiResponse = {
+export type GetDebitApiResponse = {
   id: string // 出金ID
   department_id: number // 部門 ID オーダーが紐づく部門
   department_code: number // 部門コード オーダーが紐づく部門
@@ -76,7 +76,7 @@ export type DebitApiResponse = {
  * 入金情報
  */
 // ── 入金APIレスポンス ──
-export type CreditApiResponse = {
+export type GetCreditApiResponse = {
   id: string // 入金ID
   department_id: number // 部門 ID オーダーが紐づく部門
   department_code: string // 部門コード オーダーが紐づく部門

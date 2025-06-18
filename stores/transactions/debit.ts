@@ -5,7 +5,7 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type {
-  DebitApiResponse,
+  GetDebitApiResponse,
   // PaymentCategory,
 } from '@/stores/transactions/types/api'
 
@@ -135,7 +135,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
-    const apiData = await $fetch<DebitApiResponse>(`/debits/${id}`, {
+    const apiData = await $fetch<GetDebitApiResponse>(`/debits/${id}`, {
       method: 'GET',
       baseURL: runtimeConfig.public.config.baseURL,
     })

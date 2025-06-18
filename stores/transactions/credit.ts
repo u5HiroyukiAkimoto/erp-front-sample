@@ -5,7 +5,7 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 import type {
-  CreditApiResponse,
+  GetCreditApiResponse,
   // PaymentCategory,
 } from '@/stores/transactions/types/api'
 
@@ -145,7 +145,7 @@ export const useCreditStore = defineStore('credit', () => {
 
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
-    const apiData = await $fetch<CreditApiResponse>(`/v1/credits/${id}`, {
+    const apiData = await $fetch<GetCreditApiResponse>(`/v1/credits/${id}`, {
       method: 'GET',
       baseURL: runtimeConfig.public.config.baseURL,
     })

@@ -1,8 +1,8 @@
 import dayjs from 'dayjs'
 import type { LocationQuery } from 'vue-router'
 import type {
-  CreditApiResponse,
-  DebitApiResponse,
+  GetCreditApiResponse,
+  GetDebitApiResponse,
   TransactionApiRequest,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
@@ -11,17 +11,17 @@ import type { Tabs } from '@/components/containers/transactions/types/search'
 export const useTransactionStore = defineStore('transaction', () => {
   const runtimeConfig = useRuntimeConfig()
   const BASE_URL = runtimeConfig.public.config.baseURL
-  const credits = ref<CreditApiResponse[]>([])
-  const debits = ref<DebitApiResponse[]>([])
+  const credits = ref<GetCreditApiResponse[]>([])
+  const debits = ref<GetDebitApiResponse[]>([])
 
   const fetchTransactionsData = async (query?: LocationQuery) => {
     const [creditsResponse, debitsResponse] = await Promise.all([
-      $fetch<CreditApiResponse[]>('/v1/credits', {
+      $fetch<GetCreditApiResponse[]>('/v1/credits', {
         method: 'GET',
         baseURL: BASE_URL,
         params: query,
       }),
-      $fetch<DebitApiResponse[]>('/debits', {
+      $fetch<GetDebitApiResponse[]>('/debits', {
         method: 'GET',
         baseURL: BASE_URL,
         params: query,
@@ -32,7 +32,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchCredits = async (query?: LocationQuery) => {
-    credits.value = await $fetch<CreditApiResponse[]>('/v1/credits', {
+    credits.value = await $fetch<GetCreditApiResponse[]>('/v1/credits', {
       method: 'GET',
       baseURL: BASE_URL,
       params: query,
@@ -40,7 +40,7 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchDebits = async (query?: LocationQuery) => {
-    debits.value = await $fetch<DebitApiResponse[]>('/debits', {
+    debits.value = await $fetch<GetDebitApiResponse[]>('/debits', {
       method: 'GET',
       baseURL: BASE_URL,
       params: query,
