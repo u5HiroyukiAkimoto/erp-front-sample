@@ -27,7 +27,7 @@ const initialFormData: TransactionCreditFormData = {
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
-  invoiceType: '着手金',
+  invoiceType: 'INITIAL',
   categoryId: 1,
   // 入金方法
   paymentMethod: [],
@@ -61,7 +61,10 @@ export const useCreditStore = defineStore('credit', () => {
     () => formData.value.qualifiedBusinessNumber,
     (newVal) => {
       if (newVal) return
-      formData.value.taxRate = null
+      // 8%を選択していたらリセット
+      if (formData.value.taxRate === 'STANDARD_8') {
+        formData.value.taxRate = null
+      }
     },
     { immediate: true }
   )
@@ -194,7 +197,7 @@ export const useCreditStore = defineStore('credit', () => {
     }
 
     const convertDate = (date: string): string => {
-      if (!date) return ''
+      if (!date || date === '-') return ''
       return dayjs(date).format('YYYY-MM-DD')
     }
 

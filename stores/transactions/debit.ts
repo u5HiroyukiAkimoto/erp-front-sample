@@ -54,7 +54,10 @@ export const useDebitStore = defineStore('debit', () => {
     () => formData.value.qualifiedBusinessNumber,
     (newVal) => {
       if (newVal) return
-      formData.value.taxRate = null
+      // 8%を選択していたらリセット
+      if (formData.value.taxRate === 'STANDARD_8') {
+        formData.value.taxRate = null
+      }
     },
     { immediate: true }
   )

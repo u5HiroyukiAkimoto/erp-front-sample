@@ -1,8 +1,7 @@
 import type { TaxCategory, TaxRate } from '@/stores/transactions/types/api'
 
 export type CategoryName = '未成工事受入金' | '完成工事高'
-export type InvoiceType = '着手金' | '中間金' | '完成'
-
+export type InvoiceType = 'INITIAL' | 'INTERIM' | 'FINAL' // INITIAL: 着手金, INTERIM: 中間金, FINAL: 完成
 // 入金
 export type TransactionCreditFormData = {
   // 注文情報
