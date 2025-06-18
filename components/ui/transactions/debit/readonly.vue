@@ -3,7 +3,7 @@ import dayjs from 'dayjs'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import {
   SITE_OPTIONS,
-  SUBJECT_OPTIONS,
+  CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
@@ -14,7 +14,7 @@ const formData = defineModel<TransactionDebitFormData>({
     orderId: '',
     categoryId: 1,
     constructionName: '',
-    payeeName: '',
+    supplierName: '',
     amountExTax: '',
     amountIncTax: '',
     taxRate: '10%',
@@ -35,17 +35,17 @@ const onClickToEditPage = () => {
 }
 
 const subjectLabel = computed(() => {
-  const selectedSubject = SUBJECT_OPTIONS.find(
+  const selectedSubject = CATEGORY_OPTIONS.find(
     (option) => option.value === formData.value.categoryId
   )
-  return selectedSubject ? selectedSubject.label : ''
+  return selectedSubject ? selectedSubject.label : '-'
 })
 
 const taxRateLabel = computed(() => {
   const selectedTaxRate = TAX_RATE_OPTIONS.find(
     (option) => option.value === formData.value.taxRate
   )
-  return selectedTaxRate ? selectedTaxRate.label : ''
+  return selectedTaxRate ? selectedTaxRate.label : '-'
 })
 
 const paymentMethodLabels = computed(() => {
@@ -54,7 +54,7 @@ const paymentMethodLabels = computed(() => {
       const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
         (option) => option.value === value
       )
-      return selectedMethod ? selectedMethod.label : ''
+      return selectedMethod ? selectedMethod.label : '-'
     })
     .filter((label) => label)
     .join(', ')
@@ -64,25 +64,36 @@ const siteLabel = computed(() => {
   const selectedSite = SITE_OPTIONS.find(
     (option) => option.value === formData.value.siteData
   )
-  return selectedSite ? selectedSite.label : ''
+  return selectedSite ? `${selectedSite.label}日` : '-'
 })
 
 const formatExpectedDebitDate = computed(() => {
   return formData.value.expectedDebitDate
     ? dayjs(formData.value.expectedDebitDate).format('YYYY/MM/DD')
-    : ''
+    : '-'
 })
 
-const formatbillIssueDate = computed(() => {
+const formatBillIssueDate = computed(() => {
   return formData.value.billIssueDate
     ? dayjs(formData.value.billIssueDate).format('YYYY/MM/DD')
-    : ''
+    : '-'
 })
 
-const formatbillDueDate = computed(() => {
+const formatBillDueDate = computed(() => {
   return formData.value.billDueDate
     ? dayjs(formData.value.billDueDate).format('YYYY/MM/DD')
-    : ''
+    : '-'
+})
+
+const billRatioLabel = computed(() => {
+  if (!formData.value.billRatio) return '-'
+  return `${formData.value.billRatio}%`
+})
+
+const formatDebitDate = computed(() => {
+  return formData.value.debitDate
+    ? dayjs(formData.value.debitDate).format('YYYY/MM/DD')
+    : '-'
 })
 </script>
 
@@ -107,7 +118,7 @@ const formatbillDueDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.payeeName"
+      v-model="formData.supplierName"
       label="支払先"
       class="border-b lg:border-r"
     />
@@ -139,47 +150,59 @@ const formatbillDueDate = computed(() => {
     />
 
     <UiFormRowDisplay
+      :model-value="formData.qualifiedBusinessNumber"
+      label="適格事業者番号"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
       :model-value="paymentMethodLabels"
       label="支払方法"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="formatExpectedDebitDate"
       label="支払予定日"
-      class="border-b lg:border-r"
+      class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      :model-value="formatbillIssueDate"
+      :model-value="formatBillIssueDate"
       label="発生日"
-      class="border-b lg:border-r lg:border-l"
+      class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="siteLabel"
       label="サイト"
-      append-text="日"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatbillDueDate"
-      label="支払期日"
       class="border-b lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
-      v-model="formData.billRatio"
+      :model-value="formatBillDueDate"
+      label="支払期日"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
+      v-model="billRatioLabel"
       label="比率"
       append-text="%"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatDebitDate"
+      label="出金日"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
-      class="lg:col-span-2 border-b lg:border-r lg:border-l"
+      cols="6"
+      class="border-b lg:border-r lg:border-l lg:col-span-2"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-between">

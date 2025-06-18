@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -5,8 +6,8 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type {
-  DebitApiResponse,
-  // PaymentCategory,
+  GetDebitApiResponse,
+  PostDebitApiRequest,
 } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
@@ -15,13 +16,17 @@ const initialFormData: TransactionDebitFormData = {
   orderId: '',
   categoryId: 1,
   constructionName: '',
-  payeeName: '',
-  amountExTax: '',
-  amountIncTax: '',
-  taxRate: 'STANDARD_8',
+  supplierId: '',
+  supplierName: '',
+  amountExTax: 0,
+  amountIncTax: 0,
+  taxCategory: null,
+  taxRate: null,
+  qualifiedBusinessNumber: '',
   expectedDebitDate: '',
   billIssueDate: '',
   billDueDate: '',
+  debitDate: '',
   paymentMethod: [],
   billRatio: 0,
   siteData: 0,
@@ -32,6 +37,31 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
+  // 税率の変更を監視
+  watch(
+    () => formData.value.taxRate,
+    (newVal) => {
+      if (newVal === 'NON_TAXABLE_0') {
+        formData.value.taxCategory = 'NON_TAXABLE_0'
+      } else {
+        formData.value.taxCategory = 'TAXABLE_31'
+      }
+    },
+    { immediate: true }
+  )
+  // 適格事業者番号の変更を監視
+  watch(
+    () => formData.value.qualifiedBusinessNumber,
+    (newVal) => {
+      if (newVal) return
+      // 8%を選択していたらリセット
+      if (formData.value.taxRate === 'STANDARD_8') {
+        formData.value.taxRate = null
+      }
+    },
+    { immediate: true }
+  )
+  // 入金方法の変更を監視
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
@@ -86,102 +116,132 @@ export const useDebitStore = defineStore('debit', () => {
   }
 
   // // debit_category を文字列に変換する
-  // const convertDebitCategoryToString = (paymentMethod: number[]): PaymentCategory | '' => {
-  //   const hasCash = paymentMethod.includes(CASH_NUM)
-  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
-  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+  const convertDebitCategoryToString = (
+    paymentMethod: number[]
+  ): GetDebitApiResponse['debit_method'] | '' => {
+    const hasCash = paymentMethod.includes(CASH_NUM)
+    const hasERMC = paymentMethod.includes(ERMC_NUM)
+    const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
 
-  //   if (hasCash && hasNotePayment && !hasERMC) {
-  //     return 'CASH_AND_BILL'
-  //   }
-  //   if (hasCash && hasERMC && !hasNotePayment) {
-  //     return 'CASH_AND_ELECTRONIC_BILL'
-  //   }
-  //   if (hasCash && !hasERMC && !hasNotePayment) {
-  //     return 'CASH'
-  //   }
-  //   if (!hasCash && hasERMC && !hasNotePayment) {
-  //     return 'ELECTRONIC_BILL'
-  //   }
-  //   if (!hasCash && !hasERMC && hasNotePayment) {
-  //     return 'BILL'
-  //   }
-  //   return ''
-  // }
+    if (hasCash && hasNotePayment && !hasERMC) {
+      return 'CASH_AND_BILL'
+    }
+    if (hasCash && hasERMC && !hasNotePayment) {
+      return 'CASH_AND_ELECTRONIC_BILL'
+    }
+    if (hasCash && !hasERMC && !hasNotePayment) {
+      return 'CASH'
+    }
+    if (!hasCash && hasERMC && !hasNotePayment) {
+      return 'ELECTRONIC_BILL'
+    }
+    if (!hasCash && !hasERMC && hasNotePayment) {
+      return 'BILL'
+    }
+    return ''
+  }
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
-    try {
-      const apiData = await $fetch<DebitApiResponse>(`/debits/${id}`, {
-        method: 'GET',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
+    const apiData = await $fetch<GetDebitApiResponse>(`/v1/debits/${id}`, {
+      method: 'GET',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
 
-      // apiData.debit_categoryをnumberの配列に変換する
-      const paymentMethod = convertDebitCategoryToNumbers(
-        apiData.debit_category
-      )
+    // apiData.debit_categoryをnumberの配列に変換する
+    const paymentMethod = convertDebitCategoryToNumbers(apiData.debit_method)
 
-      formData.value = {
-        orderNumber: apiData.order_number || '',
-        orderId: apiData.order_id,
-        categoryId: apiData.category_id,
-        constructionName: '', // FIXME: API修正待ち
-        payeeName: apiData.supplier_name || '',
-        amountExTax: String(apiData.amount_pre_tax),
-        amountIncTax: String(apiData.amount_with_tax),
-        taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
-        expectedDebitDate: apiData.expected_debit_date || '',
-        paymentMethod,
-        billIssueDate: '', // FIXME: API修正待ち
-        billDueDate: '', // FIXME: API修正待ち
-        billRatio: apiData.electronic_bill_ratio || 0,
-        siteData: apiData.site_days,
-        remarks: apiData.remarks || '',
-      }
-    } catch (error) {
-      return Promise.reject(error)
+    formData.value = {
+      orderNumber: apiData.order_number,
+      orderId: apiData.order_id,
+      categoryId: apiData.category_id,
+      constructionName: apiData.order_name,
+      supplierId: apiData.supplier_id,
+      supplierName: apiData.supplier_name,
+      amountExTax: apiData.amount_pre_tax,
+      amountIncTax: apiData.amount_with_tax,
+      taxCategory: apiData.tax_category,
+      taxRate: apiData.tax_rate,
+      qualifiedBusinessNumber: apiData.qualified_business_number,
+      expectedDebitDate: apiData.expected_debit_date,
+      debitDate: apiData.debit_date,
+      paymentMethod,
+      billIssueDate: apiData.bill_issue_date,
+      billDueDate: apiData.bill_due_date,
+      billRatio: apiData.bill_ratio,
+      siteData: apiData.bill_site_days,
+      remarks: apiData.remarks,
     }
+  }
+
+  const convertDebitSaveParams = (
+    data: TransactionDebitFormData
+  ): PostDebitApiRequest => {
+    const debitMethod = convertDebitCategoryToString(data.paymentMethod)
+    if (!debitMethod) {
+      throw new Error('出金方法が選択されていません。')
+    }
+
+    const convertDate = (date: string): string => {
+      if (!date) return ''
+      return dayjs(date).format('YYYY-MM-DD')
+    }
+
+    const params: PostDebitApiRequest = {
+      order_number: data.orderNumber,
+      order_id: Number(data.orderId),
+      supplier_id: Number(data.supplierId),
+      category_id: data.categoryId,
+      amount_pre_tax: data.amountExTax,
+      amount_with_tax: data.amountIncTax,
+      tax_category: data.taxCategory as GetDebitApiResponse['tax_category'],
+      tax_rate:
+        data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
+      qualified_business_number: data.qualifiedBusinessNumber,
+      expected_debit_date: convertDate(data.expectedDebitDate),
+      debit_date: convertDate(data.debitDate),
+      debit_method: debitMethod,
+      bill_issue_date: convertDate(data.billIssueDate),
+      bill_due_date: convertDate(data.billDueDate),
+      bill_ratio: data.billRatio,
+      bill_site_days: data.siteData,
+      invoice_issue_date: convertDate(data.billIssueDate),
+      recording_date: convertDate(data.debitDate),
+      remarks: data.remarks,
+      employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
+    }
+
+    return params
   }
 
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
-    try {
-      const responseData = await $fetch<{}>('/debits', {
-        method: 'POST',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-      return responseData
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const params = convertDebitSaveParams(formData.value)
+    const responseData = await $fetch('/v1/debits', {
+      method: 'POST',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: params,
+    })
+    return responseData
   }
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    try {
-      const responseData = await $fetch<{}>(`/debits/${id}`, {
-        method: 'PUT',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-      return responseData
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const params = convertDebitSaveParams(formData.value)
+    const responseData = await $fetch(`/v1/debits/${id}`, {
+      method: 'PUT',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: params,
+    })
+    return responseData
   }
 
   // 出金情報を削除 (DELETE)
   const deleteDebitData = async (id: string): Promise<void> => {
-    try {
-      await $fetch(`/debits/${id}`, {
-        method: 'DELETE',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    await $fetch(`/v1/debits/${id}`, {
+      method: 'DELETE',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
   }
 
   return {

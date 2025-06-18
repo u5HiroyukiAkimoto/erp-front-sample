@@ -2,6 +2,7 @@
 type Option = {
   value: string | number | boolean
   label: string
+  active?: boolean
 }
 
 type Props = {
@@ -73,6 +74,7 @@ const rules = [
           :key="`${option.value}`"
           :label="option.label"
           :value="option.value"
+          :disabled="option.active === false || !isEditable"
           class="mr-4"
           :rules
         />

@@ -29,26 +29,22 @@ const invoiceTypeOptions = [
     value: '',
   },
   {
-    label: '振込',
-    value: '振込',
+    label: '着手金',
+    value: '着手金',
   },
   {
-    label: '口座振替',
-    value: '口座振替',
+    label: '中間金',
+    value: '中間金',
   },
   {
-    label: '現金',
-    value: '現金',
-  },
-  {
-    label: 'その他',
-    value: 'その他',
+    label: '完成',
+    value: '完成',
   },
 ]
 const isSbRelatedTypeOptions = [
   {
     label: '全て',
-    value: '',
+    value: null,
   },
   {
     label: 'SB関連工事',
@@ -71,11 +67,11 @@ const searchConditions = defineModel<SearchConditions>({
     orderId: '',
     orderName: '',
     workName: '',
-    customerName: '',
+    supplierName: '',
     dueDate: '',
     createAt: null,
     categoryName: '',
-    isSbRelated: '',
+    isSbRelated: null,
     debitsDate: '',
     amountMin: '',
     amountMax: '',
@@ -99,7 +95,7 @@ const resetForm = () => {
   searchConditions.value.orderId = ''
   searchConditions.value.orderName = ''
   searchConditions.value.workName = ''
-  searchConditions.value.customerName = ''
+  searchConditions.value.supplierName = ''
   searchConditions.value.dueDate = ''
   searchConditions.value.startDate = ''
   searchConditions.value.endDate = ''
@@ -180,8 +176,17 @@ const resetForm = () => {
         />
       </v-col>
 
+      <!-- 枝番号 -->
+      <v-col cols="12" md="3">
+        <UiFormTextField
+          v-model="searchConditions.branchName"
+          label="枝番号"
+          tooltip="枝番号を入力してください"
+        />
+      </v-col>
+
       <!-- 作成日 -->
-      <v-col cols="12" md="5">
+      <v-col cols="12" md="3">
         <UiFormDateRange
           v-model:start="searchConditions.startDate"
           v-model:end="searchConditions.endDate"
@@ -191,7 +196,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 計上月 -->
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="3">
         <UiFormMonth
           v-model="searchConditions.dueDate"
           label="計上月"
@@ -220,10 +225,10 @@ const resetForm = () => {
       </v-col>
 
       <!-- 顧客名 -->
-      <template v-if="searchConditions.tab === 'credit'">
+      <template v-if="searchConditions.tab === 'credits'">
         <v-col cols="12" md="5">
           <UiFormTextField
-            v-model="searchConditions.customerName"
+            v-model="searchConditions.supplierName"
             label="顧客名"
             tooltip="顧客名を入力してください"
           />

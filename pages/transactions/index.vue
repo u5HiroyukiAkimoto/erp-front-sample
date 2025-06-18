@@ -17,19 +17,29 @@ const { fetchTransactions } = transactionStore
 const { handleApiError } = useApiErrorHandling()
 
 const route = useRoute()
+const router = useRouter()
 const fetching = ref(false)
+
+const currentTab = computed<Tabs>({
+  get: () => (route.query.type as Tabs) || 'all',
+  set: (newTab) => {
+    router.push({ query: { ...route.query, type: newTab } })
+  },
+})
+
 const fetchTransactionsList = async () => {
   const query = route.query as LocationQuery
   try {
     fetching.value = true
-    const tab = (query.type as Tabs) || 'all'
-    await fetchTransactions(query, tab)
+    await fetchTransactions(query, currentTab.value)
   } catch (error) {
     handleApiError(error, '入出金データの取得に失敗しました。')
   } finally {
     fetching.value = false
   }
 }
+
+watch(currentTab, fetchTransactionsList)
 
 onMounted(async () => {
   await fetchTransactionsList()
@@ -46,11 +56,19 @@ onMounted(async () => {
   <UiTransactionsCreateButtons />
 
   <div class="mb-4">
-    <ContainersTransactionsSearch v-model="fetching" />
+    <ContainersTransactionsSearch
+      v-model:fetching="fetching"
+      v-model:tab="currentTab"
+    />
   </div>
   <div class="mb-4">
     <ContainersTransactionsTable :loading="fetching" />
   </div>
+
+  <div class="mb-4">
+    <ContainersTransactionsResult :search-result-type="currentTab" />
+  </div>
+
   <div class="flex justify-end">
     <v-btn color="primaryDark" text="CSVダウンロード">
       <template #prepend>

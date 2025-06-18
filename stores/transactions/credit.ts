@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -5,8 +6,8 @@ import {
 } from '~/constants/transactions/form'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 import type {
-  CreditApiResponse,
-  // PaymentCategory,
+  GetCreditApiResponse,
+  PostCreditApiRequest,
 } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
@@ -14,17 +15,19 @@ const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
   orderId: '',
   branchCode: '',
-  customerName: '',
+  creditDate: '',
+  supplierId: '',
+  supplierName: '',
   constructionName: '',
-  taxCategory: 'TAXABLE_11',
-  taxRate: 'STANDARD_8',
+  taxCategory: null,
+  taxRate: null,
   amountPreTax: 0,
   amountWithTax: 0,
   qualifiedBusinessNumber: '',
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
-  invoiceType: '着手金',
+  invoiceType: 'INITIAL',
   categoryId: 1,
   // 入金方法
   paymentMethod: [],
@@ -41,6 +44,32 @@ export const useCreditStore = defineStore('credit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionCreditFormData>({ ...initialFormData })
 
+  // 税率の変更を監視
+  watch(
+    () => formData.value.taxRate,
+    (newVal) => {
+      if (newVal === 'NON_TAXABLE_0') {
+        formData.value.taxCategory = 'NON_TAXABLE_0'
+      } else {
+        formData.value.taxCategory = 'TAXABLE_31'
+      }
+    },
+    { immediate: true }
+  )
+  // 適格事業者番号の変更を監視
+  watch(
+    () => formData.value.qualifiedBusinessNumber,
+    (newVal) => {
+      if (newVal) return
+      // 8%を選択していたらリセット
+      if (formData.value.taxRate === 'STANDARD_8') {
+        formData.value.taxRate = null
+      }
+    },
+    { immediate: true }
+  )
+
+  // 入金方法の変更を監視
   watch(
     () => formData.value.paymentMethod,
     (newVal) => {
@@ -95,110 +124,140 @@ export const useCreditStore = defineStore('credit', () => {
   }
 
   // // credit_category を文字列に変換する
-  // const convertCreditCategoryToString = (
-  //   paymentMethod: number[]
-  // ): PaymentCategory | '' => {
-  //   const hasCash = paymentMethod.includes(CASH_NUM)
-  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
-  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+  const convertCreditCategoryToString = (
+    paymentMethod: number[]
+  ): PaymentCategory | '' => {
+    const hasCash = paymentMethod.includes(CASH_NUM)
+    const hasERMC = paymentMethod.includes(ERMC_NUM)
+    const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
 
-  //   if (hasCash && hasNotePayment && !hasERMC) {
-  //     return 'CASH_AND_BILL'
-  //   }
-  //   if (hasCash && hasERMC && !hasNotePayment) {
-  //     return 'CASH_AND_ELECTRONIC_BILL'
-  //   }
-  //   if (hasCash && !hasERMC && !hasNotePayment) {
-  //     return 'CASH'
-  //   }
-  //   if (!hasCash && hasERMC && !hasNotePayment) {
-  //     return 'ELECTRONIC_BILL'
-  //   }
-  //   if (!hasCash && !hasERMC && hasNotePayment) {
-  //     return 'BILL'
-  //   }
-  //   return ''
-  // }
+    if (hasCash && hasNotePayment && !hasERMC) {
+      return 'CASH_AND_BILL'
+    }
+    if (hasCash && hasERMC && !hasNotePayment) {
+      return 'CASH_AND_ELECTRONIC_BILL'
+    }
+    if (hasCash && !hasERMC && !hasNotePayment) {
+      return 'CASH'
+    }
+    if (!hasCash && hasERMC && !hasNotePayment) {
+      return 'ELECTRONIC_BILL'
+    }
+    if (!hasCash && !hasERMC && hasNotePayment) {
+      return 'BILL'
+    }
+    return ''
+  }
 
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
-    try {
-      const apiData = await $fetch<CreditApiResponse>(`/v1/credits/${id}`, {
-        method: 'GET',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
+    const apiData = await $fetch<GetCreditApiResponse>(`/v1/credits/${id}`, {
+      method: 'GET',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
 
-      // apiData.debit_categoryをnumberの配列に変換する
-      const paymentMethod = convertCreditCategoryToNumbers(
-        apiData.credit_method
-      )
+    // apiData.debit_categoryをnumberの配列に変換する
+    const paymentMethod = convertCreditCategoryToNumbers(apiData.credit_method)
 
-      formData.value = {
-        orderNumber: apiData.order_number,
-        branchCode: apiData.branch_code,
-        orderId: apiData.order_id,
-        customerName: apiData.supplier_name,
-        constructionName: apiData.order_name,
-        taxCategory: apiData.tax_category,
-        taxRate: apiData.tax_rate, // FIXME: 課税区分の箇所で対応する
-        amountPreTax: apiData.amount_pre_tax,
-        amountWithTax: apiData.amount_with_tax,
-        qualifiedBusinessNumber: apiData.qualified_business_number,
-        invoiceNumber: apiData.invoice_number,
-        invoiceDate: apiData.invoice_date,
-        recordingDate: apiData.recording_date,
-        invoiceType: apiData.invoice_type,
-        categoryId: apiData.category_id,
-        paymentMethod,
-        expectedCreditDate: apiData.expected_credit_date || '',
-        billIssueDate: apiData.bill_issue_date || '', // 発生日
-        siteData: apiData.bill_site_days,
-        billDueDate: apiData.bill_due_date || '',
-        billRatio: apiData.bill_ratio || 0,
-        acceptanceDate: apiData.acceptance_date || '',
-        remarks: apiData.remarks || '',
-      }
-    } catch (error) {
-      return Promise.reject(error)
+    formData.value = {
+      orderNumber: apiData.order_number,
+      branchCode: apiData.branch_code,
+      orderId: apiData.order_id,
+      supplierId: apiData.supplier_id,
+      supplierName: apiData.supplier_name,
+      constructionName: apiData.order_name,
+      creditDate: apiData.credit_date,
+      taxCategory: apiData.tax_category,
+      taxRate: apiData.tax_rate,
+      amountPreTax: apiData.amount_pre_tax,
+      amountWithTax: apiData.amount_with_tax,
+      qualifiedBusinessNumber: apiData.qualified_business_number,
+      invoiceNumber: apiData.invoice_number,
+      invoiceDate: apiData.invoice_date,
+      recordingDate: apiData.recording_date,
+      invoiceType: apiData.invoice_type,
+      categoryId: apiData.category_id,
+      paymentMethod,
+      expectedCreditDate: apiData.expected_credit_date || '',
+      billIssueDate: apiData.bill_issue_date || '', // 発生日
+      siteData: apiData.bill_site_days,
+      billDueDate: apiData.bill_due_date || '',
+      billRatio: apiData.bill_ratio || 0,
+      acceptanceDate: apiData.acceptance_date || '',
+      remarks: apiData.remarks || '',
     }
+  }
+
+  const convertCreditSaveParams = (
+    data: TransactionCreditFormData
+  ): PostCreditApiRequest => {
+    const debitMethod = convertCreditCategoryToString(data.paymentMethod)
+    if (!debitMethod) {
+      throw new Error('出金方法が選択されていません。')
+    }
+
+    const convertDate = (date: string): string => {
+      if (!date || date === '-') return ''
+      return dayjs(date).format('YYYY-MM-DD')
+    }
+
+    const params: PostCreditApiRequest = {
+      order_id: Number(data.orderId),
+      branch_code: data.branchCode,
+      supplier_id: Number(data.supplierId),
+      category_id: data.categoryId,
+      employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
+      order_number: data.orderNumber,
+      credit_date: convertDate(data.creditDate),
+      amount_pre_tax: data.amountPreTax,
+      amount_with_tax: data.amountWithTax,
+      tax_category: data.taxCategory as GetCreditApiResponse['tax_category'],
+      tax_rate:
+        data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
+      qualified_business_number: data.qualifiedBusinessNumber,
+      invoice_number: data.invoiceNumber,
+      invoice_date: convertDate(data.invoiceDate),
+      acceptance_date: convertDate(data.acceptanceDate),
+      recording_date: convertDate(data.recordingDate),
+      expected_credit_date: convertDate(data.expectedCreditDate),
+      invoice_type: data.invoiceType,
+      credit_method: debitMethod,
+      bill_issue_date: convertDate(data.billIssueDate),
+      bill_site_days: data.siteData,
+      bill_due_date: convertDate(data.billDueDate),
+      bill_ratio: data.billRatio,
+      remarks: data.remarks,
+    }
+
+    return params
   }
 
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
-    try {
-      await $fetch<{}>('/v1/credits', {
-        method: 'POST',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const params = convertCreditSaveParams(formData.value)
+    await $fetch('/v1/credits', {
+      method: 'POST',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: params,
+    })
   }
 
   // 入金情報を更新 (PUT)
   const putCreditData = async (id: string) => {
-    try {
-      const responseData = await $fetch<{}>(`/v1/credits/${id}`, {
-        method: 'PUT',
-        baseURL: runtimeConfig.public.config.baseURL,
-        body: formData.value,
-      })
-      return responseData
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    const params = convertCreditSaveParams(formData.value)
+    const responseData = await $fetch(`/v1/credits/${id}`, {
+      method: 'PUT',
+      baseURL: runtimeConfig.public.config.baseURL,
+      body: params,
+    })
+    return responseData
   }
 
   const deleteCreditData = async (id: string): Promise<void> => {
-    try {
-      await $fetch(`/v1/credits/${id}`, {
-        method: 'DELETE',
-        baseURL: runtimeConfig.public.config.baseURL,
-      })
-    } catch (error) {
-      return Promise.reject(error)
-    }
+    await $fetch(`/v1/credits/${id}`, {
+      method: 'DELETE',
+      baseURL: runtimeConfig.public.config.baseURL,
+    })
   }
 
   return {

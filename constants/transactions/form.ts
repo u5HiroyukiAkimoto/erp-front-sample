@@ -7,18 +7,19 @@ export const DEPARTMENT_OPTIONS = [
 ] as const
 
 export const TAX_RATE_OPTIONS = [
-  { label: '10%', value: '10%' },
-  { label: '8%', value: '8%' },
-  { label: '非課税', value: '非課税' },
+  { label: '10%', value: 'STANDARD_10', active: true },
+  { label: '軽減8%', value: 'REDUCED_8', active: true },
+  { label: '8%', value: 'STANDARD_8', active: true },
+  { label: '非課税', value: 'NON_TAXABLE_0', active: true },
 ] as const
 
 export const INVOICE_TYPE_OPTIONS = [
-  { label: '着手金', value: '着手金' },
-  { label: '中間金', value: '中間金' },
-  { label: '完成', value: '完成' },
+  { label: '着手金', value: 'INITIAL' },
+  { label: '中間金', value: 'INTERIM' },
+  { label: '完了', value: 'FINAL' },
 ] as const
 
-export const SUBJECT_OPTIONS = [
+export const CATEGORY_OPTIONS = [
   { label: '未成工事受入金', value: 1 },
   { label: '完成工事高', value: 2 },
 ] as const

@@ -3,7 +3,7 @@ import type {
   InvoiceType,
 } from '@/components/containers/transactions/types'
 
-export type Tabs = 'all' | 'credit' | 'debits'
+export type Tabs = 'all' | 'credits' | 'debits'
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
@@ -15,7 +15,7 @@ export type SearchConditions = {
   orderId: string
   orderName: string
   workName: string
-  customerName: string
+  supplierName: string
   dueDate: string | Date
   categoryName: CategoryName | string
   isSbRelated: boolean | null
@@ -31,6 +31,6 @@ export type SearchConditions = {
 export type TabSpecificData = Partial<
   Pick<
     SearchConditions,
-    'customerName' | 'orderName' | 'debitsDate' | 'invoiceType'
+    'supplierName' | 'orderName' | 'debitsDate' | 'invoiceType'
   >
 >

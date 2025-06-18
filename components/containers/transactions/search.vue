@@ -14,12 +14,12 @@ const searchConditions = ref<SearchConditions>({
   orderId: '',
   orderName: '',
   workName: '',
-  customerName: '',
+  supplierName: '',
   dueDate: '',
   startDate: '',
   endDate: '',
   categoryName: '',
-  isSbRelated: false,
+  isSbRelated: null,
   debitsDate: '',
   amountMin: null,
   amountMax: null,
@@ -57,7 +57,7 @@ const reFetchTransactionsList = async () => {
       'order-id': searchConditions.value.orderId,
       'order-name': searchConditions.value.orderName,
       'work-name': searchConditions.value.workName,
-      'customer-name': searchConditions.value.customerName,
+      'customer-name': searchConditions.value.supplierName,
       'due-date': searchConditions.value.dueDate
         ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
         : '',
@@ -105,7 +105,7 @@ const onSearch = async () => {
           class="rounded-lg shadow-sm"
         >
           <v-tab :value="'all'">入出金情報</v-tab>
-          <v-tab :value="'credit'">入金情報</v-tab>
+          <v-tab :value="'credits'">入金情報</v-tab>
           <v-tab :value="'debits'">出金情報</v-tab>
         </v-tabs>
       </div>
