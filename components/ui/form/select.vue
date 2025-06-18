@@ -1,7 +1,6 @@
-<!-- eslint-disable @typescript-eslint/no-unused-vars -->
 <script setup lang="ts">
 interface Props {
-  items: string[] | { text: string; value: string | number }[]
+  items: { label: string; value: string | number | boolean | null }[]
   label: string
   tooltip?: string
 }
@@ -11,13 +10,13 @@ const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
 })
 
-const modelValue = defineModel<string | number>()
+const modelValue = defineModel<string | number | boolean | null>()
 </script>
 
 <template>
   <label class="text-gray text-sm w-full">
     <span>{{ label }}</span>
-    <v-tooltip v-if="tooltip" location="top" :text="tooltip">
+    <v-tooltip v-if="tooltip" location="top" :text="props.tooltip">
       <template #activator="{ props: tooltipProps }">
         <font-awesome-icon
           v-bind="tooltipProps"
@@ -30,6 +29,8 @@ const modelValue = defineModel<string | number>()
     <v-select
       v-model="modelValue"
       :items="items"
+      item-title="label"
+      item-value="value"
       color="primaryDark"
       bg-color="white"
       variant="outlined"

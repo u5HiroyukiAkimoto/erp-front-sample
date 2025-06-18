@@ -4,7 +4,7 @@ import {
   ERMC_NUM,
   NOTE_PAYMENT_NUM,
   SITE_OPTIONS,
-  SUBJECT_OPTIONS,
+  CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
@@ -27,7 +27,7 @@ const formData = defineModel<TransactionCreditFormData>({
   default: {
     orderNumber: '',
     orderId: 0,
-    customerName: '',
+    supplierId: '',
     constructionName: '',
     amountExTax: null,
     taxRate: null,
@@ -45,6 +45,7 @@ const formData = defineModel<TransactionCreditFormData>({
     billDueDate: null,
     billRatio: null,
     acceptanceDate: null,
+    creditDate: null,
     remarks: '',
   },
 })
@@ -59,7 +60,12 @@ const handleSubmit = () => {
   emit('submit')
 }
 
-const CUSTOMER_NAME_MAX_LENGTH = 50
+// FIXME: dummy
+const supplierNameItems = [
+  { value: 1, title: '株式会社サンプル' },
+  { value: 2, title: '株式会社テスト' },
+]
+
 const TEXT_AREA_MAX_LENGTH = 512
 
 const paymentMethods = computed(() =>
@@ -135,6 +141,13 @@ const areDetailedPaymentFieldsApplicable = computed(
     isCashAndErmc.value ||
     isCashAndNotePayment.value
 )
+
+const taxRateOptions = computed(() => {
+  if (formData.value.qualifiedBusinessNumber) return TAX_RATE_OPTIONS
+  return TAX_RATE_OPTIONS.map((option) =>
+    option.value === 'STANDARD_8' ? { ...option, active: false } : option
+  )
+})
 </script>
 
 <template>
@@ -159,13 +172,13 @@ const areDetailedPaymentFieldsApplicable = computed(
         class="border-b lg:border-r lg:border-t"
       />
 
-      <UiFormRowTextField
-        v-model="formData.customerName"
+      <UiFormRowAutocomplete
+        v-model="formData.supplierId"
         :required="true"
         label="顧客名"
-        tooltip="顧客名を入力または検索"
+        tooltip="顧客名を選択"
         placeholder="例: 株式会社ABC"
-        :maxlength="CUSTOMER_NAME_MAX_LENGTH"
+        :items="supplierNameItems"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -202,7 +215,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         :required="true"
         label="税率"
         tooltip="税率を選択"
-        :options="TAX_RATE_OPTIONS"
+        :options="taxRateOptions"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -218,7 +231,6 @@ const areDetailedPaymentFieldsApplicable = computed(
 
       <UiFormRowTextField
         v-model="formData.qualifiedBusinessNumber"
-        :required="true"
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
@@ -266,7 +278,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         :required="true"
         label="科目名"
         tooltip="科目名を選択"
-        :options="SUBJECT_OPTIONS"
+        :options="CATEGORY_OPTIONS"
         class="border-b lg:border-r"
       />
 
@@ -275,7 +287,7 @@ const areDetailedPaymentFieldsApplicable = computed(
         :required="true"
         :options="paymentMethods"
         label="入金方法"
-        tooltip="入金方法を選択（複数選択可）"
+        tooltip="入金方法を選択"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -341,6 +353,14 @@ const areDetailedPaymentFieldsApplicable = computed(
         tooltip="検収日を入力"
         placeholder="例: 2023/11/30"
         class="lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.creditDate"
+        label="入金日"
+        tooltip="入金日を入力"
+        placeholder="例: 2023/11/30"
+        class="lg:border-r"
       />
 
       <UiFormRowTextarea

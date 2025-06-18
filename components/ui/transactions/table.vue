@@ -2,8 +2,8 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 
 export type Item = {
-  id: number
-  type: string
+  id: string
+  type: '入金' | '出金'
   department: string
   project: string
   siteId: string
@@ -183,7 +183,7 @@ const headers = [
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
       },
       {
-        title: 'でんさい/手形',
+        title: '出金方法',
         value: 'creditElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
@@ -269,7 +269,7 @@ const headers = [
         headerProps: { class: '!bg-primary-light text-nowrap' },
       },
       {
-        title: 'でんさい/手形',
+        title: '支払方法',
         value: 'paymentElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
@@ -330,6 +330,15 @@ const pageText = (page: number, itemsPerPage: number) => {
         :items-length="items.length"
       />
     </template>
+    <template #[`item.type`]="{ item }">
+      <v-chip
+        :color="item.type === '入金' ? 'success' : 'error'"
+        class="text-capitalize"
+      >
+        {{ item.type }}
+      </v-chip>
+    </template>
+
     <template #[`item.creditNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.creditNote }}</span>
     </template>

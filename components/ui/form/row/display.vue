@@ -4,6 +4,7 @@ type Props = {
   tooltip?: string
   cols?: string
   col?: string
+  appendText?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -11,6 +12,7 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: '',
   cols: '3',
   col: '1',
+  appendText: '',
 })
 
 const modelValue = defineModel<string | number | string[] | number[]>()
@@ -40,6 +42,7 @@ const modelValue = defineModel<string | number | string[] | number[]>()
     </div>
     <span class="p-2 text-gray-700">
       {{ modelValue }}
+      <span v-if="appendText" class="ml-1">{{ appendText }} </span>
     </span>
   </div>
 </template>

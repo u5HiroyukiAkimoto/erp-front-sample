@@ -6,8 +6,8 @@ interface Props {
 
 defineProps<Props>()
 
-const minValue = defineModel<string | number>('minValue')
-const maxValue = defineModel<string | number>('maxValue')
+const minValue = defineModel<string | number | null>('minValue')
+const maxValue = defineModel<string | number | null>('maxValue')
 </script>
 
 <template>

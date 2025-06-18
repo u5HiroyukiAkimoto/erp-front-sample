@@ -1,9 +1,60 @@
 <script setup lang="ts">
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
-const departmentOptions = ['営業部', '技術部', '管理部', '総務部']
-const invoiceTypeOptions = ['', '着手金', '中間金', '完了金', 'その他']
-const isSbRelatedTypeOptions = ['', 'SB関連工事']
+const departmentOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '営業部',
+    value: '営業部',
+  },
+  {
+    label: '技術部',
+    value: '技術部',
+  },
+  {
+    label: '管理部',
+    value: '管理部',
+  },
+  {
+    label: '総務部',
+    value: '総務部',
+  },
+]
+const invoiceTypeOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '着手金',
+    value: '着手金',
+  },
+  {
+    label: '中間金',
+    value: '中間金',
+  },
+  {
+    label: '完成',
+    value: '完成',
+  },
+]
+const isSbRelatedTypeOptions = [
+  {
+    label: '全て',
+    value: null,
+  },
+  {
+    label: 'SB関連工事',
+    value: true,
+  },
+  {
+    label: 'SB非関連工事',
+    value: false,
+  },
+]
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = defineModel<SearchConditions>({
@@ -16,10 +67,11 @@ const searchConditions = defineModel<SearchConditions>({
     orderId: '',
     orderName: '',
     workName: '',
-    customerName: '',
+    supplierName: '',
     dueDate: '',
+    createAt: null,
     categoryName: '',
-    isSbRelated: '',
+    isSbRelated: null,
     debitsDate: '',
     amountMin: '',
     amountMax: '',
@@ -43,13 +95,15 @@ const resetForm = () => {
   searchConditions.value.orderId = ''
   searchConditions.value.orderName = ''
   searchConditions.value.workName = ''
-  searchConditions.value.customerName = ''
+  searchConditions.value.supplierName = ''
   searchConditions.value.dueDate = ''
+  searchConditions.value.startDate = ''
+  searchConditions.value.endDate = ''
   searchConditions.value.categoryName = ''
-  searchConditions.value.isSbRelated = ''
+  searchConditions.value.isSbRelated = null
   searchConditions.value.debitsDate = ''
-  searchConditions.value.amountMin = ''
-  searchConditions.value.amountMax = ''
+  searchConditions.value.amountMin = null
+  searchConditions.value.amountMax = null
   searchConditions.value.invoiceType = ''
   searchConditions.value.remarks = ''
 }
@@ -122,8 +176,27 @@ const resetForm = () => {
         />
       </v-col>
 
+      <!-- 枝番号 -->
+      <v-col cols="12" md="3">
+        <UiFormTextField
+          v-model="searchConditions.branchName"
+          label="枝番号"
+          tooltip="枝番号を入力してください"
+        />
+      </v-col>
+
+      <!-- 作成日 -->
+      <v-col cols="12" md="3">
+        <UiFormDateRange
+          v-model:start="searchConditions.startDate"
+          v-model:end="searchConditions.endDate"
+          label="作成日"
+          tooltip="作成日を選択してください"
+        />
+      </v-col>
+
       <!-- 計上月 -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="3">
         <UiFormMonth
           v-model="searchConditions.dueDate"
           label="計上月"
@@ -132,7 +205,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- SB関連工事か否か -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="3">
         <UiFormSelect
           v-model="searchConditions.isSbRelated"
           label="SB関連工事か否か"
@@ -152,10 +225,10 @@ const resetForm = () => {
       </v-col>
 
       <!-- 顧客名 -->
-      <template v-if="searchConditions.tab === 'credit'">
+      <template v-if="searchConditions.tab === 'credits'">
         <v-col cols="12" md="5">
           <UiFormTextField
-            v-model="searchConditions.customerName"
+            v-model="searchConditions.supplierName"
             label="顧客名"
             tooltip="顧客名を入力してください"
           />
@@ -204,17 +277,17 @@ const resetForm = () => {
     </v-row>
 
     <v-col class="flex justify-center">
-      <v-btn color="primaryDark" size="large" width="120" type="submit">
-        検索
+      <v-btn color="grey-lighten-1" size="large" width="120" @click="resetForm">
+        リセット
       </v-btn>
       <v-btn
-        color="grey-lighten-1"
+        color="primaryDark"
         size="large"
         width="120"
+        type="submit"
         class="ml-4"
-        @click="resetForm"
       >
-        リセット
+        検索
       </v-btn>
     </v-col>
   </v-form>
