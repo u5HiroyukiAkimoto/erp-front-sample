@@ -72,28 +72,6 @@ export type GetDebitApiResponse = {
   deleted_at: string | null // 削除日時
 }
 
-// {
-//   "order_id": 1,
-//   "supplier_id": 1,
-//   "category_id": 1,
-//   "order_number": "ORD-2025-0001",
-//   "debit_date": "2025-01-01",
-//   "amount_pre_tax": 10000000,
-//   "amount_with_tax": 11000000,
-//   "tax_category": "TAXABLE_31",
-//   "tax_rate": "STANDARD_10",
-//   "qualified_business_number": 12345678,
-//   "invoice_issue_date": "2025-01-01",
-//   "recording_date": "2025-06-15",
-//   "expected_debit_date": "2025-07-15",
-//   "debit_method": "CASH_AND_ELECTRONIC_BILL",
-//   "bill_issue_date": "2025-01-01",
-//   "bill_site_days": 30,
-//   "bill_due_date": "2025-07-01",
-//   "bill_ratio": 0.7,
-//   "remarks": "2025年度予算から支出",
-//   "employee_id": 101
-// }
 export type PostDebitApiRequest = {
   order_id: number // オーダーID
   supplier_id: number // 取引先 ID
@@ -140,6 +118,7 @@ export type GetCreditApiResponse = {
   category_id: number // 科目 ID
   category_code: number // 科目コード
   category_name: string // 科目名
+  credit_date: string // 入金日 (YYYY-MM-DD)
   order_number: string // 注文書番号
   branch_code: string // 枝番
   amount_pre_tax: number // 金額(税別)
@@ -167,6 +146,33 @@ export type GetCreditApiResponse = {
   created_at: string // 作成日時 (ISO 8601)
   updated_at: string // 更新日時 (ISO 8601)
   deleted_at: string | null // 削除日時 (ISO 8601)
+}
+
+export type PostCreditApiRequest = {
+  order_id: number // オーダーID
+  supplier_id: number // 取引先 ID
+  category_id: number // 科目 ID
+  employee_id: number // 作成者 (社員 ID)
+  branch_code: string // 枝番
+  order_number: string // 注文書番号
+  credit_date: string // 入金日 (YYYY-MM-DD)
+  amount_pre_tax: number // 金額(税別)
+  amount_with_tax: number // 金額(税込)
+  tax_category: TaxCategory // 課税区分
+  tax_rate: TaxRate | '' // 税率
+  qualified_business_number: string | null // 適格事業者番号
+  invoice_number: string | null // 請求書番号
+  invoice_date: string | null // 請求書発行日 (YYYY-MM-DD)
+  acceptance_date: string | null // 検収日 (YYYY-MM-DD)
+  recording_date: string | null // 計上日 (YYYY-MM-DD)
+  expected_credit_date: string | null // 入金予定日 (YYYY-MM-DD)
+  invoice_type: InvoiceType // 請求書種類
+  credit_method: PaymentCategory // 入金方法
+  bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
+  bill_site_days: number | null // サイト日数(手形の場合)
+  bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
+  bill_ratio: number | null // 手形比率
+  remarks: string | null // 備考
 }
 
 export type TransactionApiRequest = {

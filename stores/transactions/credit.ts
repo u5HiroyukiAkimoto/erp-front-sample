@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -6,7 +7,7 @@ import {
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 import type {
   GetCreditApiResponse,
-  // PaymentCategory,
+  PostCreditApiRequest,
 } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
@@ -14,6 +15,7 @@ const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
   orderId: '',
   branchCode: '',
+  creditDate: '',
   supplierId: '',
   supplierName: '',
   constructionName: '',
@@ -119,30 +121,30 @@ export const useCreditStore = defineStore('credit', () => {
   }
 
   // // credit_category を文字列に変換する
-  // const convertCreditCategoryToString = (
-  //   paymentMethod: number[]
-  // ): PaymentCategory | '' => {
-  //   const hasCash = paymentMethod.includes(CASH_NUM)
-  //   const hasERMC = paymentMethod.includes(ERMC_NUM)
-  //   const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
+  const convertCreditCategoryToString = (
+    paymentMethod: number[]
+  ): PaymentCategory | '' => {
+    const hasCash = paymentMethod.includes(CASH_NUM)
+    const hasERMC = paymentMethod.includes(ERMC_NUM)
+    const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
 
-  //   if (hasCash && hasNotePayment && !hasERMC) {
-  //     return 'CASH_AND_BILL'
-  //   }
-  //   if (hasCash && hasERMC && !hasNotePayment) {
-  //     return 'CASH_AND_ELECTRONIC_BILL'
-  //   }
-  //   if (hasCash && !hasERMC && !hasNotePayment) {
-  //     return 'CASH'
-  //   }
-  //   if (!hasCash && hasERMC && !hasNotePayment) {
-  //     return 'ELECTRONIC_BILL'
-  //   }
-  //   if (!hasCash && !hasERMC && hasNotePayment) {
-  //     return 'BILL'
-  //   }
-  //   return ''
-  // }
+    if (hasCash && hasNotePayment && !hasERMC) {
+      return 'CASH_AND_BILL'
+    }
+    if (hasCash && hasERMC && !hasNotePayment) {
+      return 'CASH_AND_ELECTRONIC_BILL'
+    }
+    if (hasCash && !hasERMC && !hasNotePayment) {
+      return 'CASH'
+    }
+    if (!hasCash && hasERMC && !hasNotePayment) {
+      return 'ELECTRONIC_BILL'
+    }
+    if (!hasCash && !hasERMC && hasNotePayment) {
+      return 'BILL'
+    }
+    return ''
+  }
 
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
@@ -161,6 +163,7 @@ export const useCreditStore = defineStore('credit', () => {
       supplierId: apiData.supplier_id,
       supplierName: apiData.supplier_name,
       constructionName: apiData.order_name,
+      creditDate: apiData.credit_date,
       taxCategory: apiData.tax_category,
       taxRate: apiData.tax_rate,
       amountPreTax: apiData.amount_pre_tax,
@@ -182,23 +185,67 @@ export const useCreditStore = defineStore('credit', () => {
     }
   }
 
+  const convertCreditSaveParams = (
+    data: TransactionCreditFormData
+  ): PostCreditApiRequest => {
+    const debitMethod = convertCreditCategoryToString(data.paymentMethod)
+    if (!debitMethod) {
+      throw new Error('出金方法が選択されていません。')
+    }
+
+    const convertDate = (date: string): string => {
+      if (!date) return ''
+      return dayjs(date).format('YYYY-MM-DD')
+    }
+
+    const params: PostCreditApiRequest = {
+      order_id: Number(data.orderId),
+      branch_code: data.branchCode,
+      supplier_id: Number(data.supplierId),
+      category_id: data.categoryId,
+      employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
+      order_number: data.orderNumber,
+      credit_date: convertDate(data.creditDate),
+      amount_pre_tax: data.amountPreTax,
+      amount_with_tax: data.amountWithTax,
+      tax_category: data.taxCategory as GetCreditApiResponse['tax_category'],
+      tax_rate:
+        data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
+      qualified_business_number: data.qualifiedBusinessNumber,
+      invoice_number: data.invoiceNumber,
+      invoice_date: convertDate(data.invoiceDate),
+      acceptance_date: convertDate(data.acceptanceDate),
+      recording_date: convertDate(data.recordingDate),
+      expected_credit_date: convertDate(data.expectedCreditDate),
+      invoice_type: data.invoiceType,
+      credit_method: debitMethod,
+      bill_issue_date: convertDate(data.billIssueDate),
+      bill_site_days: data.siteData,
+      bill_due_date: convertDate(data.billDueDate),
+      bill_ratio: data.billRatio,
+      remarks: data.remarks,
+    }
+
+    return params
+  }
+
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
-    // FIXME: 税率は非課税の場合空文字に設定する
-
-    await $fetch<{}>('/v1/credits', {
+    const params = convertCreditSaveParams(formData.value)
+    await $fetch('/v1/credits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
-      body: formData.value,
+      body: params,
     })
   }
 
   // 入金情報を更新 (PUT)
   const putCreditData = async (id: string) => {
-    const responseData = await $fetch<{}>(`/v1/credits/${id}`, {
+    const params = convertCreditSaveParams(formData.value)
+    const responseData = await $fetch(`/v1/credits/${id}`, {
       method: 'PUT',
       baseURL: runtimeConfig.public.config.baseURL,
-      body: formData.value,
+      body: params,
     })
     return responseData
   }

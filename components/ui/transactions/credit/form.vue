@@ -45,6 +45,7 @@ const formData = defineModel<TransactionCreditFormData>({
     billDueDate: null,
     billRatio: null,
     acceptanceDate: null,
+    creditDate: null,
     remarks: '',
   },
 })
@@ -345,6 +346,14 @@ const taxRateOptions = computed(() => {
         :required="true"
         label="検収日"
         tooltip="検収日を入力"
+        placeholder="例: 2023/11/30"
+        class="lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.creditDate"
+        label="入金日"
+        tooltip="入金日を入力"
         placeholder="例: 2023/11/30"
         class="lg:border-r lg:border-l"
       />

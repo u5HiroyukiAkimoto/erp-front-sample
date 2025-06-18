@@ -19,7 +19,8 @@ export type TransactionCreditFormData = {
   amountPreTax: number // 請求金額（税別）
   amountWithTax: number // 請求金額（税込）
   // 請求情報
-  qualifiedBusinessNumber: number | string // 適格事業者番号
+  creditDate: string // 入金日
+  qualifiedBusinessNumber: string // 適格事業者番号
   invoiceNumber: string // 請求書番号
   invoiceDate: string // 請求日
   recordingDate: string // 計上日
