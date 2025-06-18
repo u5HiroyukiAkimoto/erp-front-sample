@@ -153,7 +153,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditRecordingDate: formatDate(c.recording_date),
         creditExpectedPaymentDate: formatDate(c.expected_credit_date),
         creditCategoryName: c.category_name,
-        creditIsSbRelated: c.is_sb_related ? 'SB関連工事' : '-',
+        creditIsSbRelated: c.is_sb_related ? '◯' : '✕',
         creditElectronicBill: paymentMethodLabel(c.credit_method),
         creditNote: c.remarks ?? '-',
         creditUpdatedAt: formatDate(c.updated_at),
