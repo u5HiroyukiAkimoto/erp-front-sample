@@ -45,7 +45,9 @@ const isSubmitting = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersOrdersEditForm :is-editable="false" />
+      <div class="mb-4">
+        <ContainersOrdersEditForm :is-editable="false" />
+      </div>
 
       <ContainersOrdersEditTable />
 

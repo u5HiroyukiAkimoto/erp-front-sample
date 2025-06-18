@@ -3,7 +3,7 @@ import type { CommonItem as UiOrdersEditTableCommonItem } from '~/components/ui/
 
 type Props = {
   isEditable?: boolean
-  formSubmitted: boolean
+  formSubmitted?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
