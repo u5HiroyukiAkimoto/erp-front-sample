@@ -44,7 +44,7 @@ const invoiceTypeOptions = [
 const isSbRelatedTypeOptions = [
   {
     label: '全て',
-    value: '',
+    value: null,
   },
   {
     label: 'SB関連工事',
@@ -71,7 +71,7 @@ const searchConditions = defineModel<SearchConditions>({
     dueDate: '',
     createAt: null,
     categoryName: '',
-    isSbRelated: '',
+    isSbRelated: null,
     debitsDate: '',
     amountMin: '',
     amountMax: '',

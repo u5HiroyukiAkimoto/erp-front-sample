@@ -19,7 +19,7 @@ const searchConditions = ref<SearchConditions>({
   startDate: '',
   endDate: '',
   categoryName: '',
-  isSbRelated: false,
+  isSbRelated: null,
   debitsDate: '',
   amountMin: null,
   amountMax: null,
