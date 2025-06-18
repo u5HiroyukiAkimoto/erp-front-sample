@@ -21,7 +21,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         baseURL: BASE_URL,
         params: query,
       }),
-      $fetch<GetDebitApiResponse[]>('/debits', {
+      $fetch<GetDebitApiResponse[]>('/v1/debits', {
         method: 'GET',
         baseURL: BASE_URL,
         params: query,

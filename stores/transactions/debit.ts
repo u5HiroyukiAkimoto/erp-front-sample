@@ -138,7 +138,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
-    const apiData = await $fetch<GetDebitApiResponse>(`/debits/${id}`, {
+    const apiData = await $fetch<GetDebitApiResponse>(`/v1/debits/${id}`, {
       method: 'GET',
       baseURL: runtimeConfig.public.config.baseURL,
     })
@@ -202,7 +202,7 @@ export const useDebitStore = defineStore('debit', () => {
       remarks: formData.value.remarks,
     }
 
-    const responseData = await $fetch<{}>('/debits', {
+    const responseData = await $fetch<{}>('/v1/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
       body: params,
@@ -212,7 +212,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    const responseData = await $fetch<{}>(`/debits/${id}`, {
+    const responseData = await $fetch<{}>(`/v1/debits/${id}`, {
       method: 'PUT',
       baseURL: runtimeConfig.public.config.baseURL,
       body: formData.value,
@@ -222,7 +222,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を削除 (DELETE)
   const deleteDebitData = async (id: string): Promise<void> => {
-    await $fetch(`/debits/${id}`, {
+    await $fetch(`/v1/debits/${id}`, {
       method: 'DELETE',
       baseURL: runtimeConfig.public.config.baseURL,
     })
