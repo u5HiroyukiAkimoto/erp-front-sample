@@ -1,6 +1,8 @@
 import dayjs from 'dayjs'
 import type { LocationQuery } from 'vue-router'
 import type {
+  TaxRate,
+  TaxCategory,
   GetCreditApiResponse,
   GetDebitApiResponse,
   TransactionApiRequest,
@@ -87,6 +89,31 @@ export const useTransactionStore = defineStore('transaction', () => {
       return d.format('YYYY/MM/DD')
     }
 
+    const taxCategoryLabel = (category: TaxCategory) => {
+      switch (category) {
+        case 'TAXABLE_31':
+          return '課税'
+        case 'NON_TAXABLE_0':
+          return '非課税'
+        default:
+          return '-'
+      }
+    }
+
+    const taxRateLabel = (rate: TaxRate | '') => {
+      if (rate === '') return '-'
+      switch (rate) {
+        case 'STANDARD_8':
+          return '8%'
+        case 'STANDARD_10':
+          return '10%'
+        case 'REDUCED_8':
+          return '減税8%'
+        default:
+          return '-'
+      }
+    }
+
     const combined = [
       ...credits.value.map((c) => ({
         id: c.id,
@@ -100,8 +127,8 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditOrderNumber: c.order_number,
         creditInvoiceAmountPreTax: String(c.amount_pre_tax),
         creditInvoiceAmountWithTax: String(c.amount_with_tax),
-        creditTaxCategory: c.tax_category, // FIXME: 課税処理を修正するタイミングで実装する
-        creditTaxRate: c.tax_rate, // FIXME: 課税処理を修正するタイミングで実装する
+        creditTaxCategory: taxCategoryLabel(c.tax_category),
+        creditTaxRate: taxRateLabel(c.tax_rate),
         creditInvoiceNumber: c.invoice_number || '-',
         creditInvoiceDate: formatDate(c.invoice_date),
         creditAcceptanceDate: formatDate(c.acceptance_date),
@@ -155,8 +182,8 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentCategoryName: d.category_name,
         paymentAmountPreTax: String(d.amount_pre_tax),
         paymentAmountWithTax: String(d.amount_with_tax),
-        paymentTaxCategory: d.tax_category,
-        paymentTaxRate: `${d.tax_rate}%`,
+        paymentTaxCategory: taxCategoryLabel(d.tax_category),
+        paymentTaxRate: taxRateLabel(d.tax_rate),
         paymentRecordingDate: formatDate(d.recording_date),
         paymentExpectedDate: formatDate(d.expected_debit_date),
         paymentElectronicBill: d.debit_method,
