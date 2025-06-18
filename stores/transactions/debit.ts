@@ -171,7 +171,7 @@ export const useDebitStore = defineStore('debit', () => {
     // FIXME: 税率は非課税の場合空文字に設定する
     const params: PostDebitApiRequest = {
       order_number: formData.value.orderNumber,
-      order_id: formData.value.orderId,
+      order_id: Number(formData.value.orderId),
       category_id: formData.value.categoryId,
       order_name: formData.value.constructionName,
       supplier_name: formData.value.supplierName,
