@@ -79,7 +79,7 @@ const siteLabel = computed(() => {
   const selectedSite = SITE_OPTIONS.find(
     (option) => option.value === formData.value.siteData
   )
-  return selectedSite ? selectedSite.label : '-'
+  return selectedSite ? `${selectedSite.label}日` : '-'
 })
 
 const formatInvoiceDate = computed(() => {
