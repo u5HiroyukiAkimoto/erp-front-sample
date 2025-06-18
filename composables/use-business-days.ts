@@ -35,18 +35,18 @@ export const useBusinessDays = () => {
     startDate: Date | string,
     businessDaysToAdd: number
   ): Date => {
-    const currentDate = dayjs(startDate).toDate()
+    let currentDate = dayjs(startDate)
     let addedDays = 0
 
     while (addedDays < businessDaysToAdd) {
-      currentDate.setDate(currentDate.getDate() + 1)
+      currentDate = currentDate.add(1, 'day')
 
-      if (isBusinessDay(currentDate)) {
+      if (isBusinessDay(currentDate.toDate())) {
         addedDays++
       }
     }
 
-    return currentDate
+    return currentDate.toDate()
   }
 
   /**
@@ -59,18 +59,18 @@ export const useBusinessDays = () => {
     startDate: Date | string,
     businessDaysToSubtract: number
   ): Date => {
-    const currentDate = dayjs(startDate).toDate()
+    let currentDate = dayjs(startDate)
     let subtractedDays = 0
 
     while (subtractedDays < businessDaysToSubtract) {
-      currentDate.setDate(currentDate.getDate() - 1)
+      currentDate = currentDate.subtract(1, 'day')
 
-      if (isBusinessDay(currentDate)) {
+      if (isBusinessDay(currentDate.toDate())) {
         subtractedDays++
       }
     }
 
-    return currentDate
+    return currentDate.toDate()
   }
 
   /**
@@ -79,13 +79,13 @@ export const useBusinessDays = () => {
    * @returns 次の営業日
    */
   const getNextBusinessDay = (date: Date | string): Date => {
-    const currentDate = dayjs(date).toDate()
+    let currentDate = dayjs(date)
 
-    while (!isBusinessDay(currentDate)) {
-      currentDate.setDate(currentDate.getDate() + 1)
+    while (!isBusinessDay(currentDate.toDate())) {
+      currentDate = currentDate.add(1, 'day')
     }
 
-    return currentDate
+    return currentDate.toDate()
   }
 
   /**
@@ -94,13 +94,13 @@ export const useBusinessDays = () => {
    * @returns 前の営業日
    */
   const getPreviousBusinessDay = (date: Date | string): Date => {
-    const currentDate = dayjs(date).toDate()
+    let currentDate = dayjs(date)
 
-    while (!isBusinessDay(currentDate)) {
-      currentDate.setDate(currentDate.getDate() - 1)
+    while (!isBusinessDay(currentDate.toDate())) {
+      currentDate = currentDate.subtract(1, 'day')
     }
 
-    return currentDate
+    return currentDate.toDate()
   }
 
   /**
@@ -109,15 +109,14 @@ export const useBusinessDays = () => {
    * @returns 支払予定日（YYYY-MM-DD形式）
    */
   const calculatePaymentDueDate = (paymentDate: Date | string): string => {
-    const baseDate = dayjs(paymentDate).toDate()
+    let baseDate = dayjs(paymentDate)
 
     // 営業日でない場合は前の営業日にする
-    let dueDate = baseDate
-    if (!isBusinessDay(dueDate)) {
-      dueDate = getPreviousBusinessDay(dueDate)
+    if (!isBusinessDay(baseDate.toDate())) {
+      baseDate = dayjs(getPreviousBusinessDay(baseDate.toDate()))
     }
 
-    return dayjs(dueDate).format('YYYY-MM-DD')
+    return baseDate.format('YYYY-MM-DD')
   }
 
   return {

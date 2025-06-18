@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
 import { useBusinessDays } from '~/composables/use-business-days'
 import {
@@ -66,60 +67,47 @@ watch(
 
     if (!selectedSupplier || !selectedSupplier.paymentDay) return
 
-    // 支払予定日の自動計算
-    const currentDate = new Date()
-    const currentMonth = currentDate.getMonth()
-    const currentYear = currentDate.getFullYear()
-
-    let paymentDate: Date
+    // 支払予定日の自動計算（dayjsを使用）
+    const today = dayjs()
+    let paymentDate: dayjs.Dayjs
 
     // 末日払いの場合（31日指定など）
     if (selectedSupplier.paymentDay >= 28) {
       // 当月の最終日を取得
-      const lastDayOfCurrentMonth = new Date(
-        currentYear,
-        currentMonth + 1,
-        0
-      ).getDate()
+      const endOfCurrentMonth = today.endOf('month')
       const paymentDay = Math.min(
         selectedSupplier.paymentDay,
-        lastDayOfCurrentMonth
+        endOfCurrentMonth.date()
       )
-      paymentDate = new Date(currentYear, currentMonth, paymentDay)
+      paymentDate = today.date(paymentDay)
 
       // 支払日が過去の場合は来月にする
-      if (paymentDate <= currentDate) {
-        const lastDayOfNextMonth = new Date(
-          currentYear,
-          currentMonth + 2,
-          0
-        ).getDate()
+      if (
+        paymentDate.isBefore(today, 'day') ||
+        paymentDate.isSame(today, 'day')
+      ) {
+        const endOfNextMonth = today.add(1, 'month').endOf('month')
         const nextPaymentDay = Math.min(
           selectedSupplier.paymentDay,
-          lastDayOfNextMonth
+          endOfNextMonth.date()
         )
-        paymentDate = new Date(currentYear, currentMonth + 1, nextPaymentDay)
+        paymentDate = today.add(1, 'month').date(nextPaymentDay)
       }
     } else {
       // 通常の日付の場合
-      paymentDate = new Date(
-        currentYear,
-        currentMonth,
-        selectedSupplier.paymentDay
-      )
+      paymentDate = today.date(selectedSupplier.paymentDay)
 
       // 支払日が過去の場合は来月にする
-      if (paymentDate <= currentDate) {
-        paymentDate = new Date(
-          currentYear,
-          currentMonth + 1,
-          selectedSupplier.paymentDay
-        )
+      if (
+        paymentDate.isBefore(today, 'day') ||
+        paymentDate.isSame(today, 'day')
+      ) {
+        paymentDate = paymentDate.add(1, 'month')
       }
     }
 
     // 支払予定日を計算（休日の場合は前営業日）
-    const dueDate = calculatePaymentDueDate(paymentDate)
+    const dueDate = calculatePaymentDueDate(paymentDate.toDate())
     updateExpectedCreditDate(dueDate)
   }
 )
