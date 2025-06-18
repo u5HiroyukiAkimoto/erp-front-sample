@@ -91,7 +91,7 @@ watch(
     if (newVal === 'NON_TAXABLE_0') {
       updateTaxCategory('NON_TAXABLE_0')
     } else {
-      updateTaxCategory('TAXABLE_31')
+      updateTaxCategory('TAXABLE_11')
     }
   },
   { immediate: true }
