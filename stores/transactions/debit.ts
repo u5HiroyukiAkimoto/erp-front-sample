@@ -171,49 +171,50 @@ export const useDebitStore = defineStore('debit', () => {
     }
   }
 
-  // 出金情報を登録 (POST)
-  const postDebitData = async () => {
-    const debitMethod = convertDebitCategoryToString(
-      formData.value.paymentMethod
-    )
+  const convertDebitSaveParams = (
+    data: TransactionDebitFormData
+  ): PostDebitApiRequest => {
+    const debitMethod = convertDebitCategoryToString(data.paymentMethod)
     if (!debitMethod) {
       throw new Error('出金方法が選択されていません。')
     }
 
-    // YYYY-MM-DD形式の日付を変換
     const convertDate = (date: string): string => {
       if (!date) return ''
       return dayjs(date).format('YYYY-MM-DD')
     }
 
     const params: PostDebitApiRequest = {
-      order_number: formData.value.orderNumber,
-      order_id: Number(formData.value.orderId),
-      supplier_id: Number(formData.value.supplierId),
-      category_id: formData.value.categoryId,
-      amount_pre_tax: formData.value.amountExTax,
-      amount_with_tax: formData.value.amountIncTax,
-      tax_category: formData.value
-        .taxCategory as GetDebitApiResponse['tax_category'],
+      order_number: data.orderNumber,
+      order_id: Number(data.orderId),
+      supplier_id: Number(data.supplierId),
+      category_id: data.categoryId,
+      amount_pre_tax: data.amountExTax,
+      amount_with_tax: data.amountIncTax,
+      tax_category: data.taxCategory as GetDebitApiResponse['tax_category'],
       tax_rate:
-        formData.value.taxCategory === 'NON_TAXABLE_0'
-          ? ''
-          : (formData.value.taxRate as TaxRate),
-      qualified_business_number: formData.value.qualifiedBusinessNumber,
-      expected_debit_date: convertDate(formData.value.expectedDebitDate),
-      debit_date: convertDate(formData.value.debitDate),
+        data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
+      qualified_business_number: data.qualifiedBusinessNumber,
+      expected_debit_date: convertDate(data.expectedDebitDate),
+      debit_date: convertDate(data.debitDate),
       debit_method: debitMethod,
-      bill_issue_date: convertDate(formData.value.billIssueDate),
-      bill_due_date: convertDate(formData.value.billDueDate),
-      bill_ratio: formData.value.billRatio,
-      bill_site_days: formData.value.siteData,
-      invoice_issue_date: convertDate(formData.value.billIssueDate),
-      recording_date: convertDate(formData.value.debitDate),
-      remarks: formData.value.remarks,
+      bill_issue_date: convertDate(data.billIssueDate),
+      bill_due_date: convertDate(data.billDueDate),
+      bill_ratio: data.billRatio,
+      bill_site_days: data.siteData,
+      invoice_issue_date: convertDate(data.billIssueDate),
+      recording_date: convertDate(data.debitDate),
+      remarks: data.remarks,
       employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
     }
 
-    const responseData = await $fetch<{}>('/v1/debits', {
+    return params
+  }
+
+  // 出金情報を登録 (POST)
+  const postDebitData = async () => {
+    const params = convertDebitSaveParams(formData.value)
+    const responseData = await $fetch('/v1/debits', {
       method: 'POST',
       baseURL: runtimeConfig.public.config.baseURL,
       body: params,
@@ -223,10 +224,11 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
-    const responseData = await $fetch<{}>(`/v1/debits/${id}`, {
+    const params = convertDebitSaveParams(formData.value)
+    const responseData = await $fetch(`/v1/debits/${id}`, {
       method: 'PUT',
       baseURL: runtimeConfig.public.config.baseURL,
-      body: formData.value,
+      body: params,
     })
     return responseData
   }
