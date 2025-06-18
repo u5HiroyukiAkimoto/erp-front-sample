@@ -52,9 +52,7 @@ const formatCurrency = (value: number) => {
       >
         <v-list-item>
           <template #prepend>
-            <v-icon color="success" class="mr-3"
-              >mdi-arrow-bottom-left-thick</v-icon
-            >
+            <v-icon color="success" class="mr-2">mdi-piggy-bank</v-icon>
           </template>
           <v-list-item-title class="font-weight-bold text-success"
             >入金総額</v-list-item-title
@@ -78,9 +76,7 @@ const formatCurrency = (value: number) => {
         />
         <v-list-item>
           <template #prepend>
-            <v-icon color="error" class="mr-3"
-              >mdi-arrow-top-right-thick</v-icon
-            >
+            <v-icon color="error" class="mr-2">mdi-bank-transfer</v-icon>
           </template>
           <v-list-item-title class="font-weight-bold text-error"
             >支払総額</v-list-item-title
