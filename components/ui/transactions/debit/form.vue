@@ -55,8 +55,8 @@ const handleSubmit = () => {
 
 // FIXME: dummy
 const supplierNameItems = [
-  { value: 1, title: '株式会社サンプル' },
-  { value: 2, title: '株式会社テスト' },
+  { value: 1, title: '株式会社サンプル', paymentDay: 25 },
+  { value: 2, title: '株式会社テスト', paymentDay: 31 },
 ]
 
 const TEXT_AREA_MAX_LENGTH = 512

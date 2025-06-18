@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
+import { useBusinessDays } from '~/composables/use-business-days'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -46,6 +47,83 @@ const ordersList = computed<Order[]>(() => {
   }))
 })
 
+const { calculatePaymentDueDate } = useBusinessDays()
+
+// supplierIdのwatch処理を追加（顧客選択時に支払予定日を自動計算）
+watch(
+  () => formData.value.supplierId,
+  (newSupplierId) => {
+    // UIレイヤーのsupplierNameItemsから支払日情報を取得
+    // この処理は後でAPIレスポンスから取得するように変更予定
+    const supplierNameItems = [
+      { value: 1, title: '株式会社サンプル', paymentDay: 25 },
+      { value: 2, title: '株式会社テスト', paymentDay: 31 },
+    ]
+
+    const selectedSupplier = supplierNameItems.find(
+      (supplier) => supplier.value === newSupplierId
+    )
+
+    if (!selectedSupplier || !selectedSupplier.paymentDay) return
+
+    // 支払予定日の自動計算
+    const currentDate = new Date()
+    const currentMonth = currentDate.getMonth()
+    const currentYear = currentDate.getFullYear()
+
+    let paymentDate: Date
+
+    // 末日払いの場合（31日指定など）
+    if (selectedSupplier.paymentDay >= 28) {
+      // 当月の最終日を取得
+      const lastDayOfCurrentMonth = new Date(
+        currentYear,
+        currentMonth + 1,
+        0
+      ).getDate()
+      const paymentDay = Math.min(
+        selectedSupplier.paymentDay,
+        lastDayOfCurrentMonth
+      )
+      paymentDate = new Date(currentYear, currentMonth, paymentDay)
+
+      // 支払日が過去の場合は来月にする
+      if (paymentDate <= currentDate) {
+        const lastDayOfNextMonth = new Date(
+          currentYear,
+          currentMonth + 2,
+          0
+        ).getDate()
+        const nextPaymentDay = Math.min(
+          selectedSupplier.paymentDay,
+          lastDayOfNextMonth
+        )
+        paymentDate = new Date(currentYear, currentMonth + 1, nextPaymentDay)
+      }
+    } else {
+      // 通常の日付の場合
+      paymentDate = new Date(
+        currentYear,
+        currentMonth,
+        selectedSupplier.paymentDay
+      )
+
+      // 支払日が過去の場合は来月にする
+      if (paymentDate <= currentDate) {
+        paymentDate = new Date(
+          currentYear,
+          currentMonth + 1,
+          selectedSupplier.paymentDay
+        )
+      }
+    }
+
+    // 支払予定日を計算（休日の場合は前営業日）
+    const dueDate = calculatePaymentDueDate(paymentDate)
+    updateExpectedCreditDate(dueDate)
+  }
+)
+
 watch(
   () => formData.value.orderId,
   (newOrderId) => {
@@ -53,6 +131,9 @@ watch(
 
     if (!selectedOrder) return
     updateConstructionName(selectedOrder.projectName)
+
+    // 以前のorderベースの支払予定日計算は削除
+    // 今後はsupplierIdの変更時に計算する
   }
 )
 
