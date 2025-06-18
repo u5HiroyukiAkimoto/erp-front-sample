@@ -28,47 +28,48 @@ export type TaxRate =
 
 // ── 出金APIレスポンス ──
 export type DebitApiResponse = {
-  id: number
-  department_id: number
-  department_code: number
-  department_name: string
-  project_id: number
-  project_name: string
-  project_code: string
-  site_id: number
-  site_code: string // Added
-  order_id: number
-  order_code: string // Added
-  order_name: string
-  is_sb_related: boolean
-  supplier_id: number
-  supplier_name: string
-  category_id: number
-  category_code: number
-  category_name: CategoryName
-  order_number: string
-  amount_pre_tax: number
-  amount_with_tax: number
-  tax_category: TaxCategory
-  tax_rate: TaxRate
-  qualified_business_number: number
-  invoice_issue_date: string
-  recording_date: string
-  expected_debit_date: string
-  debit_method: PaymentCategory
-  bill_issue_date: string
-  bill_site_days: number
-  bill_due_date: string
-  bill_ratio: number
-  remarks: string
-  employee_id: number
-  employee_number: number
-  last_name: string
-  first_name: string
-  email: string
-  created_at: string
-  updated_at: string
-  deleted_at: string | null
+  id: string // 出金ID
+  department_id: number // 部門 ID オーダーが紐づく部門
+  department_code: number // 部門コード オーダーが紐づく部門
+  department_name: string // 部門名 オーダーが紐づく部門
+  project_id: number // プロジェクト ID
+  project_name: string // プロジェクト名
+  project_code: string // プロジェクトコード
+  order_id: number // オーダーID
+  order_name: string // 工事名
+  order_code: string // オーダーコード
+  is_sb_related: boolean // SB関連工事か否か
+  site_id: number // サイト ID
+  site_code: string // サイトコード
+  supplier_id: number // 取引先 ID
+  supplier_name: string // 取引先名
+  category_id: number // 科目 ID
+  category_code: number // 科目コード
+  category_name: string // 科目名
+  order_number: string // 注文書番号
+  debit_date: string // 出金日
+  amount_pre_tax: number // 金額(税別)
+  amount_with_tax: number // 金額(税込)
+  tax_category: TaxCategory // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
+  tax_rate: TaxRate // 税率 STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
+  qualified_business_number: number // 適格事業者番号
+  invoice_issue_date: string // 請求書発行日
+  recording_date: string // 計上日
+  expected_debit_date: string // 出金予定日
+  debit_method: PaymentCategory // 出金方法
+  bill_issue_date: string // 発生日
+  bill_site_days: number // サイト日数(手形の場合)
+  bill_due_date: string // 手形期日
+  bill_ratio: number // 手形比率
+  remarks: string // 備考
+  employee_id: number // 作成者 (社員 ID)
+  employee_number: number // 社員番号
+  last_name: string // 社員名 姓
+  first_name: string // 社員名 名
+  email: string // メールアドレス
+  created_at: string // 作成日時
+  updated_at: string // 更新日時
+  deleted_at: string | null // 削除日時
 }
 
 /**
