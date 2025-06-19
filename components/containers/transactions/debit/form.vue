@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useValidateDebitForm } from '~/composables/transactions/use-validate-debit-form'
 import { useDateUtils } from '~/composables/use-date-utils'
+import { useTaxCalculation } from '~/composables/use-tax-calculation'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -35,6 +36,7 @@ const {
   updateTaxRate,
   updateExpectedDebitDate,
   updateBillFields,
+  updateAmountExTax,
 } = debitStore
 
 const orderStore = useOrderStore()
@@ -52,6 +54,38 @@ const ordersList = computed<Order[]>(() => {
 })
 
 const { calculatePaymentDate } = useDateUtils()
+const { calculateTaxFromTotal } = useTaxCalculation()
+
+// 税込金額から税抜金額の自動計算
+watch(
+  [
+    () => formData.value.amountIncTax,
+    () => formData.value.taxRate,
+    () => formData.value.qualifiedBusinessNumber,
+  ],
+  ([newAmountIncTax, newTaxRate, newQualifiedBusinessNumber]) => {
+    // 税込金額が0または未入力の場合はスキップ
+    if (!newAmountIncTax || newAmountIncTax === 0) {
+      return
+    }
+
+    // 税率が設定されていない場合はスキップ
+    if (!newTaxRate) {
+      return
+    }
+
+    // 税込金額から税抜金額を計算
+    const result = calculateTaxFromTotal(
+      newAmountIncTax,
+      newTaxRate,
+      !!newQualifiedBusinessNumber
+    )
+
+    // 計算結果をフォームデータに反映（小数点第4位まで表示）
+    updateAmountExTax(Number(result.preTaxAmount.toFixed(4)))
+  },
+  { immediate: false }
+)
 
 // supplierIdのwatch処理を追加（支払先選択時に支払予定日を自動計算）
 watch(

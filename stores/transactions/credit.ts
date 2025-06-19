@@ -86,6 +86,11 @@ export const useCreditStore = defineStore('credit', () => {
     }
   }
 
+  // 税抜金額を更新するアクション
+  const updateAmountPreTax = (amountPreTax: number) => {
+    formData.value.amountPreTax = amountPreTax
+  }
+
   // フォームデータを初期値にリセット
   const resetForm = () => {
     formData.value = { ...initialFormData }
@@ -261,6 +266,7 @@ export const useCreditStore = defineStore('credit', () => {
     updateTaxRate,
     updateExpectedCreditDate,
     updateBillFields,
+    updateAmountPreTax,
     resetForm,
     setFormData,
     getCreditData,

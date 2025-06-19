@@ -82,6 +82,11 @@ export const useDebitStore = defineStore('debit', () => {
     }
   }
 
+  // 税抜金額を更新するアクション
+  const updateAmountExTax = (amountExTax: number) => {
+    formData.value.amountExTax = amountExTax
+  }
+
   // フォームデータを初期値にリセット
   const resetForm = () => {
     formData.value = { ...initialFormData }
@@ -253,6 +258,7 @@ export const useDebitStore = defineStore('debit', () => {
     updateTaxRate,
     updateExpectedDebitDate,
     updateBillFields,
+    updateAmountExTax,
     resetForm,
     setFormData,
     getDebitData,
