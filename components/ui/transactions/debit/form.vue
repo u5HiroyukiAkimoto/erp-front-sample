@@ -236,6 +236,7 @@ const taxRateOptions = computed(() => {
 
       <UiFormRowDate
         v-model="formData.invoiceIssueDate"
+        :required="true"
         label="請求日"
         tooltip="請求書発行日を入力"
         placeholder="例: 2023/11/30"
@@ -244,6 +245,7 @@ const taxRateOptions = computed(() => {
 
       <UiFormRowDate
         v-model="formData.recordingDate"
+        :required="true"
         label="計上日"
         tooltip="計上日を入力"
         placeholder="例: 2023/11/30"

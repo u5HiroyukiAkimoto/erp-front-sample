@@ -15,6 +15,8 @@ const BASE_REQUIRED_FIELDS = [
   'amountIncTax',
   'taxRate',
   'paymentMethod',
+  'invoiceIssueDate',
+  'recordingDate',
 ] as const
 
 // 条件付き必須項目と、それらが必須となる条件を定義
@@ -42,6 +44,8 @@ const FIELD_LABELS: Record<string, string> = {
   billDueDate: '支払期日',
   billRatio: '比率',
   remarks: '備考',
+  invoiceIssueDate: '請求日',
+  recordingDate: '計上日',
 }
 
 export const useValidateDebitForm = () => {
