@@ -9,10 +9,6 @@ type Props = {
   isEditable?: boolean
 }
 
-// type Emit = {
-//   click: [item: Item]
-// }
-
 const commonItems = defineModel<CommonItem>('commonItems', {
   default: () => ({
     orderId: '',

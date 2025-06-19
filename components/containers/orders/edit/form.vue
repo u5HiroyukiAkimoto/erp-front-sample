@@ -16,16 +16,10 @@ const commonItems: UiOrdersEditTableCommonItem = reactive({
   siteId: '12345',
   constructionName: '工事名工事名',
 })
-
-// フォーム送信
-const emit = defineEmits(['submit'])
-const handleSubmit = () => {
-  emit('submit')
-}
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit">
+  <form>
     <UiOrdersEditForm v-model:common-items="commonItems" :is-editable />
   </form>
 </template>
