@@ -8,43 +8,31 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = toRefs(props)
 
-// type Emit = {
-//   submit: []
-// }
-// const emit = defineEmits<Emit>()
-
-// const creditStore = useCreditStore()
-// const { formData } = storeToRefs(creditStore)
-// const { showError } = useSnackbarStore()
-
-// const { validate } = useValidateCreditForm()
-
 // 後に削除される型宣言
 export type Item = {
-  projectCode: string
+  projectId: string
+  department: string
   orderId: string
   siteId: string
   projectName: string
   constructionName: string
+  constructionStatus: string
+  isSbRelated: boolean | null
 }
 const formData = defineModel<Item>({
   default: {
-    projectCode: '',
+    projectId: '',
+    department: '',
     orderId: '',
     projectName: '',
     siteId: '',
     constructionName: '',
+    constructionStatus: '',
+    isSbRelated: null,
   },
 })
 
-const onSubmit = async () => {
-  // const errors = validate(formData)
-  // if (errors.length > 0) {
-  //   showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
-  //   return
-  // }
-  // emit('submit')
-}
+const onSubmit = async () => {}
 
 const onClickCancel = () => {
   navigateTo('/orders')
