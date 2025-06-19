@@ -67,6 +67,18 @@ const siteLabel = computed(() => {
   return selectedSite ? `${selectedSite.label}日` : '-'
 })
 
+const formatInvoiceIssueDate = computed(() => {
+  return formData.value.invoiceIssueDate
+    ? dayjs(formData.value.invoiceIssueDate).format('YYYY/MM/DD')
+    : '-'
+})
+
+const formatRecordingDate = computed(() => {
+  return formData.value.recordingDate
+    ? dayjs(formData.value.recordingDate).format('YYYY/MM/DD')
+    : '-'
+})
+
 const formatExpectedDebitDate = computed(() => {
   return formData.value.expectedDebitDate
     ? dayjs(formData.value.expectedDebitDate).format('YYYY/MM/DD')
@@ -156,6 +168,30 @@ const formatDebitDate = computed(() => {
     />
 
     <UiFormRowDisplay
+      :model-value="formData.invoiceNumber"
+      label="請求書番号"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatInvoiceIssueDate"
+      label="請求日"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatRecordingDate"
+      label="計上日"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatDebitDate"
+      label="支払日"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
       :model-value="paymentMethodLabels"
       label="支払方法"
       class="border-b lg:border-r"
@@ -189,20 +225,14 @@ const formatDebitDate = computed(() => {
       v-model="billRatioLabel"
       label="比率"
       append-text="%"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatDebitDate"
-      label="出金日"
-      class="border-b lg:border-r"
+      class="lg:border-r lg:border-l"
     />
 
     <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
       cols="6"
-      class="border-b lg:border-r lg:border-l lg:col-span-2"
+      class="border-b border-t lg:border-r lg:border-l lg:col-span-2"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-between">
