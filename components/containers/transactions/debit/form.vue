@@ -58,21 +58,14 @@ const { calculateTaxFromTotal } = useTaxCalculation()
 
 // 税込金額から税抜金額の自動計算
 watch(
-  [
-    () => formData.value.amountIncTax,
-    () => formData.value.taxRate,
-    () => formData.value.qualifiedBusinessNumber,
-  ],
-  ([newAmountIncTax, newTaxRate, newQualifiedBusinessNumber]) => {
+  () => formData.value.amountIncTax,
+  (newAmountIncTax) => {
+    const newTaxRate = formData.value.taxRate
+    const newQualifiedBusinessNumber = formData.value.qualifiedBusinessNumber
     // 税込金額が0または未入力の場合はスキップ
-    if (!newAmountIncTax || newAmountIncTax === 0) {
-      return
-    }
-
+    if (!newAmountIncTax || newAmountIncTax === 0) return
     // 税率が設定されていない場合はスキップ
-    if (!newTaxRate) {
-      return
-    }
+    if (!newTaxRate) return
 
     // 税込金額から税抜金額を計算
     const result = calculateTaxFromTotal(
