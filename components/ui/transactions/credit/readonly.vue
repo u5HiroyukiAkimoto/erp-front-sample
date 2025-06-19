@@ -124,6 +124,13 @@ const formatCreditDate = computed(() => {
     : ''
 })
 
+const formatBillDueDate = computed(() => {
+  if (formData.value.billDueDate === '-') return '-'
+  return formData.value.billDueDate
+    ? dayjs(formData.value.billDueDate).format('YYYY/MM/DD')
+    : ''
+})
+
 const billRatioLabel = computed(() => {
   if (!formData.value.billRatio) return '-'
   return `${formData.value.billRatio}%`
@@ -266,7 +273,7 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.billDueDate"
+      v-model="formatBillDueDate"
       label="支払期日"
       class="border-b lg:border-r lg:border-l"
     />

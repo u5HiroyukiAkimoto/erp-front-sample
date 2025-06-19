@@ -99,7 +99,7 @@ const formatBillDueDate = computed(() => {
 
 const billRatioLabel = computed(() => {
   if (!formData.value.billRatio) return '-'
-  return `${formData.value.billRatio}%`
+  return formData.value.billRatio
 })
 
 const formatDebitDate = computed(() => {

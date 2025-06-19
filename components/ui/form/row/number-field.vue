@@ -10,6 +10,7 @@ type Props = {
   maxlength?: number
   appendText?: string
   disabled?: boolean
+  maxCount?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -22,6 +23,7 @@ const props = withDefaults(defineProps<Props>(), {
   maxlength: 100,
   appendText: '',
   disabled: false,
+  maxCount: 9999999999,
 })
 
 const { required, maxlength } = toRefs(props)
@@ -79,6 +81,7 @@ const rules = [
         :placeholder
         :precision
         :rules
+        :max="maxCount"
       >
         <template v-if="appendText" #append>
           <span class="text-gray-700">{{ appendText }}</span>
