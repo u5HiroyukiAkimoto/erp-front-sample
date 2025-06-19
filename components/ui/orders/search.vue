@@ -23,6 +23,10 @@ const departmentOptions = [
 ]
 const constructionStatusOptions = [
   {
+    label: '全て',
+    value: '',
+  },
+  {
     label: '工事前',
     value: '工事前',
   },
@@ -80,12 +84,30 @@ const resetForm = () => {
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
       <!-- 部門名/部門略称 -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="4">
         <UiFormSelect
           v-model="searchConditions.department"
           label="部門名/部門略称"
           tooltip="部門名または部門略称を選択してください"
           :items="departmentOptions"
+        />
+      </v-col>
+
+      <!-- サイトID -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.siteId"
+          label="サイトID"
+          tooltip="サイトIDを入力してください"
+        />
+      </v-col>
+
+      <!-- オーダーID/物件ID -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.orderId"
+          label="オーダーID/物件ID"
+          tooltip="オーダーIDまたは物件IDを入力してください"
         />
       </v-col>
 
@@ -98,26 +120,8 @@ const resetForm = () => {
         />
       </v-col>
 
-      <!-- サイトID -->
-      <v-col cols="12" md="3">
-        <UiFormTextField
-          v-model="searchConditions.siteId"
-          label="サイトID"
-          tooltip="サイトIDを入力してください"
-        />
-      </v-col>
-
-      <!-- オーダーID/物件ID -->
-      <v-col cols="12" md="6">
-        <UiFormTextField
-          v-model="searchConditions.orderId"
-          label="オーダーID/物件ID"
-          tooltip="オーダーIDまたは物件IDを入力してください"
-        />
-      </v-col>
-
       <!-- 工事名 -->
-      <v-col cols="12" md="12">
+      <v-col cols="12" md="4">
         <UiFormTextField
           v-model="searchConditions.constructionName"
           label="工事名"
@@ -126,7 +130,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 工事の状態 -->
-      <v-col cols="12" md="2">
+      <v-col cols="12" md="4">
         <UiFormSelect
           v-model="searchConditions.constructionStatus"
           label="工事の状態"
@@ -136,7 +140,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 担当者 -->
-      <v-col cols="12" md="12">
+      <v-col cols="12" md="4">
         <UiFormTextField
           v-model="searchConditions.managerName"
           label="担当者"
