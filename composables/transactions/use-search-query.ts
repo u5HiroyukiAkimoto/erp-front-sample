@@ -94,6 +94,18 @@ export const useTransactionSearchQuery = () => {
             } else {
               searchConditions.value[searchConditionKey] = ''
             }
+          } else if (searchConditionKey === 'orderId') {
+            // orderIdはnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
+          } else if (searchConditionKey === 'supplierId') {
+            // supplierIdもnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
           } else {
             // 文字列プロパティのデフォルトケース
             searchConditions.value[searchConditionKey] = stringValue
