@@ -8,6 +8,7 @@ type Props = {
   readonly?: boolean
   isEditable?: boolean
   maxlength?: number
+  type?: 'text' | 'number'
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   readonly: false,
   isEditable: true,
   maxlength: 100,
+  type: 'text',
 })
 
 const { required, maxlength } = toRefs(props)
@@ -70,6 +72,7 @@ const rules = [
         bg-color="white"
         variant="outlined"
         density="compact"
+        :type
         :readonly
         :placeholder
         :rules

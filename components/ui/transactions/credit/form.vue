@@ -200,10 +200,10 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r lg:border-l"
       />
 
-      <UiFormRowNumberField
+      <UiFormRowTextField
         v-model="formData.amountPreTax"
         :required="true"
-        :precision="4"
+        type="number"
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
@@ -220,12 +220,12 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r lg:border-l"
       />
 
-      <UiFormRowNumberField
+      <UiFormRowTextField
         v-model="formData.amountWithTax"
         :required="true"
-        :precision="4"
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
+        type="number"
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r"

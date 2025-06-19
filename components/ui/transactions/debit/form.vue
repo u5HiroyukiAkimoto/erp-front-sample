@@ -192,6 +192,7 @@ const taxRateOptions = computed(() => {
       <UiFormRowTextField
         v-model="formData.amountExTax"
         :required="true"
+        type="number"
         label="支払金額（税別）"
         tooltip="支払金額（税別）を入力"
         placeholder="例: 1000000"
@@ -211,6 +212,7 @@ const taxRateOptions = computed(() => {
       <UiFormRowTextField
         v-model="formData.amountIncTax"
         :required="true"
+        type="number"
         label="支払金額（税込）"
         tooltip="支払金額（税込）を入力"
         placeholder="例: 1000000"

@@ -86,7 +86,7 @@ export const useTaxCalculation = () => {
     // 非課税の場合
     if (!taxRate || taxRate === 'NON_TAXABLE_0') {
       return {
-        preTaxAmount: totalAmount,
+        preTaxAmount: Number(totalAmount),
         taxAmount: 0,
         isNonTaxable: true,
       }
