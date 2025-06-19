@@ -74,7 +74,9 @@ watch(
     )
 
     // 計算結果をフォームデータに反映（小数点第4位まで表示）
-    updateAmountExTax(Number(result.preTaxAmount.toFixed(4)))
+    if (result && typeof result.preTaxAmount === 'number') {
+      updateAmountExTax(Number(result.preTaxAmount.toFixed(4)))
+    }
   },
   { immediate: false }
 )
