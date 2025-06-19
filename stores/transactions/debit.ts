@@ -93,11 +93,23 @@ export const useDebitStore = defineStore('debit', () => {
   }
 
   // debit_category を number の配列に変換する
-  const convertDebitCategoryToNumbers = (debitCategory: string): number[] => {
+  const convertDebitCategoryToNumbers = (
+    debitCategory: GetDebitApiResponse['debit_method']
+  ): number[] => {
     const paymentMethod: number[] = []
-    if (debitCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
-    if (debitCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
-    if (debitCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+
+    if (debitCategory === 'CASH') {
+      paymentMethod.push(CASH_NUM)
+    } else if (debitCategory === 'ELECTRONIC_BILL') {
+      paymentMethod.push(ERMC_NUM)
+    } else if (debitCategory === 'BILL') {
+      paymentMethod.push(NOTE_PAYMENT_NUM)
+    } else if (debitCategory === 'CASH_AND_BILL') {
+      paymentMethod.push(CASH_NUM, NOTE_PAYMENT_NUM)
+    } else if (debitCategory === 'CASH_AND_ELECTRONIC_BILL') {
+      paymentMethod.push(CASH_NUM, ERMC_NUM)
+    }
+
     return paymentMethod
   }
 

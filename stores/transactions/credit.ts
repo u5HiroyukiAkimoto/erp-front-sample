@@ -97,11 +97,23 @@ export const useCreditStore = defineStore('credit', () => {
   }
 
   // credit_category を number の配列に変換する
-  const convertCreditCategoryToNumbers = (creditCategory: string): number[] => {
+  const convertCreditCategoryToNumbers = (
+    creditCategory: GetCreditApiResponse['credit_method']
+  ): number[] => {
     const paymentMethod: number[] = []
-    if (creditCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
-    if (creditCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
-    if (creditCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+
+    if (creditCategory === 'CASH') {
+      paymentMethod.push(CASH_NUM)
+    } else if (creditCategory === 'ELECTRONIC_BILL') {
+      paymentMethod.push(ERMC_NUM)
+    } else if (creditCategory === 'BILL') {
+      paymentMethod.push(NOTE_PAYMENT_NUM)
+    } else if (creditCategory === 'CASH_AND_BILL') {
+      paymentMethod.push(CASH_NUM, NOTE_PAYMENT_NUM)
+    } else if (creditCategory === 'CASH_AND_ELECTRONIC_BILL') {
+      paymentMethod.push(CASH_NUM, ERMC_NUM)
+    }
+
     return paymentMethod
   }
 
