@@ -55,6 +55,7 @@ export type GetDebitApiResponse = {
   tax_rate: TaxRate // 税率 STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
   qualified_business_number: string // 適格事業者番号
   invoice_issue_date: string // 請求書発行日
+  invoice_number: string // 請求書番号
   recording_date: string // 計上日
   expected_debit_date: string // 出金予定日
   debit_method: PaymentCategory // 出金方法
@@ -84,6 +85,7 @@ export type PostDebitApiRequest = {
   tax_category: DebitTaxCategory // 課税区分
   tax_rate: TaxRate | '' // 税率
   qualified_business_number: string | null // 適格事業者番号
+  invoice_number: string | null // 請求書番号
   invoice_issue_date: string // 請求書発行日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_debit_date: string // 出金予定日 (YYYY-MM-DD)
