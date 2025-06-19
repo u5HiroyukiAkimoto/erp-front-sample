@@ -1,3 +1,5 @@
+import type { TaxRate } from '@/stores/transactions/types/api'
+
 /**
  * 税率計算のユーティリティcomposable
  */
@@ -7,7 +9,7 @@ export const useTaxCalculation = () => {
    * @param taxRate 税率文字列
    * @returns 税率の数値 (例: 0.1 for 10%)
    */
-  const getTaxRateValue = (taxRate: string | null): number => {
+  const getTaxRateValue = (taxRate: TaxRate | null): number => {
     switch (taxRate) {
       case 'STANDARD_10':
         return 0.1
@@ -77,7 +79,7 @@ export const useTaxCalculation = () => {
    */
   const calculateTaxFromTotal = (
     totalAmount: number,
-    taxRate: string | null,
+    taxRate: TaxRate | null,
     hasQualifiedBusinessNumber: boolean,
     periodRatio: number = 0.8
   ) => {
