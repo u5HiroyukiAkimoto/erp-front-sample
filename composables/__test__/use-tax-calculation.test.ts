@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { useTaxCalculation } from '~/composables/use-tax-calculation'
+import { useTaxCalculation } from '~/composables/transactions/use-tax-calculation'
 
 describe('useTaxCalculation', () => {
   const {

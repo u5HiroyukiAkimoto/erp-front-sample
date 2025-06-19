@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
-import { useDateUtils } from '~/composables/use-date-utils'
-import { useTaxCalculation } from '~/composables/use-tax-calculation'
+import { useTaxCalculation } from '~/composables/transactions/use-tax-calculation'
 import {
   CASH_NUM,
   ERMC_NUM,
