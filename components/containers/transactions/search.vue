@@ -11,7 +11,7 @@ const searchConditions = ref<SearchConditions>({
   department: '',
   projectName: '',
   siteId: '',
-  orderId: '',
+  orderId: null,
   orderName: '',
   workName: '',
   supplierName: '',
@@ -31,18 +31,47 @@ const router = useRouter()
 const { setSearchConditionsFromQuery, buildQueryParams } =
   useTransactionSearchQuery()
 
-onMounted(() => {
+onMounted(async () => {
   setSearchConditionsFromQuery(
     router.currentRoute.value.query,
     searchConditions
   )
+  await fetchOrderList()
 })
 
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
+
+const orderStore = useOrderStore()
+const { fetchOrders } = orderStore
+const { orders } = storeToRefs(orderStore)
+
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()
+
+const fetchOrderList = async () => {
+  fetching.value = true
+  const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
+  try {
+    await fetchOrders(departmentId)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+type Order = {
+  value: number
+  title: string
+}
+const ordersList = computed<Order[]>(() => {
+  return orders.value.map((order) => ({
+    value: order.id,
+    title: `${order.id}: (${order.projectName})`,
+  }))
+})
 
 const reFetchTransactionsList = async () => {
   try {
@@ -54,7 +83,9 @@ const reFetchTransactionsList = async () => {
       department: searchConditions.value.department,
       'project-name': searchConditions.value.projectName,
       'site-id': searchConditions.value.siteId,
-      'order-id': searchConditions.value.orderId,
+      'order-id': searchConditions.value.orderId
+        ? String(searchConditions.value.orderId)
+        : '',
       'order-name': searchConditions.value.orderName,
       'work-name': searchConditions.value.workName,
       'customer-name': searchConditions.value.supplierName,
@@ -111,7 +142,11 @@ const onSearch = async () => {
       </div>
     </div>
 
-    <UiTransactionsSearch v-model="searchConditions" @submit="onSearch" />
+    <UiTransactionsSearch
+      v-model="searchConditions"
+      :orders="ordersList"
+      @submit="onSearch"
+    />
   </div>
 </template>
 

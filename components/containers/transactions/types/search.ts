@@ -12,7 +12,7 @@ export type SearchConditions = {
   department: string
   projectName: string
   siteId: string
-  orderId: string
+  orderId: number | null
   orderName: string
   workName: string
   supplierName: string

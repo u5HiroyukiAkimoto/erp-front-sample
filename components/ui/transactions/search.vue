@@ -1,6 +1,19 @@
 <script setup lang="ts">
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
+type Order = {
+  value: number
+  title: string
+}
+
+type Props = {
+  orders: Order[]
+}
+
+withDefaults(defineProps<Props>(), {
+  orders: () => [],
+})
+
 const departmentOptions = [
   {
     label: '全て',
@@ -92,7 +105,7 @@ const resetForm = () => {
   searchConditions.value.department = ''
   searchConditions.value.projectName = ''
   searchConditions.value.siteId = ''
-  searchConditions.value.orderId = ''
+  searchConditions.value.orderId = null
   searchConditions.value.orderName = ''
   searchConditions.value.workName = ''
   searchConditions.value.supplierName = ''
@@ -151,10 +164,13 @@ const resetForm = () => {
 
       <!-- オーダーID/物件ID -->
       <v-col cols="12" md="3">
-        <UiFormTextField
+        <UiFormAutocomplete
           v-model="searchConditions.orderId"
+          :items="orders"
           label="オーダーID/物件ID"
-          tooltip="オーダーIDまたは物件IDを入力してください"
+          tooltip="オーダーIDまたは物件IDを選択してください"
+          :orders
+          placeholder="オーダーを選択してください"
         />
       </v-col>
 
