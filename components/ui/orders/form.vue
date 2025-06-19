@@ -70,6 +70,7 @@ export type Item = {
   projectName: string
   constructionName: string
   constructionStatus: string
+  managerName: string
   isSbRelated: boolean | null
 }
 const formData = defineModel<Item>({
@@ -81,6 +82,7 @@ const formData = defineModel<Item>({
     projectName: '',
     constructionName: '',
     constructionStatus: '',
+    managerName: '',
     isSbRelated: null,
   },
 })
@@ -181,10 +183,10 @@ const handleSubmit = () => {
       />
 
       <UiFormRowTextField
-        v-model="formData.projectName"
+        v-model="formData.managerName"
         :required="isEditable"
         :is-editable
-        label="担当者/社員"
+        label="担当者"
         tooltip="担当者（社員）を入力"
         placeholder="例: 田中太郎"
         class="lg:border-r lg:border-l border-t lg:border-b"
