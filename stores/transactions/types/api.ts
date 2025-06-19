@@ -184,8 +184,8 @@ export type TransactionApiRequest = {
   department?: string
   'project-name'?: string
   'site-id'?: string
-  'order-id'?: string
-  'order-name'?: string
+  'order-id'?: number | null
+  'supplier-id'?: number | null
   'work-name'?: string
   'customer-name'?: string
   'due-date'?: string // YYYY-MM-DD

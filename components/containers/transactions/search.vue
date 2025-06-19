@@ -12,9 +12,8 @@ const searchConditions = ref<SearchConditions>({
   projectName: '',
   siteId: '',
   orderId: null,
-  orderName: '',
   workName: '',
-  supplierName: '',
+  supplierId: null,
   dueDate: '',
   startDate: '',
   endDate: '',
@@ -73,6 +72,16 @@ const ordersList = computed<Order[]>(() => {
   }))
 })
 
+// dummy suppliers list
+const suppliersList = computed(() => {
+  return [
+    { value: 1, title: 'Supplier A' },
+    { value: 2, title: 'Supplier B' },
+    { value: 3, title: 'Supplier C' },
+    { value: 4, title: 'Supplier D' },
+  ]
+})
+
 const reFetchTransactionsList = async () => {
   try {
     fetching.value = true
@@ -83,12 +92,9 @@ const reFetchTransactionsList = async () => {
       department: searchConditions.value.department,
       'project-name': searchConditions.value.projectName,
       'site-id': searchConditions.value.siteId,
-      'order-id': searchConditions.value.orderId
-        ? String(searchConditions.value.orderId)
-        : '',
-      'order-name': searchConditions.value.orderName,
+      'order-id': searchConditions.value.orderId,
       'work-name': searchConditions.value.workName,
-      'customer-name': searchConditions.value.supplierName,
+      'supplier-id': searchConditions.value.supplierId,
       'due-date': searchConditions.value.dueDate
         ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
         : '',
@@ -145,6 +151,7 @@ const onSearch = async () => {
     <UiTransactionsSearch
       v-model="searchConditions"
       :orders="ordersList"
+      :suppliers="suppliersList"
       @submit="onSearch"
     />
   </div>

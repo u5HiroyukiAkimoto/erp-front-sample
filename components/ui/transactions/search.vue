@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
-type Order = {
+type Items = {
   value: number
   title: string
 }
 
 type Props = {
-  orders: Order[]
+  orders: Items[]
+  suppliers: Items[]
 }
 
 withDefaults(defineProps<Props>(), {
   orders: () => [],
+  suppliers: () => [],
 })
 
 const departmentOptions = [
@@ -80,8 +82,8 @@ const searchConditions = defineModel<SearchConditions>({
     orderId: '',
     orderName: '',
     workName: '',
-    supplierName: '',
     dueDate: '',
+    supplierId: null,
     createAt: null,
     categoryName: '',
     isSbRelated: null,
@@ -106,9 +108,8 @@ const resetForm = () => {
   searchConditions.value.projectName = ''
   searchConditions.value.siteId = ''
   searchConditions.value.orderId = null
-  searchConditions.value.orderName = ''
+  searchConditions.value.supplierId = null
   searchConditions.value.workName = ''
-  searchConditions.value.supplierName = ''
   searchConditions.value.dueDate = ''
   searchConditions.value.startDate = ''
   searchConditions.value.endDate = ''
@@ -169,13 +170,26 @@ const resetForm = () => {
           :items="orders"
           label="オーダーID/物件ID"
           tooltip="オーダーIDまたは物件IDを選択してください"
-          :orders
           placeholder="オーダーを選択してください"
         />
       </v-col>
 
+      <!-- 取引先 -->
+      <v-col cols="12" md="3">
+        <UiFormAutocomplete
+          v-model="searchConditions.supplierId"
+          :items="suppliers"
+          :label="searchConditions.tab === 'credits' ? '顧客' : '取引先'"
+          :tooltip="
+            searchConditions.tab === 'credits'
+              ? '顧客を選択してください'
+              : '取引先を選択してください'
+          "
+        />
+      </v-col>
+
       <!-- 工事名 -->
-      <v-col cols="12" md="6">
+      <v-col cols="12" md="3">
         <UiFormTextField
           v-model="searchConditions.workName"
           label="工事名"
@@ -240,29 +254,10 @@ const resetForm = () => {
         />
       </v-col>
 
-      <!-- 顧客名 -->
-      <template v-if="searchConditions.tab === 'credits'">
-        <v-col cols="12" md="5">
-          <UiFormTextField
-            v-model="searchConditions.supplierName"
-            label="顧客名"
-            tooltip="顧客名を入力してください"
-          />
-        </v-col>
-      </template>
-
       <!-- 支払先名 -->
       <template v-if="searchConditions.tab === 'debits'">
-        <v-col cols="12" md="6">
-          <UiFormTextField
-            v-model="searchConditions.orderName"
-            label="支払先名"
-            tooltip="支払先名を入力してください"
-          />
-        </v-col>
-
         <!-- 支払予定日 -->
-        <v-col cols="12" md="3">
+        <v-col cols="12" md="2">
           <UiFormDate
             v-model="searchConditions.debitsDate"
             label="支払予定日"

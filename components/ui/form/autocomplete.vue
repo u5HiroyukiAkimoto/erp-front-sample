@@ -40,7 +40,6 @@ const modelValue = defineModel<string | number | null>()
       bg-color="white"
       variant="outlined"
       density="compact"
-      class="px-2 col-span-2"
       hide-details
     />
   </label>
