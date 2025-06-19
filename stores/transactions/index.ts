@@ -161,7 +161,9 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditIsSbRelated: c.is_sb_related ? '◯' : '✕',
         creditElectronicBill: paymentMethodLabel(c.credit_method),
         creditNote: c.remarks ?? '-',
-        creditUpdatedAt: formatDate(c.updated_at),
+        creditUpdatedAt: dayjs(c.updated_at).isValid()
+          ? dayjs(c.updated_at).format('YYYY/MM/DD HH:mm')
+          : '-',
         paymentSupplierName: '-',
         paymentQualifiedBusinessNumber: '-',
         paymentCategoryName: '-',
@@ -211,7 +213,9 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentExpectedDate: formatDate(d.expected_debit_date),
         paymentElectronicBill: paymentMethodLabel(d.debit_method),
         paymentNote: d.remarks ?? '-',
-        paymentUpdatedAt: formatDate(d.updated_at),
+        paymentUpdatedAt: dayjs(d.updated_at).isValid()
+          ? dayjs(d.updated_at).format('YYYY/MM/DD HH:mm')
+          : '-',
         createdAt: d.created_at, // ソート用のキー
       })),
     ]
