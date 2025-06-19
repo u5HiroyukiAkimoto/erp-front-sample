@@ -26,8 +26,11 @@ const initialFormData: TransactionDebitFormData = {
   expectedDebitDate: '',
   billIssueDate: '',
   billDueDate: '',
+  invoiceIssueDate: '',
+  invoiceNumber: '',
+  recordingDate: '',
   debitDate: '',
-  paymentMethod: [],
+  paymentMethod: [CASH_NUM],
   billRatio: 0,
   siteData: 0,
   remarks: '',
@@ -37,63 +40,46 @@ export const useDebitStore = defineStore('debit', () => {
   const runtimeConfig = useRuntimeConfig()
   const formData = ref<TransactionDebitFormData>({ ...initialFormData })
 
-  // 税率の変更を監視
-  watch(
-    () => formData.value.taxRate,
-    (newVal) => {
-      if (newVal === 'NON_TAXABLE_0') {
-        formData.value.taxCategory = 'NON_TAXABLE_0'
-      } else {
-        formData.value.taxCategory = 'TAXABLE_31'
-      }
-    },
-    { immediate: true }
-  )
-  // 適格事業者番号の変更を監視
-  watch(
-    () => formData.value.qualifiedBusinessNumber,
-    (newVal) => {
-      if (newVal) return
-      // 8%を選択していたらリセット
-      if (formData.value.taxRate === 'STANDARD_8') {
-        formData.value.taxRate = null
-      }
-    },
-    { immediate: true }
-  )
-  // 入金方法の変更を監視
-  watch(
-    () => formData.value.paymentMethod,
-    (newVal) => {
-      if (newVal === undefined) return
-
-      const newIncludesCash = newVal.includes(CASH_NUM)
-      const newIncludesERMC = newVal.includes(ERMC_NUM)
-      const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
-
-      // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
-      // それ以外（手形のみ、でんさいのみ）はクリア
-      if (
-        !(newIncludesCash && newVal.length > 0) &&
-        (newIncludesERMC || newIncludesNotePayment) &&
-        newVal.length <= 1
-      ) {
-        formData.value.expectedDebitDate = ''
-      }
-
-      // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-      if (!newIncludesNotePayment && !newIncludesERMC) {
-        formData.value.billIssueDate = ''
-        formData.value.siteData = 0
-        formData.value.billDueDate = ''
-        formData.value.billRatio = 0
-      }
-    },
-    { deep: true }
-  )
-
   const updateConstructionName = (constructionName: string) => {
     formData.value.constructionName = constructionName
+  }
+
+  // 税区分を更新するアクション
+  const updateTaxCategory = (
+    taxCategory: TransactionDebitFormData['taxCategory']
+  ) => {
+    formData.value.taxCategory = taxCategory
+  }
+
+  // 税率を更新するアクション
+  const updateTaxRate = (taxRate: TransactionDebitFormData['taxRate']) => {
+    formData.value.taxRate = taxRate
+  }
+
+  // 支払予定日を更新するアクション
+  const updateExpectedDebitDate = (expectedDebitDate: string) => {
+    formData.value.expectedDebitDate = expectedDebitDate
+  }
+
+  // 手形関連フィールドを更新するアクション
+  const updateBillFields = (fields: {
+    billIssueDate?: string
+    siteData?: number
+    billDueDate?: string
+    billRatio?: number
+  }) => {
+    if (fields.billIssueDate !== undefined) {
+      formData.value.billIssueDate = fields.billIssueDate
+    }
+    if (fields.siteData !== undefined) {
+      formData.value.siteData = fields.siteData
+    }
+    if (fields.billDueDate !== undefined) {
+      formData.value.billDueDate = fields.billDueDate
+    }
+    if (fields.billRatio !== undefined) {
+      formData.value.billRatio = fields.billRatio
+    }
   }
 
   // フォームデータを初期値にリセット
@@ -107,11 +93,23 @@ export const useDebitStore = defineStore('debit', () => {
   }
 
   // debit_category を number の配列に変換する
-  const convertDebitCategoryToNumbers = (debitCategory: string): number[] => {
+  const convertDebitCategoryToNumbers = (
+    debitCategory: GetDebitApiResponse['debit_method']
+  ): number[] => {
     const paymentMethod: number[] = []
-    if (debitCategory.includes('CASH')) paymentMethod.push(CASH_NUM)
-    if (debitCategory.includes('ELECTRONIC_BILL')) paymentMethod.push(ERMC_NUM)
-    if (debitCategory.includes('BILL')) paymentMethod.push(NOTE_PAYMENT_NUM)
+
+    if (debitCategory === 'CASH') {
+      paymentMethod.push(CASH_NUM)
+    } else if (debitCategory === 'ELECTRONIC_BILL') {
+      paymentMethod.push(ERMC_NUM)
+    } else if (debitCategory === 'BILL') {
+      paymentMethod.push(NOTE_PAYMENT_NUM)
+    } else if (debitCategory === 'CASH_AND_BILL') {
+      paymentMethod.push(CASH_NUM, NOTE_PAYMENT_NUM)
+    } else if (debitCategory === 'CASH_AND_ELECTRONIC_BILL') {
+      paymentMethod.push(CASH_NUM, ERMC_NUM)
+    }
+
     return paymentMethod
   }
 
@@ -165,6 +163,9 @@ export const useDebitStore = defineStore('debit', () => {
       qualifiedBusinessNumber: apiData.qualified_business_number,
       expectedDebitDate: apiData.expected_debit_date,
       debitDate: apiData.debit_date,
+      invoiceIssueDate: apiData.invoice_issue_date,
+      invoiceNumber: apiData.invoice_number,
+      recordingDate: apiData.recording_date,
       paymentMethod,
       billIssueDate: apiData.bill_issue_date,
       billDueDate: apiData.bill_due_date,
@@ -205,8 +206,9 @@ export const useDebitStore = defineStore('debit', () => {
       bill_due_date: convertDate(data.billDueDate),
       bill_ratio: data.billRatio,
       bill_site_days: data.siteData,
-      invoice_issue_date: convertDate(data.billIssueDate),
-      recording_date: convertDate(data.debitDate),
+      invoice_number: data.invoiceNumber,
+      invoice_issue_date: convertDate(data.invoiceIssueDate),
+      recording_date: convertDate(data.recordingDate),
       remarks: data.remarks,
       employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
     }
@@ -247,6 +249,10 @@ export const useDebitStore = defineStore('debit', () => {
   return {
     formData,
     updateConstructionName,
+    updateTaxCategory,
+    updateTaxRate,
+    updateExpectedDebitDate,
+    updateBillFields,
     resetForm,
     setFormData,
     getDebitData,

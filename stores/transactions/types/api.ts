@@ -19,7 +19,8 @@ export type PaymentCategory =
   | 'CASH_AND_BILL'
   | 'CASH_AND_ELECTRONIC_BILL' // 入金方法
 
-export type TaxCategory = 'TAXABLE_31' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_31は課税、NON_TAXABLE_0は非課税
+export type CreditTaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_11は課税、NON_TAXABLE_0は非課税
+export type DebitTaxCategory = 'TAXABLE_31' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_31は課税、NON_TAXABLE_0は非課税
 export type TaxRate =
   | 'STANDARD_8'
   | 'STANDARD_10'
@@ -50,10 +51,11 @@ export type GetDebitApiResponse = {
   debit_date: string // 出金日
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
-  tax_category: TaxCategory // 課税区分 TAXABLE_31:課税 NON_TAXABLE_0:非課税
+  tax_category: DebitTaxCategory // 課税区分 TAXABLE_31:課税 NON_TAXABLE_0:非課税
   tax_rate: TaxRate // 税率 STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
   qualified_business_number: string // 適格事業者番号
   invoice_issue_date: string // 請求書発行日
+  invoice_number: string // 請求書番号
   recording_date: string // 計上日
   expected_debit_date: string // 出金予定日
   debit_method: PaymentCategory // 出金方法
@@ -80,9 +82,10 @@ export type PostDebitApiRequest = {
   debit_date: string // 出金日 (YYYY-MM-DD)
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
-  tax_category: TaxCategory // 課税区分
+  tax_category: DebitTaxCategory // 課税区分
   tax_rate: TaxRate | '' // 税率
   qualified_business_number: string | null // 適格事業者番号
+  invoice_number: string | null // 請求書番号
   invoice_issue_date: string // 請求書発行日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_debit_date: string // 出金予定日 (YYYY-MM-DD)
@@ -123,7 +126,7 @@ export type GetCreditApiResponse = {
   branch_code: string // 枝番
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
-  tax_category: TaxCategory // 課税区分
+  tax_category: CreditTaxCategory // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
   tax_rate: TaxRate // 税率
   qualified_business_number: string // 適格事業者番号
   invoice_number: string // 請求書番号
@@ -158,7 +161,7 @@ export type PostCreditApiRequest = {
   credit_date: string // 入金日 (YYYY-MM-DD)
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
-  tax_category: TaxCategory // 課税区分
+  tax_category: CreditTaxCategory // 課税区分
   tax_rate: TaxRate | '' // 税率
   qualified_business_number: string | null // 適格事業者番号
   invoice_number: string | null // 請求書番号

@@ -55,8 +55,8 @@ const handleSubmit = () => {
 
 // FIXME: dummy
 const supplierNameItems = [
-  { value: 1, title: '株式会社サンプル' },
-  { value: 2, title: '株式会社テスト' },
+  { value: 1, title: '株式会社サンプル', paymentDay: 25 },
+  { value: 2, title: '株式会社テスト', paymentDay: 31 },
 ]
 
 const TEXT_AREA_MAX_LENGTH = 512
@@ -226,6 +226,40 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-l"
       />
 
+      <UiFormRowTextField
+        v-model="formData.invoiceNumber"
+        label="請求書番号"
+        tooltip="請求書番号を入力"
+        placeholder="例: 1234567890"
+        class="border-b lg:border-l lg:border-r"
+      />
+
+      <UiFormRowDate
+        v-model="formData.invoiceIssueDate"
+        :required="true"
+        label="請求日"
+        tooltip="請求書発行日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.recordingDate"
+        :required="true"
+        label="計上日"
+        tooltip="計上日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-l lg:border-r"
+      />
+
+      <UiFormRowDate
+        v-model="formData.debitDate"
+        label="支払日"
+        tooltip="支払日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-l"
+      />
+
       <UiFormRowCheckbox
         v-model="formData.paymentMethod"
         :required="true"
@@ -282,20 +316,12 @@ const taxRateOptions = computed(() => {
         v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
+        :max-count="100"
         label="比率"
         tooltip="比率を入力"
-        :precision="2"
         placeholder="例: 30"
-        class="lg:border-b lg:border-l"
+        class="lg:border-l lg:border-r"
         append-text="%"
-      />
-
-      <UiFormRowDate
-        v-model="formData.debitDate"
-        label="出金日"
-        tooltip="出金日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-l lg:border-r"
       />
 
       <UiFormRowTextarea
@@ -304,7 +330,7 @@ const taxRateOptions = computed(() => {
         :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
         placeholder="例: 特記事項など"
-        class="lg:col-span-2 border-b lg:border-r lg:border-l"
+        class="lg:col-span-2 border-b border-t lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

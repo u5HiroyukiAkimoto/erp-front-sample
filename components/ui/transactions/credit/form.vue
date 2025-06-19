@@ -62,8 +62,8 @@ const handleSubmit = () => {
 
 // FIXME: dummy
 const supplierNameItems = [
-  { value: 1, title: '株式会社サンプル' },
-  { value: 2, title: '株式会社テスト' },
+  { value: 1, title: '株式会社サンプル', paymentDay: 25 },
+  { value: 2, title: '株式会社テスト', paymentDay: 31 },
 ]
 
 const TEXT_AREA_MAX_LENGTH = 512
@@ -282,6 +282,23 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r"
       />
 
+      <UiFormRowDate
+        v-model="formData.acceptanceDate"
+        :required="true"
+        label="検収日"
+        tooltip="検収日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.creditDate"
+        label="入金日"
+        tooltip="入金日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r"
+      />
+
       <UiFormRowCheckbox
         v-model="formData.paymentMethod"
         :required="true"
@@ -338,29 +355,12 @@ const taxRateOptions = computed(() => {
         v-model="formData.billRatio"
         :required="areDetailedPaymentFieldsApplicable"
         :disabled="!areDetailedPaymentFieldsApplicable"
+        :max-count="100"
         label="比率"
         tooltip="比率を入力"
-        :precision="2"
         placeholder="例: 30"
         class="border-b lg:border-r"
         append-text="%"
-      />
-
-      <UiFormRowDate
-        v-model="formData.acceptanceDate"
-        :required="true"
-        label="検収日"
-        tooltip="検収日を入力"
-        placeholder="例: 2023/11/30"
-        class="lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.creditDate"
-        label="入金日"
-        tooltip="入金日を入力"
-        placeholder="例: 2023/11/30"
-        class="lg:border-r"
       />
 
       <UiFormRowTextarea
@@ -369,7 +369,7 @@ const taxRateOptions = computed(() => {
         :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
         tooltip="備考を入力"
-        class="lg:col-span-2 border-t border-b lg:border-r lg:border-l"
+        class="lg:col-span-2 border-b lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

@@ -1,4 +1,4 @@
-  export type OrderApiResponse = {
+export type OrderApiResponse = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)

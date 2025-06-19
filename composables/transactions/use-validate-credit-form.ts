@@ -6,14 +6,14 @@ import {
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 // 常に必須の項目
-const BASE_REQUIRED_FIELDS = [
+const BASE_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
   'orderNumber',
   'orderId',
   'supplierId',
   'constructionName',
-  'amountExTax',
+  'amountPreTax',
   'taxRate',
-  'amountIncTax',
+  'amountWithTax',
   'invoiceNumber',
   'invoiceDate',
   'recordingDate',
@@ -21,7 +21,7 @@ const BASE_REQUIRED_FIELDS = [
   'categoryId',
   'paymentMethod',
   'acceptanceDate',
-] as const
+]
 
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
   expectedCreditDate: [CASH_NUM] as const, // 入金予定日
@@ -41,14 +41,38 @@ const CONDITIONAL_REQUIRED_FIELDS_MAP = {
   readonly number[]
 >
 
-const FIELD_LABELS: Record<string, string> = {
+type RequiredLabelKeys =
+  | 'orderNumber'
+  | 'orderId'
+  | 'supplierId'
+  | 'constructionName'
+  | 'amountPreTax'
+  | 'taxRate'
+  | 'amountWithTax'
+  | 'invoiceNumber'
+  | 'invoiceDate'
+  | 'recordingDate'
+  | 'expectedCreditDate'
+  | 'invoiceType'
+  | 'categoryId'
+  | 'paymentMethod'
+  | 'billRatio'
+  | 'acceptanceDate'
+  | 'siteData'
+  | 'billIssueDate'
+  | 'billDueDate'
+
+const FIELD_LABELS: Record<
+  keyof Pick<TransactionCreditFormData, RequiredLabelKeys>,
+  string
+> = {
   orderNumber: '注文書番号',
   orderId: 'オーダーID/物件ID',
   supplierId: '顧客名',
   constructionName: '工事名',
-  amountExTax: '請求金額（税別）',
+  amountPreTax: '請求金額（税別）',
   taxRate: '税率',
-  amountIncTax: '請求金額（税込）',
+  amountWithTax: '請求金額（税込）',
   invoiceNumber: '請求書番号',
   invoiceDate: '請求日',
   recordingDate: '計上日',
@@ -69,13 +93,23 @@ export const useValidateCreditForm = () => {
 
     // 基本的な必須項目のバリデーション
     for (const field of BASE_REQUIRED_FIELDS) {
-      const value = formData.value[field as keyof TransactionCreditFormData]
+      const value =
+        formData.value[
+          field as keyof Pick<
+            TransactionCreditFormData,
+            (typeof BASE_REQUIRED_FIELDS)[number]
+          >
+        ]
       if (
         value === '' ||
         value === null ||
         (Array.isArray(value) && value.length === 0)
       ) {
-        errors.push(FIELD_LABELS[field] || field)
+        if (field in FIELD_LABELS) {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS])
+        } else {
+          errors.push(field)
+        }
       }
     }
 
@@ -98,7 +132,9 @@ export const useValidateCreditForm = () => {
           value === 0 ||
           (Array.isArray(value) && value.length === 0)
         ) {
-          errors.push(FIELD_LABELS[field] || field)
+          errors.push(
+            FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
+          )
         }
       }
     }

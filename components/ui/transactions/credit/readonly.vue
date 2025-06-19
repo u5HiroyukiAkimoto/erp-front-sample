@@ -79,7 +79,7 @@ const siteLabel = computed(() => {
   const selectedSite = SITE_OPTIONS.find(
     (option) => option.value === formData.value.siteData
   )
-  return selectedSite ? `${selectedSite.label}日` : '-'
+  return selectedSite ? selectedSite.label : '-'
 })
 
 const formatInvoiceDate = computed(() => {
@@ -121,6 +121,13 @@ const formatCreditDate = computed(() => {
   if (formData.value.creditDate === '-') return '-'
   return formData.value.creditDate
     ? dayjs(formData.value.creditDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatBillDueDate = computed(() => {
+  if (formData.value.billDueDate === '-') return '-'
+  return formData.value.billDueDate
+    ? dayjs(formData.value.billDueDate).format('YYYY/MM/DD')
     : ''
 })
 
@@ -230,6 +237,18 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
+      v-model="formatAcceptanceDate"
+      label="検収日"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      v-model="formatCreditDate"
+      label="入金日"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
       :model-value="paymentMethodLabels"
       label="入金方法"
       class="border-b lg:border-r lg:border-l"
@@ -254,7 +273,7 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.billDueDate"
+      v-model="formatBillDueDate"
       label="支払期日"
       class="border-b lg:border-r lg:border-l"
     />
@@ -266,22 +285,10 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formatAcceptanceDate"
-      label="検収日"
-      class="lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      v-model="formatCreditDate"
-      label="入金日"
-      class="lg:border-r"
-    />
-
-    <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
       cols="6"
-      class="border-b border-t lg:border-r lg:border-l lg:col-span-2"
+      class="border-b lg:border-r lg:border-l lg:col-span-2"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-between">

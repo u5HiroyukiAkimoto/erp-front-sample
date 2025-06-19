@@ -2,7 +2,8 @@ import dayjs from 'dayjs'
 import type { LocationQuery } from 'vue-router'
 import type {
   TaxRate,
-  TaxCategory,
+  DebitTaxCategory,
+  CreditTaxCategory,
   PaymentCategory,
   GetCreditApiResponse,
   GetDebitApiResponse,
@@ -90,9 +91,13 @@ export const useTransactionStore = defineStore('transaction', () => {
       return d.format('YYYY/MM/DD')
     }
 
-    const taxCategoryLabel = (category: TaxCategory) => {
+    const taxCategoryLabel = (
+      category: DebitTaxCategory | CreditTaxCategory
+    ) => {
       switch (category) {
         case 'TAXABLE_31':
+          return '課税'
+        case 'TAXABLE_11':
           return '課税'
         case 'NON_TAXABLE_0':
           return '非課税'
