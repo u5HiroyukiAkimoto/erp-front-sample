@@ -6,7 +6,7 @@ import {
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
 // 必須項目の定義
-const BASE_REQUIRED_FIELDS = [
+const BASE_REQUIRED_FIELDS: (keyof TransactionDebitFormData)[] = [
   'orderNumber',
   'orderId',
   'supplierId',
@@ -17,7 +17,7 @@ const BASE_REQUIRED_FIELDS = [
   'paymentMethod',
   'invoiceIssueDate',
   'recordingDate',
-] as const
+]
 
 // 条件付き必須項目と、それらが必須となる条件を定義
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
