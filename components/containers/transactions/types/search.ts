@@ -12,10 +12,9 @@ export type SearchConditions = {
   department: string
   projectName: string
   siteId: string
-  orderId: string
-  orderName: string
+  orderId: number | null
+  supplierId: number | null
   workName: string
-  supplierName: string
   dueDate: string | Date
   categoryName: CategoryName | string
   isSbRelated: boolean | null
@@ -31,6 +30,6 @@ export type SearchConditions = {
 export type TabSpecificData = Partial<
   Pick<
     SearchConditions,
-    'supplierName' | 'orderName' | 'debitsDate' | 'invoiceType'
+    'debitsDate' | 'invoiceType'
   >
 >

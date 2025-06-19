@@ -16,9 +16,8 @@ export const useTransactionSearchQuery = () => {
     'project-name': 'projectName',
     'site-id': 'siteId',
     'order-id': 'orderId',
-    'order-name': 'orderName',
+    'supplier-id': 'supplierId',
     'work-name': 'workName',
-    'customer-name': 'supplierName',
     'due-date': 'dueDate',
     'start-date': 'startDate',
     'end-date': 'endDate',
@@ -95,6 +94,18 @@ export const useTransactionSearchQuery = () => {
             } else {
               searchConditions.value[searchConditionKey] = ''
             }
+          } else if (searchConditionKey === 'orderId') {
+            // orderIdはnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
+          } else if (searchConditionKey === 'supplierId') {
+            // supplierIdもnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
           } else {
             // 文字列プロパティのデフォルトケース
             searchConditions.value[searchConditionKey] = stringValue
@@ -131,13 +142,8 @@ export const useTransactionSearchQuery = () => {
 
     let tabSpecificData: TabSpecificData = {}
 
-    if (searchConditions.tab === 'credits') {
+    if (searchConditions.tab === 'debits') {
       tabSpecificData = {
-        supplierName: searchConditions.supplierName,
-      }
-    } else if (searchConditions.tab === 'debits') {
-      tabSpecificData = {
-        orderName: searchConditions.orderName,
         debitsDate: searchConditions.debitsDate,
         invoiceType: searchConditions.invoiceType,
       }
