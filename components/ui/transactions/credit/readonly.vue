@@ -230,6 +230,18 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
+      v-model="formatAcceptanceDate"
+      label="検収日"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      v-model="formatCreditDate"
+      label="入金日"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
       :model-value="paymentMethodLabels"
       label="入金方法"
       class="border-b lg:border-r lg:border-l"
@@ -266,22 +278,10 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formatAcceptanceDate"
-      label="検収日"
-      class="lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      v-model="formatCreditDate"
-      label="入金日"
-      class="lg:border-r"
-    />
-
-    <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
       cols="6"
-      class="border-b border-t lg:border-r lg:border-l lg:col-span-2"
+      class="border-b lg:border-r lg:border-l lg:col-span-2"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-between">
