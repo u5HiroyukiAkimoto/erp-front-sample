@@ -208,8 +208,8 @@ export const useCreditStore = defineStore('credit', () => {
       employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
       order_number: data.orderNumber,
       credit_date: convertDate(data.creditDate),
-      amount_pre_tax: data.amountPreTax as number,
-      amount_with_tax: data.amountWithTax as number,
+      amount_pre_tax: Number(data.amountPreTax),
+      amount_with_tax: Number(data.amountWithTax),
       tax_category: data.taxCategory as GetCreditApiResponse['tax_category'],
       tax_rate:
         data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),

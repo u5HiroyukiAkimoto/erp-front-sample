@@ -29,8 +29,8 @@ const formData = defineModel<TransactionDebitFormData>({
     categoryId: 1,
     constructionName: '',
     supplierName: '',
-    amountExTax: '',
-    amountIncTax: '',
+    amountPreTax: '',
+    amountWithTax: '',
     taxRate: null,
     qualifiedBusinessNumber: '',
     paymentMethod: [],
@@ -190,7 +190,7 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.amountExTax"
+        v-model="formData.amountPreTax"
         :required="true"
         type="number"
         label="支払金額（税別）"
@@ -210,7 +210,7 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.amountIncTax"
+        v-model="formData.amountWithTax"
         :required="true"
         type="number"
         label="支払金額（税込）"

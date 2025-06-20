@@ -18,8 +18,8 @@ const initialFormData: TransactionDebitFormData = {
   constructionName: '',
   supplierId: '',
   supplierName: '',
-  amountExTax: null,
-  amountIncTax: null,
+  amountPreTax: null,
+  amountWithTax: null,
   taxCategory: null,
   taxRate: null,
   qualifiedBusinessNumber: '',
@@ -83,8 +83,8 @@ export const useDebitStore = defineStore('debit', () => {
   }
 
   // 税抜金額を更新するアクション
-  const updateAmountExTax = (amountExTax: number) => {
-    formData.value.amountExTax = amountExTax
+  const updateAmountPreTax = (amountPreTax: number) => {
+    formData.value.amountPreTax = amountPreTax
   }
 
   // フォームデータを初期値にリセット
@@ -161,8 +161,8 @@ export const useDebitStore = defineStore('debit', () => {
       constructionName: apiData.order_name,
       supplierId: apiData.supplier_id,
       supplierName: apiData.supplier_name,
-      amountExTax: apiData.amount_pre_tax,
-      amountIncTax: apiData.amount_with_tax,
+      amountPreTax: apiData.amount_pre_tax,
+      amountWithTax: apiData.amount_with_tax,
       taxCategory: apiData.tax_category,
       taxRate: apiData.tax_rate,
       qualifiedBusinessNumber: apiData.qualified_business_number,
@@ -198,8 +198,8 @@ export const useDebitStore = defineStore('debit', () => {
       order_id: Number(data.orderId),
       supplier_id: Number(data.supplierId),
       category_id: data.categoryId,
-      amount_pre_tax: data.amountExTax as number,
-      amount_with_tax: data.amountIncTax as number,
+      amount_pre_tax: Number(data.amountPreTax),
+      amount_with_tax: Number(data.amountWithTax),
       tax_category: data.taxCategory as GetDebitApiResponse['tax_category'],
       tax_rate:
         data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
@@ -258,7 +258,7 @@ export const useDebitStore = defineStore('debit', () => {
     updateTaxRate,
     updateExpectedDebitDate,
     updateBillFields,
-    updateAmountExTax,
+    updateAmountPreTax,
     resetForm,
     setFormData,
     getDebitData,
