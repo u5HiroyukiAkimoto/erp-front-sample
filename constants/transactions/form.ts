@@ -20,8 +20,8 @@ export const INVOICE_TYPE_OPTIONS = [
 ] as const
 
 export const CATEGORY_OPTIONS = [
-  { label: '未成工事受入金', value: 1 },
-  { label: '完成工事高', value: 2 },
+  { label: '外注', value: 1 },
+  { label: '材料', value: 2 },
 ] as const
 
 export const PAYMENT_METHOD_OPTIONS = [
