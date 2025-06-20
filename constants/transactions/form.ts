@@ -22,6 +22,7 @@ export const INVOICE_TYPE_OPTIONS = [
 export const CATEGORY_OPTIONS = [
   { label: '外注', value: 1 },
   { label: '材料', value: 2 },
+  { label: '立替', value: 3 },
 ] as const
 
 export const PAYMENT_METHOD_OPTIONS = [
