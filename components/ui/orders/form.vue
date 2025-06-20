@@ -1,4 +1,57 @@
 <script setup lang="ts">
+const departmentOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '営業部',
+    value: '営業部',
+  },
+  {
+    label: '技術部',
+    value: '技術部',
+  },
+  {
+    label: '管理部',
+    value: '管理部',
+  },
+  {
+    label: '総務部',
+    value: '総務部',
+  },
+]
+
+const constructionStatusOptions = [
+  {
+    label: '工事前',
+    value: '工事前',
+  },
+  {
+    label: '工事中',
+    value: '工事中',
+  },
+  {
+    label: '完成',
+    value: '完成',
+  },
+]
+
+const isSbRelatedTypeOptions = [
+  {
+    label: '全て',
+    value: null,
+  },
+  {
+    label: 'SB関連工事',
+    value: true,
+  },
+  {
+    label: 'SB非関連工事',
+    value: false,
+  },
+]
+
 type Props = {
   isEditable?: boolean
 }
@@ -8,24 +61,29 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { isEditable } = props
 
-// const creditStore = useCreditStore()
-// const { formData } = storeToRefs(creditStore)
-
 // 後に削除される型宣言
 export type Item = {
-  projectCode: string
   orderId: string
+  department: string
   siteId: string
+  projectId: string
   projectName: string
   constructionName: string
+  constructionStatus: string
+  managerName: string
+  isSbRelated: boolean | null
 }
 const formData = defineModel<Item>({
   default: {
-    projectCode: '',
     orderId: '',
-    projectName: '',
+    department: '',
     siteId: '',
+    projectId: '',
+    projectName: '',
     constructionName: '',
+    constructionStatus: '',
+    managerName: '',
+    isSbRelated: null,
   },
 })
 
@@ -64,27 +122,8 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t"
       />
     </div>
+
     <div class="flex-col lg:grid lg:grid-cols-2">
-      <UiFormRowTextField
-        v-model="formData.projectCode"
-        :required="isEditable"
-        :is-editable
-        label="プロジェクトコード"
-        tooltip="プロジェクトコードを入力"
-        placeholder="例: 123456"
-        class="border-b lg:border-r lg:border-l border-t"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.projectName"
-        :required="isEditable"
-        :is-editable
-        label="プロジェクト名"
-        tooltip="プロジェクトコードを入力すると表示されます"
-        placeholder="例: プロジェクト XXX"
-        class="border-b lg:border-r lg:border-t"
-      />
-
       <UiFormRowTextField
         v-model="formData.siteId"
         :required="isEditable"
@@ -92,7 +131,37 @@ const handleSubmit = () => {
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: 123456"
-        class="border-b lg:border-r lg:border-l lg:border-b"
+        class="lg:border-r lg:border-l border-t"
+      />
+
+      <UiFormRowSelect
+        v-model="formData.department"
+        :required="isEditable"
+        :is-editable
+        label="部門名/部門略称"
+        tooltip="部門名または部門略称を選択してください"
+        :items="departmentOptions"
+        class="lg:border-r border-t"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.projectId"
+        :required="isEditable"
+        :is-editable
+        label="プロジェクトID"
+        tooltip="プロジェクトIDを入力"
+        placeholder="例: 123456"
+        class="lg:border-r lg:border-l border-t"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.projectName"
+        :required="isEditable"
+        :is-editable
+        label="プロジェクト名"
+        tooltip="プロジェクトIDを入力すると表示されます"
+        placeholder="例: プロジェクト XXX"
+        class="lg:border-r border-t"
       />
 
       <UiFormRowTextField
@@ -101,9 +170,37 @@ const handleSubmit = () => {
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: 〇〇工事"
-        class="border-b lg:border-r border-b"
+        class="lg:border-r lg:border-l border-t"
       />
 
+      <UiFormRowRadio
+        v-model="formData.constructionStatus"
+        :required="isEditable"
+        label="工事の状態"
+        tooltip="工事の状態を選択"
+        :options="constructionStatusOptions"
+        class="lg:border-r border-t"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.managerName"
+        :required="isEditable"
+        :is-editable
+        label="担当者"
+        tooltip="担当者（社員）を入力"
+        placeholder="例: 田中太郎"
+        class="lg:border-r lg:border-l border-t lg:border-b"
+      />
+
+      <UiFormRowSelect
+        v-model="formData.isSbRelated"
+        :required="isEditable"
+        :is-editable
+        label="SB関連工事か否か"
+        tooltip="SB関連工事か否かを選択してください"
+        :items="isSbRelatedTypeOptions"
+        class="lg:border-r border-t border-b"
+      />
       <div
         class="lg:col-span-2 flex gap-10 my-10"
         :class="isEditable ? 'justify-center' : 'justify-between'"

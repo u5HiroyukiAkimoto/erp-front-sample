@@ -1,23 +1,23 @@
 <script setup lang="ts">
 // 検索フォームのためのデータ
 type searchConditions = {
-  projectCode: string
-  orderId: string
+  department: string
   projectName: string
-  workName: string
-  amountMin: string
-  amountMax: string
-  creditsDate: string
+  siteId: string
+  orderId: string
+  constructionName: string
+  constructionStatus: string
+  managerName: string
 }
 
 const searchConditions = ref<searchConditions>({
-  projectCode: '',
-  orderId: '',
+  department: '',
   projectName: '',
-  workName: '',
-  amountMin: '',
-  amountMax: '',
-  creditsDate: '',
+  siteId: '',
+  orderId: '',
+  constructionName: '',
+  constructionStatus: '',
+  managerName: '',
 })
 
 // 検索実行関数

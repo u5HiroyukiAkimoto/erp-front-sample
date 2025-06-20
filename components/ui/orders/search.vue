@@ -1,23 +1,64 @@
 <script setup lang="ts">
+const departmentOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '営業部',
+    value: '営業部',
+  },
+  {
+    label: '技術部',
+    value: '技術部',
+  },
+  {
+    label: '管理部',
+    value: '管理部',
+  },
+  {
+    label: '総務部',
+    value: '総務部',
+  },
+]
+const constructionStatusOptions = [
+  {
+    label: '全て',
+    value: '',
+  },
+  {
+    label: '工事前',
+    value: '工事前',
+  },
+  {
+    label: '工事中',
+    value: '工事中',
+  },
+  {
+    label: '完成',
+    value: '完成',
+  },
+]
+
 type searchConditions = {
-  projectCode: string
-  orderId: string
+  department: string
   projectName: string
-  workName: string
-  amountMin: string
-  amountMax: string
-  creditsDate: string
+  siteId: string
+  orderId: string
+  constructionName: string
+  constructionStatus: string
+  managerName: string
 }
 
 const searchConditions = defineModel<searchConditions>({
   default: {
-    projectCode: '',
-    orderId: '',
+    department: '',
     projectName: '',
-    workName: '',
-    amountMin: '',
-    amountMax: '',
-    creditsDate: '',
+    siteId: '',
+    orderId: '',
+    constructionName: '',
+    constructionStatus: '',
+    managerName: '',
   },
 })
 
@@ -29,30 +70,40 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
-  searchConditions.value.projectCode = ''
-  searchConditions.value.orderId = ''
+  searchConditions.value.department = ''
   searchConditions.value.projectName = ''
-  searchConditions.value.workName = ''
-  searchConditions.value.amountMin = ''
-  searchConditions.value.amountMax = ''
-  searchConditions.value.creditsDate = ''
+  searchConditions.value.siteId = ''
+  searchConditions.value.orderId = ''
+  searchConditions.value.constructionName = ''
+  searchConditions.value.constructionStatus = ''
+  searchConditions.value.managerName = ''
 }
 </script>
 
 <template>
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
-      <!-- プロジェクトコード -->
-      <v-col cols="12" md="6">
+      <!-- 部門名/部門略称 -->
+      <v-col cols="12" md="4">
+        <UiFormSelect
+          v-model="searchConditions.department"
+          label="部門名/部門略称"
+          tooltip="部門名または部門略称を選択してください"
+          :items="departmentOptions"
+        />
+      </v-col>
+
+      <!-- サイトID -->
+      <v-col cols="12" md="4">
         <UiFormTextField
-          v-model="searchConditions.projectCode"
-          label="プロジェクトコード"
-          tooltip="プロジェクトコードを入力してください"
+          v-model="searchConditions.siteId"
+          label="サイトID"
+          tooltip="サイトIDを入力してください"
         />
       </v-col>
 
       <!-- オーダーID/物件ID -->
-      <v-col cols="12" md="6">
+      <v-col cols="12" md="4">
         <UiFormTextField
           v-model="searchConditions.orderId"
           label="オーダーID/物件ID"
@@ -70,30 +121,30 @@ const resetForm = () => {
       </v-col>
 
       <!-- 工事名 -->
-      <v-col cols="12" md="12">
+      <v-col cols="12" md="4">
         <UiFormTextField
-          v-model="searchConditions.workName"
+          v-model="searchConditions.constructionName"
           label="工事名"
           tooltip="工事名を入力してください"
         />
       </v-col>
 
-      <!-- 金額（税別） -->
-      <v-col cols="12" md="5">
-        <UiFormAmountRange
-          v-model:min-value="searchConditions.amountMin"
-          v-model:max-value="searchConditions.amountMax"
-          label="金額（税別）"
-          tooltip="金額（税別）を入力してください"
+      <!-- 工事の状態 -->
+      <v-col cols="12" md="4">
+        <UiFormSelect
+          v-model="searchConditions.constructionStatus"
+          label="工事の状態"
+          tooltip="工事の状態を選択してください"
+          :items="constructionStatusOptions"
         />
       </v-col>
 
-      <!-- 入金予定日 -->
-      <v-col cols="12" md="3">
-        <UiFormDate
-          v-model="searchConditions.creditsDate"
-          label="入金予定日"
-          tooltip="入金予定日を選択してください"
+      <!-- 担当者 -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.managerName"
+          label="担当者"
+          tooltip="担当者を入力してください"
         />
       </v-col>
     </v-row>
