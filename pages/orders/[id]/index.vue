@@ -49,7 +49,10 @@ const isSubmitting = ref(false)
         <ContainersOrdersEditForm :is-editable="false" />
       </div>
 
-      <ContainersOrdersEditTable />
+      <div class="mb-4">
+        <ContainersOrdersEditTable />
+      </div>
+      <ContainersOrdersEditResult search-result-type="all" />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn color="primaryDark" @click="onClickToEditPage">
