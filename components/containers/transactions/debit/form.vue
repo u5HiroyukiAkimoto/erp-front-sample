@@ -35,7 +35,7 @@ const {
   updateTaxRate,
   updateExpectedDebitDate,
   updateBillFields,
-  updateAmountExTax,
+  updateAmountPreTax,
 } = debitStore
 
 const orderStore = useOrderStore()
@@ -57,25 +57,25 @@ const { calculateTaxFromTotal } = useTaxCalculation()
 
 // 税込金額から税抜金額の自動計算
 watch(
-  () => formData.value.amountIncTax,
-  (newAmountIncTax) => {
+  () => formData.value.amountWithTax,
+  (newAmountWithTax) => {
     const newTaxRate = formData.value.taxRate
     const newQualifiedBusinessNumber = formData.value.qualifiedBusinessNumber
     // 税込金額が0または未入力の場合はスキップ
-    if (!newAmountIncTax || newAmountIncTax === 0) return
+    if (!newAmountWithTax || newAmountWithTax === 0) return
     // 税率が設定されていない場合はスキップ
     if (!newTaxRate) return
 
     // 税込金額から税抜金額を計算
     const result = calculateTaxFromTotal(
-      newAmountIncTax,
+      newAmountWithTax,
       newTaxRate,
       !!newQualifiedBusinessNumber
     )
 
     // 計算結果をフォームデータに反映（小数点第4位まで表示）
     if (result && typeof result.preTaxAmount === 'number') {
-      updateAmountExTax(Number(result.preTaxAmount.toFixed(4)))
+      updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
     }
   },
   { immediate: false }

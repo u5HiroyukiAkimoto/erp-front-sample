@@ -15,8 +15,8 @@ describe('useValidateDebitForm', () => {
     supplierName: '株式会社テスト',
     taxCategory: 'TAXABLE_31',
     taxRate: 'STANDARD_10',
-    amountExTax: 100000,
-    amountIncTax: 110000,
+    amountPreTax: 100000,
+    amountWithTax: 110000,
     paymentMethod: [1], // 現金振込
     expectedDebitDate: '2024-01-20',
     billIssueDate: '',
@@ -82,7 +82,7 @@ describe('useValidateDebitForm', () => {
     it('支払金額（税別）が空の場合、エラーが発生する', () => {
       const formData = ref({
         ...createValidFormData(),
-        amountExTax: '' as unknown as number,
+        amountPreTax: '' as unknown as number,
       })
       const errors = validate(formData)
 
@@ -92,7 +92,7 @@ describe('useValidateDebitForm', () => {
     it('支払金額（税込）が空の場合、エラーが発生する', () => {
       const formData = ref({
         ...createValidFormData(),
-        amountIncTax: '' as unknown as number,
+        amountWithTax: '' as unknown as number,
       })
       const errors = validate(formData)
 

@@ -54,8 +54,8 @@ export type TransactionDebitFormData = {
   // 金額情報
   taxCategory: DebitTaxCategory | null // 課税区分
   taxRate: TaxRate | null // 税率
-  amountExTax: number | null // 支払金額（税別）
-  amountIncTax: number | null // 支払金額（税込）
+  amountPreTax: number | null // 支払金額（税別）
+  amountWithTax: number | null // 支払金額（税込）
   // 請求情報(請求書発行日、計上日、支払予定日)
   invoiceIssueDate: string // 請求書発行日
   invoiceNumber: string // 請求書番号
