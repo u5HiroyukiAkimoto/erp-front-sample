@@ -48,6 +48,16 @@ const ordersList = computed<Order[]>(() => {
   }))
 })
 
+const supplierStore = useSupplierStore()
+const { suppliers } = storeToRefs(supplierStore)
+
+const suppliersList = computed(() => {
+  return suppliers.value.map((supplier) => ({
+    value: supplier.id,
+    title: supplier.code,
+  }))
+})
+
 const { calculatePaymentDate } = useDateUtils()
 const { calculateTaxFromTotal } = useTaxCalculation()
 
@@ -202,6 +212,7 @@ const handleUserInputAmountWithTax = () => {
     v-if="isEditable"
     v-model="formData"
     :orders="ordersList"
+    :suppliers="suppliersList"
     @submit="onSubmit"
     @cancel="onCancel"
     @update-amount-with-tax="handleUserInputAmountWithTax"
