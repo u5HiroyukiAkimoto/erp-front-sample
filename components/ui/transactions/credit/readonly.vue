@@ -179,17 +179,16 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      :model-value="formatAmount(formData.amountPreTax)"
-      label="請求金額（税別）"
-      tooltip="請求金額（税別）を入力"
-      class="border-b lg:border-r"
-      append-text="円"
-    />
-
-    <UiFormRowDisplay
       :model-value="taxRateLabel"
       label="税率"
       tooltip="税率を選択"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
+      v-model="formData.qualifiedBusinessNumber"
+      label="適格事業者番号"
+      tooltip="適格事業者番号を入力"
       class="border-b lg:border-r lg:border-l"
     />
 
@@ -202,10 +201,11 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.qualifiedBusinessNumber"
-      label="適格事業者番号"
-      tooltip="適格事業者番号を入力"
+      :model-value="formatAmount(formData.amountPreTax)"
+      label="請求金額（税別）"
+      tooltip="請求金額（税別）を入力"
       class="border-b lg:border-r lg:border-l"
+      append-text="円"
     />
 
     <UiFormRowDisplay

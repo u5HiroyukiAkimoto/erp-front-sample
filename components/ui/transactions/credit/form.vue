@@ -197,23 +197,20 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r lg:border-l"
       />
 
-      <UiFormRowTextField
-        v-model="formData.amountPreTax"
-        :required="true"
-        type="number"
-        label="請求金額（税別）"
-        tooltip="請求金額（税別）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r"
-      />
-
       <UiFormRowRadio
         v-model="formData.taxRate"
         :required="true"
         label="税率"
         tooltip="税率を選択"
         :options="taxRateOptions"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.qualifiedBusinessNumber"
+        label="適格事業者番号"
+        tooltip="適格事業者番号を入力"
+        placeholder="例: 1234567890"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -230,10 +227,13 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.qualifiedBusinessNumber"
-        label="適格事業者番号"
-        tooltip="適格事業者番号を入力"
-        placeholder="例: 1234567890"
+        v-model="formData.amountPreTax"
+        :required="true"
+        type="number"
+        label="請求金額（税別）"
+        tooltip="請求金額（税別）を入力"
+        placeholder="例: 1000000"
+        append-text="円"
         class="border-b lg:border-r lg:border-l"
       />
 
