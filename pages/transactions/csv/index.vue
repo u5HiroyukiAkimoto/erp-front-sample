@@ -26,7 +26,7 @@ definePageMeta({
   </div>
 
   <div v-if="true" class="mb-4">
-    <UiTransactionsCsvCardTemplateDownload />
+    <UiTransactionsCsvCardOcrNotice />
   </div>
   <ContainersTransactionsCsvTable />
 </template>
