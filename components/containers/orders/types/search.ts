@@ -1,9 +1,10 @@
 export type SearchOrder = {
   id: number
-  siteId: string
+  code: string
+  siteCode: string
   projectName: string
   SupplierName: string
-  constructionName: string
-  credits: string
-  debits: string
+  name: string
+  creditsCount: string
+  debitsCount: string
 }

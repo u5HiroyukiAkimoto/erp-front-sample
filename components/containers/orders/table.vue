@@ -17,12 +17,13 @@ const convertToUiOrdersTableItem = computed<SearchOrder[]>(() =>
   orders.value.map((item: OrderData) => {
     return {
       id: item.id,
-      siteId: '', // FIXME: APIで用意してもらう
+      code: item.code,
+      siteCode: 'サイトIDXXX', // FIXME: APIで用意してもらう
       projectName: item.projectName,
       SupplierName: 'クライアントXXX', // FIXME: APIで用意してもらう
-      constructionName: item.name,
-      credits: '', // FIXME: APIで用意してもらう
-      debits: '', // FIXME: APIで用意してもらう
+      name: item.name,
+      creditsCount: '', // FIXME: APIで用意してもらう
+      debitsCount: '', // FIXME: APIで用意してもらう
     }
   })
 )

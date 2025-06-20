@@ -18,14 +18,14 @@ const headers = computed(() => {
   const base = [
     {
       title: 'オーダーID/物件ID',
-      value: 'orderId',
+      value: 'code',
       sortable: true,
       cellProps: { class: 'text-nowrap' },
       headerProps: { class: '!bg-primary-light text-nowrap' },
     },
     {
       title: 'サイトID',
-      value: 'siteId',
+      value: 'siteCode',
       sortable: true,
       color: 'primary',
       headerProps: { class: '!bg-primary-light text-nowrap' },
@@ -44,20 +44,20 @@ const headers = computed(() => {
     },
     {
       title: '工事名',
-      value: 'constructionName',
+      value: 'name',
       sortable: true,
       headerProps: { class: '!bg-primary-light text-nowrap' },
     },
     {
       title: '入金データ',
-      value: 'credits',
+      value: 'creditsCount',
       sortable: true,
       headerProps: { class: '!bg-primary-light text-nowrap' },
       cellProps: { class: 'justify-center' },
     },
     {
       title: '出金データ',
-      value: 'debits',
+      value: 'debitsCount',
       headerProps: { class: '!bg-primary-light text-nowrap' },
       cellProps: { class: 'justify-center' },
     },
@@ -103,8 +103,12 @@ const pageText = (page: number, itemsPerPage: number) => {
           :items-length="items.length"
         />
       </template>
-      <template #[`item.credits`]="{ item }"> {{ item.credits }}件 </template>
-      <template #[`item.debits`]="{ item }"> {{ item.debits }}件 </template>
+      <template #[`item.credits`]="{ item }">
+        {{ item.creditsCount }}件
+      </template>
+      <template #[`item.debits`]="{ item }">
+        {{ item.debitsCount }}件
+      </template>
     </v-data-table>
   </div>
 </template>
