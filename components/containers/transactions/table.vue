@@ -13,7 +13,7 @@ const { loading } = toRefs(props)
 const transactionStore = useTransactionStore()
 const { processedTransactions } = storeToRefs(transactionStore)
 
-const perPage = 5
+const BASE_PER_PAGE = 25
 
 const router = useRouter()
 const onClickRow = (item: {
@@ -28,7 +28,7 @@ const onClickRow = (item: {
 <template>
   <UiTransactionsTable
     :items="processedTransactions"
-    :per-page
+    :per-page="BASE_PER_PAGE"
     :loading
     @click="onClickRow"
   />
