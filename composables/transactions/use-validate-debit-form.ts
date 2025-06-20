@@ -64,6 +64,22 @@ export const useValidateDebitForm = () => {
       }
     }
 
+    // 金額フィールドの小数点チェック
+    const amountFields = [
+      { field: 'amountPreTax', label: '支払金額（税別）' },
+      { field: 'amountWithTax', label: '支払金額（税込）' },
+    ] as const
+
+    for (const { field, label } of amountFields) {
+      const value = formData.value[field]
+      if (value !== null && value !== 0) {
+        const numValue = Number(value)
+        if (!isNaN(numValue) && numValue % 1 !== 0) {
+          errors.push(`${label}は整数で入力してください`)
+        }
+      }
+    }
+
     // 条件付き必須項目のバリデーション
     const selectedPaymentMethods = formData.value.paymentMethod
     for (const field in CONDITIONAL_REQUIRED_FIELDS_MAP) {
