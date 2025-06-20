@@ -1,15 +1,12 @@
 <script setup lang="ts">
-type Items = {
-  value: string | number
-  title: string
-}
+import type { BaseAutoCompleteOption } from '@/components/containers/transactions/types'
 
 type Props = {
   label: string
   tooltip?: string
   placeholder?: string
   required?: boolean
-  items: Items[]
+  items: BaseAutoCompleteOption[]
   readonly?: boolean
   isEditable?: boolean
   maxlength?: number

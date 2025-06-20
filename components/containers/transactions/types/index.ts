@@ -4,6 +4,13 @@ import type {
   TaxRate,
 } from '@/stores/transactions/types/api'
 
+export type BaseAutoCompleteOption = {
+  value: number
+  title: string
+}
+export type OrderOption = BaseAutoCompleteOption
+export type SupplierOption = BaseAutoCompleteOption
+
 export type CategoryName = '未成工事受入金' | '完成工事高'
 export type InvoiceType = 'INITIAL' | 'INTERIM' | 'FINAL' // INITIAL: 着手金, INTERIM: 中間金, FINAL: 完成
 // 入金

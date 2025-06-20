@@ -6,6 +6,10 @@ import {
   ERMC_NUM,
   NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
+import type {
+  OrderOption,
+  SupplierOption,
+} from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable: boolean
@@ -37,21 +41,17 @@ const {
 const orderStore = useOrderStore()
 const { orders } = storeToRefs(orderStore)
 
-type Order = {
-  value: number
-  title: string
-}
-const ordersList = computed<Order[]>(() => {
+const ordersList = computed<OrderOption[]>(() => {
   return orders.value.map((order) => ({
     value: order.id,
-    title: `${order.id}: (${order.projectName})`,
+    title: order.projectName,
   }))
 })
 
 const supplierStore = useSupplierStore()
 const { suppliers } = storeToRefs(supplierStore)
 
-const suppliersList = computed(() => {
+const suppliersList = computed<SupplierOption[]>(() => {
   return suppliers.value.map((supplier) => ({
     value: supplier.id,
     title: supplier.code,
@@ -65,20 +65,14 @@ const { calculateTaxFromTotal } = useTaxCalculation()
 watch(
   () => formData.value.supplierId,
   (newSupplierId) => {
-    // FIXME: この処理は後でAPIレスポンスから取得するように変更予定
-    const supplierNameItems = [
-      { value: 1, title: '株式会社サンプル', paymentDay: 25 },
-      { value: 2, title: '株式会社テスト', paymentDay: 31 },
-    ]
-
-    const selectedSupplier = supplierNameItems.find(
-      (supplier) => supplier.value === newSupplierId
+    const selectedSupplier = suppliers.value.find(
+      (supplier) => supplier.id === newSupplierId
     )
 
-    if (!selectedSupplier || !selectedSupplier.paymentDay) return
+    if (!selectedSupplier || !selectedSupplier.monthlyDebitDay) return
 
     // 支払予定日を計算
-    const dueDate = calculatePaymentDate(selectedSupplier.paymentDay)
+    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
     updateExpectedCreditDate(dueDate)
   }
 )
