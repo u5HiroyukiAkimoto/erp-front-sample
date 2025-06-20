@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { OrderData } from '@/components/containers/orders/types'
-import type { SearchOrder } from '@/components/containers/orders/types/search'
+import type { OrderData, TableDisplayOrder } from '@/components/containers/orders/types'
 
 type Props = {
   fetching?: boolean
@@ -13,7 +12,7 @@ const { fetching } = toRefs(props)
 const orderStore = useOrderStore()
 const { orders } = storeToRefs(orderStore)
 
-const convertToUiOrdersTableItem = computed<SearchOrder[]>(() =>
+const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() =>
   orders.value.map((item: OrderData) => {
     return {
       id: item.id,

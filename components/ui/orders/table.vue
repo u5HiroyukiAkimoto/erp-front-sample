@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
-import type { SearchOrder } from '@/components/containers/orders/types/search'
+import type { TableDisplayOrder } from '@/components/containers/orders/types'
 
 type Props = {
-  items: SearchOrder[]
+  items: TableDisplayOrder[]
   perPage: number
   loading: boolean
 }
@@ -13,59 +13,55 @@ type Emit = {
 }
 const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
-// テーブルのカラム定義
-const headers = computed(() => {
-  const base = [
-    {
-      title: 'オーダーID/物件ID',
-      value: 'code',
-      sortable: true,
-      cellProps: { class: 'text-nowrap' },
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: 'サイトID',
-      value: 'siteCode',
-      sortable: true,
-      color: 'primary',
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: 'プロジェクト名',
-      value: 'projectName',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: '取引先',
-      value: 'SupplierName',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: '工事名',
-      value: 'name',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: '入金データ',
-      value: 'creditsCount',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-      cellProps: { class: 'justify-center' },
-    },
-    {
-      title: '出金データ',
-      value: 'debitsCount',
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-      cellProps: { class: 'justify-center' },
-    },
-  ]
-  return base
-})
+const headers = [
+  {
+    title: 'オーダーID/物件ID',
+    value: 'code',
+    sortable: true,
+    cellProps: { class: 'text-nowrap' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: 'サイトID',
+    value: 'siteCode',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: 'プロジェクト名',
+    value: 'projectName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '取引先',
+    value: 'SupplierName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '工事名',
+    value: 'name',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '入金データ',
+    value: 'creditsCount',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'justify-center' },
+  },
+  {
+    title: '出金データ',
+    value: 'debitsCount',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'justify-center' },
+  },
+] as const
 
-const onClickSelect = (e: Event, row: { item: SearchOrder }) => {
+const onClickSelect = (e: Event, row: { item: TableDisplayOrder }) => {
   const id: number | string = row.item.id
   emit('click', id)
 }
