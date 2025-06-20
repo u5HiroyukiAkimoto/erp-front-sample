@@ -8,14 +8,15 @@ import {
   ERMC_NUM,
   NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
-import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
+import type {
+  TransactionDebitFormData,
+  OrderOption,
+  SupplierOption,
+} from '@/components/containers/transactions/types'
 
-type Order = {
-  value: number
-  title: string
-}
 type Props = {
-  orders: Order[]
+  orders: OrderOption[]
+  suppliers: SupplierOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -63,12 +64,6 @@ const handleAmountWithTaxInput = () => {
 const handleSubmit = () => {
   emit('submit')
 }
-
-// FIXME: dummy
-const supplierNameItems = [
-  { value: 1, title: '株式会社サンプル', paymentDay: 25 },
-  { value: 2, title: '株式会社テスト', paymentDay: 31 },
-]
 
 const TEXT_AREA_MAX_LENGTH = 512
 
@@ -187,7 +182,7 @@ const taxRateOptions = computed(() => {
         label="支払先"
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
-        :items="supplierNameItems"
+        :items="suppliers"
         class="border-b lg:border-r lg:border-l"
       />
 

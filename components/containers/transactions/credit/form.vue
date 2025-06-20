@@ -44,7 +44,7 @@ const { orders } = storeToRefs(orderStore)
 const ordersList = computed<OrderOption[]>(() => {
   return orders.value.map((order) => ({
     value: order.id,
-    title: order.projectName,
+    title: order.code,
   }))
 })
 
@@ -54,7 +54,7 @@ const { suppliers } = storeToRefs(supplierStore)
 const suppliersList = computed<SupplierOption[]>(() => {
   return suppliers.value.map((supplier) => ({
     value: supplier.id,
-    title: supplier.code,
+    title: supplier.name,
   }))
 })
 
