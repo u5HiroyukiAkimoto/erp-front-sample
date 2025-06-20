@@ -26,6 +26,12 @@ const { required, maxlength } = toRefs(props)
 
 const modelValue = defineModel<string | number | null>()
 
+const emit = defineEmits(['blur'])
+
+const handleBlur = (event: Event) => {
+  emit('blur', event)
+}
+
 const rules = [
   (value: string | number | undefined) => {
     const val = value == null ? '' : String(value)
@@ -76,6 +82,7 @@ const rules = [
         :readonly
         :placeholder
         :rules
+        @blur="handleBlur"
       >
         <template v-if="appendText" #append>
           <span class="text-gray-500">{{ appendText }}</span>

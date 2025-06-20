@@ -43,10 +43,21 @@ const formData = defineModel<TransactionDebitFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
+const emit = defineEmits([
+  'submit',
+  'cancel',
+  'delete',
+  'toEditPage',
+  'update-amount-with-tax',
+])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-debit-new')
+
+// ユーザーが税込金額を入力したときのハンドラー
+const handleAmountWithTaxInput = () => {
+  emit('update-amount-with-tax')
+}
 
 // フォーム送信
 const handleSubmit = () => {
@@ -218,6 +229,7 @@ const taxRateOptions = computed(() => {
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r lg:border-l"
+        @blur="handleAmountWithTaxInput"
       />
 
       <UiFormRowTextField

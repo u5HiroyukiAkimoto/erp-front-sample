@@ -50,10 +50,14 @@ const formData = defineModel<TransactionCreditFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel'])
+const emit = defineEmits(['submit', 'cancel', 'update-amount-with-tax'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-credit-new')
+
+const handleAmountWithTaxInput = () => {
+  emit('update-amount-with-tax')
+}
 
 // フォーム送信
 const handleSubmit = () => {
@@ -229,6 +233,7 @@ const taxRateOptions = computed(() => {
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r"
+        @blur="handleAmountWithTaxInput"
       />
 
       <UiFormRowTextField
