@@ -1,10 +1,9 @@
-export type SearchOrder = {
-  id: number
-  code: string
-  siteCode: string
+export type SearchOrders = {
+  department: string
   projectName: string
-  SupplierName: string
-  name: string
-  creditsCount: string
-  debitsCount: string
+  siteId: string
+  orderId: string
+  constructionName: string
+  constructionStatus: string
+  managerName: string
 }
