@@ -135,6 +135,10 @@ const billRatioLabel = computed(() => {
   if (!formData.value.billRatio) return '-'
   return `${formData.value.billRatio}%`
 })
+
+const formatAmount = (amount: number | null) => {
+  return amount ? amount.toLocaleString() : '-'
+}
 </script>
 
 <template>
@@ -175,7 +179,7 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountPreTax"
+      :model-value="formatAmount(formData.amountPreTax)"
       label="請求金額（税別）"
       tooltip="請求金額（税別）を入力"
       class="border-b lg:border-r"
@@ -190,7 +194,7 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountWithTax"
+      :model-value="formatAmount(formData.amountWithTax)"
       label="請求金額（税込）"
       tooltip="請求金額（税込）を入力"
       class="border-b lg:border-r"
