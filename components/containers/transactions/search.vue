@@ -54,6 +54,7 @@ const fetchOrderList = async () => {
   const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
   try {
     await fetchOrders(departmentId)
+    await fetchSuppliers()
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
   } finally {
@@ -68,18 +69,19 @@ type Order = {
 const ordersList = computed<Order[]>(() => {
   return orders.value.map((order) => ({
     value: order.id,
-    title: `${order.id}: (${order.projectName})`,
+    title: order.code,
   }))
 })
 
-// dummy suppliers list
+const supplierStore = useSupplierStore()
+const { fetchSuppliers } = supplierStore
+const { suppliers } = storeToRefs(supplierStore)
+
 const suppliersList = computed(() => {
-  return [
-    { value: 1, title: 'Supplier A' },
-    { value: 2, title: 'Supplier B' },
-    { value: 3, title: 'Supplier C' },
-    { value: 4, title: 'Supplier D' },
-  ]
+  return suppliers.value.map((supplier) => ({
+    value: supplier.id,
+    title: supplier.name,
+  }))
 })
 
 const reFetchTransactionsList = async () => {

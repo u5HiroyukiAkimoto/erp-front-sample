@@ -131,6 +131,7 @@ const resetForm = () => {
           v-model="searchConditions.branchName"
           label="支社名/支店名"
           tooltip="支社名または支店名を入力してください"
+          placeholder="支社名または支店名を入力"
         />
       </v-col>
 
@@ -141,6 +142,7 @@ const resetForm = () => {
           label="部門名/部門略称"
           tooltip="部門名または部門略称を選択してください"
           :items="departmentOptions"
+          placeholder="部門を選択"
         />
       </v-col>
 
@@ -150,6 +152,7 @@ const resetForm = () => {
           v-model="searchConditions.projectName"
           label="プロジェクト名"
           tooltip="プロジェクト名を入力してください"
+          placeholder="プロジェクト名を入力"
         />
       </v-col>
 
@@ -159,6 +162,7 @@ const resetForm = () => {
           v-model="searchConditions.siteId"
           label="サイトID"
           tooltip="サイトIDを入力してください"
+          placeholder="サイトIDを入力"
         />
       </v-col>
 
@@ -184,6 +188,11 @@ const resetForm = () => {
               ? '顧客を選択してください'
               : '取引先を選択してください'
           "
+          :placeholder="
+            searchConditions.tab === 'credits'
+              ? '顧客を選択してください'
+              : '取引先を選択してください'
+          "
         />
       </v-col>
 
@@ -193,6 +202,7 @@ const resetForm = () => {
           v-model="searchConditions.workName"
           label="工事名"
           tooltip="工事名を入力してください"
+          placeholder="工事名を入力"
         />
       </v-col>
 
@@ -202,15 +212,7 @@ const resetForm = () => {
           v-model="searchConditions.categoryName"
           label="科目名"
           tooltip="科目名を入力してください"
-        />
-      </v-col>
-
-      <!-- 枝番号 -->
-      <v-col cols="12" md="3">
-        <UiFormTextField
-          v-model="searchConditions.branchName"
-          label="枝番号"
-          tooltip="枝番号を入力してください"
+          placeholder="科目名を入力"
         />
       </v-col>
 
@@ -240,6 +242,7 @@ const resetForm = () => {
           label="SB関連工事か否か"
           tooltip="SB関連工事か否かを選択してください"
           :items="isSbRelatedTypeOptions"
+          placeholder="SB関連工事か否かを選択"
         />
       </v-col>
 
@@ -253,6 +256,18 @@ const resetForm = () => {
         />
       </v-col>
 
+      <!-- 枝番号 -->
+      <template v-if="searchConditions.tab !== 'debits'">
+        <v-col cols="12" md="3">
+          <UiFormTextField
+            v-model="searchConditions.branchName"
+            label="枝番号"
+            tooltip="枝番号を入力してください"
+            placeholder="枝番号を入力"
+          />
+        </v-col>
+      </template>
+
       <!-- 支払先名 -->
       <template v-if="searchConditions.tab === 'debits'">
         <!-- 支払予定日 -->
@@ -261,6 +276,7 @@ const resetForm = () => {
             v-model="searchConditions.debitsDate"
             label="支払予定日"
             tooltip="支払予定日を選択してください"
+            placeholder="支払予定日を選択"
           />
         </v-col>
 
@@ -271,6 +287,7 @@ const resetForm = () => {
             label="支払方法"
             tooltip="支払方法を選択してください"
             :items="invoiceTypeOptions"
+            placeholder="支払方法を選択"
           />
         </v-col>
       </template>
@@ -282,6 +299,7 @@ const resetForm = () => {
           label="備考"
           tooltip="備考を入力してください"
           rows="2"
+          placeholder="備考を入力"
         />
       </v-col>
     </v-row>

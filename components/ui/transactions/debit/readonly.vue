@@ -12,6 +12,7 @@ const formData = defineModel<TransactionDebitFormData>({
   default: {
     orderNumber: '',
     orderId: '',
+    orderCode: '',
     categoryId: 1,
     constructionName: '',
     supplierName: '',
@@ -122,7 +123,7 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.orderId"
+      v-model="formData.orderCode"
       label="オーダーID"
       class="border-b lg:border-r lg:border-t"
     />
@@ -146,15 +147,14 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      :model-value="formatAmount(formData.amountPreTax)"
-      label="支払金額（税別）"
-      append-text="円"
+      :model-value="taxRateLabel"
+      label="税率"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
-      :model-value="taxRateLabel"
-      label="税率"
+      :model-value="formData.qualifiedBusinessNumber"
+      label="適格事業者番号"
       class="border-b lg:border-r lg:border-l"
     />
 
@@ -166,8 +166,9 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      :model-value="formData.qualifiedBusinessNumber"
-      label="適格事業者番号"
+      :model-value="formatAmount(formData.amountPreTax)"
+      label="支払金額（税別）"
+      append-text="円"
       class="border-b lg:border-r lg:border-l"
     />
 

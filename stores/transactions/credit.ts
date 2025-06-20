@@ -14,6 +14,7 @@ import type {
 const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
   orderId: '',
+  orderCode: '',
   branchCode: '',
   creditDate: '',
   supplierId: '',
@@ -162,6 +163,7 @@ export const useCreditStore = defineStore('credit', () => {
       orderNumber: apiData.order_number,
       branchCode: apiData.branch_code,
       orderId: apiData.order_id,
+      orderCode: apiData.order_code,
       supplierId: apiData.supplier_id,
       supplierName: apiData.supplier_name,
       constructionName: apiData.order_name,

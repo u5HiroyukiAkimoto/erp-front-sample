@@ -9,19 +9,18 @@ import {
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
+import type {
+  TransactionCreditFormData,
+  OrderOption,
+  SupplierOption,
+} from '@/components/containers/transactions/types'
 
-type Order = {
-  value: number
-  title: string
-}
 type Props = {
-  orders: Order[]
+  orders: OrderOption[]
+  suppliers: SupplierOption[]
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  orders: () => [],
-})
+const props = defineProps<Props>()
 
 const formData = defineModel<TransactionCreditFormData>({
   default: {
@@ -63,12 +62,6 @@ const handleAmountWithTaxInput = () => {
 const handleSubmit = () => {
   emit('submit')
 }
-
-// FIXME: dummy
-const supplierNameItems = [
-  { value: 1, title: '株式会社サンプル', paymentDay: 25 },
-  { value: 2, title: '株式会社テスト', paymentDay: 31 },
-]
 
 const TEXT_AREA_MAX_LENGTH = 512
 
@@ -182,7 +175,7 @@ const taxRateOptions = computed(() => {
         label="顧客名"
         tooltip="顧客名を選択"
         placeholder="例: 株式会社ABC"
-        :items="supplierNameItems"
+        :items="props.suppliers"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -204,23 +197,20 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r lg:border-l"
       />
 
-      <UiFormRowTextField
-        v-model="formData.amountPreTax"
-        :required="true"
-        type="number"
-        label="請求金額（税別）"
-        tooltip="請求金額（税別）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r"
-      />
-
       <UiFormRowRadio
         v-model="formData.taxRate"
         :required="true"
         label="税率"
         tooltip="税率を選択"
         :options="taxRateOptions"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.qualifiedBusinessNumber"
+        label="適格事業者番号"
+        tooltip="適格事業者番号を入力"
+        placeholder="例: 1234567890"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -237,10 +227,13 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.qualifiedBusinessNumber"
-        label="適格事業者番号"
-        tooltip="適格事業者番号を入力"
-        placeholder="例: 1234567890"
+        v-model="formData.amountPreTax"
+        :required="true"
+        type="number"
+        label="請求金額（税別）"
+        tooltip="請求金額（税別）を入力"
+        placeholder="例: 1000000"
+        append-text="円"
         class="border-b lg:border-r lg:border-l"
       />
 
