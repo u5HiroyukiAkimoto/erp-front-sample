@@ -29,9 +29,9 @@ const formData = defineModel<TransactionCreditFormData>({
     orderId: 0,
     supplierId: '',
     constructionName: '',
-    amountExTax: null,
+    amountPreTax: null,
     taxRate: null,
-    amountIncTax: null,
+    amountWithTax: null,
     qualifiedBusinessNumber: '',
     invoiceNumber: '',
     invoiceDate: null,
@@ -50,10 +50,14 @@ const formData = defineModel<TransactionCreditFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel'])
+const emit = defineEmits(['submit', 'cancel', 'update-amount-with-tax'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-credit-new')
+
+const handleAmountWithTaxInput = () => {
+  emit('update-amount-with-tax')
+}
 
 // フォーム送信
 const handleSubmit = () => {
@@ -203,6 +207,7 @@ const taxRateOptions = computed(() => {
       <UiFormRowTextField
         v-model="formData.amountPreTax"
         :required="true"
+        type="number"
         label="請求金額（税別）"
         tooltip="請求金額（税別）を入力"
         placeholder="例: 1000000"
@@ -224,9 +229,11 @@ const taxRateOptions = computed(() => {
         :required="true"
         label="請求金額（税込）"
         tooltip="請求金額（税込）を入力"
+        type="number"
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r"
+        @blur="handleAmountWithTaxInput"
       />
 
       <UiFormRowTextField

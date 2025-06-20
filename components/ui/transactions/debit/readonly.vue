@@ -15,8 +15,8 @@ const formData = defineModel<TransactionDebitFormData>({
     categoryId: 1,
     constructionName: '',
     supplierName: '',
-    amountExTax: '',
-    amountIncTax: '',
+    amountPreTax: '',
+    amountWithTax: '',
     taxRate: '10%',
     paymentMethod: [],
     expectedDebitDate: '',
@@ -107,6 +107,10 @@ const formatDebitDate = computed(() => {
     ? dayjs(formData.value.debitDate).format('YYYY/MM/DD')
     : '-'
 })
+
+const formatAmount = (amount: number | null) => {
+  return amount ? amount.toLocaleString() : '-'
+}
 </script>
 
 <template>
@@ -142,7 +146,7 @@ const formatDebitDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountExTax"
+      :model-value="formatAmount(formData.amountPreTax)"
       label="支払金額（税別）"
       append-text="円"
       class="border-b lg:border-r"
@@ -155,7 +159,7 @@ const formatDebitDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountIncTax"
+      :model-value="formatAmount(formData.amountWithTax)"
       label="支払金額（税込）"
       append-text="円"
       class="border-b lg:border-r"

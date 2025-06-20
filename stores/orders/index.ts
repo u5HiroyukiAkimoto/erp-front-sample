@@ -14,7 +14,7 @@ export const useOrderStore = defineStore('order', () => {
       department_id: departmentId,
     }
 
-    const response = await $fetch<OrderApiResponse[]>('/orders', {
+    const response = await $fetch<OrderApiResponse[]>('/v1/orders', {
       method: 'GET',
       baseURL: BASE_URL,
       params,

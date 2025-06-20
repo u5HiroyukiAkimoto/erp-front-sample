@@ -29,8 +29,8 @@ const formData = defineModel<TransactionDebitFormData>({
     categoryId: 1,
     constructionName: '',
     supplierName: '',
-    amountExTax: '',
-    amountIncTax: '',
+    amountPreTax: '',
+    amountWithTax: '',
     taxRate: null,
     qualifiedBusinessNumber: '',
     paymentMethod: [],
@@ -43,10 +43,21 @@ const formData = defineModel<TransactionDebitFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
+const emit = defineEmits([
+  'submit',
+  'cancel',
+  'delete',
+  'toEditPage',
+  'update-amount-with-tax',
+])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-debit-new')
+
+// ユーザーが税込金額を入力したときのハンドラー
+const handleAmountWithTaxInput = () => {
+  emit('update-amount-with-tax')
+}
 
 // フォーム送信
 const handleSubmit = () => {
@@ -190,8 +201,9 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.amountExTax"
+        v-model="formData.amountPreTax"
         :required="true"
+        type="number"
         label="支払金額（税別）"
         tooltip="支払金額（税別）を入力"
         placeholder="例: 1000000"
@@ -209,13 +221,15 @@ const taxRateOptions = computed(() => {
       />
 
       <UiFormRowTextField
-        v-model="formData.amountIncTax"
+        v-model="formData.amountWithTax"
         :required="true"
+        type="number"
         label="支払金額（税込）"
         tooltip="支払金額（税込）を入力"
         placeholder="例: 1000000"
         append-text="円"
         class="border-b lg:border-r lg:border-l"
+        @blur="handleAmountWithTaxInput"
       />
 
       <UiFormRowTextField

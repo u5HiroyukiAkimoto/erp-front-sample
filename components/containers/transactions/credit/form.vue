@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
-import { useDateUtils } from '~/composables/use-date-utils'
+import { useTaxCalculation } from '~/composables/transactions/use-tax-calculation'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -30,6 +30,7 @@ const {
   updateTaxRate,
   updateExpectedCreditDate,
   updateBillFields,
+  updateAmountPreTax,
   resetForm,
 } = creditStore
 
@@ -48,6 +49,7 @@ const ordersList = computed<Order[]>(() => {
 })
 
 const { calculatePaymentDate } = useDateUtils()
+const { calculateTaxFromTotal } = useTaxCalculation()
 
 // supplierIdのwatch処理を追加（顧客選択時に支払予定日を自動計算）
 watch(
@@ -171,6 +173,28 @@ const onCancel = () => {
   router.go(-1)
   resetForm()
 }
+
+// ユーザーが税込金額を入力したときの処理
+const handleUserInputAmountWithTax = () => {
+  const amountWithTax = formData.value.amountWithTax
+  const taxRate = formData.value.taxRate
+  const qualifiedBusinessNumber = formData.value.qualifiedBusinessNumber
+
+  // 税込金額が0または未入力の場合はスキップ
+  if (!amountWithTax || amountWithTax === 0) return
+  // 税率が設定されていない場合はスキップ
+  if (!taxRate) return
+
+  // 税込金額から税抜金額を計算
+  const result = calculateTaxFromTotal(
+    amountWithTax,
+    taxRate,
+    !!qualifiedBusinessNumber
+  )
+
+  // 計算結果をフォームデータに反映（小数点第4位まで表示）
+  updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
+}
 </script>
 
 <template>
@@ -180,6 +204,7 @@ const onCancel = () => {
     :orders="ordersList"
     @submit="onSubmit"
     @cancel="onCancel"
+    @update-amount-with-tax="handleUserInputAmountWithTax"
   />
 
   <UiTransactionsCreditReadonly
