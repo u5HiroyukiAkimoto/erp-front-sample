@@ -16,14 +16,13 @@ type Props = {
   items: Item[]
   perPage: number
   loading: boolean
-  isSearch?: boolean
 }
 
 type Emit = {
   click: [item: Item]
 }
 
-const { items, perPage, isSearch } = defineProps<Props>()
+const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 // テーブルのカラム定義
 const headers = computed(() => {
@@ -74,16 +73,6 @@ const headers = computed(() => {
       cellProps: { class: 'justify-center' },
     },
   ]
-  if (isSearch) {
-    base.unshift({
-      title: '選択',
-      value: 'select',
-      headerProps: {
-        class: '!bg-primary-light text-nowrap flex justify-center',
-      },
-      cellProps: { class: 'flex justify-center' },
-    })
-  }
   return base
 })
 
@@ -109,50 +98,23 @@ const pageText = (page: number, itemsPerPage: number) => {
       class="max-h-[600px]"
       hover
       fixed-header
-      item-selectable
       hide-default-footer
       @click:row="onClickSelect"
     >
-      <template #top="{ page, itemsPerPage }">
-        <div :class="{ 'flex justify-between items-center': isSearch }">
-          <p v-if="isSearch" class="text-gray text-sm">
-            詳細を確認・編集したい行にチェックをつけて「確認・編集」ボタンを押してください。
-          </p>
-          <v-data-table-footer
-            :items-per-page-options="PER_PAGE_OPTIONS"
-            items-per-page-text="表示件数"
-            :page-text="pageText(page, itemsPerPage)"
-            :items-per-page="perPage"
-            :items-length="items.length"
-          />
-        </div>
+      <template #loading>
+        <v-skeleton-loader type="table-row@10" />
       </template>
-      <template v-if="isSearch" #[`item.select`]="{ item }">
-        <v-checkbox-btn
-          v-model="item.select"
-          :value="item.orderId"
-          class="!flex-none"
-          color="primaryDark"
-          hide-details
+      <template #top="{ page, itemsPerPage }">
+        <v-data-table-footer
+          :items-per-page-options="PER_PAGE_OPTIONS"
+          items-per-page-text="表示件数"
+          :page-text="pageText(page, itemsPerPage)"
+          :items-per-page="perPage"
+          :items-length="items.length"
         />
       </template>
       <template #[`item.credits`]="{ item }"> {{ item.credits }}件 </template>
       <template #[`item.debits`]="{ item }"> {{ item.debits }}件 </template>
     </v-data-table>
-    <div class="flex justify-center flex-wrap mt-10">
-      <v-btn
-        v-if="isSearch"
-        color="primaryDark"
-        size="large"
-        text="確認・編集"
-        type="submit"
-      />
-      <template v-else>
-        <p class="w-full mb-4 text-center">
-          このデータを登録しない場合は、再度CSVファイルをアップロードしてください
-        </p>
-        <v-btn color="primaryDark" size="large" text="登録" type="submit" />
-      </template>
-    </div>
   </div>
 </template>
