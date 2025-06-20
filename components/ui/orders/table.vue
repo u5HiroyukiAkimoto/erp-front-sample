@@ -1,27 +1,16 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
-
-export type Item = {
-  select: boolean
-  orderId: string
-  siteId: string
-  projectName: string
-  SupplierName: string
-  constructionName: string
-  credits: string
-  debits: string
-}
+import type { SearchOrder } from '@/components/containers/orders/types/search'
 
 type Props = {
-  items: Item[]
+  items: SearchOrder[]
   perPage: number
   loading: boolean
 }
 
 type Emit = {
-  click: [item: Item]
+  click: [id: number | string]
 }
-
 const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 // テーブルのカラム定義
@@ -76,8 +65,9 @@ const headers = computed(() => {
   return base
 })
 
-const onClickSelect = (item: Item) => {
-  emit('click', item)
+const onClickSelect = (e: Event, row: { item: SearchOrder }) => {
+  const id: number | string = row.item.id
+  emit('click', id)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {

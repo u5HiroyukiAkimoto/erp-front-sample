@@ -1,49 +1,45 @@
 <script setup lang="ts">
-import type { Item as UiOrdersTableItem } from '@/components/ui/orders/table.vue'
+import type { OrderData } from '@/components/containers/orders/types'
+import type { SearchOrder } from '@/components/containers/orders/types/search'
 
-// サンプルデータ
-const items = ref<UiOrdersTableItem[]>([
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-  {
-    select: false,
-    orderId: '999999999',
-    siteId: '999999999999999...',
-    projectName: '************',
-    SupplierName: 'クライアントXXX',
-    constructionName: '工事A',
-    credits: '20',
-    debits: '1',
-  },
-])
+type Props = {
+  fetching?: boolean
+}
+const props = withDefaults(defineProps<Props>(), {
+  fetching: false,
+})
+const { fetching } = toRefs(props)
 
-const perPage = 5
-const loading = ref(false)
-const isSearch = ref(true)
+const orderStore = useOrderStore()
+const { orders } = storeToRefs(orderStore)
 
-const onClickRow = (item: UiOrdersTableItem) => {
-  console.log(item)
+const convertToUiOrdersTableItem = computed<SearchOrder[]>(() =>
+  orders.value.map((item: OrderData) => {
+    return {
+      id: item.id,
+      siteId: '', // FIXME: APIで用意してもらう
+      projectName: item.projectName,
+      SupplierName: 'クライアントXXX', // FIXME: APIで用意してもらう
+      constructionName: item.name,
+      credits: '', // FIXME: APIで用意してもらう
+      debits: '', // FIXME: APIで用意してもらう
+    }
+  })
+)
+
+const BASE_PER_PAGE = 25
+
+const router = useRouter()
+const onClickRow = (id: number | string) => {
+  router.push(`/orders/${id}`)
 }
 </script>
 
 <template>
-  <UiOrdersTable :items :per-page :is-search :loading @click="onClickRow" />
+  <UiOrdersTable
+    :items="convertToUiOrdersTableItem"
+    :per-page="BASE_PER_PAGE"
+    :loading="fetching"
+    @click="onClickRow"
+  />
 </template>
