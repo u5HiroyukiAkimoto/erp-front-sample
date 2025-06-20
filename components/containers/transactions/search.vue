@@ -80,7 +80,7 @@ const { suppliers } = storeToRefs(supplierStore)
 const suppliersList = computed(() => {
   return suppliers.value.map((supplier) => ({
     value: supplier.id,
-    title: supplier.code,
+    title: supplier.name,
   }))
 })
 
