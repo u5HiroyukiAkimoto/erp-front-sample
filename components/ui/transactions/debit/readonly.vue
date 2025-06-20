@@ -12,6 +12,7 @@ const formData = defineModel<TransactionDebitFormData>({
   default: {
     orderNumber: '',
     orderId: '',
+    orderCode: '',
     categoryId: 1,
     constructionName: '',
     supplierName: '',
@@ -122,7 +123,7 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.orderId"
+      v-model="formData.orderCode"
       label="オーダーID"
       class="border-b lg:border-r lg:border-t"
     />

@@ -14,6 +14,7 @@ import type {
 const initialFormData: TransactionDebitFormData = {
   orderNumber: '',
   orderId: '',
+  orderCode: '',
   categoryId: 1,
   constructionName: '',
   supplierId: '',
@@ -157,6 +158,7 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = {
       orderNumber: apiData.order_number,
       orderId: apiData.order_id,
+      orderCode: apiData.order_code,
       categoryId: apiData.category_id,
       constructionName: apiData.order_name,
       supplierId: apiData.supplier_id,

@@ -11,6 +11,7 @@ export type TransactionCreditFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   orderId: number | string // 注文ID
+  orderCode: string // MTIの物件ID
   branchCode: string // 枝番
   // 顧客情報
   supplierId: number | string // 顧客ID
@@ -46,6 +47,7 @@ export type TransactionDebitFormData = {
   // 注文情報
   orderNumber: string // 注文番号
   orderId: number | string // 注文ID
+  orderCode: string // MTIの物件ID
   categoryId: number // 科目ID
   constructionName: string // 工事名
   // 支払い先情報

@@ -151,7 +151,7 @@ const formatAmount = (amount: number | null) => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.orderId"
+      v-model="formData.orderCode"
       label="オーダーID/物件ID"
       tooltip="オーダー名を選択または入力"
       class="border-b lg:border-r lg:border-t"
