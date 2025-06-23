@@ -36,7 +36,7 @@ const onClickDelete = () => {
   showError('削除機能はまだ実装されていません')
 }
 
-const isIndexPage = computed(() => route.name === 'order-id')
+const isIndexPage = computed(() => route.name === 'orders-id')
 </script>
 
 <template>
