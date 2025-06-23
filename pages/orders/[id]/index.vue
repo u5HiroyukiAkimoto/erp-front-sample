@@ -45,15 +45,7 @@ const isSubmitting = computed(
 </script>
 
 <template>
-  <v-overlay
-    v-model="isSubmitting"
-    class="align-center justify-center"
-    persistent
-    scrim="blue-grey-darken-1"
-  >
-    <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay>
-
+  <UiLoading :is-fetching="isSubmitting" />
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
