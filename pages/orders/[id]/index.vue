@@ -13,15 +13,34 @@ definePageMeta({
   ],
 })
 
+const route = useRoute()
+const orderId = Number(route.params.id)
+
 onMounted(async () => {
-  //   resetForm()
-  //   await fetchData()
+  resetOrder()
+  await fetchOrderById()
 })
 
-const route = useRoute()
+const { handleApiError } = useApiErrorHandling()
+
+const orderStore = useOrderEditStore()
+const { getOrderById, resetOrder } = orderStore
+const fetching = ref(false)
+
+const fetchOrderById = async () => {
+  fetching.value = true
+  try {
+    await getOrderById(orderId)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
 const onClickToEditPage = () => {
-  navigateTo(`/orders/${route.params.id}/edit`)
-  // resetForm()
+  navigateTo(`/orders/${orderId}/edit`)
+  resetOrder()
 }
 
 const isSubmitting = ref(false)
