@@ -1,59 +1,12 @@
 <script setup lang="ts">
+import {
+  DEPARTMENT_OPTIONS,
+  CONSTRUCTION_STATUS_OPTIONS,
+  SB_RELATED_WORK_OPTIONS,
+} from '@/constants/orders'
+
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
 import type { OrderOption } from '@/components/containers/transactions/types'
-
-const departmentOptions = [
-  {
-    label: '全て',
-    value: '',
-  },
-  {
-    label: '営業部',
-    value: '営業部',
-  },
-  {
-    label: '技術部',
-    value: '技術部',
-  },
-  {
-    label: '管理部',
-    value: '管理部',
-  },
-  {
-    label: '総務部',
-    value: '総務部',
-  },
-]
-
-const constructionStatusOptions = [
-  {
-    label: '工事前',
-    value: '工事前',
-  },
-  {
-    label: '工事中',
-    value: '工事中',
-  },
-  {
-    label: '完成',
-    value: '完成',
-  },
-]
-
-const isSbRelatedTypeOptions = [
-  {
-    label: '全て',
-    value: null,
-  },
-  {
-    label: 'SB関連工事',
-    value: true,
-  },
-  {
-    label: 'SB非関連工事',
-    value: false,
-  },
-]
 
 type Props = {
   orders: OrderOption[]
@@ -121,12 +74,13 @@ const handleSubmit = () => {
         class="lg:border-r lg:border-l border-t"
       />
 
+      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowSelect
         v-model="formData.department"
         :required="true"
         label="部門名/部門略称"
         tooltip="部門名または部門略称を選択してください"
-        :items="departmentOptions"
+        :items="DEPARTMENT_OPTIONS"
         class="lg:border-r border-t"
       />
 
@@ -153,7 +107,7 @@ const handleSubmit = () => {
         :required="true"
         label="工事の状態"
         tooltip="工事の状態を選択"
-        :options="constructionStatusOptions"
+        :options="CONSTRUCTION_STATUS_OPTIONS"
         class="lg:border-r border-t"
       />
 
@@ -171,7 +125,7 @@ const handleSubmit = () => {
         :required="true"
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"
-        :items="isSbRelatedTypeOptions"
+        :items="SB_RELATED_WORK_OPTIONS"
         class="lg:border-r border-t border-b"
       />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
