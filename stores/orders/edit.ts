@@ -1,5 +1,8 @@
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
-import type { GetOrderResponseById } from '~/stores/orders/types/api'
+import type {
+  GetOrderResponseById,
+  UpdateOrderRequestBody,
+} from '~/stores/orders/types/api'
 
 export const useOrderEditStore = defineStore('orderEdit', () => {
   const runtimeConfig = useRuntimeConfig()
@@ -40,13 +43,32 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     }
   }
 
+  const convertOrderSaveParams = (): UpdateOrderRequestBody => {
+    return {
+      code: order.value?.code || '',
+      name: order.value?.name || '',
+      site_id: order.value?.site.id || 0,
+      project_id: order.value?.project.id || 0,
+      is_sb_related: order.value?.isSbRelated || false,
+    }
+  }
+
   const postOrder = async () => {
-    const response = await $fetch<{}>('/v1/orders', {
+    const body = convertOrderSaveParams()
+    await $fetch<{}>('/v1/orders', {
       method: 'POST',
       baseURL: BASE_URL,
-      body: order.value,
+      body,
     })
-    return response
+  }
+
+  const putOrder = async (orderId: number) => {
+    const body = convertOrderSaveParams()
+    await $fetch<{}>(`/v1/orders/${orderId}`, {
+      method: 'PUT',
+      baseURL: BASE_URL,
+      body,
+    })
   }
 
   return {
@@ -54,5 +76,6 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     resetOrder,
     getOrderById,
     postOrder,
+    putOrder,
   }
 })

@@ -29,3 +29,11 @@ export type GetOrderResponseById = {
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }
+
+export type UpdateOrderRequestBody = {
+  code: string // オーダーコード(オーダー番号)
+  name: string // オーダー名(工事名)
+  site_id: number // サイトID
+  project_id: number // プロジェクトID
+  is_sb_related: boolean // SB関連フラグ
+}

@@ -3,6 +3,7 @@ import type { OrderOption } from '@/components/containers/transactions/types'
 
 const orderEditStore = useOrderEditStore()
 const { order } = storeToRefs(orderEditStore)
+const { postOrder, putOrder } = orderEditStore
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
@@ -36,11 +37,32 @@ onMounted(async () => {
   fetching.value = false
 })
 
-const onSubmit = async () => {}
-
 const route = useRoute()
+const id = Number(route.params.id)
+
+const isNewPage = computed(() => route.name === 'orders-new')
+const onSubmit = async () => {
+  fetching.value = true
+  try {
+    if (isNewPage.value) {
+      await postOrder()
+      return
+    }
+
+    await putOrder(id)
+  } catch (err) {
+    handleApiError(err, 'オーダーの保存に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
 const onClickCancel = () => {
-  navigateTo(`/orders/${route.params.id}`)
+  if (isNewPage.value) {
+    navigateTo({ name: 'orders' })
+    return
+  }
+  navigateTo({ name: 'orders-id', params: { id } })
 }
 </script>
 
