@@ -56,45 +56,38 @@ const sbRelatedLabel = computed(() =>
     />
 
     <UiFormRowDisplay
-      :model-value="items.department"
-      label="部門名/部門略称"
-      tooltip="部門名を入力"
-      class="lg:border-l lg:border-r border-t"
-    />
-
-    <UiFormRowDisplay
       :model-value="items.project.name"
       label="プロジェクト名"
       tooltip="プロジェクトIDを入力すると表示されます"
-      class="lg:border-r border-t"
+      class="lg:border-l lg:border-r border-t"
     />
 
     <UiFormRowDisplay
       :model-value="items.name"
       label="工事名"
       tooltip="工事名を入力"
-      class="lg:border-l lg:border-r border-t"
+      class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
       :model-value="items.constructionStatus"
       label="工事の状態"
       tooltip="工事の状態を選択"
-      class="lg:border-r border-t"
+      class="lg:border-l lg:border-r border-t"
     />
 
     <UiFormRowDisplay
       :model-value="sbRelatedLabel"
       label="SB関連"
       tooltip="SB関連の有無を選択"
-      class="lg:border-l lg:border-r border-t lg:border-b"
+      class="lg:border-r border-t lg:border-b"
     />
 
     <UiFormRowDisplay
       :model-value="items.managerName"
       label="担当者"
       tooltip="担当者（社員）を入力"
-      class="lg:border-r border-t border-b"
+      class="lg:border-r border-t border-b lg:border-l"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
