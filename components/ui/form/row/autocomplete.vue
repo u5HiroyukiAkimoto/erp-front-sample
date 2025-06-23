@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { required, maxlength } = toRefs(props)
 
-const modelValue = defineModel<string | number>()
+const modelValue = defineModel<string | number | null>()
 
 const rules = [
   (value: string | number | undefined) => {

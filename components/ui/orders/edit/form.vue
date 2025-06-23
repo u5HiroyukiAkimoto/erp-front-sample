@@ -5,14 +5,6 @@ import {
 } from '@/constants/orders'
 
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
-import type { OrderOption } from '@/components/containers/transactions/types'
-
-type Props = {
-  orders: OrderOption[]
-}
-const props = withDefaults(defineProps<Props>(), {
-  orders: () => [],
-})
 
 const formData = defineModel<OrdersEditData>({
   default: {
@@ -50,13 +42,12 @@ const handleSubmit = () => {
 <template>
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
-      <UiFormRowAutocomplete
-        v-model="formData.id"
+      <UiFormRowTextField
+        v-model="formData.code"
         :required="true"
         label="オーダーID"
-        tooltip="オーダーIDを選択または入力"
+        tooltip="オーダーIDを入力"
         placeholder="例: order123"
-        :items="props.orders"
         class="lg:border-l lg:border-r border-t"
       />
 
