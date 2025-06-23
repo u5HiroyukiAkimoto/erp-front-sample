@@ -1,25 +1,57 @@
 <script setup lang="ts">
-import type { CommonItem as UiOrdersEditTableCommonItem } from '~/components/ui/orders/edit/form.vue'
+// 後に削除される型宣言
+export type Item = {
+  projectId: string
+  department: string
+  orderId: string
+  siteId: string
+  projectName: string
+  constructionName: string
+  constructionStatus: string
+  isSbRelated: boolean | null
+}
+const formData = defineModel<Item>({
+  default: {
+    projectId: '',
+    department: '',
+    orderId: '',
+    projectName: '',
+    siteId: '',
+    constructionName: '',
+    constructionStatus: '',
+    isSbRelated: null,
+  },
+})
 
-type Props = {
-  isEditable?: boolean
+const onSubmit = async () => {}
+
+const onClickCancel = () => {
+  navigateTo('/orders')
+}
+const route = useRoute()
+const onClickToEditPage = () => {
+  navigateTo(`/orders/${route.params.id}/edit`)
+}
+const onClickDelete = () => {
+  showError('削除機能はまだ実装されていません')
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
-const { isEditable } = props
-
-// サンプルデータ
-const commonItems: UiOrdersEditTableCommonItem = reactive({
-  orderId: '123',
-  siteId: '12345',
-  constructionName: '工事名工事名',
-})
+const isIndexPage = computed(() => route.name === 'order-id')
 </script>
 
 <template>
-  <form>
-    <UiOrdersEditForm v-model:common-items="commonItems" :is-editable />
-  </form>
+  <template v-if="isIndexPage">
+    <UiOrdersEditDisplay />
+  </template>
+
+  <template v-else>
+    <UiOrdersEditForm
+      v-model="formData"
+      :is-editable="true"
+      @submit="onSubmit"
+      @cancel="onClickCancel"
+      @to-edit-page="onClickToEditPage"
+      @delete="onClickDelete"
+    />
+  </template>
 </template>

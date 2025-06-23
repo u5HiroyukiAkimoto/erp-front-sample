@@ -45,10 +45,10 @@ const onCancel = () => {
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm :is-editable="true" @submit="onSubmit" />
+        <ContainersOrdersEditForm />
       </div>
 
-      <ContainersOrdersEditTable />
+      <ContainersOrdersTable />
 
       <div class="flex-col lg:grid lg:grid-cols-2">
         <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

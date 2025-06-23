@@ -38,11 +38,6 @@ const fetchOrderById = async () => {
   }
 }
 
-const onClickToEditPage = () => {
-  navigateTo(`/orders/${orderId}/edit`)
-  resetOrder()
-}
-
 const isSubmitting = ref(false)
 </script>
 
@@ -65,19 +60,13 @@ const isSubmitting = ref(false)
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm :is-editable="false" />
+        <ContainersOrdersEditForm />
       </div>
 
       <div class="mb-4">
         <ContainersOrdersEditTable />
       </div>
       <ContainersOrdersEditResult search-result-type="all" />
-
-      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-        <v-btn color="primaryDark" @click="onClickToEditPage">
-          <span class="font-bold px-4">編集</span>
-        </v-btn>
-      </div>
     </v-card-item>
   </v-card>
 
