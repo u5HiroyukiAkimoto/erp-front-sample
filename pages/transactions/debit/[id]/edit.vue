@@ -96,14 +96,7 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
-  <v-overlay
-    v-model="apiFetching"
-    class="align-center justify-center"
-    persistent
-    scrim="blue-grey-darken-1"
-  >
-    <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay>
+  <UiLoading :is-fetching="apiFetching" />
 
   <v-card class="mb-4">
     <v-card-item>
