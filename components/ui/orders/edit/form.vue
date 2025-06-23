@@ -52,15 +52,6 @@ const isSbRelatedTypeOptions = [
   },
 ]
 
-type Props = {
-  isEditable?: boolean
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
-const { isEditable } = props
-
 // 後に削除される型宣言
 export type Item = {
   orderId: string
@@ -113,8 +104,7 @@ const handleSubmit = () => {
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowAutocomplete
         v-model="formData.orderId"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="オーダーID"
         tooltip="オーダー名を選択または入力"
         placeholder="例: order123"
@@ -126,8 +116,7 @@ const handleSubmit = () => {
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowTextField
         v-model="formData.siteId"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: 123456"
@@ -136,8 +125,7 @@ const handleSubmit = () => {
 
       <UiFormRowSelect
         v-model="formData.department"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="部門名/部門略称"
         tooltip="部門名または部門略称を選択してください"
         :items="departmentOptions"
@@ -146,8 +134,7 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.projectId"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="プロジェクトID"
         tooltip="プロジェクトIDを入力"
         placeholder="例: 123456"
@@ -156,8 +143,7 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.projectName"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="プロジェクト名"
         tooltip="プロジェクトIDを入力すると表示されます"
         placeholder="例: プロジェクト XXX"
@@ -166,7 +152,6 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.constructionName"
-        :is-editable
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: 〇〇工事"
@@ -175,7 +160,7 @@ const handleSubmit = () => {
 
       <UiFormRowRadio
         v-model="formData.constructionStatus"
-        :required="isEditable"
+        :required="true"
         label="工事の状態"
         tooltip="工事の状態を選択"
         :options="constructionStatusOptions"
@@ -184,8 +169,7 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.managerName"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="担当者"
         tooltip="担当者（社員）を入力"
         placeholder="例: 田中太郎"
@@ -194,8 +178,7 @@ const handleSubmit = () => {
 
       <UiFormRowSelect
         v-model="formData.isSbRelated"
-        :required="isEditable"
-        :is-editable
+        :required="true"
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"
         :items="isSbRelatedTypeOptions"
@@ -203,9 +186,9 @@ const handleSubmit = () => {
       />
       <div
         class="lg:col-span-2 flex gap-10 my-10"
-        :class="isEditable ? 'justify-center' : 'justify-between'"
+        :class="true ? 'justify-center' : 'justify-between'"
       >
-        <template v-if="isEditable">
+        <template v-if="true">
           <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
           <v-btn color="primaryDark" type="submit">{{
             isNewPage ? '登録' : '更新'
