@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  DEPARTMENT_OPTIONS,
   CONSTRUCTION_STATUS_OPTIONS,
   SB_RELATED_WORK_OPTIONS,
 } from '@/constants/orders'
@@ -19,7 +18,6 @@ const formData = defineModel<OrdersEditData>({
   default: {
     id: 0,
     code: '',
-    department: '', // 部門名
     name: '',
     site: {
       id: 0,
@@ -73,23 +71,13 @@ const handleSubmit = () => {
       />
 
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
-      <UiFormRowSelect
-        v-model="formData.department"
-        :required="true"
-        label="部門名/部門略称"
-        tooltip="部門名または部門略称を選択してください"
-        :items="DEPARTMENT_OPTIONS"
-        class="lg:border-r border-t lg:border-l"
-      />
-
-      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowTextField
         v-model="formData.project.name"
         :required="true"
         label="プロジェクト名"
         tooltip="プロジェクトIDを入力すると表示されます"
         placeholder="例: プロジェクト XXX"
-        class="lg:border-r border-t"
+        class="lg:border-r border-t lg:border-l"
       />
 
       <UiFormRowTextField
@@ -97,7 +85,7 @@ const handleSubmit = () => {
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: 〇〇工事"
-        class="lg:border-r lg:border-l border-t"
+        class="lg:border-r border-t"
       />
 
       <UiFormRowRadio
@@ -106,7 +94,7 @@ const handleSubmit = () => {
         label="工事の状態"
         tooltip="工事の状態を選択"
         :options="CONSTRUCTION_STATUS_OPTIONS"
-        class="lg:border-r border-t"
+        class="lg:border-r border-t lg:border-l"
       />
 
       <UiFormRowTextField
@@ -115,7 +103,7 @@ const handleSubmit = () => {
         label="担当者"
         tooltip="担当者（社員）を入力"
         placeholder="例: 田中太郎"
-        class="lg:border-r lg:border-l border-t lg:border-b"
+        class="lg:border-r border-t lg:border-b"
       />
 
       <UiFormRowSelect
@@ -124,8 +112,9 @@ const handleSubmit = () => {
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"
         :items="SB_RELATED_WORK_OPTIONS"
-        class="lg:border-r border-t border-b"
+        class="lg:border-r border-t border-b lg:border-l"
       />
+
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
         <v-btn color="primaryDark" type="submit">

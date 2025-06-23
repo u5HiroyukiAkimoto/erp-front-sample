@@ -40,9 +40,19 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     }
   }
 
+  const postOrder = async () => {
+    const response = await $fetch<{}>('/v1/orders', {
+      method: 'POST',
+      baseURL: BASE_URL,
+      body: order.value,
+    })
+    return response
+  }
+
   return {
     order,
     resetOrder,
     getOrderById,
+    postOrder,
   }
 })

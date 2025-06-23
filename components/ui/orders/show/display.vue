@@ -58,7 +58,7 @@ const sbRelatedLabel = computed(() =>
     <UiFormRowDisplay
       :model-value="items.department"
       label="部門名/部門略称"
-      tooltip="部門名または部門略称を選択してください"
+      tooltip="部門名を入力"
       class="lg:border-l lg:border-r border-t"
     />
 
