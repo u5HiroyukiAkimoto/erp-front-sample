@@ -21,6 +21,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     order.value = {
       id: response.id,
       code: response.code,
+      department: '', // FIXME: APIの修正待ち
       name: response.name,
       site: {
         id: response.site.id,
@@ -32,6 +33,8 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
         name: response.project.name,
       },
       isSbRelated: response.is_sb_related,
+      constructionStatus: '', // FIXME: APIの修正待ち
+      managerName: '', // FIXME: APIの修正待ち
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }

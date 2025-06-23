@@ -37,11 +37,19 @@ const onClickDelete = () => {
 }
 
 const isIndexPage = computed(() => route.name === 'orders-id')
+
+const orderEditStore = useOrderEditStore()
+const { order } = storeToRefs(orderEditStore)
+
+
+
+
+
 </script>
 
 <template>
   <template v-if="isIndexPage">
-    <UiOrdersEditDisplay />
+    <UiOrdersEditDisplay :items="order" @to-edit-page="onClickToEditPage" />
   </template>
 
   <template v-else>

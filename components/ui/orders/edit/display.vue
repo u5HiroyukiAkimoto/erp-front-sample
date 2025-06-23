@@ -1,30 +1,30 @@
 <script setup lang="ts">
+import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
 // 後に削除される型宣言
-export type Item = {
-  code: string
-  department: string
-  siteId: string
-  projectName: string
-  constructionName: string
-  constructionStatus: string
-  managerName: string
-  isSbRelated: boolean
-}
-
 type Props = {
-  items: Item
+  items: OrdersEditData
 }
 
 const props = withDefaults(defineProps<Props>(), {
   items: () => ({
+    id: 0,
     code: '',
-    department: '',
-    siteId: '',
-    projectName: '',
-    constructionName: '',
+    department: '', // 部門名
+    name: '',
+    site: {
+      id: 0,
+      code: '',
+    },
+    project: {
+      id: 0,
+      code: '',
+      name: '',
+    },
     constructionStatus: '',
     managerName: '',
     isSbRelated: false,
+    createdAt: '',
+    updatedAt: '',
   }),
 })
 const { items } = toRefs(props)
@@ -49,7 +49,7 @@ const sbRelatedLabel = computed(() =>
     />
 
     <UiFormRowDisplay
-      :model-value="items.siteId"
+      :model-value="items.site.code"
       label="サイトID"
       tooltip="サイトIDを入力"
       class="lg:border-r border-t"
@@ -63,14 +63,14 @@ const sbRelatedLabel = computed(() =>
     />
 
     <UiFormRowDisplay
-      :model-value="items.projectName"
+      :model-value="items.project.name"
       label="プロジェクト名"
       tooltip="プロジェクトIDを入力すると表示されます"
       class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
-      :model-value="items.constructionName"
+      :model-value="items.name"
       label="工事名"
       tooltip="工事名を入力"
       class="lg:border-l lg:border-r border-t"
