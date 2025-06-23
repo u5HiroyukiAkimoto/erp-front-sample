@@ -10,7 +10,26 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
   const order = ref<OrdersEditData>()
 
   const resetOrder = () => {
-    order.value = undefined
+    order.value = {
+      id: null,
+      code: '',
+      department: '',
+      name: '',
+      site: {
+        id: 0,
+        code: '',
+      },
+      project: {
+        id: 0,
+        code: '',
+        name: '',
+      },
+      isSbRelated: false,
+      constructionStatus: '',
+      managerName: '',
+      createdAt: '',
+      updatedAt: '',
+    }
   }
 
   const getOrderById = async (orderId: number) => {

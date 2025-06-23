@@ -3,7 +3,7 @@ import type { OrderOption } from '@/components/containers/transactions/types'
 
 const orderEditStore = useOrderEditStore()
 const { order } = storeToRefs(orderEditStore)
-const { postOrder, putOrder } = orderEditStore
+const { resetOrder, postOrder, putOrder } = orderEditStore
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
@@ -32,6 +32,7 @@ const fetching = defineModel<boolean>({
 })
 
 onMounted(async () => {
+  resetOrder()
   fetching.value = true
   await fetchOrderList()
   fetching.value = false
@@ -46,10 +47,12 @@ const onSubmit = async () => {
   try {
     if (isNewPage.value) {
       await postOrder()
+      navigateTo({ name: 'orders' })
       return
     }
 
     await putOrder(id)
+    navigateTo({ name: 'orders-id', params: { id } })
   } catch (err) {
     handleApiError(err, 'オーダーの保存に失敗しました。')
   } finally {

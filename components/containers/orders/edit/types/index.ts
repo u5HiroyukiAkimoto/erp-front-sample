@@ -10,7 +10,7 @@ type Project = {
 }
 
 export type OrderData = {
-  id: number // オーダーID
+  id: number | null // オーダーID
   code: string // オーダーコード(オーダー番号)
   department: string // 部門名
   name: string // オーダー名(工事名)
