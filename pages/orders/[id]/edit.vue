@@ -57,8 +57,6 @@ const isSubmitting = computed(
       <div class="mb-4">
         <ContainersOrdersEditForm v-model="fetching" />
       </div>
-
-      <ContainersOrdersTable />
     </v-card-item>
   </v-card>
 

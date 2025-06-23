@@ -53,7 +53,7 @@ const handleSubmit = () => {
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowAutocomplete
-        v-model="formData.code"
+        v-model="formData.id"
         :required="true"
         label="オーダーID"
         tooltip="オーダーIDを選択または入力"
@@ -61,9 +61,7 @@ const handleSubmit = () => {
         :items="props.orders"
         class="lg:border-l lg:border-r border-t"
       />
-    </div>
 
-    <div class="flex-col lg:grid lg:grid-cols-2">
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowTextField
         v-model="formData.site.code"
@@ -71,7 +69,7 @@ const handleSubmit = () => {
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: 123456"
-        class="lg:border-r lg:border-l border-t"
+        class="lg:border-r border-t"
       />
 
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
@@ -81,7 +79,7 @@ const handleSubmit = () => {
         label="部門名/部門略称"
         tooltip="部門名または部門略称を選択してください"
         :items="DEPARTMENT_OPTIONS"
-        class="lg:border-r border-t"
+        class="lg:border-r border-t lg:border-l"
       />
 
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
