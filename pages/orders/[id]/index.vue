@@ -38,7 +38,10 @@ const fetchOrderById = async () => {
   }
 }
 
-const isSubmitting = ref(false)
+const childComponentsFetching = ref(false)
+const isSubmitting = computed(
+  () => childComponentsFetching.value || fetching.value
+)
 </script>
 
 <template>
@@ -60,7 +63,7 @@ const isSubmitting = ref(false)
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm />
+        <ContainersOrdersEditForm v-model="childComponentsFetching" />
       </div>
 
       <div class="mb-4">

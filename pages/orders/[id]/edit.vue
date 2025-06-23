@@ -13,17 +13,35 @@ definePageMeta({
   ],
 })
 
-const isSubmitting = ref(false)
-const router = useRouter()
+const route = useRoute()
+const orderId = Number(route.params.id)
 
-const onSubmit = () => {
-  console.log('submit!!')
-  // emit('submit')
+onMounted(async () => {
+  resetOrder()
+  await fetchOrderById()
+})
+
+const { handleApiError } = useApiErrorHandling()
+
+const orderStore = useOrderEditStore()
+const { getOrderById, resetOrder } = orderStore
+const fetching = ref(false)
+
+const fetchOrderById = async () => {
+  fetching.value = true
+  try {
+    await getOrderById(orderId)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
 }
 
-const onCancel = () => {
-  router.go(-1)
-}
+const childComponentsFetching = ref(false)
+const isSubmitting = computed(
+  () => childComponentsFetching.value || fetching.value
+)
 </script>
 
 <template>
@@ -45,17 +63,10 @@ const onCancel = () => {
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm />
+        <ContainersOrdersEditForm v-model="fetching" />
       </div>
 
       <ContainersOrdersTable />
-
-      <div class="flex-col lg:grid lg:grid-cols-2">
-        <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-          <v-btn color="gray" @click="onCancel">キャンセル</v-btn>
-          <v-btn color="primaryDark" @click="onSubmit">更新</v-btn>
-        </div>
-      </div>
     </v-card-item>
   </v-card>
 

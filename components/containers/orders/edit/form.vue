@@ -26,8 +26,14 @@ const fetchOrderList = async () => {
   }
 }
 
+const fetching = defineModel<boolean>({
+  default: false,
+})
+
 onMounted(async () => {
+  fetching.value = true
   await fetchOrderList()
+  fetching.value = false
 })
 
 const onSubmit = async () => {}

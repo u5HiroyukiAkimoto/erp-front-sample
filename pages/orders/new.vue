@@ -13,20 +13,17 @@ definePageMeta({
   ],
 })
 
-// const isSubmitting = ref(false)
-const onSubmit = async () => {
-  // void
-}
+const fetching = ref(false)
 </script>
 <template>
-  <!-- <v-overlay
-    v-model="isSubmitting"
+  <v-overlay
+    v-model="fetching"
     class="align-center justify-center"
     persistent
     scrim="blue-grey-darken-1"
   >
     <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay> -->
+  </v-overlay>
 
   <!-- オーダーID情報の登録ボタン -->
   <UiOrdersCreateButtons />
@@ -45,7 +42,7 @@ const onSubmit = async () => {
         </span>
       </v-card-title>
 
-      <ContainersOrdersNewForm :is-editable="true" @submit="onSubmit" />
+      <ContainersOrdersEditForm v-model="fetching" />
     </v-card-item>
   </v-card>
 
