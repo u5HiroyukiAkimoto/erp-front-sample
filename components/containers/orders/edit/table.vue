@@ -1,16 +1,27 @@
 <script setup lang="ts">
-import { useTransactionStore } from '@/stores/transactions'
-
-type Props = {
-  loading?: boolean
-}
-const props = withDefaults(defineProps<Props>(), {
-  loading: false,
-})
-const { loading } = toRefs(props)
+const { handleApiError } = useApiErrorHandling()
 
 const transactionStore = useTransactionStore()
 const { processedTransactions } = storeToRefs(transactionStore)
+const { fetchTransactionsData } = transactionStore
+
+const route = useRoute()
+const fetchTransactions = async () => {
+  try {
+    const params = {
+      'order-id': String(route.params.id),
+    }
+    await fetchTransactionsData(params)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  }
+}
+const loading = ref(false)
+onMounted(async () => {
+  loading.value = true
+  await fetchTransactions()
+  loading.value = false
+})
 
 const perPage = 10
 </script>

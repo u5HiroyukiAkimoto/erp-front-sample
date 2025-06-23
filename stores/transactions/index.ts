@@ -255,6 +255,7 @@ export const useTransactionStore = defineStore('transaction', () => {
     credits,
     processedTransactions,
     fetchTransactions,
+    fetchTransactionsData,
     fetchTransactionsFromSearch,
     creditTotals,
     debitTotals,
