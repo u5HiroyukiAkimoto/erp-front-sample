@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const snackbarStore = useSnackbarStore()
+const { showSuccess } = snackbarStore
+
 const orderEditStore = useOrderEditStore()
 const { order } = storeToRefs(orderEditStore)
 const { resetOrder, postOrder, putOrder } = orderEditStore
@@ -23,11 +26,13 @@ const onSubmit = async () => {
     if (isNewPage.value) {
       await postOrder()
       navigateTo({ name: 'orders' })
+      showSuccess('オーダーを新規登録しました')
       return
     }
 
     await putOrder(id)
     navigateTo({ name: 'orders-id', params: { id } })
+    showSuccess('オーダーを更新しました')
   } catch (err) {
     handleApiError(err, 'オーダーの保存に失敗しました。')
   } finally {
