@@ -1,26 +1,33 @@
 <script setup lang="ts">
-// 後に削除される型宣言
-export type Item = {
-  projectId: string
-  department: string
-  orderId: string
-  siteId: string
-  projectName: string
-  constructionName: string
-  constructionStatus: string
-  isSbRelated: boolean | null
+import type { OrderOption } from '@/components/containers/transactions/types'
+
+const orderEditStore = useOrderEditStore()
+const { order } = storeToRefs(orderEditStore)
+
+const orderStore = useOrderStore()
+const { fetchOrders } = orderStore
+const { orders } = storeToRefs(orderStore)
+
+const { handleApiError } = useApiErrorHandling()
+
+const ordersList = computed<OrderOption[]>(() => {
+  return orders.value.map((order) => ({
+    value: order.id,
+    title: order.code,
+  }))
+})
+
+const fetchOrderList = async () => {
+  const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
+  try {
+    await fetchOrders(departmentId)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  }
 }
-const formData = defineModel<Item>({
-  default: {
-    projectId: '',
-    department: '',
-    orderId: '',
-    projectName: '',
-    siteId: '',
-    constructionName: '',
-    constructionStatus: '',
-    isSbRelated: null,
-  },
+
+onMounted(async () => {
+  await fetchOrderList()
 })
 
 const onSubmit = async () => {}
@@ -32,19 +39,7 @@ const route = useRoute()
 const onClickToEditPage = () => {
   navigateTo(`/orders/${route.params.id}/edit`)
 }
-const onClickDelete = () => {
-  showError('削除機能はまだ実装されていません')
-}
-
 const isIndexPage = computed(() => route.name === 'orders-id')
-
-const orderEditStore = useOrderEditStore()
-const { order } = storeToRefs(orderEditStore)
-
-
-
-
-
 </script>
 
 <template>
@@ -54,12 +49,10 @@ const { order } = storeToRefs(orderEditStore)
 
   <template v-else>
     <UiOrdersEditForm
-      v-model="formData"
-      :is-editable="true"
+      v-model="order"
+      :orders="ordersList"
       @submit="onSubmit"
       @cancel="onClickCancel"
-      @to-edit-page="onClickToEditPage"
-      @delete="onClickDelete"
     />
   </template>
 </template>

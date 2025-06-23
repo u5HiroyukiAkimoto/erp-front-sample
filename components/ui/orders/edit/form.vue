@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
+import type { OrderOption } from '@/components/containers/transactions/types'
+
 const departmentOptions = [
   {
     label: '全て',
@@ -52,46 +55,40 @@ const isSbRelatedTypeOptions = [
   },
 ]
 
-// 後に削除される型宣言
-export type Item = {
-  orderId: string
-  department: string
-  siteId: string
-  projectId: string
-  projectName: string
-  constructionName: string
-  constructionStatus: string
-  managerName: string
-  isSbRelated: boolean | null
+type Props = {
+  orders: OrderOption[]
 }
-const formData = defineModel<Item>({
+const props = withDefaults(defineProps<Props>(), {
+  orders: () => [],
+})
+
+const formData = defineModel<OrdersEditData>({
   default: {
-    orderId: '',
-    department: '',
-    siteId: '',
-    projectId: '',
-    projectName: '',
-    constructionName: '',
+    id: 0,
+    code: '',
+    department: '', // 部門名
+    name: '',
+    site: {
+      id: 0,
+      code: '',
+    },
+    project: {
+      id: 0,
+      code: '',
+      name: '',
+    },
     constructionStatus: '',
     managerName: '',
-    isSbRelated: null,
+    isSbRelated: false,
+    createdAt: '',
+    updatedAt: '',
   },
 })
 
-const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
+const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'order-new')
-
-// dummy
-const orderItems = [
-  { value: 'order123', title: 'order123' },
-  { value: 'order456', title: 'order456' },
-]
-
-const onClickToEditPage = () => {
-  emit('toEditPage')
-}
 
 // フォーム送信
 const handleSubmit = () => {
@@ -103,19 +100,20 @@ const handleSubmit = () => {
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowAutocomplete
-        v-model="formData.orderId"
+        v-model="formData.code"
         :required="true"
         label="オーダーID"
-        tooltip="オーダー名を選択または入力"
+        tooltip="オーダーIDを選択または入力"
         placeholder="例: order123"
-        :items="orderItems"
+        :items="props.orders"
         class="lg:border-l lg:border-r border-t"
       />
     </div>
 
     <div class="flex-col lg:grid lg:grid-cols-2">
+      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowTextField
-        v-model="formData.siteId"
+        v-model="formData.site.code"
         :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
@@ -132,17 +130,9 @@ const handleSubmit = () => {
         class="lg:border-r border-t"
       />
 
+      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowTextField
-        v-model="formData.projectId"
-        :required="true"
-        label="プロジェクトID"
-        tooltip="プロジェクトIDを入力"
-        placeholder="例: 123456"
-        class="lg:border-r lg:border-l border-t"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.projectName"
+        v-model="formData.project.name"
         :required="true"
         label="プロジェクト名"
         tooltip="プロジェクトIDを入力すると表示されます"
@@ -151,7 +141,7 @@ const handleSubmit = () => {
       />
 
       <UiFormRowTextField
-        v-model="formData.constructionName"
+        v-model="formData.name"
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: 〇〇工事"
@@ -184,24 +174,11 @@ const handleSubmit = () => {
         :items="isSbRelatedTypeOptions"
         class="lg:border-r border-t border-b"
       />
-      <div
-        class="lg:col-span-2 flex gap-10 my-10"
-        :class="true ? 'justify-center' : 'justify-between'"
-      >
-        <template v-if="true">
-          <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
-          <v-btn color="primaryDark" type="submit">{{
-            isNewPage ? '登録' : '更新'
-          }}</v-btn>
-        </template>
-        <template v-else>
-          <v-btn color="error" @click="emit('delete')">
-            <span class="text-white font-bold px-4">削除</span>
-          </v-btn>
-          <v-btn color="primaryDark" @click="onClickToEditPage">
-            <span class="font-bold px-4">編集</span>
-          </v-btn>
-        </template>
+      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+        <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
+        <v-btn color="primaryDark" type="submit">
+          {{ isNewPage ? '登録' : '更新' }}
+        </v-btn>
       </div>
     </div>
   </form>

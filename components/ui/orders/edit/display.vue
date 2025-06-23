@@ -2,7 +2,7 @@
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
 // 後に削除される型宣言
 type Props = {
-  items: OrdersEditData
+  items: OrdersEditData | undefined
 }
 
 const props = withDefaults(defineProps<Props>(), {
