@@ -82,6 +82,7 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.name"
+        :required="true"
         label="工事名"
         tooltip="工事名を入力"
         placeholder="例: 〇〇工事"
