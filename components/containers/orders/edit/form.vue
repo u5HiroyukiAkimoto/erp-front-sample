@@ -42,23 +42,13 @@ const route = useRoute()
 const onClickCancel = () => {
   navigateTo(`/orders/${route.params.id}`)
 }
-const onClickToEditPage = () => {
-  navigateTo(`/orders/${route.params.id}/edit`)
-}
-const isIndexPage = computed(() => route.name === 'orders-id')
 </script>
 
 <template>
-  <template v-if="isIndexPage">
-    <UiOrdersEditDisplay :items="order" @to-edit-page="onClickToEditPage" />
-  </template>
-
-  <template v-else>
-    <UiOrdersEditForm
-      v-model="order"
-      :orders="ordersList"
-      @submit="onSubmit"
-      @cancel="onClickCancel"
-    />
-  </template>
+  <UiOrdersEditForm
+    v-model="order"
+    :orders="ordersList"
+    @submit="onSubmit"
+    @cancel="onClickCancel"
+  />
 </template>

@@ -16,7 +16,9 @@ onMounted(async () => {
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
+
 const fetching = ref(false)
+
 const fetchOrderList = async () => {
   fetching.value = true
   const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
@@ -30,8 +32,6 @@ const fetchOrderList = async () => {
 }
 </script>
 <template>
-  <UiLoading :is-fetching="fetching" />
-
   <!-- オーダーID情報の登録ボタン -->
   <UiOrdersCreateButtons />
 
