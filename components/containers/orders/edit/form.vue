@@ -38,10 +38,10 @@ onMounted(async () => {
 
 const onSubmit = async () => {}
 
-const onClickCancel = () => {
-  navigateTo('/orders')
-}
 const route = useRoute()
+const onClickCancel = () => {
+  navigateTo(`/orders/${route.params.id}`)
+}
 const onClickToEditPage = () => {
   navigateTo(`/orders/${route.params.id}/edit`)
 }
