@@ -12,40 +12,9 @@ definePageMeta({
     },
   ],
 })
-
-const route = useRoute()
-const orderId = Number(route.params.id)
-
-onMounted(async () => {
-  resetOrder()
-  await fetchOrderById()
-})
-
-const { handleApiError } = useApiErrorHandling()
-
-const orderStore = useOrderEditStore()
-const { getOrderById, resetOrder } = orderStore
-const fetching = ref(false)
-
-const fetchOrderById = async () => {
-  fetching.value = true
-  try {
-    await getOrderById(orderId)
-  } catch (err) {
-    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
-  } finally {
-    fetching.value = false
-  }
-}
-
-const childComponentsFetching = ref(false)
-const isSubmitting = computed(
-  () => childComponentsFetching.value || fetching.value
-)
 </script>
 
 <template>
-  <UiLoading :is-fetching="isSubmitting" />
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -55,7 +24,7 @@ const isSubmitting = computed(
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm v-model="fetching" />
+        <ContainersOrdersEditForm />
       </div>
     </v-card-item>
   </v-card>

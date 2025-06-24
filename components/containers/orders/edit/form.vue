@@ -6,20 +6,29 @@ const { showSuccess, showError } = snackbarStore
 
 const orderEditStore = useOrderEditStore()
 const { order } = storeToRefs(orderEditStore)
-const { resetOrder, postOrder, putOrder } = orderEditStore
+const { getOrderById, resetOrder, postOrder, putOrder } = orderEditStore
 
 const { handleApiError } = useApiErrorHandling()
 
-const fetching = defineModel<boolean>({
-  default: false,
-})
+const route = useRoute()
+const id = Number(route.params.id)
 
 onMounted(async () => {
   resetOrder()
+  await fetchOrderById()
 })
 
-const route = useRoute()
-const id = Number(route.params.id)
+const isFetching = ref(false)
+const fetchOrderById = async () => {
+  isFetching.value = true
+  try {
+    await getOrderById(id)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    isFetching.value = false
+  }
+}
 
 const isNewPage = computed(() => route.name === 'orders-new')
 const updateOrder = async () => {
@@ -47,9 +56,9 @@ const onSubmit = async () => {
     return
   }
 
-  fetching.value = true
+  isFetching.value = true
   await updateOrder()
-  fetching.value = false
+  isFetching.value = false
 }
 
 const onClickCancel = () => {
@@ -62,6 +71,7 @@ const onClickCancel = () => {
 </script>
 
 <template>
+  <UiLoading :is-fetching />
   <UiOrdersEditForm
     v-model="order"
     @submit="onSubmit"
