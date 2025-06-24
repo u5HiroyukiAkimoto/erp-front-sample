@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+
 const { handleApiError } = useApiErrorHandling()
 
 const transactionStore = useTransactionStore()
@@ -23,8 +25,26 @@ onMounted(async () => {
   loading.value = false
 })
 
-const perPage = 10
+const BASE_PER_PAGE = 25
+
+const onClickRow = (item: {
+  type: UiTransactionsTableItem['type']
+  id: UiTransactionsTableItem['id']
+}) => {
+  const typeEn = item.type === '入金' ? 'credit' : 'debit'
+  // navigateToを使って別タブで開く
+  navigateTo(`/transactions/${typeEn}/${item.id}`, {
+    open: {
+      target: '_blank',
+    },
+  })
+}
 </script>
 <template>
-  <UiTransactionsTable :items="processedTransactions" :per-page :loading />
+  <UiTransactionsTable
+    :items="processedTransactions"
+    :per-page="BASE_PER_PAGE"
+    :loading
+    @click="onClickRow"
+  />
 </template>
