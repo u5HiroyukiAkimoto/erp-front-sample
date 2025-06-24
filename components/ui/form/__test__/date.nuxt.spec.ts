@@ -6,8 +6,8 @@ import DateComponent from '~/components/ui/form/date.vue'
 // font-awesome-iconのモック
 vi.mock('font-awesome-icon', () => ({
   default: {
-    template: '<span>icon</span>'
-  }
+    template: '<span>icon</span>',
+  },
 }))
 
 describe('UiFormDate', () => {
@@ -37,10 +37,14 @@ describe('UiFormDate', () => {
     })
 
     // ツールチップ用のアイコンが表示されているか
-    expect(wrapper.find('font-awesome-icon').exists()).toBe(true)
-    
+    expect(wrapper.find('[data-testid="font-awesome-icon"]').exists()).toBe(
+      true
+    )
+
     // ツールチップのテキストが設定されているか
-    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(tooltip)
+    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(
+      tooltip
+    )
   })
 
   // プレースホルダーが正しく設定されるかのテスト
@@ -55,7 +59,9 @@ describe('UiFormDate', () => {
     })
 
     // プレースホルダーが正しく設定されているか
-    expect(wrapper.findComponent({ name: 'v-date-input' }).props('placeholder')).toBe(placeholder)
+    expect(
+      wrapper.findComponent({ name: 'v-date-input' }).props('placeholder')
+    ).toBe(placeholder)
   })
 
   // デフォルトのプレースホルダーが設定されるかのテスト
@@ -68,7 +74,9 @@ describe('UiFormDate', () => {
     })
 
     // デフォルトのプレースホルダーが設定されているか
-    expect(wrapper.findComponent({ name: 'v-date-input' }).props('placeholder')).toBe('YYYY/MM/DD')
+    expect(
+      wrapper.findComponent({ name: 'v-date-input' }).props('placeholder')
+    ).toBe('YYYY/MM/DD')
   })
 
   // 値変更時にイベントが発火するかのテスト
@@ -82,8 +90,10 @@ describe('UiFormDate', () => {
 
     // 日付選択コンポーネント内で値の変更イベントをシミュレート
     const newDate = '2024/05/21'
-    await wrapper.findComponent({ name: 'v-date-input' }).vm.$emit('update:modelValue', newDate)
-    
+    await wrapper
+      .findComponent({ name: 'v-date-input' })
+      .vm.$emit('update:modelValue', newDate)
+
     // 親コンポーネントにイベントが発火されたか確認
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
     expect(wrapper.emitted('update:modelValue')![0]).toEqual([newDate])
@@ -100,6 +110,8 @@ describe('UiFormDate', () => {
     })
 
     // モデル値が正しく渡されているか
-    expect(wrapper.findComponent({ name: 'v-date-input' }).props('modelValue')).toBe(dateValue)
+    expect(
+      wrapper.findComponent({ name: 'v-date-input' }).props('modelValue')
+    ).toBe(dateValue)
   })
 })
