@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import {
+  DEPARTMENT_OPTIONS,
+  IS_SB_RELATED_TYPE_OPTIONS,
+  PAYMENT_METHOD_OPTIONS,
+} from '@/constants/transactions/search'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
 type Items = {
@@ -16,62 +21,6 @@ withDefaults(defineProps<Props>(), {
   suppliers: () => [],
 })
 
-const departmentOptions = [
-  {
-    label: '全て',
-    value: '',
-  },
-  {
-    label: '営業部',
-    value: '営業部',
-  },
-  {
-    label: '技術部',
-    value: '技術部',
-  },
-  {
-    label: '管理部',
-    value: '管理部',
-  },
-  {
-    label: '総務部',
-    value: '総務部',
-  },
-]
-const invoiceTypeOptions = [
-  {
-    label: '全て',
-    value: '',
-  },
-  {
-    label: '着手金',
-    value: '着手金',
-  },
-  {
-    label: '中間金',
-    value: '中間金',
-  },
-  {
-    label: '完成',
-    value: '完成',
-  },
-]
-const isSbRelatedTypeOptions = [
-  {
-    label: '全て',
-    value: null,
-  },
-  {
-    label: 'SB関連工事',
-    value: true,
-  },
-  {
-    label: 'SB非関連工事',
-    value: false,
-  },
-]
-
-// FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = defineModel<SearchConditions>({
   default: {
     tab: 'all',
@@ -144,7 +93,7 @@ const resetForm = () => {
           v-model="searchConditions.departmentId"
           label="部門名/部門略称"
           tooltip="部門名または部門略称を選択してください"
-          :items="departmentOptions"
+          :items="DEPARTMENT_OPTIONS"
           placeholder="部門を選択"
         />
       </v-col>
@@ -244,7 +193,7 @@ const resetForm = () => {
           v-model="searchConditions.isSbRelated"
           label="SB関連工事か否か"
           tooltip="SB関連工事か否かを選択してください"
-          :items="isSbRelatedTypeOptions"
+          :items="IS_SB_RELATED_TYPE_OPTIONS"
           placeholder="SB関連工事か否かを選択"
         />
       </v-col>
@@ -289,7 +238,7 @@ const resetForm = () => {
             v-model="searchConditions.paymentMethod"
             label="支払方法"
             tooltip="支払方法を選択してください"
-            :items="invoiceTypeOptions"
+            :items="PAYMENT_METHOD_OPTIONS"
             placeholder="支払方法を選択"
           />
         </v-col>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
+import { useTransactionSearchQuery } from '@/composables/transactions/use-search-query'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
