@@ -1,7 +1,6 @@
 import dayjs from 'dayjs'
 import type { LocationQuery } from 'vue-router'
 import type {
-  TabSpecificData,
   SearchConditions,
   Tabs,
 } from '@/components/containers/transactions/types/search'
@@ -11,23 +10,23 @@ export const useTransactionSearchQuery = () => {
   // APIクエリパラメータキーからSearchConditionsキーへのマッピング
   const apiToSearchMap: { [apiParam: string]: keyof SearchConditions } = {
     type: 'tab',
-    'branch-name': 'branchName',
-    department: 'department',
+    'recording-start': 'recordingStart',
+    'recording-end': 'recordingEnd',
+    'department-id': 'departmentId',
     'project-name': 'projectName',
-    'site-id': 'siteId',
+    'site-code': 'siteCode',
     'order-id': 'orderId',
+    'supplier-id': 'supplierId',
     'order-name': 'orderName',
-    'work-name': 'workName',
-    'customer-name': 'supplierName',
-    'due-date': 'dueDate',
-    'start-date': 'startDate',
-    'end-date': 'endDate',
     'category-name': 'categoryName',
     'is-sb-related': 'isSbRelated',
-    'debits-date': 'debitsDate',
-    'amount-min': 'amountMin',
-    'amount-max': 'amountMax',
-    'invoice-type': 'invoiceType',
+    'min-amount': 'amountMin',
+    'max-amount': 'amountMax',
+    'branch-code': 'branchCode',
+    'created-start': 'createdStart',
+    'created-end': 'createdEnd',
+    'expected-debit-date': 'debitsDate',
+    'debit-method': 'paymentMethod',
     remarks: 'remarks',
   }
 
@@ -82,9 +81,10 @@ export const useTransactionSearchQuery = () => {
               ? null
               : numValue
           } else if (
-            searchConditionKey === 'dueDate' ||
-            searchConditionKey === 'startDate' ||
-            searchConditionKey === 'endDate' ||
+            searchConditionKey === 'recordingStart' ||
+            searchConditionKey === 'recordingEnd' ||
+            searchConditionKey === 'createdStart' ||
+            searchConditionKey === 'createdEnd' ||
             searchConditionKey === 'debitsDate'
           ) {
             if (stringValue) {
@@ -95,6 +95,33 @@ export const useTransactionSearchQuery = () => {
             } else {
               searchConditions.value[searchConditionKey] = ''
             }
+          } else if (searchConditionKey === 'orderId') {
+            // orderIdはnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
+          } else if (searchConditionKey === 'supplierId') {
+            // supplierIdもnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
+          } else if (searchConditionKey === 'departmentId') {
+            // departmentIdもnullまたは数値を期待
+            const numValue = Number.parseInt(stringValue, 10)
+            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
+              ? null
+              : numValue
+          } else if (searchConditionKey === 'paymentMethod') {
+            // paymentMethodは特定の値のみ許可
+            searchConditions.value[searchConditionKey] = stringValue as
+              | 'CASH'
+              | 'ELECTRONIC_BILL'
+              | 'BILL'
+              | 'CASH_AND_BILL'
+              | 'CASH_AND_ELECTRONIC_BILL'
+              | null
           } else {
             // 文字列プロパティのデフォルトケース
             searchConditions.value[searchConditionKey] = stringValue
@@ -107,49 +134,38 @@ export const useTransactionSearchQuery = () => {
   const buildQueryParams = (searchConditions: SearchConditions) => {
     const baseData: TransactionApiRequest = {
       type: searchConditions.tab,
-      'branch-name': searchConditions.branchName,
-      department: searchConditions.department,
-      'project-name': searchConditions.projectName,
-      'site-id': searchConditions.siteId,
-      'order-id': searchConditions.orderId,
-      'work-name': searchConditions.workName,
-      'category-name': searchConditions.categoryName,
-      'due-date': searchConditions.dueDate
-        ? dayjs(searchConditions.dueDate).format('YYYY-MM-DD')
-        : '',
-      'is-sb-related': searchConditions.isSbRelated,
-      'amount-min': searchConditions.amountMin,
-      'amount-max': searchConditions.amountMax,
-      'start-date': searchConditions.startDate
-        ? dayjs(searchConditions.startDate).format('YYYY-MM-DD')
-        : '',
-      'end-date': searchConditions.endDate
-        ? dayjs(searchConditions.endDate).format('YYYY-MM-DD')
-        : '',
-      remarks: searchConditions.remarks,
-    }
-
-    let tabSpecificData: TabSpecificData = {}
-
-    if (searchConditions.tab === 'credits') {
-      tabSpecificData = {
-        supplierName: searchConditions.supplierName,
-      }
-    } else if (searchConditions.tab === 'debits') {
-      tabSpecificData = {
-        orderName: searchConditions.orderName,
-        debitsDate: searchConditions.debitsDate,
-        invoiceType: searchConditions.invoiceType,
-      }
-    }
-
-    const searchData = {
-      ...baseData,
-      ...tabSpecificData,
+      'recording-start': searchConditions.recordingStart
+        ? dayjs(searchConditions.recordingStart).format('YYYY-MM-DD')
+        : undefined,
+      'recording-end': searchConditions.recordingEnd
+        ? dayjs(searchConditions.recordingEnd).format('YYYY-MM-DD')
+        : undefined,
+      'department-id': searchConditions.departmentId || undefined,
+      'project-name': searchConditions.projectName || undefined,
+      'site-code': searchConditions.siteCode || undefined,
+      'order-id': searchConditions.orderId || undefined,
+      'supplier-id': searchConditions.supplierId || undefined,
+      'order-name': searchConditions.orderName || undefined,
+      'category-name': searchConditions.categoryName || undefined,
+      'is-sb-related': searchConditions.isSbRelated || undefined,
+      'min-amount': searchConditions.amountMin || undefined,
+      'max-amount': searchConditions.amountMax || undefined,
+      'branch-code': searchConditions.branchCode || undefined,
+      'created-start': searchConditions.createdStart
+        ? dayjs(searchConditions.createdStart).format('YYYY-MM-DD')
+        : undefined,
+      'created-end': searchConditions.createdEnd
+        ? dayjs(searchConditions.createdEnd).format('YYYY-MM-DD')
+        : undefined,
+      'expected-debit-date': searchConditions.debitsDate
+        ? dayjs(searchConditions.debitsDate).format('YYYY-MM-DD')
+        : undefined,
+      'debit-method': searchConditions.paymentMethod || undefined,
+      remarks: searchConditions.remarks || undefined,
     }
 
     const filtered = Object.fromEntries(
-      Object.entries(searchData).filter(([, value]) => {
+      Object.entries(baseData).filter(([, value]) => {
         if (Array.isArray(value)) {
           return value.some(
             (item) =>

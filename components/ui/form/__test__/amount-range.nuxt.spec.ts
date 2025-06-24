@@ -6,8 +6,8 @@ import AmountRange from '~/components/ui/form/amount-range.vue'
 // font-awesome-iconのモック
 vi.mock('font-awesome-icon', () => ({
   default: {
-    template: '<span>icon</span>'
-  }
+    template: '<span>icon</span>',
+  },
 }))
 
 describe('UiFormAmountRange', () => {
@@ -39,10 +39,14 @@ describe('UiFormAmountRange', () => {
     })
 
     // ツールチップ用のアイコンが表示されているか
-    expect(wrapper.find('font-awesome-icon').exists()).toBe(true)
-    
+    expect(wrapper.find('[data-testid="font-awesome-icon"]').exists()).toBe(
+      true
+    )
+
     // ツールチップのテキストが設定されているか
-    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(tooltip)
+    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(
+      tooltip
+    )
   })
 
   // 最小値が正しく表示されるかのテスト
@@ -59,7 +63,7 @@ describe('UiFormAmountRange', () => {
     // 2つのテキストフィールドがあることを確認
     const textFields = wrapper.findAllComponents({ name: 'v-text-field' })
     expect(textFields.length).toBe(2)
-    
+
     // 最初のテキストフィールドに最小値が設定されているか
     // コンピューテッドプロパティを介して渡されているため、直接アクセスできない場合がある
     // ここでは値が正しく渡されていることを確認する
@@ -81,7 +85,7 @@ describe('UiFormAmountRange', () => {
     // 2つのテキストフィールドがあることを確認
     const textFields = wrapper.findAllComponents({ name: 'v-text-field' })
     expect(textFields.length).toBe(2)
-    
+
     // 2番目のテキストフィールドに最大値が設定されているか
     const maxTextField = textFields[1]
     expect(maxTextField.attributes()).toBeDefined()
@@ -99,11 +103,11 @@ describe('UiFormAmountRange', () => {
 
     const textFields = wrapper.findAllComponents({ name: 'v-text-field' })
     const minTextField = textFields[0]
-    
+
     // v-modelの変更をシミュレート
     const newMinValue = '2000'
     await minTextField.vm.$emit('update:modelValue', newMinValue)
-    
+
     // 親コンポーネントにイベントが発火されたか確認
     expect(wrapper.emitted('update:minValue')).toBeTruthy()
     expect(wrapper.emitted('update:minValue')![0]).toEqual([newMinValue])
@@ -121,11 +125,11 @@ describe('UiFormAmountRange', () => {
 
     const textFields = wrapper.findAllComponents({ name: 'v-text-field' })
     const maxTextField = textFields[1]
-    
+
     // v-modelの変更をシミュレート
     const newMaxValue = '8000'
     await maxTextField.vm.$emit('update:modelValue', newMaxValue)
-    
+
     // 親コンポーネントにイベントが発火されたか確認
     expect(wrapper.emitted('update:maxValue')).toBeTruthy()
     expect(wrapper.emitted('update:maxValue')![0]).toEqual([newMaxValue])
@@ -142,9 +146,9 @@ describe('UiFormAmountRange', () => {
     })
 
     const textFields = wrapper.findAllComponents({ name: 'v-text-field' })
-    
+
     // 両方のフィールドがnumber型であることを確認
-    textFields.forEach(field => {
+    textFields.forEach((field) => {
       expect(field.props('type')).toBe('number')
       expect(field.props('prefix')).toBe('¥')
       expect(field.props('bgColor')).toBe('white')
@@ -165,7 +169,7 @@ describe('UiFormAmountRange', () => {
 
     // 金額単位「円」が表示されているか
     expect(wrapper.text()).toContain('円')
-    
+
     // 範囲を示す「〜」が表示されているか
     expect(wrapper.text()).toContain('〜')
   })

@@ -18,28 +18,40 @@ const { showSuccess, showError } = snackbarStore
 const creditStore = useCreditStore()
 const { resetForm, getCreditData, putCreditData } = creditStore
 
-const { handleApiError } = useApiErrorHandling()
-
 const route = useRoute()
 const { id } = route.params
 
-onMounted(async () => {
-  await fetchData()
-  await fetchOrderList()
-})
-
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
+
+const supplierStore = useSupplierStore()
+const { fetchSuppliers } = supplierStore
+
+const { handleApiError } = useApiErrorHandling()
+
 const fetching = ref(false)
-const fetchOrderList = async () => {
+onMounted(async () => {
+  resetForm()
   fetching.value = true
+  await fetchData()
+  await fetchOrderList()
+  await fetchSupplierList()
+  fetching.value = false
+})
+
+const fetchOrderList = async () => {
   const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
   try {
     await fetchOrders(departmentId)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
-  } finally {
-    fetching.value = false
+  }
+}
+const fetchSupplierList = async () => {
+  try {
+    await fetchSuppliers()
+  } catch (err) {
+    handleApiError(err, '取引先データの取得に失敗しました。')
   }
 }
 
@@ -49,8 +61,6 @@ const fetchData = async () => {
     showError('入金データのIDが見つかりません。')
     return
   }
-
-  isSubmitting.value = true
   try {
     await getCreditData(id)
   } catch (err) {
@@ -58,7 +68,6 @@ const fetchData = async () => {
     resetForm()
     navigateTo('/transactions')
   }
-  isSubmitting.value = false
 }
 
 const onSubmit = async () => {

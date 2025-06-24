@@ -14,6 +14,7 @@ import type {
 const initialFormData: TransactionCreditFormData = {
   orderNumber: '',
   orderId: '',
+  orderCode: '',
   branchCode: '',
   creditDate: '',
   supplierId: '',
@@ -21,8 +22,8 @@ const initialFormData: TransactionCreditFormData = {
   constructionName: '',
   taxCategory: null,
   taxRate: null,
-  amountPreTax: 0,
-  amountWithTax: 0,
+  amountPreTax: null,
+  amountWithTax: null,
   qualifiedBusinessNumber: '',
   invoiceNumber: '',
   invoiceDate: '',
@@ -84,6 +85,11 @@ export const useCreditStore = defineStore('credit', () => {
     if (fields.billRatio !== undefined) {
       formData.value.billRatio = fields.billRatio
     }
+  }
+
+  // 税抜金額を更新するアクション
+  const updateAmountPreTax = (amountPreTax: number) => {
+    formData.value.amountPreTax = amountPreTax
   }
 
   // フォームデータを初期値にリセット
@@ -157,6 +163,7 @@ export const useCreditStore = defineStore('credit', () => {
       orderNumber: apiData.order_number,
       branchCode: apiData.branch_code,
       orderId: apiData.order_id,
+      orderCode: apiData.order_code,
       supplierId: apiData.supplier_id,
       supplierName: apiData.supplier_name,
       constructionName: apiData.order_name,
@@ -203,8 +210,8 @@ export const useCreditStore = defineStore('credit', () => {
       employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
       order_number: data.orderNumber,
       credit_date: convertDate(data.creditDate),
-      amount_pre_tax: data.amountPreTax,
-      amount_with_tax: data.amountWithTax,
+      amount_pre_tax: Number(data.amountPreTax),
+      amount_with_tax: Number(data.amountWithTax),
       tax_category: data.taxCategory as GetCreditApiResponse['tax_category'],
       tax_rate:
         data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
@@ -261,6 +268,7 @@ export const useCreditStore = defineStore('credit', () => {
     updateTaxRate,
     updateExpectedCreditDate,
     updateBillFields,
+    updateAmountPreTax,
     resetForm,
     setFormData,
     getCreditData,

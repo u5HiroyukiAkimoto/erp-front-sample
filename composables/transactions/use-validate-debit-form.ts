@@ -11,8 +11,8 @@ const BASE_REQUIRED_FIELDS: (keyof TransactionDebitFormData)[] = [
   'orderId',
   'supplierId',
   'categoryId',
-  'amountExTax',
-  'amountIncTax',
+  'amountPreTax',
+  'amountWithTax',
   'taxRate',
   'paymentMethod',
   'invoiceIssueDate',
@@ -34,8 +34,8 @@ const FIELD_LABELS: Record<string, string> = {
   orderId: 'オーダーID',
   supplierId: '支払先',
   categoryId: '科目名',
-  amountExTax: '支払金額（税別）',
-  amountIncTax: '支払金額（税込）',
+  amountPreTax: '支払金額（税別）',
+  amountWithTax: '支払金額（税込）',
   taxRate: '税率',
   paymentMethod: '支払方法',
   expectedDebitDate: '支払予定日',
@@ -61,6 +61,22 @@ export const useValidateDebitForm = () => {
         (Array.isArray(value) && value.length === 0)
       ) {
         errors.push(FIELD_LABELS[field] || field)
+      }
+    }
+
+    // 金額フィールドの小数点チェック
+    const amountFields = [
+      { field: 'amountPreTax', label: '支払金額（税別）' },
+      { field: 'amountWithTax', label: '支払金額（税込）' },
+    ] as const
+
+    for (const { field, label } of amountFields) {
+      const value = formData.value[field]
+      if (value !== null && value !== 0) {
+        const numValue = Number(value)
+        if (!isNaN(numValue) && numValue % 1 !== 0) {
+          errors.push(`${label}は整数で入力してください`)
+        }
       }
     }
 

@@ -113,6 +113,22 @@ export const useValidateCreditForm = () => {
       }
     }
 
+    // 金額フィールドの小数点チェック
+    const amountFields = [
+      { field: 'amountPreTax', label: '請求金額（税別）' },
+      { field: 'amountWithTax', label: '請求金額（税込）' },
+    ] as const
+
+    for (const { field, label } of amountFields) {
+      const value = formData.value[field]
+      if (value !== null && value !== 0) {
+        const numValue = Number(value)
+        if (!isNaN(numValue) && numValue % 1 !== 0) {
+          errors.push(`${label}は整数で入力してください`)
+        }
+      }
+    }
+
     // 条件付き必須項目のバリデーション
     const selectedPaymentMethods = formData.value.paymentMethod
     for (const field in CONDITIONAL_REQUIRED_FIELDS_MAP) {
@@ -132,9 +148,7 @@ export const useValidateCreditForm = () => {
           value === 0 ||
           (Array.isArray(value) && value.length === 0)
         ) {
-          errors.push(
-            FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
-          )
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
         }
       }
     }

@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
-import { useDateUtils } from '~/composables/use-date-utils'
+import { useTaxCalculation } from '~/composables/transactions/use-tax-calculation'
 import {
   CASH_NUM,
   ERMC_NUM,
   NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
+import type {
+  OrderOption,
+  SupplierOption,
+} from '@/components/containers/transactions/types'
 
 type Props = {
   isEditable: boolean
@@ -30,43 +34,45 @@ const {
   updateTaxRate,
   updateExpectedCreditDate,
   updateBillFields,
+  updateAmountPreTax,
   resetForm,
 } = creditStore
 
 const orderStore = useOrderStore()
 const { orders } = storeToRefs(orderStore)
 
-type Order = {
-  value: number
-  title: string
-}
-const ordersList = computed<Order[]>(() => {
+const ordersList = computed<OrderOption[]>(() => {
   return orders.value.map((order) => ({
     value: order.id,
-    title: `${order.id}: (${order.projectName})`,
+    title: order.code,
+  }))
+})
+
+const supplierStore = useSupplierStore()
+const { suppliers } = storeToRefs(supplierStore)
+
+const suppliersList = computed<SupplierOption[]>(() => {
+  return suppliers.value.map((supplier) => ({
+    value: supplier.id,
+    title: supplier.name,
   }))
 })
 
 const { calculatePaymentDate } = useDateUtils()
+const { calculateTaxFromTotal } = useTaxCalculation()
 
 // supplierIdのwatch処理を追加（顧客選択時に支払予定日を自動計算）
 watch(
   () => formData.value.supplierId,
   (newSupplierId) => {
-    // FIXME: この処理は後でAPIレスポンスから取得するように変更予定
-    const supplierNameItems = [
-      { value: 1, title: '株式会社サンプル', paymentDay: 25 },
-      { value: 2, title: '株式会社テスト', paymentDay: 31 },
-    ]
-
-    const selectedSupplier = supplierNameItems.find(
-      (supplier) => supplier.value === newSupplierId
+    const selectedSupplier = suppliers.value.find(
+      (supplier) => supplier.id === newSupplierId
     )
 
-    if (!selectedSupplier || !selectedSupplier.paymentDay) return
+    if (!selectedSupplier || !selectedSupplier.monthlyDebitDay) return
 
     // 支払予定日を計算
-    const dueDate = calculatePaymentDate(selectedSupplier.paymentDay)
+    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
     updateExpectedCreditDate(dueDate)
   }
 )
@@ -171,6 +177,28 @@ const onCancel = () => {
   router.go(-1)
   resetForm()
 }
+
+// ユーザーが税込金額を入力したときの処理
+const handleUserInputAmountWithTax = () => {
+  const amountWithTax = formData.value.amountWithTax
+  const taxRate = formData.value.taxRate
+  const qualifiedBusinessNumber = formData.value.qualifiedBusinessNumber
+
+  // 税込金額が0または未入力の場合はスキップ
+  if (!amountWithTax || amountWithTax === 0) return
+  // 税率が設定されていない場合はスキップ
+  if (!taxRate) return
+
+  // 税込金額から税抜金額を計算
+  const result = calculateTaxFromTotal(
+    amountWithTax,
+    taxRate,
+    !!qualifiedBusinessNumber
+  )
+
+  // 計算結果をフォームデータに反映（小数点第4位まで表示）
+  updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
+}
 </script>
 
 <template>
@@ -178,8 +206,10 @@ const onCancel = () => {
     v-if="isEditable"
     v-model="formData"
     :orders="ordersList"
+    :suppliers="suppliersList"
     @submit="onSubmit"
     @cancel="onCancel"
+    @update-amount-with-tax="handleUserInputAmountWithTax"
   />
 
   <UiTransactionsCreditReadonly

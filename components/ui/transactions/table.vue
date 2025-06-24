@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
+import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
 
 export type Item = {
   id: string
+  code: string
   type: '入金' | '出金'
   department: string
   project: string
@@ -46,10 +48,15 @@ type Props = {
 }
 
 type Emit = {
-  click: [params: { type: string; id: string }]
+  click: [
+    params: {
+      type: UiTransactionsTableItem['type']
+      id: UiTransactionsTableItem['id']
+    }
+  ]
 }
 
-const { items, perPage } = defineProps<Props>()
+const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
 // テーブルのカラム定義
@@ -82,7 +89,7 @@ const headers = [
   },
   {
     title: 'オーダーID',
-    value: 'orderId',
+    value: 'code',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
@@ -291,8 +298,10 @@ const headers = [
 ] as const
 
 const onClickSelect = (e: Event, row: { item: Item }) => {
-  const typeEn = row.item.type === '入金' ? 'credit' : 'debit'
-  const params = { type: typeEn, id: `${row.item.id}` }
+  const params: {
+    type: UiTransactionsTableItem['type']
+    id: UiTransactionsTableItem['id']
+  } = { type: row.item.type, id: `${row.item.id}` }
   emit('click', params)
 }
 
@@ -326,7 +335,7 @@ const pageText = (page: number, itemsPerPage: number) => {
         :items-per-page-options="PER_PAGE_OPTIONS"
         items-per-page-text="表示件数"
         :page-text="pageText(page, itemsPerPage)"
-        :items-per-page="perPage"
+        :items-per-page="itemsPerPage"
         :items-length="items.length"
       />
     </template>

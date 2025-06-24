@@ -135,6 +135,10 @@ const billRatioLabel = computed(() => {
   if (!formData.value.billRatio) return '-'
   return `${formData.value.billRatio}%`
 })
+
+const formatAmount = (amount: number | null) => {
+  return amount ? amount.toLocaleString() : '-'
+}
 </script>
 
 <template>
@@ -147,7 +151,7 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.orderId"
+      v-model="formData.orderCode"
       label="オーダーID/物件ID"
       tooltip="オーダー名を選択または入力"
       class="border-b lg:border-r lg:border-t"
@@ -175,26 +179,10 @@ const billRatioLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountPreTax"
-      label="請求金額（税別）"
-      tooltip="請求金額（税別）を入力"
-      class="border-b lg:border-r"
-      append-text="円"
-    />
-
-    <UiFormRowDisplay
       :model-value="taxRateLabel"
       label="税率"
       tooltip="税率を選択"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      v-model="formData.amountWithTax"
-      label="請求金額（税込）"
-      tooltip="請求金額（税込）を入力"
       class="border-b lg:border-r"
-      append-text="円"
     />
 
     <UiFormRowDisplay
@@ -202,6 +190,22 @@ const billRatioLabel = computed(() => {
       label="適格事業者番号"
       tooltip="適格事業者番号を入力"
       class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.amountWithTax)"
+      label="請求金額（税込）"
+      tooltip="請求金額（税込）を入力"
+      class="border-b lg:border-r"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.amountPreTax)"
+      label="請求金額（税別）"
+      tooltip="請求金額（税別）を入力"
+      class="border-b lg:border-r lg:border-l"
+      append-text="円"
     />
 
     <UiFormRowDisplay

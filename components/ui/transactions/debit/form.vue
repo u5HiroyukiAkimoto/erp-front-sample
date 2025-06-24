@@ -8,14 +8,15 @@ import {
   ERMC_NUM,
   NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
-import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
+import type {
+  TransactionDebitFormData,
+  OrderOption,
+  SupplierOption,
+} from '@/components/containers/transactions/types'
 
-type Order = {
-  value: number
-  title: string
-}
 type Props = {
-  orders: Order[]
+  orders: OrderOption[]
+  suppliers: SupplierOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -29,8 +30,8 @@ const formData = defineModel<TransactionDebitFormData>({
     categoryId: 1,
     constructionName: '',
     supplierName: '',
-    amountExTax: '',
-    amountIncTax: '',
+    amountPreTax: '',
+    amountWithTax: '',
     taxRate: null,
     qualifiedBusinessNumber: '',
     paymentMethod: [],
@@ -43,21 +44,26 @@ const formData = defineModel<TransactionDebitFormData>({
   },
 })
 
-const emit = defineEmits(['submit', 'cancel', 'delete', 'toEditPage'])
+const emit = defineEmits([
+  'submit',
+  'cancel',
+  'delete',
+  'toEditPage',
+  'update-amount-with-tax',
+])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-debit-new')
+
+// ユーザーが税込金額を入力したときのハンドラー
+const handleAmountWithTaxInput = () => {
+  emit('update-amount-with-tax')
+}
 
 // フォーム送信
 const handleSubmit = () => {
   emit('submit')
 }
-
-// FIXME: dummy
-const supplierNameItems = [
-  { value: 1, title: '株式会社サンプル', paymentDay: 25 },
-  { value: 2, title: '株式会社テスト', paymentDay: 31 },
-]
 
 const TEXT_AREA_MAX_LENGTH = 512
 
@@ -176,7 +182,7 @@ const taxRateOptions = computed(() => {
         label="支払先"
         tooltip="支払先を選択または入力"
         placeholder="例: 株式会社サンプル"
-        :items="supplierNameItems"
+        :items="suppliers"
         class="border-b lg:border-r lg:border-l"
       />
 
@@ -189,33 +195,13 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-l"
       />
 
-      <UiFormRowTextField
-        v-model="formData.amountExTax"
-        :required="true"
-        label="支払金額（税別）"
-        tooltip="支払金額（税別）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
       <UiFormRowRadio
         v-model="formData.taxRate"
         :required="true"
         label="税率"
         tooltip="税率を選択"
         :options="taxRateOptions"
-        class="border-b lg:border-l"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.amountIncTax"
-        :required="true"
-        label="支払金額（税込）"
-        tooltip="支払金額（税込）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
+        class="border-b lg:border-l lg:border-r"
       />
 
       <UiFormRowTextField
@@ -223,6 +209,29 @@ const taxRateOptions = computed(() => {
         label="適格事業者番号"
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
+        class="border-b lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.amountWithTax"
+        :required="true"
+        type="number"
+        label="支払金額（税込）"
+        tooltip="支払金額（税込）を入力"
+        placeholder="例: 1000000"
+        append-text="円"
+        class="border-b lg:border-r lg:border-l"
+        @blur="handleAmountWithTaxInput"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.amountPreTax"
+        :required="true"
+        type="number"
+        label="支払金額（税別）"
+        tooltip="支払金額（税別）を入力"
+        placeholder="例: 1000000"
+        append-text="円"
         class="border-b lg:border-l"
       />
 

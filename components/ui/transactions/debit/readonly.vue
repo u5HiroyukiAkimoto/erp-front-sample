@@ -12,11 +12,12 @@ const formData = defineModel<TransactionDebitFormData>({
   default: {
     orderNumber: '',
     orderId: '',
+    orderCode: '',
     categoryId: 1,
     constructionName: '',
     supplierName: '',
-    amountExTax: '',
-    amountIncTax: '',
+    amountPreTax: '',
+    amountWithTax: '',
     taxRate: '10%',
     paymentMethod: [],
     expectedDebitDate: '',
@@ -107,6 +108,10 @@ const formatDebitDate = computed(() => {
     ? dayjs(formData.value.debitDate).format('YYYY/MM/DD')
     : '-'
 })
+
+const formatAmount = (amount: number | null) => {
+  return amount ? amount.toLocaleString() : '-'
+}
 </script>
 
 <template>
@@ -118,7 +123,7 @@ const formatDebitDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.orderId"
+      v-model="formData.orderCode"
       label="オーダーID"
       class="border-b lg:border-r lg:border-t"
     />
@@ -142,28 +147,28 @@ const formatDebitDate = computed(() => {
     />
 
     <UiFormRowDisplay
-      v-model="formData.amountExTax"
-      label="支払金額（税別）"
-      append-text="円"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
       :model-value="taxRateLabel"
       label="税率"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      v-model="formData.amountIncTax"
-      label="支払金額（税込）"
-      append-text="円"
       class="border-b lg:border-r"
     />
 
     <UiFormRowDisplay
       :model-value="formData.qualifiedBusinessNumber"
       label="適格事業者番号"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.amountWithTax)"
+      label="支払金額（税込）"
+      append-text="円"
+      class="border-b lg:border-r"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.amountPreTax)"
+      label="支払金額（税別）"
+      append-text="円"
       class="border-b lg:border-r lg:border-l"
     />
 

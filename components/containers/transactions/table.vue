@@ -20,7 +20,8 @@ const onClickRow = (item: {
   type: UiTransactionsTableItem['type']
   id: UiTransactionsTableItem['id']
 }) => {
-  router.push(`/transactions/${item.type}/${item.id}`)
+  const typeEn = item.type === '入金' ? 'credit' : 'debit'
+  router.push(`/transactions/${typeEn}/${item.id}`)
 }
 </script>
 

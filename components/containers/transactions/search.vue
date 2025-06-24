@@ -1,29 +1,28 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import { useTransactionSearchQuery } from '~/composables/transactions/use-search-query'
+import { useTransactionSearchQuery } from '@/composables/transactions/use-search-query'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
-// FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
-  branchName: '',
-  department: '',
+  branchCode: '',
+  departmentId: null,
   projectName: '',
-  siteId: '',
-  orderId: '',
+  siteCode: '',
+  orderId: null,
   orderName: '',
-  workName: '',
-  supplierName: '',
-  dueDate: '',
-  startDate: '',
-  endDate: '',
+  supplierId: null,
+  recordingStart: '',
+  recordingEnd: '',
+  createdStart: '',
+  createdEnd: '',
   categoryName: '',
   isSbRelated: null,
   debitsDate: '',
   amountMin: null,
   amountMax: null,
-  invoiceType: '',
+  paymentMethod: null,
   remarks: '',
 })
 
@@ -31,18 +30,59 @@ const router = useRouter()
 const { setSearchConditionsFromQuery, buildQueryParams } =
   useTransactionSearchQuery()
 
-onMounted(() => {
+onMounted(async () => {
   setSearchConditionsFromQuery(
     router.currentRoute.value.query,
     searchConditions
   )
+  await fetchOrderList()
 })
 
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
+
+const orderStore = useOrderStore()
+const { fetchOrders } = orderStore
+const { orders } = storeToRefs(orderStore)
+
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()
+
+const fetchOrderList = async () => {
+  fetching.value = true
+  const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
+  try {
+    await fetchOrders(departmentId)
+    await fetchSuppliers()
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+type Order = {
+  value: number
+  title: string
+}
+const ordersList = computed<Order[]>(() => {
+  return orders.value.map((order) => ({
+    value: order.id,
+    title: order.code,
+  }))
+})
+
+const supplierStore = useSupplierStore()
+const { fetchSuppliers } = supplierStore
+const { suppliers } = storeToRefs(supplierStore)
+
+const suppliersList = computed(() => {
+  return suppliers.value.map((supplier) => ({
+    value: supplier.id,
+    title: supplier.name,
+  }))
+})
 
 const reFetchTransactionsList = async () => {
   try {
@@ -50,31 +90,36 @@ const reFetchTransactionsList = async () => {
 
     const params: TransactionApiRequest = {
       type: searchConditions.value.tab,
-      'branch-name': searchConditions.value.branchName,
-      department: searchConditions.value.department,
+      'branch-code': searchConditions.value.branchCode,
+      'department-id': searchConditions.value.departmentId ?? undefined,
       'project-name': searchConditions.value.projectName,
-      'site-id': searchConditions.value.siteId,
-      'order-id': searchConditions.value.orderId,
+      'site-code': searchConditions.value.siteCode,
+      'order-id': searchConditions.value.orderId ?? undefined,
       'order-name': searchConditions.value.orderName,
-      'work-name': searchConditions.value.workName,
-      'customer-name': searchConditions.value.supplierName,
-      'due-date': searchConditions.value.dueDate
-        ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
+      'supplier-id': searchConditions.value.supplierId ?? undefined,
+      'recording-start': searchConditions.value.recordingStart
+        ? dayjs(searchConditions.value.recordingStart).format('YYYY-MM-DD')
         : '',
-      'start-date': searchConditions.value.startDate
-        ? dayjs(searchConditions.value.startDate).format('YYYY-MM-DD')
+      'recording-end': searchConditions.value.recordingEnd
+        ? dayjs(searchConditions.value.recordingEnd).format('YYYY-MM-DD')
         : '',
-      'end-date': searchConditions.value.endDate
-        ? dayjs(searchConditions.value.endDate).format('YYYY-MM-DD')
+      'created-start': searchConditions.value.createdStart
+        ? dayjs(searchConditions.value.createdStart).format('YYYY-MM-DD')
+        : '',
+      'created-end': searchConditions.value.createdEnd
+        ? dayjs(searchConditions.value.createdEnd).format('YYYY-MM-DD')
         : '',
       'category-name': searchConditions.value.categoryName || '',
-      'is-sb-related': searchConditions.value.isSbRelated,
-      'debits-date': searchConditions.value.debitsDate
+      'is-sb-related':
+        searchConditions.value.isSbRelated !== null
+          ? searchConditions.value.isSbRelated
+          : undefined,
+      'expected-debit-date': searchConditions.value.debitsDate
         ? dayjs(searchConditions.value.debitsDate).format('YYYY-MM-DD')
         : '',
-      'amount-min': searchConditions.value.amountMin || null,
-      'amount-max': searchConditions.value.amountMax || null,
-      'invoice-type': searchConditions.value.invoiceType || '',
+      'min-amount': searchConditions.value.amountMin || undefined,
+      'max-amount': searchConditions.value.amountMax || undefined,
+      'debit-method': searchConditions.value.paymentMethod || undefined,
       remarks: searchConditions.value.remarks,
     }
 
@@ -111,7 +156,12 @@ const onSearch = async () => {
       </div>
     </div>
 
-    <UiTransactionsSearch v-model="searchConditions" @submit="onSearch" />
+    <UiTransactionsSearch
+      v-model="searchConditions"
+      :orders="ordersList"
+      :suppliers="suppliersList"
+      @submit="onSearch"
+    />
   </div>
 </template>
 
