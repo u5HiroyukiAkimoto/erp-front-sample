@@ -23,7 +23,7 @@ export type GetOrderResponseById = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
-  site: Site // サイト情報
+  site: Site | null // サイト情報
   project: Project // プロジェクト情報
   is_sb_related: boolean // SB関連フラグ
   created_at: string // 作成日時

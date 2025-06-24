@@ -4,32 +4,34 @@ import type {
   UpdateOrderRequestBody,
 } from '~/stores/orders/types/api'
 
+const initialFormData: OrdersEditData = {
+  id: null,
+  code: '',
+  department: '',
+  name: '',
+  site: {
+    id: 0,
+    code: '',
+  },
+  project: {
+    id: 0,
+    code: '',
+    name: '',
+  },
+  isSbRelated: false,
+  constructionStatus: '',
+  managerName: '',
+  createdAt: '',
+  updatedAt: '',
+}
+
 export const useOrderEditStore = defineStore('orderEdit', () => {
   const runtimeConfig = useRuntimeConfig()
   const BASE_URL = runtimeConfig.public.config.baseURL
-  const order = ref<OrdersEditData>()
+  const order = ref<OrdersEditData>({ ...initialFormData })
 
   const resetOrder = () => {
-    order.value = {
-      id: null,
-      code: '',
-      department: '',
-      name: '',
-      site: {
-        id: 0,
-        code: '',
-      },
-      project: {
-        id: 0,
-        code: '',
-        name: '',
-      },
-      isSbRelated: false,
-      constructionStatus: '',
-      managerName: '',
-      createdAt: '',
-      updatedAt: '',
-    }
+    order.value = { ...initialFormData }
   }
 
   const getOrderById = async (orderId: number) => {
@@ -45,10 +47,15 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       code: response.code,
       department: '', // FIXME: APIの修正待ち
       name: response.name,
-      site: {
-        id: response.site.id,
-        code: response.site.code,
-      },
+      site: response.site
+        ? {
+            id: response.site.id,
+            code: response.site.code,
+          }
+        : {
+            id: 0,
+            code: '',
+          },
       project: {
         id: response.project.id,
         code: response.project.code,
