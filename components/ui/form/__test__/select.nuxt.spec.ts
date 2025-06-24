@@ -17,7 +17,10 @@ describe('UiFormSelect', () => {
     const wrapper = await mountSuspended(Select, {
       props: {
         modelValue: '',
-        items: ['選択肢1', '選択肢2'],
+        items: [
+          { label: '選択肢1', value: '1' },
+          { label: '選択肢2', value: '2' },
+        ],
         label,
       },
     })
@@ -32,7 +35,10 @@ describe('UiFormSelect', () => {
     const wrapper = await mountSuspended(Select, {
       props: {
         modelValue: '',
-        items: ['選択肢1', '選択肢2'],
+        items: [
+          { label: '選択肢1', value: '1' },
+          { label: '選択肢2', value: '2' },
+        ],
         label: 'ラベル',
         tooltip,
       },
@@ -51,7 +57,11 @@ describe('UiFormSelect', () => {
 
   // 選択肢が正しく表示されるかのテスト
   it('renders provided items', async () => {
-    const items = ['選択肢1', '選択肢2', '選択肢3']
+    const items = [
+      { label: '選択肢1', value: '1' },
+      { label: '選択肢2', value: '2' },
+      { label: '選択肢3', value: '3' },
+    ]
     const wrapper = await mountSuspended(Select, {
       props: {
         modelValue: '',
@@ -69,8 +79,8 @@ describe('UiFormSelect', () => {
   // オブジェクト配列の選択肢が正しく表示されるかのテスト
   it('handles object items correctly', async () => {
     const items = [
-      { text: '選択肢1', value: 'value1' },
-      { text: '選択肢2', value: 'value2' },
+      { label: '選択肢1', value: 'value1' },
+      { label: '選択肢2', value: 'value2' },
     ]
     const wrapper = await mountSuspended(Select, {
       props: {
@@ -91,7 +101,10 @@ describe('UiFormSelect', () => {
     const wrapper = await mountSuspended(Select, {
       props: {
         modelValue: '',
-        items: ['選択肢1', '選択肢2'],
+        items: [
+          { label: '選択肢1', value: '1' },
+          { label: '選択肢2', value: '2' },
+        ],
         label: 'ラベル',
       },
     })
@@ -99,10 +112,10 @@ describe('UiFormSelect', () => {
     // v-select内で値の変更イベントをシミュレート
     await wrapper
       .findComponent({ name: 'v-select' })
-      .vm.$emit('update:modelValue', '選択肢1')
+      .vm.$emit('update:modelValue', '1')
 
     // 親コンポーネントにイベントが発火されたか確認
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
-    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['選択肢1'])
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['1'])
   })
 })
