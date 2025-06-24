@@ -22,9 +22,9 @@ export const useTransactionSearchQuery = () => {
     'is-sb-related': 'isSbRelated',
     'min-amount': 'amountMin',
     'max-amount': 'amountMax',
-    'branch-code': 'branchName',
-    'created-start': 'startDate',
-    'created-end': 'endDate',
+    'branch-code': 'branchCode',
+    'created-start': 'createdStart',
+    'created-end': 'createdEnd',
     'expected-debit-date': 'debitsDate',
     'debit-method': 'paymentMethod',
     remarks: 'remarks',
@@ -83,8 +83,8 @@ export const useTransactionSearchQuery = () => {
           } else if (
             searchConditionKey === 'recordingStart' ||
             searchConditionKey === 'recordingEnd' ||
-            searchConditionKey === 'startDate' ||
-            searchConditionKey === 'endDate' ||
+            searchConditionKey === 'createdStart' ||
+            searchConditionKey === 'createdEnd' ||
             searchConditionKey === 'debitsDate'
           ) {
             if (stringValue) {
@@ -150,12 +150,12 @@ export const useTransactionSearchQuery = () => {
       'is-sb-related': searchConditions.isSbRelated || undefined,
       'min-amount': searchConditions.amountMin || undefined,
       'max-amount': searchConditions.amountMax || undefined,
-      'branch-code': searchConditions.branchName || undefined,
-      'created-start': searchConditions.startDate
-        ? dayjs(searchConditions.startDate).format('YYYY-MM-DD')
+      'branch-code': searchConditions.branchCode || undefined,
+      'created-start': searchConditions.createdStart
+        ? dayjs(searchConditions.createdStart).format('YYYY-MM-DD')
         : undefined,
-      'created-end': searchConditions.endDate
-        ? dayjs(searchConditions.endDate).format('YYYY-MM-DD')
+      'created-end': searchConditions.createdEnd
+        ? dayjs(searchConditions.createdEnd).format('YYYY-MM-DD')
         : undefined,
       'expected-debit-date': searchConditions.debitsDate
         ? dayjs(searchConditions.debitsDate).format('YYYY-MM-DD')

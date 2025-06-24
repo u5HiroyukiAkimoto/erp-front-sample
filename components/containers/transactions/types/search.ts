@@ -6,7 +6,7 @@ export type Tabs = 'all' | 'credits' | 'debits'
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
   tab: Tabs
-  branchName: string
+  branchCode: string
   departmentId: number | null
   projectName: string
   siteCode: string
@@ -22,6 +22,6 @@ export type SearchConditions = {
   amountMax: number | null
   paymentMethod: PaymentCategory | null
   remarks: string
-  startDate: string | Date
-  endDate: string | Date
+  createdStart: string | Date
+  createdEnd: string | Date
 }

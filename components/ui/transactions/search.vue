@@ -24,7 +24,7 @@ withDefaults(defineProps<Props>(), {
 const searchConditions = defineModel<SearchConditions>({
   default: {
     tab: 'all',
-    branchName: '',
+    branchCode: '',
     departmentId: null,
     projectName: '',
     siteCode: '',
@@ -33,8 +33,8 @@ const searchConditions = defineModel<SearchConditions>({
     supplierId: null,
     recordingStart: '',
     recordingEnd: '',
-    startDate: '',
-    endDate: '',
+    createdStart: '',
+    createdEnd: '',
     categoryName: '',
     isSbRelated: null,
     debitsDate: '',
@@ -53,7 +53,7 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
-  searchConditions.value.branchName = ''
+  searchConditions.value.branchCode = ''
   searchConditions.value.departmentId = null
   searchConditions.value.projectName = ''
   searchConditions.value.siteCode = ''
@@ -62,8 +62,8 @@ const resetForm = () => {
   searchConditions.value.supplierId = null
   searchConditions.value.recordingStart = ''
   searchConditions.value.recordingEnd = ''
-  searchConditions.value.startDate = ''
-  searchConditions.value.endDate = ''
+  searchConditions.value.createdStart = ''
+  searchConditions.value.createdEnd = ''
   searchConditions.value.categoryName = ''
   searchConditions.value.isSbRelated = null
   searchConditions.value.debitsDate = ''
@@ -80,7 +80,7 @@ const resetForm = () => {
       <!-- 支社名/支店名 -->
       <v-col cols="12" md="5">
         <UiFormTextField
-          v-model="searchConditions.branchName"
+          v-model="searchConditions.branchCode"
           label="支社名/支店名"
           tooltip="支社名または支店名を入力してください"
           placeholder="支社名または支店名を入力"
@@ -171,8 +171,8 @@ const resetForm = () => {
       <!-- 作成日 -->
       <v-col cols="12" md="3">
         <UiFormDateRange
-          v-model:start="searchConditions.startDate"
-          v-model:end="searchConditions.endDate"
+          v-model:start="searchConditions.createdStart"
+          v-model:end="searchConditions.createdEnd"
           label="作成日"
           tooltip="作成日を選択してください"
         />
@@ -215,7 +215,7 @@ const resetForm = () => {
       <template v-if="searchConditions.tab !== 'debits'">
         <v-col cols="12" md="3">
           <UiFormTextField
-            v-model="searchConditions.branchName"
+            v-model="searchConditions.branchCode"
             label="枝番号"
             tooltip="枝番号を入力してください"
             placeholder="枝番号を入力"

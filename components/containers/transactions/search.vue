@@ -4,10 +4,9 @@ import { useTransactionSearchQuery } from '@/composables/transactions/use-search
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
-// FIXME: プロパティ名をAPIのパラメータベースに統一する
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
-  branchName: '',
+  branchCode: '',
   departmentId: null,
   projectName: '',
   siteCode: '',
@@ -16,8 +15,8 @@ const searchConditions = ref<SearchConditions>({
   supplierId: null,
   recordingStart: '',
   recordingEnd: '',
-  startDate: '',
-  endDate: '',
+  createdStart: '',
+  createdEnd: '',
   categoryName: '',
   isSbRelated: null,
   debitsDate: '',
@@ -91,7 +90,7 @@ const reFetchTransactionsList = async () => {
 
     const params: TransactionApiRequest = {
       type: searchConditions.value.tab,
-      'branch-code': searchConditions.value.branchName,
+      'branch-code': searchConditions.value.branchCode,
       'department-id': searchConditions.value.departmentId ?? undefined,
       'project-name': searchConditions.value.projectName,
       'site-code': searchConditions.value.siteCode,
@@ -104,11 +103,11 @@ const reFetchTransactionsList = async () => {
       'recording-end': searchConditions.value.recordingEnd
         ? dayjs(searchConditions.value.recordingEnd).format('YYYY-MM-DD')
         : '',
-      'created-start': searchConditions.value.startDate
-        ? dayjs(searchConditions.value.startDate).format('YYYY-MM-DD')
+      'created-start': searchConditions.value.createdStart
+        ? dayjs(searchConditions.value.createdStart).format('YYYY-MM-DD')
         : '',
-      'created-end': searchConditions.value.endDate
-        ? dayjs(searchConditions.value.endDate).format('YYYY-MM-DD')
+      'created-end': searchConditions.value.createdEnd
+        ? dayjs(searchConditions.value.createdEnd).format('YYYY-MM-DD')
         : '',
       'category-name': searchConditions.value.categoryName || '',
       'is-sb-related':
