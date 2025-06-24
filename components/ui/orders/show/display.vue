@@ -1,31 +1,12 @@
 <script setup lang="ts">
+import { initialFormData } from '@/stores/orders/edit'
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
-// 後に削除される型宣言
 type Props = {
   items: OrdersEditData | undefined
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  items: () => ({
-    id: 0,
-    code: '',
-    department: '', // 部門名
-    name: '',
-    site: {
-      id: 0,
-      code: '',
-    },
-    project: {
-      id: 0,
-      code: '',
-      name: '',
-    },
-    constructionStatus: '',
-    managerName: '',
-    isSbRelated: false,
-    createdAt: '',
-    updatedAt: '',
-  }),
+  items: () => initialFormData,
 })
 const { items } = toRefs(props)
 

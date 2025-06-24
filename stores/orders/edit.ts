@@ -4,7 +4,7 @@ import type {
   UpdateOrderRequestBody,
 } from '~/stores/orders/types/api'
 
-const initialFormData: OrdersEditData = {
+export const initialFormData: OrdersEditData = {
   id: null,
   code: '',
   department: '',
