@@ -178,12 +178,15 @@ const resetForm = () => {
         />
       </v-col>
 
-      <!-- 計上月 -->
+      <!-- 計上期間 -->
       <v-col cols="12" md="3">
-        <UiFormMonth
-          v-model="searchConditions.recordingStart"
-          label="計上月"
-          tooltip="計上月を選択してください"
+        <UiFormMonthRange
+          v-model:start="searchConditions.recordingStart"
+          v-model:end="searchConditions.recordingEnd"
+          label="計上期間"
+          tooltip="計上期間を選択してください"
+          start-placeholder="開始月を選択"
+          end-placeholder="終了月を選択"
         />
       </v-col>
 
