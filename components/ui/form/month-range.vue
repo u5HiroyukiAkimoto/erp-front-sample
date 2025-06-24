@@ -105,7 +105,7 @@ const endDatePickerModel = computed({
         </template>
       </v-tooltip>
 
-      <div class="flex items-center gap-2 mt-1">
+      <div class="flex items-center gap-2">
         <!-- 開始月 -->
         <div class="flex-1">
           <VueDatePicker
