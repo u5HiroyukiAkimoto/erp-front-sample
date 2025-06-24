@@ -36,11 +36,6 @@ export const useValidateOrderForm = () => {
       }
     }
 
-    // サイトIDの必須チェック（ネストされたオブジェクト）
-    if (!formData.value.site?.code || formData.value.site.code === '') {
-      errors.push('サイトID')
-    }
-
     // プロジェクト名の必須チェック（ネストされたオブジェクト）
     if (!formData.value.project?.name || formData.value.project.name === '') {
       errors.push('プロジェクト名')

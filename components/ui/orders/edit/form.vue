@@ -37,7 +37,6 @@ const handleSubmit = () => {
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowTextField
         v-model="formData.site.code"
-        :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: 123456"
