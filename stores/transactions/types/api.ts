@@ -177,8 +177,8 @@ export type PostCreditApiRequest = {
 
 export type TransactionApiRequest = {
   type: Tabs
-  'start-date'?: string // YYYY-MM-DD 作成日(開始)
-  'end-date'?: string // YYYY-MM-DD 作成日(終了)
+  'created-start'?: string // YYYY-MM-DD 作成日(開始)
+  'created-end'?: string // YYYY-MM-DD 作成日(終了)
   'recording-start'?: string // YYYY-MM-DD 計上日(開始)
   'recording-end'?: string // YYYY-MM-DD 計上日(終了)
   'department-id'?: number // 部門ID

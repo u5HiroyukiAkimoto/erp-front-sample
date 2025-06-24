@@ -104,10 +104,10 @@ const reFetchTransactionsList = async () => {
       'recording-end': searchConditions.value.recordingEnd
         ? dayjs(searchConditions.value.recordingEnd).format('YYYY-MM-DD')
         : '',
-      'start-date': searchConditions.value.startDate
+      'created-start': searchConditions.value.startDate
         ? dayjs(searchConditions.value.startDate).format('YYYY-MM-DD')
         : '',
-      'end-date': searchConditions.value.endDate
+      'created-end': searchConditions.value.endDate
         ? dayjs(searchConditions.value.endDate).format('YYYY-MM-DD')
         : '',
       'category-name': searchConditions.value.categoryName || '',
