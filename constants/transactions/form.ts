@@ -19,7 +19,12 @@ export const INVOICE_TYPE_OPTIONS = [
   { label: '完了', value: 'FINAL' },
 ] as const
 
-export const CATEGORY_OPTIONS = [
+export const CREDIT_CATEGORY_OPTIONS = [
+  { label: '未成工事受入金', value: 1 },
+  { label: '完成工事高', value: 2 },
+] as const
+
+export const DEBIT_CATEGORY_OPTIONS = [
   { label: '外注', value: 1 },
   { label: '材料', value: 2 },
   { label: '立替', value: 3 },
