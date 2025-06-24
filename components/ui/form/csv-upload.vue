@@ -1,4 +1,10 @@
 <script setup lang="ts">
+type Props = {
+  isSimple?: boolean
+}
+
+const { isSimple } = defineProps<Props>()
+
 const fileData = defineModel<File[]>('fileData', {
   default: () => [],
 })
@@ -23,7 +29,7 @@ const handleFileChange = (files: File[]) => {
 }
 </script>
 <template>
-  <UiCardInfo bg-color="gray-light" icon="mdi-upload">
+  <UiCardInfo bg-color="gray-light" icon="mdi-upload" :is-tile="isSimple">
     <template #header>
       <p>CSVファイルを選択してアップロードしてください</p>
     </template>

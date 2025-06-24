@@ -1,46 +1,48 @@
 <script setup lang="ts">
-const fileData = defineModel<File[]>('fileData', {
-  default: () => [],
-})
-const errorMessage = defineModel<string>('errorMessage', {
-  default: '',
-})
-
-// validation
-const handleFileChange = (files: File[]) => {
-  const file = files[0]
-  if (!file) {
-    fileData.value = []
-    errorMessage.value = ''
-    return
-  }
-
-  if (!file.name.endsWith('.csv')) {
-    errorMessage.value = 'CSVファイルをアップロードしてください。'
-  } else {
-    errorMessage.value = ''
-  }
-}
+const fileData = ref<File[]>([])
+const errorMessage = ref('')
+const tab = ref<string | null>('credits')
 </script>
 <template>
-  <v-file-upload
-    v-model="fileData"
-    density="compact"
-    clearable
-    accept=".csv"
-    title="ドラックアンドドロップまたはファイルを選択"
-    icon="mdi-upload"
-    @update:model-value="handleFileChange"
+  <v-tabs
+    v-model="tab"
+    bg-color="gray-light"
+    grow
+    class="rounded-t-md"
+    selected-class="isSelected"
   >
-    <template #item="{ props: itemProps }">
-      <v-file-upload-item v-bind="itemProps" lines="one" nav>
-        <template #clear="{ props: clearProps }">
-          <v-btn color="danger" v-bind="clearProps" />
-        </template>
-      </v-file-upload-item>
-    </template>
-  </v-file-upload>
-  <p v-if="errorMessage" class="text-red-500 text-sm mt-2">
-    {{ errorMessage }}
-  </p>
+    <v-tab value="credits">入金情報登録</v-tab>
+    <v-tab value="debits">支払情報登録</v-tab>
+  </v-tabs>
+  <div class="border-2 border-primary-dark rounded-b-md">
+    <v-tabs-window v-model="tab">
+      <v-tabs-window-item value="credits">
+        <UiFormCsvUpload
+          v-model:file-data="fileData"
+          v-model:error-message="errorMessage"
+          is-simple
+      /></v-tabs-window-item>
+
+      <v-tabs-window-item value="debits">
+        <UiFormCsvUpload
+          v-model:file-data="fileData"
+          v-model:error-message="errorMessage"
+          is-simple
+      /></v-tabs-window-item>
+    </v-tabs-window>
+  </div>
 </template>
+
+<style scoped>
+:deep(.isSelected) {
+  @apply bg-primary-dark text-white;
+}
+
+:deep(.v-ripple__container) {
+  @apply bg-white opacity-10;
+}
+
+:deep(.v-tab__slider) {
+  @apply hidden;
+}
+</style>
