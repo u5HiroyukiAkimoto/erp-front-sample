@@ -6,8 +6,8 @@ import TextField from '~/components/ui/form/text-field.vue'
 // font-awesome-iconのモック
 vi.mock('font-awesome-icon', () => ({
   default: {
-    template: '<span>icon</span>'
-  }
+    template: '<span>icon</span>',
+  },
 }))
 
 describe('UiFormTextField', () => {
@@ -37,10 +37,14 @@ describe('UiFormTextField', () => {
     })
 
     // ツールチップ用のアイコンが表示されているか
-    expect(wrapper.find('font-awesome-icon').exists()).toBe(true)
-    
+    expect(wrapper.find('[data-testid="font-awesome-icon"]').exists()).toBe(
+      true
+    )
+
     // ツールチップのテキストが設定されているか
-    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(tooltip)
+    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(
+      tooltip
+    )
   })
 
   // タイプが正しく設定されるかのテスト
@@ -55,7 +59,9 @@ describe('UiFormTextField', () => {
     })
 
     // 入力タイプが正しく設定されているか
-    expect(wrapper.findComponent({ name: 'v-text-field' }).props('type')).toBe(type)
+    expect(wrapper.findComponent({ name: 'v-text-field' }).props('type')).toBe(
+      type
+    )
   })
 
   // プレフィックスが正しく表示されるかのテスト
@@ -70,7 +76,9 @@ describe('UiFormTextField', () => {
     })
 
     // プレフィックスが正しく設定されているか
-    expect(wrapper.findComponent({ name: 'v-text-field' }).props('prefix')).toBe(prefix)
+    expect(
+      wrapper.findComponent({ name: 'v-text-field' }).props('prefix')
+    ).toBe(prefix)
   })
 
   // プレースホルダーが正しく設定されるかのテスト
@@ -85,7 +93,9 @@ describe('UiFormTextField', () => {
     })
 
     // プレースホルダーが正しく設定されているか
-    expect(wrapper.findComponent({ name: 'v-text-field' }).props('placeholder')).toBe(placeholder)
+    expect(
+      wrapper.findComponent({ name: 'v-text-field' }).props('placeholder')
+    ).toBe(placeholder)
   })
 
   // 値変更時にイベントが発火するかのテスト
@@ -99,8 +109,10 @@ describe('UiFormTextField', () => {
 
     // テキストフィールド内で値の変更イベントをシミュレート
     const newValue = 'テスト入力値'
-    await wrapper.findComponent({ name: 'v-text-field' }).vm.$emit('update:modelValue', newValue)
-    
+    await wrapper
+      .findComponent({ name: 'v-text-field' })
+      .vm.$emit('update:modelValue', newValue)
+
     // 親コンポーネントにイベントが発火されたか確認
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
     expect(wrapper.emitted('update:modelValue')![0]).toEqual([newValue])

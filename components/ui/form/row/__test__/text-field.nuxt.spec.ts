@@ -53,7 +53,11 @@ describe('UiFormRowTextField', () => {
     })
 
     // アスタリスクアイコンが表示されているか
-    expect(wrapper.find('[icon="fas,asterisk"]').exists()).toBe(true)
+    expect(
+      wrapper
+        .find('[data-testid="font-awesome-icon"][icon="fas,asterisk"]')
+        .exists()
+    ).toBe(true)
   })
 
   // プレースホルダーが正しく設定されるかのテスト
@@ -92,11 +96,13 @@ describe('UiFormRowTextField', () => {
     const wrapper = await mountSuspended(TextField, {
       props: {
         label: 'ラベル',
-        modelValue: initialValue
+        modelValue: initialValue,
       },
     })
 
     // プロパティが正しく設定されているか検証
-    expect(wrapper.findComponent({ name: 'v-text-field' }).props('modelValue')).toBe(initialValue)
+    expect(
+      wrapper.findComponent({ name: 'v-text-field' }).props('modelValue')
+    ).toBe(initialValue)
   })
 })

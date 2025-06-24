@@ -6,8 +6,8 @@ import Select from '~/components/ui/form/select.vue'
 // font-awesome-iconのモック
 vi.mock('font-awesome-icon', () => ({
   default: {
-    template: '<span>icon</span>'
-  }
+    template: '<span>icon</span>',
+  },
 }))
 
 describe('UiFormSelect', () => {
@@ -39,10 +39,14 @@ describe('UiFormSelect', () => {
     })
 
     // ツールチップ用のアイコンが表示されているか
-    expect(wrapper.find('font-awesome-icon').exists()).toBe(true)
-    
+    expect(wrapper.find('[data-testid="font-awesome-icon"]').exists()).toBe(
+      true
+    )
+
     // ツールチップのテキストが設定されているか
-    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(tooltip)
+    expect(wrapper.findComponent({ name: 'v-tooltip' }).props('text')).toBe(
+      tooltip
+    )
   })
 
   // 選択肢が正しく表示されるかのテスト
@@ -57,14 +61,16 @@ describe('UiFormSelect', () => {
     })
 
     // v-selectにitemsが正しく渡されているか
-    expect(wrapper.findComponent({ name: 'v-select' }).props('items')).toEqual(items)
+    expect(wrapper.findComponent({ name: 'v-select' }).props('items')).toEqual(
+      items
+    )
   })
 
   // オブジェクト配列の選択肢が正しく表示されるかのテスト
   it('handles object items correctly', async () => {
     const items = [
       { text: '選択肢1', value: 'value1' },
-      { text: '選択肢2', value: 'value2' }
+      { text: '選択肢2', value: 'value2' },
     ]
     const wrapper = await mountSuspended(Select, {
       props: {
@@ -75,7 +81,9 @@ describe('UiFormSelect', () => {
     })
 
     // v-selectにitemsが正しく渡されているか
-    expect(wrapper.findComponent({ name: 'v-select' }).props('items')).toEqual(items)
+    expect(wrapper.findComponent({ name: 'v-select' }).props('items')).toEqual(
+      items
+    )
   })
 
   // 値変更時にイベントが発火するかのテスト
@@ -89,8 +97,10 @@ describe('UiFormSelect', () => {
     })
 
     // v-select内で値の変更イベントをシミュレート
-    await wrapper.findComponent({ name: 'v-select' }).vm.$emit('update:modelValue', '選択肢1')
-    
+    await wrapper
+      .findComponent({ name: 'v-select' })
+      .vm.$emit('update:modelValue', '選択肢1')
+
     // 親コンポーネントにイベントが発火されたか確認
     expect(wrapper.emitted('update:modelValue')).toBeTruthy()
     expect(wrapper.emitted('update:modelValue')![0]).toEqual(['選択肢1'])

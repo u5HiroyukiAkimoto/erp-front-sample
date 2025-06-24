@@ -62,7 +62,11 @@ describe('UiFormRowRadio', () => {
     })
 
     // アスタリスクアイコンが表示されているか
-    expect(wrapper.find('[icon="fas,asterisk"]').exists()).toBe(true)
+    expect(
+      wrapper
+        .find('[data-testid="font-awesome-icon"][icon="fas,asterisk"]')
+        .exists()
+    ).toBe(true)
   })
 
   // オプションが正しく表示されるかのテスト
