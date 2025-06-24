@@ -4,7 +4,7 @@ import {
   ERMC_NUM,
   NOTE_PAYMENT_NUM,
   SITE_OPTIONS,
-  CATEGORY_OPTIONS,
+  CREDIT_CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
@@ -278,7 +278,7 @@ const taxRateOptions = computed(() => {
         :required="true"
         label="科目名"
         tooltip="科目名を選択"
-        :options="CATEGORY_OPTIONS"
+        :options="CREDIT_CATEGORY_OPTIONS"
         class="border-b lg:border-r"
       />
 

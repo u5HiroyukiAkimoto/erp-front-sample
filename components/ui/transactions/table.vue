@@ -56,7 +56,7 @@ type Emit = {
   ]
 }
 
-const { items, perPage } = defineProps<Props>()
+const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
 // テーブルのカラム定義

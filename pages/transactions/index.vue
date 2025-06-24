@@ -56,10 +56,7 @@ onMounted(async () => {
   <UiTransactionsCreateButtons />
 
   <div class="mb-4">
-    <ContainersTransactionsSearch
-      v-model:fetching="fetching"
-      v-model:tab="currentTab"
-    />
+    <ContainersTransactionsSearch v-model="fetching" />
   </div>
   <div class="mb-4">
     <ContainersTransactionsTable :loading="fetching" />

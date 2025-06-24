@@ -7,5 +7,6 @@ export default defineVitestConfig({
     coverage: {
       exclude: [...coverageConfigDefaults.exclude, 'nuxt.config.ts'],
     },
+    setupFiles: ['./test/setup.ts'],
   },
 })
