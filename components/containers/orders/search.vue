@@ -1,16 +1,7 @@
 <script setup lang="ts">
-// 検索フォームのためのデータ
-type searchConditions = {
-  department: string
-  projectName: string
-  siteId: string
-  orderId: string
-  constructionName: string
-  constructionStatus: string
-  managerName: string
-}
+import type { SearchOrders } from '@/components/containers/orders/types/search'
 
-const searchConditions = ref<searchConditions>({
+const searchOrders = ref<SearchOrders>({
   department: '',
   projectName: '',
   siteId: '',
@@ -22,10 +13,8 @@ const searchConditions = ref<searchConditions>({
 
 // 検索実行関数
 const onSearch = () => {
-  console.log('payload:', searchConditions.value)
-
   // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.entries(searchConditions.value)
+  const filtered = Object.entries(searchOrders.value)
     .filter((entry) => {
       const val = entry[1]
       return val !== '' && val !== null && val !== undefined
@@ -50,7 +39,7 @@ const onSearch = () => {
       </div>
     </div>
 
-    <UiOrdersSearch v-model="searchConditions" @submit="onSearch" />
+    <UiOrdersSearch v-model="searchOrders" @submit="onSearch" />
   </div>
 </template>
 

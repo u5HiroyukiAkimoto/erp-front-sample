@@ -1,94 +1,69 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
-
-export type Item = {
-  select: boolean
-  orderId: string
-  siteId: string
-  projectName: string
-  SupplierName: string
-  constructionName: string
-  credits: string
-  debits: string
-}
+import type { TableDisplayOrder } from '@/components/containers/orders/types'
 
 type Props = {
-  items: Item[]
+  items: TableDisplayOrder[]
   perPage: number
   loading: boolean
-  isSearch?: boolean
 }
 
 type Emit = {
-  click: [item: Item]
+  click: [id: number | string]
 }
-
-const { items, perPage, isSearch } = defineProps<Props>()
+const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
-// テーブルのカラム定義
-const headers = computed(() => {
-  const base = [
-    {
-      title: 'オーダーID/物件ID',
-      value: 'orderId',
-      sortable: true,
-      cellProps: { class: 'text-nowrap' },
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: 'サイトID',
-      value: 'siteId',
-      sortable: true,
-      color: 'primary',
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: 'プロジェクト名',
-      value: 'projectName',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: '取引先',
-      value: 'SupplierName',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: '工事名',
-      value: 'constructionName',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-    },
-    {
-      title: '入金データ',
-      value: 'credits',
-      sortable: true,
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-      cellProps: { class: 'justify-center' },
-    },
-    {
-      title: '出金データ',
-      value: 'debits',
-      headerProps: { class: '!bg-primary-light text-nowrap' },
-      cellProps: { class: 'justify-center' },
-    },
-  ]
-  if (isSearch) {
-    base.unshift({
-      title: '選択',
-      value: 'select',
-      headerProps: {
-        class: '!bg-primary-light text-nowrap flex justify-center',
-      },
-      cellProps: { class: 'flex justify-center' },
-    })
-  }
-  return base
-})
+const headers = [
+  {
+    title: 'オーダーID/物件ID',
+    value: 'code',
+    sortable: true,
+    cellProps: { class: 'text-nowrap' },
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: 'サイトID',
+    value: 'siteCode',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: 'プロジェクト名',
+    value: 'projectName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '取引先',
+    value: 'SupplierName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '工事名',
+    value: 'name',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '入金データ',
+    value: 'creditsCount',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'justify-center' },
+  },
+  {
+    title: '出金データ',
+    value: 'debitsCount',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'justify-center' },
+  },
+] as const
 
-const onClickSelect = (item: Item) => {
-  emit('click', item)
+const onClickSelect = (e: Event, row: { item: TableDisplayOrder }) => {
+  const id: number | string = row.item.id
+  emit('click', id)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {
@@ -109,50 +84,27 @@ const pageText = (page: number, itemsPerPage: number) => {
       class="max-h-[600px]"
       hover
       fixed-header
-      item-selectable
       hide-default-footer
       @click:row="onClickSelect"
     >
-      <template #top="{ page, itemsPerPage }">
-        <div :class="{ 'flex justify-between items-center': isSearch }">
-          <p v-if="isSearch" class="text-gray text-sm">
-            詳細を確認・編集したい行にチェックをつけて「確認・編集」ボタンを押してください。
-          </p>
-          <v-data-table-footer
-            :items-per-page-options="PER_PAGE_OPTIONS"
-            items-per-page-text="表示件数"
-            :page-text="pageText(page, itemsPerPage)"
-            :items-per-page="perPage"
-            :items-length="items.length"
-          />
-        </div>
+      <template #loading>
+        <v-skeleton-loader type="table-row@10" />
       </template>
-      <template v-if="isSearch" #[`item.select`]="{ item }">
-        <v-checkbox-btn
-          v-model="item.select"
-          :value="item.orderId"
-          class="!flex-none"
-          color="primaryDark"
-          hide-details
+      <template #top="{ page, itemsPerPage }">
+        <v-data-table-footer
+          :items-per-page-options="PER_PAGE_OPTIONS"
+          items-per-page-text="表示件数"
+          :page-text="pageText(page, itemsPerPage)"
+          :items-per-page="perPage"
+          :items-length="items.length"
         />
       </template>
-      <template #[`item.credits`]="{ item }"> {{ item.credits }}件 </template>
-      <template #[`item.debits`]="{ item }"> {{ item.debits }}件 </template>
-    </v-data-table>
-    <div class="flex justify-center flex-wrap mt-10">
-      <v-btn
-        v-if="isSearch"
-        color="primaryDark"
-        size="large"
-        text="確認・編集"
-        type="submit"
-      />
-      <template v-else>
-        <p class="w-full mb-4 text-center">
-          このデータを登録しない場合は、再度CSVファイルをアップロードしてください
-        </p>
-        <v-btn color="primaryDark" size="large" text="登録" type="submit" />
+      <template #[`item.credits`]="{ item }">
+        {{ item.creditsCount }}件
       </template>
-    </div>
+      <template #[`item.debits`]="{ item }">
+        {{ item.debitsCount }}件
+      </template>
+    </v-data-table>
   </div>
 </template>
