@@ -1,7 +1,4 @@
-import type {
-  CategoryName,
-  InvoiceType,
-} from '@/components/containers/transactions/types'
+import type { InvoiceType } from '@/components/containers/transactions/types'
 import type { Tabs } from '@/components/containers/transactions/types/search'
 
 /**
@@ -180,22 +177,22 @@ export type PostCreditApiRequest = {
 
 export type TransactionApiRequest = {
   type: Tabs
-  'branch-name'?: string
-  department?: string
-  'project-name'?: string
-  'site-id'?: string
-  'order-id'?: number | null
-  'supplier-id'?: number | null
-  'work-name'?: string
-  'customer-name'?: string
-  'due-date'?: string // YYYY-MM-DD
-  'start-date'?: string // YYYY-MM-DD
-  'end-date'?: string // YYYY-MM-DD
-  'category-name'?: CategoryName | string
-  'is-sb-related'?: boolean | null
-  'debits-date'?: string // YYYY-MM-DD
-  'amount-min'?: number | null
-  'amount-max'?: number | null
-  'invoice-type'?: InvoiceType | string
-  remarks?: string
+  'start-date'?: string // YYYY-MM-DD 作成日(開始)
+  'end-date'?: string // YYYY-MM-DD 作成日(終了)
+  'recording-start'?: string // YYYY-MM-DD 計上日(開始)
+  'recording-end'?: string // YYYY-MM-DD 計上日(終了)
+  'department-id'?: number // 部門ID
+  'project-name'?: string // プロジェクト名
+  'site-code'?: string // サイトコード
+  'order-id'?: number // オーダーID
+  'supplier-id'?: number // 取引先ID
+  'order-name'?: string // オーダー名（工事名）
+  'category-name'?: string // 科目名
+  'is-sb-related'?: boolean // SB関連工事か否か
+  'min-amount'?: number // 最小金額
+  'max-amount'?: number // 最大金額
+  remarks?: string // 備考
+  'branch-code'?: string // 枝番
+  'expected-debit-date'?: string // YYYY-MM-DD 支払予定日
+  'debit-method'?: PaymentCategory // 出金方法
 }

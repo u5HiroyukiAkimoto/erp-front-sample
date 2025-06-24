@@ -76,20 +76,22 @@ const searchConditions = defineModel<SearchConditions>({
   default: {
     tab: 'all',
     branchName: '',
-    department: '',
+    departmentId: null,
     projectName: '',
-    siteId: '',
+    siteCode: '',
     orderId: null,
-    workName: '',
-    dueDate: '',
+    orderName: '',
     supplierId: null,
-    createAt: null,
+    recordingStart: '',
+    recordingEnd: '',
+    startDate: '',
+    endDate: '',
     categoryName: '',
     isSbRelated: null,
     debitsDate: '',
-    amountMin: '',
-    amountMax: '',
-    invoiceType: '',
+    amountMin: null,
+    amountMax: null,
+    paymentMethod: null,
     remarks: '',
   },
 })
@@ -103,13 +105,14 @@ const handleSubmit = () => {
 // 入力リセット関数
 const resetForm = () => {
   searchConditions.value.branchName = ''
-  searchConditions.value.department = ''
+  searchConditions.value.departmentId = null
   searchConditions.value.projectName = ''
-  searchConditions.value.siteId = ''
+  searchConditions.value.siteCode = ''
   searchConditions.value.orderId = null
+  searchConditions.value.orderName = ''
   searchConditions.value.supplierId = null
-  searchConditions.value.workName = ''
-  searchConditions.value.dueDate = ''
+  searchConditions.value.recordingStart = ''
+  searchConditions.value.recordingEnd = ''
   searchConditions.value.startDate = ''
   searchConditions.value.endDate = ''
   searchConditions.value.categoryName = ''
@@ -117,7 +120,7 @@ const resetForm = () => {
   searchConditions.value.debitsDate = ''
   searchConditions.value.amountMin = null
   searchConditions.value.amountMax = null
-  searchConditions.value.invoiceType = ''
+  searchConditions.value.paymentMethod = null
   searchConditions.value.remarks = ''
 }
 </script>
@@ -138,7 +141,7 @@ const resetForm = () => {
       <!-- 部門名/部門略称 -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="searchConditions.department"
+          v-model="searchConditions.departmentId"
           label="部門名/部門略称"
           tooltip="部門名または部門略称を選択してください"
           :items="departmentOptions"
@@ -159,7 +162,7 @@ const resetForm = () => {
       <!-- サイトID -->
       <v-col cols="12" md="3">
         <UiFormTextField
-          v-model="searchConditions.siteId"
+          v-model="searchConditions.siteCode"
           label="サイトID"
           tooltip="サイトIDを入力してください"
           placeholder="サイトIDを入力"
@@ -199,7 +202,7 @@ const resetForm = () => {
       <!-- 工事名 -->
       <v-col cols="12" md="3">
         <UiFormTextField
-          v-model="searchConditions.workName"
+          v-model="searchConditions.orderName"
           label="工事名"
           tooltip="工事名を入力してください"
           placeholder="工事名を入力"
@@ -229,7 +232,7 @@ const resetForm = () => {
       <!-- 計上月 -->
       <v-col cols="12" md="3">
         <UiFormMonth
-          v-model="searchConditions.dueDate"
+          v-model="searchConditions.recordingStart"
           label="計上月"
           tooltip="計上月を選択してください"
         />
@@ -283,7 +286,7 @@ const resetForm = () => {
         <!-- 支払方法 -->
         <v-col cols="12" md="3">
           <UiFormSelect
-            v-model="searchConditions.invoiceType"
+            v-model="searchConditions.paymentMethod"
             label="支払方法"
             tooltip="支払方法を選択してください"
             :items="invoiceTypeOptions"

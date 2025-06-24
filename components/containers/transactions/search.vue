@@ -8,13 +8,14 @@ import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
   branchName: '',
-  department: '',
+  departmentId: null,
   projectName: '',
-  siteId: '',
+  siteCode: '',
   orderId: null,
-  workName: '',
+  orderName: '',
   supplierId: null,
-  dueDate: '',
+  recordingStart: '',
+  recordingEnd: '',
   startDate: '',
   endDate: '',
   categoryName: '',
@@ -22,7 +23,7 @@ const searchConditions = ref<SearchConditions>({
   debitsDate: '',
   amountMin: null,
   amountMax: null,
-  invoiceType: '',
+  paymentMethod: null,
   remarks: '',
 })
 
@@ -90,15 +91,18 @@ const reFetchTransactionsList = async () => {
 
     const params: TransactionApiRequest = {
       type: searchConditions.value.tab,
-      'branch-name': searchConditions.value.branchName,
-      department: searchConditions.value.department,
+      'branch-code': searchConditions.value.branchName,
+      'department-id': searchConditions.value.departmentId ?? undefined,
       'project-name': searchConditions.value.projectName,
-      'site-id': searchConditions.value.siteId,
-      'order-id': searchConditions.value.orderId,
-      'work-name': searchConditions.value.workName,
-      'supplier-id': searchConditions.value.supplierId,
-      'due-date': searchConditions.value.dueDate
-        ? dayjs(searchConditions.value.dueDate).format('YYYY-MM-DD')
+      'site-code': searchConditions.value.siteCode,
+      'order-id': searchConditions.value.orderId ?? undefined,
+      'order-name': searchConditions.value.orderName,
+      'supplier-id': searchConditions.value.supplierId ?? undefined,
+      'recording-start': searchConditions.value.recordingStart
+        ? dayjs(searchConditions.value.recordingStart).format('YYYY-MM-DD')
+        : '',
+      'recording-end': searchConditions.value.recordingEnd
+        ? dayjs(searchConditions.value.recordingEnd).format('YYYY-MM-DD')
         : '',
       'start-date': searchConditions.value.startDate
         ? dayjs(searchConditions.value.startDate).format('YYYY-MM-DD')
@@ -107,13 +111,16 @@ const reFetchTransactionsList = async () => {
         ? dayjs(searchConditions.value.endDate).format('YYYY-MM-DD')
         : '',
       'category-name': searchConditions.value.categoryName || '',
-      'is-sb-related': searchConditions.value.isSbRelated,
-      'debits-date': searchConditions.value.debitsDate
+      'is-sb-related':
+        searchConditions.value.isSbRelated !== null
+          ? searchConditions.value.isSbRelated
+          : undefined,
+      'expected-debit-date': searchConditions.value.debitsDate
         ? dayjs(searchConditions.value.debitsDate).format('YYYY-MM-DD')
         : '',
-      'amount-min': searchConditions.value.amountMin || null,
-      'amount-max': searchConditions.value.amountMax || null,
-      'invoice-type': searchConditions.value.invoiceType || '',
+      'min-amount': searchConditions.value.amountMin || undefined,
+      'max-amount': searchConditions.value.amountMax || undefined,
+      'debit-method': searchConditions.value.paymentMethod || undefined,
       remarks: searchConditions.value.remarks,
     }
 

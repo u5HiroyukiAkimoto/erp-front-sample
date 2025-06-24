@@ -1,7 +1,5 @@
-import type {
-  CategoryName,
-  InvoiceType,
-} from '@/components/containers/transactions/types'
+import type { CategoryName } from '@/components/containers/transactions/types'
+import type { PaymentCategory } from '@/stores/transactions/types/api'
 
 export type Tabs = 'all' | 'credits' | 'debits'
 
@@ -9,27 +7,21 @@ export type Tabs = 'all' | 'credits' | 'debits'
 export type SearchConditions = {
   tab: Tabs
   branchName: string
-  department: string
+  departmentId: number | null
   projectName: string
-  siteId: string
+  siteCode: string
   orderId: number | null
   supplierId: number | null
-  workName: string
-  dueDate: string | Date
+  orderName: string
+  recordingStart: string | Date
+  recordingEnd: string | Date
   categoryName: CategoryName | string
   isSbRelated: boolean | null
   debitsDate: string | Date
   amountMin: number | null
   amountMax: number | null
-  invoiceType: InvoiceType | string
+  paymentMethod: PaymentCategory | null
   remarks: string
   startDate: string | Date
   endDate: string | Date
 }
-
-export type TabSpecificData = Partial<
-  Pick<
-    SearchConditions,
-    'debitsDate' | 'invoiceType'
-  >
->
