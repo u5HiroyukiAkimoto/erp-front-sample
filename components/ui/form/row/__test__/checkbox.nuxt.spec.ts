@@ -51,7 +51,11 @@ describe('CheckboxComponent', () => {
       },
     })
     // アスタリスクアイコンが表示されている
-    expect(wrapper.find('[icon="fas,asterisk"]').exists()).toBe(true)
+    expect(
+      wrapper
+        .find('[data-testid="font-awesome-icon"][icon="fas,asterisk"]')
+        .exists()
+    ).toBe(true)
   })
 
   it('renders one v-checkbox-btn per option', async () => {

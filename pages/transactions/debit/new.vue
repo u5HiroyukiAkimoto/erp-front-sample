@@ -19,25 +19,36 @@ const { showSuccess } = snackbarStore
 const debitStore = useDebitStore()
 const { resetForm, postDebitData } = debitStore
 
+const supplierStore = useSupplierStore()
+const { fetchSuppliers } = supplierStore
+
 const { handleApiError } = useApiErrorHandling()
 
 onMounted(async () => {
   resetForm()
+  fetching.value = true
   await fetchOrderList()
+  await fetchSupplierList()
+  fetching.value = false
 })
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
 const fetching = ref(false)
 const fetchOrderList = async () => {
-  fetching.value = true
   const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
   try {
     await fetchOrders(departmentId)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
-  } finally {
-    fetching.value = false
+  }
+}
+
+const fetchSupplierList = async () => {
+  try {
+    await fetchSuppliers()
+  } catch (err) {
+    handleApiError(err, '取引先データの取得に失敗しました。')
   }
 }
 

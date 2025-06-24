@@ -4,6 +4,7 @@ import type { Item as UiTransactionsTableItem } from '@/components/ui/transactio
 
 export type Item = {
   id: string
+  code: string
   type: '入金' | '出金'
   department: string
   project: string
@@ -55,7 +56,7 @@ type Emit = {
   ]
 }
 
-const { items, perPage } = defineProps<Props>()
+const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
 // テーブルのカラム定義
@@ -88,7 +89,7 @@ const headers = [
   },
   {
     title: 'オーダーID',
-    value: 'orderId',
+    value: 'code',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
