@@ -11,7 +11,7 @@ import type {
 } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
-const initialFormData: TransactionDebitFormData = {
+export const initialFormData: TransactionDebitFormData = {
   orderNumber: '',
   orderId: '',
   orderCode: '',

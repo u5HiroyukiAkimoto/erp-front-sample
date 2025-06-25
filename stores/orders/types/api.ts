@@ -7,3 +7,33 @@ export type OrderApiResponse = {
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }
+
+type Site = {
+  id: number // サイトID
+  code: string // サイトコード
+}
+
+type Project = {
+  id: number // プロジェクトID
+  code: string // プロジェクトコード
+  name: string // プロジェクト名
+}
+
+export type GetOrderResponseById = {
+  id: number // オーダーID
+  code: string // オーダーコード(オーダー番号)
+  name: string // オーダー名(工事名)
+  site: Site | null // サイト情報
+  project: Project // プロジェクト情報
+  is_sb_related: boolean // SB関連フラグ
+  created_at: string // 作成日時
+  updated_at: string // 更新日時
+}
+
+export type UpdateOrderRequestBody = {
+  code: string // オーダーコード(オーダー番号)
+  name: string // オーダー名(工事名)
+  site_id: number // サイトID
+  project_id: number // プロジェクトID
+  is_sb_related: boolean // SB関連フラグ
+}

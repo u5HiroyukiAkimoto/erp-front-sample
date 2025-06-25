@@ -16,7 +16,9 @@ onMounted(async () => {
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
+
 const fetching = ref(false)
+
 const fetchOrderList = async () => {
   fetching.value = true
   const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
@@ -30,15 +32,6 @@ const fetchOrderList = async () => {
 }
 </script>
 <template>
-  <v-overlay
-    v-model="fetching"
-    class="align-center justify-center"
-    persistent
-    scrim="blue-grey-darken-1"
-  >
-    <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay>
-
   <!-- オーダーID情報の登録ボタン -->
   <UiOrdersCreateButtons />
 

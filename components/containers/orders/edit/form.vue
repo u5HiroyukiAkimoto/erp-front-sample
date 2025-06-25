@@ -1,25 +1,84 @@
 <script setup lang="ts">
-import type { CommonItem as UiOrdersEditTableCommonItem } from '~/components/ui/orders/edit/form.vue'
+import { useValidateOrderForm } from '@/composables/orders/use-validate-order-form'
 
-type Props = {
-  isEditable?: boolean
+const snackbarStore = useSnackbarStore()
+const { showSuccess, showError } = snackbarStore
+
+const orderEditStore = useOrderEditStore()
+const { order } = storeToRefs(orderEditStore)
+const { getOrderById, resetOrder, postOrder, putOrder } = orderEditStore
+
+const { handleApiError } = useApiErrorHandling()
+
+const route = useRoute()
+const id = Number(route.params.id)
+const isNewPage = computed(() => route.name === 'orders-new')
+
+onMounted(async () => {
+  resetOrder()
+  if (isNewPage.value) return
+  await fetchOrderById()
+})
+
+const isFetching = defineModel<boolean>({
+  default: false,
+})
+
+const fetchOrderById = async () => {
+  isFetching.value = true
+  try {
+    await getOrderById(id)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    isFetching.value = false
+  }
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
-const { isEditable } = props
+const updateOrder = async () => {
+  try {
+    if (isNewPage.value) {
+      await postOrder()
+      navigateTo({ name: 'orders' })
+      showSuccess('オーダーを新規登録しました')
+      return
+    }
 
-// サンプルデータ
-const commonItems: UiOrdersEditTableCommonItem = reactive({
-  orderId: '123',
-  siteId: '12345',
-  constructionName: '工事名工事名',
-})
+    await putOrder(id)
+    navigateTo({ name: 'orders-id', params: { id } })
+    showSuccess('オーダーを更新しました')
+  } catch (err) {
+    handleApiError(err, 'オーダーの保存に失敗しました。')
+  }
+}
+
+const { validate } = useValidateOrderForm()
+const onSubmit = async () => {
+  const errors = validate(order)
+  if (errors.length > 0) {
+    showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
+    return
+  }
+
+  isFetching.value = true
+  await updateOrder()
+  isFetching.value = false
+}
+
+const onClickCancel = () => {
+  if (isNewPage.value) {
+    navigateTo({ name: 'orders' })
+    return
+  }
+  navigateTo({ name: 'orders-id', params: { id } })
+}
 </script>
 
 <template>
-  <form>
-    <UiOrdersEditForm v-model:common-items="commonItems" :is-editable />
-  </form>
+  <UiLoading :is-fetching />
+  <UiOrdersEditForm
+    v-model="order"
+    @submit="onSubmit"
+    @cancel="onClickCancel"
+  />
 </template>

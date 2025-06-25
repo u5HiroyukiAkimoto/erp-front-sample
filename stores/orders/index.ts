@@ -1,4 +1,3 @@
-import { defineStore } from 'pinia'
 import type { LocationQuery } from 'vue-router'
 import type { OrderData } from '@/components/containers/orders/types'
 import type { OrderApiResponse } from '~/stores/orders/types/api'
