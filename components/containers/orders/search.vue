@@ -16,21 +16,33 @@ const searchOrders = ref<SearchOrders>({
 const router = useRouter()
 const { setSearchConditionsFromQuery, buildQueryParams } = useOrderSearchQuery()
 
-// マウント時にURLクエリパラメータから検索条件を復元
+const orderStore = useOrderStore()
+const { fetchOrdersFromSearch } = orderStore
+
+const { handleApiError } = useApiErrorHandling()
+
+const fetching = defineModel<boolean>()
+
 onMounted(() => {
   setSearchConditionsFromQuery(router.currentRoute.value.query, searchOrders)
 })
 
-// 検索実行関数
-const onSearch = () => {
-  const queryParams = buildQueryParams(searchOrders.value)
-
-  // URLクエリパラメータを更新してページナビゲーション
-  if (queryParams) {
-    router.push(`/orders?${queryParams}`)
-  } else {
-    router.push('/orders')
+const reFetchOrders = async () => {
+  try {
+    fetching.value = true
+    await fetchOrdersFromSearch(searchOrders.value)
+  } catch (error) {
+    handleApiError(error, 'オーダーの再取得に失敗しました。')
+  } finally {
+    fetching.value = false
   }
+}
+
+const onSearch = async () => {
+  const queryParams = buildQueryParams(searchOrders.value)
+  const newUrl = queryParams ? `/orders?${queryParams}` : '/orders'
+  router.push(newUrl)
+  await reFetchOrders()
 }
 
 const departmentOptions = computed(() => {

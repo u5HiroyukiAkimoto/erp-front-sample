@@ -19,6 +19,16 @@ type Project = {
   name: string // プロジェクト名
 }
 
+export type GetOrdersParams = {
+  department_id?: string // 部門ID
+  code?: string // オーダーコード(オーダー番号)
+  name?: string // オーダー名(工事名)
+  site_code?: string // サイトコード
+  project_name?: string // プロジェクト名
+  construction_status?: string // 工事ステータス
+  manager_name?: string // 担当者名
+}
+
 export type GetOrderResponseById = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)

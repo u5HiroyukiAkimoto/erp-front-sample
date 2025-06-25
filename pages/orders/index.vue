@@ -36,7 +36,7 @@ const fetchOrderList = async () => {
   <UiOrdersCreateButtons />
 
   <div class="mb-4">
-    <ContainersOrdersSearch />
+    <ContainersOrdersSearch :fetching />
   </div>
   <div class="mb-4">
     <ContainersOrdersTable :fetching />
