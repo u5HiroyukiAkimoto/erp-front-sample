@@ -1,10 +1,10 @@
 type Site = {
-  id: number // サイトID
+  id: number | null // サイトID
   code: string // サイトコード
 }
 
 type Project = {
-  id: number // プロジェクトID
+  id: number | null // プロジェクトID
   code: string // プロジェクトコード
   name: string // プロジェクト名
 }
@@ -24,7 +24,7 @@ export type OrderData = {
 }
 
 type BaseAutoCompleteOption = {
-  value: number | string
+  value: number
   title: string
 }
 export type ProjectOption = BaseAutoCompleteOption

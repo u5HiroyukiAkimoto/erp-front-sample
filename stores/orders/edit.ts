@@ -10,11 +10,11 @@ export const initialOrdersFormData: OrdersEditData = {
   department: '',
   name: '',
   site: {
-    id: 0,
+    id: null,
     code: '',
   },
   project: {
-    id: 0,
+    id: null,
     code: '',
     name: '',
   },

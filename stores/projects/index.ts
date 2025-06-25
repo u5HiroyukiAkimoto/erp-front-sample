@@ -7,13 +7,13 @@ export const useProjectStore = defineStore('project', () => {
   const projects = ref<ProjectData[]>([])
 
   const fetchProjects = async () => {
-    const response = await $fetch<ProjectApiResponse[]>('/v1/suppliers', {
+    const response = await $fetch<ProjectApiResponse[]>('/v1/projects', {
       method: 'GET',
       baseURL: BASE_URL,
     })
 
     projects.value = response.map((project) => ({
-      id: project.id,
+      id: Number(project.id),
       code: project.code,
       name: project.name,
       department: {

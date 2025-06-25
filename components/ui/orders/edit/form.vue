@@ -53,16 +53,6 @@ const handleSubmit = () => {
         class="lg:border-r border-t"
       />
 
-      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
-      <!-- <UiFormRowTextField
-        v-model="formData.project.name"
-        :required="true"
-        label="プロジェクト名"
-        tooltip="プロジェクトIDを入力すると表示されます"
-        placeholder="例: プロジェクト XXX"
-        class="lg:border-r border-t lg:border-l"
-      /> -->
-
       <UiFormRowAutocomplete
         v-model="formData.project.id"
         :required="true"

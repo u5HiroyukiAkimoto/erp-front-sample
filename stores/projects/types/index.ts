@@ -4,7 +4,7 @@ type Department = {
   name: string // 部門名
 }
 export type ProjectData = {
-  id: string
+  id: number
   code: string
   name: string
   department: Department
