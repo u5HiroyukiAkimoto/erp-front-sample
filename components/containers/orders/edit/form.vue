@@ -20,7 +20,10 @@ onMounted(async () => {
   await fetchOrderById()
 })
 
-const isFetching = ref(false)
+const isFetching = defineModel<boolean>({
+  default: false,
+})
+
 const fetchOrderById = async () => {
   isFetching.value = true
   try {
