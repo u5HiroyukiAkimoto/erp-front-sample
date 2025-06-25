@@ -17,7 +17,10 @@ const isNewPage = computed(() => route.name === 'orders-new')
 onMounted(async () => {
   resetOrder()
   if (isNewPage.value) return
+  isFetching.value = true
   await fetchOrderById()
+  await fetchProjectList()
+  isFetching.value = false
 })
 
 const isFetching = defineModel<boolean>({
@@ -25,13 +28,27 @@ const isFetching = defineModel<boolean>({
 })
 
 const fetchOrderById = async () => {
-  isFetching.value = true
   try {
     await getOrderById(id)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
-  } finally {
-    isFetching.value = false
+  }
+}
+
+const projectStore = useProjectStore()
+const { fetchProjects } = projectStore
+const { projects } = storeToRefs(projectStore)
+const projectOptions = computed(() => {
+  return projects.value.map((project) => ({
+    title: project.name,
+    value: project.id,
+  }))
+})
+const fetchProjectList = async () => {
+  try {
+    await fetchProjects()
+  } catch (err) {
+    handleApiError(err, 'プロジェクトの取得に失敗しました。')
   }
 }
 
@@ -78,6 +95,7 @@ const onClickCancel = () => {
   <UiLoading :is-fetching />
   <UiOrdersEditForm
     v-model="order"
+    :projects="projectOptions"
     @submit="onSubmit"
     @cancel="onClickCancel"
   />

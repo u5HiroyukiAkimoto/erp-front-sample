@@ -22,3 +22,9 @@ export type OrderData = {
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
 }
+
+type BaseAutoCompleteOption = {
+  value: number | string
+  title: string
+}
+export type ProjectOption = BaseAutoCompleteOption

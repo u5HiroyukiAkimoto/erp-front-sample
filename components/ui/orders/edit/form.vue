@@ -4,8 +4,18 @@ import {
   CONSTRUCTION_STATUS_OPTIONS,
   SB_RELATED_WORK_OPTIONS,
 } from '@/constants/orders'
+import type {
+  OrderData as OrdersEditData,
+  ProjectOption,
+} from '@/components/containers/orders/edit/types'
 
-import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
+type Props = {
+  projects?: ProjectOption[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  projects: () => [],
+})
 
 const formData = defineModel<OrdersEditData>({
   default: initialOrdersFormData,
@@ -44,12 +54,22 @@ const handleSubmit = () => {
       />
 
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
-      <UiFormRowTextField
+      <!-- <UiFormRowTextField
         v-model="formData.project.name"
         :required="true"
         label="プロジェクト名"
         tooltip="プロジェクトIDを入力すると表示されます"
         placeholder="例: プロジェクト XXX"
+        class="lg:border-r border-t lg:border-l"
+      /> -->
+
+      <UiFormRowAutocomplete
+        v-model="formData.project.id"
+        :required="true"
+        label="プロジェクト名"
+        tooltip="プロジェクトIDを入力すると表示されます"
+        placeholder="例: プロジェクト XXX"
+        :items="props.projects"
         class="lg:border-r border-t lg:border-l"
       />
 
