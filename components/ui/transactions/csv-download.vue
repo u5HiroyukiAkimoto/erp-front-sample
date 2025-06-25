@@ -87,7 +87,7 @@ function buildCsvHeader(headers: Header[]) {
 
 const makeDownloadDate = () => {
   return new Date()
-    .toLocaleDateString('ja-JP', {
+    .toLocaleString('ja-JP', {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
@@ -112,6 +112,7 @@ const downloadCsv = () => {
   link.href = url
   link.download = '入出金一覧_' + makeDownloadDate() + '.csv'
   link.click()
+  URL.revokeObjectURL(url)
 }
 </script>
 
