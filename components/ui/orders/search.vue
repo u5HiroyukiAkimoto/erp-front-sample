@@ -1,44 +1,6 @@
 <script setup lang="ts">
-const departmentOptions = [
-  {
-    label: '全て',
-    value: '',
-  },
-  {
-    label: '営業部',
-    value: '営業部',
-  },
-  {
-    label: '技術部',
-    value: '技術部',
-  },
-  {
-    label: '管理部',
-    value: '管理部',
-  },
-  {
-    label: '総務部',
-    value: '総務部',
-  },
-]
-const constructionStatusOptions = [
-  {
-    label: '全て',
-    value: '',
-  },
-  {
-    label: '工事前',
-    value: '工事前',
-  },
-  {
-    label: '工事中',
-    value: '工事中',
-  },
-  {
-    label: '完成',
-    value: '完成',
-  },
-]
+import { CONSTRUCTION_STATUS_OPTIONS } from '@/constants/orders'
+import type { DEPARTMENT_OPTIONS } from '@/constants/orders'
 
 type searchConditions = {
   department: string
@@ -49,6 +11,11 @@ type searchConditions = {
   constructionStatus: string
   managerName: string
 }
+
+type Props = {
+  departmentOptions: typeof DEPARTMENT_OPTIONS
+}
+const props = defineProps<Props>()
 
 const searchConditions = defineModel<searchConditions>({
   default: {
@@ -89,7 +56,7 @@ const resetForm = () => {
           v-model="searchConditions.department"
           label="部門名/部門略称"
           tooltip="部門名または部門略称を選択してください"
-          :items="departmentOptions"
+          :items="props.departmentOptions"
         />
       </v-col>
 
@@ -135,7 +102,7 @@ const resetForm = () => {
           v-model="searchConditions.constructionStatus"
           label="工事の状態"
           tooltip="工事の状態を選択してください"
-          :items="constructionStatusOptions"
+          :items="CONSTRUCTION_STATUS_OPTIONS"
         />
       </v-col>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { DEPARTMENT_OPTIONS } from '@/constants/orders'
 import type { SearchOrders } from '@/components/containers/orders/types/search'
 
 const searchOrders = ref<SearchOrders>({
@@ -28,6 +29,13 @@ const onSearch = () => {
 
   console.log('検索条件用パラメーター:', queryParams)
 }
+
+const departmentOptions = computed(() => {
+  return DEPARTMENT_OPTIONS.map((option) => ({
+    label: option.label,
+    value: option.value,
+  }))
+})
 </script>
 
 <template>
@@ -39,7 +47,11 @@ const onSearch = () => {
       </div>
     </div>
 
-    <UiOrdersSearch v-model="searchOrders" @submit="onSearch" />
+    <UiOrdersSearch
+      v-model="searchOrders"
+      :department-options
+      @submit="onSearch"
+    />
   </div>
 </template>
 
