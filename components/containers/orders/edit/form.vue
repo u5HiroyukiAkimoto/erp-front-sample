@@ -18,11 +18,13 @@ onMounted(async () => {
   isFetching.value = true
   try {
     resetOrder()
-    await fetchProjectList()
-    await fetchSiteList()
 
-    if (isNewPage.value) return
-    await fetchOrderById()
+    const promises = [fetchProjectList(), fetchSiteList()]
+    if (!isNewPage.value) {
+      promises.push(fetchOrderById())
+    }
+
+    await Promise.all(promises)
   } finally {
     isFetching.value = false
   }
