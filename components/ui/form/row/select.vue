@@ -12,7 +12,6 @@ interface Props {
   isEditable?: boolean
 }
 
-// eslint-disable-next-line no-unused-vars
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   required: false,
