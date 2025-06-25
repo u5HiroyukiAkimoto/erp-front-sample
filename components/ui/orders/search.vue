@@ -51,7 +51,7 @@ const resetForm = () => {
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
       <!-- 部門名/部門略称 -->
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="2">
         <UiFormSelect
           v-model="searchConditions.department"
           label="部門名/部門略称"
@@ -61,7 +61,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- サイトID -->
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="5">
         <UiFormTextField
           v-model="searchConditions.siteId"
           label="サイトID"
@@ -70,7 +70,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- オーダーID/物件ID -->
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="5">
         <UiFormTextField
           v-model="searchConditions.orderId"
           label="オーダーID/物件ID"
@@ -79,7 +79,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- プロジェクト名 -->
-      <v-col cols="12" md="12">
+      <v-col cols="12" md="4">
         <UiFormTextField
           v-model="searchConditions.projectName"
           label="プロジェクト名"
@@ -97,7 +97,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 工事の状態 -->
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="2">
         <UiFormSelect
           v-model="searchConditions.constructionStatus"
           label="工事の状態"
@@ -107,7 +107,7 @@ const resetForm = () => {
       </v-col>
 
       <!-- 担当者 -->
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="2">
         <UiFormTextField
           v-model="searchConditions.managerName"
           label="担当者"
