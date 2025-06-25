@@ -38,11 +38,11 @@ export const useOrderStore = defineStore('order', () => {
     const fieldMapping: Record<keyof SearchOrders, keyof GetOrdersParams> = {
       code: 'code',
       name: 'name',
-      siteCode: 'site_code',
-      projectName: 'project_name',
-      departmentId: 'department_id',
-      managerName: 'manager_name',
-      constructionStatus: 'construction_status',
+      siteCode: 'site-code',
+      projectName: 'project-name',
+      departmentId: 'department-id',
+      managerName: 'manager-name',
+      constructionStatus: 'construction-status',
     }
 
     const params: GetOrdersParams = {}

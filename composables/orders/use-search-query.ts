@@ -5,13 +5,13 @@ import type { GetOrdersParams } from '@/stores/orders/types/api'
 export const useOrderSearchQuery = () => {
   // APIクエリパラメータキーからSearchOrdersキーへのマッピング
   const apiToSearchMap: Record<keyof GetOrdersParams, keyof SearchOrders> = {
-    department_id: 'departmentId',
-    project_name: 'projectName',
-    site_code: 'siteCode',
+    'department-id': 'departmentId',
+    'project-name': 'projectName',
+    'site-code': 'siteCode',
     code: 'code',
     name: 'name',
-    construction_status: 'constructionStatus',
-    manager_name: 'managerName',
+    'construction-status': 'constructionStatus',
+    'manager-name': 'managerName',
   }
 
   const setSearchConditionsFromQuery = (
@@ -59,13 +59,13 @@ export const useOrderSearchQuery = () => {
 
   const buildQueryParams = (searchConditions: SearchOrders) => {
     const baseData: GetOrdersParams = {
-      department_id: searchConditions.departmentId || undefined,
-      project_name: searchConditions.projectName || undefined,
-      site_code: searchConditions.siteCode || undefined,
+      'department-id': searchConditions.departmentId || undefined,
+      'project-name': searchConditions.projectName || undefined,
+      'site-code': searchConditions.siteCode || undefined,
       code: searchConditions.code || undefined,
       name: searchConditions.name || undefined,
-      construction_status: searchConditions.constructionStatus || undefined,
-      manager_name: searchConditions.managerName || undefined,
+      'construction-status': searchConditions.constructionStatus || undefined,
+      'manager-name': searchConditions.managerName || undefined,
     }
 
     const filtered = Object.fromEntries(
