@@ -20,3 +20,4 @@ type BaseAutoCompleteOption = {
   title: string
 }
 export type ProjectOption = BaseAutoCompleteOption
+export type SiteOption = BaseAutoCompleteOption

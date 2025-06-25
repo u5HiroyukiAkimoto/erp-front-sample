@@ -37,7 +37,7 @@ export const useValidateOrderForm = () => {
     }
 
     // プロジェクト名の必須チェック（ネストされたオブジェクト）
-    if (!formData.value.project?.name || formData.value.project.name === '') {
+    if (!formData.value.projectId) {
       errors.push('プロジェクト名')
     }
 

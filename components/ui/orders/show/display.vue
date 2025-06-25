@@ -30,14 +30,14 @@ const sbRelatedLabel = computed(() =>
     />
 
     <UiFormRowDisplay
-      :model-value="items.site.code"
+      :model-value="items.siteCode"
       label="サイトID"
       tooltip="サイトIDを入力"
       class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
-      :model-value="items.project.name"
+      :model-value="items.projectName"
       label="プロジェクト名"
       tooltip="プロジェクトIDを入力すると表示されます"
       class="lg:border-l lg:border-r border-t"

@@ -17,6 +17,7 @@ const isNewPage = computed(() => route.name === 'orders-new')
 onMounted(async () => {
   resetOrder()
   await fetchProjectList()
+  await fetchSiteList()
 
   if (isNewPage.value) return
   await fetchOrderById()
@@ -51,6 +52,25 @@ const fetchProjectList = async () => {
     await fetchProjects()
   } catch (err) {
     handleApiError(err, 'プロジェクトの取得に失敗しました。')
+  }
+  isFetching.value = false
+}
+
+const siteStore = useSiteStore()
+const { fetchSites } = siteStore
+const { sites } = storeToRefs(siteStore)
+const siteOptions = computed(() => {
+  return sites.value.map((site) => ({
+    title: site.code,
+    value: site.id,
+  }))
+})
+const fetchSiteList = async () => {
+  isFetching.value = true
+  try {
+    await fetchSites()
+  } catch (err) {
+    handleApiError(err, 'サイトの取得に失敗しました。')
   }
   isFetching.value = false
 }
@@ -99,6 +119,7 @@ const onClickCancel = () => {
   <UiOrdersEditForm
     v-model="order"
     :projects="projectOptions"
+    :sites="siteOptions"
     @submit="onSubmit"
     @cancel="onClickCancel"
   />

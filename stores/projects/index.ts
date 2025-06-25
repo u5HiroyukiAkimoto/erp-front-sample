@@ -16,6 +16,7 @@ export const useProjectStore = defineStore('project', () => {
       id: Number(project.id),
       code: project.code,
       name: project.name,
+      // MEMO: departmentは部門テーブルとプロジェクトテーブルで一体多の関係のため配列で来る可能性がある
       department: {
         id: project.department.id,
         code: project.department.code,
