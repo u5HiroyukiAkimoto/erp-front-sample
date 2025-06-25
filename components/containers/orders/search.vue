@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DEPARTMENT_OPTIONS } from '@/constants/orders'
 import type { SearchOrders } from '@/components/containers/orders/types/search'
+import { useOrderSearchQuery } from '@/composables/orders/use-search-query'
 
 const searchOrders = ref<SearchOrders>({
   code: '',
@@ -12,22 +13,24 @@ const searchOrders = ref<SearchOrders>({
   constructionStatus: '',
 })
 
+const router = useRouter()
+const { setSearchConditionsFromQuery, buildQueryParams } = useOrderSearchQuery()
+
+// マウント時にURLクエリパラメータから検索条件を復元
+onMounted(() => {
+  setSearchConditionsFromQuery(router.currentRoute.value.query, searchOrders)
+})
+
 // 検索実行関数
 const onSearch = () => {
-  // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.entries(searchOrders.value)
-    .filter((entry) => {
-      const val = entry[1]
-      return val !== '' && val !== null && val !== undefined
-    })
-    .reduce<Record<string, string>>((acc, [key, val]) => {
-      acc[key] = String(val)
-      return acc
-    }, {})
+  const queryParams = buildQueryParams(searchOrders.value)
 
-  const queryParams = new URLSearchParams(filtered).toString()
-
-  console.log('検索条件用パラメーター:', queryParams)
+  // URLクエリパラメータを更新してページナビゲーション
+  if (queryParams) {
+    router.push(`/orders?${queryParams}`)
+  } else {
+    router.push('/orders')
+  }
 }
 
 const departmentOptions = computed(() => {
