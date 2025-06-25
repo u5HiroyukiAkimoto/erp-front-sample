@@ -8,22 +8,25 @@ definePageMeta({
     },
   ],
 })
-const { handleApiError } = useApiErrorHandling()
 
-onMounted(async () => {
-  await fetchOrderList()
-})
+const { handleApiError } = useApiErrorHandling()
+const router = useRouter()
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
 
 const fetching = ref(false)
 
+onMounted(async () => {
+  await fetchOrderList()
+})
+
 const fetchOrderList = async () => {
   fetching.value = true
   const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
   try {
-    await fetchOrders(departmentId)
+    // クエリパラメータがあればそれを渡す
+    await fetchOrders(departmentId, router.currentRoute.value.query)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
   } finally {
