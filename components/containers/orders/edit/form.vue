@@ -12,9 +12,11 @@ const { handleApiError } = useApiErrorHandling()
 
 const route = useRoute()
 const id = Number(route.params.id)
+const isNewPage = computed(() => route.name === 'orders-new')
 
 onMounted(async () => {
   resetOrder()
+  if (isNewPage.value) return
   await fetchOrderById()
 })
 
@@ -30,7 +32,6 @@ const fetchOrderById = async () => {
   }
 }
 
-const isNewPage = computed(() => route.name === 'orders-new')
 const updateOrder = async () => {
   try {
     if (isNewPage.value) {
