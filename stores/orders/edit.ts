@@ -4,7 +4,7 @@ import type {
   UpdateOrderRequestBody,
 } from '~/stores/orders/types/api'
 
-export const initialFormData: OrdersEditData = {
+export const initialOrdersFormData: OrdersEditData = {
   id: null,
   code: '',
   department: '',
@@ -28,10 +28,10 @@ export const initialFormData: OrdersEditData = {
 export const useOrderEditStore = defineStore('orderEdit', () => {
   const runtimeConfig = useRuntimeConfig()
   const BASE_URL = runtimeConfig.public.config.baseURL
-  const order = ref<OrdersEditData>({ ...initialFormData })
+  const order = ref<OrdersEditData>({ ...initialOrdersFormData })
 
   const resetOrder = () => {
-    order.value = { ...initialFormData }
+    order.value = { ...initialOrdersFormData }
   }
 
   const getOrderById = async (orderId: number) => {

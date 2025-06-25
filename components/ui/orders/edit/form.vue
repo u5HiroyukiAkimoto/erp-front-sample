@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { initialFormData } from '@/stores/orders/edit'
+import { initialOrdersFormData } from '@/stores/orders/edit'
 import {
   CONSTRUCTION_STATUS_OPTIONS,
   SB_RELATED_WORK_OPTIONS,
@@ -8,7 +8,7 @@ import {
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
 
 const formData = defineModel<OrdersEditData>({
-  default: initialFormData,
+  default: initialOrdersFormData,
 })
 
 const emit = defineEmits(['submit', 'cancel'])

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { initialFormData } from '@/stores/orders/edit'
+import { initialOrdersFormData } from '@/stores/orders/edit'
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
 type Props = {
   items: OrdersEditData | undefined
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  items: () => initialFormData,
+  items: () => initialOrdersFormData,
 })
 const { items } = toRefs(props)
 

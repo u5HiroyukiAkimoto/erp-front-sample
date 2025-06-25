@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { initialFormData } from '@/stores/transactions/credit'
+import { initialCreditFormData } from '@/stores/transactions/credit'
 import {
   CASH_NUM,
   ERMC_NUM,
@@ -24,7 +24,7 @@ type Props = {
 const props = defineProps<Props>()
 
 const formData = defineModel<TransactionCreditFormData>({
-  default: initialFormData,
+  default: initialCreditFormData,
 })
 
 const emit = defineEmits(['submit', 'cancel', 'update-amount-with-tax'])
