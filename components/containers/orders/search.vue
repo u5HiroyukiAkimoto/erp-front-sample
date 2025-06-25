@@ -3,13 +3,13 @@ import { DEPARTMENT_OPTIONS } from '@/constants/orders'
 import type { SearchOrders } from '@/components/containers/orders/types/search'
 
 const searchOrders = ref<SearchOrders>({
-  department: '',
+  code: '',
+  name: '',
+  siteCode: '',
   projectName: '',
-  siteId: '',
-  orderId: '',
-  constructionName: '',
-  constructionStatus: '',
+  departmentId: '',
   managerName: '',
+  constructionStatus: '',
 })
 
 // 検索実行関数

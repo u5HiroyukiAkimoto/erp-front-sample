@@ -1,31 +1,22 @@
 <script setup lang="ts">
 import { CONSTRUCTION_STATUS_OPTIONS } from '@/constants/orders'
 import type { DEPARTMENT_OPTIONS } from '@/constants/orders'
-
-type searchConditions = {
-  department: string
-  projectName: string
-  siteId: string
-  orderId: string
-  constructionName: string
-  constructionStatus: string
-  managerName: string
-}
+import type { SearchOrders } from '@/components/containers/orders/types/search'
 
 type Props = {
   departmentOptions: typeof DEPARTMENT_OPTIONS
 }
 const props = defineProps<Props>()
 
-const searchConditions = defineModel<searchConditions>({
+const searchConditions = defineModel<SearchOrders>({
   default: {
-    department: '',
+    code: '',
+    name: '',
+    siteCode: '',
     projectName: '',
-    siteId: '',
-    orderId: '',
-    constructionName: '',
-    constructionStatus: '',
+    departmentId: '',
     managerName: '',
+    constructionStatus: '',
   },
 })
 
@@ -37,14 +28,19 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
-  searchConditions.value.department = ''
+  searchConditions.value.departmentId = ''
   searchConditions.value.projectName = ''
-  searchConditions.value.siteId = ''
-  searchConditions.value.orderId = ''
-  searchConditions.value.constructionName = ''
+  searchConditions.value.siteCode = ''
+  searchConditions.value.code = ''
+  searchConditions.value.name = ''
   searchConditions.value.constructionStatus = ''
   searchConditions.value.managerName = ''
 }
+
+const constructionStatusOptions = computed(() => [
+  { label: '全て', value: '' },
+  ...CONSTRUCTION_STATUS_OPTIONS,
+])
 </script>
 
 <template>
@@ -53,7 +49,7 @@ const resetForm = () => {
       <!-- 部門名/部門略称 -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="searchConditions.department"
+          v-model="searchConditions.departmentId"
           label="部門名/部門略称"
           tooltip="部門名または部門略称を選択してください"
           :items="props.departmentOptions"
@@ -63,7 +59,7 @@ const resetForm = () => {
       <!-- サイトID -->
       <v-col cols="12" md="5">
         <UiFormTextField
-          v-model="searchConditions.siteId"
+          v-model="searchConditions.siteCode"
           label="サイトID"
           tooltip="サイトIDを入力してください"
         />
@@ -72,7 +68,7 @@ const resetForm = () => {
       <!-- オーダーID/物件ID -->
       <v-col cols="12" md="5">
         <UiFormTextField
-          v-model="searchConditions.orderId"
+          v-model="searchConditions.code"
           label="オーダーID/物件ID"
           tooltip="オーダーIDまたは物件IDを入力してください"
         />
@@ -90,7 +86,7 @@ const resetForm = () => {
       <!-- 工事名 -->
       <v-col cols="12" md="4">
         <UiFormTextField
-          v-model="searchConditions.constructionName"
+          v-model="searchConditions.name"
           label="工事名"
           tooltip="工事名を入力してください"
         />
@@ -102,7 +98,7 @@ const resetForm = () => {
           v-model="searchConditions.constructionStatus"
           label="工事の状態"
           tooltip="工事の状態を選択してください"
-          :items="CONSTRUCTION_STATUS_OPTIONS"
+          :items="constructionStatusOptions"
         />
       </v-col>
 
