@@ -1,33 +1,56 @@
 <script setup lang="ts">
+import { DEPARTMENT_OPTIONS } from '@/constants/orders'
 import type { SearchOrders } from '@/components/containers/orders/types/search'
+import { useOrderSearchQuery } from '@/composables/orders/use-search-query'
 
 const searchOrders = ref<SearchOrders>({
-  department: '',
+  code: '',
+  name: '',
+  siteCode: '',
   projectName: '',
-  siteId: '',
-  orderId: '',
-  constructionName: '',
-  constructionStatus: '',
+  departmentId: '',
   managerName: '',
+  constructionStatus: '',
 })
 
-// 検索実行関数
-const onSearch = () => {
-  // 値があるものだけ抽出してクエリパラメータに変換
-  const filtered = Object.entries(searchOrders.value)
-    .filter((entry) => {
-      const val = entry[1]
-      return val !== '' && val !== null && val !== undefined
-    })
-    .reduce<Record<string, string>>((acc, [key, val]) => {
-      acc[key] = String(val)
-      return acc
-    }, {})
+const router = useRouter()
+const { setSearchConditionsFromQuery, buildQueryParams } = useOrderSearchQuery()
 
-  const queryParams = new URLSearchParams(filtered).toString()
+const orderStore = useOrderStore()
+const { fetchOrdersFromSearch } = orderStore
 
-  console.log('検索条件用パラメーター:', queryParams)
+const { handleApiError } = useApiErrorHandling()
+
+const fetching = defineModel<boolean>()
+
+onMounted(() => {
+  setSearchConditionsFromQuery(router.currentRoute.value.query, searchOrders)
+})
+
+const reFetchOrders = async () => {
+  try {
+    fetching.value = true
+    await fetchOrdersFromSearch(searchOrders.value)
+  } catch (error) {
+    handleApiError(error, 'オーダーの再取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
 }
+
+const onSearch = async () => {
+  const queryParams = buildQueryParams(searchOrders.value)
+  const newUrl = queryParams ? `/orders?${queryParams}` : '/orders'
+  router.push(newUrl)
+  await reFetchOrders()
+}
+
+const departmentOptions = computed(() => {
+  return DEPARTMENT_OPTIONS.map((option) => ({
+    label: option.label,
+    value: option.value,
+  }))
+})
 </script>
 
 <template>
@@ -39,7 +62,11 @@ const onSearch = () => {
       </div>
     </div>
 
-    <UiOrdersSearch v-model="searchOrders" @submit="onSearch" />
+    <UiOrdersSearch
+      v-model="searchOrders"
+      :department-options
+      @submit="onSearch"
+    />
   </div>
 </template>
 

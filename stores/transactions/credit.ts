@@ -11,7 +11,7 @@ import type {
 } from '@/stores/transactions/types/api'
 
 // フォームデータの初期値
-export const initialFormData: TransactionCreditFormData = {
+export const initialCreditFormData: TransactionCreditFormData = {
   orderNumber: '',
   orderId: '',
   orderCode: '',
@@ -43,7 +43,7 @@ export const initialFormData: TransactionCreditFormData = {
 
 export const useCreditStore = defineStore('credit', () => {
   const runtimeConfig = useRuntimeConfig()
-  const formData = ref<TransactionCreditFormData>({ ...initialFormData })
+  const formData = ref<TransactionCreditFormData>({ ...initialCreditFormData })
 
   const updateConstructionName = (constructionName: string) => {
     formData.value.constructionName = constructionName
@@ -94,7 +94,7 @@ export const useCreditStore = defineStore('credit', () => {
 
   // フォームデータを初期値にリセット
   const resetForm = () => {
-    formData.value = { ...initialFormData }
+    formData.value = { ...initialCreditFormData }
   }
 
   // フォームデータをセット (編集時などに使用)

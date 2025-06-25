@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import { initialFormData } from '@/stores/transactions/debit'
+import { initialDebitFormData } from '@/stores/transactions/debit'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import {
   SITE_OPTIONS,
@@ -10,7 +10,7 @@ import {
 } from '~/constants/transactions/form'
 
 const formData = defineModel<TransactionDebitFormData>({
-  default: initialFormData,
+  default: initialDebitFormData,
 })
 
 const emit = defineEmits(['delete', 'toEditPage'])

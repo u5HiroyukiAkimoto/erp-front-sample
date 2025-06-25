@@ -1,14 +1,27 @@
 <script setup lang="ts">
-import { initialFormData } from '@/stores/orders/edit'
+import { initialOrdersFormData } from '@/stores/orders/edit'
 import {
   CONSTRUCTION_STATUS_OPTIONS,
   SB_RELATED_WORK_OPTIONS,
 } from '@/constants/orders'
+import type {
+  OrderData as OrdersEditData,
+  ProjectOption,
+  SiteOption,
+} from '@/components/containers/orders/edit/types'
 
-import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
+type Props = {
+  projects?: ProjectOption[]
+  sites?: SiteOption[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  projects: () => [],
+  sites: () => [],
+})
 
 const formData = defineModel<OrdersEditData>({
-  default: initialFormData,
+  default: initialOrdersFormData,
 })
 
 const emit = defineEmits(['submit', 'cancel'])
@@ -34,22 +47,22 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t"
       />
 
-      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
-      <UiFormRowTextField
-        v-model="formData.site.code"
+      <UiFormRowAutocomplete
+        v-model="formData.siteId"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: 123456"
+        :items="props.sites"
         class="lg:border-r border-t"
       />
 
-      <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
-      <UiFormRowTextField
-        v-model="formData.project.name"
+      <UiFormRowAutocomplete
+        v-model="formData.projectId"
         :required="true"
         label="プロジェクト名"
         tooltip="プロジェクトIDを入力すると表示されます"
         placeholder="例: プロジェクト XXX"
+        :items="props.projects"
         class="lg:border-r border-t lg:border-l"
       />
 

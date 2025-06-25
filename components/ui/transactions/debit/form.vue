@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { initialFormData } from '@/stores/transactions/debit'
+import { initialDebitFormData } from '@/stores/transactions/debit'
 import {
   SITE_OPTIONS,
   DEBIT_CATEGORY_OPTIONS,
@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const formData = defineModel<TransactionDebitFormData>({
-  default: initialFormData,
+  default: initialDebitFormData,
 })
 
 const emit = defineEmits([

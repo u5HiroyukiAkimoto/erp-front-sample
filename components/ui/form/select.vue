@@ -5,7 +5,6 @@ interface Props {
   tooltip?: string
 }
 
-// eslint-disable-next-line no-unused-vars
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
 })
