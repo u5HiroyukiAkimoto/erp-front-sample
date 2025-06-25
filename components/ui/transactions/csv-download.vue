@@ -39,7 +39,14 @@ const makeDownloadDate = () => {
   return dayjs().format('YYYY_MM_DD_HH_mm')
 }
 
+const { showError } = useSnackbarStore()
+
 const download = () => {
+  if (!csvItems.length) {
+    showError('ダウンロードできるデータがありません', 5000)
+    return
+  }
+
   const { row1, row2, keys } = buildCsvHeader(csvHeaders)
 
   const rowData = csvItems.map((item) =>
@@ -61,7 +68,12 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primaryDark" text="CSVダウンロード" @click="download">
+  <v-btn
+    color="primaryDark"
+    text="CSVダウンロード"
+    :disabled="!csvItems.length"
+    @click="download"
+  >
     <template #prepend>
       <v-icon icon="mdi-download" color="white" />
     </template>
