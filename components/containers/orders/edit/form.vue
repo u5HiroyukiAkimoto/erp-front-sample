@@ -15,12 +15,17 @@ const id = Number(route.params.id)
 const isNewPage = computed(() => route.name === 'orders-new')
 
 onMounted(async () => {
-  resetOrder()
-  await fetchProjectList()
-  await fetchSiteList()
+  isFetching.value = true
+  try {
+    resetOrder()
+    await fetchProjectList()
+    await fetchSiteList()
 
-  if (isNewPage.value) return
-  await fetchOrderById()
+    if (isNewPage.value) return
+    await fetchOrderById()
+  } finally {
+    isFetching.value = false
+  }
 })
 
 const isFetching = defineModel<boolean>({
@@ -28,13 +33,11 @@ const isFetching = defineModel<boolean>({
 })
 
 const fetchOrderById = async () => {
-  isFetching.value = true
   try {
     await getOrderById(id)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
   }
-  isFetching.value = false
 }
 
 const projectStore = useProjectStore()
@@ -47,13 +50,11 @@ const projectOptions = computed(() => {
   }))
 })
 const fetchProjectList = async () => {
-  isFetching.value = true
   try {
     await fetchProjects()
   } catch (err) {
     handleApiError(err, 'プロジェクトの取得に失敗しました。')
   }
-  isFetching.value = false
 }
 
 const siteStore = useSiteStore()
@@ -66,13 +67,11 @@ const siteOptions = computed(() => {
   }))
 })
 const fetchSiteList = async () => {
-  isFetching.value = true
   try {
     await fetchSites()
   } catch (err) {
     handleApiError(err, 'サイトの取得に失敗しました。')
   }
-  isFetching.value = false
 }
 
 const updateOrder = async () => {
