@@ -9,15 +9,11 @@ export const initialOrdersFormData: OrdersEditData = {
   code: '',
   department: '',
   name: '',
-  site: {
-    id: null,
-    code: '',
-  },
-  project: {
-    id: null,
-    code: '',
-    name: '',
-  },
+  siteId: null,
+  siteCode: '',
+  projectId: null,
+  projectCode: '',
+  projectName: '',
   isSbRelated: false,
   constructionStatus: '',
   managerName: '',
@@ -47,20 +43,11 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       code: response.code,
       department: '', // FIXME: APIの修正待ち
       name: response.name,
-      site: response.site
-        ? {
-            id: response.site.id,
-            code: response.site.code,
-          }
-        : {
-            id: 0,
-            code: '',
-          },
-      project: {
-        id: response.project.id,
-        code: response.project.code,
-        name: response.project.name,
-      },
+      siteId: response.site ? response.site.id : null,
+      siteCode: response.site ? response.site.code : '',
+      projectId: response.project ? response.project.id : null,
+      projectCode: response.project ? response.project.code : '',
+      projectName: response.project ? response.project.name : '',
       isSbRelated: response.is_sb_related,
       constructionStatus: '', // FIXME: APIの修正待ち
       managerName: '', // FIXME: APIの修正待ち
@@ -73,8 +60,8 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     return {
       code: order.value?.code || '',
       name: order.value?.name || '',
-      site_id: order.value?.site.id || 0,
-      project_id: order.value?.project.id || 0,
+      site_id: order.value?.siteId || 0,
+      project_id: order.value?.projectId || 0,
       is_sb_related: order.value?.isSbRelated || false,
     }
   }

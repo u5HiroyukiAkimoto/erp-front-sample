@@ -46,7 +46,7 @@ const handleSubmit = () => {
 
       <!-- FIXME: 一覧から選べるようにしたほうがいいか確認 -->
       <UiFormRowTextField
-        v-model="formData.site.code"
+        v-model="formData.siteId"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: 123456"
@@ -54,7 +54,7 @@ const handleSubmit = () => {
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.project.id"
+        v-model="formData.projectId"
         :required="true"
         label="プロジェクト名"
         tooltip="プロジェクトIDを入力すると表示されます"
