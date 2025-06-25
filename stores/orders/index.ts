@@ -11,10 +11,9 @@ export const useOrderStore = defineStore('order', () => {
   const BASE_URL = runtimeConfig.public.config.baseURL
   const orders = ref<OrderData[]>([])
 
-  const fetchOrders = async (departmentId: number, query?: LocationQuery) => {
+  const fetchOrders = async (query?: LocationQuery) => {
     const params = {
       ...query,
-      department_id: departmentId,
     }
 
     const response = await $fetch<OrderApiResponse[]>('/v1/orders', {

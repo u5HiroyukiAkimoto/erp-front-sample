@@ -23,10 +23,9 @@ onMounted(async () => {
 
 const fetchOrderList = async () => {
   fetching.value = true
-  const departmentId = 1 // FIXME:仮の部署ID、必要に応じて変更
   try {
     // クエリパラメータがあればそれを渡す
-    await fetchOrders(departmentId, router.currentRoute.value.query)
+    await fetchOrders(router.currentRoute.value.query)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
   } finally {
@@ -39,7 +38,6 @@ const fetchOrderList = async () => {
   <UiOrdersCreateButtons />
 
   <div class="mb-4">
-    fetching: {{ fetching }}
     <ContainersOrdersSearch v-model="fetching" />
   </div>
   <div class="mb-4">
