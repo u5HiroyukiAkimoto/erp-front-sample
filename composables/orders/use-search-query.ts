@@ -1,16 +1,17 @@
 import type { LocationQuery } from 'vue-router'
 import type { SearchOrders } from '@/components/containers/orders/types/search'
-
+import type { GetOrdersParams } from '@/stores/orders/types/api'
+// keyof GetOrdersParams
 export const useOrderSearchQuery = () => {
   // APIクエリパラメータキーからSearchOrdersキーへのマッピング
-  const apiToSearchMap: { [apiParam: string]: keyof SearchOrders } = {
-    'department-id': 'departmentId',
-    'project-name': 'projectName',
-    'site-code': 'siteCode',
+  const apiToSearchMap: Record<keyof GetOrdersParams, keyof SearchOrders> = {
+    department_id: 'departmentId',
+    project_name: 'projectName',
+    site_code: 'siteCode',
     code: 'code',
     name: 'name',
-    'construction-status': 'constructionStatus',
-    'manager-name': 'managerName',
+    construction_status: 'constructionStatus',
+    manager_name: 'managerName',
   }
 
   const setSearchConditionsFromQuery = (
@@ -21,7 +22,8 @@ export const useOrderSearchQuery = () => {
     for (const queryApiKey in query) {
       if (Object.prototype.hasOwnProperty.call(query, queryApiKey)) {
         // APIキーをSearchOrdersのキーにマッピング
-        const searchConditionKey = apiToSearchMap[queryApiKey]
+        const searchConditionKey =
+          apiToSearchMap[queryApiKey as keyof GetOrdersParams]
 
         if (
           searchConditionKey &&
@@ -56,14 +58,14 @@ export const useOrderSearchQuery = () => {
   }
 
   const buildQueryParams = (searchConditions: SearchOrders) => {
-    const baseData = {
-      'department-id': searchConditions.departmentId || undefined,
-      'project-name': searchConditions.projectName || undefined,
-      'site-code': searchConditions.siteCode || undefined,
+    const baseData: GetOrdersParams = {
+      department_id: searchConditions.departmentId || undefined,
+      project_name: searchConditions.projectName || undefined,
+      site_code: searchConditions.siteCode || undefined,
       code: searchConditions.code || undefined,
       name: searchConditions.name || undefined,
-      'construction-status': searchConditions.constructionStatus || undefined,
-      'manager-name': searchConditions.managerName || undefined,
+      construction_status: searchConditions.constructionStatus || undefined,
+      manager_name: searchConditions.managerName || undefined,
     }
 
     const filtered = Object.fromEntries(
