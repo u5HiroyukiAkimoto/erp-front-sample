@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { useTransactionStore } from '@/stores/transactions'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
 import Papa from 'papaparse'
 
 const transactionStore = useTransactionStore()

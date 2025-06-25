@@ -66,6 +66,6 @@ onMounted(async () => {
     <ContainersTransactionsResult :search-result-type="currentTab" />
   </div>
   <div class="flex justify-end">
-    <UiTransactionsCsvDownload />
+    <ContainersTransactionsCsvDownload />
   </div>
 </template>
