@@ -15,8 +15,20 @@ const { fetching } = toRefs(props)
 const orderMergeStore = useOrderMergeStore()
 const { orders } = storeToRefs(orderMergeStore)
 
-const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() =>
-  orders.value.map((item: OrderData) => {
+const orderMergeTransactionStore = useOrderMergeTransactionStore()
+const { sourceOrder } = storeToRefs(orderMergeTransactionStore)
+const route = useRoute()
+const isSelectTargetOrderPage = computed(
+  () => route.name === 'orders-merge-source_order_id'
+)
+
+const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() => {
+  // MEMO: 付け替え先選択ページでは、すでに選択されているオーダーを除外する
+  const filteredOrders = orders.value.filter((item: OrderData) =>
+    isSelectTargetOrderPage.value ? item.id !== sourceOrder.value.id : true
+  )
+
+  return filteredOrders.map((item: OrderData) => {
     return {
       id: item.id,
       code: item.code,
@@ -28,14 +40,10 @@ const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() =>
       debitsCount: item.debitsCount ? item.debitsCount.toString() : '-',
     }
   })
-)
+})
 
 const BASE_PER_PAGE = 25
 
-const route = useRoute()
-const isSelectTargetOrderPage = computed(
-  () => route.name === 'orders-merge-source_order_id'
-)
 const router = useRouter()
 const onClickRow = (id: number | string) => {
   if (isSelectTargetOrderPage.value) {
