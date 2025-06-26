@@ -29,7 +29,7 @@ export const MENU_ITEMS = [
       },
       {
         title: '当月原価予測',
-        to: '/merge',
+        to: '/orders/merge',
       },
     ],
   },
