@@ -50,7 +50,7 @@ const fetchOrderList = async () => {
         </v-card-title>
 
         <div class="mb-4">
-          <ContainersOrdersMergeTransactionsTable />
+          <ContainersOrdersMergeTransactionsSourceTable />
         </div>
       </v-card-item>
     </v-card>

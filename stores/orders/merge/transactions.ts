@@ -11,14 +11,14 @@ export const useOrderMergeTransactionStore = defineStore(
   () => {
     const runtimeConfig = useRuntimeConfig()
     const BASE_URL = runtimeConfig.public.config.baseURL
-    const credits = ref<GetCreditApiResponse[]>([])
-    const debits = ref<GetDebitApiResponse[]>([])
+    const sourceCredits = ref<GetCreditApiResponse[]>([])
+    const sourceDebits = ref<GetDebitApiResponse[]>([])
 
     const sourceOrder = computed(() => {
       return {
-        id: credits.value[0]?.order_id || debits.value[0]?.order_id,
-        code: credits.value[0]?.order_code || debits.value[0]?.order_code,
-        name: credits.value[0]?.order_name || debits.value[0]?.order_name,
+        id: sourceCredits.value[0]?.order_id || sourceDebits.value[0]?.order_id,
+        code: sourceCredits.value[0]?.order_code || sourceDebits.value[0]?.order_code,
+        name: sourceCredits.value[0]?.order_name || sourceDebits.value[0]?.order_name,
       }
     })
 
@@ -35,11 +35,11 @@ export const useOrderMergeTransactionStore = defineStore(
           params: query,
         }),
       ])
-      credits.value = creditsResponse
-      debits.value = debitsResponse
+      sourceCredits.value = creditsResponse
+      sourceDebits.value = debitsResponse
     }
 
-    const processedTransactions = computed<TableItem[]>(() => {
+    const processedSourceTransactions = computed<TableItem[]>(() => {
       const formatDate = (dateString: string | null | undefined) => {
         if (!dateString) return '-'
 
@@ -50,7 +50,7 @@ export const useOrderMergeTransactionStore = defineStore(
       }
 
       const combined = [
-        ...credits.value.map((c) => ({
+        ...sourceCredits.value.map((c) => ({
           id: `credit_${c.id}`,
           type: '入金' as const,
           department: c.department_name,
@@ -64,7 +64,7 @@ export const useOrderMergeTransactionStore = defineStore(
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
         })),
-        ...debits.value.map((d) => ({
+        ...sourceDebits.value.map((d) => ({
           id: `debit_${d.id}`,
           type: '出金' as const,
           department: d.department_name,
@@ -87,10 +87,8 @@ export const useOrderMergeTransactionStore = defineStore(
     })
 
     return {
-      debits,
-      credits,
       sourceOrder,
-      processedTransactions,
+      processedSourceTransactions,
       fetchSourceTransactionsData,
     }
   }

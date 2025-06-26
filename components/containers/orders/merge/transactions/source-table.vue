@@ -2,7 +2,7 @@
 const { handleApiError } = useApiErrorHandling()
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { processedTransactions } = storeToRefs(orderMergeTransactionStore)
+const { processedSourceTransactions } = storeToRefs(orderMergeTransactionStore)
 const { fetchSourceTransactionsData } = orderMergeTransactionStore
 
 const route = useRoute()
@@ -27,7 +27,7 @@ const BASE_PER_PAGE = 25
 </script>
 <template>
   <UiOrdersMergeTable
-    :items="processedTransactions"
+    :items="processedSourceTransactions"
     :per-page="BASE_PER_PAGE"
     :loading
   />
