@@ -8,17 +8,7 @@ type Props = {
   loading: boolean
 }
 
-type Emit = {
-  click: [
-    params: {
-      type: TableItem['type']
-      id: TableItem['id']
-    }
-  ]
-}
-
 const { items, perPage, loading } = defineProps<Props>()
-const emit = defineEmits<Emit>()
 
 // テーブルのカラム定義
 const headers = [
@@ -258,14 +248,6 @@ const headers = [
   },
 ] as const
 
-const onClickSelect = (e: Event, row: { item: TableItem }) => {
-  const params: {
-    type: TableItem['type']
-    id: TableItem['id']
-  } = { type: row.item.type, id: `${row.item.id}` }
-  emit('click', params)
-}
-
 const pageText = (page: number, itemsPerPage: number) => {
   return `全${items.length}件中 ${
     items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
@@ -286,7 +268,6 @@ const pageText = (page: number, itemsPerPage: number) => {
     item-selectable
     hide-default-footer
     no-data-text="データがありません"
-    @click:row="onClickSelect"
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
