@@ -47,7 +47,7 @@ export const useOrderMergeTransactionStore = defineStore(
 
       const combined = [
         ...credits.value.map((c) => ({
-          id: c.id,
+          id: `credit_${c.id}`,
           type: '入金' as const,
           department: c.department_name,
           project: c.project_name,
@@ -56,12 +56,12 @@ export const useOrderMergeTransactionStore = defineStore(
           code: c.order_code,
           constructionName: c.order_name,
           supplierName: c.supplier_name,
-          invoiceAmountPreTax: c.amount_pre_tax.toLocaleString(),
+          invoiceAmountPreTax: c.amount_pre_tax,
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
         })),
         ...debits.value.map((d) => ({
-          id: d.id,
+          id: `debit_${d.id}`,
           type: '出金' as const,
           department: d.department_name,
           project: d.project_name,
@@ -70,7 +70,7 @@ export const useOrderMergeTransactionStore = defineStore(
           code: d.order_code,
           constructionName: d.order_name,
           supplierName: d.supplier_name,
-          invoiceAmountPreTax: d.amount_pre_tax.toLocaleString(),
+          invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
         })),

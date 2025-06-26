@@ -8,6 +8,6 @@ export type TableItem = {
   orderId: string
   constructionName: string
   supplierName: string
-  invoiceAmountPreTax: string
+  invoiceAmountPreTax: number
   recordingDate: string
 }

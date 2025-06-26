@@ -49,5 +49,9 @@ const pageText = (page: number, itemsPerPage: number) => {
         {{ item.type }}
       </v-chip>
     </template>
+
+    <template #[`item.invoiceAmountPreTax`]="{ item }">
+      {{ item.invoiceAmountPreTax.toLocaleString() }} 円
+    </template>
   </v-data-table>
 </template>
