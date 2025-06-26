@@ -54,7 +54,7 @@ const onSubmit = () => {
         </v-card-title>
 
         <div class="mb-4">
-          <ContainersOrdersMergeTransactionsSourceTable />
+          <ContainersOrdersMergeTransactionsMigrateTable />
         </div>
       </v-card-item>
     </v-card>

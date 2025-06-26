@@ -7,6 +7,7 @@ type Props = {
   items: TableItem[]
   perPage: number
   loading: boolean
+  showSelect?: boolean
 }
 
 const { items, perPage, loading } = defineProps<Props>()
@@ -24,6 +25,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     :loading
     :headers="TABLE_HEADERS"
     :items-per-page="perPage"
+    :show-select
     multi-sort
     fixed-header
     hide-default-footer
