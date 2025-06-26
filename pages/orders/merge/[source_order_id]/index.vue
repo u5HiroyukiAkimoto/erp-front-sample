@@ -14,9 +14,33 @@ definePageMeta({
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrderName } = storeToRefs(orderMergeTransactionStore)
+
+const { handleApiError } = useApiErrorHandling()
+const router = useRouter()
+
+const orderMergeStore = useOrderMergeStore()
+const { fetchOrders } = orderMergeStore
+
+const fetching = ref(false)
+
+onMounted(async () => {
+  await fetchOrderList()
+})
+
+const fetchOrderList = async () => {
+  fetching.value = true
+  try {
+    // クエリパラメータがあればそれを渡す
+    await fetchOrders(router.currentRoute.value.query)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
 </script>
 <template>
-  <div class="mb-4">
+  <div class="mb-10">
     <v-card class="mb-4">
       <v-card-item>
         <v-card-title class="mb-2">
@@ -31,4 +55,21 @@ const { sourceOrderName } = storeToRefs(orderMergeTransactionStore)
       </v-card-item>
     </v-card>
   </div>
+
+  <v-card class="mb-4">
+    <v-card-item>
+      <div class="mb-4">
+        <ContainersOrdersSearch v-model="fetching" />
+      </div>
+      <div class="mb-4">
+        <v-alert
+          text="付け替え先のオーダーを選択してください。"
+          type="warning"
+          variant="tonal"
+        />
+
+        <ContainersOrdersMergeTable :fetching />
+      </div>
+    </v-card-item>
+  </v-card>
 </template>
