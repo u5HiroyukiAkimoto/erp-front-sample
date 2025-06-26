@@ -1,5 +1,19 @@
 <script setup lang="ts">
+definePageMeta({
+  pageIcon: 'mdi-order-bool-descending-variant',
+  breadcrumbs: [
+    {
+      title: '原価付替',
+      to: '/orders/merge',
+    },
+    {
+      title: '取り込み先選択',
+    },
+  ],
+})
 </script>
 <template>
-    <div>merge/source_order_id/index</div>
+  <div class="mb-4">
+    <ContainersOrdersMergeTransactionsTable />
+  </div>
 </template>

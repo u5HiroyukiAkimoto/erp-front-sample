@@ -7,10 +7,8 @@ import type {
   PaymentCategory,
   GetCreditApiResponse,
   GetDebitApiResponse,
-  TransactionApiRequest,
 } from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
@@ -20,7 +18,11 @@ export const useOrderMergeTransactionStore = defineStore(
     const credits = ref<GetCreditApiResponse[]>([])
     const debits = ref<GetDebitApiResponse[]>([])
 
-    const fetchTransactionsData = async (query?: LocationQuery) => {
+    const sourceOrderName = computed(
+      () => credits.value[0]?.order_code || debits.value[0]?.order_code || '-'
+    )
+
+    const fetchSourceTransactionsData = async (query?: LocationQuery) => {
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
@@ -35,52 +37,6 @@ export const useOrderMergeTransactionStore = defineStore(
       ])
       credits.value = creditsResponse
       debits.value = debitsResponse
-    }
-
-    const fetchCredits = async (query?: LocationQuery) => {
-      credits.value = await $fetch<GetCreditApiResponse[]>('/v1/credits', {
-        method: 'GET',
-        baseURL: BASE_URL,
-        params: query,
-      })
-    }
-
-    const fetchDebits = async (query?: LocationQuery) => {
-      debits.value = await $fetch<GetDebitApiResponse[]>('/v1/debits', {
-        method: 'GET',
-        baseURL: BASE_URL,
-        params: query,
-      })
-    }
-
-    const fetchTransactions = async (query: LocationQuery, tab: Tabs) => {
-      // query オブジェクトから 'tab' プロパティを除外
-      const restQuery = Object.fromEntries(
-        Object.entries(query).filter(([key]) => key !== 'tab')
-      )
-
-      if (tab === 'credits') {
-        await fetchCredits(restQuery)
-        debits.value = []
-      } else if (tab === 'debits') {
-        await fetchDebits(restQuery)
-        credits.value = []
-      } else {
-        await fetchTransactionsData(restQuery)
-      }
-    }
-
-    const fetchTransactionsFromSearch = async (
-      params: TransactionApiRequest
-    ): Promise<void> => {
-      // query オブジェクトから 値がないプロパティを除外
-      const restQuery = Object.fromEntries(
-        Object.entries(params).filter(
-          ([, value]) => value !== '' && value !== null
-        )
-      ) as LocationQuery
-
-      await fetchTransactions(restQuery, params.type)
     }
 
     const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
@@ -255,10 +211,9 @@ export const useOrderMergeTransactionStore = defineStore(
     return {
       debits,
       credits,
+      sourceOrderName,
       processedTransactions,
-      fetchTransactions,
-      fetchTransactionsData,
-      fetchTransactionsFromSearch,
+      fetchSourceTransactionsData,
       creditTotals,
       debitTotals,
     }

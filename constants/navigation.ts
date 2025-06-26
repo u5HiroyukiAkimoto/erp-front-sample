@@ -28,7 +28,7 @@ export const MENU_ITEMS = [
         to: '/orders',
       },
       {
-        title: '当月原価予測',
+        title: '原価移動',
         to: '/orders/merge',
       },
     ],
