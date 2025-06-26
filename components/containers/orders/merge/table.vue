@@ -19,7 +19,7 @@ const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder } = storeToRefs(orderMergeTransactionStore)
 const route = useRoute()
 const isSelectTargetOrderPage = computed(
-  () => route.name === 'orders-merge-source-order-id'
+  () => route.name === 'orders-merge-sourceOrderId'
 )
 
 const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() => {

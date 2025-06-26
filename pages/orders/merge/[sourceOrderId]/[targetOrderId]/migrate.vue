@@ -1,25 +1,34 @@
 <script setup lang="ts">
+const route = useRoute()
+
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
-  breadcrumbs: [
+})
+
+// MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
+onMounted(() => {
+  route.meta.breadcrumbs = [
     {
       title: '原価付替',
       to: '/orders/merge',
     },
     {
       title: '取り込み先選択',
-      to: '/orders/merge/:source-order-id',
+      to: `/orders/merge/${route.params.sourceOrderId}`,
     },
     {
       title: '選択結果',
+      to: `/orders/merge/${route.params.sourceOrderId}/${route.params.targetOrderId}`,
     },
-  ],
+    {
+      title: 'オーダー内容変更',
+    },
+  ]
 })
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
 
-const route = useRoute()
 const targetCode = computed(() =>
   route.query.targetOrderCode
     ? String(route.query.targetOrderCode)
