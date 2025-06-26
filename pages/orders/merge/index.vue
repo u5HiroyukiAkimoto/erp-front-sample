@@ -3,8 +3,8 @@ definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
   breadcrumbs: [
     {
-      title: 'オーダーID管理',
-      to: '/orders',
+      title: '原価付替',
+      to: '/orders/merge',
     },
   ],
 })
@@ -12,8 +12,8 @@ definePageMeta({
 const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
-const orderStore = useOrderStore()
-const { fetchOrders } = orderStore
+const orderMergeStore = useOrderMergeStore()
+const { fetchOrders } = orderMergeStore
 
 const fetching = ref(false)
 
@@ -34,13 +34,10 @@ const fetchOrderList = async () => {
 }
 </script>
 <template>
-  <!-- オーダーID情報の登録ボタン -->
-  <UiOrdersCreateButtons />
-
   <div class="mb-4">
     <ContainersOrdersSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersOrdersTable :fetching />
+    <ContainersOrdersMergeTable :fetching />
   </div>
 </template>
