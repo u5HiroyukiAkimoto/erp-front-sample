@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
 import type { CsvHeader } from '@/components/containers/transactions/csv-download.vue'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
