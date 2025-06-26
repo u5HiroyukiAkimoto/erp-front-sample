@@ -26,7 +26,7 @@ onMounted(async () => {
 const BASE_PER_PAGE = 25
 </script>
 <template>
-  <UiTransactionsTable
+  <UiOrdersMergeTable
     :items="processedTransactions"
     :per-page="BASE_PER_PAGE"
     :loading
