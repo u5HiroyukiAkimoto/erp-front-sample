@@ -13,12 +13,30 @@ export const useOrderMergeTransactionStore = defineStore(
     const BASE_URL = runtimeConfig.public.config.baseURL
     const sourceCredits = ref<GetCreditApiResponse[]>([])
     const sourceDebits = ref<GetDebitApiResponse[]>([])
+    const targetCredits = ref<GetCreditApiResponse[]>([])
+    const targetDebits = ref<GetDebitApiResponse[]>([])
 
     const sourceOrder = computed(() => {
       return {
         id: sourceCredits.value[0]?.order_id || sourceDebits.value[0]?.order_id,
-        code: sourceCredits.value[0]?.order_code || sourceDebits.value[0]?.order_code,
-        name: sourceCredits.value[0]?.order_name || sourceDebits.value[0]?.order_name,
+        code:
+          sourceCredits.value[0]?.order_code ||
+          sourceDebits.value[0]?.order_code,
+        name:
+          sourceCredits.value[0]?.order_name ||
+          sourceDebits.value[0]?.order_name,
+      }
+    })
+
+    const targetOrder = computed(() => {
+      return {
+        id: targetCredits.value[0]?.order_id || targetDebits.value[0]?.order_id,
+        code:
+          targetCredits.value[0]?.order_code ||
+          targetDebits.value[0]?.order_code,
+        name:
+          targetCredits.value[0]?.order_name ||
+          targetDebits.value[0]?.order_name,
       }
     })
 
@@ -39,18 +57,40 @@ export const useOrderMergeTransactionStore = defineStore(
       sourceDebits.value = debitsResponse
     }
 
-    const processedSourceTransactions = computed<TableItem[]>(() => {
-      const formatDate = (dateString: string | null | undefined) => {
-        if (!dateString) return '-'
+    const fetchTargetTransactionsData = async (query?: LocationQuery) => {
+      const [creditsResponse, debitsResponse] = await Promise.all([
+        $fetch<GetCreditApiResponse[]>('/v1/credits', {
+          method: 'GET',
+          baseURL: BASE_URL,
+          params: query,
+        }),
+        $fetch<GetDebitApiResponse[]>('/v1/debits', {
+          method: 'GET',
+          baseURL: BASE_URL,
+          params: query,
+        }),
+      ])
+      targetCredits.value = creditsResponse
+      targetDebits.value = debitsResponse
+    }
 
-        const d = dayjs(dateString, 'YYYY-MM-DD')
-        if (!d.isValid()) return '-'
+    // 共通のユーティリティ関数
+    const formatDate = (dateString: string | null | undefined) => {
+      if (!dateString) return '-'
 
-        return d.format('YYYY/MM/DD')
-      }
+      const d = dayjs(dateString, 'YYYY-MM-DD')
+      if (!d.isValid()) return '-'
 
+      return d.format('YYYY/MM/DD')
+    }
+
+    // トランザクションデータを統合し、整形する関数
+    const processTransactions = (
+      credits: GetCreditApiResponse[],
+      debits: GetDebitApiResponse[]
+    ): TableItem[] => {
       const combined = [
-        ...sourceCredits.value.map((c) => ({
+        ...credits.map((c) => ({
           id: `credit_${c.id}`,
           type: '入金' as const,
           department: c.department_name,
@@ -64,7 +104,7 @@ export const useOrderMergeTransactionStore = defineStore(
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
         })),
-        ...sourceDebits.value.map((d) => ({
+        ...debits.map((d) => ({
           id: `debit_${d.id}`,
           type: '出金' as const,
           department: d.department_name,
@@ -84,12 +124,23 @@ export const useOrderMergeTransactionStore = defineStore(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       )
-    })
+    }
+
+    const processedSourceTransactions = computed<TableItem[]>(() =>
+      processTransactions(sourceCredits.value, sourceDebits.value)
+    )
+
+    const processedTargetTransactions = computed<TableItem[]>(() =>
+      processTransactions(targetCredits.value, targetDebits.value)
+    )
 
     return {
       sourceOrder,
+      targetOrder,
       processedSourceTransactions,
+      processedTargetTransactions,
       fetchSourceTransactionsData,
+      fetchTargetTransactionsData,
     }
   }
 )
