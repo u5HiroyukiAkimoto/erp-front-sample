@@ -19,7 +19,7 @@ const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder } = storeToRefs(orderMergeTransactionStore)
 const route = useRoute()
 const isSelectTargetOrderPage = computed(
-  () => route.name === 'orders-merge-source_order_id'
+  () => route.name === 'orders-merge-source-order-id'
 )
 
 const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() => {
@@ -48,12 +48,12 @@ const BASE_PER_PAGE = 25
 const router = useRouter()
 const onClickRow = (id: number | string) => {
   if (isSelectTargetOrderPage.value) {
-    const sourceOrderId = route.params.source_order_id
+    const sourceOrderId = route.params.sourceOrderId
     const targetOrderData = orders.value.find(
       (order: OrderData) => order.id === id
     )
     router.push(
-      `/orders/merge/${sourceOrderId}/${id}?target_order_code=${targetOrderData?.code}`
+      `/orders/merge/${sourceOrderId}/${id}?targetOrderCode=${targetOrderData?.code}`
     )
     return
   }

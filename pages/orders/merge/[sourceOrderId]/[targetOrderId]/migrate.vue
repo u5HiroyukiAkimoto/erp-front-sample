@@ -8,6 +8,7 @@ definePageMeta({
     },
     {
       title: '取り込み先選択',
+      to: '/orders/merge/:source-order-id',
     },
     {
       title: '選択結果',
@@ -20,19 +21,19 @@ const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
 
 const route = useRoute()
 const targetCode = computed(() =>
-  route.query.target_order_code
-    ? String(route.query.target_order_code)
+  route.query.targetOrderCode
+    ? String(route.query.targetOrderCode)
     : targetOrder.value.code
 )
 
 const onClickBack = () => {
-  const sourceOrderId = route.params.source_order_id
+  const sourceOrderId = route.params.sourceOrderId
   navigateTo(`/orders/merge/${sourceOrderId}`)
 }
 
 const onClickMigrate = () => {
-  const sourceOrderId = route.params.source_order_id
-  const targetOrderId = route.params.target_order_id
+  const sourceOrderId = route.params.sourceOrderId
+  const targetOrderId = route.params.targetOrderId
   navigateTo(`/orders/merge/${sourceOrderId}/${targetOrderId}/migrate`)
 }
 </script>

@@ -9,7 +9,7 @@ const route = useRoute()
 const fetchTransactions = async () => {
   try {
     const params = {
-      'order-id': route.params.target_order_id,
+      'order-id': route.params.targetOrderId,
     }
     await fetchTargetTransactionsData(params)
   } catch (err) {
