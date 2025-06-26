@@ -1,5 +1,6 @@
 export type TableItem = {
   id: string
+  dbId: string // データベースのIDを保持するためのフィールド
   code: string
   type: '入金' | '出金'
   department: string

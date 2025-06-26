@@ -94,6 +94,7 @@ export const useOrderMergeTransactionStore = defineStore(
       const combined = [
         ...credits.map((c) => ({
           id: `credit_${c.id}`,
+          dbId: c.id,
           type: '入金' as const,
           department: c.department_name,
           project: c.project_name,
@@ -108,6 +109,7 @@ export const useOrderMergeTransactionStore = defineStore(
         })),
         ...debits.map((d) => ({
           id: `debit_${d.id}`,
+          dbId: d.id,
           type: '出金' as const,
           department: d.department_name,
           project: d.project_name,

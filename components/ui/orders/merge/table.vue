@@ -18,7 +18,7 @@ const pageText = (page: number, itemsPerPage: number) => {
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
 
-const selected = defineModel<TableItem[]>()
+const selected = defineModel<TableItem['id'][]>()
 </script>
 
 <template>
