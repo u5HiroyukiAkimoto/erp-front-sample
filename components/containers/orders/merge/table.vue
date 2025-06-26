@@ -28,6 +28,7 @@ const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() => {
     isSelectTargetOrderPage.value ? item.id !== sourceOrder.value.id : true
   )
 
+  // TODO: 移行元を選択する場合、入出金レコードが無いオーダーは除外する必要があるか確認する
   return filteredOrders.map((item: OrderData) => {
     return {
       id: item.id,

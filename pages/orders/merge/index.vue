@@ -24,7 +24,6 @@ onMounted(async () => {
 const fetchOrderList = async () => {
   fetching.value = true
   try {
-    // クエリパラメータがあればそれを渡す
     await fetchOrders(router.currentRoute.value.query)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
@@ -43,7 +42,6 @@ const fetchOrderList = async () => {
       type="warning"
       variant="tonal"
     />
-
     <ContainersOrdersMergeTable :fetching />
   </div>
 </template>
