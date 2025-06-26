@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import type { OrderData, TableDisplayOrder } from '@/components/containers/orders/types'
+import type {
+  OrderData,
+  TableDisplayOrder,
+} from '@/components/containers/orders/types'
 
 type Props = {
   fetching?: boolean
@@ -17,12 +20,12 @@ const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() =>
     return {
       id: item.id,
       code: item.code,
-      siteCode: 'サイトIDXXX', // FIXME: APIで用意してもらう
+      siteCode: item.siteCode,
       projectName: item.projectName,
-      SupplierName: 'クライアントXXX', // FIXME: APIで用意してもらう
+      supplierName: item.supplierName,
       name: item.name,
-      creditsCount: '', // FIXME: APIで用意してもらう
-      debitsCount: '', // FIXME: APIで用意してもらう
+      creditsCount: item.creditsCount.toString(),
+      debitsCount: item.debitsCount.toString(),
     }
   })
 )
