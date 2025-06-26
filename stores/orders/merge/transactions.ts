@@ -16,6 +16,8 @@ export const useOrderMergeTransactionStore = defineStore(
     const targetCredits = ref<GetCreditApiResponse[]>([])
     const targetDebits = ref<GetDebitApiResponse[]>([])
 
+    const selectedSourceTransactions = ref<TableItem['id'][]>([])
+
     const sourceOrder = computed(() => {
       return {
         id: sourceCredits.value[0]?.order_id || sourceDebits.value[0]?.order_id,
@@ -139,6 +141,7 @@ export const useOrderMergeTransactionStore = defineStore(
       targetOrder,
       processedSourceTransactions,
       processedTargetTransactions,
+      selectedSourceTransactions,
       fetchSourceTransactionsData,
       fetchTargetTransactionsData,
     }

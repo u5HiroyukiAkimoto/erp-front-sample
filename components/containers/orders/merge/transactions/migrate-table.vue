@@ -2,7 +2,9 @@
 const { handleApiError } = useApiErrorHandling()
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { processedSourceTransactions } = storeToRefs(orderMergeTransactionStore)
+const { processedSourceTransactions, selectedSourceTransactions } = storeToRefs(
+  orderMergeTransactionStore
+)
 const { fetchSourceTransactionsData } = orderMergeTransactionStore
 
 const route = useRoute()
@@ -27,6 +29,7 @@ const BASE_PER_PAGE = 25
 </script>
 <template>
   <UiOrdersMergeTable
+    v-model="selectedSourceTransactions"
     :items="processedSourceTransactions"
     :per-page="BASE_PER_PAGE"
     :loading

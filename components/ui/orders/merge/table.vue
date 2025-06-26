@@ -17,10 +17,13 @@ const pageText = (page: number, itemsPerPage: number) => {
     items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
+
+const selected = defineModel<TableItem[]>()
 </script>
 
 <template>
   <v-data-table
+    v-model="selected"
     :items
     :loading
     :headers="TABLE_HEADERS"
