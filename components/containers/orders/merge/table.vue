@@ -24,8 +24,8 @@ const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() =>
       projectName: item.projectName,
       supplierName: item.supplierName,
       name: item.name,
-      creditsCount: item.creditsCount.toString(),
-      debitsCount: item.debitsCount.toString(),
+      creditsCount: item.creditsCount ? item.creditsCount.toString() : '-',
+      debitsCount: item.debitsCount ? item.debitsCount.toString() : '-',
     }
   })
 )
