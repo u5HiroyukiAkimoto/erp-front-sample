@@ -32,9 +32,19 @@ const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() =>
 
 const BASE_PER_PAGE = 25
 
+const route = useRoute()
+const isSelectTargetOrderPage = computed(
+  () => route.name === 'orders-merge-source_order_id'
+)
 const router = useRouter()
-const onClickRow = (sourceOrderId: number | string) => {
-  router.push(`/orders/merge/${sourceOrderId}`)
+const onClickRow = (id: number | string) => {
+  if (isSelectTargetOrderPage.value) {
+    const sourceOrderId = route.params.source_order_id
+    router.push(`/orders/merge/${sourceOrderId}/${id}`)
+    return
+  }
+
+  router.push(`/orders/merge/${id}`)
 }
 </script>
 
