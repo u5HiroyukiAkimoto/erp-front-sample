@@ -13,7 +13,7 @@ definePageMeta({
 })
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrderName } = storeToRefs(orderMergeTransactionStore)
+const { sourceOrder } = storeToRefs(orderMergeTransactionStore)
 
 const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
@@ -45,7 +45,7 @@ const fetchOrderList = async () => {
       <v-card-item>
         <v-card-title class="mb-2">
           <span class="border-l-4 border-primary-dark pl-2 mr-2">
-            {{ sourceOrderName }}の詳細
+            {{ sourceOrder.code }} の詳細
           </span>
         </v-card-title>
 
@@ -58,6 +58,11 @@ const fetchOrderList = async () => {
 
   <v-card class="mb-4">
     <v-card-item>
+      <v-card-title class="mb-2">
+        <span class="border-l-4 border-primary-dark pl-2 mr-2">
+          付け替え先のオーダー選択
+        </span>
+      </v-card-title>
       <div class="mb-4">
         <ContainersOrdersSearch v-model="fetching" />
       </div>

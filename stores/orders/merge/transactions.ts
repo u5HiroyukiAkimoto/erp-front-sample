@@ -14,9 +14,13 @@ export const useOrderMergeTransactionStore = defineStore(
     const credits = ref<GetCreditApiResponse[]>([])
     const debits = ref<GetDebitApiResponse[]>([])
 
-    const sourceOrderName = computed(
-      () => credits.value[0]?.order_code || debits.value[0]?.order_code || '-'
-    )
+    const sourceOrder = computed(() => {
+      return {
+        id: credits.value[0]?.order_id || debits.value[0]?.order_id,
+        code: credits.value[0]?.order_code || debits.value[0]?.order_code,
+        name: credits.value[0]?.order_name || debits.value[0]?.order_name,
+      }
+    })
 
     const fetchSourceTransactionsData = async (query?: LocationQuery) => {
       const [creditsResponse, debitsResponse] = await Promise.all([
@@ -85,7 +89,7 @@ export const useOrderMergeTransactionStore = defineStore(
     return {
       debits,
       credits,
-      sourceOrderName,
+      sourceOrder,
       processedTransactions,
       fetchSourceTransactionsData,
     }
