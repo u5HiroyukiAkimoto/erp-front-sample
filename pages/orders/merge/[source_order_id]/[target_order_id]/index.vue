@@ -17,6 +17,13 @@ definePageMeta({
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
+
+const route = useRoute()
+const targetCode = computed(() =>
+  route.query.target_order_code
+    ? String(route.query.target_order_code)
+    : targetOrder.value.code
+)
 </script>
 <template>
   <div class="mb-10">
@@ -39,7 +46,7 @@ const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          {{ targetOrder.code }} の詳細
+          {{ targetCode }} の詳細
         </span>
       </v-card-title>
 

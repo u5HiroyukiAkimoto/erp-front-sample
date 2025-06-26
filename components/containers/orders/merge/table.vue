@@ -48,7 +48,12 @@ const router = useRouter()
 const onClickRow = (id: number | string) => {
   if (isSelectTargetOrderPage.value) {
     const sourceOrderId = route.params.source_order_id
-    router.push(`/orders/merge/${sourceOrderId}/${id}`)
+    const targetOrderData = orders.value.find(
+      (order: OrderData) => order.id === id
+    )
+    router.push(
+      `/orders/merge/${sourceOrderId}/${id}?target_order_code=${targetOrderData?.code}`
+    )
     return
   }
 
