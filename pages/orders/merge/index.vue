@@ -38,6 +38,12 @@ const fetchOrderList = async () => {
     <ContainersOrdersSearch v-model="fetching" />
   </div>
   <div class="mb-4">
+    <v-alert
+      text="付け替えたいオーダーを選択してください。"
+      type="warning"
+      variant="tonal"
+    />
+
     <ContainersOrdersMergeTable :fetching />
   </div>
 </template>
