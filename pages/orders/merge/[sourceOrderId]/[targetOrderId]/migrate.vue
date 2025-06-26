@@ -14,17 +14,20 @@ onMounted(() => {
     },
     {
       title: '取り込み先選択',
-      to: `/orders/merge/${route.params.sourceOrderId}`,
+      to: `/orders/merge/${sourceOrderId.value}`,
     },
     {
       title: '選択結果',
-      to: `/orders/merge/${route.params.sourceOrderId}/${route.params.targetOrderId}`,
+      to: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}`,
     },
     {
       title: 'オーダー内容変更',
     },
   ]
 })
+
+const sourceOrderId = computed(() => route.params.sourceOrderId)
+const targetOrderId = computed(() => route.params.targetOrderId)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
@@ -35,15 +38,9 @@ const targetCode = computed(() =>
     : targetOrder.value.code
 )
 
-const onClickBack = () => {
-  const sourceOrderId = route.params.sourceOrderId
-  navigateTo(`/orders/merge/${sourceOrderId}`)
-}
-
-const onClickMigrate = () => {
-  const sourceOrderId = route.params.sourceOrderId
-  const targetOrderId = route.params.targetOrderId
-  navigateTo(`/orders/merge/${sourceOrderId}/${targetOrderId}/migrate`)
+const onSubmit = () => {
+  if (!confirm('オーダー内容を変更しますか？')) return
+  console.log('オーダー内容の変更を保存する')
 }
 </script>
 <template>
@@ -77,23 +74,23 @@ const onClickMigrate = () => {
     </v-card-item>
   </v-card>
 
-  <div class="flex justify-center gap-12 my-24">
-    <v-btn
-      color="primaryDark"
-      variant="outlined"
-      prepend-icon="mdi-arrow-left"
-      @click="onClickBack"
-    >
-      オーダーを選び直す
-    </v-btn>
+  <div class="mt-6 mb-16">
+    <v-alert
+      class="mb-6"
+      text="オーダー内容を移動すると、入出金詳細情報は移動先の情報に変更されます。保存ボタンを押す前に変更内容を確認してください。"
+      type="warning"
+      variant="tonal"
+    />
 
-    <v-btn
-      color="primaryDark"
-      variant="flat"
-      prepend-icon="mdi-pencil"
-      @click="onClickMigrate"
-    >
-      オーダー内容を変更
-    </v-btn>
+    <div class="flex justify-center gap-12">
+      <v-btn
+        color="primaryDark"
+        variant="flat"
+        prepend-icon="mdi-pencil"
+        @click="onSubmit"
+      >
+        オーダー内容の変更を保存する
+      </v-btn>
+    </div>
   </div>
 </template>

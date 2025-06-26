@@ -14,13 +14,16 @@ onMounted(() => {
     },
     {
       title: '取り込み先選択',
-      to: `/orders/merge/${route.params.sourceOrderId}`,
+      to: `/orders/merge/${sourceOrderId.value}`,
     },
     {
       title: '選択結果',
     },
   ]
 })
+
+const sourceOrderId = computed(() => route.params.sourceOrderId)
+const targetOrderId = computed(() => route.params.targetOrderId)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
@@ -30,19 +33,6 @@ const targetCode = computed(() =>
     ? String(route.query.targetOrderCode)
     : targetOrder.value.code
 )
-
-const onClickBack = () => {
-  const sourceOrderId = route.params.sourceOrderId
-  navigateTo({ path: `/orders/merge/${sourceOrderId}` })
-}
-
-const onClickMigrate = () => {
-  const sourceOrderId = route.params.sourceOrderId
-  const targetOrderId = route.params.targetOrderId
-  navigateTo({
-    path: `/orders/merge/${sourceOrderId}/${targetOrderId}/migrate`,
-  })
-}
 </script>
 <template>
   <div class="mb-10">
@@ -80,7 +70,7 @@ const onClickMigrate = () => {
       color="primaryDark"
       variant="outlined"
       prepend-icon="mdi-arrow-left"
-      @click="onClickBack"
+      :to="`/orders/merge/${sourceOrderId}`"
     >
       オーダーを選び直す
     </v-btn>
@@ -89,7 +79,7 @@ const onClickMigrate = () => {
       color="primaryDark"
       variant="flat"
       prepend-icon="mdi-pencil"
-      @click="onClickMigrate"
+      :to="`/orders/merge/${sourceOrderId}/${targetOrderId}/migrate`"
     >
       オーダー内容を変更
     </v-btn>
