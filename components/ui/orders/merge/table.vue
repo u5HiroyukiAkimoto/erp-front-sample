@@ -59,3 +59,9 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
   </v-data-table>
 </template>
+
+<style scoped>
+:deep(.v-data-table__th) {
+  @apply !bg-primary-light;
+}
+</style>
