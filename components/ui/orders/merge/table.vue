@@ -51,7 +51,9 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.invoiceAmountPreTax`]="{ item }">
-      {{ item.invoiceAmountPreTax.toLocaleString() }} 円
+      <div class="w-full text-right">
+        {{ item.invoiceAmountPreTax.toLocaleString() }} 円
+      </div>
     </template>
   </v-data-table>
 </template>
