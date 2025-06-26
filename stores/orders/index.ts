@@ -28,6 +28,9 @@ export const useOrderStore = defineStore('order', () => {
       name: order.name,
       siteCode: order.site_code,
       projectName: order.project_name,
+      supplierName: order.supplier_name,
+      creditsCount: order.credits_count,
+      debitsCount: order.debits_count,
       createdAt: order.created_at,
       updatedAt: order.updated_at,
     }))
@@ -67,6 +70,9 @@ export const useOrderStore = defineStore('order', () => {
       name: order.name,
       siteCode: order.site_code,
       projectName: order.project_name,
+      supplierName: order.supplier_name,
+      creditsCount: order.credits_count,
+      debitsCount: order.debits_count,
       createdAt: order.created_at,
       updatedAt: order.updated_at,
     }))
