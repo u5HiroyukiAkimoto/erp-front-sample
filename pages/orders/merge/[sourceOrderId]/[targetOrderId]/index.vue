@@ -26,7 +26,9 @@ const sourceOrderId = computed(() => route.params.sourceOrderId)
 const targetOrderId = computed(() => route.params.targetOrderId)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
+const { sourceOrder, targetOrder } = storeToRefs(
+  orderMergeTransactionStore
+)
 
 const targetCode = computed(() =>
   route.query.targetOrderCode

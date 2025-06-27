@@ -30,12 +30,18 @@ const sourceOrderId = computed(() => route.params.sourceOrderId)
 const targetOrderId = computed(() => route.params.targetOrderId)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
+const { sourceOrder, targetOrder, selectedSourceTransactions } = storeToRefs(
+  orderMergeTransactionStore
+)
 
 const targetCode = computed(() =>
   route.query.targetOrderCode
     ? String(route.query.targetOrderCode)
     : targetOrder.value.code
+)
+
+const selectedOrderCount = computed(
+  () => selectedSourceTransactions.value.length
 )
 
 const onSubmit = () => {
@@ -58,6 +64,17 @@ const onSubmit = () => {
         </div>
       </v-card-item>
     </v-card>
+  </div>
+
+  <div class="flex items-center justify-center gap-8 mb-4">
+    <span class="text-lg font-bold">{{ selectedOrderCount }} 件 選択中</span>
+    <v-btn
+      color="primaryDark"
+      prepend-icon="mdi-arrow-down-circle"
+      :disabled="selectedOrderCount === 0"
+    >
+      データを移動する
+    </v-btn>
   </div>
 
   <v-card class="mb-4">
