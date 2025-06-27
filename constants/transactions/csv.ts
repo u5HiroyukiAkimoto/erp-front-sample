@@ -29,7 +29,7 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '入金予定日', value: 'creditExpectedPaymentDate' },
       { title: '科目名', value: 'creditCategoryName' },
       { title: 'SB関連工事か否か', value: 'creditIsSbRelated' },
-      { title: '出金方法', value: 'creditElectronicBill' },
+      { title: '入金方法', value: 'creditElectronicBill' },
       { title: '備考', value: 'creditNote' },
       { title: '更新日時', value: 'creditUpdatedAt' },
     ],

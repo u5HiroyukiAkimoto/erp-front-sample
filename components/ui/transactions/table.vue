@@ -190,7 +190,7 @@ const headers = [
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
       },
       {
-        title: '出金方法',
+        title: '入金方法',
         value: 'creditElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
