@@ -19,6 +19,27 @@ const pageText = (page: number, itemsPerPage: number) => {
 }
 
 const selected = defineModel<TableItem['id'][]>()
+
+// 選択状態をトグルする関数
+const toggleItemSelection = (item: TableItem) => {
+  if (item.isOffsetRecord) return // 相殺レコードは選択不可
+
+  if (!selected.value) {
+    selected.value = []
+  }
+
+  const index = selected.value.indexOf(item.id)
+  if (index > -1) {
+    selected.value.splice(index, 1)
+  } else {
+    selected.value.push(item.id)
+  }
+}
+
+// アイテムが選択されているかチェック
+const isItemSelected = (item: TableItem) => {
+  return selected.value?.includes(item.id) || false
+}
 </script>
 
 <template>
@@ -33,6 +54,7 @@ const selected = defineModel<TableItem['id'][]>()
     fixed-header
     hide-default-footer
     no-data-text="データがありません"
+    :item-value="(item) => item.id"
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
@@ -46,6 +68,15 @@ const selected = defineModel<TableItem['id'][]>()
         :items-length="items.length"
       />
     </template>
+
+    <template #[`item.data-table-select`]="{ item }">
+      <v-checkbox-btn
+        v-if="!item.isOffsetRecord"
+        :model-value="isItemSelected(item)"
+        @update:model-value="toggleItemSelection(item)"
+      />
+    </template>
+
     <template #[`item.type`]="{ item }">
       <v-chip
         :color="item.type === '入金' ? 'success' : 'error'"
@@ -60,11 +91,40 @@ const selected = defineModel<TableItem['id'][]>()
         {{ item.invoiceAmountPreTax.toLocaleString() }} 円
       </div>
     </template>
+
+    <template #item="{ item, props }">
+      <tr v-bind="props">
+        <td>
+          <v-checkbox-btn
+            v-if="!item.isOffsetRecord"
+            :model-value="isItemSelected(item)"
+            @update:model-value="toggleItemSelection(item)"
+          />
+        </td>
+        <td>
+          <v-chip
+            :color="item.type === '入金' ? 'success' : 'error'"
+            class="text-capitalize"
+          >
+            {{ item.type }}
+          </v-chip>
+        </td>
+        <td>{{ item.department }}</td>
+        <td>{{ item.project }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.constructionName }}</td>
+        <td>{{ item.supplierName }}</td>
+        <td class="text-right">
+          {{ item.invoiceAmountPreTax.toLocaleString() }} 円
+        </td>
+        <td>{{ item.recordingDate }}</td>
+      </tr>
+    </template>
   </v-data-table>
 </template>
 
 <style scoped>
 :deep(.v-data-table__th) {
-  @apply !bg-primary-light;
+  background-color: rgb(var(--v-theme-primary-light)) !important;
 }
 </style>

@@ -99,10 +99,10 @@ const pageText = (page: number, itemsPerPage: number) => {
           :items-length="items.length"
         />
       </template>
-      <template #[`item.credits`]="{ item }">
+      <template #[`item.creditsCount`]="{ item }">
         {{ item.creditsCount }}件
       </template>
-      <template #[`item.debits`]="{ item }">
+      <template #[`item.debitsCount`]="{ item }">
         {{ item.debitsCount }}件
       </template>
     </v-data-table>
