@@ -65,12 +65,7 @@ onMounted(async () => {
   <div class="mb-4">
     <ContainersTransactionsResult :search-result-type="currentTab" />
   </div>
-
   <div class="flex justify-end">
-    <v-btn color="primaryDark" text="CSVダウンロード">
-      <template #prepend>
-        <v-icon icon="mdi-download" color="white" />
-      </template>
-    </v-btn>
+    <ContainersTransactionsCsvDownload />
   </div>
 </template>
