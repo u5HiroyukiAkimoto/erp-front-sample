@@ -140,30 +140,6 @@ export const useOrderMergeTransactionStore = defineStore(
       processTransactions(targetCredits.value, targetDebits.value)
     )
 
-    // isOffsetRecordのkeyがあるcreditsとdebitsを返す
-    const processedTargetCreditsWithOffset = computed<TableItem[]>(() => {
-      return processedTargetTransactions.value.filter(
-        (item) => item.isOffsetRecord && item.type === '入金'
-      )
-    })
-    const processedTargetDebitsWithOffset = computed<TableItem[]>(() => {
-      return processedTargetTransactions.value.filter(
-        (item) => item.isOffsetRecord && item.type === '出金'
-      )
-    })
-
-    // Source側：相殺レコードを除外したデータ（実際のトランザクションのみ）
-    const sourceCreditsForSave = computed(() =>
-      processedTargetCreditsWithOffset.value.filter(
-        (credit) => !credit.isOffsetRecord
-      )
-    )
-    const sourceDebitsForSave = computed(() =>
-      processedTargetDebitsWithOffset.value.filter(
-        (debit) => !debit.isOffsetRecord
-      )
-    )
-
     // 相殺レコードを作成する関数
     const createOffsetRecords = (
       selectedCredits: GetCreditApiResponse[],
@@ -288,6 +264,33 @@ export const useOrderMergeTransactionStore = defineStore(
       // 4. 選択状態をクリア
       selectedSourceTransactions.value = []
     }
+
+    /**
+     * Source側：相殺レコードを除外したデータ（実際のトランザクションのみ）
+     * DB保存時に相殺レコードを除外するための計算プロパティ
+     */
+    const processedTargetCreditsWithOffset = computed<TableItem[]>(() => {
+      return processedTargetTransactions.value.filter(
+        (item) => item.type === '入金'
+      )
+    })
+    const processedTargetDebitsWithOffset = computed<TableItem[]>(() => {
+      return processedTargetTransactions.value.filter(
+        (item) => item.type === '出金'
+      )
+    })
+
+    const sourceCreditsForSave = computed(() =>
+      processedTargetCreditsWithOffset.value.filter(
+        (credit) => !credit.isOffsetRecord
+      )
+    )
+    const sourceDebitsForSave = computed(() =>
+      processedTargetDebitsWithOffset.value.filter(
+        (debit) => !debit.isOffsetRecord
+      )
+    )
+
     return {
       sourceOrder,
       targetOrder,
