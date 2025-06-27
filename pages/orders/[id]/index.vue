@@ -12,31 +12,9 @@ definePageMeta({
     },
   ],
 })
-
-onMounted(async () => {
-  //   resetForm()
-  //   await fetchData()
-})
-
-const route = useRoute()
-const onClickToEditPage = () => {
-  navigateTo(`/orders/${route.params.id}/edit`)
-  // resetForm()
-}
-
-const isSubmitting = ref(false)
 </script>
 
 <template>
-  <v-overlay
-    v-model="isSubmitting"
-    class="align-center justify-center"
-    persistent
-    scrim="blue-grey-darken-1"
-  >
-    <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay>
-
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -46,19 +24,13 @@ const isSubmitting = ref(false)
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm :is-editable="false" />
+        <ContainersOrdersShowForm />
       </div>
 
       <div class="mb-4">
         <ContainersOrdersEditTable />
       </div>
       <ContainersOrdersEditResult search-result-type="all" />
-
-      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-        <v-btn color="primaryDark" @click="onClickToEditPage">
-          <span class="font-bold px-4">編集</span>
-        </v-btn>
-      </div>
     </v-card-item>
   </v-card>
 

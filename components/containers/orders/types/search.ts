@@ -1,9 +1,9 @@
 export type SearchOrders = {
-  department: string
-  projectName: string
-  siteId: string
-  orderId: string
-  constructionName: string
-  constructionStatus: string
-  managerName: string
+  departmentId: string | null // 部門ID
+  projectName: string // プロジェクト名
+  siteCode: string // サイトコード
+  code: string // オーダーコード(オーダー番号)
+  name: string // オーダー名(工事名)
+  constructionStatus: string // 工事ステータス
+  managerName: string // 担当者名
 }

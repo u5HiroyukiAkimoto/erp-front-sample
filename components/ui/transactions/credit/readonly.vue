@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import { initialCreditFormData } from '@/stores/transactions/credit'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 import {
   SITE_OPTIONS,
@@ -10,29 +11,7 @@ import {
 } from '~/constants/transactions/form'
 
 const formData = defineModel<TransactionCreditFormData>({
-  default: {
-    orderNumber: '',
-    orderId: '',
-    supplierName: '',
-    constructionName: '',
-    amountPreTax: null,
-    taxRate: null,
-    amountWithTax: null,
-    qualifiedBusinessNumber: '',
-    invoiceNumber: '',
-    invoiceDate: null,
-    recordingDate: null,
-    invoiceType: null,
-    categoryId: null,
-    paymentMethod: [],
-    expectedCreditDate: null,
-    billIssueDate: null,
-    siteData: null,
-    billDueDate: null,
-    billRatio: null,
-    acceptanceDate: null,
-    remarks: '',
-  },
+  default: initialCreditFormData,
 })
 
 const emit = defineEmits(['delete', 'toEditPage'])

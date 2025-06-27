@@ -1,54 +1,113 @@
 <script setup lang="ts">
-export type CommonItem = {
-  orderId: string
-  siteId: string
-  constructionName: string
-}
+import { initialOrdersFormData } from '@/stores/orders/edit'
+import {
+  CONSTRUCTION_STATUS_OPTIONS,
+  SB_RELATED_WORK_OPTIONS,
+} from '@/constants/orders'
+import type {
+  OrderData as OrdersEditData,
+  ProjectOption,
+  SiteOption,
+} from '@/components/containers/orders/edit/types'
 
 type Props = {
-  isEditable?: boolean
+  projects?: ProjectOption[]
+  sites?: SiteOption[]
 }
 
-const commonItems = defineModel<CommonItem>('commonItems', {
-  default: () => ({
-    orderId: '',
-    siteId: '',
-    constructionName: '',
-  }),
+const props = withDefaults(defineProps<Props>(), {
+  projects: () => [],
+  sites: () => [],
 })
 
-const { isEditable } = defineProps<Props>()
-// const emit = defineEmits<Emit>()
+const formData = defineModel<OrdersEditData>({
+  default: initialOrdersFormData,
+})
+
+const emit = defineEmits(['submit', 'cancel'])
+
+const route = useRoute()
+const isNewPage = computed(() => route.name === 'order-new')
+
+// フォーム送信
+const handleSubmit = () => {
+  emit('submit')
+}
 </script>
 
 <template>
-  <div class="flex-col lg:grid lg:grid-cols-2">
-    <UiFormRowTextField
-      v-model="commonItems.orderId"
-      :is-editable
-      :required="isEditable"
-      label="オーダーID"
-      tooltip="オーダーIDを入力"
-      placeholder="例: 123456"
-      class="lg:border-l border-t lg:border-r lg:border-b"
-    />
-    <UiFormRowTextField
-      v-model="commonItems.siteId"
-      :is-editable
-      :required="isEditable"
-      label="サイトID"
-      tooltip="サイトIDを入力"
-      placeholder="例: 123456"
-      class="border-b lg:border-r border-t"
-    />
-    <UiFormRowTextField
-      v-model="commonItems.constructionName"
-      :is-editable
-      :required="isEditable"
-      label="工事名"
-      tooltip="工事名を入力"
-      placeholder="例: 123456"
-      class="border-b lg:border-r lg:border-l"
-    />
-  </div>
+  <form @submit.prevent="handleSubmit">
+    <div class="flex-col lg:grid lg:grid-cols-2">
+      <UiFormRowTextField
+        v-model="formData.code"
+        :required="true"
+        label="オーダーID"
+        tooltip="オーダーIDを入力"
+        placeholder="例: order123"
+        class="lg:border-l lg:border-r border-t"
+      />
+
+      <UiFormRowAutocomplete
+        v-model="formData.siteId"
+        label="サイトID"
+        tooltip="サイトIDを入力"
+        placeholder="例: 123456"
+        :items="props.sites"
+        class="lg:border-r border-t"
+      />
+
+      <UiFormRowAutocomplete
+        v-model="formData.projectId"
+        :required="true"
+        label="プロジェクト名"
+        tooltip="プロジェクトIDを入力すると表示されます"
+        placeholder="例: プロジェクト XXX"
+        :items="props.projects"
+        class="lg:border-r border-t lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.name"
+        :required="true"
+        label="工事名"
+        tooltip="工事名を入力"
+        placeholder="例: 〇〇工事"
+        class="lg:border-r border-t"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.constructionStatus"
+        :required="true"
+        label="工事の状態"
+        tooltip="工事の状態を選択"
+        :options="CONSTRUCTION_STATUS_OPTIONS"
+        class="lg:border-r border-t lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.managerName"
+        :required="true"
+        label="担当者"
+        tooltip="担当者（社員）を入力"
+        placeholder="例: 田中太郎"
+        class="lg:border-r border-t lg:border-b"
+      />
+
+      <UiFormRowSelect
+        v-model="formData.isSbRelated"
+        :required="true"
+        label="SB関連工事か否か"
+        tooltip="SB関連工事か否かを選択してください"
+        :items="SB_RELATED_WORK_OPTIONS"
+        class="lg:border-r border-t border-b lg:border-l"
+      />
+
+      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+        <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
+        <v-btn color="primaryDark" type="submit">
+          {{ isNewPage ? '登録' : '更新' }}
+        </v-btn>
+      </div>
+    </div>
+  </form>
 </template>
