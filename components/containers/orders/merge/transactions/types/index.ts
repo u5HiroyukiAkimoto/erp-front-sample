@@ -11,4 +11,6 @@ export type TableItem = {
   supplierName: string
   invoiceAmountPreTax: number
   recordingDate: string
+  createdAt: string // ソート用のキー
+  isOffsetRecord: boolean // 相殺レコードフラグ（DB保存除外用）
 }

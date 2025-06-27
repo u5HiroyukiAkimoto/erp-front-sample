@@ -86,6 +86,9 @@ export const useOrderMergeTransactionStore = defineStore(
       return d.format('YYYY/MM/DD')
     }
 
+    // 相殺レコードかどうかを判定するヘルパー関数
+    const isOffsetRecord = (id: string) => String(id).startsWith('offset_')
+
     // トランザクションデータを統合し、整形する関数
     const processTransactions = (
       credits: GetCreditApiResponse[],
@@ -106,6 +109,7 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: c.amount_pre_tax,
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
+          isOffsetRecord: false, // APIレスポンスには相殺レコードは含まれない
         })),
         ...debits.map((d) => ({
           id: `debit_${d.id}`,
@@ -121,6 +125,7 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
+          isOffsetRecord: false, // APIレスポンスには相殺レコードは含まれない
         })),
       ]
       // 作成日（降順）でソート
@@ -138,7 +143,142 @@ export const useOrderMergeTransactionStore = defineStore(
       processTransactions(targetCredits.value, targetDebits.value)
     )
 
-    const moveToTargetOrders = () => {}
+    // DB保存用データ
+    // Target側：相殺レコードは存在しないのでそのまま
+    const targetCreditsForSave = computed(() => targetCredits.value)
+    const targetDebitsForSave = computed(() => targetDebits.value)
+
+    // Source側：相殺レコードを除外したデータ（実際のトランザクションのみ）
+    const sourceCreditsForSave = computed(() =>
+      sourceCredits.value.filter((credit) => !isOffsetRecord(credit.id))
+    )
+
+    const sourceDebitsForSave = computed(() =>
+      sourceDebits.value.filter((debit) => !isOffsetRecord(debit.id))
+    )
+
+    // 相殺レコードを作成する関数
+    const createOffsetRecords = (
+      selectedCredits: GetCreditApiResponse[],
+      selectedDebits: GetDebitApiResponse[]
+    ) => {
+      const offsetCredits: GetCreditApiResponse[] = selectedCredits.map(
+        (credit) => ({
+          ...credit,
+          id: `offset_${credit.id}_${Date.now()}`, // 一意なIDを生成
+          amount_pre_tax: -credit.amount_pre_tax, // マイナス計上
+          created_at: new Date().toISOString(), // 最新の作成日時
+        })
+      )
+
+      const offsetDebits: GetDebitApiResponse[] = selectedDebits.map(
+        (debit) => ({
+          ...debit,
+          id: `offset_${debit.id}_${Date.now()}`, // 一意なIDを生成
+          amount_pre_tax: -debit.amount_pre_tax, // マイナス計上
+          created_at: new Date().toISOString(), // 最新の作成日時
+        })
+      )
+
+      return { offsetCredits, offsetDebits }
+    }
+
+    // 選択されたトランザクションをターゲットに移動する関数
+    const moveTransactionsToTarget = (
+      selectedCredits: GetCreditApiResponse[],
+      selectedDebits: GetDebitApiResponse[]
+    ) => {
+      const targetOrderId = targetOrder.value.id
+      const targetOrderCode = targetOrder.value.code
+      const targetOrderName = targetOrder.value.name
+
+      const movedCredits = selectedCredits.map((credit) => ({
+        ...credit,
+        order_id: targetOrderId,
+        order_code: targetOrderCode,
+        order_name: targetOrderName,
+      }))
+
+      const movedDebits = selectedDebits.map((debit) => ({
+        ...debit,
+        order_id: targetOrderId,
+        order_code: targetOrderCode,
+        order_name: targetOrderName,
+      }))
+
+      // ターゲットに移動したトランザクションを追加
+      targetCredits.value = [...targetCredits.value, ...movedCredits]
+      targetDebits.value = [...targetDebits.value, ...movedDebits]
+    }
+
+    // ソースのデータを更新する関数
+    const updateSourceWithOffsets = (
+      selectedCredits: GetCreditApiResponse[],
+      selectedDebits: GetDebitApiResponse[],
+      offsetCredits: GetCreditApiResponse[],
+      offsetDebits: GetDebitApiResponse[]
+    ) => {
+      // ソースから選択されたトランザクションを削除し、相殺レコードを先頭に追加
+      sourceCredits.value = [
+        ...offsetCredits,
+        ...sourceCredits.value.filter(
+          (c) => !selectedCredits.some((sc) => sc.id === c.id)
+        ),
+      ]
+      sourceDebits.value = [
+        ...offsetDebits,
+        ...sourceDebits.value.filter(
+          (d) => !selectedDebits.some((sd) => sd.id === d.id)
+        ),
+      ]
+    }
+
+    const moveToTargetOrders = () => {
+      const selectedIds = selectedSourceTransactions.value
+      if (selectedIds.length === 0) return
+
+      // 選択されたトランザクションを特定
+      const selectedCredits: GetCreditApiResponse[] = []
+      const selectedDebits: GetDebitApiResponse[] = []
+
+      selectedIds.forEach((id) => {
+        if (id.startsWith('credit_')) {
+          const creditId = id.replace('credit_', '')
+          const credit = sourceCredits.value.find(
+            (c) => String(c.id) === creditId
+          )
+          if (credit) {
+            selectedCredits.push(credit)
+          }
+        } else if (id.startsWith('debit_')) {
+          const debitId = id.replace('debit_', '')
+          const debit = sourceDebits.value.find((d) => String(d.id) === debitId)
+          if (debit) {
+            selectedDebits.push(debit)
+          }
+        }
+      })
+
+      // 1. 相殺レコードを作成
+      const { offsetCredits, offsetDebits } = createOffsetRecords(
+        selectedCredits,
+        selectedDebits
+      )
+
+      // 2. ターゲットに移動
+      moveTransactionsToTarget(selectedCredits, selectedDebits)
+
+      // 3. ソースを更新
+      updateSourceWithOffsets(
+        selectedCredits,
+        selectedDebits,
+        offsetCredits,
+        offsetDebits
+      )
+
+      // 4. 選択状態をクリア
+      selectedSourceTransactions.value = []
+    }
     return {
       sourceOrder,
       targetOrder,
@@ -148,6 +288,11 @@ export const useOrderMergeTransactionStore = defineStore(
       selectedSourceTransactions,
       fetchSourceTransactionsData,
       fetchTargetTransactionsData,
+      // DB保存用データ
+      targetCreditsForSave,
+      targetDebitsForSave,
+      sourceCreditsForSave,
+      sourceDebitsForSave,
     }
   }
 )
