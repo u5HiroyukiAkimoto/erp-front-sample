@@ -33,6 +33,7 @@ const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder, selectedSourceTransactions } = storeToRefs(
   orderMergeTransactionStore
 )
+const { moveToTargetOrders } = orderMergeTransactionStore
 
 const targetCode = computed(() =>
   route.query.targetOrderCode
@@ -43,6 +44,10 @@ const targetCode = computed(() =>
 const selectedOrderCount = computed(
   () => selectedSourceTransactions.value.length
 )
+
+const onMove = () => {
+  moveToTargetOrders()
+}
 
 const onSubmit = () => {
   if (!confirm('オーダー内容を変更しますか？')) return
@@ -72,6 +77,7 @@ const onSubmit = () => {
       color="primaryDark"
       prepend-icon="mdi-arrow-down-circle"
       :disabled="selectedOrderCount === 0"
+      @click="onMove"
     >
       データを移動する
     </v-btn>

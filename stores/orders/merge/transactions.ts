@@ -138,9 +138,11 @@ export const useOrderMergeTransactionStore = defineStore(
       processTransactions(targetCredits.value, targetDebits.value)
     )
 
+    const moveToTargetOrders = () => {}
     return {
       sourceOrder,
       targetOrder,
+      moveToTargetOrders,
       processedSourceTransactions,
       processedTargetTransactions,
       selectedSourceTransactions,
