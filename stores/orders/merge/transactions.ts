@@ -86,9 +86,6 @@ export const useOrderMergeTransactionStore = defineStore(
       return d.format('YYYY/MM/DD')
     }
 
-    // 相殺レコードかどうかを判定するヘルパー関数
-    const isOffsetRecord = (id: string) => String(id).startsWith('offset_')
-
     // トランザクションデータを統合し、整形する関数
     const processTransactions = (
       credits: GetCreditApiResponse[],
@@ -143,18 +140,28 @@ export const useOrderMergeTransactionStore = defineStore(
       processTransactions(targetCredits.value, targetDebits.value)
     )
 
-    // DB保存用データ
-    // Target側：相殺レコードは存在しないのでそのまま
-    const targetCreditsForSave = computed(() => targetCredits.value)
-    const targetDebitsForSave = computed(() => targetDebits.value)
+    // isOffsetRecordのkeyがあるcreditsとdebitsを返す
+    const processedTargetCreditsWithOffset = computed<TableItem[]>(() => {
+      return processedTargetTransactions.value.filter(
+        (item) => item.isOffsetRecord && item.type === '入金'
+      )
+    })
+    const processedTargetDebitsWithOffset = computed<TableItem[]>(() => {
+      return processedTargetTransactions.value.filter(
+        (item) => item.isOffsetRecord && item.type === '出金'
+      )
+    })
 
     // Source側：相殺レコードを除外したデータ（実際のトランザクションのみ）
     const sourceCreditsForSave = computed(() =>
-      sourceCredits.value.filter((credit) => !isOffsetRecord(credit.id))
+      processedTargetCreditsWithOffset.value.filter(
+        (credit) => !credit.isOffsetRecord
+      )
     )
-
     const sourceDebitsForSave = computed(() =>
-      sourceDebits.value.filter((debit) => !isOffsetRecord(debit.id))
+      processedTargetDebitsWithOffset.value.filter(
+        (debit) => !debit.isOffsetRecord
+      )
     )
 
     // 相殺レコードを作成する関数
@@ -288,9 +295,6 @@ export const useOrderMergeTransactionStore = defineStore(
       selectedSourceTransactions,
       fetchSourceTransactionsData,
       fetchTargetTransactionsData,
-      // DB保存用データ
-      targetCreditsForSave,
-      targetDebitsForSave,
       sourceCreditsForSave,
       sourceDebitsForSave,
     }
