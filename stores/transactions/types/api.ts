@@ -206,7 +206,7 @@ export type TransactionApiRequest = {
   'department-id'?: number // 部門ID
   'project-name'?: string // プロジェクト名
   'site-code'?: string // サイトコード
-  'order-ids'?: number // オーダーID
+  'order-ids'?: number[] // オーダーID
   'supplier-id'?: number // 取引先ID
   'order-name'?: string // オーダー名（工事名）
   'category-name'?: string // 科目名

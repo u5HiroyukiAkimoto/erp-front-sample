@@ -10,7 +10,7 @@ export type SearchConditions = {
   departmentId: number | null
   projectName: string
   siteCode: string
-  orderId: number | null
+  orderId: number[] | null
   supplierId: number | null
   orderName: string
   recordingStart: string | Date
