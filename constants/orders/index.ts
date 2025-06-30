@@ -24,15 +24,15 @@ export const DEPARTMENT_OPTIONS = [
 export const CONSTRUCTION_STATUS_OPTIONS = [
   {
     label: '工事前',
-    value: '工事前',
+    value: 'PRE',
   },
   {
     label: '工事中',
-    value: '工事中',
+    value: 'WORKING',
   },
   {
     label: '完成',
-    value: '完成',
+    value: 'DONE',
   },
 ]
 
