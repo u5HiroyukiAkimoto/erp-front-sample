@@ -72,6 +72,12 @@ const onSubmit = () => {
         </v-card-title>
 
         <div class="mb-4">
+          <v-alert
+            text="原価付替ができるのは、出金データでマイナス計上されていないデータのみです。"
+            type="warning"
+            variant="tonal"
+          />
+
           <ContainersOrdersMergeTransactionsMigrateTable />
         </div>
       </v-card-item>
