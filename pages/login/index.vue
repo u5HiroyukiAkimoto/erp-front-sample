@@ -141,13 +141,16 @@ useHead({
 
               <!-- パスワードを忘れた方へのリンク -->
               <div class="text-center mb-6">
-                <a
-                  href="#"
-                  class="text-blue-500 text-sm hover:underline"
-                  @click.prevent="forgotPassword"
-                >
-                  パスワードを忘れた方はこちら
-                </a>
+                <p>
+                  パスワードを忘れた方は
+                  <a
+                    href="#"
+                    class="text-blue-500 text-sm hover:underline"
+                    @click.prevent="forgotPassword"
+                  >
+                    こちら
+                  </a>
+                </p>
               </div>
 
               <!-- ログインボタン -->
@@ -155,11 +158,10 @@ useHead({
                 :disabled="!valid || loading"
                 :loading="loading"
                 type="submit"
-                color="primary"
+                color="primaryDark"
                 block
                 large
                 class="text-white font-bold py-3 rounded-full"
-                elevation="2"
               >
                 ログイン
               </v-btn>
