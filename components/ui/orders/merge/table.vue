@@ -137,7 +137,10 @@ const isItemSelected = (item: TableItem) => {
     </template>
 
     <template #[`item.invoiceAmountPreTax`]="{ item }">
-      <div class="w-full text-right">
+      <div
+        class="w-full text-right"
+        :class="{ 'text-red-400': item.isOffsetRecord }"
+      >
         {{ item.invoiceAmountPreTax.toLocaleString() }} 円
       </div>
     </template>

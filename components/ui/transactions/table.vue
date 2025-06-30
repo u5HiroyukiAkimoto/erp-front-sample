@@ -8,7 +8,7 @@ export type Item = {
   type: '入金' | '出金'
   department: string
   project: string
-  siteId: string
+  siteCode: string
   orderId: string
   constructionName: string
   creditSupplierName: string
@@ -83,7 +83,7 @@ const headers = [
   },
   {
     title: 'サイトID',
-    value: 'siteId',
+    value: 'siteCode',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },

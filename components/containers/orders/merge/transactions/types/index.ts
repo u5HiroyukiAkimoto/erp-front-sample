@@ -5,7 +5,7 @@ export type TableItem = {
   type: '入金' | '出金'
   department: string
   project: string
-  siteId: string
+  siteCode: string
   orderId: string
   constructionName: string
   supplierName: string

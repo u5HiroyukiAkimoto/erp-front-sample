@@ -11,7 +11,7 @@ export const TABLE_HEADERS = [
   },
   {
     title: 'サイトID',
-    value: 'siteId',
+    value: 'siteCode',
     sortable: true,
   },
   {

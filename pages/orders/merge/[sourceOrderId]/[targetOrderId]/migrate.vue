@@ -52,6 +52,13 @@ const onMove = () => {
 const onSubmit = () => {
   if (!confirm('オーダー内容を変更しますか？')) return
   console.log('オーダー内容の変更を保存する')
+  navigateTo({
+    path: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}/complete`,
+    query: {
+      targetOrderCode: targetOrder.value.code,
+      sourceOrderCode: sourceOrder.value.code,
+    },
+  })
 }
 </script>
 <template>

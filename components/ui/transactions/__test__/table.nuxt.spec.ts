@@ -5,10 +5,12 @@ import Table from '~/components/ui/transactions/table.vue'
 
 const items = [
   {
-    type: '入金',
+    id: '1',
+    code: 'dummy',
+    type: '入金' as const,
     department: '部門名A一部...',
     project: '************',
-    siteId: '999999999999999...',
+    siteCode: '999999999999999...',
     orderId: 'dummy',
     constructionName: 'dummy',
     creditSupplierName: 'dummy',
@@ -41,10 +43,12 @@ const items = [
     paymentUpdatedAt: 'dummy',
   },
   {
-    type: '入金',
+    id: '1',
+    code: 'dummy',
+    type: '入金' as const,
     department: '部門名A一部...',
     project: '************',
-    siteId: '999999999999999...',
+    siteCode: '999999999999999...',
     orderId: 'dummy',
     constructionName: 'dummy',
     creditSupplierName: 'dummy',
