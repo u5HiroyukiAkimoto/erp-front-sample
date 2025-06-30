@@ -42,7 +42,7 @@ describe('useTransactionSearchQuery', () => {
         'department-id': '1',
         'project-name': 'プロジェクトA',
         'site-code': 'SITE001',
-        'order-id': '123',
+        'order-ids': '123',
         'supplier-id': '456',
         'order-name': '工事A',
         'category-name': '売上高',
@@ -213,7 +213,7 @@ describe('useTransactionSearchQuery', () => {
       })
 
       const query = {
-        'order-id': 'not-a-number',
+        'order-ids': 'not-a-number',
         'supplier-id': 'invalid',
         'amount-min': 'invalid',
         'amount-max': 'invalid',
@@ -294,7 +294,7 @@ describe('useTransactionSearchQuery', () => {
       expect(params.get('department-id')).toBe('1')
       expect(params.get('project-name')).toBe('プロジェクトA')
       expect(params.get('site-code')).toBe('SITE001')
-      expect(params.get('order-id')).toBe('123')
+      expect(params.get('order-ids')).toBe('123')
       expect(params.get('supplier-id')).toBe('456')
       expect(params.get('order-name')).toBe('工事A')
       expect(params.get('recording-start')).toBe('2024-01-15')
@@ -371,7 +371,7 @@ describe('useTransactionSearchQuery', () => {
       expect(params.get('supplier-id')).toBe('456')
       expect(params.get('branch-name')).toBe(null)
       expect(params.get('project-name')).toBe(null)
-      expect(params.get('order-id')).toBe(null)
+      expect(params.get('order-ids')).toBe(null)
       expect(params.get('work-name')).toBe(null)
       expect(params.get('due-date')).toBe(null)
     })
