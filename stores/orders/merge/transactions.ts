@@ -9,7 +9,6 @@ import type { TableItem } from '@/components/containers/orders/merge/transaction
 export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
-    // APIが修正中のためダミーデータを使用中につき、BASE_URLは一時的に未使用
     const runtimeConfig = useRuntimeConfig()
 
     const _BASE_URL = runtimeConfig.public.config.baseURL
