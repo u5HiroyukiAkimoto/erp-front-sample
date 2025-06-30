@@ -151,9 +151,9 @@ export const useOrderMergeTransactionStore = defineStore(
       const offsetCredits: GetCreditApiResponse[] = selectedCredits.map(
         (credit) => ({
           ...credit,
-          id: `${credit.id}_${Date.now()}`, // 一意なIDを生成
+          id: `${credit.id}_${dayjs().valueOf()}`, // 一意なIDを生成
           amount_pre_tax: -credit.amount_pre_tax, // マイナス計上
-          created_at: new Date().toISOString(), // 最新の作成日時
+          created_at: dayjs().toISOString(), // 最新の作成日時
           is_offset_record: true, // 相殺レコードフラグを設定
         })
       )
@@ -161,9 +161,9 @@ export const useOrderMergeTransactionStore = defineStore(
       const offsetDebits: GetDebitApiResponse[] = selectedDebits.map(
         (debit) => ({
           ...debit,
-          id: `${debit.id}_${Date.now()}`, // 一意なIDを生成
+          id: `${debit.id}_${dayjs().valueOf()}`, // 一意なIDを生成
           amount_pre_tax: -debit.amount_pre_tax, // マイナス計上
-          created_at: new Date().toISOString(), // 最新の作成日時
+          created_at: dayjs().toISOString(), // 最新の作成日時
           is_offset_record: true, // 相殺レコードフラグを設定
         })
       )
