@@ -109,7 +109,11 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: c.amount_pre_tax,
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
-          isOffsetRecord: c.is_offset_record || false, // 相殺レコードフラグを追加
+          /**
+           * MEMO: 相殺レコードフラグを追加
+           * 付け替えができるのは出金レコードのみなので入金レコードは常にtrueにする
+           */
+          isOffsetRecord: true,
         })),
         ...debits.map((d) => ({
           id: `debit_${d.id}`,
@@ -125,7 +129,12 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
-          isOffsetRecord: d.is_offset_record || false, // 相殺レコードフラグを追加
+          /**
+           * MEMO: 相殺レコードフラグを追加
+           * 出金データでもinvoiceAmountPreTaxがマイナス計上されるデータはtrueにする
+           */
+          isOffsetRecord:
+            d.amount_pre_tax < 0 ? true : d.is_offset_record || false,
         })),
       ]
       // 作成日（降順）でソート
