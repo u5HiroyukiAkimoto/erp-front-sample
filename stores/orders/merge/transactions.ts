@@ -1,6 +1,7 @@
 import dayjs from 'dayjs'
-import type { LocationQuery } from 'vue-router' // APIが修正されたら使用予定
+import { useQueryToString } from '@/composables/use-query-to-string'
 import type {
+  TransactionQueryParams,
   GetCreditApiResponse,
   GetDebitApiResponse,
 } from '~/stores/transactions/types/api'
@@ -9,6 +10,8 @@ import type { TableItem } from '@/components/containers/orders/merge/transaction
 export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
+    const { processedQuery } = useQueryToString()
+
     const runtimeConfig = useRuntimeConfig()
 
     const _BASE_URL = runtimeConfig.public.config.baseURL
@@ -43,17 +46,20 @@ export const useOrderMergeTransactionStore = defineStore(
       }
     })
 
-    const fetchSourceTransactionsData = async (_query?: LocationQuery) => {
+    const fetchSourceTransactionsData = async (
+      _query?: TransactionQueryParams
+    ) => {
+      const _processedQuery = processedQuery(_query)
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
           baseURL: _BASE_URL,
-          params: _query,
+          params: _processedQuery,
         }),
         $fetch<GetDebitApiResponse[]>('/v1/debits', {
           method: 'GET',
           baseURL: _BASE_URL,
-          params: _query,
+          params: _processedQuery,
         }),
       ])
 
@@ -61,17 +67,20 @@ export const useOrderMergeTransactionStore = defineStore(
       sourceDebits.value = debitsResponse
     }
 
-    const fetchTargetTransactionsData = async (_query?: LocationQuery) => {
+    const fetchTargetTransactionsData = async (
+      _query?: TransactionQueryParams
+    ) => {
+      const _processedQuery = processedQuery(_query)
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
           baseURL: _BASE_URL,
-          params: _query,
+          params: _processedQuery,
         }),
         $fetch<GetDebitApiResponse[]>('/v1/debits', {
           method: 'GET',
           baseURL: _BASE_URL,
-          params: _query,
+          params: _processedQuery,
         }),
       ])
 

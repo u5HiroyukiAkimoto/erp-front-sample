@@ -8,8 +8,9 @@ const { fetchTargetTransactionsData } = orderMergeTransactionStore
 const route = useRoute()
 const fetchTransactions = async () => {
   try {
+    const orderId = route.params.targetOrderId as string
     const params = {
-      'order-id': route.params.targetOrderId,
+      'order-ids': [orderId],
     }
     await fetchTargetTransactionsData(params)
   } catch (err) {
