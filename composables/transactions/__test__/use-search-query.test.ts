@@ -19,8 +19,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -41,8 +41,8 @@ describe('useTransactionSearchQuery', () => {
         'branch-code': '本社',
         'department-id': '1',
         'project-name': 'プロジェクトA',
-        'site-code': 'SITE001',
-        'order-ids': '123',
+        'site-ids': '1,2',
+        'order-ids': '3,4',
         'supplier-id': '456',
         'order-name': '工事A',
         'category-name': '売上高',
@@ -58,8 +58,8 @@ describe('useTransactionSearchQuery', () => {
       expect(searchConditions.value.branchCode).toBe('本社')
       expect(searchConditions.value.departmentId).toBe(1)
       expect(searchConditions.value.projectName).toBe('プロジェクトA')
-      expect(searchConditions.value.siteCode).toBe('SITE001')
-      expect(searchConditions.value.orderId).toEqual([123])
+      expect(searchConditions.value.siteIds).toEqual([1,2])
+      expect(searchConditions.value.orderIds).toEqual([3, 4])
       expect(searchConditions.value.supplierId).toBe(456)
       expect(searchConditions.value.orderName).toBe('工事A')
       expect(searchConditions.value.categoryName).toBe('売上高')
@@ -75,8 +75,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -129,8 +129,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -163,8 +163,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -195,8 +195,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -221,7 +221,7 @@ describe('useTransactionSearchQuery', () => {
 
       setSearchConditionsFromQuery(query, searchConditions)
 
-      expect(searchConditions.value.orderId).toBe(null)
+      expect(searchConditions.value.orderIds).toBe(null)
       expect(searchConditions.value.supplierId).toBe(null)
       expect(searchConditions.value.amountMin).toBe(null)
       expect(searchConditions.value.amountMax).toBe(null)
@@ -233,8 +233,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -269,8 +269,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '本社',
         departmentId: 1,
         projectName: 'プロジェクトA',
-        siteCode: 'SITE001',
-        orderId: [123],
+        siteIds: [1, 2],
+        orderIds: [2, 3],
         supplierId: 456,
         orderName: '工事A',
         recordingStart: new Date('2024-01-15'),
@@ -293,8 +293,8 @@ describe('useTransactionSearchQuery', () => {
       expect(params.get('branch-code')).toBe('本社')
       expect(params.get('department-id')).toBe('1')
       expect(params.get('project-name')).toBe('プロジェクトA')
-      expect(params.get('site-code')).toBe('SITE001')
-      expect(params.get('order-ids')).toBe('123')
+      expect(params.get('site-ids')).toBe('1,2')
+      expect(params.get('order-ids')).toBe('2,3')
       expect(params.get('supplier-id')).toBe('456')
       expect(params.get('order-name')).toBe('工事A')
       expect(params.get('recording-start')).toBe('2024-01-15')
@@ -314,8 +314,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: '',
@@ -346,8 +346,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: 1,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: 456,
         orderName: '',
         recordingStart: '',
@@ -382,8 +382,8 @@ describe('useTransactionSearchQuery', () => {
         branchCode: '',
         departmentId: null,
         projectName: '',
-        siteCode: '',
-        orderId: null,
+        siteIds: [],
+        orderIds: [],
         supplierId: null,
         orderName: '',
         recordingStart: new Date('2024-01-01'),
