@@ -5,8 +5,11 @@ definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
 })
 
+const orderMergeStore = useOrderMergeStore()
+const { fetchSourceOrder, fetchTargetOrder } = orderMergeStore
+
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
-onMounted(() => {
+onMounted(async () => {
   route.meta.breadcrumbs = [
     {
       title: '原価付替',
@@ -24,22 +27,21 @@ onMounted(() => {
       title: 'オーダー内容変更',
     },
   ]
+
+  await Promise.all([
+    fetchSourceOrder(sourceOrderId.value),
+    fetchTargetOrder(targetOrderId.value),
+  ])
 })
 
-const sourceOrderId = computed(() => route.params.sourceOrderId)
-const targetOrderId = computed(() => route.params.targetOrderId)
+const sourceOrderId = computed(() => route.params.sourceOrderId as string)
+const targetOrderId = computed(() => route.params.targetOrderId as string)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder, selectedSourceTransactions } = storeToRefs(
   orderMergeTransactionStore
 )
 const { moveToTargetOrders, postMergeTransactions } = orderMergeTransactionStore
-
-const targetCode = computed(() =>
-  route.query.targetOrderCode
-    ? String(route.query.targetOrderCode)
-    : targetOrder.value.code
-)
 
 const selectedOrderCount = computed(
   () => selectedSourceTransactions.value.length
@@ -101,7 +103,7 @@ const onSubmit = () => {
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          {{ targetCode }} の詳細
+          {{ targetOrder.code }} の詳細
         </span>
       </v-card-title>
 

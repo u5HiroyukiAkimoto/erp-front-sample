@@ -8,6 +8,9 @@ import type {
 } from '~/stores/transactions/types/api'
 import type { TableItem } from '@/components/containers/orders/merge/transactions/types'
 
+const orderMergeStore = useOrderMergeStore()
+const { targetOrder } = storeToRefs(orderMergeStore)
+
 export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
@@ -22,30 +25,6 @@ export const useOrderMergeTransactionStore = defineStore(
     const targetDebits = ref<GetDebitApiResponse[]>([])
 
     const selectedSourceTransactions = ref<TableItem['id'][]>([])
-
-    const sourceOrder = computed(() => {
-      return {
-        id: sourceCredits.value[0]?.order_id || sourceDebits.value[0]?.order_id,
-        code:
-          sourceCredits.value[0]?.order_code ||
-          sourceDebits.value[0]?.order_code,
-        name:
-          sourceCredits.value[0]?.order_name ||
-          sourceDebits.value[0]?.order_name,
-      }
-    })
-
-    const targetOrder = computed(() => {
-      return {
-        id: targetCredits.value[0]?.order_id || targetDebits.value[0]?.order_id,
-        code:
-          targetCredits.value[0]?.order_code ||
-          targetDebits.value[0]?.order_code,
-        name:
-          targetCredits.value[0]?.order_name ||
-          targetDebits.value[0]?.order_name,
-      }
-    })
 
     const fetchSourceTransactionsData = async (
       _query?: TransactionQueryParams
@@ -91,10 +70,10 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // 共通のユーティリティ関数
     const formatDate = (dateString: string | null | undefined) => {
-      if (!dateString) return '-'
+      if (!dateString) return ''
 
       const d = dayjs(dateString, 'YYYY-MM-DD')
-      if (!d.isValid()) return '-'
+      if (!d.isValid()) return ''
 
       return d.format('YYYY/MM/DD')
     }
@@ -119,11 +98,7 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: c.amount_pre_tax,
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
-          /**
-           * MEMO: 相殺レコードフラグを追加
-           * 付け替えができるのは出金レコードのみなので入金レコードは常にtrueにする
-           */
-          isOffsetRecord: true,
+          isOffsetRecord: false,
         })),
         ...debits.map((d) => ({
           id: `debit_${d.id}`,
@@ -139,12 +114,7 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
-          /**
-           * MEMO: 相殺レコードフラグを追加
-           * 出金データでもinvoiceAmountPreTaxがマイナス計上されるデータはtrueにする
-           */
-          isOffsetRecord:
-            d.amount_pre_tax < 0 ? true : d.is_offset_record || false,
+          isOffsetRecord: false,
         })),
       ]
       // 作成日（降順）でソート
@@ -195,22 +165,30 @@ export const useOrderMergeTransactionStore = defineStore(
       selectedCredits: GetCreditApiResponse[],
       selectedDebits: GetDebitApiResponse[]
     ) => {
-      const targetOrderId = targetOrder.value.id
-      const targetOrderCode = targetOrder.value.code
-      const targetOrderName = targetOrder.value.name
+      const targetOrderId = targetOrder.value?.id
+      const targetOrderCode = targetOrder.value?.code
+      const targetOrderName = targetOrder.value?.name
+
+      console.log('Moving transactions to target order:', {
+        targetOrderId,
+        targetOrderCode,
+        targetOrderName,
+        selectedCredits,
+        selectedDebits,
+      })
 
       const movedCredits = selectedCredits.map((credit) => ({
         ...credit,
-        order_id: targetOrderId,
-        order_code: targetOrderCode,
-        order_name: targetOrderName,
+        order_id: targetOrderId || 0,
+        order_code: targetOrderCode || '',
+        order_name: targetOrderName || '',
       }))
 
       const movedDebits = selectedDebits.map((debit) => ({
         ...debit,
-        order_id: targetOrderId,
-        order_code: targetOrderCode,
-        order_name: targetOrderName,
+        order_id: targetOrderId || 0,
+        order_code: targetOrderCode || '',
+        order_name: targetOrderName || '',
       }))
 
       // ターゲットに移動したトランザクションを追加
@@ -313,7 +291,6 @@ export const useOrderMergeTransactionStore = defineStore(
     }
 
     return {
-      sourceOrder,
       targetOrder,
       moveToTargetOrders,
       processedSourceTransactions,

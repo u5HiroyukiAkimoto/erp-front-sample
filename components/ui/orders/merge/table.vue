@@ -62,9 +62,14 @@ const toggleSelectAll = () => {
   }
 }
 
+const isDisplayCheckbox = (item: TableItem) => {
+  if (item.isOffsetRecord) return false // 相殺レコードはチェックボックスを表示しない
+  if (item.type === '出金' && item.invoiceAmountPreTax > 0) return true // 出金レコードでinvoiceAmountPreTaxが正の値の場合はチェックボックスを表示
+}
+
 // 選択状態をトグルする関数
 const toggleItemSelection = (item: TableItem) => {
-  if (item.isOffsetRecord) return // 相殺レコードは選択不可
+  if (!isDisplayCheckbox(item)) return // 相殺レコードは選択不可
 
   if (!selected.value) {
     selected.value = []
@@ -113,7 +118,7 @@ const isItemSelected = (item: TableItem) => {
 
     <template #[`item.data-table-select`]="{ item }">
       <v-checkbox-btn
-        v-if="!item.isOffsetRecord"
+        v-if="isDisplayCheckbox(item)"
         :model-value="isItemSelected(item)"
         @update:model-value="toggleItemSelection(item)"
       />
@@ -139,7 +144,7 @@ const isItemSelected = (item: TableItem) => {
     <template #[`item.invoiceAmountPreTax`]="{ item }">
       <div
         class="w-full text-right"
-        :class="{ 'text-red-400': item.isOffsetRecord }"
+        :class="{ 'text-red-400': item.invoiceAmountPreTax < 0 }"
       >
         {{ item.invoiceAmountPreTax.toLocaleString() }} 円
       </div>
