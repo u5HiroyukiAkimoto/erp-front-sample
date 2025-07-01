@@ -4,6 +4,7 @@ import type {
   TransactionQueryParams,
   GetCreditApiResponse,
   GetDebitApiResponse,
+  PostMergeTransactionsParams,
 } from '~/stores/transactions/types/api'
 import type { TableItem } from '@/components/containers/orders/merge/transactions/types'
 
@@ -290,27 +291,26 @@ export const useOrderMergeTransactionStore = defineStore(
      * Source側：相殺レコードを除外したデータ（実際のトランザクションのみ）
      * DB保存時に相殺レコードを除外するための計算プロパティ
      */
-    const processedTargetCreditsWithOffset = computed<TableItem[]>(() => {
-      return processedTargetTransactions.value.filter(
-        (item) => item.type === '入金'
-      )
-    })
     const processedTargetDebitsWithOffset = computed<TableItem[]>(() => {
       return processedTargetTransactions.value.filter(
         (item) => item.type === '出金'
       )
     })
-
-    const sourceCreditsForSave = computed(() =>
-      processedTargetCreditsWithOffset.value.filter(
-        (credit) => !credit.isOffsetRecord
-      )
-    )
+    // isOffsetRecord フラグが false のものをフィルタリング
+    // かつ、amountPreTax がマイナス計上されているものを除外
     const sourceDebitsForSave = computed(() =>
       processedTargetDebitsWithOffset.value.filter(
-        (debit) => !debit.isOffsetRecord
+        (debit) => !debit.isOffsetRecord && debit.invoiceAmountPreTax >= 0
       )
     )
+
+    const postMergeTransactions = async (targetId: number) => {
+      const params: PostMergeTransactionsParams = {
+        target_order_id: targetId,
+        debit_ids: sourceDebitsForSave.value.map((debit) => debit.dbId),
+      }
+      console.log('Post merge transactions params:', params)
+    }
 
     return {
       sourceOrder,
@@ -321,8 +321,8 @@ export const useOrderMergeTransactionStore = defineStore(
       selectedSourceTransactions,
       fetchSourceTransactionsData,
       fetchTargetTransactionsData,
-      sourceCreditsForSave,
       sourceDebitsForSave,
+      postMergeTransactions,
     }
   }
 )

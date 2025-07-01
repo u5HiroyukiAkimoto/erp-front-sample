@@ -33,7 +33,7 @@ const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { sourceOrder, targetOrder, selectedSourceTransactions } = storeToRefs(
   orderMergeTransactionStore
 )
-const { moveToTargetOrders } = orderMergeTransactionStore
+const { moveToTargetOrders, postMergeTransactions } = orderMergeTransactionStore
 
 const targetCode = computed(() =>
   route.query.targetOrderCode
@@ -51,7 +51,8 @@ const onMove = () => {
 
 const onSubmit = () => {
   if (!confirm('オーダー内容を変更しますか？')) return
-  console.log('オーダー内容の変更を保存する')
+  const targetId = Number(targetOrderId.value)
+  postMergeTransactions(targetId)
   navigateTo({
     path: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}/complete`,
     query: {

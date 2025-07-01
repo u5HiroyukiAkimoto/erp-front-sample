@@ -44,6 +44,11 @@ export type TransactionQueryParams = {
   'expected-debit-date'?: string // 支払予定日 YYYY-MM-DD形式 - 例: 2025-05-01
 }
 
+export type PostMergeTransactionsParams = {
+  target_order_id: number // 対象オーダーID
+  debit_ids: string[] // 出金IDの配列
+}
+
 // ── 出金APIレスポンス ──
 export type GetDebitApiResponse = {
   id: string // 出金ID
