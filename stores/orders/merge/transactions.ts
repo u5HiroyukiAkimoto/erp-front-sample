@@ -12,14 +12,22 @@ export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
     const { processedQuery } = useQueryToString()
-
     const runtimeConfig = useRuntimeConfig()
+    const BASE_URL = runtimeConfig.public.config.baseURL
 
-    const _BASE_URL = runtimeConfig.public.config.baseURL
-    const sourceCredits = ref<GetCreditApiResponse[]>([])
-    const sourceDebits = ref<GetDebitApiResponse[]>([])
-    const targetCredits = ref<GetCreditApiResponse[]>([])
-    const targetDebits = ref<GetDebitApiResponse[]>([])
+    type GetCreditApiResponseWithFlags = GetCreditApiResponse & {
+      is_offset_record?: boolean // 相殺レコードフラグ
+      is_save_waiting?: boolean // 保存待ちフラグ
+    }
+    type GetDebitApiResponseWithFlags = GetDebitApiResponse & {
+      is_offset_record?: boolean // 相殺レコードフラグ
+      is_save_waiting?: boolean // 保存待ちフラグ
+    }
+
+    const sourceCredits = ref<GetCreditApiResponseWithFlags[]>([])
+    const sourceDebits = ref<GetDebitApiResponseWithFlags[]>([])
+    const targetCredits = ref<GetCreditApiResponseWithFlags[]>([])
+    const targetDebits = ref<GetDebitApiResponseWithFlags[]>([])
 
     const selectedSourceTransactions = ref<TableItem['id'][]>([])
 
@@ -30,12 +38,12 @@ export const useOrderMergeTransactionStore = defineStore(
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
-          baseURL: _BASE_URL,
+          baseURL: BASE_URL,
           params: _processedQuery,
         }),
         $fetch<GetDebitApiResponse[]>('/v1/debits', {
           method: 'GET',
-          baseURL: _BASE_URL,
+          baseURL: BASE_URL,
           params: _processedQuery,
         }),
       ])
@@ -51,12 +59,12 @@ export const useOrderMergeTransactionStore = defineStore(
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
-          baseURL: _BASE_URL,
+          baseURL: BASE_URL,
           params: _processedQuery,
         }),
         $fetch<GetDebitApiResponse[]>('/v1/debits', {
           method: 'GET',
-          baseURL: _BASE_URL,
+          baseURL: BASE_URL,
           params: _processedQuery,
         }),
       ])
@@ -77,8 +85,8 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // トランザクションデータを統合し、整形する関数
     const processTransactions = (
-      credits: GetCreditApiResponse[],
-      debits: GetDebitApiResponse[]
+      credits: GetCreditApiResponseWithFlags[],
+      debits: GetDebitApiResponseWithFlags[]
     ): TableItem[] => {
       const combined = [
         ...credits.map((c) => ({
@@ -133,20 +141,19 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // 相殺レコードを作成する関数
     const createOffsetRecords = (
-      selectedCredits: GetCreditApiResponse[],
-      selectedDebits: GetDebitApiResponse[]
+      selectedCredits: GetCreditApiResponseWithFlags[],
+      selectedDebits: GetDebitApiResponseWithFlags[]
     ) => {
-      const offsetCredits: GetCreditApiResponse[] = selectedCredits.map(
-        (credit) => ({
+      const offsetCredits: GetCreditApiResponseWithFlags[] =
+        selectedCredits.map((credit) => ({
           ...credit,
           id: `${credit.id}_${dayjs().valueOf()}`, // 一意なIDを生成
           amount_pre_tax: -credit.amount_pre_tax, // マイナス計上
           created_at: dayjs().toISOString(), // 最新の作成日時
           is_offset_record: true, // 相殺レコードフラグを設定
-        })
-      )
+        }))
 
-      const offsetDebits: GetDebitApiResponse[] = selectedDebits.map(
+      const offsetDebits: GetDebitApiResponseWithFlags[] = selectedDebits.map(
         (debit) => ({
           ...debit,
           id: `${debit.id}_${dayjs().valueOf()}`, // 一意なIDを生成
@@ -166,8 +173,8 @@ export const useOrderMergeTransactionStore = defineStore(
         code: string
         name: string
       },
-      selectedCredits: GetCreditApiResponse[],
-      selectedDebits: GetDebitApiResponse[]
+      selectedCredits: GetCreditApiResponseWithFlags[],
+      selectedDebits: GetDebitApiResponseWithFlags[]
     ) => {
       const targetOrderId = targetOrder.id
       const targetOrderCode = targetOrder.code
@@ -204,10 +211,10 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // ソースのデータを更新する関数
     const updateSourceWithOffsets = (
-      selectedCredits: GetCreditApiResponse[],
-      selectedDebits: GetDebitApiResponse[],
-      offsetCredits: GetCreditApiResponse[],
-      offsetDebits: GetDebitApiResponse[]
+      selectedCredits: GetCreditApiResponseWithFlags[],
+      selectedDebits: GetDebitApiResponseWithFlags[],
+      offsetCredits: GetCreditApiResponseWithFlags[],
+      offsetDebits: GetDebitApiResponseWithFlags[]
     ) => {
       // ソースから選択されたトランザクションを削除し、相殺レコードを先頭に追加
       sourceCredits.value = [
@@ -309,7 +316,7 @@ export const useOrderMergeTransactionStore = defineStore(
 
       await $fetch<{}>(`/v1/orders/${sourceId}/transfer`, {
         method: 'POST',
-        baseURL: _BASE_URL,
+        baseURL: BASE_URL,
         body: params,
       })
     }

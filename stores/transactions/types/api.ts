@@ -94,8 +94,6 @@ export type GetDebitApiResponse = {
   created_at: string // 作成日時
   updated_at: string // 更新日時
   deleted_at: string | null // 削除日時
-  is_offset_record?: boolean // 相殺レコードフラグ
-  is_save_waiting?: boolean // 保存待ちフラグ
 }
 
 export type PostDebitApiRequest = {
@@ -173,8 +171,6 @@ export type GetCreditApiResponse = {
   created_at: string // 作成日時 (ISO 8601)
   updated_at: string // 更新日時 (ISO 8601)
   deleted_at: string | null // 削除日時 (ISO 8601)
-  is_offset_record?: boolean // 相殺レコードフラグ
-  is_save_waiting?: boolean // 保存待ちフラグ
 }
 
 export type PostCreditApiRequest = {
