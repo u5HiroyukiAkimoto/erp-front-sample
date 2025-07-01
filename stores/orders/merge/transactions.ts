@@ -88,7 +88,7 @@ export const useOrderMergeTransactionStore = defineStore(
       credits: GetCreditApiResponseWithFlags[],
       debits: GetDebitApiResponseWithFlags[]
     ): TableItem[] => {
-      const combined = [
+      return [
         ...credits.map((c) => ({
           id: `credit_${c.id}`,
           dbId: c.id,
@@ -124,11 +124,6 @@ export const useOrderMergeTransactionStore = defineStore(
           isSaveWaiting: d.is_save_waiting || false, // 保存待ちフラグ
         })),
       ]
-      // 作成日（降順）でソート
-      return combined.sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      )
     }
 
     const processedSourceTransactions = computed<TableItem[]>(() =>

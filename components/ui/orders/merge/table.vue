@@ -87,12 +87,38 @@ const toggleItemSelection = (item: TableItem) => {
 const isItemSelected = (item: TableItem) => {
   return selected.value?.includes(item.id) || false
 }
+
+/**
+ * 表示順序を以下にする
+ * 入金・出金
+ *  ┗ 正 or 負
+ *    ┗ 作成日
+ * の順でソートするためのカスタムソート関数
+ */
+const customSort = computed(() => {
+  return [...items].sort((a, b) => {
+    // 1. 入金・出金での比較（入金が先、出金が後）
+    if (a.type !== b.type) {
+      return a.type === '入金' ? -1 : 1
+    }
+
+    // 2. 正 or 負での比較（正の値が先、負の値が後）
+    const aIsPositive = a.invoiceAmountPreTax >= 0
+    const bIsPositive = b.invoiceAmountPreTax >= 0
+    if (aIsPositive !== bIsPositive) {
+      return aIsPositive ? -1 : 1
+    }
+
+    // 3. 作成日での比較（新しい順）
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  })
+})
 </script>
 
 <template>
   <v-data-table
     v-model="selected"
-    :items
+    :items="customSort"
     :loading
     :headers="TABLE_HEADERS"
     :items-per-page="perPage"
