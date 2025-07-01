@@ -9,14 +9,18 @@ type Props = {
   items: Items[]
   tooltip?: string
   placeholder?: string
+  chips?: boolean
+  multiple?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
+  chips: false,
+  multiple: false,
 })
 
-const modelValue = defineModel<string | number | null>()
+const modelValue = defineModel<string | string[] | number | number[] | null>()
 </script>
 
 <template>
@@ -43,6 +47,8 @@ const modelValue = defineModel<string | number | null>()
       variant="outlined"
       density="compact"
       hide-details
+      :chips
+      :multiple
     />
   </label>
 </template>

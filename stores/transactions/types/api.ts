@@ -210,7 +210,7 @@ export type TransactionApiRequest = {
   'recording-end'?: string // YYYY-MM-DD 計上日(終了)
   'department-id'?: number // 部門ID
   'project-name'?: string // プロジェクト名
-  'site-code'?: string // サイトコード
+  'site-ids'?: number[] // サイトコード
   'order-ids'?: number[] // オーダーID
   'supplier-id'?: number // 取引先ID
   'order-name'?: string // オーダー名（工事名）

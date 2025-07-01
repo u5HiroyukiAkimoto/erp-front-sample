@@ -307,7 +307,7 @@ export const useOrderMergeTransactionStore = defineStore(
       await $fetch<{}>(`/v1/orders/${sourceId}/transfer`, {
         method: 'POST',
         baseURL: _BASE_URL,
-        params,
+        body: params,
       })
     }
 

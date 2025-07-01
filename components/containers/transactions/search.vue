@@ -9,8 +9,8 @@ const searchConditions = ref<SearchConditions>({
   branchCode: '',
   departmentId: null,
   projectName: '',
-  siteCode: '',
-  orderId: null,
+  siteIds: [],
+  orderIds: [],
   orderName: '',
   supplierId: null,
   recordingStart: '',
@@ -35,11 +35,31 @@ onMounted(async () => {
     router.currentRoute.value.query,
     searchConditions
   )
-  await fetchOrderList()
+
+  fetching.value = true
+  await Promise.all([fetchSiteList(), fetchOrderList(), fetchSuppliersList()])
+  fetching.value = false
 })
 
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
+
+const siteStore = useSiteStore()
+const { fetchSites } = siteStore
+const { sites } = storeToRefs(siteStore)
+const siteOptions = computed(() => {
+  return sites.value.map((site) => ({
+    title: site.code,
+    value: site.id,
+  }))
+})
+const fetchSiteList = async () => {
+  try {
+    await fetchSites()
+  } catch (err) {
+    handleApiError(err, 'サイトの取得に失敗しました。')
+  }
+}
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
@@ -50,14 +70,10 @@ const { handleApiError } = useApiErrorHandling()
 const fetching = defineModel<boolean>()
 
 const fetchOrderList = async () => {
-  fetching.value = true
   try {
     await fetchOrders()
-    await fetchSuppliers()
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
-  } finally {
-    fetching.value = false
   }
 }
 
@@ -65,7 +81,7 @@ type Order = {
   value: number
   title: string
 }
-const ordersList = computed<Order[]>(() => {
+const ordersOptions = computed<Order[]>(() => {
   return orders.value.map((order) => ({
     value: order.id,
     title: order.code,
@@ -76,12 +92,20 @@ const supplierStore = useSupplierStore()
 const { fetchSuppliers } = supplierStore
 const { suppliers } = storeToRefs(supplierStore)
 
-const suppliersList = computed(() => {
+const suppliersOptions = computed(() => {
   return suppliers.value.map((supplier) => ({
     value: supplier.id,
     title: supplier.name,
   }))
 })
+
+const fetchSuppliersList = async () => {
+  try {
+    await fetchSuppliers()
+  } catch (err) {
+    handleApiError(err, 'サプライヤーの取得に失敗しました。')
+  }
+}
 
 const reFetchTransactionsList = async () => {
   try {
@@ -92,8 +116,8 @@ const reFetchTransactionsList = async () => {
       'branch-code': searchConditions.value.branchCode,
       'department-id': searchConditions.value.departmentId ?? undefined,
       'project-name': searchConditions.value.projectName,
-      'site-code': searchConditions.value.siteCode,
-      'order-ids': searchConditions.value.orderId ?? undefined,
+      'site-ids': searchConditions.value.siteIds ?? undefined,
+      'order-ids': searchConditions.value.orderIds ?? undefined,
       'order-name': searchConditions.value.orderName,
       'supplier-id': searchConditions.value.supplierId ?? undefined,
       'recording-start': searchConditions.value.recordingStart
@@ -157,8 +181,9 @@ const onSearch = async () => {
 
     <UiTransactionsSearch
       v-model="searchConditions"
-      :orders="ordersList"
-      :suppliers="suppliersList"
+      :sites="siteOptions"
+      :orders="ordersOptions"
+      :suppliers="suppliersOptions"
       @submit="onSearch"
     />
   </div>
