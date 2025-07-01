@@ -30,182 +30,177 @@ export const useTransactionSearchQuery = () => {
     remarks: 'remarks',
   }
 
+  // ヘルパー関数：URLクエリ値の正規化
+  const normalizeQueryValue = (
+    rawValue: string | string[] | null | undefined,
+    isArrayType = false
+  ): string | string[] => {
+    if (rawValue === null || rawValue === undefined) {
+      return isArrayType ? [] : ''
+    }
+
+    if (isArrayType) {
+      if (Array.isArray(rawValue)) {
+        return rawValue
+          .filter((v): v is string => v !== null && v !== undefined)
+          .map((v) => decodeURIComponent(String(v)))
+      } else {
+        const decodedValue = decodeURIComponent(String(rawValue))
+        return decodedValue.includes(',')
+          ? decodedValue
+              .split(',')
+              .map((v) => v.trim())
+              .filter((v) => v !== '')
+          : [decodedValue]
+      }
+    }
+
+    return Array.isArray(rawValue)
+      ? decodeURIComponent(String(rawValue[0] || ''))
+      : decodeURIComponent(String(rawValue || ''))
+  }
+
+  // ヘルパー関数：タブ値の変換
+  const convertToTab = (value: string | string[]): Tabs => {
+    const stringValue = Array.isArray(value) ? value[0] || '' : String(value)
+    const validTabs: Tabs[] = ['all', 'credits', 'debits']
+    return validTabs.includes(stringValue as Tabs)
+      ? (stringValue as Tabs)
+      : 'all'
+  }
+
+  // ヘルパー関数：数値配列への変換
+  const convertToNumberArray = (value: string | string[]): number[] | null => {
+    const arrayValue = Array.isArray(value) ? value : [String(value)]
+    const numbers = arrayValue
+      .map((v) => Number.parseInt(String(v), 10))
+      .filter((num) => !Number.isNaN(num))
+    return numbers.length > 0 ? numbers : null
+  }
+
+  // ヘルパー関数：単一数値への変換
+  const convertToNumber = (value: string | string[]): number | null => {
+    const stringValue = Array.isArray(value) ? value[0] || '' : String(value)
+    const numValue = Number.parseInt(stringValue, 10)
+    return Number.isNaN(numValue) ? null : numValue
+  }
+
+  // ヘルパー関数：ブール値への変換
+  const convertToBoolean = (value: string | string[]): boolean => {
+    const stringValue = Array.isArray(value) ? value[0] || '' : String(value)
+    return stringValue === 'true'
+  }
+
+  // ヘルパー関数：日付への変換
+  const convertToDate = (value: string | string[]): Date | string => {
+    const stringValue = Array.isArray(value) ? value[0] || '' : String(value)
+    if (!stringValue) return ''
+
+    const date = dayjs(stringValue)
+    return date.isValid() ? date.toDate() : ''
+  }
+
+  // ヘルパー関数：文字列値の取得
+  const convertToString = (value: string | string[]): string => {
+    return Array.isArray(value) ? value[0] || '' : String(value)
+  }
+
+  // 型変換マップ
+  const typeConverters = {
+    tab: convertToTab,
+    orderIds: convertToNumberArray,
+    siteIds: convertToNumberArray,
+    isSbRelated: convertToBoolean,
+    amountMin: convertToNumber,
+    amountMax: convertToNumber,
+    supplierId: convertToNumber,
+    departmentId: convertToNumber,
+    recordingStart: convertToDate,
+    recordingEnd: convertToDate,
+    createdStart: convertToDate,
+    createdEnd: convertToDate,
+    debitsDate: convertToDate,
+    paymentMethod: convertToString,
+    default: convertToString,
+  } as const
+
   const setSearchConditionsFromQuery = (
     query: LocationQuery,
     searchConditions: Ref<SearchConditions>
   ) => {
-    // URLクエリのキーを反復処理
-    for (const queryApiKey in query) {
-      if (Object.prototype.hasOwnProperty.call(query, queryApiKey)) {
-        // APIキーをSearchConditionsのキーにマッピング
+    // クエリパラメータを処理
+    Object.entries(query)
+      .filter(([queryApiKey]) => queryApiKey in apiToSearchMap)
+      .forEach(([queryApiKey, rawValue]) => {
         const searchConditionKey = apiToSearchMap[queryApiKey]
 
-        if (
-          searchConditionKey &&
-          Object.prototype.hasOwnProperty.call(
-            searchConditions.value,
-            searchConditionKey
-          )
-        ) {
-          const rawValue = query[queryApiKey]
-          // 値がnullまたはundefinedの場合はスキップ
-          if (rawValue === null || rawValue === undefined) {
-            continue
-          }
+        if (!(searchConditionKey in searchConditions.value)) return
 
-          // 値が配列の場合は最初の要素を使用し、それ以外の場合はそのまま使用
-          // ただし、order-idsの場合は配列をそのまま使用
-          let value: string | string[]
-          if (queryApiKey === 'order-ids' || queryApiKey === 'site-ids') {
-            if (Array.isArray(rawValue)) {
-              value = rawValue
-                .filter((v) => v !== null)
-                .map((v) => decodeURIComponent(String(v)))
-            } else if (rawValue !== null) {
-              // URLデコードしてから、カンマで分割して配列にする
-              const decodedValue = decodeURIComponent(String(rawValue))
-              value = decodedValue.includes(',')
-                ? decodedValue
-                    .split(',')
-                    .map((v) => v.trim())
-                    .filter((v) => v !== '')
-                : [decodedValue]
-            } else {
-              value = []
-            }
-          } else {
-            const decodedValue = Array.isArray(rawValue)
-              ? decodeURIComponent(String(rawValue[0] || ''))
-              : decodeURIComponent(String(rawValue || ''))
-            value = decodedValue
-          }
+        // 配列型のパラメータかどうかを判定
+        const isArrayType =
+          queryApiKey === 'order-ids' || queryApiKey === 'site-ids'
+        const normalizedValue = normalizeQueryValue(
+          rawValue as string | string[] | null | undefined,
+          isArrayType
+        )
 
-          // 型固有の変換
-          if (searchConditionKey === 'tab') {
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            if (
-              stringValue === 'all' ||
-              stringValue === 'credits' ||
-              stringValue === 'debits'
-            ) {
-              searchConditions.value[searchConditionKey] = stringValue as Tabs
-            } else {
-              searchConditions.value[searchConditionKey] = 'all' // デフォルト値
-            }
-          } else if (
-            searchConditionKey === 'orderIds' ||
-            searchConditionKey === 'siteIds'
-          ) {
-            // 配列の場合は数値配列に変換
-            if (Array.isArray(value)) {
-              const numArray = value
-                .map((v) => Number.parseInt(String(v), 10))
-                .filter((num) => !Number.isNaN(num))
-              searchConditions.value[searchConditionKey] =
-                numArray.length > 0 ? numArray : null
-            } else {
-              const numValue = Number.parseInt(String(value), 10)
-              searchConditions.value[searchConditionKey] = Number.isNaN(
-                numValue
-              )
-                ? null
-                : [numValue]
-            }
-          } else if (searchConditionKey === 'isSbRelated') {
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            searchConditions.value[searchConditionKey] = stringValue === 'true'
-          } else if (
-            searchConditionKey === 'amountMin' ||
-            searchConditionKey === 'amountMax'
-          ) {
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            const numValue = Number.parseInt(stringValue, 10)
-            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
-              ? null
-              : numValue
-          } else if (
-            searchConditionKey === 'recordingStart' ||
-            searchConditionKey === 'recordingEnd' ||
-            searchConditionKey === 'createdStart' ||
-            searchConditionKey === 'createdEnd' ||
-            searchConditionKey === 'debitsDate'
-          ) {
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            if (stringValue) {
-              const date = dayjs(stringValue) // YYYY-MM-DD形式を想定
-              searchConditions.value[searchConditionKey] = date.isValid()
-                ? date.toDate()
-                : ''
-            } else {
-              searchConditions.value[searchConditionKey] = ''
-            }
-          } else if (searchConditionKey === 'supplierId') {
-            // supplierIdもnullまたは数値を期待
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            const numValue = Number.parseInt(stringValue, 10)
-            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
-              ? null
-              : numValue
-          } else if (searchConditionKey === 'departmentId') {
-            // departmentIdもnullまたは数値を期待
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            const numValue = Number.parseInt(stringValue, 10)
-            searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
-              ? null
-              : numValue
-          } else if (searchConditionKey === 'paymentMethod') {
-            // paymentMethodは特定の値のみ許可
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            searchConditions.value[searchConditionKey] = stringValue as
-              | 'CASH'
-              | 'ELECTRONIC_BILL'
-              | 'BILL'
-              | 'CASH_AND_BILL'
-              | 'CASH_AND_ELECTRONIC_BILL'
-              | null
-          } else {
-            // 文字列プロパティのデフォルトケース
-            const stringValue = Array.isArray(value)
-              ? value[0] || ''
-              : String(value)
-            searchConditions.value[searchConditionKey] = stringValue
-          }
-        }
-      }
-    }
+        // 型に応じた変換を実行
+        const converter =
+          typeConverters[searchConditionKey as keyof typeof typeConverters] ||
+          typeConverters.default
+        const convertedValue = converter(normalizedValue)
+
+        // 型安全性を保つために明示的にキャストして代入
+        ;(searchConditions.value as Record<string, unknown>)[
+          searchConditionKey
+        ] = convertedValue
+      })
   }
 
-  const buildQueryParams = (searchConditions: SearchConditions) => {
+  // ヘルパー関数：日付値のフォーマット
+  const formatDateValue = (
+    value: string | Date | undefined
+  ): string | undefined => {
+    return value ? dayjs(value).format('YYYY-MM-DD') : undefined
+  }
+
+  // ヘルパー関数：配列の結合
+  const joinArrayValue = (value: number[] | null): string | undefined => {
+    return value?.length ? value.join(',') : undefined
+  }
+
+  // ヘルパー関数：値のフィルタリング
+  const isValidValue = (value: unknown): boolean => {
+    if (Array.isArray(value)) {
+      return value.some(
+        (item) =>
+          (typeof item === 'string' ? item !== '' : true) &&
+          item !== null &&
+          item !== undefined
+      )
+    }
+    return value !== '' && value !== null && value !== undefined
+  }
+
+  // ヘルパー関数：クエリパラメータのエンコード
+  const encodeQueryParam = (key: string, value: unknown): string => {
+    const stringValue = String(value)
+    // カンマを含む値（order-ids, site-idsなど）はエンコードしない
+    if (key === 'order-ids' || key === 'site-ids') {
+      return `${encodeURIComponent(key)}=${stringValue}`
+    }
+    return `${encodeURIComponent(key)}=${encodeURIComponent(stringValue)}`
+  }
+
+  const buildQueryParams = (searchConditions: SearchConditions): string => {
     const baseData: TransactionApiRequest = {
       type: searchConditions.tab,
-      'recording-start': searchConditions.recordingStart
-        ? dayjs(searchConditions.recordingStart).format('YYYY-MM-DD')
-        : undefined,
-      'recording-end': searchConditions.recordingEnd
-        ? dayjs(searchConditions.recordingEnd).format('YYYY-MM-DD')
-        : undefined,
+      'recording-start': formatDateValue(searchConditions.recordingStart),
+      'recording-end': formatDateValue(searchConditions.recordingEnd),
       'department-id': searchConditions.departmentId || undefined,
       'project-name': searchConditions.projectName || undefined,
-      'site-ids': searchConditions.siteIds
-        ? searchConditions.siteIds.join(',')
-        : undefined,
-      'order-ids': searchConditions.orderIds
-        ? searchConditions.orderIds.join(',')
-        : undefined,
+      'site-ids': joinArrayValue(searchConditions.siteIds),
+      'order-ids': joinArrayValue(searchConditions.orderIds),
       'supplier-id': searchConditions.supplierId || undefined,
       'order-name': searchConditions.orderName || undefined,
       'category-name': searchConditions.categoryName || undefined,
@@ -213,50 +208,22 @@ export const useTransactionSearchQuery = () => {
       'min-amount': searchConditions.amountMin || undefined,
       'max-amount': searchConditions.amountMax || undefined,
       'branch-code': searchConditions.branchCode || undefined,
-      'created-start': searchConditions.createdStart
-        ? dayjs(searchConditions.createdStart).format('YYYY-MM-DD')
-        : undefined,
-      'created-end': searchConditions.createdEnd
-        ? dayjs(searchConditions.createdEnd).format('YYYY-MM-DD')
-        : undefined,
-      'expected-debit-date': searchConditions.debitsDate
-        ? dayjs(searchConditions.debitsDate).format('YYYY-MM-DD')
-        : undefined,
+      'created-start': formatDateValue(searchConditions.createdStart),
+      'created-end': formatDateValue(searchConditions.createdEnd),
+      'expected-debit-date': formatDateValue(searchConditions.debitsDate),
       'debit-method': searchConditions.paymentMethod || undefined,
       remarks: searchConditions.remarks || undefined,
     }
 
-    const filtered = Object.fromEntries(
-      Object.entries(baseData).filter(([, value]) => {
-        if (Array.isArray(value)) {
-          return value.some(
-            (item) =>
-              (typeof item === 'string' ? item !== '' : true) &&
-              item !== null &&
-              item !== undefined
-          )
-        }
-        return value !== '' && value !== null && value !== undefined
-      })
+    // 有効な値のみをフィルタリング
+    const validEntries = Object.entries(baseData).filter(([, value]) =>
+      isValidValue(value)
     )
 
-    // URLSearchParamsを使わずに手動でクエリ文字列を構築
-    // カンマがエンコードされないようにする
-    const queryParts: string[] = []
-    Object.entries(filtered).forEach(([key, value]) => {
-      if (value !== undefined && value !== null) {
-        // カンマを含む値（order-ids, site-idsなど）はエンコードしない
-        if (key === 'order-ids' || key === 'site-ids') {
-          queryParts.push(`${encodeURIComponent(key)}=${value}`)
-        } else {
-          queryParts.push(
-            `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`
-          )
-        }
-      }
-    })
-
-    return queryParts.join('&')
+    // クエリパラメータ文字列を構築
+    return validEntries
+      .map(([key, value]) => encodeQueryParam(key, value))
+      .join('&')
   }
 
   const buildApiParams = (
@@ -267,31 +234,17 @@ export const useTransactionSearchQuery = () => {
       'branch-code': searchConditions.branchCode || undefined,
       'department-id': searchConditions.departmentId ?? undefined,
       'project-name': searchConditions.projectName || undefined,
-      'site-ids': searchConditions.siteIds?.length
-        ? searchConditions.siteIds.join(',')
-        : undefined,
-      'order-ids': searchConditions.orderIds?.length
-        ? searchConditions.orderIds.join(',')
-        : undefined,
+      'site-ids': joinArrayValue(searchConditions.siteIds),
+      'order-ids': joinArrayValue(searchConditions.orderIds),
       'order-name': searchConditions.orderName || undefined,
       'supplier-id': searchConditions.supplierId ?? undefined,
-      'recording-start': searchConditions.recordingStart
-        ? dayjs(searchConditions.recordingStart).format('YYYY-MM-DD')
-        : undefined,
-      'recording-end': searchConditions.recordingEnd
-        ? dayjs(searchConditions.recordingEnd).format('YYYY-MM-DD')
-        : undefined,
-      'created-start': searchConditions.createdStart
-        ? dayjs(searchConditions.createdStart).format('YYYY-MM-DD')
-        : undefined,
-      'created-end': searchConditions.createdEnd
-        ? dayjs(searchConditions.createdEnd).format('YYYY-MM-DD')
-        : undefined,
+      'recording-start': formatDateValue(searchConditions.recordingStart),
+      'recording-end': formatDateValue(searchConditions.recordingEnd),
+      'created-start': formatDateValue(searchConditions.createdStart),
+      'created-end': formatDateValue(searchConditions.createdEnd),
       'category-name': searchConditions.categoryName || undefined,
       'is-sb-related': searchConditions.isSbRelated ?? undefined,
-      'expected-debit-date': searchConditions.debitsDate
-        ? dayjs(searchConditions.debitsDate).format('YYYY-MM-DD')
-        : undefined,
+      'expected-debit-date': formatDateValue(searchConditions.debitsDate),
       'min-amount': searchConditions.amountMin ?? undefined,
       'max-amount': searchConditions.amountMax ?? undefined,
       'debit-method': searchConditions.paymentMethod ?? undefined,
