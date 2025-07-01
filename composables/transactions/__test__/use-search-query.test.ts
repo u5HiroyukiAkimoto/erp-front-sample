@@ -59,7 +59,7 @@ describe('useTransactionSearchQuery', () => {
       expect(searchConditions.value.departmentId).toBe(1)
       expect(searchConditions.value.projectName).toBe('プロジェクトA')
       expect(searchConditions.value.siteCode).toBe('SITE001')
-      expect(searchConditions.value.orderId).toBe(123)
+      expect(searchConditions.value.orderId).toEqual([123])
       expect(searchConditions.value.supplierId).toBe(456)
       expect(searchConditions.value.orderName).toBe('工事A')
       expect(searchConditions.value.categoryName).toBe('売上高')
@@ -270,7 +270,7 @@ describe('useTransactionSearchQuery', () => {
         departmentId: 1,
         projectName: 'プロジェクトA',
         siteCode: 'SITE001',
-        orderId: 123,
+        orderId: [123],
         supplierId: 456,
         orderName: '工事A',
         recordingStart: new Date('2024-01-15'),
