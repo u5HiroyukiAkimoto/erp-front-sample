@@ -8,9 +8,6 @@ import type {
 } from '~/stores/transactions/types/api'
 import type { TableItem } from '@/components/containers/orders/merge/transactions/types'
 
-const orderMergeStore = useOrderMergeStore()
-const { targetOrder } = storeToRefs(orderMergeStore)
-
 export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
@@ -162,12 +159,17 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // 選択されたトランザクションをターゲットに移動する関数
     const moveTransactionsToTarget = (
+      targetOrder: {
+        id: number
+        code: string
+        name: string
+      },
       selectedCredits: GetCreditApiResponse[],
       selectedDebits: GetDebitApiResponse[]
     ) => {
-      const targetOrderId = targetOrder.value?.id
-      const targetOrderCode = targetOrder.value?.code
-      const targetOrderName = targetOrder.value?.name
+      const targetOrderId = targetOrder.id
+      const targetOrderCode = targetOrder.code
+      const targetOrderName = targetOrder.name
 
       console.log('Moving transactions to target order:', {
         targetOrderId,
@@ -218,7 +220,17 @@ export const useOrderMergeTransactionStore = defineStore(
       ]
     }
 
-    const moveToTargetOrders = () => {
+    const moveToTargetOrders = (
+      targetOrder: {
+        id: number
+        code: string
+        name: string
+      } | null
+    ) => {
+      if (!targetOrder) {
+        console.error('Target order is not selected.')
+        return
+      }
       const selectedIds = selectedSourceTransactions.value
       if (selectedIds.length === 0) return
 
@@ -251,7 +263,7 @@ export const useOrderMergeTransactionStore = defineStore(
       )
 
       // 2. ターゲットに移動
-      moveTransactionsToTarget(selectedCredits, selectedDebits)
+      moveTransactionsToTarget(targetOrder, selectedCredits, selectedDebits)
 
       // 3. ソースを更新
       updateSourceWithOffsets(
@@ -291,7 +303,6 @@ export const useOrderMergeTransactionStore = defineStore(
     }
 
     return {
-      targetOrder,
       moveToTargetOrders,
       processedSourceTransactions,
       processedTargetTransactions,

@@ -7,6 +7,7 @@ definePageMeta({
 
 const orderMergeStore = useOrderMergeStore()
 const { fetchSourceOrder, fetchTargetOrder } = orderMergeStore
+const { targetOrder, sourceOrder } = storeToRefs(orderMergeStore)
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
@@ -38,9 +39,7 @@ const sourceOrderId = computed(() => route.params.sourceOrderId as string)
 const targetOrderId = computed(() => route.params.targetOrderId as string)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrder, targetOrder, selectedSourceTransactions } = storeToRefs(
-  orderMergeTransactionStore
-)
+const { selectedSourceTransactions } = storeToRefs(orderMergeTransactionStore)
 const { moveToTargetOrders, postMergeTransactions } = orderMergeTransactionStore
 
 const selectedOrderCount = computed(
@@ -48,7 +47,7 @@ const selectedOrderCount = computed(
 )
 
 const onMove = () => {
-  moveToTargetOrders()
+  moveToTargetOrders(targetOrder.value)
 }
 
 const onSubmit = () => {
@@ -58,8 +57,8 @@ const onSubmit = () => {
   navigateTo({
     path: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}/complete`,
     query: {
-      targetOrderCode: targetOrder.value.code,
-      sourceOrderCode: sourceOrder.value.code,
+      targetOrderCode: targetOrder.value?.code,
+      sourceOrderCode: sourceOrder.value?.code,
     },
   })
 }
@@ -70,7 +69,7 @@ const onSubmit = () => {
       <v-card-item>
         <v-card-title class="mb-2">
           <span class="border-l-4 border-primary-dark pl-2 mr-2">
-            {{ sourceOrder.code }} の詳細
+            {{ sourceOrder?.code }} の詳細
           </span>
         </v-card-title>
 
@@ -103,7 +102,7 @@ const onSubmit = () => {
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          {{ targetOrder.code }} の詳細
+          {{ targetOrder?.code }} の詳細
         </span>
       </v-card-title>
 
