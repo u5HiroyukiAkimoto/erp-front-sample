@@ -50,16 +50,24 @@ const onMove = () => {
   moveToTargetOrders(targetOrder.value)
 }
 
-const onSubmit = () => {
-  if (!confirm('オーダー内容を変更しますか？')) return
+const { handleApiError } = useApiErrorHandling()
+const postMergeTargetTransactions = async () => {
+  const sourceId = Number(sourceOrderId.value)
   const targetId = Number(targetOrderId.value)
-  postMergeTransactions(targetId)
+  try {
+    await postMergeTransactions(sourceId, targetId)
+  } catch (error) {
+    handleApiError(error, 'オーダー内容の変更に失敗しました。')
+    return
+  }
+}
+
+const onSubmit = async () => {
+  if (!confirm('オーダー内容を変更しますか？')) return
+
+  await postMergeTargetTransactions()
   navigateTo({
     path: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}/complete`,
-    query: {
-      targetOrderCode: targetOrder.value?.code,
-      sourceOrderCode: sourceOrder.value?.code,
-    },
   })
 }
 </script>

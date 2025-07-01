@@ -294,12 +294,21 @@ export const useOrderMergeTransactionStore = defineStore(
       )
     )
 
-    const postMergeTransactions = async (targetId: number) => {
+    const postMergeTransactions = async (
+      sourceId: number,
+      targetId: number
+    ) => {
+      const debitIds = sourceDebitsForSave.value.map((debit) => debit.dbId)
       const params: PostMergeTransactionsParams = {
         target_order_id: targetId,
-        debit_ids: sourceDebitsForSave.value.map((debit) => debit.dbId),
+        debit_ids: debitIds,
       }
-      console.log('Post merge transactions params:', params)
+
+      await $fetch<{}>(`/v1/orders/${sourceId}/transfer`, {
+        method: 'POST',
+        baseURL: _BASE_URL,
+        params,
+      })
     }
 
     return {
