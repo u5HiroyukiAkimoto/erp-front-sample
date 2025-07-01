@@ -66,5 +66,6 @@ export type UpdateOrderRequestBody = {
   name: string // オーダー名(工事名)
   site_id: number // サイトID
   project_id: number // プロジェクトID
+  order_status_id: number // 工事ステータスID
   is_sb_related: boolean // SB関連フラグ
 }
