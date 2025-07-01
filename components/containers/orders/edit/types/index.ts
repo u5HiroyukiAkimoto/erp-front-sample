@@ -9,7 +9,7 @@ export type OrderData = {
   projectCode: string // プロジェクトコード
   projectName: string // プロジェクト名
   isSbRelated: boolean // SB関連フラグ
-  constructionStatus: string // 工事ステータス
+  constructionStatusId: number // 工事ステータス
   managerName: string // 担当者名
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
