@@ -10,7 +10,7 @@ const fetchTransactions = async () => {
   try {
     const orderId = route.params.sourceOrderId as string
     const params = {
-      'order-ids': [orderId, '12', '34'], // 配列として渡す
+      'order-ids': [orderId],
     }
     await fetchSourceTransactionsData(params)
   } catch (err) {

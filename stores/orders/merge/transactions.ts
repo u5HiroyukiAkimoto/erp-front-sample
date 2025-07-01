@@ -96,6 +96,7 @@ export const useOrderMergeTransactionStore = defineStore(
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
           isOffsetRecord: false,
+          isSaveWaiting: c.is_save_waiting || false, // 保存待ちフラグ
         })),
         ...debits.map((d) => ({
           id: `debit_${d.id}`,
@@ -111,7 +112,8 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
-          isOffsetRecord: false,
+          isOffsetRecord: false, // 相殺レコードフラグ
+          isSaveWaiting: d.is_save_waiting || false, // 保存待ちフラグ
         })),
       ]
       // 作成日（降順）でソート
@@ -184,6 +186,7 @@ export const useOrderMergeTransactionStore = defineStore(
         order_id: targetOrderId || 0,
         order_code: targetOrderCode || '',
         order_name: targetOrderName || '',
+        is_save_waiting: true, // 保存待ちフラグを設定
       }))
 
       const movedDebits = selectedDebits.map((debit) => ({
@@ -191,6 +194,7 @@ export const useOrderMergeTransactionStore = defineStore(
         order_id: targetOrderId || 0,
         order_code: targetOrderCode || '',
         order_name: targetOrderName || '',
+        is_save_waiting: true, // 保存待ちフラグを設定
       }))
 
       // ターゲットに移動したトランザクションを追加
@@ -286,11 +290,10 @@ export const useOrderMergeTransactionStore = defineStore(
         (item) => item.type === '出金'
       )
     })
-    // isOffsetRecord フラグが false のものをフィルタリング
-    // かつ、amountPreTax がマイナス計上されているものを除外
+    // isSaveWaiting フラグが立っている出金トランザクションのみを抽出
     const sourceDebitsForSave = computed(() =>
       processedTargetDebitsWithOffset.value.filter(
-        (debit) => !debit.isOffsetRecord && debit.invoiceAmountPreTax >= 0
+        (debit) => debit.isSaveWaiting
       )
     )
 

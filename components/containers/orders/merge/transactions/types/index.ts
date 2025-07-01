@@ -13,4 +13,5 @@ export type TableItem = {
   recordingDate: string
   createdAt: string // ソート用のキー
   isOffsetRecord: boolean // 相殺レコードフラグ（DB保存除外用）
+  isSaveWaiting?: boolean // 保存待ちフラグ（オプション）
 }
