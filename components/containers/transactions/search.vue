@@ -116,8 +116,12 @@ const reFetchTransactionsList = async () => {
       'branch-code': searchConditions.value.branchCode,
       'department-id': searchConditions.value.departmentId ?? undefined,
       'project-name': searchConditions.value.projectName,
-      'site-ids': searchConditions.value.siteIds ?? undefined,
-      'order-ids': searchConditions.value.orderIds ?? undefined,
+      'site-ids': searchConditions.value.siteIds
+        ? searchConditions.value.siteIds.join(',')
+        : undefined,
+      'order-ids': searchConditions.value.orderIds
+        ? searchConditions.value.orderIds.join(',')
+        : undefined,
       'order-name': searchConditions.value.orderName,
       'supplier-id': searchConditions.value.supplierId ?? undefined,
       'recording-start': searchConditions.value.recordingStart

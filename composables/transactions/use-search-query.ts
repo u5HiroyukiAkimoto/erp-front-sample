@@ -14,8 +14,8 @@ export const useTransactionSearchQuery = () => {
     'recording-end': 'recordingEnd',
     'department-id': 'departmentId',
     'project-name': 'projectName',
-    'site-code': 'siteCode',
-    'order-ids': 'orderId',
+    'site-ids': 'siteIds',
+    'order-ids': 'orderIds',
     'supplier-id': 'supplierId',
     'order-name': 'orderName',
     'category-name': 'categoryName',
@@ -56,7 +56,7 @@ export const useTransactionSearchQuery = () => {
           // 値が配列の場合は最初の要素を使用し、それ以外の場合はそのまま使用
           // ただし、order-idsの場合は配列をそのまま使用
           let value: string | string[]
-          if (queryApiKey === 'order-ids') {
+          if (queryApiKey === 'order-ids' || queryApiKey === 'site-ids') {
             value = Array.isArray(rawValue)
               ? rawValue.filter((v) => v !== null).map((v) => String(v))
               : rawValue !== null
@@ -66,40 +66,6 @@ export const useTransactionSearchQuery = () => {
             value = Array.isArray(rawValue)
               ? String(rawValue[0] || '')
               : String(rawValue || '')
-          }
-
-          // order-idsの場合は配列として処理
-          if (searchConditionKey === 'orderId') {
-            if (Array.isArray(value)) {
-              // 配列の場合、各要素を数値に変換
-              const orderIds = value
-                .flatMap((val) => (val.includes(',') ? val.split(',') : [val]))
-                .map((id) => id.trim())
-                .map((id) => Number.parseInt(id, 10))
-                .filter((id) => !Number.isNaN(id))
-              searchConditions.value[searchConditionKey] =
-                orderIds.length > 0 ? orderIds : null
-            } else {
-              // 単一値の場合
-              const stringValue = String(value)
-              if (stringValue.includes(',')) {
-                const orderIds = stringValue
-                  .split(',')
-                  .map((id) => id.trim())
-                  .map((id) => Number.parseInt(id, 10))
-                  .filter((id) => !Number.isNaN(id))
-                searchConditions.value[searchConditionKey] =
-                  orderIds.length > 0 ? orderIds : null
-              } else {
-                const numValue = Number.parseInt(stringValue, 10)
-                searchConditions.value[searchConditionKey] = Number.isNaN(
-                  numValue
-                )
-                  ? null
-                  : [numValue]
-              }
-            }
-            continue
           }
 
           // 後続の解析のために値を文字列に強制変換
@@ -184,8 +150,8 @@ export const useTransactionSearchQuery = () => {
         : undefined,
       'department-id': searchConditions.departmentId || undefined,
       'project-name': searchConditions.projectName || undefined,
-      'site-code': searchConditions.siteCode || undefined,
-      'order-ids': searchConditions.orderId || undefined,
+      'site-ids': searchConditions.siteIds || undefined,
+      'order-ids': searchConditions.orderIds || undefined,
       'supplier-id': searchConditions.supplierId || undefined,
       'order-name': searchConditions.orderName || undefined,
       'category-name': searchConditions.categoryName || undefined,
