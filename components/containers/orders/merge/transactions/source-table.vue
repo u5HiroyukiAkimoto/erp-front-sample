@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { useTableSort } from '@/composables/orders/use-table-sort'
+
 const { handleApiError } = useApiErrorHandling()
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { processedSourceTransactions } = storeToRefs(orderMergeTransactionStore)
 const { fetchSourceTransactionsData } = orderMergeTransactionStore
+
+const { sortedItems } = useTableSort(processedSourceTransactions)
 
 const route = useRoute()
 const fetchTransactions = async () => {
@@ -27,9 +31,5 @@ onMounted(async () => {
 const BASE_PER_PAGE = 25
 </script>
 <template>
-  <UiOrdersMergeTable
-    :items="processedSourceTransactions"
-    :per-page="BASE_PER_PAGE"
-    :loading
-  />
+  <UiOrdersMergeTable :items="sortedItems" :per-page="BASE_PER_PAGE" :loading />
 </template>

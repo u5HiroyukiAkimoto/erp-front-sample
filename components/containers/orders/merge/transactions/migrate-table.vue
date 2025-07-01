@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useTableSort } from '@/composables/orders/use-table-sort'
+
 const { handleApiError } = useApiErrorHandling()
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
@@ -6,6 +8,8 @@ const { processedSourceTransactions, selectedSourceTransactions } = storeToRefs(
   orderMergeTransactionStore
 )
 const { fetchSourceTransactionsData } = orderMergeTransactionStore
+
+const { sortedItems } = useTableSort(processedSourceTransactions)
 
 const route = useRoute()
 const fetchTransactions = async () => {
@@ -31,7 +35,7 @@ const BASE_PER_PAGE = 25
 <template>
   <UiOrdersMergeTable
     v-model="selectedSourceTransactions"
-    :items="processedSourceTransactions"
+    :items="sortedItems"
     :per-page="BASE_PER_PAGE"
     :loading
     :show-select="true"
