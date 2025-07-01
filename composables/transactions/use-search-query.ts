@@ -57,24 +57,34 @@ export const useTransactionSearchQuery = () => {
           // ただし、order-idsの場合は配列をそのまま使用
           let value: string | string[]
           if (queryApiKey === 'order-ids' || queryApiKey === 'site-ids') {
-            value = Array.isArray(rawValue)
-              ? rawValue.filter((v) => v !== null).map((v) => String(v))
-              : rawValue !== null
-              ? [String(rawValue)]
-              : []
+            if (Array.isArray(rawValue)) {
+              value = rawValue
+                .filter((v) => v !== null)
+                .map((v) => decodeURIComponent(String(v)))
+            } else if (rawValue !== null) {
+              // URLデコードしてから、カンマで分割して配列にする
+              const decodedValue = decodeURIComponent(String(rawValue))
+              value = decodedValue.includes(',')
+                ? decodedValue
+                    .split(',')
+                    .map((v) => v.trim())
+                    .filter((v) => v !== '')
+                : [decodedValue]
+            } else {
+              value = []
+            }
           } else {
-            value = Array.isArray(rawValue)
-              ? String(rawValue[0] || '')
-              : String(rawValue || '')
+            const decodedValue = Array.isArray(rawValue)
+              ? decodeURIComponent(String(rawValue[0] || ''))
+              : decodeURIComponent(String(rawValue || ''))
+            value = decodedValue
           }
-
-          // 後続の解析のために値を文字列に強制変換
-          const stringValue = Array.isArray(value)
-            ? value[0] || ''
-            : String(value)
 
           // 型固有の変換
           if (searchConditionKey === 'tab') {
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             if (
               stringValue === 'all' ||
               stringValue === 'credits' ||
@@ -84,12 +94,37 @@ export const useTransactionSearchQuery = () => {
             } else {
               searchConditions.value[searchConditionKey] = 'all' // デフォルト値
             }
+          } else if (
+            searchConditionKey === 'orderIds' ||
+            searchConditionKey === 'siteIds'
+          ) {
+            // 配列の場合は数値配列に変換
+            if (Array.isArray(value)) {
+              const numArray = value
+                .map((v) => Number.parseInt(String(v), 10))
+                .filter((num) => !Number.isNaN(num))
+              searchConditions.value[searchConditionKey] =
+                numArray.length > 0 ? numArray : null
+            } else {
+              const numValue = Number.parseInt(String(value), 10)
+              searchConditions.value[searchConditionKey] = Number.isNaN(
+                numValue
+              )
+                ? null
+                : [numValue]
+            }
           } else if (searchConditionKey === 'isSbRelated') {
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             searchConditions.value[searchConditionKey] = stringValue === 'true'
           } else if (
             searchConditionKey === 'amountMin' ||
             searchConditionKey === 'amountMax'
           ) {
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             const numValue = Number.parseInt(stringValue, 10)
             searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
               ? null
@@ -101,6 +136,9 @@ export const useTransactionSearchQuery = () => {
             searchConditionKey === 'createdEnd' ||
             searchConditionKey === 'debitsDate'
           ) {
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             if (stringValue) {
               const date = dayjs(stringValue) // YYYY-MM-DD形式を想定
               searchConditions.value[searchConditionKey] = date.isValid()
@@ -111,18 +149,27 @@ export const useTransactionSearchQuery = () => {
             }
           } else if (searchConditionKey === 'supplierId') {
             // supplierIdもnullまたは数値を期待
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             const numValue = Number.parseInt(stringValue, 10)
             searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
               ? null
               : numValue
           } else if (searchConditionKey === 'departmentId') {
             // departmentIdもnullまたは数値を期待
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             const numValue = Number.parseInt(stringValue, 10)
             searchConditions.value[searchConditionKey] = Number.isNaN(numValue)
               ? null
               : numValue
           } else if (searchConditionKey === 'paymentMethod') {
             // paymentMethodは特定の値のみ許可
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             searchConditions.value[searchConditionKey] = stringValue as
               | 'CASH'
               | 'ELECTRONIC_BILL'
@@ -132,6 +179,9 @@ export const useTransactionSearchQuery = () => {
               | null
           } else {
             // 文字列プロパティのデフォルトケース
+            const stringValue = Array.isArray(value)
+              ? value[0] || ''
+              : String(value)
             searchConditions.value[searchConditionKey] = stringValue
           }
         }
@@ -150,8 +200,12 @@ export const useTransactionSearchQuery = () => {
         : undefined,
       'department-id': searchConditions.departmentId || undefined,
       'project-name': searchConditions.projectName || undefined,
-      'site-ids': searchConditions.siteIds || undefined,
-      'order-ids': searchConditions.orderIds || undefined,
+      'site-ids': searchConditions.siteIds
+        ? searchConditions.siteIds.join(',')
+        : undefined,
+      'order-ids': searchConditions.orderIds
+        ? searchConditions.orderIds.join(',')
+        : undefined,
       'supplier-id': searchConditions.supplierId || undefined,
       'order-name': searchConditions.orderName || undefined,
       'category-name': searchConditions.categoryName || undefined,
@@ -186,20 +240,68 @@ export const useTransactionSearchQuery = () => {
       })
     )
 
-    return new URLSearchParams(
-      Object.entries(filtered).reduce((acc, [key, value]) => {
-        if (Array.isArray(value)) {
-          acc[key] = value.join(',')
+    // URLSearchParamsを使わずに手動でクエリ文字列を構築
+    // カンマがエンコードされないようにする
+    const queryParts: string[] = []
+    Object.entries(filtered).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        // カンマを含む値（order-ids, site-idsなど）はエンコードしない
+        if (key === 'order-ids' || key === 'site-ids') {
+          queryParts.push(`${encodeURIComponent(key)}=${value}`)
         } else {
-          acc[key] = String(value)
+          queryParts.push(
+            `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`
+          )
         }
-        return acc
-      }, {} as Record<string, string>)
-    ).toString()
+      }
+    })
+
+    return queryParts.join('&')
+  }
+
+  const buildApiParams = (
+    searchConditions: SearchConditions
+  ): TransactionApiRequest => {
+    return {
+      type: searchConditions.tab,
+      'branch-code': searchConditions.branchCode || undefined,
+      'department-id': searchConditions.departmentId ?? undefined,
+      'project-name': searchConditions.projectName || undefined,
+      'site-ids': searchConditions.siteIds?.length
+        ? searchConditions.siteIds.join(',')
+        : undefined,
+      'order-ids': searchConditions.orderIds?.length
+        ? searchConditions.orderIds.join(',')
+        : undefined,
+      'order-name': searchConditions.orderName || undefined,
+      'supplier-id': searchConditions.supplierId ?? undefined,
+      'recording-start': searchConditions.recordingStart
+        ? dayjs(searchConditions.recordingStart).format('YYYY-MM-DD')
+        : undefined,
+      'recording-end': searchConditions.recordingEnd
+        ? dayjs(searchConditions.recordingEnd).format('YYYY-MM-DD')
+        : undefined,
+      'created-start': searchConditions.createdStart
+        ? dayjs(searchConditions.createdStart).format('YYYY-MM-DD')
+        : undefined,
+      'created-end': searchConditions.createdEnd
+        ? dayjs(searchConditions.createdEnd).format('YYYY-MM-DD')
+        : undefined,
+      'category-name': searchConditions.categoryName || undefined,
+      'is-sb-related': searchConditions.isSbRelated ?? undefined,
+      'expected-debit-date': searchConditions.debitsDate
+        ? dayjs(searchConditions.debitsDate).format('YYYY-MM-DD')
+        : undefined,
+      'min-amount': searchConditions.amountMin ?? undefined,
+      'max-amount': searchConditions.amountMax ?? undefined,
+      'debit-method': searchConditions.paymentMethod ?? undefined,
+      remarks: searchConditions.remarks || undefined,
+    }
   }
 
   return {
     buildQueryParams,
+    buildApiParams,
     setSearchConditionsFromQuery,
   }
 }

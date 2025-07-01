@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import dayjs from 'dayjs'
 import { useTransactionSearchQuery } from '@/composables/transactions/use-search-query'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
-import type { TransactionApiRequest } from '@/stores/transactions/types/api'
 
 const searchConditions = ref<SearchConditions>({
   tab: 'all',
@@ -27,7 +25,7 @@ const searchConditions = ref<SearchConditions>({
 })
 
 const router = useRouter()
-const { setSearchConditionsFromQuery, buildQueryParams } =
+const { setSearchConditionsFromQuery, buildQueryParams, buildApiParams } =
   useTransactionSearchQuery()
 
 onMounted(async () => {
@@ -111,45 +109,7 @@ const reFetchTransactionsList = async () => {
   try {
     fetching.value = true
 
-    const params: TransactionApiRequest = {
-      type: searchConditions.value.tab,
-      'branch-code': searchConditions.value.branchCode,
-      'department-id': searchConditions.value.departmentId ?? undefined,
-      'project-name': searchConditions.value.projectName,
-      'site-ids': searchConditions.value.siteIds
-        ? searchConditions.value.siteIds.join(',')
-        : undefined,
-      'order-ids': searchConditions.value.orderIds
-        ? searchConditions.value.orderIds.join(',')
-        : undefined,
-      'order-name': searchConditions.value.orderName,
-      'supplier-id': searchConditions.value.supplierId ?? undefined,
-      'recording-start': searchConditions.value.recordingStart
-        ? dayjs(searchConditions.value.recordingStart).format('YYYY-MM-DD')
-        : '',
-      'recording-end': searchConditions.value.recordingEnd
-        ? dayjs(searchConditions.value.recordingEnd).format('YYYY-MM-DD')
-        : '',
-      'created-start': searchConditions.value.createdStart
-        ? dayjs(searchConditions.value.createdStart).format('YYYY-MM-DD')
-        : '',
-      'created-end': searchConditions.value.createdEnd
-        ? dayjs(searchConditions.value.createdEnd).format('YYYY-MM-DD')
-        : '',
-      'category-name': searchConditions.value.categoryName || '',
-      'is-sb-related':
-        searchConditions.value.isSbRelated !== null
-          ? searchConditions.value.isSbRelated
-          : undefined,
-      'expected-debit-date': searchConditions.value.debitsDate
-        ? dayjs(searchConditions.value.debitsDate).format('YYYY-MM-DD')
-        : '',
-      'min-amount': searchConditions.value.amountMin || undefined,
-      'max-amount': searchConditions.value.amountMax || undefined,
-      'debit-method': searchConditions.value.paymentMethod || undefined,
-      remarks: searchConditions.value.remarks,
-    }
-
+    const params = buildApiParams(searchConditions.value)
     await fetchTransactionsFromSearch(params)
   } catch (error) {
     handleApiError(error, '入出金データの再取得に失敗しました。')
