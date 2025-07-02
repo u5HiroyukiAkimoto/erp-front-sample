@@ -128,6 +128,9 @@ export const useCognitoAuth = () => {
 
     switch (errorCode) {
       case 'NotAuthorizedException':
+        if (error.message.includes('Cannot modify an already provided email')) {
+          return 'メールアドレスは既に設定されているため変更できません'
+        }
         return 'ユーザー名またはパスワードが正しくありません'
       case 'UserNotConfirmedException':
         return 'ユーザーが確認されていません'

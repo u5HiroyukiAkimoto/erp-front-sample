@@ -21,7 +21,6 @@ const showConfirmPassword = ref<boolean>(false)
 const newPassword = ref<string>('')
 const confirmPassword = ref<string>('')
 const name = ref<string>('')
-const email = ref<string>('')
 
 // フォームの参照
 const form = ref<HTMLFormElement | null>(null)
@@ -48,12 +47,6 @@ const nameRules = [
   (v: string) => (v && v.length >= 2) || '名前は2文字以上で入力してください',
 ]
 
-const emailRules = [
-  (v: string) => !!v || 'メールアドレスは必須です',
-  (v: string) =>
-    /.+@.+\..+/.test(v) || '有効なメールアドレスを入力してください',
-]
-
 // パスワード設定処理
 const setNewPassword = async () => {
   try {
@@ -65,7 +58,7 @@ const setNewPassword = async () => {
 
     const userAttributes: Record<string, string> = {}
     if (name.value) userAttributes.name = name.value
-    if (email.value) userAttributes.email = email.value
+    // emailは初回ログイン時に既に設定されているため送信しない
 
     emit('submit', {
       newPassword: newPassword.value,
@@ -146,20 +139,18 @@ const getDescription = () => {
           required
         />
 
-        <!-- メールアドレス入力（初回ログイン時） -->
-        <v-text-field
+        <!-- メールアドレス表示（初回ログイン時は変更不可） -->
+        <v-alert
           v-if="challengeName === 'NEW_PASSWORD_REQUIRED'"
-          v-model="email"
-          :rules="emailRules"
-          label="メールアドレスを入力"
-          type="email"
+          type="info"
           outlined
-          dense
-          class="mb-4"
-          color="blue"
-          prepend-inner-icon="mdi-email-outline"
-          required
-        />
+          class="mb-4 text-left"
+        >
+          <div class="text-sm">
+            <strong>登録済みメールアドレス:</strong><br />
+            ログイン時に使用したメールアドレスがそのまま使用されます。
+          </div>
+        </v-alert>
 
         <!-- 新しいパスワード入力 -->
         <v-text-field
