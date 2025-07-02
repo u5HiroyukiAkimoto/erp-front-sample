@@ -1,6 +1,7 @@
 import type { LocationQuery } from 'vue-router'
 import type { OrderData } from '@/components/containers/orders/types'
 import type {
+  GetOrderResponseById,
   GetOrdersParams,
   OrderApiResponse,
 } from '@/stores/orders/types/api'
@@ -10,6 +11,12 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
   const runtimeConfig = useRuntimeConfig()
   const BASE_URL = runtimeConfig.public.config.baseURL
   const orders = ref<OrderData[]>([])
+  const targetOrder = ref<{ id: number; code: string; name: string } | null>(
+    null
+  )
+  const sourceOrder = ref<{ id: number; code: string; name: string } | null>(
+    null
+  )
 
   const fetchOrders = async (query?: LocationQuery) => {
     const params = {
@@ -34,6 +41,35 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
       createdAt: order.created_at,
       updatedAt: order.updated_at,
     }))
+  }
+
+  const fetchOrder = async (targetOrderId: number | string) => {
+    const response = await $fetch<GetOrderResponseById>(
+      `/v1/orders/${targetOrderId}`,
+      {
+        method: 'GET',
+        baseURL: BASE_URL,
+      }
+    )
+    return response
+  }
+
+  const fetchTargetOrder = async (targetOrderId: number | string) => {
+    const response = await fetchOrder(targetOrderId)
+    targetOrder.value = {
+      id: response.id,
+      code: response.code,
+      name: response.name,
+    }
+  }
+
+  const fetchSourceOrder = async (sourceOrderId: number | string) => {
+    const response = await fetchOrder(sourceOrderId)
+    sourceOrder.value = {
+      id: response.id,
+      code: response.code,
+      name: response.name,
+    }
   }
 
   const fetchOrdersFromSearch = async (searchConditions: SearchOrders) => {
@@ -80,7 +116,11 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
 
   return {
     orders,
+    targetOrder,
+    sourceOrder,
     fetchOrders,
+    fetchSourceOrder,
+    fetchTargetOrder,
     fetchOrdersFromSearch,
   }
 })

@@ -2,6 +2,8 @@
 import { PER_PAGE_OPTIONS } from '@/constants/orders'
 import { TABLE_HEADERS } from '@/constants/orders/merge'
 import type { TableItem } from '@/components/containers/orders/merge/transactions/types'
+import useTableSelection from '@/composables/orders/use-table-selection'
+import useTablePagination from '@/composables/orders/use-table-pagination'
 
 type Props = {
   items: TableItem[]
@@ -12,82 +14,27 @@ type Props = {
 
 const { items, perPage, loading } = defineProps<Props>()
 
-const pageText = (page: number, itemsPerPage: number) => {
-  return `全${items.length}件中 ${
-    items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
-  }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
-}
-
 const selected = defineModel<TableItem['id'][]>()
 
-// 選択可能なアイテム（相殺レコード以外）を取得
-const selectableItems = computed(() => {
-  return items.filter((item) => !item.isOffsetRecord)
-})
+const itemsRef = toRef(() => items)
+const totalItemsRef = computed(() => items.length)
 
-// 全選択状態かどうかを判定
-const isAllSelected = computed(() => {
-  if (!selected.value || selectableItems.value.length === 0) return false
-  return selectableItems.value.every((item) =>
-    selected.value!.includes(item.id)
-  )
-})
+const {
+  isAllSelected,
+  isIndeterminate,
+  isDisplayCheckbox,
+  isItemSelected,
+  toggleSelectAll,
+  toggleItemSelection,
+} = useTableSelection(itemsRef, selected)
 
-// 一部選択状態かどうかを判定
-const isIndeterminate = computed(() => {
-  if (!selected.value || selectableItems.value.length === 0) return false
-  const selectedCount = selectableItems.value.filter((item) =>
-    selected.value!.includes(item.id)
-  ).length
-  return selectedCount > 0 && selectedCount < selectableItems.value.length
-})
-
-// 全選択/全解除をトグル
-const toggleSelectAll = () => {
-  if (!selected.value) {
-    selected.value = []
-  }
-
-  if (isAllSelected.value) {
-    // 全解除：選択可能なアイテムを全て選択状態から除外
-    selected.value = selected.value.filter(
-      (id) => !selectableItems.value.some((item) => item.id === id)
-    )
-  } else {
-    // 全選択：選択可能なアイテムを全て追加（重複は避ける）
-    const newSelections = selectableItems.value
-      .map((item) => item.id)
-      .filter((id) => !selected.value!.includes(id))
-    selected.value = [...selected.value, ...newSelections]
-  }
-}
-
-// 選択状態をトグルする関数
-const toggleItemSelection = (item: TableItem) => {
-  if (item.isOffsetRecord) return // 相殺レコードは選択不可
-
-  if (!selected.value) {
-    selected.value = []
-  }
-
-  const index = selected.value.indexOf(item.id)
-  if (index > -1) {
-    selected.value.splice(index, 1)
-  } else {
-    selected.value.push(item.id)
-  }
-}
-
-// アイテムが選択されているかチェック
-const isItemSelected = (item: TableItem) => {
-  return selected.value?.includes(item.id) || false
-}
+const { pageText } = useTablePagination(totalItemsRef)
 </script>
 
 <template>
   <v-data-table
     v-model="selected"
-    :items
+    :items="items"
     :loading
     :headers="TABLE_HEADERS"
     :items-per-page="perPage"
@@ -113,7 +60,7 @@ const isItemSelected = (item: TableItem) => {
 
     <template #[`item.data-table-select`]="{ item }">
       <v-checkbox-btn
-        v-if="!item.isOffsetRecord"
+        v-if="isDisplayCheckbox(item)"
         :model-value="isItemSelected(item)"
         @update:model-value="toggleItemSelection(item)"
       />
@@ -139,7 +86,7 @@ const isItemSelected = (item: TableItem) => {
     <template #[`item.invoiceAmountPreTax`]="{ item }">
       <div
         class="w-full text-right"
-        :class="{ 'text-red-400': item.isOffsetRecord }"
+        :class="{ 'text-red-400': item.invoiceAmountPreTax < 0 }"
       >
         {{ item.invoiceAmountPreTax.toLocaleString() }} 円
       </div>

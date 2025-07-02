@@ -12,25 +12,26 @@ definePageMeta({
   ],
 })
 
-const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrder } = storeToRefs(orderMergeTransactionStore)
-
 const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const orderMergeStore = useOrderMergeStore()
-const { fetchOrders } = orderMergeStore
+const { fetchOrders, fetchSourceOrder } = orderMergeStore
+const { sourceOrder } = storeToRefs(orderMergeStore)
 
 const fetching = ref(false)
 
+const route = useRoute()
+const sourceOrderId = computed(() => route.params.sourceOrderId as string)
+
 onMounted(async () => {
   await fetchOrderList()
+  await fetchSourceOrder(sourceOrderId.value)
 })
 
 const fetchOrderList = async () => {
   fetching.value = true
   try {
-    // クエリパラメータがあればそれを渡す
     await fetchOrders(router.currentRoute.value.query)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
@@ -45,7 +46,7 @@ const fetchOrderList = async () => {
       <v-card-item>
         <v-card-title class="mb-2">
           <span class="border-l-4 border-primary-dark pl-2 mr-2">
-            {{ sourceOrder.code }} の詳細
+            {{ sourceOrder?.code }} の詳細
           </span>
         </v-card-title>
 

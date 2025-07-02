@@ -1,59 +1,50 @@
 import dayjs from 'dayjs'
-import type { LocationQuery } from 'vue-router' // APIが修正されたら使用予定
+import { useQueryToString } from '@/composables/use-query-to-string'
 import type {
+  TransactionQueryParams,
   GetCreditApiResponse,
   GetDebitApiResponse,
+  PostMergeTransactionsParams,
 } from '~/stores/transactions/types/api'
 import type { TableItem } from '@/components/containers/orders/merge/transactions/types'
 
 export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
+    const { processedQuery } = useQueryToString()
     const runtimeConfig = useRuntimeConfig()
+    const BASE_URL = runtimeConfig.public.config.baseURL
 
-    const _BASE_URL = runtimeConfig.public.config.baseURL
-    const sourceCredits = ref<GetCreditApiResponse[]>([])
-    const sourceDebits = ref<GetDebitApiResponse[]>([])
-    const targetCredits = ref<GetCreditApiResponse[]>([])
-    const targetDebits = ref<GetDebitApiResponse[]>([])
+    type GetCreditApiResponseWithFlags = GetCreditApiResponse & {
+      is_offset_record?: boolean // 相殺レコードフラグ
+      is_save_waiting?: boolean // 保存待ちフラグ
+    }
+    type GetDebitApiResponseWithFlags = GetDebitApiResponse & {
+      is_offset_record?: boolean // 相殺レコードフラグ
+      is_save_waiting?: boolean // 保存待ちフラグ
+    }
+
+    const sourceCredits = ref<GetCreditApiResponseWithFlags[]>([])
+    const sourceDebits = ref<GetDebitApiResponseWithFlags[]>([])
+    const targetCredits = ref<GetCreditApiResponseWithFlags[]>([])
+    const targetDebits = ref<GetDebitApiResponseWithFlags[]>([])
 
     const selectedSourceTransactions = ref<TableItem['id'][]>([])
 
-    const sourceOrder = computed(() => {
-      return {
-        id: sourceCredits.value[0]?.order_id || sourceDebits.value[0]?.order_id,
-        code:
-          sourceCredits.value[0]?.order_code ||
-          sourceDebits.value[0]?.order_code,
-        name:
-          sourceCredits.value[0]?.order_name ||
-          sourceDebits.value[0]?.order_name,
-      }
-    })
-
-    const targetOrder = computed(() => {
-      return {
-        id: targetCredits.value[0]?.order_id || targetDebits.value[0]?.order_id,
-        code:
-          targetCredits.value[0]?.order_code ||
-          targetDebits.value[0]?.order_code,
-        name:
-          targetCredits.value[0]?.order_name ||
-          targetDebits.value[0]?.order_name,
-      }
-    })
-
-    const fetchSourceTransactionsData = async (_query?: LocationQuery) => {
+    const fetchSourceTransactionsData = async (
+      _query?: TransactionQueryParams
+    ) => {
+      const _processedQuery = processedQuery(_query)
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
-          baseURL: _BASE_URL,
-          params: _query,
+          baseURL: BASE_URL,
+          params: _processedQuery,
         }),
         $fetch<GetDebitApiResponse[]>('/v1/debits', {
           method: 'GET',
-          baseURL: _BASE_URL,
-          params: _query,
+          baseURL: BASE_URL,
+          params: _processedQuery,
         }),
       ])
 
@@ -61,17 +52,20 @@ export const useOrderMergeTransactionStore = defineStore(
       sourceDebits.value = debitsResponse
     }
 
-    const fetchTargetTransactionsData = async (_query?: LocationQuery) => {
+    const fetchTargetTransactionsData = async (
+      _query?: TransactionQueryParams
+    ) => {
+      const _processedQuery = processedQuery(_query)
       const [creditsResponse, debitsResponse] = await Promise.all([
         $fetch<GetCreditApiResponse[]>('/v1/credits', {
           method: 'GET',
-          baseURL: _BASE_URL,
-          params: _query,
+          baseURL: BASE_URL,
+          params: _processedQuery,
         }),
         $fetch<GetDebitApiResponse[]>('/v1/debits', {
           method: 'GET',
-          baseURL: _BASE_URL,
-          params: _query,
+          baseURL: BASE_URL,
+          params: _processedQuery,
         }),
       ])
 
@@ -81,20 +75,20 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // 共通のユーティリティ関数
     const formatDate = (dateString: string | null | undefined) => {
-      if (!dateString) return '-'
+      if (!dateString) return ''
 
       const d = dayjs(dateString, 'YYYY-MM-DD')
-      if (!d.isValid()) return '-'
+      if (!d.isValid()) return ''
 
       return d.format('YYYY/MM/DD')
     }
 
     // トランザクションデータを統合し、整形する関数
     const processTransactions = (
-      credits: GetCreditApiResponse[],
-      debits: GetDebitApiResponse[]
+      credits: GetCreditApiResponseWithFlags[],
+      debits: GetDebitApiResponseWithFlags[]
     ): TableItem[] => {
-      const combined = [
+      return [
         ...credits.map((c) => ({
           id: `credit_${c.id}`,
           dbId: c.id,
@@ -109,11 +103,8 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: c.amount_pre_tax,
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
-          /**
-           * MEMO: 相殺レコードフラグを追加
-           * 付け替えができるのは出金レコードのみなので入金レコードは常にtrueにする
-           */
-          isOffsetRecord: true,
+          isOffsetRecord: false,
+          isSaveWaiting: c.is_save_waiting || false, // 保存待ちフラグ
         })),
         ...debits.map((d) => ({
           id: `debit_${d.id}`,
@@ -129,19 +120,10 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
-          /**
-           * MEMO: 相殺レコードフラグを追加
-           * 出金データでもinvoiceAmountPreTaxがマイナス計上されるデータはtrueにする
-           */
-          isOffsetRecord:
-            d.amount_pre_tax < 0 ? true : d.is_offset_record || false,
+          isOffsetRecord: false, // 相殺レコードフラグ
+          isSaveWaiting: d.is_save_waiting || false, // 保存待ちフラグ
         })),
       ]
-      // 作成日（降順）でソート
-      return combined.sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      )
     }
 
     const processedSourceTransactions = computed<TableItem[]>(() =>
@@ -154,20 +136,19 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // 相殺レコードを作成する関数
     const createOffsetRecords = (
-      selectedCredits: GetCreditApiResponse[],
-      selectedDebits: GetDebitApiResponse[]
+      selectedCredits: GetCreditApiResponseWithFlags[],
+      selectedDebits: GetDebitApiResponseWithFlags[]
     ) => {
-      const offsetCredits: GetCreditApiResponse[] = selectedCredits.map(
-        (credit) => ({
+      const offsetCredits: GetCreditApiResponseWithFlags[] =
+        selectedCredits.map((credit) => ({
           ...credit,
           id: `${credit.id}_${dayjs().valueOf()}`, // 一意なIDを生成
           amount_pre_tax: -credit.amount_pre_tax, // マイナス計上
           created_at: dayjs().toISOString(), // 最新の作成日時
           is_offset_record: true, // 相殺レコードフラグを設定
-        })
-      )
+        }))
 
-      const offsetDebits: GetDebitApiResponse[] = selectedDebits.map(
+      const offsetDebits: GetDebitApiResponseWithFlags[] = selectedDebits.map(
         (debit) => ({
           ...debit,
           id: `${debit.id}_${dayjs().valueOf()}`, // 一意なIDを生成
@@ -182,25 +163,40 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // 選択されたトランザクションをターゲットに移動する関数
     const moveTransactionsToTarget = (
-      selectedCredits: GetCreditApiResponse[],
-      selectedDebits: GetDebitApiResponse[]
+      targetOrder: {
+        id: number
+        code: string
+        name: string
+      },
+      selectedCredits: GetCreditApiResponseWithFlags[],
+      selectedDebits: GetDebitApiResponseWithFlags[]
     ) => {
-      const targetOrderId = targetOrder.value.id
-      const targetOrderCode = targetOrder.value.code
-      const targetOrderName = targetOrder.value.name
+      const targetOrderId = targetOrder.id
+      const targetOrderCode = targetOrder.code
+      const targetOrderName = targetOrder.name
+
+      console.log('Moving transactions to target order:', {
+        targetOrderId,
+        targetOrderCode,
+        targetOrderName,
+        selectedCredits,
+        selectedDebits,
+      })
 
       const movedCredits = selectedCredits.map((credit) => ({
         ...credit,
-        order_id: targetOrderId,
-        order_code: targetOrderCode,
-        order_name: targetOrderName,
+        order_id: targetOrderId || 0,
+        order_code: targetOrderCode || '',
+        order_name: targetOrderName || '',
+        is_save_waiting: true, // 保存待ちフラグを設定
       }))
 
       const movedDebits = selectedDebits.map((debit) => ({
         ...debit,
-        order_id: targetOrderId,
-        order_code: targetOrderCode,
-        order_name: targetOrderName,
+        order_id: targetOrderId || 0,
+        order_code: targetOrderCode || '',
+        order_name: targetOrderName || '',
+        is_save_waiting: true, // 保存待ちフラグを設定
       }))
 
       // ターゲットに移動したトランザクションを追加
@@ -210,10 +206,10 @@ export const useOrderMergeTransactionStore = defineStore(
 
     // ソースのデータを更新する関数
     const updateSourceWithOffsets = (
-      selectedCredits: GetCreditApiResponse[],
-      selectedDebits: GetDebitApiResponse[],
-      offsetCredits: GetCreditApiResponse[],
-      offsetDebits: GetDebitApiResponse[]
+      selectedCredits: GetCreditApiResponseWithFlags[],
+      selectedDebits: GetDebitApiResponseWithFlags[],
+      offsetCredits: GetCreditApiResponseWithFlags[],
+      offsetDebits: GetDebitApiResponseWithFlags[]
     ) => {
       // ソースから選択されたトランザクションを削除し、相殺レコードを先頭に追加
       sourceCredits.value = [
@@ -230,7 +226,17 @@ export const useOrderMergeTransactionStore = defineStore(
       ]
     }
 
-    const moveToTargetOrders = () => {
+    const moveToTargetOrders = (
+      targetOrder: {
+        id: number
+        code: string
+        name: string
+      } | null
+    ) => {
+      if (!targetOrder) {
+        console.error('Target order is not selected.')
+        return
+      }
       const selectedIds = selectedSourceTransactions.value
       if (selectedIds.length === 0) return
 
@@ -263,7 +269,7 @@ export const useOrderMergeTransactionStore = defineStore(
       )
 
       // 2. ターゲットに移動
-      moveTransactionsToTarget(selectedCredits, selectedDebits)
+      moveTransactionsToTarget(targetOrder, selectedCredits, selectedDebits)
 
       // 3. ソースを更新
       updateSourceWithOffsets(
@@ -281,39 +287,44 @@ export const useOrderMergeTransactionStore = defineStore(
      * Source側：相殺レコードを除外したデータ（実際のトランザクションのみ）
      * DB保存時に相殺レコードを除外するための計算プロパティ
      */
-    const processedTargetCreditsWithOffset = computed<TableItem[]>(() => {
-      return processedTargetTransactions.value.filter(
-        (item) => item.type === '入金'
-      )
-    })
     const processedTargetDebitsWithOffset = computed<TableItem[]>(() => {
       return processedTargetTransactions.value.filter(
         (item) => item.type === '出金'
       )
     })
-
-    const sourceCreditsForSave = computed(() =>
-      processedTargetCreditsWithOffset.value.filter(
-        (credit) => !credit.isOffsetRecord
-      )
-    )
+    // isSaveWaiting フラグが立っている出金トランザクションのみを抽出
     const sourceDebitsForSave = computed(() =>
       processedTargetDebitsWithOffset.value.filter(
-        (debit) => !debit.isOffsetRecord
+        (debit) => debit.isSaveWaiting
       )
     )
 
+    const postMergeTransactions = async (
+      sourceId: number,
+      targetId: number
+    ) => {
+      const debitIds = sourceDebitsForSave.value.map((debit) => debit.dbId)
+      const params: PostMergeTransactionsParams = {
+        target_order_id: targetId,
+        debit_ids: debitIds,
+      }
+
+      await $fetch<{}>(`/v1/orders/${sourceId}/transfer`, {
+        method: 'POST',
+        baseURL: BASE_URL,
+        body: params,
+      })
+    }
+
     return {
-      sourceOrder,
-      targetOrder,
       moveToTargetOrders,
       processedSourceTransactions,
       processedTargetTransactions,
       selectedSourceTransactions,
       fetchSourceTransactionsData,
       fetchTargetTransactionsData,
-      sourceCreditsForSave,
       sourceDebitsForSave,
+      postMergeTransactions,
     }
   }
 )

@@ -13,10 +13,8 @@ const props = withDefaults(defineProps<Props>(), {
 const { fetching } = toRefs(props)
 
 const orderMergeStore = useOrderMergeStore()
-const { orders } = storeToRefs(orderMergeStore)
+const { orders, sourceOrder } = storeToRefs(orderMergeStore)
 
-const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrder } = storeToRefs(orderMergeTransactionStore)
 const route = useRoute()
 const isSelectTargetOrderPage = computed(
   () => route.name === 'orders-merge-sourceOrderId'
@@ -25,7 +23,7 @@ const isSelectTargetOrderPage = computed(
 const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() => {
   // MEMO: 付け替え先選択ページでは、すでに選択されているオーダーを除外する
   const filteredOrders = orders.value.filter((item: OrderData) =>
-    isSelectTargetOrderPage.value ? item.id !== sourceOrder.value.id : true
+    isSelectTargetOrderPage.value ? item.id !== sourceOrder.value?.id : true
   )
 
   // TODO: 移行元を選択する場合、入出金レコードが無いオーダーは除外する必要があるか確認する
@@ -49,12 +47,7 @@ const router = useRouter()
 const onClickRow = (id: number | string) => {
   if (isSelectTargetOrderPage.value) {
     const sourceOrderId = route.params.sourceOrderId
-    const targetOrderData = orders.value.find(
-      (order: OrderData) => order.id === id
-    )
-    router.push(
-      `/orders/merge/${sourceOrderId}/${id}?targetOrderCode=${targetOrderData?.code}`
-    )
+    router.push(`/orders/merge/${sourceOrderId}/${id}`)
     return
   }
 

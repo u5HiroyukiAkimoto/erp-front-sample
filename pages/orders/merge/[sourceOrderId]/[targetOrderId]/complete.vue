@@ -1,12 +1,16 @@
 <script setup lang="ts">
 const route = useRoute()
 
+const orderMergeStore = useOrderMergeStore()
+const { sourceOrder, targetOrder } = storeToRefs(orderMergeStore)
+const { fetchSourceOrder, fetchTargetOrder } = orderMergeStore
+
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
 })
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
-onMounted(() => {
+onMounted(async () => {
   route.meta.breadcrumbs = [
     {
       title: '原価付替',
@@ -18,7 +22,7 @@ onMounted(() => {
     },
     {
       title: '選択結果',
-      to: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}?targetOrderCode=${targetCode.value}`,
+      to: `/orders/merge/${sourceOrderId.value}/${targetOrderId.value}`,
     },
     {
       title: 'オーダー内容変更',
@@ -28,25 +32,15 @@ onMounted(() => {
       title: 'オーダー内容変更結果',
     },
   ]
+
+  await Promise.all([
+    fetchSourceOrder(sourceOrderId.value),
+    fetchTargetOrder(targetOrderId.value),
+  ])
 })
 
-const sourceOrderId = computed(() => route.params.sourceOrderId)
-const targetOrderId = computed(() => route.params.targetOrderId)
-
-const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { sourceOrder, targetOrder } = storeToRefs(orderMergeTransactionStore)
-
-const targetCode = computed(() =>
-  route.query.targetOrderCode
-    ? String(route.query.targetOrderCode)
-    : targetOrder.value.code
-)
-
-const sourceOrderCode = computed(() =>
-  route.query.sourceOrderCode
-    ? String(route.query.sourceOrderCode)
-    : sourceOrder.value.code
-)
+const sourceOrderId = computed(() => route.params.sourceOrderId as string)
+const targetOrderId = computed(() => route.params.targetOrderId as string)
 </script>
 <template>
   <v-alert
@@ -61,7 +55,7 @@ const sourceOrderCode = computed(() =>
       <v-card-item>
         <v-card-title class="mb-2">
           <span class="border-l-4 border-primary-dark pl-2 mr-2">
-            {{ sourceOrderCode }} の詳細
+            {{ sourceOrder?.code }} の詳細
           </span>
         </v-card-title>
 
@@ -76,7 +70,7 @@ const sourceOrderCode = computed(() =>
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          {{ targetCode }} の詳細
+          {{ targetOrder?.code }} の詳細
         </span>
       </v-card-title>
 

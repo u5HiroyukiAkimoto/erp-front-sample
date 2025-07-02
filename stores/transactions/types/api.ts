@@ -24,6 +24,31 @@ export type TaxRate =
   | 'REDUCED_8'
   | 'NON_TAXABLE_0' // 税率 STANDARD_8は8%、STANDARD_10は10%、REDUCED_8は軽減税率の8%
 
+export type TransactionQueryParams = {
+  'recording-start'?: string // 計上日(開始) YYYY-MM-DD形式 - 例: 2025-04-01
+  'recording-end'?: string // 計上日(終了) YYYY-MM-DD形式 - 例: 2025-06-30
+  'department-id'?: number // 部門ID - 例: 1
+  'project-name'?: string // プロジェクト名 - 例: プロジェクト1
+  'site-ids'?: string[] // サイトID(複数指定可) - 例: [1, 2, 3]
+  'order-ids'?: string[] // オーダーID(複数指定可) - 例: [1, 2, 3]
+  'supplier-id'?: number // 取引先ID - 例: 1
+  'order-name'?: string // オーダー名（工事名） - 例: オーダー名
+  'category-name'?: string // 科目名 - 例: 科目名
+  'created-start'?: string // 作成日(開始) YYYY-MM-DD形式 - 例: 2025-04-01
+  'created-end'?: string // 作成日(終了) YYYY-MM-DD形式 - 例: 2025-06-30
+  'is-sb-related'?: boolean // SB関連工事か否か - 例: true
+  'min-amount'?: number // 最小金額 - 例: 1000000
+  'max-amount'?: number // 最大金額 - 例: 10000000
+  remarks?: string // 備考 - 例: 備考
+  'branch-code'?: string // 枝番 - 例: 001
+  'expected-debit-date'?: string // 支払予定日 YYYY-MM-DD形式 - 例: 2025-05-01
+}
+
+export type PostMergeTransactionsParams = {
+  target_order_id: number // 対象オーダーID
+  debit_ids: string[] // 出金IDの配列
+}
+
 // ── 出金APIレスポンス ──
 export type GetDebitApiResponse = {
   id: string // 出金ID
@@ -69,7 +94,6 @@ export type GetDebitApiResponse = {
   created_at: string // 作成日時
   updated_at: string // 更新日時
   deleted_at: string | null // 削除日時
-  is_offset_record?: boolean // 相殺レコードフラグ
 }
 
 export type PostDebitApiRequest = {
@@ -147,7 +171,6 @@ export type GetCreditApiResponse = {
   created_at: string // 作成日時 (ISO 8601)
   updated_at: string // 更新日時 (ISO 8601)
   deleted_at: string | null // 削除日時 (ISO 8601)
-  is_offset_record?: boolean // 相殺レコードフラグ
 }
 
 export type PostCreditApiRequest = {
@@ -185,8 +208,8 @@ export type TransactionApiRequest = {
   'recording-end'?: string // YYYY-MM-DD 計上日(終了)
   'department-id'?: number // 部門ID
   'project-name'?: string // プロジェクト名
-  'site-code'?: string // サイトコード
-  'order-id'?: number // オーダーID
+  'site-ids'?: string // サイトコード
+  'order-ids'?: string // オーダーID
   'supplier-id'?: number // 取引先ID
   'order-name'?: string // オーダー名（工事名）
   'category-name'?: string // 科目名
