@@ -3,7 +3,7 @@ import {
   RespondToAuthChallengeCommand,
 } from '@aws-sdk/client-cognito-identity-provider'
 
-interface ChallengeRequestBody {
+type ChallengeRequestBody = {
   challengeName: string
   session: string
   newPassword: string

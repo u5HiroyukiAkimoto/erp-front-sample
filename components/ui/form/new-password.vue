@@ -1,10 +1,10 @@
 <script setup lang="ts">
-interface Props {
+type Props = {
   challengeName: string
   isLoading?: boolean
 }
 
-interface Emits {
+type Emits = {
   submit: [
     data: { newPassword: string; userAttributes?: Record<string, string> }
   ]

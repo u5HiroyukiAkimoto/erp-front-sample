@@ -1,0 +1,67 @@
+export type AuthState = {
+  user: UserInfo | null
+  isAuthenticated: boolean
+  isLoading: boolean
+  error: string | null
+  challengeName: string | null
+  challengeSession: string | null
+}
+
+export type UserInfo = {
+  id: string
+  username: string
+  email: string
+  emailVerified: boolean
+  groups: string[]
+}
+
+export type JWTPayload = {
+  sub: string
+  'cognito:username': string
+  email: string
+  email_verified: boolean
+  iss: string
+  'cognito:groups'?: string[]
+  origin_jti: string
+  aud: string
+  event_id: string
+  token_use: string
+  auth_time: number
+  exp: number
+  iat: number
+  jti: string
+}
+
+export type LoginCredentials = {
+  username: string
+  password: string
+}
+
+export type NewPasswordCredentials = {
+  newPassword: string
+  userAttributes?: Record<string, string>
+}
+
+export type AuthTokens = {
+  idToken: string
+  accessToken: string
+  refreshToken: string
+}
+
+export type AuthResponse = {
+  tokens?: AuthTokens
+  challengeName?: string
+  session?: string
+}
+
+export type LoginResult = {
+  success: boolean
+  challenge?: boolean
+  challengeName?: string
+  error?: string
+}
+
+export type ChallengeResult = {
+  success: boolean
+  error?: string
+}

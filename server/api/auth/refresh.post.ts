@@ -3,7 +3,7 @@ import {
   InitiateAuthCommand,
 } from '@aws-sdk/client-cognito-identity-provider'
 
-interface RefreshRequestBody {
+type RefreshRequestBody = {
   refreshToken: string
 }
 
