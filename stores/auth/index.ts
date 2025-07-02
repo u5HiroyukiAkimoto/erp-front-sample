@@ -1,11 +1,11 @@
 import { jwtDecode } from 'jwt-decode'
+import { useCognitoAuth } from '~/composables/auth/use-cognito-auth'
 import type {
   UserInfo,
   JWTPayload,
   LoginCredentials,
   NewPasswordCredentials,
   AuthTokens,
-  AuthResponse,
   LoginResult,
   ChallengeResult,
 } from './types'
@@ -18,6 +18,7 @@ export const useAuthStore = defineStore('auth', () => {
   const error = ref<string | null>(null)
   const challengeName = ref<string | null>(null)
   const challengeSession = ref<string | null>(null)
+  const currentUsername = ref<string | null>(null) // チャレンジ時のユーザー名を保存
 
   // Getters
   const isLoggedIn = computed(() => isAuthenticated.value && !!user.value)
@@ -33,34 +34,34 @@ export const useAuthStore = defineStore('auth', () => {
     error.value = null
 
     try {
-      const response = await $fetch<AuthResponse>('/api/auth/login', {
-        method: 'POST',
-        body: credentials,
-      })
+      const cognitoAuth = useCognitoAuth()
+      const response = await cognitoAuth.initiateAuth(credentials)
 
-      if (response.challengeName) {
+      if (response.ChallengeName) {
         // チャレンジが必要な場合（初回ログインなど）
-        challengeName.value = response.challengeName
-        challengeSession.value = response.session || null
+        challengeName.value = response.ChallengeName
+        challengeSession.value = response.Session || null
+        currentUsername.value = credentials.username // ユーザー名を保存
         return {
           success: true,
           challenge: true,
-          challengeName: response.challengeName,
+          challengeName: response.ChallengeName,
         }
       }
 
-      if (response.tokens) {
+      const tokens = cognitoAuth.extractTokensFromResponse(response)
+      if (tokens) {
         // 認証成功
-        await setAuthTokens(response.tokens)
+        await setAuthTokens(tokens)
         return { success: true, challenge: false }
       }
 
       throw new Error('予期しないレスポンス')
-    } catch (err: unknown) {
-      const errorMessage =
-        err instanceof Error ? err.message : 'ログインに失敗しました'
+    } catch (err) {
+      const cognitoAuth = useCognitoAuth()
+      const errorMessage = cognitoAuth.formatCognitoError(err as Error)
       error.value = errorMessage
-      return { success: false, error: error.value }
+      return { success: false, error: error.value || undefined }
     } finally {
       isLoading.value = false
     }
@@ -72,7 +73,11 @@ export const useAuthStore = defineStore('auth', () => {
   const respondToChallenge = async (
     credentials: NewPasswordCredentials
   ): Promise<ChallengeResult> => {
-    if (!challengeName.value || !challengeSession.value) {
+    if (
+      !challengeName.value ||
+      !challengeSession.value ||
+      !currentUsername.value
+    ) {
       throw new Error('チャレンジセッションが見つかりません')
     }
 
@@ -80,30 +85,30 @@ export const useAuthStore = defineStore('auth', () => {
     error.value = null
 
     try {
-      const response = await $fetch<AuthResponse>('/api/auth/challenge', {
-        method: 'POST',
-        body: {
-          challengeName: challengeName.value,
-          session: challengeSession.value,
-          newPassword: credentials.newPassword,
-          userAttributes: credentials.userAttributes,
-        },
-      })
+      const cognitoAuth = useCognitoAuth()
+      const response = await cognitoAuth.respondToAuthChallenge(
+        challengeName.value,
+        challengeSession.value,
+        credentials,
+        currentUsername.value
+      )
 
-      if (response.tokens) {
+      const tokens = cognitoAuth.extractTokensFromResponse(response)
+      if (tokens) {
         // チャレンジ成功
-        await setAuthTokens(response.tokens)
+        await setAuthTokens(tokens)
         challengeName.value = null
         challengeSession.value = null
+        currentUsername.value = null
         return { success: true }
       }
 
       throw new Error('予期しないレスポンス')
-    } catch (err: unknown) {
-      const errorMessage =
-        err instanceof Error ? err.message : 'パスワード設定に失敗しました'
+    } catch (err) {
+      const cognitoAuth = useCognitoAuth()
+      const errorMessage = cognitoAuth.formatCognitoError(err as Error)
       error.value = errorMessage
-      return { success: false, error: error.value }
+      return { success: false, error: error.value || undefined }
     } finally {
       isLoading.value = false
     }
@@ -214,13 +219,14 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     try {
-      const response = await $fetch<AuthResponse>('/api/auth/refresh', {
-        method: 'POST',
-        body: { refreshToken: refreshTokenCookie.value },
-      })
+      const cognitoAuth = useCognitoAuth()
+      const response = await cognitoAuth.refreshAuthTokens(
+        refreshTokenCookie.value
+      )
 
-      if (response.tokens) {
-        await setAuthTokens(response.tokens)
+      const tokens = cognitoAuth.extractTokensFromResponse(response)
+      if (tokens) {
+        await setAuthTokens(tokens)
         return true
       }
 
@@ -250,6 +256,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated.value = false
     challengeName.value = null
     challengeSession.value = null
+    currentUsername.value = null
     error.value = null
 
     // ログインページにリダイレクト
@@ -269,6 +276,7 @@ export const useAuthStore = defineStore('auth', () => {
   const clearChallenge = () => {
     challengeName.value = null
     challengeSession.value = null
+    currentUsername.value = null
   }
 
   return {
@@ -279,6 +287,7 @@ export const useAuthStore = defineStore('auth', () => {
     error: readonly(error),
     challengeName: readonly(challengeName),
     challengeSession: readonly(challengeSession),
+    currentUsername: readonly(currentUsername),
 
     // Getters
     isLoggedIn,
