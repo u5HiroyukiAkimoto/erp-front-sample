@@ -136,26 +136,29 @@ export const useAuthStore = defineStore('auth', () => {
 
       isAuthenticated.value = true
 
-      // Cookieにトークンを保存
+      /**
+       * Cookieにトークンを保存
+       * access_token, id_tokenは1時間、refresh_tokenは30日間有効
+       */
       const accessTokenCookie = useCookie('access_token', {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',
-        maxAge: 60 * 60 * 24 * 7, // 7日間
+        maxAge: 60 * 60, // 1時間
       })
 
       const idTokenCookie = useCookie('id_token', {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',
-        maxAge: 60 * 60 * 24 * 7, // 7日間
+        maxAge: 60 * 60, // 1時間
       })
 
       const refreshTokenCookie = useCookie('refresh_token', {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',
-        maxAge: 60 * 60 * 24 * 30, // 30日間
+        maxAge: 30 * 24 * 60 * 60, // 30日
       })
 
       accessTokenCookie.value = tokens.accessToken
