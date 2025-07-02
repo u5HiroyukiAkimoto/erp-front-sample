@@ -15,7 +15,7 @@ export const initialOrdersFormData: OrdersEditData = {
   projectCode: '',
   projectName: '',
   isSbRelated: false,
-  constructionStatus: '',
+  constructionStatusId: 0,
   managerName: '',
   createdAt: '',
   updatedAt: '',
@@ -49,8 +49,8 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       projectCode: response.project ? response.project.code : '',
       projectName: response.project ? response.project.name : '',
       isSbRelated: response.is_sb_related,
-      constructionStatus: '', // FIXME: APIの修正待ち
-      managerName: '', // FIXME: APIの修正待ち
+      constructionStatusId: response.order_status_id,
+      managerName: `${response.employee.last_name} ${response.employee.first_name}`,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }
@@ -62,6 +62,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       name: order.value?.name || '',
       site_id: order.value?.siteId || 0,
       project_id: order.value?.projectId || 0,
+      order_status_id: order.value?.constructionStatusId || 0,
       is_sb_related: order.value?.isSbRelated || false,
     }
   }

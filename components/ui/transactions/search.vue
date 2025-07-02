@@ -12,11 +12,13 @@ type Items = {
 }
 
 type Props = {
+  sites: Items[]
   orders: Items[]
   suppliers: Items[]
 }
 
 withDefaults(defineProps<Props>(), {
+  sites: () => [],
   orders: () => [],
   suppliers: () => [],
 })
@@ -27,8 +29,8 @@ const searchConditions = defineModel<SearchConditions>({
     branchCode: '',
     departmentId: null,
     projectName: '',
-    siteCode: '',
-    orderId: null,
+    siteIds: [],
+    orderIds: [],
     orderName: '',
     supplierId: null,
     recordingStart: '',
@@ -56,8 +58,8 @@ const resetForm = () => {
   searchConditions.value.branchCode = ''
   searchConditions.value.departmentId = null
   searchConditions.value.projectName = ''
-  searchConditions.value.siteCode = ''
-  searchConditions.value.orderId = null
+  searchConditions.value.siteIds = []
+  searchConditions.value.orderIds = []
   searchConditions.value.orderName = ''
   searchConditions.value.supplierId = null
   searchConditions.value.recordingStart = ''
@@ -110,8 +112,11 @@ const resetForm = () => {
 
       <!-- サイトID -->
       <v-col cols="12" md="3">
-        <UiFormTextField
-          v-model="searchConditions.siteCode"
+        <UiFormAutocomplete
+          v-model="searchConditions.siteIds"
+          :items="sites"
+          :chips="true"
+          :multiple="true"
           label="サイトID"
           tooltip="サイトIDを入力してください"
           placeholder="サイトIDを入力"
@@ -121,8 +126,10 @@ const resetForm = () => {
       <!-- オーダーID/物件ID -->
       <v-col cols="12" md="3">
         <UiFormAutocomplete
-          v-model="searchConditions.orderId"
+          v-model="searchConditions.orderIds"
           :items="orders"
+          :chips="true"
+          :multiple="true"
           label="オーダーID/物件ID"
           tooltip="オーダーIDまたは物件IDを選択してください"
           placeholder="オーダーを選択してください"

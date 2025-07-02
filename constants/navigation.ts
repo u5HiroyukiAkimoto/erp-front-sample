@@ -20,9 +20,18 @@ export const MENU_ITEMS = [
     ],
   },
   {
-    title: 'オーダーID管理',
+    title: 'オーダー管理',
     icon: 'mdi-order-bool-descending-variant',
-    to: '/orders',
+    subLinks: [
+      {
+        title: 'オーダー一覧・検索',
+        to: '/orders',
+      },
+      {
+        title: '原価移動',
+        to: '/orders/merge',
+      },
+    ],
   },
   {
     title: '報告書管理',

@@ -121,7 +121,7 @@ const headers = [
   },
   {
     title: 'サイトID',
-    value: 'siteId',
+    value: 'siteCode',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },

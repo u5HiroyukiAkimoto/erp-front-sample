@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { initialOrdersFormData } from '@/stores/orders/edit'
+import {
+  CONSTRUCTION_STATUS_OPTIONS,
+  SB_RELATED_WORK_OPTIONS,
+} from '@/constants/orders'
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
 type Props = {
   items: OrdersEditData | undefined
@@ -16,8 +20,17 @@ const onClickToEditPage = () => {
 }
 
 const sbRelatedLabel = computed(() =>
-  props.items.isSbRelated ? 'SB関連工事' : 'SB非関連工事'
+  items.value.isSbRelated
+    ? SB_RELATED_WORK_OPTIONS[0].label
+    : SB_RELATED_WORK_OPTIONS[1].label
 )
+
+const constructionStatusLabel = computed(() => {
+  const status = CONSTRUCTION_STATUS_OPTIONS.find(
+    (option) => option.value === items.value.constructionStatusId
+  )
+  return status ? status.label : '不明'
+})
 </script>
 
 <template>
@@ -51,7 +64,7 @@ const sbRelatedLabel = computed(() =>
     />
 
     <UiFormRowDisplay
-      :model-value="items.constructionStatus"
+      :model-value="constructionStatusLabel"
       label="工事の状態"
       tooltip="工事の状態を選択"
       class="lg:border-l lg:border-r border-t"

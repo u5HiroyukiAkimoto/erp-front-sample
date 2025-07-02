@@ -35,12 +35,6 @@ const headers = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '取引先',
-    value: 'SupplierName',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
     title: '工事名',
     value: 'name',
     sortable: true,
@@ -99,10 +93,10 @@ const pageText = (page: number, itemsPerPage: number) => {
           :items-length="items.length"
         />
       </template>
-      <template #[`item.credits`]="{ item }">
+      <template #[`item.creditsCount`]="{ item }">
         {{ item.creditsCount }}件
       </template>
-      <template #[`item.debits`]="{ item }">
+      <template #[`item.debitsCount`]="{ item }">
         {{ item.debitsCount }}件
       </template>
     </v-data-table>

@@ -9,6 +9,7 @@ describe('useValidateDebitForm', () => {
   const createValidFormData = (): TransactionDebitFormData => ({
     orderNumber: 'ORDER-001',
     orderId: 123,
+    orderCode: 'OC-001',
     categoryId: 1,
     constructionName: 'テスト工事',
     supplierId: 456,
