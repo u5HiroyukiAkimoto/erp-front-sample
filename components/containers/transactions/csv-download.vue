@@ -1,12 +1,95 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/transactions/csv'
 import { useTransactionStore } from '@/stores/transactions'
+import { useTableFormatters } from '@/composables/use-formatting-data'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
 const transactionStore = useTransactionStore()
 const { processedTransactions } = storeToRefs(transactionStore)
+
+const {
+  formatBooleanCircle,
+  formatDateTime,
+  formatDate,
+  formatAmount,
+  formatTaxCategory,
+  formatTaxRate,
+  formatPaymentMethod,
+  formatTextOrDash,
+} = useTableFormatters()
+
+const formatterMap = {
+  departmentCode: formatTextOrDash,
+  department: formatTextOrDash,
+  project: formatTextOrDash,
+  projectCode: formatTextOrDash,
+  code: formatTextOrDash,
+  constructionName: formatTextOrDash,
+  siteCode: formatTextOrDash,
+  creditOrderNumber: formatTextOrDash,
+  creditSupplierId: formatTextOrDash,
+  creditSupplierName: formatTextOrDash,
+  creditCategoryId: formatTextOrDash,
+  creditCategoryCode: formatTextOrDash,
+  creditCategoryName: formatTextOrDash,
+  creditIsSbRelated: formatBooleanCircle,
+  creditQualifiedBusinessNumber: formatTextOrDash,
+  creditInvoiceAmountPreTax: formatAmount,
+  creditInvoiceAmountWithTax: formatAmount,
+  creditTaxCategory: formatTaxCategory,
+  creditTaxRate: formatTaxRate,
+  creditRecordingDate: formatDate,
+  creditInvoiceDate: formatDate,
+  creditInvoiceNumber: formatTextOrDash,
+  creditInvoiceType: formatTextOrDash,
+  creditBranchCode: formatTextOrDash,
+  creditAcceptanceDate: formatDate,
+  creditExecutedPaymentDate: formatDate,
+  creditExpectedPaymentDate: formatDate,
+  creditElectronicBill: formatPaymentMethod,
+  creditBillIssueDate: formatDate,
+  creditBillSiteDays: formatTextOrDash,
+  creditBillDueDate: formatDate,
+  creditBillRatio: formatTextOrDash,
+  creditEmployeeId: formatTextOrDash,
+  creditEmployeeNumber: formatTextOrDash,
+  creditLastName: formatTextOrDash,
+  creditFirstName: formatTextOrDash,
+  creditEmail: formatTextOrDash,
+  creditNote: formatTextOrDash,
+  creditUpdatedAt: formatDateTime,
+  paymentOrderNumber: formatTextOrDash,
+  paymentSupplierName: formatTextOrDash,
+  paymentSupplierId: formatTextOrDash,
+  paymentCategoryId: formatTextOrDash,
+  paymentCategoryCode: formatTextOrDash,
+  paymentCategoryName: formatTextOrDash,
+  paymentIsSbRelated: formatBooleanCircle,
+  paymentQualifiedBusinessNumber: formatTextOrDash,
+  paymentAmountPreTax: formatAmount,
+  paymentAmountWithTax: formatAmount,
+  paymentTaxCategory: formatTaxCategory,
+  paymentTaxRate: formatTaxRate,
+  paymentRecordingDate: formatDate,
+  paymentInvoiceIssueDate: formatDate,
+  paymentInvoiceNumber: formatTextOrDash,
+  paymentExecutedDate: formatDate,
+  paymentExpectedDate: formatDate,
+  paymentElectronicBill: formatPaymentMethod,
+  paymentBillIssueDate: formatDate,
+  paymentBillSiteDays: formatTextOrDash,
+  paymentBillDueDate: formatDate,
+  paymentBillRatio: formatTextOrDash,
+  paymentEmployeeId: formatTextOrDash,
+  paymentEmployeeNumber: formatTextOrDash,
+  paymentLastName: formatTextOrDash,
+  paymentFirstName: formatTextOrDash,
+  paymentEmail: formatTextOrDash,
+  paymentNote: formatTextOrDash,
+  paymentUpdatedAt: formatDateTime,
+}
 
 const buildCsvHeader = (header: CsvHeader[]) => {
   const row1: string[] = []
@@ -44,9 +127,18 @@ const download = () => {
 
   const { row1, row2, keys } = buildCsvHeader(CSV_HEADER)
 
+  // const rowData = processedTransactions.value.map((item) =>
+  //   keys.map((key) => item[key as keyof UiTransactionsTableItem] ?? '')
+  // )
   const rowData = processedTransactions.value.map((item) =>
-    keys.map((key) => item[key as keyof UiTransactionsTableItem] ?? '')
+    keys.map((key) => {
+      const k = key as keyof typeof formatterMap
+      const value = item[k as keyof UiTransactionsTableItem]
+      const formatter = formatterMap[k]
+      return formatter ? formatter(value as never) : value ?? ''
+    })
   )
+
   const csvData = [row1, row2, ...rowData]
   const csv = Papa.unparse(csvData, { header: false, skipEmptyLines: true })
 
