@@ -8,17 +8,13 @@ export type CsvHeader = {
 
 export const CSV_HEADER: CsvHeader[] = [
   { title: '入/出', value: 'type' },
-  { title: '部門ID', value: 'departmentId' },
-  { title: '部門コード', value: 'departmentCode' },
+  { title: '部門ID', value: 'departmentCode' },
   { title: '部門名', value: 'department' },
-  { title: 'プロジェクトID', value: 'projectId' },
   { title: 'プロジェクト名', value: 'project' },
-  { title: 'プロジェクトコード', value: 'projectCode' },
-  { title: 'オーダーID', value: 'orderId' },
-  { title: 'オーダーコード', value: 'code' },
+  { title: 'プロジェクトID', value: 'projectCode' },
+  { title: 'オーダーID/物件ID', value: 'code' },
   { title: '工事名', value: 'constructionName' },
-  { title: 'サイトID', value: 'siteId' },
-  { title: 'サイトコード', value: 'siteCode' },
+  { title: 'サイトID', value: 'siteCode' },
   {
     title: '入金情報',
     children: [
