@@ -40,7 +40,9 @@ const reFetchOrders = async () => {
 
 const onSearch = async () => {
   const queryParams = buildQueryParams(searchOrders.value)
-  const newUrl = queryParams ? `/orders?${queryParams}` : '/orders'
+  const newUrl = queryParams
+    ? `${router.currentRoute.value.path}?${queryParams}`
+    : router.currentRoute.value.path
   router.push(newUrl)
   await reFetchOrders()
 }

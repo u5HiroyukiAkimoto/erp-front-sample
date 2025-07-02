@@ -10,6 +10,7 @@ describe('useValidateCreditForm', () => {
     orderNumber: 'ORDER-001',
     orderId: 123,
     branchCode: 'BR001',
+    orderCode: 'OC-001',
     supplierId: 456,
     supplierName: '株式会社テスト',
     constructionName: 'テスト工事',

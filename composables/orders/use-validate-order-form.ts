@@ -4,7 +4,7 @@ import type { OrderData as OrdersEditData } from '@/components/containers/orders
 const REQUIRED_FIELDS: (keyof OrdersEditData)[] = [
   'code',
   'name',
-  'constructionStatus',
+  'constructionStatusId',
   'managerName',
   'isSbRelated',
 ]
@@ -13,13 +13,13 @@ const REQUIRED_FIELDS: (keyof OrdersEditData)[] = [
 const FIELD_LABELS: Record<
   keyof Pick<
     OrdersEditData,
-    'code' | 'name' | 'constructionStatus' | 'managerName' | 'isSbRelated'
+    'code' | 'name' | 'constructionStatusId' | 'managerName' | 'isSbRelated'
   >,
   string
 > = {
   code: 'オーダーID',
   name: '工事名',
-  constructionStatus: '工事の状態',
+  constructionStatusId: '工事の状態',
   managerName: '担当者',
   isSbRelated: 'SB関連工事か否か',
 }
