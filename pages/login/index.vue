@@ -123,7 +123,7 @@ useHead({
       <v-col cols="12" sm="8" md="6" lg="4" xl="3">
         <!-- チャレンジが必要な場合 -->
         <div v-if="hasChallenge">
-          <ui-form-new-password
+          <ContainersAuthNewPassword
             :challenge-name="challengeName!"
             :is-loading="isLoading"
             @submit="handleNewPassword"
