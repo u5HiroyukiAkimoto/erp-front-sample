@@ -33,7 +33,6 @@ const convertToUiOrdersTableItem = computed<TableDisplayOrder[]>(() => {
       code: item.code,
       siteCode: item.siteCode,
       projectName: item.projectName,
-      supplierName: item.supplierName,
       name: item.name,
       creditsCount: item.creditsCount,
       debitsCount: item.debitsCount,

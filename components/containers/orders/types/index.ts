@@ -16,7 +16,6 @@ export type TableDisplayOrder = {
   code: string
   name: string
   siteCode: string
-  supplierName: string
   projectName: string
   creditsCount: number
   debitsCount: number

@@ -35,12 +35,6 @@ const headers = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '取引先',
-    value: 'SupplierName',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
     title: '工事名',
     value: 'name',
     sortable: true,
