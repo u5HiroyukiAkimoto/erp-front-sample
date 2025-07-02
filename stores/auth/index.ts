@@ -8,7 +8,7 @@ import type {
   AuthTokens,
   LoginResult,
   ChallengeResult,
-} from './types'
+} from '@/stores/auth/types'
 
 export const useAuthStore = defineStore('auth', () => {
   // State
@@ -26,6 +26,14 @@ export const useAuthStore = defineStore('auth', () => {
   const hasChallenge = computed(() => !!challengeName.value)
 
   // Actions
+
+  const {
+    initiateAuth,
+    refreshAuthTokens,
+    formatCognitoError,
+    respondToAuthChallenge,
+    extractTokensFromResponse,
+  } = useCognitoAuth()
   /**
    * ユーザーログイン
    */
@@ -34,8 +42,7 @@ export const useAuthStore = defineStore('auth', () => {
     error.value = null
 
     try {
-      const cognitoAuth = useCognitoAuth()
-      const response = await cognitoAuth.initiateAuth(credentials)
+      const response = await initiateAuth(credentials)
 
       if (response.ChallengeName) {
         // チャレンジが必要な場合（初回ログインなど）
@@ -49,7 +56,7 @@ export const useAuthStore = defineStore('auth', () => {
         }
       }
 
-      const tokens = cognitoAuth.extractTokensFromResponse(response)
+      const tokens = extractTokensFromResponse(response)
       if (tokens) {
         // 認証成功
         await setAuthTokens(tokens)
@@ -58,8 +65,7 @@ export const useAuthStore = defineStore('auth', () => {
 
       throw new Error('予期しないレスポンス')
     } catch (err) {
-      const cognitoAuth = useCognitoAuth()
-      const errorMessage = cognitoAuth.formatCognitoError(err as Error)
+      const errorMessage = formatCognitoError(err as Error)
       error.value = errorMessage
       return { success: false, error: error.value || undefined }
     } finally {
@@ -85,15 +91,14 @@ export const useAuthStore = defineStore('auth', () => {
     error.value = null
 
     try {
-      const cognitoAuth = useCognitoAuth()
-      const response = await cognitoAuth.respondToAuthChallenge(
+      const response = await respondToAuthChallenge(
         challengeName.value,
         challengeSession.value,
         credentials,
         currentUsername.value
       )
 
-      const tokens = cognitoAuth.extractTokensFromResponse(response)
+      const tokens = extractTokensFromResponse(response)
       if (tokens) {
         // チャレンジ成功
         await setAuthTokens(tokens)
@@ -105,8 +110,7 @@ export const useAuthStore = defineStore('auth', () => {
 
       throw new Error('予期しないレスポンス')
     } catch (err) {
-      const cognitoAuth = useCognitoAuth()
-      const errorMessage = cognitoAuth.formatCognitoError(err as Error)
+      const errorMessage = formatCognitoError(err as Error)
       error.value = errorMessage
       return { success: false, error: error.value || undefined }
     } finally {
@@ -219,12 +223,8 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     try {
-      const cognitoAuth = useCognitoAuth()
-      const response = await cognitoAuth.refreshAuthTokens(
-        refreshTokenCookie.value
-      )
-
-      const tokens = cognitoAuth.extractTokensFromResponse(response)
+      const response = await refreshAuthTokens(refreshTokenCookie.value)
+      const tokens = extractTokensFromResponse(response)
       if (tokens) {
         await setAuthTokens(tokens)
         return true
