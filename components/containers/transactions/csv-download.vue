@@ -55,7 +55,7 @@ const download = () => {
 
   const link = document.createElement('a')
   link.href = url
-  link.download = '入出金一覧_' + makeDownloadDate() + '.csv'
+  link.download = '入出金 登録情報 一覧' + makeDownloadDate() + '.csv'
   link.click()
 
   URL.revokeObjectURL(url)

@@ -108,7 +108,7 @@ describe('UiTransactionsTable', () => {
     expect(wrapper.text()).toContain('入金予定日')
     expect(wrapper.text()).toContain('科目名')
     expect(wrapper.text()).toContain('SB関連工事か否か')
-    expect(wrapper.text()).toContain('出金方法')
+    expect(wrapper.text()).toContain('入金方法')
     expect(wrapper.text()).toContain('備考')
     expect(wrapper.text()).toContain('更新日時')
     expect(wrapper.text()).toContain('支払先名')

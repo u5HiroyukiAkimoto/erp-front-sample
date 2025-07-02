@@ -4,39 +4,77 @@ import type { Item as UiTransactionsTableItem } from '@/components/ui/transactio
 
 export type Item = {
   id: string
-  code: string
   type: '入金' | '出金'
+  departmentId: string
+  departmentCode: string
   department: string
+  projectId: string
   project: string
-  siteId: string
+  projectCode: string
   orderId: string
+  code: string
   constructionName: string
-  creditSupplierName: string
+  siteId: string
+  siteCode: string
   creditOrderNumber: string
+  creditSupplierId: string
+  creditSupplierName: string
+  creditCategoryId: string
+  creditCategoryCode: string
+  creditCategoryName: string
+  creditIsSbRelated: string
+  creditQualifiedBusinessNumber: string
   creditInvoiceAmountPreTax: string
   creditInvoiceAmountWithTax: string
   creditTaxCategory: string
   creditTaxRate: string
-  creditInvoiceNumber: string
-  creditInvoiceDate: string
-  creditAcceptanceDate: string
   creditRecordingDate: string
+  creditInvoiceDate: string
+  creditInvoiceNumber: string
+  creditInvoiceType: string
+  creditBranchCode: string
+  creditAcceptanceDate: string
+  creditExecutedPaymentDate: string
   creditExpectedPaymentDate: string
-  creditCategoryName: string
-  creditIsSbRelated: string
   creditElectronicBill: string
+  creditBillIssueDate: string
+  creditBillSiteDays: string
+  creditBillDueDate: string
+  creditBillRatio: string
+  creditEmployeeId: string
+  creditEmployeeNumber: string
+  creditLastName: string
+  creditFirstName: string
+  creditEmail: string
   creditNote: string
   creditUpdatedAt: string
+  paymentOrderNumber: string
   paymentSupplierName: string
-  paymentQualifiedBusinessNumber: string
+  paymentSupplierId: string
+  paymentCategoryId: string
+  paymentCategoryCode: string
   paymentCategoryName: string
+  paymentIsSbRelated: string
+  paymentQualifiedBusinessNumber: string
   paymentAmountPreTax: string
   paymentAmountWithTax: string
   paymentTaxCategory: string
   paymentTaxRate: string
   paymentRecordingDate: string
+  paymentInvoiceIssueDate: string
+  paymentInvoiceNumber: string
+  paymentExecutedDate: string
   paymentExpectedDate: string
   paymentElectronicBill: string
+  paymentBillIssueDate: string
+  paymentBillSiteDays: string
+  paymentBillDueDate: string
+  paymentBillRatio: string
+  paymentEmployeeId: string
+  paymentEmployeeNumber: string
+  paymentLastName: string
+  paymentFirstName: string
+  paymentEmail: string
   paymentNote: string
   paymentUpdatedAt: string
 }
@@ -190,7 +228,7 @@ const headers = [
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
       },
       {
-        title: '出金方法',
+        title: '入金方法',
         value: 'creditElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
