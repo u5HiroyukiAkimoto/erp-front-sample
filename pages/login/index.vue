@@ -4,9 +4,12 @@ definePageMeta({
   layout: 'login',
 })
 
+// ストア
+const authStore = useAuthStore()
+const snackbarStore = useSnackbarStore()
+
 // リアクティブデータ
 const valid = ref<boolean>(false)
-const loading = ref<boolean>(false)
 const showPassword = ref<boolean>(false)
 const email = ref<string>('')
 const password = ref<string>('')
@@ -30,41 +33,69 @@ const passwordRules = [
 // ログイン処理
 const login = async () => {
   try {
-    loading.value = true
-
     // フォームのバリデーション
     if (!form.value) return
     const { valid: isValid } = await form.value.validate()
 
-    if (!isValid) {
-      loading.value = false
-      return
-    }
+    if (!isValid) return
 
-    // TODO: 実際のログイン処理を実装
-    // 現在は3秒待機してシミュレート
-    await new Promise((resolve) => setTimeout(resolve, 3000))
-
-    // ログイン成功時の処理
-    console.log('ログイン情報:', {
-      email: email.value,
+    const result = await authStore.login({
+      username: email.value,
       password: password.value,
     })
 
-    // メインページへリダイレクト
-    await navigateTo('/')
+    if (result.success) {
+      if (result.challenge) {
+        // チャレンジが必要な場合は何もしない（テンプレートで表示切り替え）
+        return
+      } else {
+        // ログイン成功
+        snackbarStore.showSuccess('ログインしました')
+        await navigateTo('/')
+      }
+    } else {
+      // エラー表示
+      snackbarStore.showError(result.error || 'ログインに失敗しました')
+    }
   } catch (error) {
     console.error('ログインエラー:', error)
-    // エラーハンドリング（スナックバーなどで表示）
-  } finally {
-    loading.value = false
+    snackbarStore.showError('ログインに失敗しました')
   }
+}
+
+// 新しいパスワード設定処理
+const handleNewPassword = async (data: {
+  newPassword: string
+  userAttributes?: Record<string, string>
+}) => {
+  try {
+    const result = await authStore.respondToChallenge(data)
+
+    if (result.success) {
+      snackbarStore.showSuccess(
+        'パスワードが設定されました。ログインしました。'
+      )
+      await navigateTo('/')
+    } else {
+      snackbarStore.showError(result.error || 'パスワード設定に失敗しました')
+    }
+  } catch (error) {
+    console.error('パスワード設定エラー:', error)
+    snackbarStore.showError('パスワード設定に失敗しました')
+  }
+}
+
+// チャレンジをキャンセル
+const handleCancelChallenge = () => {
+  authStore.clearError()
+  authStore.clearChallenge()
 }
 
 // パスワードを忘れた場合の処理
 const forgotPassword = () => {
   // TODO: パスワードリセット処理を実装
   console.log('パスワードリセット処理')
+  snackbarStore.showSuccess('パスワードリセット機能は準備中です')
 }
 
 // ページタイトル設定
@@ -83,7 +114,23 @@ useHead({
   <v-app>
     <v-row justify="center" align="center">
       <v-col cols="12" sm="8" md="6" lg="4" xl="3">
-        <v-card class="mx-auto elevation-8 rounded-lg" max-width="400" outlined>
+        <!-- チャレンジが必要な場合 -->
+        <div v-if="authStore.hasChallenge">
+          <ui-form-new-password
+            :challenge-name="authStore.challengeName!"
+            :is-loading="authStore.isLoading"
+            @submit="handleNewPassword"
+            @cancel="handleCancelChallenge"
+          />
+        </div>
+
+        <!-- 通常のログインフォーム -->
+        <v-card
+          v-else
+          class="mx-auto elevation-8 rounded-lg"
+          max-width="400"
+          outlined
+        >
           <v-card-text class="pa-8">
             <!-- ロゴ -->
             <div class="text-center mb-8">
@@ -101,6 +148,18 @@ useHead({
                 ログインしてください。
               </p>
             </div>
+
+            <!-- エラー表示 -->
+            <v-alert
+              v-if="authStore.error"
+              type="error"
+              outlined
+              class="mb-4"
+              dismissible
+              @click:close="authStore.clearError()"
+            >
+              {{ authStore.error }}
+            </v-alert>
 
             <!-- ログインフォーム -->
             <v-form
@@ -155,8 +214,8 @@ useHead({
 
               <!-- ログインボタン -->
               <v-btn
-                :disabled="!valid || loading"
-                :loading="loading"
+                :disabled="!valid || authStore.isLoading"
+                :loading="authStore.isLoading"
                 type="submit"
                 color="primaryDark"
                 block

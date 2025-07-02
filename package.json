@@ -15,6 +15,7 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.840.0",
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
@@ -24,6 +25,7 @@
     "@nuxtjs/tailwindcss": "6.13.1",
     "@pinia/nuxt": "^0.10.0",
     "@vuepic/vue-datepicker": "^11.0.2",
+    "aws-sdk": "^2.1692.0",
     "business-days": "^0.0.0",
     "dayjs": "^1.11.13",
     "eslint": "^9.0.0",
