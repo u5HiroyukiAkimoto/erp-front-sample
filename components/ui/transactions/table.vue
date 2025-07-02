@@ -1,82 +1,92 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
+import { useTableFormatters } from '@/composables/use-formatting-data'
+import type { InvoiceType } from '@/components/containers/transactions/types'
+import type {
+  TaxRate,
+  DebitTaxCategory,
+  CreditTaxCategory,
+  PaymentCategory,
+} from '~/stores/transactions/types/api'
 import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
 
 export type Item = {
   id: string
   type: '入金' | '出金'
-  departmentId: string
-  departmentCode: string
+  departmentId: number
+  departmentCode: number | string
   department: string
-  projectId: string
+  projectId: number
   project: string
   projectCode: string
-  orderId: string
+  orderId: number
   code: string
   constructionName: string
-  siteId: string
+  siteId: number
   siteCode: string
-  creditOrderNumber: string
-  creditSupplierId: string
-  creditSupplierName: string
-  creditCategoryId: string
-  creditCategoryCode: string
-  creditCategoryName: string
-  creditIsSbRelated: string
-  creditQualifiedBusinessNumber: string
-  creditInvoiceAmountPreTax: string
-  creditInvoiceAmountWithTax: string
-  creditTaxCategory: string
-  creditTaxRate: string
-  creditRecordingDate: string
-  creditInvoiceDate: string
-  creditInvoiceNumber: string
-  creditInvoiceType: string
-  creditBranchCode: string
-  creditAcceptanceDate: string
-  creditExecutedPaymentDate: string
-  creditExpectedPaymentDate: string
-  creditElectronicBill: string
-  creditBillIssueDate: string
-  creditBillSiteDays: string
-  creditBillDueDate: string
-  creditBillRatio: string
-  creditEmployeeId: string
-  creditEmployeeNumber: string
-  creditLastName: string
-  creditFirstName: string
-  creditEmail: string
-  creditNote: string
-  creditUpdatedAt: string
-  paymentOrderNumber: string
-  paymentSupplierName: string
-  paymentSupplierId: string
-  paymentCategoryId: string
-  paymentCategoryCode: string
-  paymentCategoryName: string
-  paymentIsSbRelated: string
-  paymentQualifiedBusinessNumber: string
-  paymentAmountPreTax: string
-  paymentAmountWithTax: string
-  paymentTaxCategory: string
-  paymentTaxRate: string
-  paymentRecordingDate: string
-  paymentInvoiceIssueDate: string
-  paymentInvoiceNumber: string
-  paymentExecutedDate: string
-  paymentExpectedDate: string
-  paymentElectronicBill: string
-  paymentBillIssueDate: string
-  paymentBillSiteDays: string
-  paymentBillDueDate: string
-  paymentBillRatio: string
-  paymentEmployeeId: string
-  paymentEmployeeNumber: string
-  paymentLastName: string
-  paymentFirstName: string
-  paymentEmail: string
-  paymentNote: string
-  paymentUpdatedAt: string
+  creditOrderNumber: string | null
+  creditSupplierId: number | null
+  creditSupplierName: string | null
+  creditCategoryId: number | null
+  creditCategoryCode: number | null
+  creditCategoryName: string | null
+  creditIsSbRelated: boolean | null // 〇:✕
+  creditQualifiedBusinessNumber: string | null
+  creditInvoiceAmountPreTax: number | null // .toLocaleString()
+  creditInvoiceAmountWithTax: number | null // .toLocaleString()
+  creditTaxCategory: CreditTaxCategory | null
+  creditTaxRate: TaxRate | null
+  creditRecordingDate: string | null
+  creditInvoiceDate: string | null
+  creditInvoiceNumber: string | null
+  creditInvoiceType: InvoiceType | null
+  creditBranchCode: string | null
+  creditAcceptanceDate: string | null
+  creditExecutedPaymentDate: string | null
+  creditExpectedPaymentDate: string | null
+  creditElectronicBill: PaymentCategory | null
+  creditBillIssueDate: string | null
+  creditBillSiteDays: number | null
+  creditBillDueDate: string | null
+  creditBillRatio: number | null
+  creditEmployeeId: number | null
+  creditEmployeeNumber: number | null
+  creditLastName: string | null
+  creditFirstName: string | null
+  creditEmail: string | null
+  creditNote: string | null
+  creditUpdatedAt: string | null // !null => dayjs(c.updated_at).format('YYYY/MM/DD HH:mm')
+  paymentOrderNumber: string | null
+  paymentSupplierName: string | null
+  paymentSupplierId: number | null
+  paymentCategoryId: number | null
+  paymentCategoryCode: number | null
+  paymentCategoryName: string | null
+  paymentIsSbRelated: boolean | null // 〇:✕
+  paymentQualifiedBusinessNumber: string | null
+  paymentAmountPreTax: number | null // .toLocaleString()
+  paymentAmountWithTax: number | null // .toLocaleString()
+  paymentTaxCategory: DebitTaxCategory | null
+  paymentTaxRate: TaxRate | null
+  paymentRecordingDate: string | null
+  paymentInvoiceIssueDate: string | null
+  paymentInvoiceNumber: string | null
+  paymentExecutedDate: string | null
+  paymentExpectedDate: string | null
+  paymentElectronicBill: PaymentCategory | null
+  paymentBillIssueDate: string | null
+  paymentBillSiteDays: number | null
+  paymentBillDueDate: string | null
+  paymentBillRatio: number | null
+  paymentEmployeeId: number | null
+  paymentEmployeeNumber: number | null
+  paymentLastName: string | null
+  paymentFirstName: string | null
+  paymentEmail: string | null
+  paymentNote: string | null
+  paymentUpdatedAt: string | null // !null => dayjs(d.updated_at).format('YYYY/MM/DD HH:mm')
+  createdAt: string
+  viewNumber: number // ソート用のid
 }
 
 type Props = {
@@ -96,6 +106,16 @@ type Emit = {
 
 const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
+const {
+  formatDate,
+  formatDateTime,
+  formatAmount,
+  formatBooleanCircle,
+  formatTaxCategory,
+  formatTaxRate,
+  formatPaymentMethod,
+  formatTextOrDash,
+} = useTableFormatters()
 
 // テーブルのカラム定義
 const headers = [
@@ -130,12 +150,14 @@ const headers = [
     value: 'code',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
   },
   {
     title: '工事名',
     value: 'constructionName',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
   },
   {
     title: '入金情報',
@@ -353,6 +375,7 @@ const pageText = (page: number, itemsPerPage: number) => {
 <template>
   <v-data-table
     :items
+    :item-value="'viewNumber'"
     :loading
     :headers
     :items-per-page="perPage"
@@ -386,11 +409,136 @@ const pageText = (page: number, itemsPerPage: number) => {
       </v-chip>
     </template>
 
+    <template #[`item.department`]="{ item }"
+      >{{ formatTextOrDash(item.department) }}
+    </template>
+
+    <template #[`item.project`]="{ item }"
+      >{{ formatTextOrDash(item.project) }}
+    </template>
+
+    <template #[`item.siteCode`]="{ item }"
+      >{{ formatTextOrDash(item.siteCode) }}
+    </template>
+
+    <template #[`item.code`]="{ item }"
+      >{{ formatTextOrDash(item.code) }}
+    </template>
+
+    <template #[`item.constructionName`]="{ item }"
+      >{{ formatTextOrDash(item.constructionName) }}
+    </template>
+
+    <template #[`item.creditSupplierName`]="{ item }"
+      >{{ formatTextOrDash(item.creditSupplierName) }}
+    </template>
+
+    <template #[`item.creditOrderNumber`]="{ item }"
+      >{{ formatTextOrDash(item.creditOrderNumber) }}
+    </template>
+
+    <template #[`item.creditInvoiceAmountPreTax`]="{ item }"
+      >{{ formatAmount(item.creditInvoiceAmountPreTax) }}
+    </template>
+
+    <template #[`item.creditInvoiceAmountWithTax`]="{ item }"
+      >{{ formatAmount(item.creditInvoiceAmountWithTax) }}
+    </template>
+
+    <template #[`item.creditTaxCategory`]="{ item }"
+      >{{ formatTaxCategory(item.creditTaxCategory) }}
+    </template>
+
+    <template #[`item.creditTaxRate`]="{ item }"
+      >{{ formatTaxRate(item.creditTaxRate) }}
+    </template>
+
+    <template #[`item.creditInvoiceNumber`]="{ item }"
+      >{{ formatTextOrDash(item.creditInvoiceNumber) }}
+    </template>
+
+    <template #[`item.creditInvoiceDate`]="{ item }"
+      >{{ formatDate(item.creditInvoiceDate) }}
+    </template>
+
+    <template #[`item.creditAcceptanceDate`]="{ item }"
+      >{{ formatDate(item.creditAcceptanceDate) }}
+    </template>
+
+    <template #[`item.creditRecordingDate`]="{ item }"
+      >{{ formatDate(item.creditRecordingDate) }}
+    </template>
+
+    <template #[`item.creditExpectedPaymentDate`]="{ item }"
+      >{{ formatDate(item.creditExpectedPaymentDate) }}
+    </template>
+
+    <template #[`item.creditCategoryName`]="{ item }"
+      >{{ formatTextOrDash(item.creditCategoryName) }}
+    </template>
+
+    <template #[`item.creditIsSbRelated`]="{ item }"
+      >{{ formatBooleanCircle(item.creditIsSbRelated) }}
+    </template>
+
+    <template #[`item.creditElectronicBill`]="{ item }"
+      >{{ formatPaymentMethod(item.creditElectronicBill) }}
+    </template>
+
     <template #[`item.creditNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.creditNote }}</span>
     </template>
+
+    <template #[`item.creditUpdatedAt`]="{ item }"
+      >{{ formatDateTime(item.creditUpdatedAt) }}
+    </template>
+
+    <template #[`item.paymentSupplierName`]="{ item }"
+      >{{ formatTextOrDash(item.paymentSupplierName) }}
+    </template>
+
+    <template #[`item.paymentQualifiedBusinessNumber`]="{ item }"
+      >{{ formatTextOrDash(item.paymentQualifiedBusinessNumber) }}
+    </template>
+
+    <template #[`item.paymentCategoryName`]="{ item }"
+      >{{ formatTextOrDash(item.paymentCategoryName) }}
+    </template>
+
+    <template #[`item.paymentAmountPreTax`]="{ item }"
+      >{{ formatAmount(item.paymentAmountPreTax) }}
+    </template>
+
+    <template #[`item.paymentAmountWithTax`]="{ item }"
+      >{{ formatAmount(item.paymentAmountWithTax) }}
+    </template>
+
+    <template #[`item.paymentTaxCategory`]="{ item }"
+      >{{ formatTaxCategory(item.paymentTaxCategory) }}
+    </template>
+
+    <template #[`item.paymentTaxRate`]="{ item }"
+      >{{ formatTaxRate(item.paymentTaxRate) }}
+    </template>
+
+    <template #[`item.paymentRecordingDate`]="{ item }"
+      >{{ formatDate(item.paymentRecordingDate) }}
+    </template>
+
+    <template #[`item.paymentExpectedDate`]="{ item }"
+      >{{ formatDate(item.paymentExpectedDate) }}
+    </template>
+
+    <template #[`item.paymentElectronicBill`]="{ item }"
+      >{{ formatPaymentMethod(item.paymentElectronicBill) }}
+    </template>
+
     <template #[`item.paymentNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.paymentNote }}</span>
+    </template>
+
+    <template #[`item.paymentUpdatedAt`]="{ item }"
+      >{{ formatDateTime(item.paymentUpdatedAt) }}
     </template>
   </v-data-table>
 </template>
