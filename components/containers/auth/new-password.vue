@@ -14,18 +14,14 @@ type Emits = {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-// リアクティブデータ
-const valid = ref<boolean>(false)
+// リアクティブデータ（状態管理）
 const showPassword = ref<boolean>(false)
 const showConfirmPassword = ref<boolean>(false)
 const newPassword = ref<string>('')
 const confirmPassword = ref<string>('')
 const name = ref<string>('')
 
-// フォームの参照
-const form = ref<HTMLFormElement | null>(null)
-
-// バリデーションルール
+// バリデーションルール（ビジネスロジック）
 const newPasswordRules = [
   (v: string) => !!v || '新しいパスワードは必須です',
   (v: string) =>
@@ -37,24 +33,51 @@ const newPasswordRules = [
     /[^A-Za-z0-9]/.test(v) || 'パスワードには記号を含む必要があります',
 ]
 
-const confirmPasswordRules = [
+// パスワード確認のバリデーションルール（リアクティブに依存）
+const confirmPasswordRules = computed(() => [
   (v: string) => !!v || 'パスワード確認は必須です',
   (v: string) => v === newPassword.value || 'パスワードが一致しません',
-]
+])
 
 const nameRules = [
   (v: string) => !!v || '名前は必須です',
   (v: string) => (v && v.length >= 2) || '名前は2文字以上で入力してください',
 ]
 
-// パスワード設定処理
-const setNewPassword = async () => {
-  try {
-    // フォームのバリデーション
-    if (!form.value) return
-    const { valid: isValid } = await form.value.validate()
+// チャレンジタイプに応じたタイトルを取得（ビジネスロジック）
+const title = computed(() => {
+  if (props.challengeName === 'NEW_PASSWORD_REQUIRED') {
+    return '初回ログイン - 新しいパスワードを設定してください'
+  }
+  return 'パスワード設定'
+})
 
-    if (!isValid) return
+// チャレンジタイプに応じた説明を取得（ビジネスロジック）
+const description = computed(() => {
+  if (props.challengeName === 'NEW_PASSWORD_REQUIRED') {
+    return '初回ログインのため、新しいパスワードを設定する必要があります。パスワードは以下の要件を満たしている必要があります。'
+  }
+  return 'パスワードを設定してください。'
+})
+
+// パスワード設定処理（ビジネスロジック）
+const handleSubmit = async () => {
+  try {
+    // バリデーションチェック
+    const isNewPasswordValid = newPasswordRules.every(
+      (rule) => rule(newPassword.value) === true
+    )
+    const isConfirmPasswordValid = confirmPasswordRules.value.every(
+      (rule) => rule(confirmPassword.value) === true
+    )
+    const isNameValid =
+      props.challengeName === 'NEW_PASSWORD_REQUIRED'
+        ? nameRules.every((rule) => rule(name.value) === true)
+        : true
+
+    if (!isNewPasswordValid || !isConfirmPasswordValid || !isNameValid) {
+      return
+    }
 
     const userAttributes: Record<string, string> = {}
     if (name.value) userAttributes.name = name.value
@@ -70,134 +93,44 @@ const setNewPassword = async () => {
   }
 }
 
-// キャンセル処理
-const cancel = () => {
+// バリデーション状態の計算
+const valid = computed(() => {
+  const isNewPasswordValid = newPasswordRules.every(
+    (rule) => rule(newPassword.value) === true
+  )
+  const isConfirmPasswordValid = confirmPasswordRules.value.every(
+    (rule) => rule(confirmPassword.value) === true
+  )
+  const isNameValid =
+    props.challengeName === 'NEW_PASSWORD_REQUIRED'
+      ? nameRules.every((rule) => rule(name.value) === true)
+      : true
+
+  return isNewPasswordValid && isConfirmPasswordValid && isNameValid
+})
+
+// キャンセル処理（ビジネスロジック）
+const handleCancel = () => {
   emit('cancel')
-}
-
-// チャレンジタイプに応じたタイトルを取得
-const getTitle = () => {
-  if (props.challengeName === 'NEW_PASSWORD_REQUIRED') {
-    return '初回ログイン - 新しいパスワードを設定してください'
-  }
-  return 'パスワード設定'
-}
-
-// チャレンジタイプに応じた説明を取得
-const getDescription = () => {
-  if (props.challengeName === 'NEW_PASSWORD_REQUIRED') {
-    return '初回ログインのため、新しいパスワードを設定する必要があります。パスワードは以下の要件を満たしている必要があります。'
-  }
-  return 'パスワードを設定してください。'
 }
 </script>
 
 <template>
-  <v-card class="mx-auto elevation-8 rounded-lg" max-width="500" outlined>
-    <v-card-text class="pa-8">
-      <!-- タイトル -->
-      <div class="text-center mb-6">
-        <v-icon color="orange" size="48" class="mb-4">mdi-lock-reset</v-icon>
-        <h1 class="text-xl font-bold text-gray-800 mb-2">
-          {{ getTitle() }}
-        </h1>
-        <p class="text-gray-600 text-sm mb-4">
-          {{ getDescription() }}
-        </p>
-
-        <!-- パスワード要件 -->
-        <v-alert type="info" outlined class="text-left mb-4">
-          <div class="text-sm">
-            <strong>パスワード要件:</strong><br />
-            • 8文字以上<br />
-            • 大文字を含む<br />
-            • 小文字を含む<br />
-            • 数字を含む<br />
-            • 記号を含む
-          </div>
-        </v-alert>
-      </div>
-
-      <!-- 新しいパスワード設定フォーム -->
-      <v-form
-        ref="form"
-        v-model="valid"
-        lazy-validation
-        @submit.prevent="setNewPassword"
-      >
-        <!-- 名前入力（初回ログイン時） -->
-        <v-text-field
-          v-if="challengeName === 'NEW_PASSWORD_REQUIRED'"
-          v-model="name"
-          :rules="nameRules"
-          label="氏名を入力"
-          outlined
-          dense
-          class="mb-4"
-          color="blue"
-          prepend-inner-icon="mdi-account-outline"
-          required
-        />
-
-        <!-- メールアドレス表示（初回ログイン時は変更不可） -->
-        <v-alert
-          v-if="challengeName === 'NEW_PASSWORD_REQUIRED'"
-          type="info"
-          outlined
-          class="mb-4 text-left"
-        >
-          <div class="text-sm">
-            <strong>登録済みメールアドレス:</strong><br />
-            ログイン時に使用したメールアドレスがそのまま使用されます。
-          </div>
-        </v-alert>
-
-        <!-- 新しいパスワード入力 -->
-        <v-text-field
-          v-model="newPassword"
-          :rules="newPasswordRules"
-          :type="showPassword ? 'text' : 'password'"
-          label="新しいパスワードを入力"
-          outlined
-          dense
-          class="mb-4"
-          color="blue"
-          prepend-inner-icon="mdi-lock-outline"
-          :append-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-          required
-          @click:append="showPassword = !showPassword"
-        />
-
-        <!-- パスワード確認入力 -->
-        <v-text-field
-          v-model="confirmPassword"
-          :rules="confirmPasswordRules"
-          :type="showConfirmPassword ? 'text' : 'password'"
-          label="パスワードを再入力"
-          outlined
-          dense
-          class="mb-6"
-          color="blue"
-          prepend-inner-icon="mdi-lock-check-outline"
-          :append-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
-          required
-          @click:append="showConfirmPassword = !showConfirmPassword"
-        />
-
-        <!-- ボタン -->
-        <div class="d-flex gap-4">
-          <v-btn color="grey" outlined @click="cancel"> キャンセル </v-btn>
-          <v-btn
-            :disabled="!valid || isLoading"
-            :loading="isLoading"
-            type="submit"
-            color="primaryDark"
-            class="text-white font-bold flex-grow-1"
-          >
-            パスワードを設定
-          </v-btn>
-        </div>
-      </v-form>
-    </v-card-text>
-  </v-card>
+  <UiAuthNewPassword
+    v-model:show-password="showPassword"
+    v-model:show-confirm-password="showConfirmPassword"
+    v-model:new-password="newPassword"
+    v-model:confirm-password="confirmPassword"
+    v-model:name="name"
+    :challenge-name="challengeName"
+    :is-loading="isLoading"
+    :is-form-valid="valid"
+    :title="title"
+    :description="description"
+    :new-password-rules="newPasswordRules"
+    :confirm-password-rules="confirmPasswordRules"
+    :name-rules="nameRules"
+    @submit="handleSubmit"
+    @cancel="handleCancel"
+  />
 </template>
