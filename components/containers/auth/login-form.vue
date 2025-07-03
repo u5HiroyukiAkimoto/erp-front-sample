@@ -41,7 +41,7 @@ const handleClearError = () => {
 
 // パスワードを忘れた処理
 const handleForgotPassword = () => {
-  emit('forgotPassword')
+  navigateTo('/login/reset')
 }
 </script>
 

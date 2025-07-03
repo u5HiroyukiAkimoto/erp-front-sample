@@ -72,7 +72,6 @@ const handleCancel = () => {
         <v-row no-gutters class="mt-4">
           <v-col cols="6" class="pe-2">
             <v-btn
-              variant="outlined"
               color="grey"
               block
               :disabled="isLoading"
@@ -84,7 +83,7 @@ const handleCancel = () => {
           <v-col cols="6" class="ps-2">
             <v-btn
               type="submit"
-              color="primary"
+              color="primaryDark"
               block
               :disabled="!isFormValid || isLoading"
               :loading="isLoading"
@@ -98,7 +97,7 @@ const handleCancel = () => {
       <div class="text-center mt-4">
         <v-btn
           variant="text"
-          color="primary"
+          color="primaryDark"
           size="small"
           to="/login"
           :disabled="isLoading"

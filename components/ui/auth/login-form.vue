@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { NuxtLink } from '#components'
+
 type Props = {
   isLoading?: boolean
   error?: string | null
@@ -37,7 +39,7 @@ const password = defineModel<string>('password', { default: '' })
         />
         <h1 class="text-xl font-bold text-gray-800 mb-2">社内管理システム</h1>
         <p class="text-gray-600 text-sm">
-          システムを利用するにはMTI経理補助システムに<br >
+          システムを利用するにはMTI経理補助システムに<br />
           ログインしてください。
         </p>
       </div>
@@ -90,13 +92,13 @@ const password = defineModel<string>('password', { default: '' })
         <div class="text-center mb-6">
           <p>
             パスワードを忘れた方は
-            <a
+            <NuxtLink
               href="#"
               class="text-blue-500 text-sm hover:underline"
               @click.prevent="emit('forgotPassword')"
             >
               こちら
-            </a>
+            </NuxtLink>
           </p>
         </div>
 

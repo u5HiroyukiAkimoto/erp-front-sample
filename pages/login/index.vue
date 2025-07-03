@@ -75,11 +75,6 @@ const handleCancelChallenge = () => {
   clearChallenge()
 }
 
-// パスワードを忘れた場合の処理
-const handleForgotPassword = () => {
-  navigateTo('/login/reset')
-}
-
 // ページタイトル設定
 useHead({
   title: 'ログイン - MTI社内管理システム',
@@ -111,7 +106,6 @@ useHead({
             v-model:is-loading="loginLoading"
             v-model:error="loginError"
             @submit="handleLogin"
-            @forgot-password="handleForgotPassword"
           />
         </div>
       </v-col>
