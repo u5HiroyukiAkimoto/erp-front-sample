@@ -4,10 +4,12 @@ type Props = {
   isLoading: boolean
   error: string | null
   isFormValid: boolean
-  codeRules: Array<() => true | string>
-  passwordRules: Array<() => true | string>
   // eslint-disable-next-line no-unused-vars
-  confirmPasswordRules: Array<(value: string) => true | string>
+  codeRules: Array<(_: string) => true | string>
+  // eslint-disable-next-line no-unused-vars
+  passwordRules: Array<(_: string) => true | string>
+  // eslint-disable-next-line no-unused-vars
+  confirmPasswordRules: Array<(_: string) => true | string>
 }
 
 type Emits = {

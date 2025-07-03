@@ -47,11 +47,11 @@ const name = defineModel<string>('name', { default: '' })
         <!-- パスワード要件 -->
         <v-alert type="info" outlined class="text-left mb-4">
           <div class="text-sm">
-            <strong>パスワード要件:</strong><br />
-            • 8文字以上<br />
-            • 大文字を含む<br />
-            • 小文字を含む<br />
-            • 数字を含む<br />
+            <strong>パスワード要件:</strong><br >
+            • 8文字以上<br >
+            • 大文字を含む<br >
+            • 小文字を含む<br >
+            • 数字を含む<br >
             • 記号を含む
           </div>
         </v-alert>
@@ -81,7 +81,7 @@ const name = defineModel<string>('name', { default: '' })
           class="mb-4 text-left"
         >
           <div class="text-sm">
-            <strong>登録済みメールアドレス:</strong><br />
+            <strong>登録済みメールアドレス:</strong><br >
             ログイン時に使用したメールアドレスがそのまま使用されます。
           </div>
         </v-alert>

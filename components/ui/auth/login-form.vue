@@ -37,7 +37,7 @@ const password = defineModel<string>('password', { default: '' })
         />
         <h1 class="text-xl font-bold text-gray-800 mb-2">社内管理システム</h1>
         <p class="text-gray-600 text-sm">
-          システムを利用するにはMTI経理補助システムに<br />
+          システムを利用するにはMTI経理補助システムに<br >
           ログインしてください。
         </p>
       </div>
