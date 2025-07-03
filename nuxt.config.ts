@@ -25,7 +25,7 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module',
   ],
   imports: {
-    dirs: ['~/composables/**'],
+    dirs: ['./composables/**', './utils/**', './types/**'],
   },
   devtools: { enabled: true },
   css: [

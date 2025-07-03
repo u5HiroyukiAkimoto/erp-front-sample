@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useAuthValidation } from '~/composables/auth/use-auth-validation'
-
 type Emits = {
   submit: [
     data: { newPassword: string; userAttributes?: Record<string, string> }

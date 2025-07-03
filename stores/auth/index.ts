@@ -1,5 +1,4 @@
 import { jwtDecode } from 'jwt-decode'
-import { useCognitoAuth } from '~/composables/auth/use-cognito-auth'
 import type {
   UserInfo,
   JWTPayload,
