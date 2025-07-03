@@ -55,12 +55,28 @@ export const useAuthValidation = () => {
     (v: string) => (v && v.length >= 2) || '名前は2文字以上で入力してください',
   ]
 
+  /**
+   * 確認コードのバリデーションルール
+   */
+  const codeRules = [
+    (v: string) => !!v || '確認コードは必須です',
+    (v: string) =>
+      (v && v.length >= 6) || '確認コードは6文字以上で入力してください',
+    (v: string) =>
+      /^[0-9]+$/.test(v) || '確認コードは数字のみで入力してください',
+  ]
+
+  // エイリアス
+  const strongPasswordRules = newPasswordRules
+
   return {
     // バリデーションルール
     emailRules,
     basicPasswordRules,
     newPasswordRules,
     nameRules,
+    codeRules,
+    strongPasswordRules,
 
     // 動的ルール生成
     createConfirmPasswordRules,

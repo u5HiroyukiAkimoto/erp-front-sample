@@ -61,3 +61,22 @@ export type LoginResult = {
 export type ChallengeResult = {
   success: boolean
 }
+
+export type ForgotPasswordCredentials = {
+  username: string
+}
+
+export type ForgotPasswordResult = {
+  success: boolean
+  destination?: string
+}
+
+export type ConfirmForgotPasswordCredentials = {
+  username: string
+  confirmationCode: string
+  newPassword: string
+}
+
+export type ConfirmForgotPasswordResult = {
+  success: boolean
+}

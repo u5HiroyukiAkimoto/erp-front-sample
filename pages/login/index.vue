@@ -77,9 +77,7 @@ const handleCancelChallenge = () => {
 
 // パスワードを忘れた場合の処理
 const handleForgotPassword = () => {
-  // TODO: パスワードリセット処理を実装
-  console.log('パスワードリセット処理')
-  showSuccess('パスワードリセット機能は準備中です')
+  navigateTo('/login/reset')
 }
 
 // ページタイトル設定

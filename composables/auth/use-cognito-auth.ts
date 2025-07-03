@@ -2,6 +2,8 @@ import {
   CognitoIdentityProviderClient,
   InitiateAuthCommand,
   RespondToAuthChallengeCommand,
+  ForgotPasswordCommand,
+  ConfirmForgotPasswordCommand,
   type InitiateAuthCommandOutput,
   type RespondToAuthChallengeCommandOutput,
   type ChallengeNameType,
@@ -10,6 +12,8 @@ import type {
   AuthTokens,
   LoginCredentials,
   NewPasswordCredentials,
+  ForgotPasswordCredentials,
+  ConfirmForgotPasswordCredentials,
 } from '~/stores/auth/types'
 
 export const useCognitoAuth = () => {
@@ -101,6 +105,46 @@ export const useCognitoAuth = () => {
   }
 
   /**
+   * パスワードリセット申請
+   */
+  const forgotPassword = async (credentials: ForgotPasswordCredentials) => {
+    const command = new ForgotPasswordCommand({
+      ClientId: config.public.cognitoClientId,
+      Username: credentials.username,
+    })
+
+    try {
+      const response = await cognitoClient.send(command)
+      return response
+    } catch (error) {
+      console.error('Cognito forgot password error:', error)
+      throw error
+    }
+  }
+
+  /**
+   * パスワードリセット確認（確認コード + 新しいパスワード）
+   */
+  const confirmForgotPassword = async (
+    credentials: ConfirmForgotPasswordCredentials
+  ) => {
+    const command = new ConfirmForgotPasswordCommand({
+      ClientId: config.public.cognitoClientId,
+      Username: credentials.username,
+      ConfirmationCode: credentials.confirmationCode,
+      Password: credentials.newPassword,
+    })
+
+    try {
+      const response = await cognitoClient.send(command)
+      return response
+    } catch (error) {
+      console.error('Cognito confirm forgot password error:', error)
+      throw error
+    }
+  }
+
+  /**
    * Cognitoレスポンスから認証トークンを抽出
    */
   const extractTokensFromResponse = (
@@ -137,15 +181,17 @@ export const useCognitoAuth = () => {
       case 'PasswordResetRequiredException':
         return 'パスワードのリセットが必要です'
       case 'UserNotFoundException':
-        return 'ユーザーが見つかりません'
+        return 'このメールアドレスは登録されていません'
       case 'TooManyRequestsException':
-        return 'リクエストが多すぎます。しばらくしてから再試行してください'
+        return 'リクエストが多すぎます。しばらく待ってから再試行してください'
+      case 'TooManyFailedAttemptsException':
+        return '試行回数を超過しました。最初からやり直してください'
       case 'InvalidPasswordException':
-        return 'パスワードが無効です'
+        return 'パスワードが要件を満たしていません。8文字以上、大文字・小文字・数字を含めてください'
       case 'InvalidParameterException':
-        return '無効なパラメータです'
+        return '無効なメールアドレスです'
       case 'CodeMismatchException':
-        return '確認コードが正しくありません'
+        return '確認コードが無効です'
       case 'ExpiredCodeException':
         return '確認コードが期限切れです'
       case 'LimitExceededException':
@@ -163,5 +209,7 @@ export const useCognitoAuth = () => {
     refreshAuthTokens,
     extractTokensFromResponse,
     formatCognitoError,
+    forgotPassword,
+    confirmForgotPassword,
   }
 }

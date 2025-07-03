@@ -7,6 +7,10 @@ import type {
   AuthTokens,
   LoginResult,
   ChallengeResult,
+  ForgotPasswordCredentials,
+  ForgotPasswordResult,
+  ConfirmForgotPasswordCredentials,
+  ConfirmForgotPasswordResult,
 } from '@/stores/auth/types'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -17,10 +21,15 @@ export const useAuthStore = defineStore('auth', () => {
   const challengeSession = ref<string | null>(null)
   const currentUsername = ref<string | null>(null) // チャレンジ時のユーザー名を保存
 
+  // パスワードリセット用のstate
+  const resetUsername = ref<string | null>(null) // パスワードリセット中のユーザー名
+  const resetCodeDeliveryDestination = ref<string | null>(null) // 確認コードの送信先
+
   // Getters
   const isLoggedIn = computed(() => isAuthenticated.value && !!user.value)
   const userInfo = computed(() => user.value)
   const hasChallenge = computed(() => !!challengeName.value)
+  const hasPasswordReset = computed(() => !!resetUsername.value)
 
   // Actions
   const {
@@ -28,6 +37,8 @@ export const useAuthStore = defineStore('auth', () => {
     refreshAuthTokens,
     respondToAuthChallenge,
     extractTokensFromResponse,
+    forgotPassword,
+    confirmForgotPassword,
   } = useCognitoAuth()
   /**
    * ユーザーログイン
@@ -247,6 +258,50 @@ export const useAuthStore = defineStore('auth', () => {
     currentUsername.value = null
   }
 
+  /**
+   * パスワードリセット申請
+   */
+  const requestPasswordReset = async (
+    credentials: ForgotPasswordCredentials
+  ): Promise<ForgotPasswordResult> => {
+    const response = await forgotPassword(credentials)
+
+    if (response.CodeDeliveryDetails) {
+      resetUsername.value = credentials.username
+      resetCodeDeliveryDestination.value =
+        response.CodeDeliveryDetails.Destination || null
+      return {
+        success: true,
+        destination: response.CodeDeliveryDetails.Destination,
+      }
+    }
+
+    return { success: true }
+  }
+
+  /**
+   * パスワードリセット確認（確認コード + 新しいパスワード）
+   */
+  const confirmPasswordReset = async (
+    credentials: ConfirmForgotPasswordCredentials
+  ): Promise<ConfirmForgotPasswordResult> => {
+    await confirmForgotPassword(credentials)
+
+    // パスワードリセット成功時はリセット情報をクリア
+    resetUsername.value = null
+    resetCodeDeliveryDestination.value = null
+
+    return { success: true }
+  }
+
+  /**
+   * パスワードリセット情報をクリア
+   */
+  const clearPasswordReset = () => {
+    resetUsername.value = null
+    resetCodeDeliveryDestination.value = null
+  }
+
   return {
     // State
     user: readonly(user),
@@ -254,11 +309,14 @@ export const useAuthStore = defineStore('auth', () => {
     challengeName: readonly(challengeName),
     challengeSession: readonly(challengeSession),
     currentUsername: readonly(currentUsername),
+    resetUsername: readonly(resetUsername),
+    resetCodeDeliveryDestination: readonly(resetCodeDeliveryDestination),
 
     // Getters
     isLoggedIn,
     userInfo,
     hasChallenge,
+    hasPasswordReset,
 
     // Actions
     login,
@@ -268,5 +326,8 @@ export const useAuthStore = defineStore('auth', () => {
     refreshTokens,
     logout,
     clearChallenge,
+    requestPasswordReset,
+    confirmPasswordReset,
+    clearPasswordReset,
   }
 })
