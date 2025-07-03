@@ -1,8 +1,8 @@
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
 
 export type CsvHeader = {
   title: string
-  value?: keyof UiTransactionsTableItem
+  value?: keyof TransactionsTableItem
   children?: CsvHeader[]
 }
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/transactions/csv'
 import { useTransactionStore } from '@/stores/transactions'
-import { useTableFormatters } from '@/composables/use-formatting-data'
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+import { useTableFormatters } from '~/composables/transactions/table/use-formatting-data'
+import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
@@ -127,13 +127,10 @@ const download = () => {
 
   const { row1, row2, keys } = buildCsvHeader(CSV_HEADER)
 
-  // const rowData = processedTransactions.value.map((item) =>
-  //   keys.map((key) => item[key as keyof UiTransactionsTableItem] ?? '')
-  // )
   const rowData = processedTransactions.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof UiTransactionsTableItem]
+      const value = item[k as keyof TransactionsTableItem]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })

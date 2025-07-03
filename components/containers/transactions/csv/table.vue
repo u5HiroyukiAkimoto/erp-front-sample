@@ -3,7 +3,7 @@ import type {
   TransactionCreditFormData,
   TransactionDebitFormData,
 } from '@/components/containers/transactions/types'
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
 
 const transactionsCsvStore = useTransactionsCsvStore()
 const { items } = storeToRefs(transactionsCsvStore)
@@ -15,7 +15,7 @@ const isModalOpen = ref(false)
 const isCredit = ref(true)
 const creditData = ref<TransactionCreditFormData | null>(null)
 const debitData = ref<TransactionDebitFormData | null>(null)
-const onClickRow = (item: UiTransactionsTableItem) => {
+const onClickRow = (item: TransactionsTableItem) => {
   console.log(item)
   isModalOpen.value = true
 }

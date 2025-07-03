@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useTransactionStore } from '@/stores/transactions'
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
 
 type Props = {
   loading?: boolean
@@ -17,8 +17,8 @@ const BASE_PER_PAGE = 25
 
 const router = useRouter()
 const onClickRow = (item: {
-  type: UiTransactionsTableItem['type']
-  id: UiTransactionsTableItem['id']
+  type: TransactionsTableItem['type']
+  id: TransactionsTableItem['id']
 }) => {
   const typeEn = item.type === '入金' ? 'credit' : 'debit'
   router.push(`/transactions/${typeEn}/${item.id}`)

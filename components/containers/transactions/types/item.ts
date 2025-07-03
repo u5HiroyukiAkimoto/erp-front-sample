@@ -1,0 +1,86 @@
+import type { InvoiceType } from '@/components/containers/transactions/types'
+import type {
+  TaxRate,
+  DebitTaxCategory,
+  CreditTaxCategory,
+  PaymentCategory,
+} from '~/stores/transactions/types/api'
+
+export type TransactionsTableItem = {
+  id: string
+  type: '入金' | '出金'
+  departmentId: number
+  departmentCode: number | string
+  department: string
+  projectId: number
+  project: string
+  projectCode: string
+  orderId: number
+  code: string
+  constructionName: string
+  siteId: number
+  siteCode: string
+  creditOrderNumber: string | null
+  creditSupplierId: number | null
+  creditSupplierName: string | null
+  creditCategoryId: number | null
+  creditCategoryCode: number | null
+  creditCategoryName: string | null
+  creditIsSbRelated: boolean | null // 〇:✕
+  creditQualifiedBusinessNumber: string | null
+  creditInvoiceAmountPreTax: number | null // .toLocaleString()
+  creditInvoiceAmountWithTax: number | null // .toLocaleString()
+  creditTaxCategory: CreditTaxCategory | null
+  creditTaxRate: TaxRate | null
+  creditRecordingDate: string | null
+  creditInvoiceDate: string | null
+  creditInvoiceNumber: string | null
+  creditInvoiceType: InvoiceType | null
+  creditBranchCode: string | null
+  creditAcceptanceDate: string | null
+  creditExecutedPaymentDate: string | null
+  creditExpectedPaymentDate: string | null
+  creditElectronicBill: PaymentCategory | null
+  creditBillIssueDate: string | null
+  creditBillSiteDays: number | null
+  creditBillDueDate: string | null
+  creditBillRatio: number | null
+  creditEmployeeId: number | null
+  creditEmployeeNumber: number | null
+  creditLastName: string | null
+  creditFirstName: string | null
+  creditEmail: string | null
+  creditNote: string | null
+  creditUpdatedAt: string | null // !null => dayjs(c.updated_at).format('YYYY/MM/DD HH:mm')
+  paymentOrderNumber: string | null
+  paymentSupplierName: string | null
+  paymentSupplierId: number | null
+  paymentCategoryId: number | null
+  paymentCategoryCode: number | null
+  paymentCategoryName: string | null
+  paymentIsSbRelated: boolean | null // 〇:✕
+  paymentQualifiedBusinessNumber: string | null
+  paymentAmountPreTax: number | null // .toLocaleString()
+  paymentAmountWithTax: number | null // .toLocaleString()
+  paymentTaxCategory: DebitTaxCategory | null
+  paymentTaxRate: TaxRate | null
+  paymentRecordingDate: string | null
+  paymentInvoiceIssueDate: string | null
+  paymentInvoiceNumber: string | null
+  paymentExecutedDate: string | null
+  paymentExpectedDate: string | null
+  paymentElectronicBill: PaymentCategory | null
+  paymentBillIssueDate: string | null
+  paymentBillSiteDays: number | null
+  paymentBillDueDate: string | null
+  paymentBillRatio: number | null
+  paymentEmployeeId: number | null
+  paymentEmployeeNumber: number | null
+  paymentLastName: string | null
+  paymentFirstName: string | null
+  paymentEmail: string | null
+  paymentNote: string | null
+  paymentUpdatedAt: string | null // !null => dayjs(d.updated_at).format('YYYY/MM/DD HH:mm')
+  createdAt: string
+  viewNumber: number // ソート用のid
+}

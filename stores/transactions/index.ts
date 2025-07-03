@@ -5,7 +5,7 @@ import type {
   GetDebitApiResponse,
   TransactionApiRequest,
 } from '~/stores/transactions/types/api'
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
 import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useTransactionStore = defineStore('transaction', () => {
@@ -77,7 +77,7 @@ export const useTransactionStore = defineStore('transaction', () => {
     await fetchTransactions(restQuery, params.type)
   }
 
-  const processedTransactions = computed<UiTransactionsTableItem[]>(() => {
+  const processedTransactions = computed<TransactionsTableItem[]>(() => {
     const combined = [
       ...credits.value.map((c) => ({
         id: c.id,
