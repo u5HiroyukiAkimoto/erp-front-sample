@@ -38,7 +38,9 @@ const {
   updateTaxCategory,
   updateTaxRate,
   updateExpectedDebitDate,
+  updateQualifiedBusinessNumber,
   updateBillFields,
+  updateAmountWithTax,
   updateAmountPreTax,
 } = debitStore
 
@@ -78,6 +80,10 @@ watch(
     // 支払予定日を計算
     const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
     updateExpectedDebitDate(dueDate)
+    // 適格事業者番号が設定されている場合
+    updateQualifiedBusinessNumber(
+      selectedSupplier.qualifiedBusinessNumber || ''
+    )
   }
 )
 
@@ -89,9 +95,6 @@ watch(
 
     if (!selectedOrder) return
     updateConstructionName(selectedOrder.projectName)
-
-    // 以前のorderベースの支払予定日計算は削除
-    // 今後はsupplierIdの変更時に計算する
   }
 )
 
@@ -99,6 +102,9 @@ watch(
 watch(
   () => formData.value.taxRate,
   (newVal) => {
+    updateAmountWithTax(0)
+    updateAmountPreTax(0)
+
     if (newVal === 'NON_TAXABLE_0') {
       updateTaxCategory('NON_TAXABLE_0')
     } else {
@@ -112,6 +118,9 @@ watch(
 watch(
   () => formData.value.qualifiedBusinessNumber,
   (newVal) => {
+    updateAmountWithTax(0)
+    updateAmountPreTax(0)
+
     if (newVal) return
     // 8%を選択していたらリセット
     if (formData.value.taxRate === 'STANDARD_8') {
