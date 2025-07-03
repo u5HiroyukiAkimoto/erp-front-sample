@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PER_PAGE_OPTIONS } from '~/constants/transactions'
+import { PER_PAGE_OPTIONS } from '~/constants/users'
 import type { TableDisplayUser } from '@/components/containers/users/types'
 
 type Props = {
@@ -15,43 +15,30 @@ const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 const headers = [
   {
-    title: 'オーダーID/物件ID',
-    value: 'code',
+    title: 'ユーザーID',
+    value: 'number',
     sortable: true,
     cellProps: { class: 'text-nowrap' },
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: 'サイトID',
-    value: 'siteCode',
+    title: '部署名',
+    value: 'departmentId',
     sortable: true,
     color: 'primary',
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: 'プロジェクト名',
-    value: 'projectName',
+    title: 'ユーザー名',
+    value: 'fullName',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '工事名',
-    value: 'name',
+    title: 'メールアドレス',
+    value: 'email',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: '入金データ',
-    value: 'creditsCount',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-    cellProps: { class: 'justify-center' },
-  },
-  {
-    title: '出金データ',
-    value: 'debitsCount',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-    cellProps: { class: 'justify-center' },
   },
 ] as const
 
@@ -92,12 +79,6 @@ const pageText = (page: number, itemsPerPage: number) => {
           :items-per-page="perPage"
           :items-length="items.length"
         />
-      </template>
-      <template #[`item.creditsCount`]="{ item }">
-        {{ item.creditsCount }}件
-      </template>
-      <template #[`item.debitsCount`]="{ item }">
-        {{ item.debitsCount }}件
       </template>
     </v-data-table>
   </div>

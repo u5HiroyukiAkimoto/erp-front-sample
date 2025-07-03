@@ -1,22 +1,17 @@
 export type UserData = {
-  id: number // オーダーID
-  code: string // オーダーコード(オーダー番号)
-  name: string // オーダー名(工事名)
-  siteCode: string // サイトコード
-  supplierName: string // 取引先名
-  projectName: string // プロジェクト名
-  creditsCount: number // 入金件数
-  debitsCount: number // 出金件数
-  createdAt: string // 作成日時
-  updatedAt: string // 更新日時
+  id: number // 社員ID
+  number: number // 社員番号
+  lastName: string // 姓
+  firstName: string // 名
+  email: string // メールアドレス
+  departmentId: number // 部署ID
 }
 
 export type TableDisplayUser = {
   id: number
-  code: string
-  name: string
-  siteCode: string
-  projectName: string
-  creditsCount: number
-  debitsCount: number
+  number: number
+  lastName: string
+  firstName: string
+  email: string
+  departmentId: number
 }
