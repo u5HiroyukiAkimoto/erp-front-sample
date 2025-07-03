@@ -20,9 +20,9 @@ const fetching = ref(false)
   </div>
 
   <div class="mb-4">
-    <ContainersOrdersSearch v-model="fetching" />
+    <ContainersUsersSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersOrdersTable :fetching />
+    <ContainersUsersTable :fetching />
   </div>
 </template>
