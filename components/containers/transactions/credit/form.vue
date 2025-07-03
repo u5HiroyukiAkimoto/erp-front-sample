@@ -33,7 +33,9 @@ const {
   updateTaxCategory,
   updateTaxRate,
   updateExpectedCreditDate,
+  updateQualifiedBusinessNumber,
   updateBillFields,
+  updateAmountWithTax,
   updateAmountPreTax,
   resetForm,
 } = creditStore
@@ -74,6 +76,10 @@ watch(
     // 支払予定日を計算
     const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
     updateExpectedCreditDate(dueDate)
+    // 適格事業者番号が設定されている場合
+    updateQualifiedBusinessNumber(
+      selectedSupplier.qualifiedBusinessNumber || ''
+    )
   }
 )
 
@@ -94,6 +100,9 @@ watch(
 watch(
   () => formData.value.taxRate,
   (newVal) => {
+    updateAmountWithTax(0)
+    updateAmountPreTax(0)
+
     if (newVal === 'NON_TAXABLE_0') {
       updateTaxCategory('NON_TAXABLE_0')
     } else {
@@ -107,6 +116,9 @@ watch(
 watch(
   () => formData.value.qualifiedBusinessNumber,
   (newVal) => {
+    updateAmountWithTax(0)
+    updateAmountPreTax(0)
+
     if (newVal) return
     // 8%を選択していたらリセット
     if (formData.value.taxRate === 'STANDARD_8') {
