@@ -112,10 +112,11 @@ export const useAuthStore = defineStore('auth', () => {
 
       user.value = {
         id: decoded.sub,
-        username: decoded['cognito:username'],
         email: decoded.email,
         emailVerified: decoded.email_verified,
-        groups: decoded['cognito:groups'] || [],
+        givenName: decoded.given_name,
+        familyName: decoded.family_name,
+        departmentId: decoded['custom:department_id'],
       }
 
       isAuthenticated.value = true
@@ -183,10 +184,11 @@ export const useAuthStore = defineStore('auth', () => {
 
       user.value = {
         id: decoded.sub,
-        username: decoded['cognito:username'],
         email: decoded.email,
         emailVerified: decoded.email_verified,
-        groups: decoded['cognito:groups'] || [],
+        givenName: decoded.given_name,
+        familyName: decoded.family_name,
+        departmentId: decoded['custom:department_id'],
       }
 
       isAuthenticated.value = true

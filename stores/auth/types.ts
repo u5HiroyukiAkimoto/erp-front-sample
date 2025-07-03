@@ -7,19 +7,21 @@ export type AuthState = {
 
 export type UserInfo = {
   id: string
-  username: string
   email: string
   emailVerified: boolean
-  groups: string[]
+  givenName?: string
+  familyName?: string
+  departmentId?: string
 }
 
 export type JWTPayload = {
   sub: string
-  'cognito:username': string
   email: string
   email_verified: boolean
   iss: string
-  'cognito:groups'?: string[]
+  given_name?: string
+  family_name?: string
+  'custom:department_id'?: string
   origin_jti: string
   aud: string
   event_id: string
