@@ -55,9 +55,7 @@ composables/auth/__test__/use-auth-validation.test.ts     # バリデーショ�
 ```bash
 # AWS Cognito 設定
 NUXT_PUBLIC_AWS_REGION=ap-northeast-1
-NUXT_PUBLIC_COGNITO_USER_POOL_ID=your_user_pool_id
 NUXT_PUBLIC_COGNITO_CLIENT_ID=your_client_id
-NUXT_PUBLIC_COGNITO_DOMAIN=your_cognito_domain
 ```
 
 ### 4. インストールされたパッケージ
