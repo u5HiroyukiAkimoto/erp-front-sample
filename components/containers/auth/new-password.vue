@@ -1,8 +1,4 @@
 <script setup lang="ts">
-type Props = {
-  challengeName: string
-}
-
 type Emits = {
   submit: [
     data: { newPassword: string; userAttributes?: Record<string, string> }
@@ -10,8 +6,11 @@ type Emits = {
   cancel: []
 }
 
-const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
+
+// storeから直接challengeNameを取得
+const authStore = useAuthStore()
+const { challengeName } = storeToRefs(authStore)
 
 // リアクティブデータ（状態管理）
 const showPassword = ref<boolean>(false)
@@ -48,7 +47,7 @@ const nameRules = [
 
 // チャレンジタイプに応じたタイトルを取得（ビジネスロジック）
 const title = computed(() => {
-  if (props.challengeName === 'NEW_PASSWORD_REQUIRED') {
+  if (challengeName.value === 'NEW_PASSWORD_REQUIRED') {
     return '初回ログイン - 新しいパスワードを設定してください'
   }
   return 'パスワード設定'
@@ -56,7 +55,7 @@ const title = computed(() => {
 
 // チャレンジタイプに応じた説明を取得（ビジネスロジック）
 const description = computed(() => {
-  if (props.challengeName === 'NEW_PASSWORD_REQUIRED') {
+  if (challengeName.value === 'NEW_PASSWORD_REQUIRED') {
     return '初回ログインのため、新しいパスワードを設定する必要があります。パスワードは以下の要件を満たしている必要があります。'
   }
   return 'パスワードを設定してください。'
@@ -72,7 +71,7 @@ const handleSubmit = () => {
     (rule) => rule(confirmPassword.value) === true
   )
   const isNameValid =
-    props.challengeName === 'NEW_PASSWORD_REQUIRED'
+    challengeName.value === 'NEW_PASSWORD_REQUIRED'
       ? nameRules.every((rule) => rule(name.value) === true)
       : true
 
@@ -100,7 +99,7 @@ const valid = computed(() => {
     (rule) => rule(confirmPassword.value) === true
   )
   const isNameValid =
-    props.challengeName === 'NEW_PASSWORD_REQUIRED'
+    challengeName.value === 'NEW_PASSWORD_REQUIRED'
       ? nameRules.every((rule) => rule(name.value) === true)
       : true
 
@@ -120,13 +119,13 @@ const handleCancel = () => {
     v-model:new-password="newPassword"
     v-model:confirm-password="confirmPassword"
     v-model:name="name"
-    :challenge-name="challengeName"
-    :is-loading="isLoading"
+    :challenge-name="challengeName!"
+    :is-loading
     :is-form-valid="valid"
-    :title="title"
-    :description="description"
-    :new-password-rules="newPasswordRules"
-    :confirm-password-rules="confirmPasswordRules"
+    :title
+    :description
+    :new-password-rules
+    :confirm-password-rules
     :name-rules="nameRules"
     @submit="handleSubmit"
     @cancel="handleCancel"

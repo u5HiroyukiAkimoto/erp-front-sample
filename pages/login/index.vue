@@ -9,7 +9,7 @@ definePageMeta({
 // ストア
 const authStore = useAuthStore()
 const { login: authLogin, respondToChallenge, clearChallenge } = authStore
-const { hasChallenge, challengeName } = storeToRefs(authStore)
+const { hasChallenge } = storeToRefs(authStore)
 
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
@@ -102,7 +102,6 @@ useHead({
         <div v-if="hasChallenge">
           <ContainersAuthNewPassword
             v-model:is-loading="newPasswordLoading"
-            :challenge-name="challengeName!"
             @submit="handleNewPassword"
             @cancel="handleCancelChallenge"
           />
