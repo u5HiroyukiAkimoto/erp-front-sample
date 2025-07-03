@@ -24,7 +24,7 @@ definePageMeta({
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersOrdersEditForm />
+        <ContainersUsersEditForm />
       </div>
     </v-card-item>
   </v-card>

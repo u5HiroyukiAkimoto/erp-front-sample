@@ -13,6 +13,24 @@ definePageMeta({
   ],
 })
 
+// 後に削除される型宣言
+export type Item = {
+  number: number
+  lastName: string
+  firstName: string
+  email: string
+  departmentId: number
+}
+const formData = defineModel<Item>({
+  default: {
+    number: '',
+    lastName: '',
+    firstName: '',
+    email: '',
+    departmentId: '',
+  },
+})
+
 const fetching = ref(false)
 </script>
 <template>
@@ -32,7 +50,7 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersOrdersEditForm v-model="fetching" />
+      <ContainersUsersEditForm v-model="formData" />
     </v-card-item>
   </v-card>
 

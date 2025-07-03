@@ -21,4 +21,19 @@ export const DEPARTMENT_OPTIONS = [
   },
 ]
 
+export const DEPARTMENT_ID_OPTIONS = [
+  {
+    label: '部署名1',
+    value: 1,
+  },
+  {
+    label: '部署名2',
+    value: 2,
+  },
+  {
+    label: '部署名3',
+    value: 3,
+  },
+]
+
 export const PER_PAGE_OPTIONS = [5, 10, 25, 50, 100, 200] as const
