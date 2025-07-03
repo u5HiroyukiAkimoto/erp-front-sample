@@ -78,13 +78,13 @@ const handleResendCode = () => {
     v-model:confirm-password="confirmPassword"
     v-model:show-password="showPassword"
     v-model:show-confirm-password="showConfirmPassword"
-    :destination="destination"
-    :is-loading="isLoading"
-    :error="error"
-    :is-form-valid="isFormValid"
-    :code-rules="codeRules"
+    :destination
+    :is-loading
+    :error
+    :is-form-valid
+    :code-rules
+    :confirm-password-rules
     :password-rules="strongPasswordRules"
-    :confirm-password-rules="confirmPasswordRules"
     @submit="handleSubmit"
     @clear-error="handleClearError"
     @cancel="handleCancel"

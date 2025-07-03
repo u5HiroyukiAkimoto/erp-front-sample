@@ -50,11 +50,11 @@ const handleForgotPassword = () => {
     v-model:show-password="showPassword"
     v-model:email="email"
     v-model:password="password"
-    :is-loading="isLoading"
-    :error="error"
-    :is-form-valid="isFormValid"
-    :email-rules="emailRules"
-    :password-rules="passwordRules"
+    :error
+    :is-loading
+    :is-form-valid
+    :email-rules
+    :password-rules
     @submit="handleSubmit"
     @clear-error="handleClearError"
     @forgot-password="handleForgotPassword"

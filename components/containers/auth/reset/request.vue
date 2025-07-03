@@ -40,10 +40,10 @@ const handleCancel = () => {
 <template>
   <UiAuthResetRequest
     v-model:email="email"
-    :is-loading="isLoading"
-    :error="error"
+    :is-loading
+    :error
+    :email-rules
     :is-form-valid="isFormValid"
-    :email-rules="emailRules"
     @submit="handleSubmit"
     @clear-error="handleClearError"
     @cancel="handleCancel"
