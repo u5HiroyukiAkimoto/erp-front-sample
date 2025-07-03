@@ -8,8 +8,8 @@ export default defineNuxtPlugin(async () => {
 
   try {
     await loadFromCookies()
-  } catch {
-    console.error('認証情報の復元に失敗しました。')
+  } catch (error) {
+    console.error('Cookieからの認証情報の復元に失敗しました:', error)
   }
 
   // 定期的な認証状態チェック（30分ごと）
@@ -17,8 +17,8 @@ export default defineNuxtPlugin(async () => {
     if (!isLoggedIn.value) return
     try {
       await loadFromCookies()
-    } catch {
-      console.error('認証情報の復元に失敗しました。再試行します。')
+    } catch (error) {
+      console.error('認証状態のチェックに失敗しました:', error)
     }
   }, 30 * 60 * 1000) // 30分ごと
 
