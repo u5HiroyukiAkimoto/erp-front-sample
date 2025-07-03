@@ -1,37 +1,21 @@
 <script setup lang="ts">
-type Props = {
-  // propsからisLoadingとerrorを削除
-}
+import { useAuthValidation } from '~/composables/auth/use-auth-validation'
 
 type Emits = {
   submit: [data: { username: string; password: string }]
   forgotPassword: []
 }
 
-defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-// リアクティブデータ（状態管理）
 const showPassword = ref<boolean>(false)
 const email = ref<string>('')
 const password = ref<string>('')
 
-// defineModelで親コンポーネントとの双方向バインディング
 const isLoading = defineModel<boolean>('isLoading', { default: false })
 const error = defineModel<string | null>('error', { default: null })
 
-// バリデーションルール（ビジネスロジック）
-const emailRules = [
-  (v: string) => !!v || 'メールアドレスは必須です',
-  (v: string) =>
-    /.+@.+\..+/.test(v) || '有効なメールアドレスを入力してください',
-]
-
-const passwordRules = [
-  (v: string) => !!v || 'パスワードは必須です',
-  (v: string) =>
-    (v && v.length >= 6) || 'パスワードは6文字以上で入力してください',
-]
+const { emailRules, basicPasswordRules: passwordRules } = useAuthValidation()
 
 // バリデーション状態の計算
 const isFormValid = computed(() => {
@@ -43,7 +27,6 @@ const isFormValid = computed(() => {
   return isEmailValid && isPasswordValid
 })
 
-// ログイン処理（ビジネスロジック）
 const handleSubmit = () => {
   // バリデーションチェック
   if (!isFormValid.value) return
@@ -54,7 +37,6 @@ const handleSubmit = () => {
   })
 }
 
-// エラークリア処理
 const handleClearError = () => {
   error.value = null
 }

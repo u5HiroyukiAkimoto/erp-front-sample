@@ -24,7 +24,6 @@ export const useAuthStore = defineStore('auth', () => {
   const hasChallenge = computed(() => !!challengeName.value)
 
   // Actions
-
   const {
     initiateAuth,
     refreshAuthTokens,
