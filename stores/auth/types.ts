@@ -1,8 +1,6 @@
 export type AuthState = {
   user: UserInfo | null
   isAuthenticated: boolean
-  isLoading: boolean
-  error: string | null
   challengeName: string | null
   challengeSession: string | null
 }
@@ -58,10 +56,8 @@ export type LoginResult = {
   success: boolean
   challenge?: boolean
   challengeName?: string
-  error?: string
 }
 
 export type ChallengeResult = {
   success: boolean
-  error?: string
 }

@@ -1,12 +1,10 @@
 <script setup lang="ts">
 type Props = {
-  isLoading?: boolean
-  error?: string | null
+  // propsからisLoadingとerrorを削除
 }
 
 type Emits = {
   submit: [data: { username: string; password: string }]
-  clearError: []
   forgotPassword: []
 }
 
@@ -17,6 +15,10 @@ const emit = defineEmits<Emits>()
 const showPassword = ref<boolean>(false)
 const email = ref<string>('')
 const password = ref<string>('')
+
+// defineModelで親コンポーネントとの双方向バインディング
+const isLoading = defineModel<boolean>('isLoading', { default: false })
+const error = defineModel<string | null>('error', { default: null })
 
 // バリデーションルール（ビジネスロジック）
 const emailRules = [
@@ -54,7 +56,7 @@ const handleSubmit = () => {
 
 // エラークリア処理
 const handleClearError = () => {
-  emit('clearError')
+  error.value = null
 }
 
 // パスワードを忘れた処理

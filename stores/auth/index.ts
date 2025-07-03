@@ -14,8 +14,6 @@ export const useAuthStore = defineStore('auth', () => {
   // State
   const user = ref<UserInfo | null>(null)
   const isAuthenticated = ref<boolean>(false)
-  const isLoading = ref<boolean>(false)
-  const error = ref<string | null>(null)
   const challengeName = ref<string | null>(null)
   const challengeSession = ref<string | null>(null)
   const currentUsername = ref<string | null>(null) // チャレンジ時のユーザー名を保存
@@ -30,7 +28,6 @@ export const useAuthStore = defineStore('auth', () => {
   const {
     initiateAuth,
     refreshAuthTokens,
-    formatCognitoError,
     respondToAuthChallenge,
     extractTokensFromResponse,
   } = useCognitoAuth()
@@ -38,39 +35,28 @@ export const useAuthStore = defineStore('auth', () => {
    * ユーザーログイン
    */
   const login = async (credentials: LoginCredentials): Promise<LoginResult> => {
-    isLoading.value = true
-    error.value = null
+    const response = await initiateAuth(credentials)
 
-    try {
-      const response = await initiateAuth(credentials)
-
-      if (response.ChallengeName) {
-        // チャレンジが必要な場合（初回ログインなど）
-        challengeName.value = response.ChallengeName
-        challengeSession.value = response.Session || null
-        currentUsername.value = credentials.username // ユーザー名を保存
-        return {
-          success: true,
-          challenge: true,
-          challengeName: response.ChallengeName,
-        }
+    if (response.ChallengeName) {
+      // チャレンジが必要な場合（初回ログインなど）
+      challengeName.value = response.ChallengeName
+      challengeSession.value = response.Session || null
+      currentUsername.value = credentials.username // ユーザー名を保存
+      return {
+        success: true,
+        challenge: true,
+        challengeName: response.ChallengeName,
       }
-
-      const tokens = extractTokensFromResponse(response)
-      if (tokens) {
-        // 認証成功
-        await setAuthTokens(tokens)
-        return { success: true, challenge: false }
-      }
-
-      throw new Error('予期しないレスポンス')
-    } catch (err) {
-      const errorMessage = formatCognitoError(err as Error)
-      error.value = errorMessage
-      return { success: false, error: error.value || undefined }
-    } finally {
-      isLoading.value = false
     }
+
+    const tokens = extractTokensFromResponse(response)
+    if (tokens) {
+      // 認証成功
+      await setAuthTokens(tokens)
+      return { success: true, challenge: false }
+    }
+
+    throw new Error('予期しないレスポンス')
   }
 
   /**
@@ -87,35 +73,24 @@ export const useAuthStore = defineStore('auth', () => {
       throw new Error('チャレンジセッションが見つかりません')
     }
 
-    isLoading.value = true
-    error.value = null
+    const response = await respondToAuthChallenge(
+      challengeName.value,
+      challengeSession.value,
+      credentials,
+      currentUsername.value
+    )
 
-    try {
-      const response = await respondToAuthChallenge(
-        challengeName.value,
-        challengeSession.value,
-        credentials,
-        currentUsername.value
-      )
-
-      const tokens = extractTokensFromResponse(response)
-      if (tokens) {
-        // チャレンジ成功
-        await setAuthTokens(tokens)
-        challengeName.value = null
-        challengeSession.value = null
-        currentUsername.value = null
-        return { success: true }
-      }
-
-      throw new Error('予期しないレスポンス')
-    } catch (err) {
-      const errorMessage = formatCognitoError(err as Error)
-      error.value = errorMessage
-      return { success: false, error: error.value || undefined }
-    } finally {
-      isLoading.value = false
+    const tokens = extractTokensFromResponse(response)
+    if (tokens) {
+      // チャレンジ成功
+      await setAuthTokens(tokens)
+      challengeName.value = null
+      challengeSession.value = null
+      currentUsername.value = null
+      return { success: true }
     }
+
+    throw new Error('予期しないレスポンス')
   }
 
   /**
@@ -260,17 +235,9 @@ export const useAuthStore = defineStore('auth', () => {
     challengeName.value = null
     challengeSession.value = null
     currentUsername.value = null
-    error.value = null
 
     // ログインページにリダイレクト
     await navigateTo('/login')
-  }
-
-  /**
-   * エラーをクリア
-   */
-  const clearError = () => {
-    error.value = null
   }
 
   /**
@@ -286,8 +253,6 @@ export const useAuthStore = defineStore('auth', () => {
     // State
     user: readonly(user),
     isAuthenticated: readonly(isAuthenticated),
-    isLoading: readonly(isLoading),
-    error: readonly(error),
     challengeName: readonly(challengeName),
     challengeSession: readonly(challengeSession),
     currentUsername: readonly(currentUsername),
@@ -304,7 +269,6 @@ export const useAuthStore = defineStore('auth', () => {
     loadFromCookies,
     refreshTokens,
     logout,
-    clearError,
     clearChallenge,
   }
 })

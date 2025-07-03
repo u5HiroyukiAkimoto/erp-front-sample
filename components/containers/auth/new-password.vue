@@ -1,7 +1,6 @@
 <script setup lang="ts">
 type Props = {
   challengeName: string
-  isLoading?: boolean
 }
 
 type Emits = {
@@ -20,6 +19,9 @@ const showConfirmPassword = ref<boolean>(false)
 const newPassword = ref<string>('')
 const confirmPassword = ref<string>('')
 const name = ref<string>('')
+
+// defineModelで親コンポーネントとの双方向バインディング
+const isLoading = defineModel<boolean>('isLoading', { default: false })
 
 // バリデーションルール（ビジネスロジック）
 const newPasswordRules = [
@@ -61,36 +63,32 @@ const description = computed(() => {
 })
 
 // パスワード設定処理（ビジネスロジック）
-const handleSubmit = async () => {
-  try {
-    // バリデーションチェック
-    const isNewPasswordValid = newPasswordRules.every(
-      (rule) => rule(newPassword.value) === true
-    )
-    const isConfirmPasswordValid = confirmPasswordRules.value.every(
-      (rule) => rule(confirmPassword.value) === true
-    )
-    const isNameValid =
-      props.challengeName === 'NEW_PASSWORD_REQUIRED'
-        ? nameRules.every((rule) => rule(name.value) === true)
-        : true
+const handleSubmit = () => {
+  // バリデーションチェック
+  const isNewPasswordValid = newPasswordRules.every(
+    (rule) => rule(newPassword.value) === true
+  )
+  const isConfirmPasswordValid = confirmPasswordRules.value.every(
+    (rule) => rule(confirmPassword.value) === true
+  )
+  const isNameValid =
+    props.challengeName === 'NEW_PASSWORD_REQUIRED'
+      ? nameRules.every((rule) => rule(name.value) === true)
+      : true
 
-    if (!isNewPasswordValid || !isConfirmPasswordValid || !isNameValid) {
-      return
-    }
-
-    const userAttributes: Record<string, string> = {}
-    if (name.value) userAttributes.name = name.value
-    // emailは初回ログイン時に既に設定されているため送信しない
-
-    emit('submit', {
-      newPassword: newPassword.value,
-      userAttributes:
-        Object.keys(userAttributes).length > 0 ? userAttributes : undefined,
-    })
-  } catch (error) {
-    console.error('パスワード設定エラー:', error)
+  if (!isNewPasswordValid || !isConfirmPasswordValid || !isNameValid) {
+    return
   }
+
+  const userAttributes: Record<string, string> = {}
+  if (name.value) userAttributes.name = name.value
+  // emailは初回ログイン時に既に設定されているため送信しない
+
+  emit('submit', {
+    newPassword: newPassword.value,
+    userAttributes:
+      Object.keys(userAttributes).length > 0 ? userAttributes : undefined,
+  })
 }
 
 // バリデーション状態の計算

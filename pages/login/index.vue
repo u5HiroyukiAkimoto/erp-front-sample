@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useCognitoAuth } from '~/composables/auth/use-cognito-auth'
+
 definePageMeta({
   // layout/loginを使う
   layout: 'login',
@@ -6,19 +8,24 @@ definePageMeta({
 
 // ストア
 const authStore = useAuthStore()
-const {
-  login: authLogin,
-  respondToChallenge,
-  clearError,
-  clearChallenge,
-} = authStore
-const { isLoading, error, hasChallenge, challengeName } = storeToRefs(authStore)
+const { login: authLogin, respondToChallenge, clearChallenge } = authStore
+const { hasChallenge, challengeName } = storeToRefs(authStore)
 
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
+// ローディングとエラー状態の管理
+const loginLoading = ref<boolean>(false)
+const loginError = ref<string | null>(null)
+const newPasswordLoading = ref<boolean>(false)
+
+const { formatCognitoError } = useCognitoAuth()
+
 // ログイン処理
 const handleLogin = async (data: { username: string; password: string }) => {
+  loginLoading.value = true
+  loginError.value = null
+
   try {
     const result = await authLogin(data)
 
@@ -31,13 +38,13 @@ const handleLogin = async (data: { username: string; password: string }) => {
         showSuccess('ログインしました')
         await navigateTo('/')
       }
-    } else {
-      // エラー表示
-      showError(result.error || 'ログインに失敗しました')
     }
   } catch (error) {
-    console.error('ログインエラー:', error)
-    showError('ログインに失敗しました')
+    const errorMessage = formatCognitoError(error as Error)
+    loginError.value = errorMessage
+    showError(errorMessage)
+  } finally {
+    loginLoading.value = false
   }
 }
 
@@ -46,24 +53,25 @@ const handleNewPassword = async (data: {
   newPassword: string
   userAttributes?: Record<string, string>
 }) => {
+  newPasswordLoading.value = true
+
   try {
     const result = await respondToChallenge(data)
 
     if (result.success) {
       showSuccess('パスワードが設定されました。ログインしました。')
       await navigateTo('/')
-    } else {
-      showError(result.error || 'パスワード設定に失敗しました')
     }
   } catch (error) {
-    console.error('パスワード設定エラー:', error)
-    showError('パスワード設定に失敗しました')
+    const errorMessage = formatCognitoError(error as Error)
+    showError(errorMessage)
+  } finally {
+    newPasswordLoading.value = false
   }
 }
 
 // チャレンジをキャンセル
 const handleCancelChallenge = () => {
-  clearError()
   clearChallenge()
 }
 
@@ -72,11 +80,6 @@ const handleForgotPassword = () => {
   // TODO: パスワードリセット処理を実装
   console.log('パスワードリセット処理')
   showSuccess('パスワードリセット機能は準備中です')
-}
-
-// エラークリア処理
-const handleClearError = () => {
-  clearError()
 }
 
 // ページタイトル設定
@@ -98,8 +101,8 @@ useHead({
         <!-- チャレンジが必要な場合 -->
         <div v-if="hasChallenge">
           <ContainersAuthNewPassword
+            v-model:is-loading="newPasswordLoading"
             :challenge-name="challengeName!"
-            :is-loading="isLoading"
             @submit="handleNewPassword"
             @cancel="handleCancelChallenge"
           />
@@ -108,10 +111,9 @@ useHead({
         <!-- 通常のログインフォーム -->
         <div v-else>
           <ContainersAuthLoginForm
-            :is-loading="isLoading"
-            :error="error"
+            v-model:is-loading="loginLoading"
+            v-model:error="loginError"
             @submit="handleLogin"
-            @clear-error="handleClearError"
             @forgot-password="handleForgotPassword"
           />
         </div>
