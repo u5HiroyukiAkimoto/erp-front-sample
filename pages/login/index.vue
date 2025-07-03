@@ -2,11 +2,9 @@
 import { useCognitoAuth } from '~/composables/auth/use-cognito-auth'
 
 definePageMeta({
-  // layout/loginを使う
   layout: 'login',
 })
 
-// ストア
 const authStore = useAuthStore()
 const { login: authLogin, respondToChallenge, clearChallenge } = authStore
 const { hasChallenge } = storeToRefs(authStore)
@@ -14,7 +12,6 @@ const { hasChallenge } = storeToRefs(authStore)
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
-// ローディングとエラー状態の管理
 const loginLoading = ref<boolean>(false)
 const loginError = ref<string | null>(null)
 const newPasswordLoading = ref<boolean>(false)
@@ -27,18 +24,14 @@ const handleLogin = async (data: { username: string; password: string }) => {
   loginError.value = null
 
   try {
-    const result = await authLogin(data)
+    const { success, challenge } = await authLogin(data)
 
-    if (result.success) {
-      if (result.challenge) {
-        // チャレンジが必要な場合は何もしない（テンプレートで表示切り替え）
-        return
-      } else {
-        // ログイン成功
-        showSuccess('ログインしました')
-        await navigateTo('/')
-      }
-    }
+    if (!success) throw new Error('ログインに失敗しました')
+    if (challenge) return
+
+    // ログイン成功
+    showSuccess('ログインしました')
+    await navigateTo('/')
   } catch (error) {
     const errorMessage = formatCognitoError(error as Error)
     loginError.value = errorMessage
@@ -56,12 +49,11 @@ const handleNewPassword = async (data: {
   newPasswordLoading.value = true
 
   try {
-    const result = await respondToChallenge(data)
+    const { success } = await respondToChallenge(data)
 
-    if (result.success) {
-      showSuccess('パスワードが設定されました。ログインしました。')
-      await navigateTo('/')
-    }
+    if (!success) throw new Error('新しいパスワードの設定に失敗しました')
+    showSuccess('パスワードが設定されました。ログインしました。')
+    await navigateTo('/')
   } catch (error) {
     const errorMessage = formatCognitoError(error as Error)
     showError(errorMessage)
@@ -75,7 +67,6 @@ const handleCancelChallenge = () => {
   clearChallenge()
 }
 
-// ページタイトル設定
 useHead({
   title: 'ログイン - MTI社内管理システム',
   meta: [

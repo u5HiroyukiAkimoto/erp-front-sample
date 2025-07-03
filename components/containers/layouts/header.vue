@@ -2,6 +2,7 @@
 // authストアからユーザー情報を取得
 const authStore = useAuthStore()
 const { isLoggedIn, userInfo } = storeToRefs(authStore)
+const { logout } = authStore
 
 // ユーザー情報をpresentationに渡すためのcomputed
 const userData = computed(() => {
@@ -47,7 +48,10 @@ const department = computed(() => {
     return 'モバイル事業部' // デフォルト値
   }
 
-  // custom:department_idに基づく部署判定
+  /**
+   * FIXME: 部署情報の取得方法
+   * custom:department_idに基づく部署判定
+   */
   if (userData.value.departmentId) {
     switch (userData.value.departmentId) {
       case '1':
@@ -68,19 +72,24 @@ const department = computed(() => {
   return 'モバイル事業部' // デフォルト値
 })
 
-// 役職情報（固定値）
+/**
+ * FIXME: 役職情報の取得方法
+ * 現在は固定値を使用
+ */
 const position = computed(() => {
   return '部長' // デフォルト値
 })
 
 // ログアウト処理
+const snackbarStore = useSnackbarStore()
+const { showSuccess, showError } = snackbarStore
 const handleLogout = async () => {
   try {
-    await authStore.logout()
-    // authStore.logout()内でnavigateToが実行されるため、ここでは何もしない
+    await logout()
+    showSuccess('ログアウトしました')
   } catch (error) {
     console.error('ログアウトエラー:', error)
-    // エラーハンドリング（必要に応じて通知表示など）
+    showError('ログアウトに失敗しました。再度お試しください。')
   }
 }
 </script>

@@ -29,15 +29,14 @@ const handlePasswordResetRequest = async (data: { username: string }) => {
   requestError.value = null
 
   try {
-    const result = await requestPasswordReset(data)
+    const { success, destination } = await requestPasswordReset(data)
 
-    if (result.success) {
-      showSuccess(
-        result.destination
-          ? `確認コードを ${result.destination} に送信しました`
-          : '確認コードを送信しました'
-      )
-    }
+    if (!success) throw new Error('パスワードリセットの申請に失敗しました')
+    showSuccess(
+      destination
+        ? `確認コードを ${destination} に送信しました`
+        : '確認コードを送信しました'
+    )
   } catch (error) {
     const errorMessage = formatCognitoError(error as Error)
     requestError.value = errorMessage
@@ -57,14 +56,13 @@ const handlePasswordResetConfirm = async (data: {
   confirmError.value = null
 
   try {
-    const result = await confirmPasswordReset(data)
+    const { success } = await confirmPasswordReset(data)
 
-    if (result.success) {
-      showSuccess(
-        'パスワードが正常にリセットされました。新しいパスワードでログインしてください。'
-      )
-      await navigateTo('/login')
-    }
+    if (!success) throw new Error('パスワードリセットの確認に失敗しました')
+    showSuccess(
+      'パスワードが正常にリセットされました。新しいパスワードでログインしてください。'
+    )
+    await navigateTo('/login')
   } catch (error) {
     const errorMessage = formatCognitoError(error as Error)
     confirmError.value = errorMessage
@@ -91,7 +89,6 @@ const handleCancel = () => {
 // 新しい確認コードの送信
 const handleResendCode = async () => {
   if (!authStore.resetUsername) return
-
   await handlePasswordResetRequest({ username: authStore.resetUsername })
 }
 
