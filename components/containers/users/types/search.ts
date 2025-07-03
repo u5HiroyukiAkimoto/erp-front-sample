@@ -1,9 +1,7 @@
 export type SearchUsers = {
+  number: string // 社員番号
+  lastName: string // 姓
+  firstName: string // 名
+  email: string // メールアドレス
   departmentId: string | null // 部門ID
-  projectName: string // プロジェクト名
-  siteCode: string // サイトコード
-  code: string // オーダーコード(オーダー番号)
-  name: string // オーダー名(工事名)
-  constructionStatus: string // 工事ステータス
-  managerName: string // 担当者名
 }

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { CONSTRUCTION_STATUS_OPTIONS } from '@/constants/orders'
-import type { DEPARTMENT_OPTIONS } from '@/constants/orders'
+import type { DEPARTMENT_OPTIONS } from '@/constants/users'
 import type { SearchUsers } from '@/components/containers/users/types/search'
 
 type Props = {
@@ -10,13 +9,11 @@ const props = defineProps<Props>()
 
 const searchConditions = defineModel<SearchUsers>({
   default: {
-    code: '',
-    name: '',
-    siteCode: '',
-    projectName: '',
+    number: '',
+    lastName: '',
+    firstName: '',
+    email: '',
     departmentId: '',
-    managerName: '',
-    constructionStatus: '',
   },
 })
 
@@ -28,19 +25,12 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
+  searchConditions.value.number = ''
+  searchConditions.value.lastName = ''
+  searchConditions.value.firstName = ''
+  searchConditions.value.email = ''
   searchConditions.value.departmentId = ''
-  searchConditions.value.projectName = ''
-  searchConditions.value.siteCode = ''
-  searchConditions.value.code = ''
-  searchConditions.value.name = ''
-  searchConditions.value.constructionStatus = ''
-  searchConditions.value.managerName = ''
 }
-
-const constructionStatusOptions = computed(() => [
-  { label: '全て', value: '' },
-  ...CONSTRUCTION_STATUS_OPTIONS,
-])
 </script>
 
 <template>
@@ -56,58 +46,39 @@ const constructionStatusOptions = computed(() => [
         />
       </v-col>
 
-      <!-- サイトID -->
-      <v-col cols="12" md="5">
-        <UiFormTextField
-          v-model="searchConditions.siteCode"
-          label="サイトID"
-          tooltip="サイトIDを入力してください"
-        />
-      </v-col>
-
-      <!-- オーダーID/物件ID -->
-      <v-col cols="12" md="5">
-        <UiFormTextField
-          v-model="searchConditions.code"
-          label="オーダーID/物件ID"
-          tooltip="オーダーIDまたは物件IDを入力してください"
-        />
-      </v-col>
-
-      <!-- プロジェクト名 -->
-      <v-col cols="12" md="4">
-        <UiFormTextField
-          v-model="searchConditions.projectName"
-          label="プロジェクト名"
-          tooltip="プロジェクト名を入力してください"
-        />
-      </v-col>
-
-      <!-- 工事名 -->
-      <v-col cols="12" md="4">
-        <UiFormTextField
-          v-model="searchConditions.name"
-          label="工事名"
-          tooltip="工事名を入力してください"
-        />
-      </v-col>
-
-      <!-- 工事の状態 -->
-      <v-col cols="12" md="2">
-        <UiFormSelect
-          v-model="searchConditions.constructionStatus"
-          label="工事の状態"
-          tooltip="工事の状態を選択してください"
-          :items="constructionStatusOptions"
-        />
-      </v-col>
-
-      <!-- 担当者 -->
+      <!-- 社員番号 -->
       <v-col cols="12" md="2">
         <UiFormTextField
-          v-model="searchConditions.managerName"
-          label="担当者"
-          tooltip="担当者を入力してください"
+          v-model="searchConditions.number"
+          label="社員番号"
+          tooltip="社員番号を入力してください"
+        />
+      </v-col>
+
+      <!-- 姓 -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.lastName"
+          label="姓"
+          tooltip="姓を入力してください"
+        />
+      </v-col>
+
+      <!-- 名 -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.firstName"
+          label="名"
+          tooltip="名を入力してください"
+        />
+      </v-col>
+
+      <!-- メールアドレス -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.email"
+          label="メールアドレス"
+          tooltip="メールアドレスを入力してください"
         />
       </v-col>
     </v-row>

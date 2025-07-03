@@ -1,51 +1,16 @@
 <script setup lang="ts">
-import { DEPARTMENT_OPTIONS } from '@/constants/orders'
+import { DEPARTMENT_OPTIONS } from '@/constants/users'
 import type { SearchUsers } from '@/components/containers/users/types/search'
-import { useOrderSearchQuery } from '@/composables/orders/use-search-query'
 
 const SearchUsers = ref<SearchUsers>({
-  code: '',
-  name: '',
-  siteCode: '',
-  projectName: '',
+  number: '',
+  lastName: '',
+  firstName: '',
+  email: '',
   departmentId: '',
-  managerName: '',
-  constructionStatus: '',
 })
 
-const router = useRouter()
-const { setSearchConditionsFromQuery, buildQueryParams } = useOrderSearchQuery()
-
-const orderStore = useOrderStore()
-const { fetchOrdersFromSearch } = orderStore
-
-const { handleApiError } = useApiErrorHandling()
-
-const fetching = defineModel<boolean>()
-
-onMounted(() => {
-  setSearchConditionsFromQuery(router.currentRoute.value.query, SearchUsers)
-})
-
-const reFetchOrders = async () => {
-  try {
-    fetching.value = true
-    await fetchOrdersFromSearch(SearchUsers.value)
-  } catch (error) {
-    handleApiError(error, 'オーダーの再取得に失敗しました。')
-  } finally {
-    fetching.value = false
-  }
-}
-
-const onSearch = async () => {
-  const queryParams = buildQueryParams(SearchUsers.value)
-  const newUrl = queryParams
-    ? `${router.currentRoute.value.path}?${queryParams}`
-    : router.currentRoute.value.path
-  router.push(newUrl)
-  await reFetchOrders()
-}
+const onSearch = async () => {}
 
 const departmentOptions = computed(() => {
   return DEPARTMENT_OPTIONS.map((option) => ({
