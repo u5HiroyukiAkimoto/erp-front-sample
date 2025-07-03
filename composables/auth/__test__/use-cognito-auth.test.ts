@@ -49,12 +49,14 @@ describe('useCognitoAuth', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    
+
     // CognitoIdentityProviderClientのsendメソッドをモック化
     mockSend = vi.fn()
-    ;(CognitoIdentityProviderClient as unknown as Mock).mockImplementation(() => ({
-      send: mockSend,
-    }))
+    ;(CognitoIdentityProviderClient as unknown as Mock).mockImplementation(
+      () => ({
+        send: mockSend,
+      })
+    )
 
     cognitoAuth = useCognitoAuth()
   })
@@ -415,7 +417,9 @@ describe('useCognitoAuth', () => {
       error.name = 'NotAuthorizedException'
 
       const result = cognitoAuth.formatCognitoError(error)
-      expect(result).toBe('メールアドレスは既に設定されているため変更できません')
+      expect(result).toBe(
+        'メールアドレスは既に設定されているため変更できません'
+      )
     })
 
     it('UserNotConfirmedException', () => {
@@ -447,7 +451,9 @@ describe('useCognitoAuth', () => {
       error.name = 'TooManyRequestsException'
 
       const result = cognitoAuth.formatCognitoError(error)
-      expect(result).toBe('リクエストが多すぎます。しばらく待ってから再試行してください')
+      expect(result).toBe(
+        'リクエストが多すぎます。しばらく待ってから再試行してください'
+      )
     })
 
     it('TooManyFailedAttemptsException', () => {
@@ -485,7 +491,9 @@ describe('useCognitoAuth', () => {
     })
 
     it('ExpiredCodeException', () => {
-      const error = new Error('Invalid code provided, please request a code again.')
+      const error = new Error(
+        'Invalid code provided, please request a code again.'
+      )
       error.name = 'ExpiredCodeException'
 
       const result = cognitoAuth.formatCognitoError(error)
