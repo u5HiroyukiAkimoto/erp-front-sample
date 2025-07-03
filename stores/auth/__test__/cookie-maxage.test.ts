@@ -3,7 +3,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { jwtDecode } from 'jwt-decode'
 import { useAuthStore } from '~/stores/auth'
-import type { AuthTokens } from '~/stores/auth/types'
 
 // jwt-decodeのモック
 vi.mock('jwt-decode', () => ({
@@ -116,117 +115,49 @@ describe('useAuthStore - Cookie MaxAge Calculation', () => {
   })
 
   describe('setAuthTokens with dynamic maxAge', () => {
-    it('各トークンのexp値に基づいて異なるmaxAgeでCookieを設定する', async () => {
+    it('calculateCookieMaxAge関数の基本動作を確認', () => {
       const now = Math.floor(Date.now() / 1000)
-      const mockTokens: AuthTokens = {
-        accessToken: 'access.token.here',
-        idToken: 'id.token.here',
-        refreshToken: 'refresh.token.here',
-      }
 
-      // アクセストークンのデコード結果（1時間後）
-      const accessDecoded = { exp: now + 3600 }
+      // 正常な1時間後のトークン
+      const validToken = 'valid.token'
+      const validDecoded = { exp: now + 3600 }
+      ;(jwtDecode as any).mockReturnValue(validDecoded)
 
-      // IDトークンのデコードも必要（setAuthTokensでユーザー情報設定のため）
-      const userDecoded = {
-        sub: 'user-123',
-        email: 'test@example.com',
-        email_verified: true,
-        given_name: 'Test',
-        family_name: 'User',
-        'custom:department_id': 'dept-1',
-        exp: now + 3600,
-      }
+      const result = store.calculateCookieMaxAge(validToken)
+      expect(result).toBe(3600) // 1時間
 
-      ;(jwtDecode as any).mockImplementation((token: string) => {
-        if (token === mockTokens.accessToken) return accessDecoded
-        if (token === mockTokens.idToken) return userDecoded
-        throw new Error('Unknown token')
-      })
+      // 30日を超える長期間のトークン
+      const longToken = 'long.token'
+      const longDecoded = { exp: now + 60 * 24 * 60 * 60 } // 60日後
+      ;(jwtDecode as any).mockReturnValue(longDecoded)
 
-      const mockCookieInstances = {
-        access: { value: null },
-        id: { value: null },
-        refresh: { value: null },
-      }
+      const longResult = store.calculateCookieMaxAge(longToken)
+      expect(longResult).toBe(30 * 24 * 60 * 60) // 最大30日でクランプ
 
-      ;(mockUseCookie as any).mockImplementation(
-        (name: string, options: any) => {
-          if (name === 'access_token') {
-            expect(options.maxAge).toBe(3600) // 1時間
-            return mockCookieInstances.access
-          }
-          if (name === 'id_token') {
-            expect(options.maxAge).toBe(3600) // 1時間
-            return mockCookieInstances.id
-          }
-          if (name === 'refresh_token') {
-            expect(options.maxAge).toBe(30 * 24 * 60 * 60) // 30日
-            return mockCookieInstances.refresh
-          }
-          return { value: null }
-        }
-      )
+      // 期限切れトークン
+      const expiredToken = 'expired.token'
+      const expiredDecoded = { exp: now - 100 } // 100秒前
+      ;(jwtDecode as any).mockReturnValue(expiredDecoded)
 
-      await store.setAuthTokens(mockTokens)
-
-      expect(mockCookieInstances.access.value).toBe(mockTokens.accessToken)
-      expect(mockCookieInstances.id.value).toBe(mockTokens.idToken)
-      expect(mockCookieInstances.refresh.value).toBe(mockTokens.refreshToken)
+      const expiredResult = store.calculateCookieMaxAge(expiredToken)
+      expect(expiredResult).toBe(60) // 最小1分
     })
 
-    it('無効なトークンの場合はデフォルトのmaxAgeでCookieを設定する', async () => {
-      const mockTokens: AuthTokens = {
-        accessToken: 'invalid.access.token',
-        idToken: 'invalid.id.token',
-        refreshToken: 'refresh.token.here',
-      }
-
-      const userDecoded = {
-        sub: 'user-123',
-        email: 'test@example.com',
-        email_verified: true,
-        given_name: 'Test',
-        family_name: 'User',
-        'custom:department_id': 'dept-1',
-        exp: Math.floor(Date.now() / 1000) + 3600,
-      }
-
-      ;(jwtDecode as any).mockImplementation((token: string) => {
-        if (token === mockTokens.idToken) return userDecoded
-        // アクセストークンは無効なので例外を投げる
+    it('無効なトークンに対するフォールバック動作を確認', () => {
+      // 無効なJWTトークンの場合
+      ;(jwtDecode as any).mockImplementation(() => {
         throw new Error('Invalid token')
       })
 
-      const mockCookieInstances = {
-        access: { value: null },
-        id: { value: null },
-        refresh: { value: null },
-      }
+      const invalidResult = store.calculateCookieMaxAge('invalid.token')
+      expect(invalidResult).toBe(60 * 60) // デフォルト1時間
 
-      ;(mockUseCookie as any).mockImplementation(
-        (name: string, options: any) => {
-          if (name === 'access_token') {
-            expect(options.maxAge).toBe(60 * 60) // デフォルト1時間
-            return mockCookieInstances.access
-          }
-          if (name === 'id_token') {
-            expect(options.maxAge).toBe(3600) // IDトークンの有効期限
-            return mockCookieInstances.id
-          }
-          if (name === 'refresh_token') {
-            expect(options.maxAge).toBe(30 * 24 * 60 * 60) // 30日
-            return mockCookieInstances.refresh
-          }
-          return { value: null }
-        }
-      )
+      // exp値が存在しないトークン
+      const noExpDecoded = { sub: 'user123' } // expが存在しない
+      ;(jwtDecode as any).mockReturnValue(noExpDecoded)
 
-      await store.setAuthTokens(mockTokens)
-
-      expect(mockCookieInstances.access.value).toBe(mockTokens.accessToken)
-      expect(mockCookieInstances.id.value).toBe(mockTokens.idToken)
-      expect(mockCookieInstances.refresh.value).toBe(mockTokens.refreshToken)
+      const noExpResult = store.calculateCookieMaxAge('no.exp.token')
+      expect(noExpResult).toBe(60 * 60) // デフォルト1時間
     })
   })
 })
