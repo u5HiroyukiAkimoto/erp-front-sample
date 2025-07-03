@@ -150,8 +150,7 @@ export const useAuthStore = defineStore('auth', () => {
       accessTokenCookie.value = tokens.accessToken
       idTokenCookie.value = tokens.idToken
       refreshTokenCookie.value = tokens.refreshToken
-    } catch (err) {
-      console.error('トークンの解析に失敗:', err)
+    } catch {
       throw new Error('認証情報の処理に失敗しました')
     }
   }
@@ -166,23 +165,12 @@ export const useAuthStore = defineStore('auth', () => {
 
     // リフレッシュトークンがない場合は認証情報なしとして扱う
     if (!refreshTokenCookie.value) {
-      console.log('リフレッシュトークンが見つかりません')
       return false
     }
 
     // ID/アクセストークンがない、または無効な場合はリフレッシュを試行
     if (!idTokenCookie.value || !accessTokenCookie.value) {
-      console.log(
-        'ID/アクセストークンが見つかりません。リフレッシュを試行中...'
-      )
-      const refreshResult = await refreshTokens()
-      if (refreshResult) {
-        console.log('トークンのリフレッシュに成功しました')
-        return true
-      } else {
-        console.log('トークンのリフレッシュに失敗しました')
-        return false
-      }
+      return await refreshTokens()
     }
 
     try {
@@ -192,16 +180,7 @@ export const useAuthStore = defineStore('auth', () => {
       // トークンの有効期限をチェック
       const now = Math.floor(Date.now() / 1000)
       if (decoded.exp < now) {
-        console.log('トークンの有効期限が切れています。リフレッシュを試行中...')
-        // トークンが期限切れの場合、リフレッシュを試行
-        const refreshResult = await refreshTokens()
-        if (refreshResult) {
-          console.log('トークンのリフレッシュに成功しました')
-          return true
-        } else {
-          console.log('トークンのリフレッシュに失敗しました')
-          return false
-        }
+        return await refreshTokens()
       }
 
       // トークンが有効な場合、ユーザー情報を復元
@@ -215,26 +194,12 @@ export const useAuthStore = defineStore('auth', () => {
       }
 
       isAuthenticated.value = true
-      console.log('認証情報の復元に成功しました:', { email: decoded.email })
       return true
-    } catch (err) {
-      console.error('トークンの解析に失敗:', err)
+    } catch {
       // トークンが破損している場合はリフレッシュを試行
-      console.log(
-        'トークンが破損している可能性があります。リフレッシュを試行中...'
-      )
       try {
-        const refreshResult = await refreshTokens()
-        if (refreshResult) {
-          console.log('トークンのリフレッシュに成功しました')
-          return true
-        } else {
-          console.log('トークンのリフレッシュに失敗しました')
-          await logout()
-          return false
-        }
-      } catch (refreshError) {
-        console.error('リフレッシュ処理でもエラーが発生:', refreshError)
+        return await refreshTokens()
+      } catch {
         await logout()
         return false
       }
@@ -248,33 +213,26 @@ export const useAuthStore = defineStore('auth', () => {
     const refreshTokenCookie = useCookie('refresh_token')
 
     if (!refreshTokenCookie.value) {
-      console.log('リフレッシュトークンが見つかりません')
       await logout()
       return false
     }
 
     try {
-      console.log('リフレッシュトークンを使用してトークンを更新中...')
       const response = await refreshAuthTokens(refreshTokenCookie.value)
       const tokens = extractTokensFromResponse(response)
-      if (tokens) {
-        // リフレッシュ時は既存のリフレッシュトークンを保持
-        if (!tokens.refreshToken) {
-          tokens.refreshToken = refreshTokenCookie.value
-          console.log('既存のリフレッシュトークンを保持しました')
-        }
 
-        await setAuthTokens(tokens)
-        console.log('トークンの更新に成功しました')
-        return true
+      if (!tokens) {
+        throw new Error('トークンリフレッシュに失敗')
       }
 
-      throw new Error('トークンリフレッシュに失敗')
-    } catch (err) {
-      console.error('トークンリフレッシュエラー:', err)
-      console.log(
-        'リフレッシュトークンが無効または期限切れのため、ログアウトします'
-      )
+      // リフレッシュ時は既存のリフレッシュトークンを保持
+      if (!tokens.refreshToken) {
+        tokens.refreshToken = refreshTokenCookie.value
+      }
+
+      await setAuthTokens(tokens)
+      return true
+    } catch {
       await logout()
       return false
     }
