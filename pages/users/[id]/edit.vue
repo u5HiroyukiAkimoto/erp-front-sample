@@ -8,7 +8,7 @@ definePageMeta({
     },
     {
       title: 'ユーザーの編集',
-      to: '/users/edit',
+      to: '/users/${id}/edit',
     },
   ],
 })

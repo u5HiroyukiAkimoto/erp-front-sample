@@ -4,7 +4,7 @@ export type UserData = {
   last_name: string // 姓
   first_name: string // 名
   email: string // メールアドレス
-  department_id: string // 部署ID
+  department_id: number // 部署ID
 }
 
 type BaseAutoCompleteOption = {

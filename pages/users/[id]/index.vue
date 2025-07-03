@@ -8,7 +8,7 @@ definePageMeta({
     },
     {
       title: 'ユーザーの詳細',
-      to: '',
+      to: '/users/${id}',
     },
   ],
 })

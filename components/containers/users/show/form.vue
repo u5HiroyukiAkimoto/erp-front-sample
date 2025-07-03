@@ -25,6 +25,6 @@ const onClickToEditPage = () => {
 </script>
 
 <template>
-  <UiLoading :is-fetching />
+  <UiLoading :is-fetching="isFetching" />
   <UiUsersShowDisplay :items @to-edit-page="onClickToEditPage" />
 </template>

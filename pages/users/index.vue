@@ -23,6 +23,6 @@ const fetching = ref(false)
     <ContainersUsersSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersUsersTable :fetching />
+    <ContainersUsersTable :fetching="fetching" />
   </div>
 </template>

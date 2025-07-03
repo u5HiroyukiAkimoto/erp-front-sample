@@ -23,11 +23,11 @@ export type Item = {
 }
 const formData = defineModel<Item>({
   default: {
-    number: '',
+    number: 0,
     lastName: '',
     firstName: '',
     email: '',
-    departmentId: '',
+    departmentId: 0,
   },
 })
 

@@ -11,7 +11,7 @@ type Props = {
 type Emit = {
   click: [id: number | string]
 }
-const { items, perPage } = defineProps<Props>()
+const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 const headers = [
   {

@@ -48,7 +48,7 @@ const onClickToEditPage = () => {
     />
 
     <UiFormRowDisplay
-      v-model="departmentIdLabel"
+      :value="departmentIdLabel"
       label="部署ID"
       tooltip="部署IDを選択"
       class="lg:border-r border-t"

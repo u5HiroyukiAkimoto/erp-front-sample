@@ -31,7 +31,7 @@ const departmentOptions = computed(() => {
 
     <UiUsersSearch
       v-model="SearchUsers"
-      :department-options
+      :department-options="departmentOptions"
       @submit="onSearch"
     />
   </div>
