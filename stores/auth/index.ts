@@ -103,48 +103,64 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   /**
-   * トークンをセットしてユーザー情報を更新
+   * JWTトークンのexp値からCookieのmaxAgeを計算
+   */
+  const calculateCookieMaxAge = (token: string): number => {
+    try {
+      const decoded = jwtDecode<JWTPayload>(token)
+
+      // expが存在しない場合はデフォルト値を返す
+      if (!decoded.exp || typeof decoded.exp !== 'number') {
+        return 60 * 60
+      }
+
+      const now = Math.floor(Date.now() / 1000)
+      const expiresIn = decoded.exp - now
+
+      // 最小1分、最大30日の範囲でクランプ
+      const minAge = 60 // 1分
+      const maxAge = 30 * 24 * 60 * 60 // 30日
+
+      return Math.max(minAge, Math.min(expiresIn, maxAge))
+    } catch {
+      // トークンが無効な場合は1時間をデフォルトとする
+      return 60 * 60
+    }
+  }
+
+  /**
+   * 認証トークンをCookieに保存
    */
   const setAuthTokens = async (tokens: AuthTokens) => {
     try {
-      // IDトークンからユーザー情報を取得
-      const decoded = jwtDecode<JWTPayload>(tokens.idToken)
+      // アクセストークンからCookie有効期限を計算
+      const accessTokenMaxAge = calculateCookieMaxAge(tokens.accessToken)
 
-      user.value = {
-        id: decoded.sub,
-        email: decoded.email,
-        emailVerified: decoded.email_verified,
-        givenName: decoded.given_name,
-        familyName: decoded.family_name,
-        departmentId: decoded['custom:department_id'],
-      }
+      // IDトークンからCookie有効期限を計算
+      const idTokenMaxAge = calculateCookieMaxAge(tokens.idToken)
 
-      isAuthenticated.value = true
+      // リフレッシュトークンは長期間有効なので30日固定
+      const refreshTokenMaxAge = 30 * 24 * 60 * 60
 
-      /**
-       * Cookieにトークンを保存
-       * Cookie自体は30日間保持し、トークンの実際の有効期限はJWT内のexpで判定
-       * これによりリフレッシュトークンによる自動再取得が可能
-       */
       const accessTokenCookie = useCookie('access_token', {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',
-        maxAge: 30 * 24 * 60 * 60, // 30日（リフレッシュトークンと同じ期間）
+        maxAge: accessTokenMaxAge, // JWTの有効期限に基づく
       })
 
       const idTokenCookie = useCookie('id_token', {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',
-        maxAge: 30 * 24 * 60 * 60, // 30日（リフレッシュトークンと同じ期間）
+        maxAge: idTokenMaxAge, // JWTの有効期限に基づく
       })
 
       const refreshTokenCookie = useCookie('refresh_token', {
         httpOnly: false,
         secure: true,
         sameSite: 'strict',
-        maxAge: 30 * 24 * 60 * 60, // 30日
+        maxAge: refreshTokenMaxAge, // 30日固定（リフレッシュトークンは長期間有効）
       })
 
       accessTokenCookie.value = tokens.accessToken
@@ -335,6 +351,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     respondToChallenge,
     setAuthTokens,
+    calculateCookieMaxAge,
     loadFromCookies,
     refreshTokens,
     logout,

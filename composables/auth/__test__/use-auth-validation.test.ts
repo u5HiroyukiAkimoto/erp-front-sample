@@ -27,9 +27,14 @@ describe('useAuthValidation', () => {
     })
 
     it('無効なメールアドレスの場合はエラーメッセージを返す', () => {
-      const invalidEmails = ['invalid', 'test@', '@example.com', 'test.example.com']
-      
-      invalidEmails.forEach(email => {
+      const invalidEmails = [
+        'invalid',
+        'test@',
+        '@example.com',
+        'test.example.com',
+      ]
+
+      invalidEmails.forEach((email) => {
         const result = emailRules[1](email)
         expect(result).toBe('有効なメールアドレスを入力してください')
       })
@@ -88,8 +93,8 @@ describe('useAuthValidation', () => {
 
     it('すべての要件を満たす場合はtrueを返す', () => {
       const validPassword = 'Password123!'
-      const results = newPasswordRules.map(rule => rule(validPassword))
-      results.forEach(result => {
+      const results = newPasswordRules.map((rule) => rule(validPassword))
+      results.forEach((result) => {
         expect(result).toBe(true)
       })
     })
@@ -106,7 +111,7 @@ describe('useAuthValidation', () => {
         'Password123*',
       ]
 
-      passwordsWithSymbols.forEach(password => {
+      passwordsWithSymbols.forEach((password) => {
         const result = newPasswordRules[5](password)
         expect(result).toBe(true)
       })
@@ -139,8 +144,8 @@ describe('useAuthValidation', () => {
 
     it('日本語の名前でバリデーションが通る', () => {
       const japaneseNames = ['田中太郎', '佐藤花子', 'やまだ', 'ヤマダ']
-      
-      japaneseNames.forEach(name => {
+
+      japaneseNames.forEach((name) => {
         const result1 = nameRules[0](name)
         const result2 = nameRules[1](name)
         expect(result1).toBe(true)
@@ -162,8 +167,8 @@ describe('useAuthValidation', () => {
 
     it('数字以外が含まれている場合はエラーメッセージを返す', () => {
       const invalidCodes = ['123abc', 'abcdef', '123-45', '123 45']
-      
-      invalidCodes.forEach(code => {
+
+      invalidCodes.forEach((code) => {
         const result = codeRules[2](code)
         expect(result).toBe('確認コードは数字のみで入力してください')
       })
@@ -171,8 +176,8 @@ describe('useAuthValidation', () => {
 
     it('6文字以上の数字のみの場合はtrueを返す', () => {
       const validCodes = ['123456', '1234567', '000000', '999999']
-      
-      validCodes.forEach(code => {
+
+      validCodes.forEach((code) => {
         const result1 = codeRules[0](code)
         const result2 = codeRules[1](code)
         const result3 = codeRules[2](code)
@@ -187,7 +192,7 @@ describe('useAuthValidation', () => {
     it('パスワード確認が空文字の場合はエラーメッセージを返す', () => {
       const originalPassword = ref('Password123!')
       const confirmPasswordRules = createConfirmPasswordRules(originalPassword)
-      
+
       const result = confirmPasswordRules.value[0]('')
       expect(result).toBe('パスワード確認は必須です')
     })
@@ -195,7 +200,7 @@ describe('useAuthValidation', () => {
     it('パスワードが一致しない場合はエラーメッセージを返す', () => {
       const originalPassword = ref('Password123!')
       const confirmPasswordRules = createConfirmPasswordRules(originalPassword)
-      
+
       const result = confirmPasswordRules.value[1]('DifferentPassword!')
       expect(result).toBe('パスワードが一致しません')
     })
@@ -203,7 +208,7 @@ describe('useAuthValidation', () => {
     it('パスワードが一致する場合はtrueを返す', () => {
       const originalPassword = ref('Password123!')
       const confirmPasswordRules = createConfirmPasswordRules(originalPassword)
-      
+
       const result1 = confirmPasswordRules.value[0]('Password123!')
       const result2 = confirmPasswordRules.value[1]('Password123!')
       expect(result1).toBe(true)
@@ -213,14 +218,14 @@ describe('useAuthValidation', () => {
     it('元のパスワードが変更されても正しく動作する', () => {
       const originalPassword = ref('Password123!')
       const confirmPasswordRules = createConfirmPasswordRules(originalPassword)
-      
+
       // 元のパスワードを変更
       originalPassword.value = 'NewPassword456@'
-      
+
       // 古いパスワードでは一致しない
       const result1 = confirmPasswordRules.value[1]('Password123!')
       expect(result1).toBe('パスワードが一致しません')
-      
+
       // 新しいパスワードでは一致する
       const result2 = confirmPasswordRules.value[1]('NewPassword456@')
       expect(result2).toBe(true)
@@ -229,7 +234,7 @@ describe('useAuthValidation', () => {
     it('computedが正しく動作する', () => {
       const originalPassword = ref('Password123!')
       const confirmPasswordRules = createConfirmPasswordRules(originalPassword)
-      
+
       // computedが返されることを確認
       expect(confirmPasswordRules.value).toBeInstanceOf(Array)
       expect(confirmPasswordRules.value).toHaveLength(2)
@@ -239,7 +244,7 @@ describe('useAuthValidation', () => {
   describe('エッジケース', () => {
     it('null値でもエラーにならない（nullish値はfalsyとして扱われる）', () => {
       const nullValue = null as unknown as string
-      
+
       // 必須チェックではfalsyなのでエラーメッセージが返される
       expect(emailRules[0](nullValue)).toBe('メールアドレスは必須です')
       expect(basicPasswordRules[0](nullValue)).toBe('パスワードは必須です')
@@ -250,10 +255,12 @@ describe('useAuthValidation', () => {
 
     it('undefined値でもエラーにならない', () => {
       const undefinedValue = undefined as unknown as string
-      
+
       expect(emailRules[0](undefinedValue)).toBe('メールアドレスは必須です')
       expect(basicPasswordRules[0](undefinedValue)).toBe('パスワードは必須です')
-      expect(newPasswordRules[0](undefinedValue)).toBe('新しいパスワードは必須です')
+      expect(newPasswordRules[0](undefinedValue)).toBe(
+        '新しいパスワードは必須です'
+      )
       expect(nameRules[0](undefinedValue)).toBe('名前は必須です')
       expect(codeRules[0](undefinedValue)).toBe('確認コードは必須です')
     })
@@ -262,7 +269,7 @@ describe('useAuthValidation', () => {
       const longString = 'a'.repeat(1000)
       const longEmail = `${longString}@example.com`
       const longPassword = `Password123!${'a'.repeat(1000)}`
-      
+
       // 長い文字列でも基本的なバリデーションは通る
       expect(emailRules[1](longEmail)).toBe(true)
       expect(basicPasswordRules[1](longPassword)).toBe(true)
