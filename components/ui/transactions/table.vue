@@ -380,7 +380,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     :headers
     :items-per-page="perPage"
     multi-sort
-    class="max-h-[600px]"
+    class="max-h-[800px]"
     hover
     fixed-header
     item-selectable
