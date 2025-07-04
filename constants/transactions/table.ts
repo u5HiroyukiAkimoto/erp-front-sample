@@ -146,6 +146,7 @@ export const TRANSACTION_TABLE_HEADERS = [
         value: 'creditUpdatedAt',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
+        cellProps: { class: 'text-nowrap' },
       },
     ],
   },
@@ -178,6 +179,7 @@ export const TRANSACTION_TABLE_HEADERS = [
         value: 'paymentCategoryName',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
+        cellProps: { class: 'text-nowrap' },
       },
       {
         title: '支払金額(税別)',
@@ -220,6 +222,7 @@ export const TRANSACTION_TABLE_HEADERS = [
         value: 'paymentElectronicBill',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
+        cellProps: { class: 'text-nowrap' },
       },
       {
         title: '備考',
@@ -232,6 +235,7 @@ export const TRANSACTION_TABLE_HEADERS = [
         value: 'paymentUpdatedAt',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
+        cellProps: { class: 'text-nowrap' },
       },
     ],
   },
