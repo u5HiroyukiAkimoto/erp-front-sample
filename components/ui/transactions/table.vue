@@ -57,7 +57,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     :headers
     :items-per-page="perPage"
     multi-sort
-    class="max-h-[670px]"
+    class="max-h-[650px]"
     hover
     density="compact"
     fixed-header
@@ -81,6 +81,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     <template #[`item.type`]="{ item }">
       <v-chip
         :color="item.type === '入金' ? 'success' : 'error'"
+        size="small"
         class="text-capitalize"
       >
         {{ item.type }}
