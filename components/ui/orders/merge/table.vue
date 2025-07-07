@@ -36,6 +36,7 @@ const { pageText } = useTablePagination(totalItemsRef)
     v-model="selected"
     :items="items"
     :loading
+    density="compact"
     :headers="TABLE_HEADERS"
     :items-per-page="perPage"
     :show-select
@@ -77,6 +78,7 @@ const { pageText } = useTablePagination(totalItemsRef)
     <template #[`item.type`]="{ item }">
       <v-chip
         :color="item.type === '入金' ? 'success' : 'error'"
+        size="small"
         class="text-capitalize"
       >
         {{ item.type }}

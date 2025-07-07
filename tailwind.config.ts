@@ -10,6 +10,7 @@ module.exports = {
     {
       pattern: /^col-span-([1-9]|1[0-2])$/,
     },
+    '!bg-primary-ldark',
   ],
   theme: {
     extend: {
