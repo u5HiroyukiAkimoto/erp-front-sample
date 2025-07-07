@@ -38,7 +38,7 @@ export const initialDebitFormData: TransactionDebitFormData = {
 }
 
 export const useDebitStore = defineStore('debit', () => {
-  const runtimeConfig = useRuntimeConfig()
+  const { get, post, put, delete: del } = useAuthenticatedFetch()
   const formData = ref<TransactionDebitFormData>({ ...initialDebitFormData })
 
   const updateConstructionName = (constructionName: string) => {
@@ -159,10 +159,7 @@ export const useDebitStore = defineStore('debit', () => {
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
-    const apiData = await $fetch<GetDebitApiResponse>(`/v1/debits/${id}`, {
-      method: 'GET',
-      baseURL: runtimeConfig.public.config.baseURL,
-    })
+    const apiData = await get<GetDebitApiResponse>(`/v1/debits/${id}`)
 
     // apiData.debit_categoryをnumberの配列に変換する
     const paymentMethod = convertDebitCategoryToNumbers(apiData.debit_method)
@@ -238,31 +235,20 @@ export const useDebitStore = defineStore('debit', () => {
   // 出金情報を登録 (POST)
   const postDebitData = async () => {
     const params = convertDebitSaveParams(formData.value)
-    const responseData = await $fetch('/v1/debits', {
-      method: 'POST',
-      baseURL: runtimeConfig.public.config.baseURL,
-      body: params,
-    })
+    const responseData = await post('/v1/debits', params)
     return responseData
   }
 
   // 出金情報を更新 (PUT)
   const putDebitData = async (id: string) => {
     const params = convertDebitSaveParams(formData.value)
-    const responseData = await $fetch(`/v1/debits/${id}`, {
-      method: 'PUT',
-      baseURL: runtimeConfig.public.config.baseURL,
-      body: params,
-    })
+    const responseData = await put(`/v1/debits/${id}`, params)
     return responseData
   }
 
   // 出金情報を削除 (DELETE)
   const deleteDebitData = async (id: string): Promise<void> => {
-    await $fetch(`/v1/debits/${id}`, {
-      method: 'DELETE',
-      baseURL: runtimeConfig.public.config.baseURL,
-    })
+    await del(`/v1/debits/${id}`)
   }
 
   return {

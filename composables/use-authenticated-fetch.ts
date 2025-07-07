@@ -1,7 +1,10 @@
 /**
  * 認証付きAPI呼び出し用のComposable
+ * IDトークンを使用してAPI認証を行います
  */
 export const useAuthenticatedFetch = () => {
+  const runtimeConfig = useRuntimeConfig()
+  const BASE_URL = runtimeConfig.public.config.baseURL
   const authStore = useAuthStore()
   const { isLoggedIn } = storeToRefs(authStore)
   const { refreshTokens, logout } = authStore
@@ -28,18 +31,22 @@ export const useAuthenticatedFetch = () => {
       }
     }
 
-    // アクセストークンをヘッダーに追加
-    const accessTokenCookie = useCookie('access_token')
+    // 相対パスの場合はBASE_URLを付加
+    const fullUrl = url.startsWith('http') ? url : `${BASE_URL}${url}`
+
+    // IDトークンをヘッダーに追加
+    // 注意: API Gateway Cognitoオーソライザーの要求により、Bearerプレフィックスなしで送信
+    const idTokenCookie = useCookie('id_token')
     const headers: Record<string, string> = {
       ...(options.headers as Record<string, string>),
     }
 
-    if (accessTokenCookie.value) {
-      headers.Authorization = `Bearer ${accessTokenCookie.value}`
+    if (idTokenCookie.value) {
+      headers.Authorization = idTokenCookie.value
     }
 
     try {
-      const response = await $fetch<T>(url, {
+      const response = await $fetch<T>(fullUrl, {
         ...options,
         headers,
       })
@@ -52,12 +59,13 @@ export const useAuthenticatedFetch = () => {
           await refreshTokens()
 
           // リフレッシュ後にトークンを更新してリトライ
-          const newAccessToken = useCookie('access_token')
-          if (newAccessToken.value) {
-            headers.Authorization = `Bearer ${newAccessToken.value}`
+          // 注意: Bearerプレフィックスなしで送信（バックエンド要求に対応）
+          const newIdToken = useCookie('id_token')
+          if (newIdToken.value) {
+            headers.Authorization = newIdToken.value
           }
 
-          return await $fetch<T>(url, {
+          return await $fetch<T>(fullUrl, {
             ...options,
             headers,
           })
@@ -132,12 +140,12 @@ export const useAuthenticatedFetch = () => {
    * トークンの有効期限をチェック
    */
   async function isTokenExpired(): Promise<boolean> {
-    const accessTokenCookie = useCookie('access_token')
-    if (!accessTokenCookie.value) return true
+    const idTokenCookie = useCookie('id_token')
+    if (!idTokenCookie.value) return true
 
     try {
       // JWTトークンの有効期限をチェック
-      const payload = JSON.parse(atob(accessTokenCookie.value.split('.')[1]))
+      const payload = JSON.parse(atob(idTokenCookie.value.split('.')[1]))
       const exp = payload.exp * 1000 // 秒をミリ秒に変換
       const now = Date.now()
 

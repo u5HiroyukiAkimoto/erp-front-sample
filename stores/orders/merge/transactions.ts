@@ -12,8 +12,7 @@ export const useOrderMergeTransactionStore = defineStore(
   'orderMergeTransaction',
   () => {
     const { processedQuery } = useQueryToString()
-    const runtimeConfig = useRuntimeConfig()
-    const BASE_URL = runtimeConfig.public.config.baseURL
+    const { get, post } = useAuthenticatedFetch()
 
     type GetCreditApiResponseWithFlags = GetCreditApiResponse & {
       is_offset_record?: boolean // 相殺レコードフラグ
@@ -36,14 +35,10 @@ export const useOrderMergeTransactionStore = defineStore(
     ) => {
       const _processedQuery = processedQuery(_query)
       const [creditsResponse, debitsResponse] = await Promise.all([
-        $fetch<GetCreditApiResponse[]>('/v1/credits', {
-          method: 'GET',
-          baseURL: BASE_URL,
+        get<GetCreditApiResponse[]>('/v1/credits', {
           params: _processedQuery,
         }),
-        $fetch<GetDebitApiResponse[]>('/v1/debits', {
-          method: 'GET',
-          baseURL: BASE_URL,
+        get<GetDebitApiResponse[]>('/v1/debits', {
           params: _processedQuery,
         }),
       ])
@@ -57,14 +52,10 @@ export const useOrderMergeTransactionStore = defineStore(
     ) => {
       const _processedQuery = processedQuery(_query)
       const [creditsResponse, debitsResponse] = await Promise.all([
-        $fetch<GetCreditApiResponse[]>('/v1/credits', {
-          method: 'GET',
-          baseURL: BASE_URL,
+        get<GetCreditApiResponse[]>('/v1/credits', {
           params: _processedQuery,
         }),
-        $fetch<GetDebitApiResponse[]>('/v1/debits', {
-          method: 'GET',
-          baseURL: BASE_URL,
+        get<GetDebitApiResponse[]>('/v1/debits', {
           params: _processedQuery,
         }),
       ])
@@ -309,11 +300,7 @@ export const useOrderMergeTransactionStore = defineStore(
         debit_ids: debitIds,
       }
 
-      await $fetch<{}>(`/v1/orders/${sourceId}/transfer`, {
-        method: 'POST',
-        baseURL: BASE_URL,
-        body: params,
-      })
+      await post<{}>(`/v1/orders/${sourceId}/transfer`, params)
     }
 
     return {

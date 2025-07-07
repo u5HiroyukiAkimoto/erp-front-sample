@@ -2,15 +2,11 @@ import type { SiteData } from '@/stores/sites/types'
 import type { SiteApiResponse } from '@/stores/sites/types/api'
 
 export const useSiteStore = defineStore('site', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get } = useAuthenticatedFetch()
   const sites = ref<SiteData[]>([])
 
   const fetchSites = async () => {
-    const response = await $fetch<SiteApiResponse[]>('/v1/sites', {
-      method: 'GET',
-      baseURL: BASE_URL,
-    })
+    const response = await get<SiteApiResponse[]>('/v1/sites')
 
     sites.value = response.map((site) => ({
       id: Number(site.id),
