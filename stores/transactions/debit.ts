@@ -62,6 +62,23 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value.expectedDebitDate = expectedDebitDate
   }
 
+  // 適格事業者番号を更新するアクション
+  const updateQualifiedBusinessNumber = (
+    qualifiedBusinessNumber: TransactionDebitFormData['qualifiedBusinessNumber']
+  ) => {
+    formData.value.qualifiedBusinessNumber = qualifiedBusinessNumber
+  }
+
+  // 請求金額（税込）を更新するアクション
+  const updateAmountWithTax = (amountWithTax: number) => {
+    formData.value.amountWithTax = amountWithTax
+  }
+
+  // 請求金額（税抜）を更新するアクション
+  const updateAmountPreTax = (amountPreTax: number) => {
+    formData.value.amountPreTax = amountPreTax
+  }
+
   // 手形関連フィールドを更新するアクション
   const updateBillFields = (fields: {
     billIssueDate?: string
@@ -81,11 +98,6 @@ export const useDebitStore = defineStore('debit', () => {
     if (fields.billRatio !== undefined) {
       formData.value.billRatio = fields.billRatio
     }
-  }
-
-  // 税抜金額を更新するアクション
-  const updateAmountPreTax = (amountPreTax: number) => {
-    formData.value.amountPreTax = amountPreTax
   }
 
   // フォームデータを初期値にリセット
@@ -260,6 +272,8 @@ export const useDebitStore = defineStore('debit', () => {
     updateTaxRate,
     updateExpectedDebitDate,
     updateBillFields,
+    updateQualifiedBusinessNumber,
+    updateAmountWithTax,
     updateAmountPreTax,
     resetForm,
     setFormData,
