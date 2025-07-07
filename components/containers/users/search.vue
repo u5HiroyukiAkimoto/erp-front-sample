@@ -1,19 +1,17 @@
 <script setup lang="ts">
-import { DEPARTMENT_OPTIONS } from '@/constants/users'
+import { AUTHORITY_GROUP_OPTIONS } from '@/constants/users'
 import type { SearchUsers } from '@/components/containers/users/types/search'
 
 const SearchUsers = ref<SearchUsers>({
-  number: '',
-  lastName: '',
-  firstName: '',
+  fullName: '',
   email: '',
-  departmentId: '',
+  authorityGroup: '',
 })
 
 const onSearch = async () => {}
 
-const departmentOptions = computed(() => {
-  return DEPARTMENT_OPTIONS.map((option) => ({
+const authorityGroupOptions = computed(() => {
+  return AUTHORITY_GROUP_OPTIONS.map((option) => ({
     label: option.label,
     value: option.value,
   }))
@@ -31,7 +29,7 @@ const departmentOptions = computed(() => {
 
     <UiUsersSearch
       v-model="SearchUsers"
-      :department-options="departmentOptions"
+      :authority-group-options="authorityGroupOptions"
       @submit="onSearch"
     />
   </div>

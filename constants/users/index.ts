@@ -36,4 +36,19 @@ export const DEPARTMENT_ID_OPTIONS = [
   },
 ]
 
+export const AUTHORITY_GROUP_OPTIONS = [
+  {
+    label: '権限グループ1',
+    value: 1,
+  },
+  {
+    label: '権限グループ2',
+    value: 2,
+  },
+  {
+    label: '権限グループ3',
+    value: 3,
+  },
+]
+
 export const PER_PAGE_OPTIONS = [5, 10, 25, 50, 100, 200] as const
