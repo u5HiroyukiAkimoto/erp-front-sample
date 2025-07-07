@@ -2,7 +2,7 @@
 import { AUTHORITY_GROUP_OPTIONS } from '@/constants/users'
 import type { SearchUsers } from '@/components/containers/users/types/search'
 
-const SearchUsers = ref<SearchUsers>({
+const searchUsers = ref<SearchUsers>({
   fullName: '',
   email: '',
   authorityGroup: '',
@@ -28,7 +28,7 @@ const authorityGroupOptions = computed(() => {
     </div>
 
     <UiUsersSearch
-      v-model="SearchUsers"
+      v-model="searchUsers"
       :authority-group-options="authorityGroupOptions"
       @submit="onSearch"
     />
