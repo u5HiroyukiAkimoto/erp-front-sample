@@ -102,32 +102,24 @@ watch(
 watch(
   () => formData.value.taxRate,
   (newVal) => {
-    updateAmountWithTax(0)
-    updateAmountPreTax(0)
-
     if (newVal === 'NON_TAXABLE_0') {
       updateTaxCategory('NON_TAXABLE_0')
     } else {
       updateTaxCategory('TAXABLE_31')
     }
-  },
-  { immediate: true }
+  }
 )
 
 // 適格事業者番号の変更を監視
 watch(
   () => formData.value.qualifiedBusinessNumber,
   (newVal) => {
-    updateAmountWithTax(0)
-    updateAmountPreTax(0)
-
     if (newVal) return
     // 8%を選択していたらリセット
     if (formData.value.taxRate === 'STANDARD_8') {
       updateTaxRate(null)
     }
-  },
-  { immediate: true }
+  }
 )
 
 // 支払方法の変更を監視
@@ -214,6 +206,18 @@ const handleUserInputAmountWithTax = () => {
     updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
   }
 }
+
+// 税率変更時の処理
+const handleTaxRateChange = () => {
+  updateAmountWithTax(0)
+  updateAmountPreTax(0)
+}
+
+// 適格事業者番号変更時の処理
+const handleQualifiedBusinessNumberChange = () => {
+  updateAmountWithTax(0)
+  updateAmountPreTax(0)
+}
 </script>
 
 <template>
@@ -225,6 +229,8 @@ const handleUserInputAmountWithTax = () => {
     @submit="onSubmit"
     @cancel="onCancel"
     @update-amount-with-tax="handleUserInputAmountWithTax"
+    @tax-rate-changed="handleTaxRateChange"
+    @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
   />
 
   <UiTransactionsDebitReadonly

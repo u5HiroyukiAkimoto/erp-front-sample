@@ -27,13 +27,27 @@ const formData = defineModel<TransactionCreditFormData>({
   default: initialCreditFormData,
 })
 
-const emit = defineEmits(['submit', 'cancel', 'update-amount-with-tax'])
+const emit = defineEmits([
+  'submit',
+  'cancel',
+  'update-amount-with-tax',
+  'tax-rate-changed',
+  'qualified-business-number-changed',
+])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-credit-new')
 
 const handleAmountWithTaxInput = () => {
   emit('update-amount-with-tax')
+}
+
+const handleTaxRateChange = () => {
+  emit('tax-rate-changed')
+}
+
+const handleQualifiedBusinessNumberChange = () => {
+  emit('qualified-business-number-changed')
 }
 
 // フォーム送信
@@ -182,6 +196,7 @@ const taxRateOptions = computed(() => {
         tooltip="税率を選択"
         :options="taxRateOptions"
         class="border-b lg:border-r"
+        @update:model-value="handleTaxRateChange"
       />
 
       <UiFormRowTextField
@@ -190,6 +205,7 @@ const taxRateOptions = computed(() => {
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
         class="border-b lg:border-r lg:border-l"
+        @blur="handleQualifiedBusinessNumberChange"
       />
 
       <UiFormRowTextField
