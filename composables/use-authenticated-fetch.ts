@@ -1,5 +1,6 @@
 /**
  * 認証付きAPI呼び出し用のComposable
+ * IDトークンを使用してAPI認証を行います
  */
 export const useAuthenticatedFetch = () => {
   const runtimeConfig = useRuntimeConfig()
@@ -33,14 +34,14 @@ export const useAuthenticatedFetch = () => {
     // 相対パスの場合はBASE_URLを付加
     const fullUrl = url.startsWith('http') ? url : `${BASE_URL}${url}`
 
-    // アクセストークンをヘッダーに追加
-    const accessTokenCookie = useCookie('access_token')
+    // IDトークンをヘッダーに追加
+    const idTokenCookie = useCookie('id_token')
     const headers: Record<string, string> = {
       ...(options.headers as Record<string, string>),
     }
 
-    if (accessTokenCookie.value) {
-      headers.Authorization = `Bearer ${accessTokenCookie.value}`
+    if (idTokenCookie.value) {
+      headers.Authorization = `Bearer ${idTokenCookie.value}`
     }
 
     try {
@@ -57,9 +58,9 @@ export const useAuthenticatedFetch = () => {
           await refreshTokens()
 
           // リフレッシュ後にトークンを更新してリトライ
-          const newAccessToken = useCookie('access_token')
-          if (newAccessToken.value) {
-            headers.Authorization = `Bearer ${newAccessToken.value}`
+          const newIdToken = useCookie('id_token')
+          if (newIdToken.value) {
+            headers.Authorization = `Bearer ${newIdToken.value}`
           }
 
           return await $fetch<T>(fullUrl, {
@@ -137,12 +138,12 @@ export const useAuthenticatedFetch = () => {
    * トークンの有効期限をチェック
    */
   async function isTokenExpired(): Promise<boolean> {
-    const accessTokenCookie = useCookie('access_token')
-    if (!accessTokenCookie.value) return true
+    const idTokenCookie = useCookie('id_token')
+    if (!idTokenCookie.value) return true
 
     try {
       // JWTトークンの有効期限をチェック
-      const payload = JSON.parse(atob(accessTokenCookie.value.split('.')[1]))
+      const payload = JSON.parse(atob(idTokenCookie.value.split('.')[1]))
       const exp = payload.exp * 1000 // 秒をミリ秒に変換
       const now = Date.now()
 
