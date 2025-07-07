@@ -1,17 +1,22 @@
 export type UserData = {
   id: number // 社員ID
-  number: number // 社員番号
+  userNumber: number // 社員番号
+  departmentName: string // 所属部署名
+  positionName: string // 役職名
   lastName: string // 姓
   firstName: string // 名
   email: string // メールアドレス
-  departmentId: number // 部署ID
+  authorityGroup: string // 権限グループ
+  status: string // 在籍情報ステータス
 }
 
 export type TableDisplayUser = {
   id: number
-  number: number
-  lastName: string
-  firstName: string
+  userNumber: number
+  departmentName: string
+  positionName: string
+  fullName: string
   email: string
-  departmentId: number
+  authorityGroup: string
+  status: string
 }

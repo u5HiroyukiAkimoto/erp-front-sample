@@ -15,21 +15,28 @@ const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 const headers = [
   {
-    title: 'ユーザーID',
-    value: 'number',
+    title: '社員番号',
+    value: 'userNumber',
     sortable: true,
     cellProps: { class: 'text-nowrap' },
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '部署名',
-    value: 'departmentId',
+    title: '所属部署名',
+    value: 'departmentName',
     sortable: true,
     color: 'primary',
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: 'ユーザー名',
+    title: '役職',
+    value: 'positionName',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '氏名',
     value: 'fullName',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
@@ -37,6 +44,18 @@ const headers = [
   {
     title: 'メールアドレス',
     value: 'email',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '権限グループ',
+    value: 'authorityGroup',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: 'ステータス',
+    value: 'status',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
@@ -62,7 +81,8 @@ const pageText = (page: number, itemsPerPage: number) => {
       :headers
       :items-per-page="perPage"
       multi-sort
-      class="max-h-[600px]"
+      class="max-h-[700px]"
+      density="compact"
       hover
       fixed-header
       hide-default-footer
