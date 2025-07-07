@@ -1,20 +1,16 @@
 <script setup lang="ts">
 const route = useRoute()
 const userId = Number(route.params.id)
-// 後に削除される型宣言
-export type Item = {
-  number: number
-  lastName: string
-  firstName: string
-  email: string
-  departmentId: number
-}
+
 const items = {
-  number: 2,
+  id: userId,
   lastName: '山田',
   firstName: '太郎',
-  email: 'yamada@example.com',
-  departmentId: 2,
+  userNumber: '123',
+  email: 'yamada@mail.com',
+  departmentName: 1,
+  departmentNumber: 11,
+  authorityGroup: 1,
 }
 
 const isFetching = ref(false)

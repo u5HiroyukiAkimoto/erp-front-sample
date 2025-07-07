@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
 // const snackbarStore = useSnackbarStore()
 
 const route = useRoute()
@@ -6,21 +7,15 @@ const id = Number(route.params.id)
 const isNewPage = computed(() => route.name === 'users-new')
 const isFetching = ref(false)
 
-// 後に削除される型宣言
-export type Item = {
-  number: number
-  lastName: string
-  firstName: string
-  email: string
-  departmentId: number
-}
-const formData = defineModel<Item>({
+const formData = defineModel<UsersEditData>({
   default: {
-    number: '',
     lastName: '',
     firstName: '',
+    userNumber: '',
     email: '',
-    departmentId: '',
+    departmentName: null,
+    departmentNumber: null,
+    authorityGroup: null,
   },
 })
 

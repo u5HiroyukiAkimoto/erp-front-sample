@@ -1,33 +1,37 @@
 <script setup lang="ts">
-import { DEPARTMENT_ID_OPTIONS } from '@/constants/users'
-
-// 後に削除される型宣言
-export type Item = {
-  number: number
-  lastName: string
-  firstName: string
-  email: string
-  departmentId: number
-}
+import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
+import {
+  DEPARTMENT_ID_OPTIONS,
+  AUTHORITY_GROUP_OPTIONS,
+} from '@/constants/users'
 
 type Props = {
-  items: Item
+  items: UsersEditData
 }
 
 const props = withDefaults(defineProps<Props>(), {
   items: () => ({
-    number: 0,
+    id: null,
     lastName: '',
     firstName: '',
+    userNumber: '',
     email: '',
-    departmentId: 0,
+    departmentName: null,
+    departmentNumber: null,
+    authorityGroup: null,
   }),
 })
 const { items } = toRefs(props)
 
 const departmentIdLabel = computed(() => {
   const status = DEPARTMENT_ID_OPTIONS.find(
-    (option) => option.value === items.value.departmentId
+    (option) => option.value === items.value.departmentName
+  )
+  return status ? status.label : '不明'
+})
+const authorityGroupIdLabel = computed(() => {
+  const status = AUTHORITY_GROUP_OPTIONS.find(
+    (option) => option.value === items.value.authorityGroup
   )
   return status ? status.label : '不明'
 })
@@ -41,20 +45,6 @@ const onClickToEditPage = () => {
 <template>
   <div class="flex-col lg:grid lg:grid-cols-2">
     <UiFormRowDisplay
-      v-model="items.number"
-      label="ユーザーID"
-      tooltip="ユーザーIDを入力"
-      class="lg:border-l lg:border-r border-t"
-    />
-
-    <UiFormRowDisplay
-      :value="departmentIdLabel"
-      label="部署ID"
-      tooltip="部署IDを選択"
-      class="lg:border-r border-t"
-    />
-
-    <UiFormRowDisplay
       v-model="items.lastName"
       label="姓"
       tooltip="姓を入力"
@@ -62,16 +52,44 @@ const onClickToEditPage = () => {
     />
 
     <UiFormRowDisplay
-      v-model="items.firstName"
+      :value="items.firstName"
       label="名"
-      tooltip="名を入力"
-      class="lg:border-r border-t lg:border-b"
+      tooltip="名を選択"
+      class="lg:border-r border-t"
+    />
+
+    <UiFormRowDisplay
+      v-model="items.userNumber"
+      label="社員番号"
+      tooltip="社員番号を入力"
+      class="lg:border-l lg:border-r border-t"
     />
 
     <UiFormRowDisplay
       v-model="items.email"
       label="メールアドレス"
       tooltip="メールアドレスを入力"
+      class="lg:border-r border-t lg:border-b"
+    />
+
+    <UiFormRowDisplay
+      v-model="departmentIdLabel"
+      label="所属部署"
+      tooltip="所属部署を入力"
+      class="lg:border-l lg:border-r border-t border-b"
+    />
+
+    <UiFormRowDisplay
+      v-model="items.email"
+      label="所属部署コード"
+      tooltip="所属部署コードを入力"
+      class="lg:border-l lg:border-r border-t border-b"
+    />
+
+    <UiFormRowDisplay
+      v-model="authorityGroupIdLabel"
+      label="権限グループ"
+      tooltip="権限グループを入力"
       class="lg:border-l lg:border-r border-t border-b"
     />
 

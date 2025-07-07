@@ -1,15 +1,18 @@
 export type UserData = {
-  id: number // 社員ID
-  number: number // 社員番号
-  last_name: string // 姓
-  first_name: string // 名
+  id: number | null // ユーザーID
+  lastName: string // 姓
+  firstName: string // 名
+  userNumber: string // 社員番号
   email: string // メールアドレス
-  department_id: number // 部署ID
+  departmentName: number | null // 所属部署
+  departmentNumber: number | null // 所属部署コード
+  authorityGroup: number | null // 権限グループ
 }
 
 type BaseAutoCompleteOption = {
   value: number
+  label?: number
   title: string
 }
-export type ProjectOption = BaseAutoCompleteOption
-export type SiteOption = BaseAutoCompleteOption
+
+export type departmentOption = BaseAutoCompleteOption
