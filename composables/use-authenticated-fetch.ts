@@ -35,13 +35,14 @@ export const useAuthenticatedFetch = () => {
     const fullUrl = url.startsWith('http') ? url : `${BASE_URL}${url}`
 
     // IDトークンをヘッダーに追加
+    // 注意: API Gateway Cognitoオーソライザーの要求により、Bearerプレフィックスなしで送信
     const idTokenCookie = useCookie('id_token')
     const headers: Record<string, string> = {
       ...(options.headers as Record<string, string>),
     }
 
     if (idTokenCookie.value) {
-      headers.Authorization = `Bearer ${idTokenCookie.value}`
+      headers.Authorization = idTokenCookie.value
     }
 
     try {
@@ -58,9 +59,10 @@ export const useAuthenticatedFetch = () => {
           await refreshTokens()
 
           // リフレッシュ後にトークンを更新してリトライ
+          // 注意: Bearerプレフィックスなしで送信（バックエンド要求に対応）
           const newIdToken = useCookie('id_token')
           if (newIdToken.value) {
-            headers.Authorization = `Bearer ${newIdToken.value}`
+            headers.Authorization = newIdToken.value
           }
 
           return await $fetch<T>(fullUrl, {
