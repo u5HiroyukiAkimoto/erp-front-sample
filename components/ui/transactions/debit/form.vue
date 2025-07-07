@@ -36,6 +36,7 @@ const emit = defineEmits([
   'update-amount-with-tax',
   'tax-rate-changed',
   'qualified-business-number-changed',
+  'supplier-changed',
 ])
 
 const route = useRoute()
@@ -54,6 +55,11 @@ const handleTaxRateChange = () => {
 // 適格事業者番号変更時のハンドラー
 const handleQualifiedBusinessNumberChange = () => {
   emit('qualified-business-number-changed')
+}
+
+// 支払先変更時のハンドラー
+const handleSupplierChange = () => {
+  emit('supplier-changed')
 }
 
 // フォーム送信
@@ -180,6 +186,7 @@ const taxRateOptions = computed(() => {
         placeholder="例: 株式会社サンプル"
         :items="suppliers"
         class="border-b lg:border-r lg:border-l"
+        @update:model-value="handleSupplierChange"
       />
 
       <UiFormRowRadio
