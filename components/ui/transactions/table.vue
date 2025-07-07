@@ -2,7 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { TRANSACTION_TABLE_HEADERS } from '~/constants/transactions/table'
 import { useTableFormatters } from '~/composables/transactions/table/use-formatting-data'
-import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 type Props = {
   items: TransactionsTableItem[]

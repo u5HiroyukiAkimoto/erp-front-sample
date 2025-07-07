@@ -5,7 +5,7 @@ import type {
   GetDebitApiResponse,
   TransactionApiRequest,
 } from '~/stores/transactions/types/api'
-import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useTransactionStore = defineStore('transaction', () => {

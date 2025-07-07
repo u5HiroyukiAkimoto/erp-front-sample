@@ -3,7 +3,7 @@ import type {
   TransactionCreditFormData,
   TransactionDebitFormData,
 } from '@/components/containers/transactions/types'
-import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 const transactionsCsvStore = useTransactionsCsvStore()
 const { items } = storeToRefs(transactionsCsvStore)

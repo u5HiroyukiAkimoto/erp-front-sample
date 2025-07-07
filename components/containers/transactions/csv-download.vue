@@ -2,7 +2,7 @@
 import { CSV_HEADER, type CsvHeader } from '~/constants/transactions/csv'
 import { useTransactionStore } from '@/stores/transactions'
 import { useTableFormatters } from '~/composables/transactions/table/use-formatting-data'
-import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 

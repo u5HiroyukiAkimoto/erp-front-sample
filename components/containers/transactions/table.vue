@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useTransactionStore } from '@/stores/transactions'
-import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 type Props = {
   loading?: boolean

@@ -1,4 +1,4 @@
-import type { TransactionsTableItem } from '@/components/containers/transactions/types/item.ts'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 export type CsvHeader = {
   title: string
