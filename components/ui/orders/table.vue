@@ -75,8 +75,9 @@ const pageText = (page: number, itemsPerPage: number) => {
       :headers
       :items-per-page="perPage"
       multi-sort
-      class="max-h-[600px]"
+      class="max-h-[700px]"
       hover
+      density="compact"
       fixed-header
       hide-default-footer
       @click:row="onClickSelect"

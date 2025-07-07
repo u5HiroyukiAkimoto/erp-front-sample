@@ -8,7 +8,7 @@ const { hideMessage } = snackbarStore
   <NuxtLoadingIndicator />
   <v-app>
     <v-layout class="flex-wrap">
-      <UiLayoutsHeader />
+      <ContainersLayoutsHeader />
       <UiLayoutsNavigationDrawer />
       <v-main class="m-0">
         <div class="p-4">

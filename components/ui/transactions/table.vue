@@ -1,86 +1,11 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
-
-export type Item = {
-  id: string
-  type: '入金' | '出金'
-  departmentId: string
-  departmentCode: string
-  department: string
-  projectId: string
-  project: string
-  projectCode: string
-  orderId: string
-  code: string
-  constructionName: string
-  siteId: string
-  siteCode: string
-  creditOrderNumber: string
-  creditSupplierId: string
-  creditSupplierName: string
-  creditCategoryId: string
-  creditCategoryCode: string
-  creditCategoryName: string
-  creditIsSbRelated: string
-  creditQualifiedBusinessNumber: string
-  creditInvoiceAmountPreTax: string
-  creditInvoiceAmountWithTax: string
-  creditTaxCategory: string
-  creditTaxRate: string
-  creditRecordingDate: string
-  creditInvoiceDate: string
-  creditInvoiceNumber: string
-  creditInvoiceType: string
-  creditBranchCode: string
-  creditAcceptanceDate: string
-  creditExecutedPaymentDate: string
-  creditExpectedPaymentDate: string
-  creditElectronicBill: string
-  creditBillIssueDate: string
-  creditBillSiteDays: string
-  creditBillDueDate: string
-  creditBillRatio: string
-  creditEmployeeId: string
-  creditEmployeeNumber: string
-  creditLastName: string
-  creditFirstName: string
-  creditEmail: string
-  creditNote: string
-  creditUpdatedAt: string
-  paymentOrderNumber: string
-  paymentSupplierName: string
-  paymentSupplierId: string
-  paymentCategoryId: string
-  paymentCategoryCode: string
-  paymentCategoryName: string
-  paymentIsSbRelated: string
-  paymentQualifiedBusinessNumber: string
-  paymentAmountPreTax: string
-  paymentAmountWithTax: string
-  paymentTaxCategory: string
-  paymentTaxRate: string
-  paymentRecordingDate: string
-  paymentInvoiceIssueDate: string
-  paymentInvoiceNumber: string
-  paymentExecutedDate: string
-  paymentExpectedDate: string
-  paymentElectronicBill: string
-  paymentBillIssueDate: string
-  paymentBillSiteDays: string
-  paymentBillDueDate: string
-  paymentBillRatio: string
-  paymentEmployeeId: string
-  paymentEmployeeNumber: string
-  paymentLastName: string
-  paymentFirstName: string
-  paymentEmail: string
-  paymentNote: string
-  paymentUpdatedAt: string
-}
+import { TRANSACTION_TABLE_HEADERS } from '~/constants/transactions/table'
+import { useTableFormatters } from '~/composables/transactions/table/use-formatting-data'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 type Props = {
-  items: Item[]
+  items: TransactionsTableItem[]
   perPage: number
   loading: boolean
 }
@@ -88,257 +13,31 @@ type Props = {
 type Emit = {
   click: [
     params: {
-      type: UiTransactionsTableItem['type']
-      id: UiTransactionsTableItem['id']
+      type: TransactionsTableItem['type']
+      id: TransactionsTableItem['id']
     }
   ]
 }
 
 const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
+const {
+  formatDate,
+  formatDateTime,
+  formatAmount,
+  formatBooleanCircle,
+  formatTaxCategory,
+  formatTaxRate,
+  formatPaymentMethod,
+  formatTextOrDash,
+} = useTableFormatters()
 
-// テーブルのカラム定義
-const headers = [
-  {
-    title: '入/出',
-    value: 'type',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: '部門',
-    value: 'department',
-    sortable: true,
-    cellProps: { class: 'text-nowrap' },
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: 'プロジェクト名',
-    value: 'project',
-    sortable: true,
-    color: 'primary',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: 'サイトID',
-    value: 'siteCode',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: 'オーダーID',
-    value: 'code',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: '工事名',
-    value: 'constructionName',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
-    title: '入金情報',
-    align: 'center',
-    headerProps: {
-      class:
-        '!bg-primary-ldark text-nowrap !border-l border-gray-300 !border-separate !left-auto',
-    },
-    children: [
-      {
-        title: '顧客名',
-        value: 'creditSupplierName',
-        sortable: true,
-        headerProps: {
-          class:
-            '!bg-primary-ldark text-nowrap !border-l border-gray-300 !border-separate',
-        },
-        cellProps: { class: '!border-l border-gray-300 !border-separate' },
-      },
-      {
-        title: '客先の注文書番号',
-        value: 'creditOrderNumber',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '請求金額(税別)',
-        value: 'creditInvoiceAmountPreTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '請求金額(税込)',
-        value: 'creditInvoiceAmountWithTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '課税区分',
-        value: 'creditTaxCategory',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '税率',
-        value: 'creditTaxRate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: 'MTI発行した請求書番号',
-        value: 'creditInvoiceNumber',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '請求日',
-        value: 'creditInvoiceDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '検収日',
-        value: 'creditAcceptanceDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '計上日',
-        value: 'creditRecordingDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '入金予定日',
-        value: 'creditExpectedPaymentDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '科目名',
-        value: 'creditCategoryName',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: 'SB関連工事か否か',
-        value: 'creditIsSbRelated',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '入金方法',
-        value: 'creditElectronicBill',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '備考',
-        value: 'creditNote',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-      {
-        title: '更新日時',
-        value: 'creditUpdatedAt',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark text-nowrap' },
-      },
-    ],
-  },
-  {
-    title: '出金情報',
-    align: 'center',
-    headerProps: {
-      class:
-        '!bg-primary-light text-nowrap !border-l border-gray-300 !border-separate !left-auto',
-    },
-    children: [
-      {
-        title: '支払先名',
-        value: 'paymentSupplierName',
-        sortable: true,
-        headerProps: {
-          class:
-            '!bg-primary-light text-nowrap !border-l border-gray-300 !border-separate',
-        },
-        cellProps: { class: '!border-l border-gray-300 !border-separate' },
-      },
-      {
-        title: '適格事業者番号',
-        value: 'paymentQualifiedBusinessNumber',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '科目名',
-        value: 'paymentCategoryName',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払金額(税別)',
-        value: 'paymentAmountPreTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払金額(税込)',
-        value: 'paymentAmountWithTax',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '課税区分',
-        value: 'paymentTaxCategory',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '税率',
-        value: 'paymentTaxRate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '計上日',
-        value: 'paymentRecordingDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払予定日',
-        value: 'paymentExpectedDate',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '支払方法',
-        value: 'paymentElectronicBill',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '備考',
-        value: 'paymentNote',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-      {
-        title: '更新日時',
-        value: 'paymentUpdatedAt',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
-      },
-    ],
-  },
-] as const
+const headers = TRANSACTION_TABLE_HEADERS
 
-const onClickSelect = (e: Event, row: { item: Item }) => {
+const onClickSelect = (e: Event, row: { item: TransactionsTableItem }) => {
   const params: {
-    type: UiTransactionsTableItem['type']
-    id: UiTransactionsTableItem['id']
+    type: TransactionsTableItem['type']
+    id: TransactionsTableItem['id']
   } = { type: row.item.type, id: `${row.item.id}` }
   emit('click', params)
 }
@@ -353,12 +52,14 @@ const pageText = (page: number, itemsPerPage: number) => {
 <template>
   <v-data-table
     :items
+    :item-value="'viewNumber'"
     :loading
     :headers
     :items-per-page="perPage"
     multi-sort
-    class="max-h-[600px]"
+    class="max-h-[650px]"
     hover
+    density="compact"
     fixed-header
     item-selectable
     hide-default-footer
@@ -380,17 +81,143 @@ const pageText = (page: number, itemsPerPage: number) => {
     <template #[`item.type`]="{ item }">
       <v-chip
         :color="item.type === '入金' ? 'success' : 'error'"
+        size="small"
         class="text-capitalize"
       >
         {{ item.type }}
       </v-chip>
     </template>
 
+    <template #[`item.department`]="{ item }"
+      >{{ formatTextOrDash(item.department) }}
+    </template>
+
+    <template #[`item.project`]="{ item }"
+      >{{ formatTextOrDash(item.project) }}
+    </template>
+
+    <template #[`item.siteCode`]="{ item }"
+      >{{ formatTextOrDash(item.siteCode) }}
+    </template>
+
+    <template #[`item.code`]="{ item }"
+      >{{ formatTextOrDash(item.code) }}
+    </template>
+
+    <template #[`item.constructionName`]="{ item }"
+      >{{ formatTextOrDash(item.constructionName) }}
+    </template>
+
+    <template #[`item.creditSupplierName`]="{ item }"
+      >{{ formatTextOrDash(item.creditSupplierName) }}
+    </template>
+
+    <template #[`item.creditOrderNumber`]="{ item }"
+      >{{ formatTextOrDash(item.creditOrderNumber) }}
+    </template>
+
+    <template #[`item.creditInvoiceAmountPreTax`]="{ item }"
+      >{{ formatAmount(item.creditInvoiceAmountPreTax) }}
+    </template>
+
+    <template #[`item.creditInvoiceAmountWithTax`]="{ item }"
+      >{{ formatAmount(item.creditInvoiceAmountWithTax) }}
+    </template>
+
+    <template #[`item.creditTaxCategory`]="{ item }"
+      >{{ formatTaxCategory(item.creditTaxCategory) }}
+    </template>
+
+    <template #[`item.creditTaxRate`]="{ item }"
+      >{{ formatTaxRate(item.creditTaxRate) }}
+    </template>
+
+    <template #[`item.creditInvoiceNumber`]="{ item }"
+      >{{ formatTextOrDash(item.creditInvoiceNumber) }}
+    </template>
+
+    <template #[`item.creditInvoiceDate`]="{ item }"
+      >{{ formatDate(item.creditInvoiceDate) }}
+    </template>
+
+    <template #[`item.creditAcceptanceDate`]="{ item }"
+      >{{ formatDate(item.creditAcceptanceDate) }}
+    </template>
+
+    <template #[`item.creditRecordingDate`]="{ item }"
+      >{{ formatDate(item.creditRecordingDate) }}
+    </template>
+
+    <template #[`item.creditExpectedPaymentDate`]="{ item }"
+      >{{ formatDate(item.creditExpectedPaymentDate) }}
+    </template>
+
+    <template #[`item.creditCategoryName`]="{ item }"
+      >{{ formatTextOrDash(item.creditCategoryName) }}
+    </template>
+
+    <template #[`item.creditIsSbRelated`]="{ item }"
+      >{{ formatBooleanCircle(item.creditIsSbRelated) }}
+    </template>
+
+    <template #[`item.creditElectronicBill`]="{ item }"
+      >{{ formatPaymentMethod(item.creditElectronicBill) }}
+    </template>
+
     <template #[`item.creditNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.creditNote }}</span>
     </template>
+
+    <template #[`item.creditUpdatedAt`]="{ item }"
+      >{{ formatDateTime(item.creditUpdatedAt) }}
+    </template>
+
+    <template #[`item.paymentSupplierName`]="{ item }"
+      >{{ formatTextOrDash(item.paymentSupplierName) }}
+    </template>
+
+    <template #[`item.paymentQualifiedBusinessNumber`]="{ item }"
+      >{{ formatTextOrDash(item.paymentQualifiedBusinessNumber) }}
+    </template>
+
+    <template #[`item.paymentCategoryName`]="{ item }"
+      >{{ formatTextOrDash(item.paymentCategoryName) }}
+    </template>
+
+    <template #[`item.paymentAmountPreTax`]="{ item }"
+      >{{ formatAmount(item.paymentAmountPreTax) }}
+    </template>
+
+    <template #[`item.paymentAmountWithTax`]="{ item }"
+      >{{ formatAmount(item.paymentAmountWithTax) }}
+    </template>
+
+    <template #[`item.paymentTaxCategory`]="{ item }"
+      >{{ formatTaxCategory(item.paymentTaxCategory) }}
+    </template>
+
+    <template #[`item.paymentTaxRate`]="{ item }"
+      >{{ formatTaxRate(item.paymentTaxRate) }}
+    </template>
+
+    <template #[`item.paymentRecordingDate`]="{ item }"
+      >{{ formatDate(item.paymentRecordingDate) }}
+    </template>
+
+    <template #[`item.paymentExpectedDate`]="{ item }"
+      >{{ formatDate(item.paymentExpectedDate) }}
+    </template>
+
+    <template #[`item.paymentElectronicBill`]="{ item }"
+      >{{ formatPaymentMethod(item.paymentElectronicBill) }}
+    </template>
+
     <template #[`item.paymentNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.paymentNote }}</span>
+    </template>
+
+    <template #[`item.paymentUpdatedAt`]="{ item }"
+      >{{ formatDateTime(item.paymentUpdatedAt) }}
     </template>
   </v-data-table>
 </template>
