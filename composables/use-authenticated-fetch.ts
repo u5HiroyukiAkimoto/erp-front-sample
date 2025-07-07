@@ -2,6 +2,8 @@
  * 認証付きAPI呼び出し用のComposable
  */
 export const useAuthenticatedFetch = () => {
+  const runtimeConfig = useRuntimeConfig()
+  const BASE_URL = runtimeConfig.public.config.baseURL
   const authStore = useAuthStore()
   const { isLoggedIn } = storeToRefs(authStore)
   const { refreshTokens, logout } = authStore
@@ -28,6 +30,9 @@ export const useAuthenticatedFetch = () => {
       }
     }
 
+    // 相対パスの場合はBASE_URLを付加
+    const fullUrl = url.startsWith('http') ? url : `${BASE_URL}${url}`
+
     // アクセストークンをヘッダーに追加
     const accessTokenCookie = useCookie('access_token')
     const headers: Record<string, string> = {
@@ -39,7 +44,7 @@ export const useAuthenticatedFetch = () => {
     }
 
     try {
-      const response = await $fetch<T>(url, {
+      const response = await $fetch<T>(fullUrl, {
         ...options,
         headers,
       })
@@ -57,7 +62,7 @@ export const useAuthenticatedFetch = () => {
             headers.Authorization = `Bearer ${newAccessToken.value}`
           }
 
-          return await $fetch<T>(url, {
+          return await $fetch<T>(fullUrl, {
             ...options,
             headers,
           })
