@@ -178,7 +178,10 @@ export const useCreditStore = defineStore('credit', () => {
       constructionName: apiData.order_name,
       creditDate: apiData.credit_date,
       taxCategory: apiData.tax_category,
-      taxRate: apiData.tax_rate,
+      taxRate:
+        apiData.tax_category === 'NON_TAXABLE_0'
+          ? 'NON_TAXABLE_0'
+          : apiData.tax_rate,
       amountPreTax: apiData.amount_pre_tax,
       amountWithTax: apiData.amount_with_tax,
       qualifiedBusinessNumber: apiData.qualified_business_number,

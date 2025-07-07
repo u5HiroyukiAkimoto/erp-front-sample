@@ -175,7 +175,10 @@ export const useDebitStore = defineStore('debit', () => {
       amountPreTax: apiData.amount_pre_tax,
       amountWithTax: apiData.amount_with_tax,
       taxCategory: apiData.tax_category,
-      taxRate: apiData.tax_rate,
+      taxRate:
+        apiData.tax_category === 'NON_TAXABLE_0'
+          ? 'NON_TAXABLE_0'
+          : apiData.tax_rate,
       qualifiedBusinessNumber: apiData.qualified_business_number,
       expectedDebitDate: apiData.expected_debit_date,
       debitDate: apiData.debit_date,
