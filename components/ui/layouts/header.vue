@@ -1,5 +1,30 @@
 <script setup lang="ts">
+import type { UserInfo } from '~/stores/auth/types'
+
+// プロパティ定義
+interface Props {
+  userData: UserInfo | null
+  displayName: string
+  department: string
+  position: string
+  isLoggedIn: boolean
+}
+
+// イベント定義
+interface Emits {
+  logout: []
+}
+
+const { userData, displayName, department, position, isLoggedIn } =
+  defineProps<Props>()
+const emit = defineEmits<Emits>()
+
 const title = '社内管理システム'
+
+// ログアウトボタンクリック時の処理
+const handleLogout = () => {
+  emit('logout')
+}
 </script>
 
 <template>
@@ -21,14 +46,36 @@ const title = '社内管理システム'
     <template #append>
       <v-btn icon="mdi-cog" color="primaryDark" class="mr-3" />
 
-      <p class="text-xs mr-7">
-        <span class="mr-4">モバイル事業部&nbsp;部長</span
-        ><span>山田&nbsp;太郎</span>
-      </p>
+      <!-- ログイン時のユーザー情報表示 -->
+      <div v-if="isLoggedIn && userData" class="text-xs mr-7">
+        <span class="mr-4">{{ department }}&nbsp;{{ position }}</span>
+        <span>{{ displayName }}</span>
+      </div>
 
-      <v-btn color="primaryDark" variant="outlined" size="small"
-        >ログアウト</v-btn
+      <!-- 未ログイン時の表示 -->
+      <div v-else class="text-xs mr-7">
+        <span>ゲスト</span>
+      </div>
+
+      <!-- ログイン時はログアウトボタン、未ログイン時はログインボタン -->
+      <v-btn
+        v-if="isLoggedIn"
+        color="primaryDark"
+        variant="outlined"
+        size="small"
+        @click="handleLogout"
       >
+        ログアウト
+      </v-btn>
+      <v-btn
+        v-else
+        color="primaryDark"
+        variant="outlined"
+        size="small"
+        to="/login"
+      >
+        ログイン
+      </v-btn>
     </template>
   </v-app-bar>
 </template>

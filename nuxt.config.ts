@@ -11,6 +11,8 @@ export default defineNuxtConfig({
         environment: process.env.NODE_ENV || 'development',
         baseURL: process.env.NUXT_PUBLIC_API_BASE || '',
       },
+      awsRegion: process.env.NUXT_PUBLIC_AWS_REGION || 'ap-northeast-1',
+      cognitoClientId: process.env.NUXT_PUBLIC_COGNITO_CLIENT_ID || '',
     },
   },
   modules: [
@@ -21,7 +23,7 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module',
   ],
   imports: {
-    dirs: ['~/composables/**'],
+    dirs: ['./composables/**', './utils/**', './types/**'],
   },
   devtools: { enabled: true },
   css: [
