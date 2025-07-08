@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const route = useRoute()
-const userId = Number(route.params.id)
+const employeeId = Number(route.params.id)
 
 const items = {
-  id: userId,
+  id: employeeId,
   lastName: '山田',
   firstName: '太郎',
   employeeNumber: '123',
@@ -16,7 +16,7 @@ const items = {
 const isFetching = ref(false)
 
 const onClickToEditPage = () => {
-  navigateTo(`/employees/${userId}/edit`)
+  navigateTo(`/employees/${employeeId}/edit`)
 }
 </script>
 

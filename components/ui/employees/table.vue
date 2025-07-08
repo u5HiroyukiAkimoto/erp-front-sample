@@ -3,10 +3,10 @@ import {
   PER_PAGE_OPTIONS,
   EMPLOYEE_TABLE_HEADERS,
 } from '~/constants/employees/table'
-import type { TableDisplayUser } from '@/components/containers/employees/types'
+import type { TableDisplayEmployee } from '@/components/containers/employees/types'
 
 type Props = {
-  items: TableDisplayUser[]
+  items: TableDisplayEmployee[]
   perPage: number
   loading: boolean
 }
@@ -17,7 +17,7 @@ type Emit = {
 const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
-const onClickSelect = (e: Event, row: { item: TableDisplayUser }) => {
+const onClickSelect = (e: Event, row: { item: TableDisplayEmployee }) => {
   const id: number | string = row.item.id
   emit('click', id)
 }
