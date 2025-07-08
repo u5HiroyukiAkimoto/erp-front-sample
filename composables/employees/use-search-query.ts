@@ -7,14 +7,14 @@ export const useEmployeeSearchQuery = () => {
     searchConditions: Ref<SearchUsers>
   ) => {
     // URLクエリから検索条件を復元
-    if (query.fullName && typeof query.fullName === 'string') {
-      searchConditions.value.fullName = query.fullName
+    if (query.full_name && typeof query.full_name === 'string') {
+      searchConditions.value.fullName = query.full_name
     }
     if (query.email && typeof query.email === 'string') {
       searchConditions.value.email = query.email
     }
-    if (query.authorityGroup && typeof query.authorityGroup === 'string') {
-      searchConditions.value.authorityGroup = query.authorityGroup
+    if (query.authority_group && typeof query.authority_group === 'string') {
+      searchConditions.value.authorityGroup = query.authority_group
     }
   }
 
@@ -22,13 +22,13 @@ export const useEmployeeSearchQuery = () => {
     const params = new URLSearchParams()
 
     if (searchConditions.fullName) {
-      params.append('fullName', searchConditions.fullName)
+      params.append('full_name', searchConditions.fullName)
     }
     if (searchConditions.email) {
       params.append('email', searchConditions.email)
     }
     if (searchConditions.authorityGroup) {
-      params.append('authorityGroup', searchConditions.authorityGroup)
+      params.append('authority_group', searchConditions.authorityGroup)
     }
 
     return params.toString()
