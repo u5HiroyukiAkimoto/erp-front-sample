@@ -8,16 +8,19 @@ type Props = {
 
 type Emit = {
   'update:modelValue': [value: boolean]
-  search: [conditions: SearchUsers]
 }
 
 defineProps<Props>()
 
 const emit = defineEmits<Emit>()
 
+const { handleApiError } = useApiErrorHandling()
 const { updateUrlQuery, setSearchConditionsFromQuery } =
   useEmployeeSearchQuery()
 const route = useRoute()
+
+const employeeStore = useEmployeeStore()
+const { fetchEmployees } = employeeStore
 
 const searchUsers = ref<SearchUsers>({
   fullName: '',
@@ -31,10 +34,17 @@ onMounted(() => {
 })
 
 const onSearch = async () => {
-  // URLクエリパラメータを更新
-  updateUrlQuery(searchUsers.value)
-  // 親コンポーネントに検索条件を通知
-  emit('search', searchUsers.value)
+  emit('update:modelValue', true)
+  try {
+    // URLクエリパラメータを更新
+    updateUrlQuery(searchUsers.value)
+    // 直接storeのfetchメソッドを呼び出し
+    await fetchEmployees(searchUsers.value)
+  } catch (err) {
+    handleApiError(err, '社員データの検索に失敗しました。')
+  } finally {
+    emit('update:modelValue', false)
+  }
 }
 
 const authorityGroupOptions = computed(() => {

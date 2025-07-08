@@ -11,15 +11,35 @@ definePageMeta({
   ],
 })
 
-const fetching = ref(false)
-const searchConditions = ref<SearchUsers>({
+const { handleApiError } = useApiErrorHandling()
+const { setSearchConditionsFromQuery } = useEmployeeSearchQuery()
+const route = useRoute()
+
+const employeeStore = useEmployeeStore()
+const { fetchEmployees } = employeeStore
+
+// 初期データ取得用の検索条件
+const initialSearchConditions = ref<SearchUsers>({
   fullName: '',
   email: '',
   authorityGroup: '',
 })
 
-const onSearch = (conditions: SearchUsers) => {
-  searchConditions.value = { ...conditions }
+const fetching = ref(false)
+// コンポーネントマウント時にクエリパラメータから検索条件を復元し、初期データを取得
+onMounted(async () => {
+  setSearchConditionsFromQuery(route.query, initialSearchConditions)
+  fetching.value = true
+  await fetchInitialData()
+  fetching.value = false
+})
+
+const fetchInitialData = async () => {
+  try {
+    await fetchEmployees(initialSearchConditions.value)
+  } catch (err) {
+    handleApiError(err, '社員データの取得に失敗しました。')
+  }
 }
 </script>
 <template>
@@ -31,12 +51,9 @@ const onSearch = (conditions: SearchUsers) => {
   </div>
 
   <div class="mb-4">
-    <ContainersEmployeesSearch v-model="fetching" @search="onSearch" />
+    <ContainersEmployeesSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersEmployeesTable
-      v-model:fetching="fetching"
-      :search-conditions="searchConditions"
-    />
+    <ContainersEmployeesTable :fetching="fetching" />
   </div>
 </template>
