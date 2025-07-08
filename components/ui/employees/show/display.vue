@@ -17,7 +17,6 @@ const props = withDefaults(defineProps<Props>(), {
     employeeNumber: '',
     email: '',
     departmentName: null,
-    departmentNumber: null,
     authorityGroup: null,
   }),
 })
@@ -76,13 +75,6 @@ const onClickToEditPage = () => {
       v-model="departmentIdLabel"
       label="所属部署"
       tooltip="所属部署を入力"
-      class="lg:border-l lg:border-r border-t border-b"
-    />
-
-    <UiFormRowDisplay
-      v-model="items.email"
-      label="所属部署コード"
-      tooltip="所属部署コードを入力"
       class="lg:border-l lg:border-r border-t border-b"
     />
 

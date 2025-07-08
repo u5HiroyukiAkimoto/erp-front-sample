@@ -14,7 +14,6 @@ const formData = defineModel<EmployeeData>({
     employeeNumber: '',
     email: '',
     departmentName: null,
-    departmentNumber: null,
     authorityGroup: null,
   },
 })

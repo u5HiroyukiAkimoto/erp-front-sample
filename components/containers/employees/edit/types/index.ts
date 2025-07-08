@@ -5,7 +5,6 @@ export type EmployeeData = {
   employeeNumber: string // 社員番号
   email: string // メールアドレス
   departmentName: number | null // 所属部署
-  departmentNumber: number | null // 所属部署コード
   authorityGroup: number | null // 権限グループ
 }
 

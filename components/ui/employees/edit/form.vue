@@ -12,7 +12,6 @@ const formData = defineModel<EmployeeData>({
     employeeNumber: '',
     email: '',
     departmentName: null,
-    departmentNumber: null,
     authorityGroup: null,
   },
 })
@@ -83,15 +82,6 @@ const handleSubmit = () => {
         tooltip="所属部署を選択"
         :items="props.departments"
         class="lg:border-l lg:border-r border-t"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.departmentNumber"
-        :required="true"
-        readonly
-        label="所属部署コード"
-        tooltip="所属部署コードを入力"
-        class="lg:border-b lg:border-r border-t"
       />
 
       <UiFormRowSelect
