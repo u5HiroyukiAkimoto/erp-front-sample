@@ -50,6 +50,7 @@ const headers = [
   {
     title: '出金データ',
     value: 'debitsCount',
+    sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'justify-center' },
   },
