@@ -2,13 +2,40 @@
 import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
 import type { SearchUsers } from '@/components/containers/employees/types/search'
 
+type Props = {
+  modelValue?: boolean
+}
+
+type Emit = {
+  'update:modelValue': [value: boolean]
+  search: [conditions: SearchUsers]
+}
+
+defineProps<Props>()
+
+const emit = defineEmits<Emit>()
+
+const { updateUrlQuery, setSearchConditionsFromQuery } =
+  useEmployeeSearchQuery()
+const route = useRoute()
+
 const searchUsers = ref<SearchUsers>({
   fullName: '',
   email: '',
   authorityGroup: '',
 })
 
-const onSearch = async () => {}
+// コンポーネントマウント時にURLクエリパラメータから検索条件を復元
+onMounted(() => {
+  setSearchConditionsFromQuery(route.query, searchUsers)
+})
+
+const onSearch = async () => {
+  // URLクエリパラメータを更新
+  updateUrlQuery(searchUsers.value)
+  // 親コンポーネントに検索条件を通知
+  emit('search', searchUsers.value)
+}
 
 const authorityGroupOptions = computed(() => {
   return AUTHORITY_GROUP_OPTIONS.map((option) => ({

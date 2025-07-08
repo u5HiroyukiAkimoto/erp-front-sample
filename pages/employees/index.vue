@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { SearchUsers } from '@/components/containers/employees/types/search'
+
 definePageMeta({
   pageIcon: 'mdi-clipboard-account',
   breadcrumbs: [
@@ -10,6 +12,15 @@ definePageMeta({
 })
 
 const fetching = ref(false)
+const searchConditions = ref<SearchUsers>({
+  fullName: '',
+  email: '',
+  authorityGroup: '',
+})
+
+const onSearch = (conditions: SearchUsers) => {
+  searchConditions.value = { ...conditions }
+}
 </script>
 <template>
   <div class="flex justify-end items-center gap-2 mb-4">
@@ -20,9 +31,12 @@ const fetching = ref(false)
   </div>
 
   <div class="mb-4">
-    <ContainersEmployeesSearch v-model="fetching" />
+    <ContainersEmployeesSearch v-model="fetching" @search="onSearch" />
   </div>
   <div class="mb-4">
-    <ContainersEmployeesTable :fetching="fetching" />
+    <ContainersEmployeesTable
+      v-model:fetching="fetching"
+      :search-conditions="searchConditions"
+    />
   </div>
 </template>

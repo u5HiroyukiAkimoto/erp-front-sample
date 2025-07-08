@@ -20,11 +20,13 @@ export type UserData = {
 // テーブル表示用の社員データ
 export type TableDisplayUser = {
   id: number
-  number: number
-  last_name: string
-  first_name: string
+  userNumber: number
+  lastName: string
+  firstName: string
   fullName: string
   email: string
-  is_active: boolean
-  departmentNames: string // 部署名（複数の場合はカンマ区切り）
+  departmentName: string // 部署名（複数の場合はカンマ区切り）
+  positionName: string // 役職名
+  authorityGroup: string // 権限グループ
+  status: string // ステータス
 }
