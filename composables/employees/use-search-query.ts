@@ -7,6 +7,9 @@ export const useEmployeeSearchQuery = () => {
     searchConditions: Ref<SearchEmployees>
   ) => {
     // URLクエリから検索条件を復元
+    if (query.department_name && typeof query.department_name === 'string') {
+      searchConditions.value.departmentName = query.department_name
+    }
     if (query.full_name && typeof query.full_name === 'string') {
       searchConditions.value.fullName = query.full_name
     }
@@ -21,6 +24,9 @@ export const useEmployeeSearchQuery = () => {
   const buildQueryParams = (searchConditions: SearchEmployees) => {
     const params = new URLSearchParams()
 
+    if (searchConditions.departmentName) {
+      params.append('department_name', searchConditions.departmentName)
+    }
     if (searchConditions.fullName) {
       params.append('full_name', searchConditions.fullName)
     }

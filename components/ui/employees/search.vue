@@ -9,6 +9,7 @@ const props = defineProps<Props>()
 
 const searchConditions = defineModel<SearchEmployees>({
   default: {
+    departmentName: '',
     fullName: '',
     email: '',
     authorityGroup: '',
@@ -23,6 +24,7 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
+  searchConditions.value.departmentName = ''
   searchConditions.value.fullName = ''
   searchConditions.value.email = ''
   searchConditions.value.authorityGroup = ''
@@ -32,6 +34,25 @@ const resetForm = () => {
 <template>
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
+      <!-- 所属部署 -->
+      <v-col cols="12" md="2">
+        <UiFormTextField
+          v-model="searchConditions.departmentName"
+          label="所属部署"
+          tooltip="所属部署を入力してください"
+        />
+      </v-col>
+
+      <!-- 権限グループ -->
+      <v-col cols="12" md="2">
+        <UiFormSelect
+          v-model="searchConditions.authorityGroup"
+          label="権限グループ"
+          tooltip="権限グループを選択してください"
+          :items="props.authorityGroupOptions"
+        />
+      </v-col>
+
       <!-- 氏名 -->
       <v-col cols="12" md="4">
         <UiFormTextField
@@ -47,16 +68,6 @@ const resetForm = () => {
           v-model="searchConditions.email"
           label="メールアドレス"
           tooltip="メールアドレスを入力してください"
-        />
-      </v-col>
-
-      <!-- 権限グループ -->
-      <v-col cols="12" md="2">
-        <UiFormSelect
-          v-model="searchConditions.authorityGroup"
-          label="権限グループ"
-          tooltip="権限グループを選択してください"
-          :items="props.authorityGroupOptions"
         />
       </v-col>
     </v-row>

@@ -23,6 +23,7 @@ const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
 
 const searchEmployees = ref<SearchEmployees>({
+  departmentName: '',
   fullName: '',
   email: '',
   authorityGroup: '',
