@@ -2,6 +2,7 @@ export default defineNuxtConfig({
   ssr: false,
   app: {
     head: {
+      title: 'MTI社内管理システム',
       meta: [{ name: 'robots', content: 'noindex, nofollow' }],
     },
   },
