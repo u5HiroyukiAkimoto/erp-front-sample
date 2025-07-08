@@ -25,7 +25,7 @@ export type TableDisplayUser = {
   firstName: string
   fullName: string
   email: string
-  departmentName: string // 部署名（複数の場合はカンマ区切り）
+  departmentName: string[] // 部署名の配列
   positionName: string // 役職名
   authorityGroup: string // 権限グループ
   status: string // ステータス

@@ -100,6 +100,21 @@ const pageText = (page: number, itemsPerPage: number) => {
           :items-length="items.length"
         />
       </template>
+
+      <template #[`item.departmentName`]="{ item }">
+        <div class="d-flex flex-wrap ga-1">
+          <v-chip
+            v-for="department in item.departmentName"
+            :key="department"
+            color="primaryDark"
+            size="small"
+            variant="outlined"
+            class="text-capitalize"
+          >
+            {{ department }}
+          </v-chip>
+        </div>
+      </template>
     </v-data-table>
   </div>
 </template>
