@@ -15,7 +15,7 @@ defineProps<Props>()
 const emit = defineEmits<Emit>()
 
 const { handleApiError } = useApiErrorHandling()
-const { updateUrlQuery, setSearchConditionsFromQuery } =
+const { buildQueryParams, setSearchConditionsFromQuery } =
   useEmployeeSearchQuery()
 const route = useRoute()
 
@@ -37,7 +37,17 @@ const onSearch = async () => {
   emit('update:modelValue', true)
   try {
     // URLクエリパラメータを更新
-    updateUrlQuery(searchEmployees.value)
+    const router = useRouter()
+    const queryString = buildQueryParams(searchEmployees.value)
+
+    const query = queryString
+      ? Object.fromEntries(new URLSearchParams(queryString))
+      : {}
+
+    router.push({
+      query,
+    })
+
     // 直接storeのfetchメソッドを呼び出し
     await fetchEmployees(searchEmployees.value)
   } catch (err) {

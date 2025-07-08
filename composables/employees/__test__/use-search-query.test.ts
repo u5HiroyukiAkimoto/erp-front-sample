@@ -122,40 +122,4 @@ describe('useEmployeeSearchQuery', () => {
       expect(result).toBe('')
     })
   })
-
-  describe('updateUrlQuery', () => {
-    it('検索条件からクエリパラメータを更新する', () => {
-      const { updateUrlQuery } = useEmployeeSearchQuery()
-      const searchConditions: SearchEmployees = {
-        fullName: '田中太郎',
-        email: 'tanaka@example.com',
-        authorityGroup: 'admin',
-      }
-
-      updateUrlQuery(searchConditions)
-
-      expect(mockPush).toHaveBeenCalledWith({
-        query: {
-          full_name: '田中太郎',
-          email: 'tanaka@example.com',
-          authority_group: 'admin',
-        },
-      })
-    })
-
-    it('空の検索条件の場合はクエリをクリアする', () => {
-      const { updateUrlQuery } = useEmployeeSearchQuery()
-      const searchConditions: SearchEmployees = {
-        fullName: '',
-        email: '',
-        authorityGroup: '',
-      }
-
-      updateUrlQuery(searchConditions)
-
-      expect(mockPush).toHaveBeenCalledWith({
-        query: {},
-      })
-    })
-  })
 })

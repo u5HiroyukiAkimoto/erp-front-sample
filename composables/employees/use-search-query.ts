@@ -34,23 +34,8 @@ export const useEmployeeSearchQuery = () => {
     return params.toString()
   }
 
-  const updateUrlQuery = (searchConditions: SearchEmployees) => {
-    const router = useRouter()
-    const queryString = buildQueryParams(searchConditions)
-
-    // クエリパラメータが空の場合はクエリをクリア
-    const query = queryString
-      ? Object.fromEntries(new URLSearchParams(queryString))
-      : {}
-
-    router.push({
-      query,
-    })
-  }
-
   return {
     buildQueryParams,
     setSearchConditionsFromQuery,
-    updateUrlQuery,
   }
 }
