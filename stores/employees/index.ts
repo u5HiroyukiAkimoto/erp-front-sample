@@ -1,12 +1,12 @@
 import type { employeeData } from '@/components/containers/employees/types'
-import type { SearchUsers } from '@/components/containers/employees/types/search'
+import type { SearchEmployees } from '@/components/containers/employees/types/search'
 import type { GetEmployeesResponse } from '@/stores/employees/types/api'
 
 export const useEmployeeStore = defineStore('employee', () => {
   const { get } = useAuthenticatedFetch()
   const employees = ref<employeeData[]>([])
 
-  const fetchEmployees = async (searchQuery?: SearchUsers) => {
+  const fetchEmployees = async (searchQuery?: SearchEmployees) => {
     // 検索パラメータがある場合はクエリパラメータとして付与
     let url = '/v1/employees'
 

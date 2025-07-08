@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SearchUsers } from '@/components/containers/employees/types/search'
+import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
 definePageMeta({
   pageIcon: 'mdi-clipboard-account',
@@ -19,7 +19,7 @@ const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
 
 // 初期データ取得用の検索条件
-const initialSearchConditions = ref<SearchUsers>({
+const initialSearchConditions = ref<SearchEmployees>({
   fullName: '',
   email: '',
   authorityGroup: '',

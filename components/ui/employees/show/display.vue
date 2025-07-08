@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/employees/edit/types'
+import type { EmployeeData } from '@/components/containers/employees/edit/types'
 import {
   DEPARTMENT_ID_OPTIONS,
   AUTHORITY_GROUP_OPTIONS,
 } from '@/constants/employees'
 
 type Props = {
-  items: UsersEditData
+  items: EmployeeData
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<Props>(), {
     id: null,
     lastName: '',
     firstName: '',
-    userNumber: '',
+    employeeNumber: '',
     email: '',
     departmentName: null,
     departmentNumber: null,
@@ -59,7 +59,7 @@ const onClickToEditPage = () => {
     />
 
     <UiFormRowDisplay
-      v-model="items.userNumber"
+      v-model="items.employeeNumber"
       label="社員番号"
       tooltip="社員番号を入力"
       class="lg:border-l lg:border-r border-t"

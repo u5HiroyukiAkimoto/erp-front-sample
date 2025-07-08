@@ -6,7 +6,7 @@ const items = {
   id: userId,
   lastName: '山田',
   firstName: '太郎',
-  userNumber: '123',
+  employeeNumber: '123',
   email: 'yamada@mail.com',
   departmentName: 1,
   departmentNumber: 11,

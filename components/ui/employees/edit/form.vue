@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees/'
 import type {
-  UserData as UsersEditData,
+  EmployeeData,
   departmentOption,
 } from '@/components/containers/employees/edit/types'
 
-const formData = defineModel<UsersEditData>({
+const formData = defineModel<EmployeeData>({
   default: {
     lastName: '',
     firstName: '',
-    userNumber: '',
+    employeeNumber: '',
     email: '',
     departmentName: null,
     departmentNumber: null,
@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'users-new')
+const isNewPage = computed(() => route.name === 'employees-new')
 
 // フォーム送信
 const handleSubmit = () => {
@@ -59,7 +59,7 @@ const handleSubmit = () => {
       />
 
       <UiFormRowTextField
-        v-model="formData.userNumber"
+        v-model="formData.employeeNumber"
         :required="true"
         label="社員番号"
         tooltip="社員番号を入力"

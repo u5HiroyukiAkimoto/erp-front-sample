@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
-import type { SearchUsers } from '@/components/containers/employees/types/search'
+import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
 type Props = {
   modelValue?: boolean
@@ -22,7 +22,7 @@ const route = useRoute()
 const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
 
-const searchUsers = ref<SearchUsers>({
+const searchEmployees = ref<SearchEmployees>({
   fullName: '',
   email: '',
   authorityGroup: '',
@@ -30,16 +30,16 @@ const searchUsers = ref<SearchUsers>({
 
 // コンポーネントマウント時にURLクエリパラメータから検索条件を復元
 onMounted(() => {
-  setSearchConditionsFromQuery(route.query, searchUsers)
+  setSearchConditionsFromQuery(route.query, searchEmployees)
 })
 
 const onSearch = async () => {
   emit('update:modelValue', true)
   try {
     // URLクエリパラメータを更新
-    updateUrlQuery(searchUsers.value)
+    updateUrlQuery(searchEmployees.value)
     // 直接storeのfetchメソッドを呼び出し
-    await fetchEmployees(searchUsers.value)
+    await fetchEmployees(searchEmployees.value)
   } catch (err) {
     handleApiError(err, '社員データの検索に失敗しました。')
   } finally {
@@ -65,7 +65,7 @@ const authorityGroupOptions = computed(() => {
     </div>
 
     <UiEmployeesSearch
-      v-model="searchUsers"
+      v-model="searchEmployees"
       :authority-group-options="authorityGroupOptions"
       @submit="onSearch"
     />

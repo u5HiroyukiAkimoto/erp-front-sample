@@ -1,8 +1,8 @@
-export type UserData = {
+export type EmployeeData = {
   id: number | null // ユーザーID
   lastName: string // 姓
   firstName: string // 名
-  userNumber: string // 社員番号
+  employeeNumber: string // 社員番号
   email: string // メールアドレス
   departmentName: number | null // 所属部署
   departmentNumber: number | null // 所属部署コード

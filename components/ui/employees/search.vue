@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
-import type { SearchUsers } from '@/components/containers/employees/types/search'
+import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
 type Props = {
   authorityGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
 }
 const props = defineProps<Props>()
 
-const searchConditions = defineModel<SearchUsers>({
+const searchConditions = defineModel<SearchEmployees>({
   default: {
     fullName: '',
     email: '',

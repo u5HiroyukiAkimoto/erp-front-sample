@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/employees/edit/types'
+import type { EmployeeData } from '@/components/containers/employees/edit/types'
 // const snackbarStore = useSnackbarStore()
 
 const route = useRoute()
 const id = Number(route.params.id)
-const isNewPage = computed(() => route.name === 'users-new')
+const isNewPage = computed(() => route.name === 'employees-new')
 const isFetching = ref(false)
 
-const formData = defineModel<UsersEditData>({
+const formData = defineModel<EmployeeData>({
   default: {
     lastName: '',
     firstName: '',
-    userNumber: '',
+    employeeNumber: '',
     email: '',
     departmentName: null,
     departmentNumber: null,
@@ -25,10 +25,10 @@ const onSubmit = async () => {
 
 const onClickCancel = () => {
   if (isNewPage.value) {
-    navigateTo({ name: 'users' })
+    navigateTo({ name: 'employees' })
     return
   }
-  navigateTo({ name: 'users-id', params: { id } })
+  navigateTo({ name: 'employees-id', params: { id } })
 }
 </script>
 

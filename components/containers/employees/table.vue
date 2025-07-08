@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {
   employeeData,
-  TableDisplayUser,
+  TableDisplayEmployee,
 } from '@/components/containers/employees/types'
 
 type Props = {
@@ -12,10 +12,10 @@ const { fetching } = defineProps<Props>()
 const employeeStore = useEmployeeStore()
 const { employees } = storeToRefs(employeeStore)
 
-const formattedItems = computed<TableDisplayUser[]>(() =>
+const formattedItems = computed<TableDisplayEmployee[]>(() =>
   employees.value.map((employee: employeeData) => ({
     id: employee.id,
-    userNumber: employee.number,
+    employeeNumber: employee.number,
     lastName: employee.lastName,
     firstName: employee.firstName,
     fullName: `${employee.lastName} ${employee.firstName}`,

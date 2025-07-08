@@ -3,7 +3,7 @@ export const PER_PAGE_OPTIONS = [5, 10, 25, 50, 100, 200] as const
 export const EMPLOYEE_TABLE_HEADERS = [
   {
     title: '社員番号',
-    value: 'userNumber',
+    value: 'employeeNumber',
     sortable: true,
     cellProps: { class: 'text-nowrap' },
     headerProps: { class: '!bg-primary-light text-nowrap' },

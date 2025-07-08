@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/employees/edit/types'
+import type { EmployeeData } from '@/components/containers/employees/edit/types'
 definePageMeta({
   pageIcon: 'mdi-clipboard-account',
   breadcrumbs: [
@@ -14,11 +14,11 @@ definePageMeta({
   ],
 })
 
-const formData = defineModel<UsersEditData>({
+const formData = defineModel<EmployeeData>({
   default: {
     lastName: '',
     firstName: '',
-    userNumber: '',
+    employeeNumber: '',
     email: '',
     departmentName: null,
     departmentNumber: null,

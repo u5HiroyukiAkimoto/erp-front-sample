@@ -18,9 +18,9 @@ export type employeeData = {
 }
 
 // テーブル表示用の社員データ
-export type TableDisplayUser = {
+export type TableDisplayEmployee = {
   id: number
-  userNumber: number
+  employeeNumber: number
   lastName: string
   firstName: string
   fullName: string

@@ -1,10 +1,10 @@
 import type { LocationQuery } from 'vue-router'
-import type { SearchUsers } from '@/components/containers/employees/types/search'
+import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
 export const useEmployeeSearchQuery = () => {
   const setSearchConditionsFromQuery = (
     query: LocationQuery,
-    searchConditions: Ref<SearchUsers>
+    searchConditions: Ref<SearchEmployees>
   ) => {
     // URLクエリから検索条件を復元
     if (query.full_name && typeof query.full_name === 'string') {
@@ -18,7 +18,7 @@ export const useEmployeeSearchQuery = () => {
     }
   }
 
-  const buildQueryParams = (searchConditions: SearchUsers) => {
+  const buildQueryParams = (searchConditions: SearchEmployees) => {
     const params = new URLSearchParams()
 
     if (searchConditions.fullName) {
@@ -34,7 +34,7 @@ export const useEmployeeSearchQuery = () => {
     return params.toString()
   }
 
-  const updateUrlQuery = (searchConditions: SearchUsers) => {
+  const updateUrlQuery = (searchConditions: SearchEmployees) => {
     const router = useRouter()
     const queryString = buildQueryParams(searchConditions)
 
