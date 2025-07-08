@@ -2,14 +2,22 @@
 import type { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
 import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
+type DepartmentOption = {
+  value: number
+  title: string
+}
+
 type Props = {
   authorityGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
+  departmentOptions: DepartmentOption[]
 }
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  departmentOptions: () => [],
+})
 
 const searchConditions = defineModel<SearchEmployees>({
   default: {
-    departmentName: '',
+    departmentId: null,
     fullName: '',
     email: '',
     authorityGroup: '',
@@ -24,7 +32,7 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
-  searchConditions.value.departmentName = ''
+  searchConditions.value.departmentId = null
   searchConditions.value.fullName = ''
   searchConditions.value.email = ''
   searchConditions.value.authorityGroup = ''
@@ -36,10 +44,12 @@ const resetForm = () => {
     <v-row dense>
       <!-- 所属部署 -->
       <v-col cols="12" md="2">
-        <UiFormTextField
-          v-model="searchConditions.departmentName"
+        <UiFormAutocomplete
+          v-model="searchConditions.departmentId"
           label="所属部署"
-          tooltip="所属部署を入力してください"
+          tooltip="所属部署を選択してください"
+          :items="props.departmentOptions"
+          placeholder="所属部署を選択"
         />
       </v-col>
 

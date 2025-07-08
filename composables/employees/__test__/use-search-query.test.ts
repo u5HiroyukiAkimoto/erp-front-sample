@@ -23,14 +23,14 @@ describe('useEmployeeSearchQuery', () => {
         fullName: '',
         email: '',
         authorityGroup: '',
-        departmentName: '',
+        departmentId: null,
       })
 
       const query = {
         full_name: '田中太郎',
         email: 'tanaka@example.com',
         authority_group: 'admin',
-        department_name: '',
+        department_id: '1',
       }
 
       setSearchConditionsFromQuery(query, searchConditions)
@@ -38,7 +38,7 @@ describe('useEmployeeSearchQuery', () => {
       expect(searchConditions.value.fullName).toBe('田中太郎')
       expect(searchConditions.value.email).toBe('tanaka@example.com')
       expect(searchConditions.value.authorityGroup).toBe('admin')
-      expect(searchConditions.value.departmentName).toBe('')
+      expect(searchConditions.value.departmentId).toBe(1)
     })
 
     it('一部のクエリパラメータが存在しない場合は初期値を維持する', () => {
@@ -47,7 +47,7 @@ describe('useEmployeeSearchQuery', () => {
         fullName: '',
         email: '',
         authorityGroup: '',
-        departmentName: '',
+        departmentId: null,
       })
 
       const query = {
@@ -60,7 +60,7 @@ describe('useEmployeeSearchQuery', () => {
       expect(searchConditions.value.fullName).toBe('田中太郎')
       expect(searchConditions.value.email).toBe('')
       expect(searchConditions.value.authorityGroup).toBe('')
-      expect(searchConditions.value.departmentName).toBe('')
+      expect(searchConditions.value.departmentId).toBe(null)
     })
 
     it('配列形式のクエリパラメータは無視する', () => {
@@ -69,14 +69,14 @@ describe('useEmployeeSearchQuery', () => {
         fullName: '',
         email: '',
         authorityGroup: '',
-        departmentName: '',
+        departmentId: null,
       })
 
       const query = {
         full_name: ['田中太郎', '佐藤花子'], // 配列形式
         email: 'tanaka@example.com',
         authority_group: 'admin',
-        department_name: '',
+        department_id: ['1', '2'], // 配列形式
       }
 
       setSearchConditionsFromQuery(query, searchConditions)
@@ -84,7 +84,7 @@ describe('useEmployeeSearchQuery', () => {
       expect(searchConditions.value.fullName).toBe('')
       expect(searchConditions.value.email).toBe('tanaka@example.com')
       expect(searchConditions.value.authorityGroup).toBe('admin')
-      expect(searchConditions.value.departmentName).toBe('')
+      expect(searchConditions.value.departmentId).toBe(null)
     })
   })
 
@@ -95,13 +95,13 @@ describe('useEmployeeSearchQuery', () => {
         fullName: '田中太郎',
         email: 'tanaka@example.com',
         authorityGroup: 'admin',
-        departmentName: '営業部',
+        departmentId: 1,
       }
 
       const result = buildQueryParams(searchConditions)
 
       expect(result).toBe(
-        'department_name=%E5%96%B6%E6%A5%AD%E9%83%A8&full_name=%E7%94%B0%E4%B8%AD%E5%A4%AA%E9%83%8E&email=tanaka%40example.com&authority_group=admin'
+        'department_id=1&full_name=%E7%94%B0%E4%B8%AD%E5%A4%AA%E9%83%8E&email=tanaka%40example.com&authority_group=admin'
       )
     })
 
@@ -111,7 +111,7 @@ describe('useEmployeeSearchQuery', () => {
         fullName: '田中太郎',
         email: '',
         authorityGroup: '',
-        departmentName: '',
+        departmentId: null,
       }
 
       const result = buildQueryParams(searchConditions)
@@ -125,7 +125,7 @@ describe('useEmployeeSearchQuery', () => {
         fullName: '',
         email: '',
         authorityGroup: '',
-        departmentName: '',
+        departmentId: null,
       }
 
       const result = buildQueryParams(searchConditions)

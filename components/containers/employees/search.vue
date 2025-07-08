@@ -22,16 +22,40 @@ const route = useRoute()
 const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
 
+// 部門データの取得（他のストアと同様の実装を想定）
+// 実際の実装では適切なストアを使用してください
+const departments = ref<Array<{ id: number; name: string }>>([])
+
+// 部門データを取得する関数（実際のAPIに合わせて実装してください）
+const fetchDepartments = async () => {
+  try {
+    // ここで実際の部門データを取得
+    // 例: const response = await $fetch('/api/departments')
+    // departments.value = response.data
+
+    // 仮のデータ（実際の実装時は削除してください）
+    departments.value = [
+      { id: 1, name: '営業部' },
+      { id: 2, name: '開発部' },
+      { id: 3, name: '総務部' },
+      { id: 4, name: '人事部' },
+    ]
+  } catch (error) {
+    console.error('部門データの取得に失敗しました:', error)
+  }
+}
+
 const searchEmployees = ref<SearchEmployees>({
-  departmentName: '',
+  departmentId: null,
   fullName: '',
   email: '',
   authorityGroup: '',
 })
 
 // コンポーネントマウント時にURLクエリパラメータから検索条件を復元
-onMounted(() => {
+onMounted(async () => {
   setSearchConditionsFromQuery(route.query, searchEmployees)
+  await fetchDepartments() // 部門データの取得
 })
 
 const onSearch = async () => {
@@ -64,6 +88,13 @@ const authorityGroupOptions = computed(() => {
     value: option.value,
   }))
 })
+
+const departmentOptions = computed(() => {
+  return departments.value.map((dept) => ({
+    value: dept.id,
+    title: dept.name,
+  }))
+})
 </script>
 
 <template>
@@ -78,6 +109,7 @@ const authorityGroupOptions = computed(() => {
     <UiEmployeesSearch
       v-model="searchEmployees"
       :authority-group-options="authorityGroupOptions"
+      :department-options="departmentOptions"
       @submit="onSearch"
     />
   </div>
