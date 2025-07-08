@@ -7,7 +7,7 @@ export type Department = {
 }
 
 // 社員データ
-export type UserData = {
+export type employeeData = {
   id: number // 社員ID
   number: number // 社員番号
   last_name: string // 姓

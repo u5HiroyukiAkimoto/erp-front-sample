@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type {
-  UserData,
+  employeeData,
   TableDisplayUser,
 } from '@/components/containers/employees/types'
 
@@ -13,7 +13,7 @@ const employeeStore = useEmployeeStore()
 const { employees } = storeToRefs(employeeStore)
 
 const formattedItems = computed<TableDisplayUser[]>(() =>
-  employees.value.map((employee: UserData) => ({
+  employees.value.map((employee: employeeData) => ({
     id: employee.id,
     userNumber: employee.number,
     lastName: employee.last_name,
