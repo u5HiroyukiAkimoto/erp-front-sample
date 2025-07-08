@@ -50,5 +50,3 @@ export const AUTHORITY_GROUP_OPTIONS = [
     value: 3,
   },
 ]
-
-export const PER_PAGE_OPTIONS = [5, 10, 25, 50, 100, 200] as const
