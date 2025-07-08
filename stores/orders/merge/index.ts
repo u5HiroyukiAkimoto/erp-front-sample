@@ -8,8 +8,7 @@ import type {
 import type { SearchOrders } from '@/components/containers/orders/types/search'
 
 export const useOrderMergeStore = defineStore('orderMerge', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get } = useAuthenticatedFetch()
   const orders = ref<OrderData[]>([])
   const targetOrder = ref<{ id: number; code: string; name: string } | null>(
     null
@@ -23,9 +22,7 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
       ...query,
     }
 
-    const response = await $fetch<OrderApiResponse[]>('/v1/orders', {
-      method: 'GET',
-      baseURL: BASE_URL,
+    const response = await get<OrderApiResponse[]>('/v1/orders', {
       params,
     })
 
@@ -44,12 +41,8 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
   }
 
   const fetchOrder = async (targetOrderId: number | string) => {
-    const response = await $fetch<GetOrderResponseById>(
-      `/v1/orders/${targetOrderId}`,
-      {
-        method: 'GET',
-        baseURL: BASE_URL,
-      }
+    const response = await get<GetOrderResponseById>(
+      `/v1/orders/${targetOrderId}`
     )
     return response
   }
@@ -94,9 +87,7 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
       }
     })
 
-    const response = await $fetch<OrderApiResponse[]>('/v1/orders', {
-      method: 'GET',
-      baseURL: BASE_URL,
+    const response = await get<OrderApiResponse[]>('/v1/orders', {
       params,
     })
 

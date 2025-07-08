@@ -42,7 +42,7 @@ export const initialCreditFormData: TransactionCreditFormData = {
 }
 
 export const useCreditStore = defineStore('credit', () => {
-  const runtimeConfig = useRuntimeConfig()
+  const { get, post, put, delete: del } = useAuthenticatedFetch()
   const formData = ref<TransactionCreditFormData>({ ...initialCreditFormData })
 
   const updateConstructionName = (constructionName: string) => {
@@ -163,10 +163,7 @@ export const useCreditStore = defineStore('credit', () => {
 
   // 入金情報を取得 (GET)
   const getCreditData = async (id: string): Promise<void> => {
-    const apiData = await $fetch<GetCreditApiResponse>(`/v1/credits/${id}`, {
-      method: 'GET',
-      baseURL: runtimeConfig.public.config.baseURL,
-    })
+    const apiData = await get<GetCreditApiResponse>(`/v1/credits/${id}`)
 
     // apiData.debit_categoryをnumberの配列に変換する
     const paymentMethod = convertCreditCategoryToNumbers(apiData.credit_method)
@@ -248,29 +245,18 @@ export const useCreditStore = defineStore('credit', () => {
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
     const params = convertCreditSaveParams(formData.value)
-    await $fetch('/v1/credits', {
-      method: 'POST',
-      baseURL: runtimeConfig.public.config.baseURL,
-      body: params,
-    })
+    await post('/v1/credits', params)
   }
 
   // 入金情報を更新 (PUT)
   const putCreditData = async (id: string) => {
     const params = convertCreditSaveParams(formData.value)
-    const responseData = await $fetch(`/v1/credits/${id}`, {
-      method: 'PUT',
-      baseURL: runtimeConfig.public.config.baseURL,
-      body: params,
-    })
+    const responseData = await put(`/v1/credits/${id}`, params)
     return responseData
   }
 
   const deleteCreditData = async (id: string): Promise<void> => {
-    await $fetch(`/v1/credits/${id}`, {
-      method: 'DELETE',
-      baseURL: runtimeConfig.public.config.baseURL,
-    })
+    await del(`/v1/credits/${id}`)
   }
 
   return {

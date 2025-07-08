@@ -2,15 +2,11 @@ import type { SupplierData } from '@/stores/suppliers/types'
 import type { SupplierApiResponse } from '@/stores/suppliers/types/api'
 
 export const useSupplierStore = defineStore('supplier', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get } = useAuthenticatedFetch()
   const suppliers = ref<SupplierData[]>([])
 
   const fetchSuppliers = async () => {
-    const response = await $fetch<SupplierApiResponse[]>('/v1/suppliers', {
-      method: 'GET',
-      baseURL: BASE_URL,
-    })
+    const response = await get<SupplierApiResponse[]>('/v1/suppliers')
 
     suppliers.value = response.map((supplier) => ({
       id: supplier.id,

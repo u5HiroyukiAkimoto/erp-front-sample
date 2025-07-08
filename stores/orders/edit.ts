@@ -22,8 +22,7 @@ export const initialOrdersFormData: OrdersEditData = {
 }
 
 export const useOrderEditStore = defineStore('orderEdit', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get, post, put } = useAuthenticatedFetch()
   const order = ref<OrdersEditData>({ ...initialOrdersFormData })
 
   const resetOrder = () => {
@@ -31,13 +30,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
   }
 
   const getOrderById = async (orderId: number) => {
-    const response = await $fetch<GetOrderResponseById>(
-      `/v1/orders/${orderId}`,
-      {
-        method: 'GET',
-        baseURL: BASE_URL,
-      }
-    )
+    const response = await get<GetOrderResponseById>(`/v1/orders/${orderId}`)
     order.value = {
       id: response.id,
       code: response.code,
@@ -69,20 +62,12 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
 
   const postOrder = async () => {
     const body = convertOrderSaveParams()
-    await $fetch<{}>('/v1/orders', {
-      method: 'POST',
-      baseURL: BASE_URL,
-      body,
-    })
+    await post<{}>('/v1/orders', body)
   }
 
   const putOrder = async (orderId: number) => {
     const body = convertOrderSaveParams()
-    await $fetch<{}>(`/v1/orders/${orderId}`, {
-      method: 'PUT',
-      baseURL: BASE_URL,
-      body,
-    })
+    await put<{}>(`/v1/orders/${orderId}`, body)
   }
 
   return {

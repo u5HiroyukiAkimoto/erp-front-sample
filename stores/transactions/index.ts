@@ -9,21 +9,16 @@ import type { TransactionsTableItem } from '~/components/containers/transactions
 import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useTransactionStore = defineStore('transaction', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get } = useAuthenticatedFetch()
   const credits = ref<GetCreditApiResponse[]>([])
   const debits = ref<GetDebitApiResponse[]>([])
 
   const fetchTransactionsData = async (query?: LocationQuery) => {
     const [creditsResponse, debitsResponse] = await Promise.all([
-      $fetch<GetCreditApiResponse[]>('/v1/credits', {
-        method: 'GET',
-        baseURL: BASE_URL,
+      get<GetCreditApiResponse[]>('/v1/credits', {
         params: query,
       }),
-      $fetch<GetDebitApiResponse[]>('/v1/debits', {
-        method: 'GET',
-        baseURL: BASE_URL,
+      get<GetDebitApiResponse[]>('/v1/debits', {
         params: query,
       }),
     ])
@@ -32,17 +27,13 @@ export const useTransactionStore = defineStore('transaction', () => {
   }
 
   const fetchCredits = async (query?: LocationQuery) => {
-    credits.value = await $fetch<GetCreditApiResponse[]>('/v1/credits', {
-      method: 'GET',
-      baseURL: BASE_URL,
+    credits.value = await get<GetCreditApiResponse[]>('/v1/credits', {
       params: query,
     })
   }
 
   const fetchDebits = async (query?: LocationQuery) => {
-    debits.value = await $fetch<GetDebitApiResponse[]>('/v1/debits', {
-      method: 'GET',
-      baseURL: BASE_URL,
+    debits.value = await get<GetDebitApiResponse[]>('/v1/debits', {
       params: query,
     })
   }

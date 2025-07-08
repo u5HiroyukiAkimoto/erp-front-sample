@@ -7,8 +7,7 @@ import type {
 import type { SearchOrders } from '@/components/containers/orders/types/search'
 
 export const useOrderStore = defineStore('order', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get } = useAuthenticatedFetch()
   const orders = ref<OrderData[]>([])
 
   const fetchOrders = async (query?: LocationQuery) => {
@@ -16,9 +15,7 @@ export const useOrderStore = defineStore('order', () => {
       ...query,
     }
 
-    const response = await $fetch<OrderApiResponse[]>('/v1/orders', {
-      method: 'GET',
-      baseURL: BASE_URL,
+    const response = await get<OrderApiResponse[]>('/v1/orders', {
       params,
     })
 
@@ -58,9 +55,7 @@ export const useOrderStore = defineStore('order', () => {
       }
     })
 
-    const response = await $fetch<OrderApiResponse[]>('/v1/orders', {
-      method: 'GET',
-      baseURL: BASE_URL,
+    const response = await get<OrderApiResponse[]>('/v1/orders', {
       params,
     })
 

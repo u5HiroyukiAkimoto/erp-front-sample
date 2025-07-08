@@ -2,15 +2,11 @@ import type { ProjectData } from '@/stores/projects/types'
 import type { ProjectApiResponse } from '@/stores/projects/types/api'
 
 export const useProjectStore = defineStore('project', () => {
-  const runtimeConfig = useRuntimeConfig()
-  const BASE_URL = runtimeConfig.public.config.baseURL
+  const { get } = useAuthenticatedFetch()
   const projects = ref<ProjectData[]>([])
 
   const fetchProjects = async () => {
-    const response = await $fetch<ProjectApiResponse[]>('/v1/projects', {
-      method: 'GET',
-      baseURL: BASE_URL,
-    })
+    const response = await get<ProjectApiResponse[]>('/v1/projects')
 
     projects.value = response.map((project) => ({
       id: Number(project.id),
