@@ -219,7 +219,6 @@ export const useCreditStore = defineStore('credit', () => {
       branch_code: data.branchCode,
       supplier_id: Number(data.supplierId),
       category_id: data.categoryId,
-      employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
       order_number: data.orderNumber,
       credit_date: convertDate(data.creditDate),
       amount_pre_tax: Number(data.amountPreTax),

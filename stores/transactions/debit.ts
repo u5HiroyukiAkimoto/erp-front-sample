@@ -229,7 +229,6 @@ export const useDebitStore = defineStore('debit', () => {
       invoice_issue_date: convertDate(data.invoiceIssueDate),
       recording_date: convertDate(data.recordingDate),
       remarks: data.remarks,
-      employee_id: 0, // FIXME: 後でログインユーザーのIDを取得するように変更
     }
 
     return params
