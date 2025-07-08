@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
+import type { UserData as UsersEditData } from '@/components/containers/employees/edit/types'
 import {
   DEPARTMENT_ID_OPTIONS,
   AUTHORITY_GROUP_OPTIONS,
-} from '@/constants/users'
+} from '@/constants/employees'
 
 type Props = {
   items: UsersEditData

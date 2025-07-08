@@ -56,7 +56,7 @@ export const MENU_ITEMS = [
   {
     title: 'ユーザー管理',
     icon: 'mdi-clipboard-account',
-    to: '/users',
+    to: '/employees',
   },
   {
     title: '工事台帳管理',

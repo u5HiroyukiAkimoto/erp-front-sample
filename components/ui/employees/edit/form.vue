@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { AUTHORITY_GROUP_OPTIONS } from '@/constants/users/'
+import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees/'
 import type {
   UserData as UsersEditData,
   departmentOption,
-} from '@/components/containers/users/edit/types'
+} from '@/components/containers/employees/edit/types'
 
 const formData = defineModel<UsersEditData>({
   default: {

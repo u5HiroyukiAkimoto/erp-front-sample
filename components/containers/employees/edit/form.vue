@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
+import type { UserData as UsersEditData } from '@/components/containers/employees/edit/types'
 // const snackbarStore = useSnackbarStore()
 
 const route = useRoute()
@@ -34,7 +34,7 @@ const onClickCancel = () => {
 
 <template>
   <UiLoading :is-fetching />
-  <UiUsersEditForm
+  <UiEmployeesEditForm
     v-model="formData"
     @submit="onSubmit"
     @cancel="onClickCancel"

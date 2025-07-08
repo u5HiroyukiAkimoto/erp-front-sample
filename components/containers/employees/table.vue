@@ -80,14 +80,14 @@ const BASE_PER_PAGE = 25
 
 const router = useRouter()
 const onClickRow = (id: number | string) => {
-  router.push(`/users/${id}`)
+  router.push(`/employees/${id}`)
 }
 
 const fetching = ref(false)
 </script>
 
 <template>
-  <UiUsersTable
+  <UiEmployeesTable
     :items="formattedItems"
     :per-page="BASE_PER_PAGE"
     :loading="fetching"

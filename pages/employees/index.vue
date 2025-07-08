@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumbs: [
     {
       title: 'ユーザー管理',
-      to: '/users',
+      to: '/employees',
     },
   ],
 })
@@ -13,16 +13,16 @@ const fetching = ref(false)
 </script>
 <template>
   <div class="flex justify-end items-center gap-2 mb-4">
-    <v-btn color="primaryDark" to="/users/new">
+    <v-btn color="primaryDark" to="/employees/new">
       個別登録
       <v-icon class="ml-1">mdi-plus</v-icon>
     </v-btn>
   </div>
 
   <div class="mb-4">
-    <ContainersUsersSearch v-model="fetching" />
+    <ContainersEmployeesSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersUsersTable :fetching="fetching" />
+    <ContainersEmployeesTable :fetching="fetching" />
   </div>
 </template>

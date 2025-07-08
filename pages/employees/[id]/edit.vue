@@ -4,11 +4,11 @@ definePageMeta({
   breadcrumbs: [
     {
       title: 'ユーザー管理',
-      to: '/users',
+      to: '/employees',
     },
     {
       title: 'ユーザーの編集',
-      to: '/users/${id}/edit',
+      to: '/employees/${id}/edit',
     },
   ],
 })
@@ -24,13 +24,13 @@ definePageMeta({
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersUsersEditForm />
+        <ContainersEmployeesEditForm />
       </div>
     </v-card-item>
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" to="/users">
+    <v-btn color="primaryDark" class="mt-4" to="/employees">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       一覧へ戻る
     </v-btn>

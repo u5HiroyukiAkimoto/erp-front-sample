@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AUTHORITY_GROUP_OPTIONS } from '@/constants/users'
-import type { SearchUsers } from '@/components/containers/users/types/search'
+import type { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
+import type { SearchUsers } from '@/components/containers/employees/types/search'
 
 type Props = {
   authorityGroupOptions: typeof AUTHORITY_GROUP_OPTIONS

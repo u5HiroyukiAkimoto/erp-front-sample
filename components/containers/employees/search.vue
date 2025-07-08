@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { AUTHORITY_GROUP_OPTIONS } from '@/constants/users'
-import type { SearchUsers } from '@/components/containers/users/types/search'
+import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
+import type { SearchUsers } from '@/components/containers/employees/types/search'
 
 const searchUsers = ref<SearchUsers>({
   fullName: '',
@@ -27,7 +27,7 @@ const authorityGroupOptions = computed(() => {
       </div>
     </div>
 
-    <UiUsersSearch
+    <UiEmployeesSearch
       v-model="searchUsers"
       :authority-group-options="authorityGroupOptions"
       @submit="onSearch"

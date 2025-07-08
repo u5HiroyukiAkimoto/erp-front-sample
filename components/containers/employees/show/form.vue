@@ -16,11 +16,11 @@ const items = {
 const isFetching = ref(false)
 
 const onClickToEditPage = () => {
-  navigateTo(`/users/${userId}/edit`)
+  navigateTo(`/employees/${userId}/edit`)
 }
 </script>
 
 <template>
   <UiLoading :is-fetching="isFetching" />
-  <UiUsersShowDisplay :items @to-edit-page="onClickToEditPage" />
+  <UiEmployeesShowDisplay :items @to-edit-page="onClickToEditPage" />
 </template>

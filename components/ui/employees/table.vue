@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { PER_PAGE_OPTIONS } from '~/constants/users'
-import type { TableDisplayUser } from '@/components/containers/users/types'
+import { PER_PAGE_OPTIONS } from '~/constants/employees'
+import type { TableDisplayUser } from '@/components/containers/employees/types'
 
 type Props = {
   items: TableDisplayUser[]

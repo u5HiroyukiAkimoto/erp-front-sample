@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
+import type { UserData as UsersEditData } from '@/components/containers/employees/edit/types'
 definePageMeta({
   pageIcon: 'mdi-clipboard-account',
   breadcrumbs: [
     {
       title: 'ユーザー管理',
-      to: '/users',
+      to: '/employees',
     },
     {
       title: 'ユーザーの新規登録',
-      to: '/users/new',
+      to: '/employees/new',
     },
   ],
 })
@@ -45,11 +45,11 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersUsersEditForm v-model="formData" />
+      <ContainersEmployeesEditForm v-model="formData" />
     </v-card-item>
   </v-card>
 
-  <v-btn color="primaryDark" class="mt-4" to="/users">
+  <v-btn color="primaryDark" class="mt-4" to="/employees">
     <v-icon left class="mr-2">mdi-arrow-left</v-icon>
     一覧へ戻る
   </v-btn>
