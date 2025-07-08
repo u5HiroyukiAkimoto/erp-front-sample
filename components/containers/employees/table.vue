@@ -16,14 +16,14 @@ const formattedItems = computed<TableDisplayUser[]>(() =>
   employees.value.map((employee: employeeData) => ({
     id: employee.id,
     userNumber: employee.number,
-    lastName: employee.last_name,
-    firstName: employee.first_name,
-    fullName: `${employee.last_name} ${employee.first_name}`,
+    lastName: employee.lastName,
+    firstName: employee.firstName,
+    fullName: `${employee.lastName} ${employee.firstName}`,
     email: employee.email,
     departmentName: employee.departments.map((dept) => dept.name).join(', '),
     positionName: '役職名', // APIにpositionがないため仮の値
     authorityGroup: '権限グループ', // APIにauthorityGroupがないため仮の値
-    status: employee.is_active ? '在籍' : '退職',
+    status: employee.isActive ? '在籍' : '退職',
   }))
 )
 

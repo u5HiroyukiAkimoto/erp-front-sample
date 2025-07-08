@@ -10,10 +10,10 @@ export type Department = {
 export type employeeData = {
   id: number // 社員ID
   number: number // 社員番号
-  last_name: string // 姓
-  first_name: string // 名
+  lastName: string // 姓
+  firstName: string // 名
   email: string // メールアドレス
-  is_active: boolean // 有効フラグ
+  isActive: boolean // 有効フラグ
   departments: Department[] // 部署情報
 }
 

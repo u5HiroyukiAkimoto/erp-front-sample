@@ -29,10 +29,10 @@ export const useEmployeeStore = defineStore('employee', () => {
     employees.value = response.map((employee) => ({
       id: employee.id,
       number: employee.number,
-      last_name: employee.last_name,
-      first_name: employee.first_name,
+      lastName: employee.last_name,
+      firstName: employee.first_name,
       email: employee.email,
-      is_active: employee.is_active,
+      isActive: employee.is_active,
       departments: employee.departments,
     }))
   }
