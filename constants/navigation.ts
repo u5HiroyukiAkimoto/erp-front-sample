@@ -76,7 +76,17 @@ export const MENU_ITEMS = [
   {
     title: '管理者管理',
     icon: 'mdi-account-circle',
-    to: '',
+    to: '/administrators',
+    subLinks: [
+      {
+        title: '管理者情報',
+        to: 'administrators',
+      },
+      {
+        title: '権限グループ',
+        to: '/administrators/rolls',
+      },
+    ],
   },
   {
     title: 'マスター管理',
