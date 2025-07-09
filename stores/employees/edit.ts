@@ -73,11 +73,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       first_name: employee.value.firstName,
       email: employee.value.email,
       department_ids: employee.value.departmentIds ?? [],
-    }
-
-    // role_idがnullでない場合のみ追加
-    if (employee.value.roleId !== null) {
-      requestData.role_id = employee.value.roleId
+      role_id: employee.value.roleId ?? null, // FIXME: 選択されていない場合デフォルト値を入れる
     }
 
     return requestData
@@ -95,11 +91,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       email: employee.value.email,
       is_active: employee.value.isActive ?? true, // FIXME: formからの値を使用
       department_ids: employee.value.departmentIds ?? [],
-    }
-
-    // role_idがnullでない場合のみ追加
-    if (employee.value.roleId !== null) {
-      requestData.role_id = employee.value.roleId
+      role_id: employee.value.roleId ?? null, // FIXME: 選択されていない場合デフォルト値を入れる
     }
 
     return requestData

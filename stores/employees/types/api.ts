@@ -37,7 +37,7 @@ export type CreateEmployeeRequest = {
   first_name: string // 名
   email: string // メールアドレス
   department_ids: number[] // 部署IDの配列
-  role_id?: number | null // オプションの権限グループID
+  role_id: number | null // オプションの権限グループID
 }
 
 // 社員更新のリクエスト型
@@ -48,7 +48,7 @@ export type UpdateEmployeeRequest = {
   email: string // メールアドレス
   is_active: boolean // 有効フラグ
   department_ids: number[] // 部署IDの配列
-  role_id?: number | null // オプションの権限グループID
+  role_id: number | null // オプションの権限グループID
 }
 
 // 共通成功レスポンス型
