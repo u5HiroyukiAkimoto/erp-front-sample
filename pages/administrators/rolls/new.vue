@@ -39,7 +39,7 @@ const fetching = ref(false)
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          登録データ詳細
+          権限グループ新規登録
         </span>
         <span class="text-red-500 mr-1 text-sm">
           <font-awesome-icon
@@ -53,7 +53,7 @@ const fetching = ref(false)
     </v-card-item>
   </v-card>
 
-  <v-btn color="primaryDark" class="mt-4" to="/users">
+  <v-btn color="primaryDark" class="mt-4" to="/administrators/rolls">
     <v-icon left class="mr-2">mdi-arrow-left</v-icon>
     一覧へ戻る
   </v-btn>
