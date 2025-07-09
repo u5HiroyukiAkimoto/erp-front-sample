@@ -85,6 +85,7 @@ const handleSubmit = () => {
         tooltip="所属部署を選択"
         :items="props.departmentOptions"
         :multiple="true"
+        :chips="true"
         class="lg:border-l lg:border-r border-t border-b"
       />
 
