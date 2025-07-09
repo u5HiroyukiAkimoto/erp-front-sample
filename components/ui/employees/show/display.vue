@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { EmployeeDisplayData } from '@/components/containers/employees/edit/types'
 type Props = {
-  employee: EmployeeDisplayData
+  employee?: EmployeeDisplayData
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -41,7 +41,7 @@ const roleLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      :value="employee.firstName"
+      v-model="employee.firstName"
       label="名"
       tooltip="名を選択"
       class="lg:border-r border-t"
