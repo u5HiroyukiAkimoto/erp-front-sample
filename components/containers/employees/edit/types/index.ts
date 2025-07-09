@@ -14,4 +14,5 @@ type BaseAutoCompleteOption = {
   title: string
 }
 
-export type departmentOption = BaseAutoCompleteOption
+export type DepartmentOption = BaseAutoCompleteOption
+export type AuthorityGroupOption = BaseAutoCompleteOption

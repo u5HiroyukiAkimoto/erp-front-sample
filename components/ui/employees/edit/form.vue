@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees/'
 import type {
   EmployeeData,
-  departmentOption,
+  DepartmentOption,
+  AuthorityGroupOption,
 } from '@/components/containers/employees/edit/types'
 
 const formData = defineModel<EmployeeData>({
@@ -17,11 +17,13 @@ const formData = defineModel<EmployeeData>({
 })
 
 type Props = {
-  departments?: departmentOption[]
+  departments?: DepartmentOption[]
+  authorityGroups?: AuthorityGroupOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
   departments: () => [],
+  authorityGroups: () => [],
 })
 
 const emit = defineEmits(['submit', 'cancel'])
@@ -84,12 +86,12 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t"
       />
 
-      <UiFormRowSelect
+      <UiFormRowAutocomplete
         v-model="formData.authorityGroup"
         :required="true"
         label="権限グループ"
         tooltip="権限グループを選択してください"
-        :items="AUTHORITY_GROUP_OPTIONS"
+        :items="props.authorityGroups"
         class="lg:border-l lg:border-r border-t border-b"
       />
 
