@@ -80,7 +80,7 @@ export const MENU_ITEMS = [
     subLinks: [
       {
         title: '管理者情報',
-        to: 'administrators',
+        to: '/administrators',
       },
       {
         title: '権限グループ',
