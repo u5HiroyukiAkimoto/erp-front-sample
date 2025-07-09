@@ -22,6 +22,7 @@ export const MENU_ITEMS = [
   {
     title: 'オーダー管理',
     icon: 'mdi-order-bool-descending-variant',
+    to: '/orders',
     subLinks: [
       {
         title: 'オーダー一覧・検索',
@@ -51,6 +52,11 @@ export const MENU_ITEMS = [
         to: '',
       },
     ],
+  },
+  {
+    title: 'ユーザー管理',
+    icon: 'mdi-clipboard-account',
+    to: '/employees',
   },
   {
     title: '工事台帳管理',

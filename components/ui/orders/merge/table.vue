@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PER_PAGE_OPTIONS } from '@/constants/orders'
+import { PER_PAGE_OPTIONS } from '@/constants/orders/table'
 import { TABLE_HEADERS } from '@/constants/orders/merge'
 import type { TableItem } from '@/components/containers/orders/merge/transactions/types'
 import useTableSelection from '@/composables/orders/use-table-selection'
