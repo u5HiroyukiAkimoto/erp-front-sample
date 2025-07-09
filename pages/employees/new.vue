@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { EmployeeData } from '@/components/containers/employees/edit/types'
 definePageMeta({
   pageIcon: 'mdi-clipboard-account',
   breadcrumbs: [
@@ -14,23 +13,8 @@ definePageMeta({
   ],
 })
 
-const formData = defineModel<EmployeeData>({
-  default: {
-    lastName: '',
-    firstName: '',
-    employeeNumber: '',
-    email: '',
-    departmentName: null,
-    departmentNumber: null,
-    authorityGroup: null,
-  },
-})
-
-const fetching = ref(false)
 </script>
 <template>
-  <UiLoading :is-fetching="fetching" />
-
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -45,7 +29,7 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersEmployeesEditForm v-model="formData" />
+      <ContainersEmployeesEditForm />
     </v-card-item>
   </v-card>
 

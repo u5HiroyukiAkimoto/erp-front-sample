@@ -82,15 +82,14 @@ const onClickCancel = () => {
   }
   navigateTo({ name: 'employees-id', params: { id } })
 }
-
 </script>
 
 <template>
   <UiLoading :is-fetching />
   <UiEmployeesEditForm
     v-model="employee"
-    :project-options
-    :role-options
+    :department-options="projectOptions"
+    :role-options="roleOptions"
     @submit="onSubmit"
     @cancel="onClickCancel"
   />
