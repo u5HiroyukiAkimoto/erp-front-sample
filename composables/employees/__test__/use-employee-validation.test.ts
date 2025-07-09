@@ -80,6 +80,13 @@ describe('useEmployeeValidation', () => {
     expect(result.errors).toContain('所属部署は必須です')
   })
 
+  it('権限グループが未選択の場合、バリデーションが失敗する', () => {
+    const employee = { ...validEmployee, roleId: null }
+    const result = validateEmployeeData(employee)
+    expect(result.isValid).toBe(false)
+    expect(result.errors).toContain('権限グループは必須です')
+  })
+
   it('複数のエラーがある場合、全てのエラーが返される', () => {
     const employee: EmployeeEditData = {
       id: 1,
@@ -89,15 +96,16 @@ describe('useEmployeeValidation', () => {
       email: '',
       isActive: true,
       departmentIds: null,
-      roleId: 1,
+      roleId: null,
     }
     const result = validateEmployeeData(employee)
     expect(result.isValid).toBe(false)
-    expect(result.errors).toHaveLength(4)
+    expect(result.errors).toHaveLength(5)
     expect(result.errors).toContain('社員番号は必須です')
     expect(result.errors).toContain('姓は必須です')
     expect(result.errors).toContain('名は必須です')
     expect(result.errors).toContain('メールアドレスは必須です')
     expect(result.errors).toContain('所属部署は必須です')
+    expect(result.errors).toContain('権限グループは必須です')
   })
 })

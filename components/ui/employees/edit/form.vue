@@ -91,6 +91,7 @@ const handleSubmit = () => {
 
       <UiFormRowAutocomplete
         v-model="formData.roleId"
+        :required="true"
         label="権限グループ"
         tooltip="権限グループを選択してください（任意）"
         :items="props.roleOptions"

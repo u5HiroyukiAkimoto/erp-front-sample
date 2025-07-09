@@ -35,6 +35,11 @@ export const useEmployeeValidation = () => {
       errors.push('所属部署は必須です')
     }
 
+    // 権限グループのバリデーション
+    if (!employee.roleId) {
+      errors.push('権限グループは必須です')
+    }
+
     return {
       isValid: errors.length === 0,
       errors,
