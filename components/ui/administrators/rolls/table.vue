@@ -54,7 +54,7 @@ const headers = [
     cellProps: { class: 'text-center' },
   },
   {
-    title: '工事進捗管理',
+    title: '工事台帳管理',
     value: 'progress',
     sortable: false,
     align: 'center',
@@ -70,7 +70,7 @@ const headers = [
     cellProps: { class: 'text-center' },
   },
   {
-    title: '在庫データ取込み',
+    title: '在庫データ取り込み',
     value: 'stockImport',
     sortable: false,
     align: 'center',
@@ -110,17 +110,17 @@ const getColumnIcon = (key: string): string | null => {
     case 'cash':
       return 'mdi-currency-jpy'
     case 'order':
-      return 'mdi-file-document'
+      return 'mdi-order-bool-descending-variant'
     case 'report':
-      return 'mdi-file-chart'
+      return 'mdi-note-text'
     case 'progress':
-      return 'mdi-timeline-clock'
+      return 'mdi-notebook'
     case 'storage':
-      return 'mdi-cloud-lock'
+      return 'mdi-layers-triple'
     case 'stockImport':
       return 'mdi-database-import'
     case 'adminManage':
-      return 'mdi-account-key'
+      return 'mdi-account-circle'
     case 'masterManage':
       return 'mdi-database-cog'
     default:
