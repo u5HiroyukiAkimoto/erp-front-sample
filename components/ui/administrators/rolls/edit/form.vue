@@ -20,7 +20,7 @@ const formData = defineModel<RollGroupEditData>({
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'users-new')
+const isNewPage = computed(() => route.name === 'administrators-rolls-new')
 
 // フォーム送信
 const handleSubmit = () => {
