@@ -8,7 +8,7 @@ type DepartmentOption = {
 }
 
 type Props = {
-  authorityGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
+  roleGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
   departmentOptions: DepartmentOption[]
 }
 const props = withDefaults(defineProps<Props>(), {
@@ -20,7 +20,7 @@ const searchConditions = defineModel<SearchEmployees>({
     departmentId: null,
     fullName: '',
     email: '',
-    authorityGroup: '',
+    roleGroup: '',
   },
 })
 
@@ -35,7 +35,7 @@ const resetForm = () => {
   searchConditions.value.departmentId = null
   searchConditions.value.fullName = ''
   searchConditions.value.email = ''
-  searchConditions.value.authorityGroup = ''
+  searchConditions.value.roleGroup = ''
 }
 </script>
 
@@ -56,10 +56,10 @@ const resetForm = () => {
       <!-- 権限グループ -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="searchConditions.authorityGroup"
+          v-model="searchConditions.roleGroup"
           label="権限グループ"
           tooltip="権限グループを選択してください"
-          :items="props.authorityGroupOptions"
+          :items="props.roleGroupOptions"
         />
       </v-col>
 

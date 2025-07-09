@@ -27,6 +27,6 @@ export type TableDisplayEmployee = {
   email: string
   departmentName: string[] // 部署名の配列
   positionName: string // 役職名
-  authorityGroup: string // 権限グループ
+  roleGroup: string // 権限グループ
   status: string // ステータス
 }

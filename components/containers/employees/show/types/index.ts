@@ -6,5 +6,5 @@ export type EmployeeDisplayData = {
   email: string
   departmentName: number | null
   departmentNumber: number | null
-  authorityGroup: number | null
+  roleGroup: number | null
 }

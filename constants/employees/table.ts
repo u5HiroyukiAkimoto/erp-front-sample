@@ -36,7 +36,7 @@ export const EMPLOYEE_TABLE_HEADERS = [
   },
   {
     title: '権限グループ',
-    value: 'authorityGroup',
+    value: 'roleGroup',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },

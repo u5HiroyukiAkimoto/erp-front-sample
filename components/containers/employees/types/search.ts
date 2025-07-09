@@ -3,5 +3,5 @@ export type SearchEmployees = {
   departmentId: number | null // 所属部署
   fullName: string // 氏名
   email: string // メールアドレス
-  authorityGroup: string // 権限グループ
+  roleGroup: string // 権限グループ
 }

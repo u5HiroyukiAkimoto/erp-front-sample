@@ -22,7 +22,7 @@ const formattedItems = computed<TableDisplayEmployee[]>(() =>
     email: employee.email,
     departmentName: employee.departments.map((dept) => dept.name),
     positionName: '役職名', // FIXME: APIにpositionがないため仮の値
-    authorityGroup: '権限グループ', // FIXME: APIにauthorityGroupがないため仮の値
+    roleGroup: '権限グループ', // FIXME: APIにroleGroupがないため仮の値
     status: employee.isActive ? '在籍' : '退職',
   }))
 )

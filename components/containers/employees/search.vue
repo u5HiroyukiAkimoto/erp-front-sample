@@ -49,7 +49,7 @@ const searchEmployees = ref<SearchEmployees>({
   departmentId: null,
   fullName: '',
   email: '',
-  authorityGroup: '',
+  roleGroup: '',
 })
 
 // コンポーネントマウント時にURLクエリパラメータから検索条件を復元
@@ -82,7 +82,7 @@ const onSearch = async () => {
   }
 }
 
-const authorityGroupOptions = computed(() => {
+const roleGroupOptions = computed(() => {
   return AUTHORITY_GROUP_OPTIONS.map((option) => ({
     label: option.label,
     value: option.value,
@@ -108,7 +108,7 @@ const departmentOptions = computed(() => {
 
     <UiEmployeesSearch
       v-model="searchEmployees"
-      :authority-group-options="authorityGroupOptions"
+      :authority-group-options="roleGroupOptions"
       :department-options="departmentOptions"
       @submit="onSearch"
     />

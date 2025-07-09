@@ -17,7 +17,7 @@ export const useEmployeeSearchQuery = () => {
       searchConditions.value.email = query.email
     }
     if (query.authority_group && typeof query.authority_group === 'string') {
-      searchConditions.value.authorityGroup = query.authority_group
+      searchConditions.value.roleGroup = query.authority_group
     }
   }
 
@@ -33,8 +33,8 @@ export const useEmployeeSearchQuery = () => {
     if (searchConditions.email) {
       params.append('email', searchConditions.email)
     }
-    if (searchConditions.authorityGroup) {
-      params.append('authority_group', searchConditions.authorityGroup)
+    if (searchConditions.roleGroup) {
+      params.append('authority_group', searchConditions.roleGroup)
     }
 
     return params.toString()

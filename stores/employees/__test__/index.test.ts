@@ -121,7 +121,7 @@ describe('useEmployeeStore', () => {
       const searchQuery: SearchEmployees = {
         fullName: '田中',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -137,7 +137,7 @@ describe('useEmployeeStore', () => {
       const searchQuery: SearchEmployees = {
         fullName: '',
         email: 'tanaka@example.com',
-        authorityGroup: '',
+        roleGroup: '',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -153,7 +153,7 @@ describe('useEmployeeStore', () => {
       const searchQuery: SearchEmployees = {
         fullName: '',
         email: '',
-        authorityGroup: 'admin',
+        roleGroup: 'admin',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -169,7 +169,7 @@ describe('useEmployeeStore', () => {
       const searchQuery: SearchEmployees = {
         fullName: '田中',
         email: 'tanaka@example.com',
-        authorityGroup: 'admin',
+        roleGroup: 'admin',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -185,7 +185,7 @@ describe('useEmployeeStore', () => {
       const searchQuery: SearchEmployees = {
         fullName: '',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -199,7 +199,7 @@ describe('useEmployeeStore', () => {
       const searchQuery: SearchEmployees = {
         fullName: '田中',
         email: '',
-        authorityGroup: 'admin',
+        roleGroup: 'admin',
       }
 
       await store.fetchEmployees(searchQuery)

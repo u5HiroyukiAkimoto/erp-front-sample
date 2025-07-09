@@ -15,8 +15,8 @@ export const useEmployeeStore = defineStore('employee', () => {
       const params = new URLSearchParams()
       if (searchQuery.fullName) params.append('full_name', searchQuery.fullName)
       if (searchQuery.email) params.append('email', searchQuery.email)
-      if (searchQuery.authorityGroup)
-        params.append('authority_group', searchQuery.authorityGroup)
+      if (searchQuery.roleGroup)
+        params.append('authority_group', searchQuery.roleGroup)
 
       const queryString = params.toString()
       if (queryString) {

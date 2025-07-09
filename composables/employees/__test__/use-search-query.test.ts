@@ -22,7 +22,7 @@ describe('useEmployeeSearchQuery', () => {
       const searchConditions = ref<SearchEmployees>({
         fullName: '',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
         departmentId: null,
       })
 
@@ -37,7 +37,7 @@ describe('useEmployeeSearchQuery', () => {
 
       expect(searchConditions.value.fullName).toBe('田中太郎')
       expect(searchConditions.value.email).toBe('tanaka@example.com')
-      expect(searchConditions.value.authorityGroup).toBe('admin')
+      expect(searchConditions.value.roleGroup).toBe('admin')
       expect(searchConditions.value.departmentId).toBe(1)
     })
 
@@ -46,7 +46,7 @@ describe('useEmployeeSearchQuery', () => {
       const searchConditions = ref<SearchEmployees>({
         fullName: '',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
         departmentId: null,
       })
 
@@ -59,7 +59,7 @@ describe('useEmployeeSearchQuery', () => {
 
       expect(searchConditions.value.fullName).toBe('田中太郎')
       expect(searchConditions.value.email).toBe('')
-      expect(searchConditions.value.authorityGroup).toBe('')
+      expect(searchConditions.value.roleGroup).toBe('')
       expect(searchConditions.value.departmentId).toBe(null)
     })
 
@@ -68,7 +68,7 @@ describe('useEmployeeSearchQuery', () => {
       const searchConditions = ref<SearchEmployees>({
         fullName: '',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
         departmentId: null,
       })
 
@@ -83,7 +83,7 @@ describe('useEmployeeSearchQuery', () => {
 
       expect(searchConditions.value.fullName).toBe('')
       expect(searchConditions.value.email).toBe('tanaka@example.com')
-      expect(searchConditions.value.authorityGroup).toBe('admin')
+      expect(searchConditions.value.roleGroup).toBe('admin')
       expect(searchConditions.value.departmentId).toBe(null)
     })
   })
@@ -94,7 +94,7 @@ describe('useEmployeeSearchQuery', () => {
       const searchConditions: SearchEmployees = {
         fullName: '田中太郎',
         email: 'tanaka@example.com',
-        authorityGroup: 'admin',
+        roleGroup: 'admin',
         departmentId: 1,
       }
 
@@ -110,7 +110,7 @@ describe('useEmployeeSearchQuery', () => {
       const searchConditions: SearchEmployees = {
         fullName: '田中太郎',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
         departmentId: null,
       }
 
@@ -124,7 +124,7 @@ describe('useEmployeeSearchQuery', () => {
       const searchConditions: SearchEmployees = {
         fullName: '',
         email: '',
-        authorityGroup: '',
+        roleGroup: '',
         departmentId: null,
       }
 

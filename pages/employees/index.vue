@@ -23,7 +23,7 @@ const initialSearchConditions = ref<SearchEmployees>({
   departmentId: null,
   fullName: '',
   email: '',
-  authorityGroup: '',
+  roleGroup: '',
 })
 
 const fetching = ref(false)
