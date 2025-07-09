@@ -4,6 +4,7 @@ const { employee } = storeToRefs(employeeEditStore)
 const { getEmployeeById, resetEmployee, createEmployee } = employeeEditStore
 
 const { handleApiError } = useApiErrorHandling()
+const { validateEmployeeData } = useEmployeeValidation()
 
 const route = useRoute()
 const id = Number(route.params.id)
@@ -72,40 +73,16 @@ const fetchRoleList = async () => {
 const onSubmit = async () => {
   if (!employee.value) return
 
-  // バリデーション
-  if (!employee.value.number) {
-    handleApiError(new Error('社員番号は必須です'), '入力エラー')
-    return
-  }
-
-  if (!employee.value.lastName) {
-    handleApiError(new Error('姓は必須です'), '入力エラー')
-    return
-  }
-
-  if (!employee.value.firstName) {
-    handleApiError(new Error('名は必須です'), '入力エラー')
-    return
-  }
-
-  if (!employee.value.email) {
-    handleApiError(new Error('メールアドレスは必須です'), '入力エラー')
-    return
-  }
-
-  if (
-    !employee.value.departmentIds ||
-    employee.value.departmentIds.length === 0
-  ) {
-    handleApiError(new Error('所属部署は必須です'), '入力エラー')
+  // バリデーション実行
+  const validationResult = validateEmployeeData(employee.value)
+  if (!validationResult.isValid) {
+    handleApiError(new Error(validationResult.errors[0]), '入力エラー')
     return
   }
 
   try {
     if (isNewPage.value) {
-      // 新規登録
-      await createEmployee(employee.value)
-      // 成功時は一覧画面へ遷移
+      await createEmployee()
       navigateTo({ name: 'employees' })
     } else {
       // 更新処理（未実装）
