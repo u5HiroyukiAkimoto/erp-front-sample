@@ -23,9 +23,6 @@ const onClickToEditPage = () => {
   emit('toEditPage')
 }
 
-const departmentLabel = computed(() => {
-  return employee.value.departments.map((d) => d.name).join(', ')
-})
 const roleLabel = computed(() => {
   return employee.value.roleGroup ? employee.value.roleGroup.name : '未設定'
 })
@@ -61,8 +58,8 @@ const roleLabel = computed(() => {
       class="lg:border-r border-t"
     />
 
-    <UiFormRowDisplay
-      v-model="departmentLabel"
+    <UiFormRowDisplayChips
+      :chips="employee.departments"
       label="所属部署"
       tooltip="所属部署を入力"
       class="lg:border-l lg:border-r border-t border-b"
