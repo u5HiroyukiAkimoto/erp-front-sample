@@ -36,7 +36,7 @@ const onClickToEditPage = () => {
 
     <UiAdministratorsFormRollCheckbox
       v-model="items.hasRole"
-      :required="true"
+      :required="false"
       :options="ROLES_OPTIONS"
       :is-editable="false"
       label="権限付与"

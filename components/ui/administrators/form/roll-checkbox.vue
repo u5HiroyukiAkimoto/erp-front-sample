@@ -59,7 +59,7 @@ const rules = [
 
     <div
       v-if="isEditable"
-      class="px-2 mt-4 col-span-4 lg:col-span-5 flex flex-wrap items-center"
+      class="p-2 col-span-4 lg:col-span-5 flex flex-wrap items-center"
     >
       <v-checkbox-btn
         v-for="option in options"
@@ -70,7 +70,6 @@ const rules = [
         :disabled="!option.active"
         color="primaryDark"
         density="compact"
-        :append-icon="option.icon"
         :rules
       >
         <template #label>
