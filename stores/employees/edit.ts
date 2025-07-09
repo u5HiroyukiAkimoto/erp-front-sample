@@ -1,5 +1,8 @@
 import type { employeeEditData } from '@/components/containers/employees/edit/types'
-import type { GetEmployeeResponse } from '@/stores/employees/types/api'
+import type {
+  GetEmployeeResponse,
+  CreateEmployeeRequest,
+} from '@/stores/employees/types/api'
 
 export const initialEmployeesFormData: employeeEditData = {
   id: 0,
@@ -13,7 +16,7 @@ export const initialEmployeesFormData: employeeEditData = {
 }
 
 export const useEmployeeEditStore = defineStore('employeeEdit', () => {
-  const { get } = useAuthenticatedFetch()
+  const { get, post } = useAuthenticatedFetch()
   const employee = ref<employeeEditData>()
 
   const getEmployeeById = async (employeeId: number) => {
@@ -37,9 +40,29 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
     employee.value = { ...initialEmployeesFormData }
   }
 
+  const generateEmployeeData = (): CreateEmployeeRequest => {
+    if (!employee.value) {
+      throw new Error('Employee data is not initialized')
+    }
+    return {
+      number: employee.value.number ?? 0,
+      last_name: employee.value.lastName,
+      first_name: employee.value.firstName,
+      email: employee.value.email,
+      department_ids: employee.value.departmentIds ?? [],
+      role_group_id: employee.value.roleGroupId,
+    }
+  }
+
+  const createEmployee = async () => {
+    const postData = generateEmployeeData()
+    await post<GetEmployeeResponse>('/v1/employees', postData)
+  }
+
   return {
     employee,
     resetEmployee,
     getEmployeeById,
+    createEmployee,
   }
 })
