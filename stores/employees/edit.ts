@@ -3,12 +3,12 @@ import type { GetEmployeeResponse } from '@/stores/employees/types/api'
 
 export const initialEmployeesFormData: employeeEditData = {
   id: 0,
-  number: 0,
+  number: null,
   lastName: '',
   firstName: '',
   email: '',
   isActive: true,
-  departmentIds: [],
+  departmentIds: null,
   roleGroupId: null,
 }
 

@@ -1,7 +1,7 @@
 // 社員データ
 export type employeeEditData = {
   id: number // 社員ID
-  number: number // 社員番号
+  number: number | null // 社員番号
   lastName: string // 姓
   firstName: string // 名
   email: string // メールアドレス

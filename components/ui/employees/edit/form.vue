@@ -8,13 +8,13 @@ import type {
 const formData = defineModel<employeeEditData>({
   default: {
     id: 0,
-    number: 0,
+    number: null,
     lastName: '',
     firstName: '',
     email: '',
     isActive: true,
-    departmentIds: [],
-    roleGroupId: 0,
+    departmentIds: null,
+    roleGroupId: null,
   },
 })
 
@@ -86,7 +86,7 @@ const handleSubmit = () => {
         tooltip="所属部署を選択"
         :items="props.departmentOptions"
         :multiple="true"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t border-b"
       />
 
       <UiFormRowAutocomplete
@@ -95,7 +95,7 @@ const handleSubmit = () => {
         label="権限グループ"
         tooltip="権限グループを選択してください"
         :items="props.roleOptions"
-        class="lg:border-l lg:border-r border-t border-b"
+        class="lg:border-r border-t border-b"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
