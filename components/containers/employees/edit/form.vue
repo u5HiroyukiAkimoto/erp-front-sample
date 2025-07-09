@@ -9,6 +9,7 @@ const route = useRoute()
 const id = Number(route.params.id)
 const isNewPage = computed(() => route.name === 'employees-new')
 
+const isFetching = ref(false)
 onMounted(async () => {
   isFetching.value = true
   try {
@@ -23,10 +24,6 @@ onMounted(async () => {
   } finally {
     isFetching.value = false
   }
-})
-
-const isFetching = defineModel<boolean>({
-  default: false,
 })
 
 const fetchEmployeeById = async () => {
