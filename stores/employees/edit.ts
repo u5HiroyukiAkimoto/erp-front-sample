@@ -37,7 +37,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       email: response.email,
       isActive: response.is_active,
       departmentIds: response.departments.map((dept) => dept.id),
-      roleId: response.role_group?.id ?? null,
+      roleId: response.role_group?.id ?? null, // FIXME: ロールグループの取得を追加
     }
   }
 
@@ -54,7 +54,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       email: response.email,
       isActive: response.is_active,
       departments: response.departments,
-      roleGroup: response.role_group ?? null,
+      roleGroup: response.role_group ?? null, // FIXME: ロールグループの取得を追加
     }
   }
 
@@ -93,7 +93,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       last_name: employee.value.lastName,
       first_name: employee.value.firstName,
       email: employee.value.email,
-      is_active: employee.value.isActive,
+      is_active: employee.value.isActive ?? true, // FIXME: formからの値を使用
       department_ids: employee.value.departmentIds ?? [],
     }
 
