@@ -108,7 +108,7 @@ const departmentOptions = computed(() => {
 
     <UiEmployeesSearch
       v-model="searchEmployees"
-      :authority-group-options="roleGroupOptions"
+      :role-group-options="roleGroupOptions"
       :department-options="departmentOptions"
       @submit="onSearch"
     />
