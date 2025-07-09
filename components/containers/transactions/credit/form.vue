@@ -63,26 +63,6 @@ const suppliersList = computed<SupplierOption[]>(() => {
 const { calculatePaymentDate } = useDateUtils()
 const { calculateTaxFromTotal } = useTaxCalculation()
 
-// supplierIdのwatch処理を追加（顧客選択時に支払予定日を自動計算）
-watch(
-  () => formData.value.supplierId,
-  (newSupplierId) => {
-    const selectedSupplier = suppliers.value.find(
-      (supplier) => supplier.id === newSupplierId
-    )
-
-    if (!selectedSupplier || !selectedSupplier.monthlyDebitDay) return
-
-    // 支払予定日を計算
-    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
-    updateExpectedCreditDate(dueDate)
-    // 適格事業者番号が設定されている場合
-    updateQualifiedBusinessNumber(
-      selectedSupplier.qualifiedBusinessNumber || ''
-    )
-  }
-)
-
 watch(
   () => formData.value.orderId,
   (newOrderId) => {
@@ -100,32 +80,24 @@ watch(
 watch(
   () => formData.value.taxRate,
   (newVal) => {
-    updateAmountWithTax(0)
-    updateAmountPreTax(0)
-
     if (newVal === 'NON_TAXABLE_0') {
       updateTaxCategory('NON_TAXABLE_0')
     } else {
       updateTaxCategory('TAXABLE_11')
     }
-  },
-  { immediate: true }
+  }
 )
 
 // 適格事業者番号の変更を監視
 watch(
   () => formData.value.qualifiedBusinessNumber,
   (newVal) => {
-    updateAmountWithTax(0)
-    updateAmountPreTax(0)
-
     if (newVal) return
     // 8%を選択していたらリセット
     if (formData.value.taxRate === 'STANDARD_8') {
       updateTaxRate(null)
     }
-  },
-  { immediate: true }
+  }
 )
 
 // 入金方法の変更を監視
@@ -211,6 +183,40 @@ const handleUserInputAmountWithTax = () => {
   // 計算結果をフォームデータに反映（小数点第4位まで表示）
   updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
 }
+
+// 税率変更時の処理
+const handleTaxRateChange = () => {
+  updateAmountWithTax(0)
+  updateAmountPreTax(0)
+}
+
+// 適格事業者番号変更時の処理
+const handleQualifiedBusinessNumberChange = () => {
+  updateAmountWithTax(0)
+  updateAmountPreTax(0)
+}
+
+// 顧客変更時の処理
+const handleSupplierChange = () => {
+  const selectedSupplier = suppliers.value.find(
+    (supplier) => supplier.id === formData.value.supplierId
+  )
+
+  if (!selectedSupplier) return
+
+  // 支払予定日を計算（monthlyDebitDayがある場合のみ）
+  if (selectedSupplier.monthlyDebitDay) {
+    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
+    updateExpectedCreditDate(dueDate)
+  }
+
+  // 適格事業者番号が設定されている場合、適格事業者番号をセットし、請求金額リセット
+  if (selectedSupplier.qualifiedBusinessNumber) {
+    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessNumber)
+    updateAmountWithTax(0)
+    updateAmountPreTax(0)
+  }
+}
 </script>
 
 <template>
@@ -222,6 +228,9 @@ const handleUserInputAmountWithTax = () => {
     @submit="onSubmit"
     @cancel="onCancel"
     @update-amount-with-tax="handleUserInputAmountWithTax"
+    @tax-rate-changed="handleTaxRateChange"
+    @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
+    @supplier-changed="handleSupplierChange"
   />
 
   <UiTransactionsCreditReadonly

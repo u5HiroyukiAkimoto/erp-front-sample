@@ -117,7 +117,6 @@ export type PostDebitApiRequest = {
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
   bill_ratio: number | null // 手形比率
   remarks: string | null // 備考
-  employee_id: number // 作成者 (社員 ID)
 }
 
 /**
@@ -177,7 +176,6 @@ export type PostCreditApiRequest = {
   order_id: number // オーダーID
   supplier_id: number // 取引先 ID
   category_id: number // 科目 ID
-  employee_id: number // 作成者 (社員 ID)
   branch_code: string // 枝番
   order_number: string // 注文書番号
   credit_date: string // 入金日 (YYYY-MM-DD)
