@@ -1,43 +1,49 @@
 import type { EmployeeEditData } from '@/components/containers/employees/edit/types'
 
+// 必須項目の定義
+const REQUIRED_FIELDS: (keyof EmployeeEditData)[] = [
+  'number',
+  'lastName',
+  'firstName',
+  'email',
+  'departmentIds',
+  'roleId',
+]
+
+// ラベルの定義
+const FIELD_LABELS: Record<string, string> = {
+  number: '社員番号',
+  lastName: '姓',
+  firstName: '名',
+  email: 'メールアドレス',
+  departmentIds: '所属部署',
+  roleId: '権限グループ',
+}
+
 export const useEmployeeValidation = () => {
   const validateEmployeeData = (employee: EmployeeEditData) => {
     const errors: string[] = []
 
-    // 社員番号のバリデーション
-    if (!employee.number || employee.number <= 0) {
-      errors.push('社員番号は必須です')
+    // 基本的な必須項目のバリデーション
+    for (const field of REQUIRED_FIELDS) {
+      const value = employee[field]
+      if (
+        value === '' ||
+        value === null ||
+        value === undefined ||
+        (typeof value === 'number' && value <= 0) ||
+        (Array.isArray(value) && value.length === 0)
+      ) {
+        errors.push(`${FIELD_LABELS[field] || field}は必須です`)
+      }
     }
 
-    // 姓のバリデーション
-    if (!employee.lastName || employee.lastName.trim() === '') {
-      errors.push('姓は必須です')
-    }
-
-    // 名のバリデーション
-    if (!employee.firstName || employee.firstName.trim() === '') {
-      errors.push('名は必須です')
-    }
-
-    // メールアドレスのバリデーション
-    if (!employee.email || employee.email.trim() === '') {
-      errors.push('メールアドレスは必須です')
-    } else {
-      // メールアドレスの形式チェック
+    // メールアドレスの形式チェック
+    if (employee.email && employee.email.trim() !== '') {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       if (!emailRegex.test(employee.email)) {
         errors.push('正しいメールアドレスの形式で入力してください')
       }
-    }
-
-    // 所属部署のバリデーション
-    if (!employee.departmentIds || employee.departmentIds.length === 0) {
-      errors.push('所属部署は必須です')
-    }
-
-    // 権限グループのバリデーション
-    if (!employee.roleId) {
-      errors.push('権限グループは必須です')
     }
 
     return {

@@ -5,7 +5,7 @@ const { getEmployeeById, resetEmployee, createEmployee, updateEmployee } =
   employeeEditStore
 
 const snackbarStore = useSnackbarStore()
-const { showSuccess } = snackbarStore
+const { showSuccess, showError } = snackbarStore
 
 const { handleApiError } = useApiErrorHandling()
 const { validateEmployeeData } = useEmployeeValidation()
@@ -80,7 +80,10 @@ const onSubmit = async () => {
   // バリデーション実行
   const validationResult = validateEmployeeData(employee.value)
   if (!validationResult.isValid) {
-    handleApiError(new Error(validationResult.errors[0]), '入力エラー')
+    showError(
+      `必須項目が未入力です: ${validationResult.errors.join(', ')}`,
+      5000
+    )
     return
   }
 

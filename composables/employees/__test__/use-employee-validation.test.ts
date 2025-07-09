@@ -100,7 +100,7 @@ describe('useEmployeeValidation', () => {
     }
     const result = validateEmployeeData(employee)
     expect(result.isValid).toBe(false)
-    expect(result.errors).toHaveLength(5)
+    expect(result.errors).toHaveLength(6)
     expect(result.errors).toContain('社員番号は必須です')
     expect(result.errors).toContain('姓は必須です')
     expect(result.errors).toContain('名は必須です')
