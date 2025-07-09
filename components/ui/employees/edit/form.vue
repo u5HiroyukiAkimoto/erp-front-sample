@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type {
-  employeeEditData,
+  EmployeeEditData,
   DepartmentOption,
   RoleGroupOption,
 } from '@/components/containers/employees/edit/types'
 
-const formData = defineModel<employeeEditData>({
+const formData = defineModel<EmployeeEditData>({
   default: {
     id: 0,
     number: null,

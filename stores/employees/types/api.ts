@@ -1,9 +1,15 @@
 // 部署情報
-type Department = {
+export type Department = {
   id: number // 部署ID
   code: string // 部署コード
   name: string // 部署名
   abbreviation: string // 部署略称
+}
+
+// 権限グループ情報
+export type RoleGroup = {
+  id: number // 権限グループID
+  name: string // 権限グループ名
 }
 
 // 社員情報（詳細）
@@ -15,10 +21,7 @@ export type Employee = {
   email: string // メールアドレス
   is_active: boolean // 有効フラグ
   departments: Department[] // 部署情報
-  role_group?: {
-    id: number // 権限グループID
-    name: string // 権限グループ名
-  } // オプションの権限グループ情報
+  role_group?: RoleGroup | null // 権限グループ情報（オプション）
 }
 
 // 社員一覧のレスポンス型

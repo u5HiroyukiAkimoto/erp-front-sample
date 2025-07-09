@@ -1,88 +1,78 @@
 <script setup lang="ts">
-import type { EmployeeData } from '@/components/containers/employees/edit/types'
-import {
-  DEPARTMENT_ID_OPTIONS,
-  AUTHORITY_GROUP_OPTIONS,
-} from '@/constants/employees'
-
+import type { EmployeeDisplayData } from '@/components/containers/employees/edit/types'
 type Props = {
-  items: EmployeeData
+  employee: EmployeeDisplayData
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  items: () => ({
-    id: null,
+  employee: () => ({
+    id: 0,
+    number: null,
     lastName: '',
     firstName: '',
-    employeeNumber: '',
     email: '',
-    departmentName: null,
-    authorityGroup: null,
+    isActive: false,
+    departments: [],
+    roleGroup: null,
   }),
 })
-const { items } = toRefs(props)
-
-const departmentIdLabel = computed(() => {
-  const status = DEPARTMENT_ID_OPTIONS.find(
-    (option) => option.value === items.value.departmentName
-  )
-  return status ? status.label : '不明'
-})
-const authorityGroupIdLabel = computed(() => {
-  const status = AUTHORITY_GROUP_OPTIONS.find(
-    (option) => option.value === items.value.authorityGroup
-  )
-  return status ? status.label : '不明'
-})
+const { employee } = toRefs(props)
 
 const emit = defineEmits(['toEditPage'])
 const onClickToEditPage = () => {
   emit('toEditPage')
 }
+
+const departmentLabel = computed(() => {
+  return employee.value.departments.map((d) => d.name).join(', ')
+})
+const roleLabel = computed(() => {
+  return employee.value.roleGroup ? employee.value.roleGroup.name : '未設定'
+})
 </script>
 
 <template>
   <div class="flex-col lg:grid lg:grid-cols-2">
     <UiFormRowDisplay
-      v-model="items.lastName"
+      v-model="employee.lastName"
       label="姓"
       tooltip="姓を入力"
       class="lg:border-l lg:border-r border-t"
     />
 
     <UiFormRowDisplay
-      :value="items.firstName"
+      :value="employee.firstName"
       label="名"
       tooltip="名を選択"
       class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
-      v-model="items.employeeNumber"
+      v-model="employee.number"
       label="社員番号"
       tooltip="社員番号を入力"
       class="lg:border-l lg:border-r border-t"
     />
 
     <UiFormRowDisplay
-      v-model="items.email"
+      v-model="employee.email"
       label="メールアドレス"
       tooltip="メールアドレスを入力"
-      class="lg:border-r border-t lg:border-b"
+      class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
-      v-model="departmentIdLabel"
+      v-model="departmentLabel"
       label="所属部署"
       tooltip="所属部署を入力"
       class="lg:border-l lg:border-r border-t border-b"
     />
 
     <UiFormRowDisplay
-      v-model="authorityGroupIdLabel"
+      v-model="roleLabel"
       label="権限グループ"
       tooltip="権限グループを入力"
-      class="lg:border-l lg:border-r border-t border-b"
+      class="lg:border-r border-t border-b"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

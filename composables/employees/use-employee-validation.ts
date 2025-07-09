@@ -1,7 +1,7 @@
-import type { employeeEditData } from '@/components/containers/employees/edit/types'
+import type { EmployeeEditData } from '@/components/containers/employees/edit/types'
 
 export const useEmployeeValidation = () => {
-  const validateEmployeeData = (employee: employeeEditData) => {
+  const validateEmployeeData = (employee: EmployeeEditData) => {
     const errors: string[] = []
 
     // 社員番号のバリデーション

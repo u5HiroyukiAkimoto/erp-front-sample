@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { useEmployeeValidation } from '../use-employee-validation'
-import type { employeeEditData } from '@/components/containers/employees/edit/types'
+import type { EmployeeEditData } from '@/components/containers/employees/edit/types'
 
 describe('useEmployeeValidation', () => {
   const { validateEmployeeData } = useEmployeeValidation()
 
-  const validEmployee: employeeEditData = {
+  const validEmployee: EmployeeEditData = {
     id: 1,
     number: 123,
     lastName: '山田',
@@ -81,7 +81,7 @@ describe('useEmployeeValidation', () => {
   })
 
   it('複数のエラーがある場合、全てのエラーが返される', () => {
-    const employee: employeeEditData = {
+    const employee: EmployeeEditData = {
       id: 1,
       number: null,
       lastName: '',

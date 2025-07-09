@@ -1,10 +1,13 @@
-import type { employeeEditData } from '@/components/containers/employees/edit/types'
+import type {
+  EmployeeEditData,
+  EmployeeDisplayData,
+} from '@/components/containers/employees/edit/types'
 import type {
   GetEmployeeResponse,
   CreateEmployeeRequest,
 } from '@/stores/employees/types/api'
 
-export const initialEmployeesFormData: employeeEditData = {
+export const initialEmployeesFormData: EmployeeEditData = {
   id: 0,
   number: null,
   lastName: '',
@@ -17,7 +20,8 @@ export const initialEmployeesFormData: employeeEditData = {
 
 export const useEmployeeEditStore = defineStore('employeeEdit', () => {
   const { get, post } = useAuthenticatedFetch()
-  const employee = ref<employeeEditData>()
+  const employee = ref<EmployeeEditData>()
+  const employeeDisplay = ref<EmployeeDisplayData>()
 
   const getEmployeeById = async (employeeId: number) => {
     const response = await get<GetEmployeeResponse>(
@@ -33,6 +37,23 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       isActive: response.is_active,
       departmentIds: response.departments.map((dept) => dept.id),
       roleId: response.role_group?.id ?? null,
+    }
+  }
+
+  const getEmployeeByIdForDisplay = async (employeeId: number) => {
+    const response = await get<GetEmployeeResponse>(
+      `/v1/employees/${employeeId}`
+    )
+
+    employeeDisplay.value = {
+      id: response.id,
+      number: response.number,
+      lastName: response.last_name,
+      firstName: response.first_name,
+      email: response.email,
+      isActive: response.is_active,
+      departments: response.departments,
+      roleGroup: response.role_group ?? null,
     }
   }
 
@@ -68,8 +89,10 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
 
   return {
     employee,
+    employeeDisplay,
     resetEmployee,
     getEmployeeById,
+    getEmployeeByIdForDisplay,
     createEmployee,
   }
 })
