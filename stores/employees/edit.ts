@@ -12,7 +12,7 @@ export const initialEmployeesFormData: employeeEditData = {
   email: '',
   isActive: true,
   departmentIds: null,
-  roleGroupId: null,
+  roleId: null,
 }
 
 export const useEmployeeEditStore = defineStore('employeeEdit', () => {
@@ -32,7 +32,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       email: response.email,
       isActive: response.is_active,
       departmentIds: response.departments.map((dept) => dept.id),
-      roleGroupId: response.role_group?.id ?? null,
+      roleId: response.role_group?.id ?? null,
     }
   }
 
@@ -44,14 +44,21 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
     if (!employee.value) {
       throw new Error('Employee data is not initialized')
     }
-    return {
+
+    const requestData: CreateEmployeeRequest = {
       number: employee.value.number ?? 0,
       last_name: employee.value.lastName,
       first_name: employee.value.firstName,
       email: employee.value.email,
       department_ids: employee.value.departmentIds ?? [],
-      role_group_id: employee.value.roleGroupId,
     }
+
+    // role_idがnullでない場合のみ追加
+    if (employee.value.roleId !== null) {
+      requestData.role_id = employee.value.roleId
+    }
+
+    return requestData
   }
 
   const createEmployee = async () => {

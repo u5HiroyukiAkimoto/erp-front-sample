@@ -14,7 +14,7 @@ const formData = defineModel<employeeEditData>({
     email: '',
     isActive: true,
     departmentIds: null,
-    roleGroupId: null,
+    roleId: null,
   },
 })
 
@@ -45,7 +45,6 @@ const handleSubmit = () => {
       <UiFormRowTextField
         v-model="formData.lastName"
         :required="true"
-        readonly
         label="姓"
         tooltip="姓を入力"
         placeholder="例: 山田"
@@ -90,10 +89,9 @@ const handleSubmit = () => {
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.roleGroupId"
-        :required="true"
+        v-model="formData.roleId"
         label="権限グループ"
-        tooltip="権限グループを選択してください"
+        tooltip="権限グループを選択してください（任意）"
         :items="props.roleOptions"
         class="lg:border-r border-t border-b"
       />

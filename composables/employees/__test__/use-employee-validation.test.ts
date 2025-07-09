@@ -13,7 +13,7 @@ describe('useEmployeeValidation', () => {
     email: 'yamada@example.com',
     isActive: true,
     departmentIds: [1, 2],
-    roleGroupId: 1,
+    roleId: 1,
   }
 
   it('有効な社員データの場合、バリデーションが成功する', () => {
@@ -89,7 +89,7 @@ describe('useEmployeeValidation', () => {
       email: '',
       isActive: true,
       departmentIds: null,
-      roleGroupId: 1,
+      roleId: 1,
     }
     const result = validateEmployeeData(employee)
     expect(result.isValid).toBe(false)

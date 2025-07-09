@@ -7,7 +7,7 @@ export type employeeEditData = {
   email: string // メールアドレス
   isActive: boolean // 有効フラグ
   departmentIds: number[] | null // 部署IDの配列
-  roleGroupId: number | null // 権限グループID
+  roleId: number | null // 権限グループID
 }
 
 type BaseAutoCompleteOption = {

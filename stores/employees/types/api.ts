@@ -34,7 +34,7 @@ export type CreateEmployeeRequest = {
   first_name: string // 名
   email: string // メールアドレス
   department_ids: number[] // 部署IDの配列
-  role_group_id?: number | null // オプションの権限グループID
+  role_id?: number | null // オプションの権限グループID
 }
 
 // 社員更新のリクエスト型
