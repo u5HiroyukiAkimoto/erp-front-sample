@@ -23,19 +23,6 @@ const emit = defineEmits(['delete', 'toEditPage'])
 const onClickToEditPage = () => {
   emit('toEditPage')
 }
-
-const hasRollLabels = computed(() => {
-  if (!items.value.hasRole) return ''
-  return items.value.hasRole
-    .map((value) => {
-      const selectedMethod = ROLES_OPTIONS.find(
-        (option) => option.value === value
-      )
-      return selectedMethod ? selectedMethod.label : '-'
-    })
-    .filter((label) => label)
-    .join(', ')
-})
 </script>
 
 <template>
@@ -46,12 +33,7 @@ const hasRollLabels = computed(() => {
       tooltip="グループ名称を入力"
       class="lg:border-l lg:border-r border-t"
     />
-    <UiFormRowDisplay
-      v-model="hasRollLabels"
-      label="権限付与"
-      tooltip="権限付与を入力"
-      class="lg:border-l lg:border-r border-t"
-    />
+
     <UiAdministratorsFormRollCheckbox
       v-model="items.hasRole"
       :required="true"
