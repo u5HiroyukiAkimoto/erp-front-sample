@@ -1,29 +1,31 @@
 <script setup lang="ts">
 import type {
-  EmployeeData,
+  employeeEditData,
   DepartmentOption,
-  AuthorityGroupOption,
+  RoleGroupOption,
 } from '@/components/containers/employees/edit/types'
 
-const formData = defineModel<EmployeeData>({
+const formData = defineModel<employeeEditData>({
   default: {
+    id: 0,
+    number: 0,
     lastName: '',
     firstName: '',
-    employeeNumber: '',
     email: '',
-    departmentName: null,
-    authorityGroup: null,
+    isActive: true,
+    departmentIds: [],
+    roleGroupId: 0,
   },
 })
 
 type Props = {
-  departments?: DepartmentOption[]
-  authorityGroups?: AuthorityGroupOption[]
+  departmentOptions?: DepartmentOption[]
+  roleOptions?: RoleGroupOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  departments: () => [],
-  authorityGroups: () => [],
+  departmentOptions: () => [],
+  roleOptions: () => [],
 })
 
 const emit = defineEmits(['submit', 'cancel'])
@@ -60,7 +62,7 @@ const handleSubmit = () => {
       />
 
       <UiFormRowTextField
-        v-model="formData.employeeNumber"
+        v-model="formData.number"
         :required="true"
         label="社員番号"
         tooltip="社員番号を入力"
@@ -78,20 +80,21 @@ const handleSubmit = () => {
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.departmentName"
+        v-model="formData.departmentIds"
         :required="true"
         label="所属部署"
         tooltip="所属部署を選択"
-        :items="props.departments"
+        :items="props.departmentOptions"
+        :multiple="true"
         class="lg:border-l lg:border-r border-t"
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.authorityGroup"
+        v-model="formData.roleGroupId"
         :required="true"
         label="権限グループ"
         tooltip="権限グループを選択してください"
-        :items="props.authorityGroups"
+        :items="props.roleOptions"
         class="lg:border-l lg:border-r border-t border-b"
       />
 

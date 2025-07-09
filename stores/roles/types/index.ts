@@ -1,5 +1,5 @@
 export type RoleData = {
-  id: string; // プロジェクトID
+  id: number; // プロジェクトID
   name: string; // プロジェクト名
   financeAccess: boolean; // 経理システムを利用できるかどうか
   orderProjectAccess: boolean; // オーダー/プロジェクト管理を利用できるかどうか

@@ -1,5 +1,5 @@
 export type RolesApiResponse = {
-  id: string // 権限ID
+  id: number // 権限ID
   name: string // 権限名
   finance_access: boolean // 経理システムを利用できるかどうか
   order_project_access: boolean // オーダー/プロジェクト管理を利用できるかどうか

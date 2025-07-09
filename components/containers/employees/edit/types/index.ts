@@ -1,11 +1,13 @@
-export type EmployeeData = {
-  id: number | null // ユーザーID
+// 社員データ
+export type employeeEditData = {
+  id: number // 社員ID
+  number: number // 社員番号
   lastName: string // 姓
   firstName: string // 名
-  employeeNumber: string // 社員番号
   email: string // メールアドレス
-  departmentName: number | null // 所属部署
-  authorityGroup: number | null // 権限グループ
+  isActive: boolean // 有効フラグ
+  departmentIds: number[] | null // 部署IDの配列
+  roleGroupId: number | null // 権限グループID
 }
 
 type BaseAutoCompleteOption = {
@@ -15,4 +17,4 @@ type BaseAutoCompleteOption = {
 }
 
 export type DepartmentOption = BaseAutoCompleteOption
-export type AuthorityGroupOption = BaseAutoCompleteOption
+export type RoleGroupOption = BaseAutoCompleteOption
