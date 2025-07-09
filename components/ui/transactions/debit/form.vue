@@ -34,6 +34,9 @@ const emit = defineEmits([
   'delete',
   'toEditPage',
   'update-amount-with-tax',
+  'tax-rate-changed',
+  'qualified-business-number-changed',
+  'supplier-changed',
 ])
 
 const route = useRoute()
@@ -42,6 +45,21 @@ const isNewPage = computed(() => route.name === 'transactions-debit-new')
 // ユーザーが税込金額を入力したときのハンドラー
 const handleAmountWithTaxInput = () => {
   emit('update-amount-with-tax')
+}
+
+// 税率変更時のハンドラー
+const handleTaxRateChange = () => {
+  emit('tax-rate-changed')
+}
+
+// 適格事業者番号変更時のハンドラー
+const handleQualifiedBusinessNumberChange = () => {
+  emit('qualified-business-number-changed')
+}
+
+// 支払先変更時のハンドラー
+const handleSupplierChange = () => {
+  emit('supplier-changed')
 }
 
 // フォーム送信
@@ -168,6 +186,7 @@ const taxRateOptions = computed(() => {
         placeholder="例: 株式会社サンプル"
         :items="suppliers"
         class="border-b lg:border-r lg:border-l"
+        @update:model-value="handleSupplierChange"
       />
 
       <UiFormRowRadio
@@ -186,6 +205,7 @@ const taxRateOptions = computed(() => {
         tooltip="税率を選択"
         :options="taxRateOptions"
         class="border-b lg:border-l lg:border-r"
+        @update:model-value="handleTaxRateChange"
       />
 
       <UiFormRowTextField
@@ -194,6 +214,7 @@ const taxRateOptions = computed(() => {
         tooltip="適格事業者番号を入力"
         placeholder="例: 1234567890"
         class="border-b lg:border-l"
+        @blur="handleQualifiedBusinessNumberChange"
       />
 
       <UiFormRowTextField
