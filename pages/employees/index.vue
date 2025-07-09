@@ -20,6 +20,7 @@ const { fetchEmployees } = employeeStore
 
 // 初期データ取得用の検索条件
 const initialSearchConditions = ref<SearchEmployees>({
+  departmentId: null,
   fullName: '',
   email: '',
   authorityGroup: '',
