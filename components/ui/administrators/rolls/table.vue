@@ -1,75 +1,131 @@
 <script setup lang="ts">
-import { PER_PAGE_OPTIONS } from '~/constants/users'
-import type { TableDisplayUser } from '@/components/containers/users/types'
+type Item = {
+  id: number
+  role: string
+  cash: boolean
+  order: boolean
+  report: boolean
+  progress: boolean
+  storage: boolean
+  stockImport: boolean
+  adminManage: boolean
+  masterManage: boolean
+}
 
 type Props = {
-  items: TableDisplayUser[]
-  perPage: number
+  items: Item[]
   loading: boolean
 }
 
-type Emit = {
-  click: [id: number | string]
-}
-const { items, perPage, loading } = defineProps<Props>()
-const emit = defineEmits<Emit>()
+const { items, loading } = defineProps<Props>()
 const headers = [
   {
-    title: '社員番号',
-    value: 'userNumber',
-    sortable: true,
-    cellProps: { class: 'text-nowrap' },
+    title: '画面（機能）',
+    value: 'role',
+    sortable: false,
+    align: 'end',
+    cellProps: { class: '!bg-primary-light text-nowrap text-right' },
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '所属部署名',
-    value: 'departmentName',
-    sortable: true,
+    title: '入出金管理',
+    value: 'cash',
+    sortable: false,
     color: 'primary',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
   },
   {
-    title: '役職',
-    value: 'positionName',
-    sortable: true,
+    title: 'オーダー管理',
+    value: 'order',
+    sortable: false,
     color: 'primary',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
   },
   {
-    title: '氏名',
-    value: 'fullName',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    title: '報告書管理',
+    value: 'report',
+    sortable: false,
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
   },
   {
-    title: 'メールアドレス',
-    value: 'email',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    title: '工事進捗管理',
+    value: 'progress',
+    sortable: false,
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
   },
   {
-    title: '権限グループ',
-    value: 'authorityGroup',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    title: '電帳法ストレージ',
+    value: 'storage',
+    sortable: false,
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
   },
   {
-    title: 'ステータス',
-    value: 'status',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    title: '在庫データ取込み',
+    value: 'stockImport',
+    sortable: false,
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
+  },
+  {
+    title: '管理者管理',
+    value: 'adminManage',
+    sortable: false,
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
+  },
+  {
+    title: 'マスター管理',
+    value: 'masterManage',
+    sortable: false,
+    align: 'center',
+    headerProps: { class: 'text-nowrap' },
+    cellProps: { class: 'text-center' },
+  },
+  {
+    title: '',
+    value: 'edit',
+    sortable: false,
+    headerProps: { class: 'text-center' },
+    cellProps: { class: 'text-center' },
   },
 ] as const
 
-const onClickSelect = (e: Event, row: { item: TableDisplayUser }) => {
-  const id: number | string = row.item.id
-  emit('click', id)
-}
+const formatBooleanCircle = (value: boolean | null | undefined): string =>
+  value === true ? '〇' : '-'
 
-const pageText = (page: number, itemsPerPage: number) => {
-  return `全${items.length}件中 ${
-    items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
-  }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
+const getColumnIcon = (key: string): string | null => {
+  switch (key) {
+    case 'cash':
+      return 'mdi-currency-jpy'
+    case 'order':
+      return 'mdi-file-document'
+    case 'report':
+      return 'mdi-file-chart'
+    case 'progress':
+      return 'mdi-timeline-clock'
+    case 'storage':
+      return 'mdi-cloud-lock'
+    case 'stockImport':
+      return 'mdi-database-import'
+    case 'adminManage':
+      return 'mdi-account-key'
+    case 'masterManage':
+      return 'mdi-database-cog'
+    default:
+      return null
+  }
 }
 </script>
 
@@ -79,26 +135,71 @@ const pageText = (page: number, itemsPerPage: number) => {
       :items
       :loading
       :headers
-      :items-per-page="perPage"
       multi-sort
-      class="max-h-[700px]"
       density="compact"
       hover
       fixed-header
       hide-default-footer
-      @click:row="onClickSelect"
     >
       <template #loading>
         <v-skeleton-loader type="table-row@10" />
       </template>
-      <template #top="{ page, itemsPerPage }">
-        <v-data-table-footer
-          :items-per-page-options="PER_PAGE_OPTIONS"
-          items-per-page-text="表示件数"
-          :page-text="pageText(page, itemsPerPage)"
-          :items-per-page="perPage"
-          :items-length="items.length"
-        />
+
+      <template #headers>
+        <tr>
+          <th
+            v-for="header in headers"
+            :key="header.value"
+            :class="header.headerProps?.class"
+          >
+            <div class="flex items-center gap-1 justify-center">
+              <v-icon
+                v-if="getColumnIcon(header.value)"
+                size="14"
+                color="primaryDark mr-1"
+              >
+                {{ getColumnIcon(header.value) }}
+              </v-icon>
+              <span>{{ header.title }}</span>
+            </div>
+          </th>
+        </tr>
+      </template>
+
+      <template #[`item.cash`]="{ item }">
+        {{ formatBooleanCircle(item.cash) }}
+      </template>
+      <template #[`item.order`]="{ item }">
+        {{ formatBooleanCircle(item.order) }}
+      </template>
+      <template #[`item.report`]="{ item }">
+        {{ formatBooleanCircle(item.report) }}
+      </template>
+      <template #[`item.progress`]="{ item }">
+        {{ formatBooleanCircle(item.progress) }}
+      </template>
+      <template #[`item.storage`]="{ item }">
+        {{ formatBooleanCircle(item.storage) }}
+      </template>
+      <template #[`item.stockImport`]="{ item }">
+        {{ formatBooleanCircle(item.stockImport) }}
+      </template>
+      <template #[`item.adminManage`]="{ item }">
+        {{ formatBooleanCircle(item.adminManage) }}
+      </template>
+      <template #[`item.masterManage`]="{ item }">
+        {{ formatBooleanCircle(item.masterManage) }}
+      </template>
+
+      <template #[`item.edit`]="{ item }">
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          density="compact"
+          :to="'/administrators/rolls/' + item.id"
+        >
+          <span class="text-xs">編集</span>
+        </v-btn>
       </template>
     </v-data-table>
   </div>

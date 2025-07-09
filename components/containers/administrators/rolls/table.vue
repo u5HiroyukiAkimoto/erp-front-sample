@@ -3,94 +3,81 @@
 const items = [
   {
     id: 1,
-    userNumber: 1111,
-    lastName: '山田',
-    firstName: '太郎1',
-    email: 'yamada@example.com',
-    departmentName: '所属部署名',
-    positionName: '役職名',
-    authorityGroup: '権限グループ',
-    status: '在籍',
+    role: '役員／部門長',
+    cash: true,
+    order: true,
+    report: true,
+    progress: true,
+    storage: true,
+    stockImport: true,
+    adminManage: false,
+    masterManage: false,
   },
   {
     id: 2,
-    userNumber: 1111,
-    lastName: '山田',
-    firstName: '太郎3',
-    email: 'yamada@example.com',
-    departmentName: '所属部署名',
-    positionName: '役職名',
-    authorityGroup: '権限グループ',
-    status: '在籍',
+    role: '各部経理担当',
+    cash: true,
+    order: true,
+    report: true,
+    progress: true,
+    storage: true,
+    stockImport: true,
+    adminManage: false,
+    masterManage: false,
   },
   {
     id: 3,
-    userNumber: 1111,
-    lastName: '山田',
-    firstName: '太郎2',
-    email: 'yamada@example.com',
-    departmentName: '所属部署名',
-    positionName: '役職名',
-    authorityGroup: '権限グループ',
-    status: '在籍',
+    role: '営業部',
+    cash: true,
+    order: true,
+    report: true,
+    progress: true,
+    storage: true,
+    stockImport: true,
+    adminManage: false,
+    masterManage: false,
   },
   {
     id: 4,
-    userNumber: 1111,
-    lastName: '山田',
-    firstName: '太郎',
-    email: 'yamada@example.com',
-    departmentName: '所属部署名',
-    positionName: '役職名',
-    authorityGroup: '権限グループ',
-    status: '在籍',
+    role: '管理部門',
+    cash: true,
+    order: false,
+    report: true,
+    progress: true,
+    storage: true,
+    stockImport: true,
+    adminManage: true,
+    masterManage: false,
   },
   {
     id: 5,
-    userNumber: 1111,
-    lastName: '山田',
-    firstName: '太郎',
-    email: 'yamada@example.com',
-    departmentName: '所属部署名',
-    positionName: '役職名',
-    authorityGroup: '権限グループ',
-    status: '在籍',
+    role: '各部門一般社員',
+    cash: false,
+    order: true,
+    report: true,
+    progress: true,
+    storage: true,
+    stockImport: true,
+    adminManage: false,
+    masterManage: false,
   },
   {
     id: 6,
-    userNumber: 1111,
-    lastName: '山田',
-    firstName: '太郎',
-    email: 'yamada@example.com',
-    departmentName: '所属部署名',
-    positionName: '役職名',
-    authorityGroup: '権限グループ',
-    status: '在籍',
+    role: '管理者',
+    cash: true,
+    order: true,
+    report: true,
+    progress: true,
+    storage: true,
+    stockImport: true,
+    adminManage: true,
+    masterManage: true,
   },
 ]
-// API連携時にstoresに移設↓
-const formattedItems = computed(() =>
-  items.map((item) => ({
-    ...item,
-    fullName: `${item.lastName} ${item.firstName}`,
-  }))
-)
-
-const BASE_PER_PAGE = 25
-
-const router = useRouter()
-const onClickRow = (id: number | string) => {
-  router.push(`/users/${id}`)
-}
 
 const fetching = ref(false)
 </script>
 
 <template>
-  <UiUsersTable
-    :items="formattedItems"
-    :per-page="BASE_PER_PAGE"
-    :loading="fetching"
-    @click="onClickRow"
-  />
+  <UiAdministratorsRollsTable :items :loading="fetching" />
 </template>
