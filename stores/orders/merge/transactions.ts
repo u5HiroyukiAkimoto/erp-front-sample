@@ -166,14 +166,6 @@ export const useOrderMergeTransactionStore = defineStore(
       const targetOrderCode = targetOrder.code
       const targetOrderName = targetOrder.name
 
-      console.log('Moving transactions to target order:', {
-        targetOrderId,
-        targetOrderCode,
-        targetOrderName,
-        selectedCredits,
-        selectedDebits,
-      })
-
       const movedCredits = selectedCredits.map((credit) => ({
         ...credit,
         order_id: targetOrderId || 0,
