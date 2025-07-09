@@ -3,6 +3,9 @@ const employeeEditStore = useEmployeeEditStore()
 const { employee } = storeToRefs(employeeEditStore)
 const { getEmployeeById, resetEmployee, createEmployee } = employeeEditStore
 
+const snackbarStore = useSnackbarStore()
+const { showSuccess } = snackbarStore
+
 const { handleApiError } = useApiErrorHandling()
 const { validateEmployeeData } = useEmployeeValidation()
 
@@ -84,6 +87,7 @@ const onSubmit = async () => {
     if (isNewPage.value) {
       await createEmployee()
       navigateTo({ name: 'employees' })
+      showSuccess('社員を新規登録しました')
     } else {
       // 更新処理（未実装）
       console.log('update')
