@@ -20,7 +20,7 @@ type Props = {
 const { items, loading } = defineProps<Props>()
 const headers = [
   {
-    title: '画面（機能）',
+    title: '権限グループ',
     value: 'role',
     sortable: false,
     align: 'end',
