@@ -5,6 +5,7 @@ import type {
 import type {
   GetEmployeeResponse,
   CreateEmployeeRequest,
+  UpdateEmployeeRequest,
 } from '@/stores/employees/types/api'
 
 export const initialEmployeesFormData: EmployeeEditData = {
@@ -19,7 +20,7 @@ export const initialEmployeesFormData: EmployeeEditData = {
 }
 
 export const useEmployeeEditStore = defineStore('employeeEdit', () => {
-  const { get, post } = useAuthenticatedFetch()
+  const { get, post, put } = useAuthenticatedFetch()
   const employee = ref<EmployeeEditData>()
   const employeeDisplay = ref<EmployeeDisplayData>()
 
@@ -82,6 +83,33 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
     return requestData
   }
 
+  const generateEmployeeUpdateData = (): UpdateEmployeeRequest => {
+    if (!employee.value) {
+      throw new Error('Employee data is not initialized')
+    }
+
+    const requestData: UpdateEmployeeRequest = {
+      number: employee.value.number ?? 0,
+      last_name: employee.value.lastName,
+      first_name: employee.value.firstName,
+      email: employee.value.email,
+      is_active: employee.value.isActive,
+      department_ids: employee.value.departmentIds ?? [],
+    }
+
+    // role_idがnullでない場合のみ追加
+    if (employee.value.roleId !== null) {
+      requestData.role_id = employee.value.roleId
+    }
+
+    return requestData
+  }
+
+  const updateEmployee = async (employeeId: number) => {
+    const putData = generateEmployeeUpdateData()
+    await put<GetEmployeeResponse>(`/v1/employees/${employeeId}`, putData)
+  }
+
   const createEmployee = async () => {
     const postData = generateEmployeeData()
     await post<GetEmployeeResponse>('/v1/employees', postData)
@@ -94,5 +122,6 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
     getEmployeeById,
     getEmployeeByIdForDisplay,
     createEmployee,
+    updateEmployee,
   }
 })

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const employeeEditStore = useEmployeeEditStore()
 const { employee } = storeToRefs(employeeEditStore)
-const { getEmployeeById, resetEmployee, createEmployee } = employeeEditStore
+const { getEmployeeById, resetEmployee, createEmployee, updateEmployee } =
+  employeeEditStore
 
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
@@ -89,8 +90,9 @@ const onSubmit = async () => {
       navigateTo({ name: 'employees' })
       showSuccess('社員を新規登録しました')
     } else {
-      // 更新処理（未実装）
-      console.log('update')
+      await updateEmployee(id)
+      navigateTo({ name: 'employees-id', params: { id } })
+      showSuccess('社員情報を更新しました')
     }
   } catch (err) {
     handleApiError(

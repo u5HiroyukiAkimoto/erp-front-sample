@@ -45,8 +45,10 @@ export type UpdateEmployeeRequest = {
   number: number // 社員番号
   last_name: string // 姓
   first_name: string // 名
+  email: string // メールアドレス
   is_active: boolean // 有効フラグ
   department_ids: number[] // 部署IDの配列
+  role_id?: number | null // オプションの権限グループID
 }
 
 // 共通成功レスポンス型
