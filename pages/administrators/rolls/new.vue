@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
+import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
 definePageMeta({
   pageIcon: 'mdi-account-circle',
   breadcrumbs: [
@@ -18,15 +18,11 @@ definePageMeta({
   ],
 })
 
-const formData = defineModel<UsersEditData>({
+const formData = defineModel<RollGroupEditData>({
   default: {
-    lastName: '',
-    firstName: '',
-    userNumber: '',
-    email: '',
-    departmentName: null,
-    departmentNumber: null,
-    authorityGroup: null,
+    id: null,
+    role: '',
+    hasRole: [],
   },
 })
 

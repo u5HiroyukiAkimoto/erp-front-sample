@@ -1,99 +1,71 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
-import {
-  DEPARTMENT_ID_OPTIONS,
-  AUTHORITY_GROUP_OPTIONS,
-} from '@/constants/users'
+import { ROLES_OPTIONS } from '@/constants/administrators/rolls/form'
+import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
+// import {
+//   DEPARTMENT_ID_OPTIONS,
+//   AUTHORITY_GROUP_OPTIONS,
+// } from '@/constants/users'
 
 type Props = {
-  items: UsersEditData
+  items: RollGroupEditData
 }
 
 const props = withDefaults(defineProps<Props>(), {
   items: () => ({
     id: null,
-    lastName: '',
-    firstName: '',
-    userNumber: '',
-    email: '',
-    departmentName: null,
-    departmentNumber: null,
-    authorityGroup: null,
+    role: '',
+    hasRole: [],
   }),
 })
 const { items } = toRefs(props)
 
-const departmentIdLabel = computed(() => {
-  const status = DEPARTMENT_ID_OPTIONS.find(
-    (option) => option.value === items.value.departmentName
-  )
-  return status ? status.label : '不明'
-})
-const authorityGroupIdLabel = computed(() => {
-  const status = AUTHORITY_GROUP_OPTIONS.find(
-    (option) => option.value === items.value.authorityGroup
-  )
-  return status ? status.label : '不明'
-})
-
-const emit = defineEmits(['toEditPage'])
+const emit = defineEmits(['delete', 'toEditPage'])
 const onClickToEditPage = () => {
   emit('toEditPage')
 }
+
+const hasRollLabels = computed(() => {
+  if (!items.value.hasRole) return ''
+  return items.value.hasRole
+    .map((value) => {
+      const selectedMethod = ROLES_OPTIONS.find(
+        (option) => option.value === value
+      )
+      return selectedMethod ? selectedMethod.label : '-'
+    })
+    .filter((label) => label)
+    .join(', ')
+})
 </script>
 
 <template>
   <div class="flex-col lg:grid lg:grid-cols-2">
     <UiFormRowDisplay
-      v-model="items.lastName"
-      label="姓"
-      tooltip="姓を入力"
+      v-model="items.role"
+      label="グループ名称"
+      tooltip="グループ名称を入力"
       class="lg:border-l lg:border-r border-t"
     />
-
     <UiFormRowDisplay
-      :value="items.firstName"
-      label="名"
-      tooltip="名を選択"
-      class="lg:border-r border-t"
-    />
-
-    <UiFormRowDisplay
-      v-model="items.userNumber"
-      label="社員番号"
-      tooltip="社員番号を入力"
+      v-model="hasRollLabels"
+      label="権限付与"
+      tooltip="権限付与を入力"
       class="lg:border-l lg:border-r border-t"
     />
-
-    <UiFormRowDisplay
-      v-model="items.email"
-      label="メールアドレス"
-      tooltip="メールアドレスを入力"
-      class="lg:border-r border-t lg:border-b"
+    <UiAdministratorsFormRollCheckbox
+      v-model="items.hasRole"
+      :required="true"
+      :options="ROLES_OPTIONS"
+      :is-editable="false"
+      label="権限付与"
+      tooltip="権限付与を選択"
+      class="lg:col-span-2 border-b lg:border-r lg:border-l border-t"
     />
 
-    <UiFormRowDisplay
-      v-model="departmentIdLabel"
-      label="所属部署"
-      tooltip="所属部署を入力"
-      class="lg:border-l lg:border-r border-t border-b"
-    />
-
-    <UiFormRowDisplay
-      v-model="items.email"
-      label="所属部署コード"
-      tooltip="所属部署コードを入力"
-      class="lg:border-l lg:border-r border-t border-b"
-    />
-
-    <UiFormRowDisplay
-      v-model="authorityGroupIdLabel"
-      label="権限グループ"
-      tooltip="権限グループを入力"
-      class="lg:border-l lg:border-r border-t border-b"
-    />
-
-    <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+    <div class="lg:col-span-2 flex gap-10 my-10 justify-between">
+      <v-btn color="error" @click="emit('delete')">
+        <span class="text-white font-bold px-4">削除</span>
+      </v-btn>
       <v-btn color="primaryDark" @click="onClickToEditPage">
         <span class="font-bold px-4">編集</span>
       </v-btn>

@@ -4,13 +4,8 @@ const rollId = Number(route.params.id)
 
 const items = {
   id: rollId,
-  lastName: '山田',
-  firstName: '太郎',
-  userNumber: '123',
-  email: 'yamada@mail.com',
-  departmentName: 1,
-  departmentNumber: 11,
-  authorityGroup: 1,
+  role: '役員／部門長',
+  hasRole: ['cash', 'order', 'report', 'progress', 'storage', 'stockImport'],
 }
 
 const isFetching = ref(false)
@@ -18,9 +13,16 @@ const isFetching = ref(false)
 const onClickToEditPage = () => {
   navigateTo(`/administrators/rolls/${rollId}/edit`)
 }
+const onClickDelete = () => {
+  console.log('delete')
+}
 </script>
 
 <template>
   <UiLoading :is-fetching="isFetching" />
-  <UiAdministratorsRollsShowDisplay :items @to-edit-page="onClickToEditPage" />
+  <UiAdministratorsRollsShowDisplay
+    :items
+    @to-edit-page="onClickToEditPage"
+    @delete="onClickDelete"
+  />
 </template>

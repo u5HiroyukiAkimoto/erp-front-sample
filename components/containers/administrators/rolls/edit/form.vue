@@ -1,21 +1,17 @@
 <script setup lang="ts">
-import type { UserData as UsersEditData } from '@/components/containers/users/edit/types'
+import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
 // const snackbarStore = useSnackbarStore()
 
 const route = useRoute()
 const id = Number(route.params.id)
-const isNewPage = computed(() => route.name === 'users-new')
+const isNewPage = computed(() => route.name === 'administrators-rolls-new')
 const isFetching = ref(false)
 
-const formData = defineModel<UsersEditData>({
+const formData = defineModel<RollGroupEditData>({
   default: {
-    lastName: '',
-    firstName: '',
-    userNumber: '',
-    email: '',
-    departmentName: null,
-    departmentNumber: null,
-    authorityGroup: null,
+    id: null,
+    role: '',
+    hasRole: [],
   },
 })
 
@@ -25,10 +21,10 @@ const onSubmit = async () => {
 
 const onClickCancel = () => {
   if (isNewPage.value) {
-    navigateTo({ name: 'users' })
+    navigateTo({ name: 'administrators-rolls' })
     return
   }
-  navigateTo({ name: 'users-id', params: { id } })
+  navigateTo({ name: 'administrators-rolls-id', params: { id } })
 }
 </script>
 

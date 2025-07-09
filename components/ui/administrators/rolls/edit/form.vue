@@ -1,29 +1,21 @@
 <script setup lang="ts">
-import { AUTHORITY_GROUP_OPTIONS } from '@/constants/users/'
-import type {
-  UserData as UsersEditData,
-  departmentOption,
-} from '@/components/containers/users/edit/types'
-
-const formData = defineModel<UsersEditData>({
+import { ROLES_OPTIONS } from '@/constants/administrators/rolls/form'
+import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
+const formData = defineModel<RollGroupEditData>({
   default: {
-    lastName: '',
-    firstName: '',
-    userNumber: '',
-    email: '',
-    departmentName: null,
-    departmentNumber: null,
-    authorityGroup: null,
+    id: null,
+    role: '',
+    hasRole: [],
   },
 })
 
-type Props = {
-  departments?: departmentOption[]
-}
+// type Props = {
+//   departments?: departmentOption[]
+// }
 
-const props = withDefaults(defineProps<Props>(), {
-  departments: () => [],
-})
+// const props = withDefaults(defineProps<Props>(), {
+//   departments: () => [],
+// })
 
 const emit = defineEmits(['submit', 'cancel'])
 
@@ -40,67 +32,22 @@ const handleSubmit = () => {
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowTextField
-        v-model="formData.lastName"
+        v-model="formData.role"
         :required="true"
         readonly
-        label="姓"
-        tooltip="姓を入力"
-        placeholder="例: 山田"
+        label="グループ名称"
+        tooltip="グループ名称を入力"
+        placeholder="例: 権限グループ1"
         class="lg:border-l lg:border-r border-t"
       />
 
-      <UiFormRowTextField
-        v-model="formData.firstName"
+      <UiAdministratorsFormRollCheckbox
+        v-model="formData.hasRole"
         :required="true"
-        label="名"
-        tooltip="名を入力"
-        placeholder="例: 太郎"
-        class="lg:border-r border-t"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.userNumber"
-        :required="true"
-        label="社員番号"
-        tooltip="社員番号を入力"
-        placeholder="例: user123"
-        class="lg:border-l lg:border-r border-t"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.email"
-        :required="true"
-        label="メールアドレス"
-        tooltip="メールアドレスを入力"
-        placeholder="例: yamada@example.com"
-        class="lg:border-r border-t"
-      />
-
-      <UiFormRowAutocomplete
-        v-model="formData.departmentName"
-        :required="true"
-        label="所属部署"
-        tooltip="所属部署を選択"
-        :items="props.departments"
-        class="lg:border-l lg:border-r border-t"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.departmentNumber"
-        :required="true"
-        readonly
-        label="所属部署コード"
-        tooltip="所属部署コードを入力"
-        class="lg:border-b lg:border-r border-t"
-      />
-
-      <UiFormRowSelect
-        v-model="formData.authorityGroup"
-        :required="true"
-        label="権限グループ"
-        tooltip="権限グループを選択してください"
-        :items="AUTHORITY_GROUP_OPTIONS"
-        class="lg:border-l lg:border-r border-t border-b"
+        :options="ROLES_OPTIONS"
+        label="権限付与"
+        tooltip="権限付与を選択"
+        class="lg:col-span-2 border-b lg:border-r lg:border-l border-t"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
