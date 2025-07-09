@@ -49,7 +49,7 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersUsersEditForm v-model="formData" />
+      <ContainersAdministratorsRollsEditForm v-model="formData" />
     </v-card-item>
   </v-card>
 
