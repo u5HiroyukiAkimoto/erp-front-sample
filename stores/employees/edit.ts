@@ -1,19 +1,20 @@
-import type { employeeData } from '@/components/containers/employees/types'
+import type { employeeEditData } from '@/components/containers/employees/edit/types'
 import type { GetEmployeeResponse } from '@/stores/employees/types/api'
 
-export const initialEmployeesFormData: employeeData = {
+export const initialEmployeesFormData: employeeEditData = {
   id: 0,
   number: 0,
   lastName: '',
   firstName: '',
   email: '',
   isActive: true,
-  departments: [],
+  departmentIds: [],
+  roleGroupId: null,
 }
 
 export const useEmployeeEditStore = defineStore('employeeEdit', () => {
   const { get } = useAuthenticatedFetch()
-  const employee = ref<employeeData>()
+  const employee = ref<employeeEditData>()
 
   const getEmployeeById = async (employeeId: number) => {
     const response = await get<GetEmployeeResponse>(
@@ -27,7 +28,8 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       firstName: response.first_name,
       email: response.email,
       isActive: response.is_active,
-      departments: response.departments,
+      departmentIds: response.departments.map((dept) => dept.id),
+      roleGroupId: response.role_group?.id ?? null,
     }
   }
 

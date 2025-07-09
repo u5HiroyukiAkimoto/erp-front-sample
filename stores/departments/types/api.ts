@@ -1,5 +1,5 @@
 export type DepartmentsApiResponse = {
-  id: string // 権限ID
+  id: number // 権限ID
   code: string // 部門コード
   name: string // 部門名
   abbreviation: string // 部門略称

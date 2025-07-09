@@ -15,6 +15,10 @@ export type Employee = {
   email: string // メールアドレス
   is_active: boolean // 有効フラグ
   departments: Department[] // 部署情報
+  role_group?: {
+    id: number // 権限グループID
+    name: string // 権限グループ名
+  } // オプションの権限グループ情報
 }
 
 // 社員一覧のレスポンス型
