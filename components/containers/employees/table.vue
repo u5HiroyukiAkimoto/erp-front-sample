@@ -21,8 +21,8 @@ const formattedItems = computed<TableDisplayEmployee[]>(() =>
     fullName: `${employee.lastName} ${employee.firstName}`,
     email: employee.email,
     departmentName: employee.departments.map((dept) => dept.name),
-    remarks: employee.remarks || '', // 備考
-    roleGroup: '権限グループ', // FIXME: APIにroleGroupがないため仮の値
+    remarks: employee.remarks,
+    roleName: employee.role.name,
     status: employee.isActive ? '在籍' : '退職',
   }))
 )
