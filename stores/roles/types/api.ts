@@ -47,6 +47,3 @@ export type UpdateRoleRequest = {
   storage_access: boolean // 電帳ストレージを利用できるかどうか
   system_admin_access: boolean // 管理者管理を利用できるかどうか
 }
-
-// API共通レスポンス型
-export type CommonSuccessResponse = Record<string, never>

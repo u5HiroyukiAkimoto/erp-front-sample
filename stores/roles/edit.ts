@@ -3,10 +3,11 @@ import type {
   RolesApiResponse,
   CreateRoleRequest,
   UpdateRoleRequest,
-  CommonSuccessResponse,
 } from '@/stores/roles/types/api'
 
-export const useRoleStore = defineStore('role', () => {
+type CommonSuccessResponse = Record<string, never>
+
+export const useEditRoleStore = defineStore('editRole', () => {
   const { get, post, put } = useAuthenticatedFetch()
   const role = ref<RoleData | null>(null)
 
