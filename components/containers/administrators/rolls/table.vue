@@ -1,89 +1,46 @@
 <script setup lang="ts">
-// サンプルデータ
-const items = [
-  {
-    id: 1,
-    role: '役員／部門長',
-    transaction: true,
-    order: true,
-    orderMerge: true,
-    report: true,
-    progress: true,
-    storage: true,
-    stockImport: true,
-    masterManageAdmin: false,
-    masterManageDepartment: true,
-  },
-  {
-    id: 2,
-    role: '各部経理担当',
-    transaction: true,
-    order: true,
-    orderMerge: true,
-    report: true,
-    progress: true,
-    storage: true,
-    stockImport: true,
-    masterManageAdmin: false,
-    masterManageDepartment: true,
-  },
-  {
-    id: 3,
-    role: '営業部',
-    transaction: true,
-    order: true,
-    orderMerge: true,
-    report: true,
-    progress: true,
-    storage: true,
-    stockImport: true,
-    masterManageAdmin: false,
-    masterManageDepartment: true,
-  },
-  {
-    id: 4,
-    role: '管理部門',
-    transaction: true,
-    order: false,
-    orderMerge: true,
-    report: true,
-    progress: true,
-    storage: true,
-    stockImport: true,
-    masterManageAdmin: false,
-    masterManageDepartment: true,
-  },
-  {
-    id: 5,
-    role: '各部門一般社員',
-    transaction: false,
-    order: true,
-    orderMerge: true,
-    report: true,
-    progress: true,
-    storage: true,
-    stockImport: true,
-    masterManageAdmin: false,
-    masterManageDepartment: true,
-  },
-  {
-    id: 6,
-    role: '管理者',
-    transaction: true,
-    order: true,
-    orderMerge: true,
-    report: true,
-    progress: true,
-    storage: true,
-    stockImport: true,
-    masterManageAdmin: true,
-    masterManageDepartment: true,
-  },
-]
+import type { RoleTableItem } from '@/components/containers/administrators/rolls/types/table'
 
-const fetching = ref(false)
+const { handleApiError } = useApiErrorHandling()
+
+const isFetching = ref(false)
+
+onMounted(async () => {
+  isFetching.value = true
+  try {
+    await fetchRoleList()
+  } finally {
+    isFetching.value = false
+  }
+})
+
+const roleStore = useRoleStore()
+const { fetchRoles } = roleStore
+const { roles } = storeToRefs(roleStore)
+const items = computed<RoleTableItem[]>(() => {
+  return roles.value.map((role) => ({
+    // id: role.id,
+    // role: role.name,
+    // transaction: role.financeAccess,
+    // order: role.orderProjectAccess,
+    // orderMerge: role.orderMerge,
+    // report: role.report,
+    // progress: role.progress,
+    // storage: role.storage,
+    // stockImport: role.stockImport,
+    // masterManageAdmin: role.masterManageAdmin,
+    // masterManageDepartment: role.masterManageDepartment,
+  }))
+})
+const fetchRoleList = async () => {
+  try {
+    await fetchRoles()
+  } catch (err) {
+    handleApiError(err, '権限の取得に失敗しました。')
+  }
+}
 </script>
 
 <template>
-  <UiAdministratorsRollsTable :items :loading="fetching" />
+  <UiAdministratorsRollsTable :items :loading="isFetching" />
 </template>
