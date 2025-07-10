@@ -1,11 +1,3 @@
-// 各種オプションデータ
-export const DEPARTMENT_OPTIONS = [
-  '営業部',
-  '技術部',
-  '管理部',
-  '総務部',
-] as const
-
 export const TAX_RATE_OPTIONS = [
   { label: '10%', value: 'STANDARD_10', active: true },
   { label: '軽減8%', value: 'REDUCED_8', active: true },
