@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
 import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
 const { handleApiError } = useApiErrorHandling()
@@ -11,10 +10,6 @@ const fetching = defineModel<boolean>({ default: false })
 
 const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
-
-const departmentStore = useDepartmentStore()
-const { fetchDepartments } = departmentStore
-const { departments } = storeToRefs(departmentStore)
 
 const searchEmployees = ref<SearchEmployees>({
   departmentId: null,
@@ -29,13 +24,48 @@ onMounted(async () => {
   setSearchConditionsFromQuery(route.query, searchEmployees)
   try {
     fetching.value = true
-    await fetchDepartments()
+    Promise.all([fetchDepartmentList(), fetchRoleList()])
   } catch (error) {
     handleApiError(error, '部門データの取得に失敗しました。')
   } finally {
     fetching.value = false
   }
 })
+const departmentStore = useDepartmentStore()
+const { fetchDepartments } = departmentStore
+const { departments } = storeToRefs(departmentStore)
+
+const departmentOptions = computed(() => {
+  return departments.value.map((dept) => ({
+    value: dept.id,
+    title: dept.name,
+  }))
+})
+
+const fetchDepartmentList = async () => {
+  try {
+    await fetchDepartments()
+  } catch (error) {
+    handleApiError(error, '部門データの取得に失敗しました。')
+  }
+}
+
+const roleStore = useRoleStore()
+const { fetchRoles } = roleStore
+const { roles } = storeToRefs(roleStore)
+const roleGroupOptions = computed(() => {
+  return roles.value.map((role) => ({
+    title: role.name,
+    value: role.id,
+  }))
+})
+const fetchRoleList = async () => {
+  try {
+    await fetchRoles()
+  } catch (err) {
+    handleApiError(err, '権限の取得に失敗しました。')
+  }
+}
 
 const onSearch = async () => {
   try {
@@ -54,20 +84,6 @@ const onSearch = async () => {
     handleApiError(err, '社員データの検索に失敗しました。')
   }
 }
-
-const roleGroupOptions = computed(() => {
-  return AUTHORITY_GROUP_OPTIONS.map((option) => ({
-    label: option.label,
-    value: option.value,
-  }))
-})
-
-const departmentOptions = computed(() => {
-  return departments.value.map((dept) => ({
-    value: dept.id,
-    title: dept.name,
-  }))
-})
 </script>
 
 <template>
