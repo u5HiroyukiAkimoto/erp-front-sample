@@ -29,7 +29,6 @@ const initialSearchConditions = ref<SearchEmployees>({
 })
 
 const fetching = ref(false)
-// コンポーネントマウント時にクエリパラメータから検索条件を復元し、初期データを取得
 onMounted(async () => {
   setSearchConditionsFromQuery(route.query, initialSearchConditions)
   fetching.value = true
