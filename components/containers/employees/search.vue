@@ -23,7 +23,7 @@ const searchEmployees = ref<SearchEmployees>({
 onMounted(async () => {
   setSearchConditionsFromQuery(route.query, searchEmployees)
   fetching.value = true
-  Promise.all([fetchDepartmentList(), fetchRoleList()])
+  await Promise.all([fetchDepartmentList(), fetchRoleList()])
   fetching.value = false
 })
 const departmentStore = useDepartmentStore()
