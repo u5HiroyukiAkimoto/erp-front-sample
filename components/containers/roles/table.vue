@@ -44,5 +44,5 @@ const fetchRoleList = async () => {
 </script>
 
 <template>
-  <UiAdministratorsRollsTable :items :loading="isFetching" />
+  <UiRolesTable :items :loading="isFetching" />
 </template>

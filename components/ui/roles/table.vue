@@ -24,32 +24,38 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <template #[`item.transaction`]="{ item }">
-      {{ item.transaction ? '◯' : '-' }}
-    </template>
-    <template #[`item.order`]="{ item }">
-      {{ item.order ? '◯' : '-' }}
-    </template>
-    <template #[`item.orderMerge`]="{ item }">
-      {{ item.orderMerge ? '◯' : '-' }}
+    <template #[`item.creditDebit`]="{ item }">
+      {{ item.creditDebit ? '◯' : '-' }}
     </template>
     <template #[`item.report`]="{ item }">
       {{ item.report ? '◯' : '-' }}
     </template>
-    <template #[`item.progress`]="{ item }">
-      {{ item.progress ? '◯' : '-' }}
+    <template #[`item.inventory`]="{ item }">
+      {{ item.inventory ? '◯' : '-' }}
+    </template>
+    <template #[`item.editOrder`]="{ item }">
+      {{ item.editOrder ? '◯' : '-' }}
+    </template>
+    <template #[`item.transferOrder`]="{ item }">
+      {{ item.transferOrder ? '◯' : '-' }}
+    </template>
+    <template #[`item.corporateMaster`]="{ item }">
+      {{ item.corporateMaster ? '◯' : '-' }}
+    </template>
+    <template #[`item.departmentMaster`]="{ item }">
+      {{ item.departmentMaster ? '◯' : '-' }}
+    </template>
+    <template #[`item.budget`]="{ item }">
+      {{ item.budget ? '◯' : '-' }}
+    </template>
+    <template #[`item.construction`]="{ item }">
+      {{ item.construction ? '◯' : '-' }}
     </template>
     <template #[`item.storage`]="{ item }">
       {{ item.storage ? '◯' : '-' }}
     </template>
-    <template #[`item.stockImport`]="{ item }">
-      {{ item.stockImport ? '◯' : '-' }}
-    </template>
-    <template #[`item.masterManageDepartment`]="{ item }">
-      {{ item.masterManageDepartment ? '◯' : '-' }}
-    </template>
-    <template #[`item.masterManageAdmin`]="{ item }">
-      {{ item.masterManageAdmin ? '◯' : '-' }}
+    <template #[`item.systemAdmin`]="{ item }">
+      {{ item.systemAdmin ? '◯' : '-' }}
     </template>
 
     <template #[`item.edit`]="{ item }">
