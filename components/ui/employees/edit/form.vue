@@ -15,6 +15,7 @@ const formData = defineModel<EmployeeEditData>({
     isActive: true,
     departmentIds: null,
     roleId: null,
+    remark: '',
   },
 })
 
@@ -95,7 +96,15 @@ const handleSubmit = () => {
         label="権限グループ"
         tooltip="権限グループを選択してください（任意）"
         :items="props.roleOptions"
-        class="lg:border-r border-t border-b"
+        class="lg:border-r border-t"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.remark"
+        label="備考"
+        tooltip="備考を入力してください（任意）"
+        placeholder="例: 特記事項があれば入力"
+        class="lg:border-l lg:border-r lg:col-span-2 border-t border-b"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

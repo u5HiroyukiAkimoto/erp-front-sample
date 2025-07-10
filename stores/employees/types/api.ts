@@ -22,6 +22,7 @@ export type Employee = {
   is_active: boolean // 有効フラグ
   departments: Department[] // 部署情報
   role_group?: RoleGroup | null // 権限グループ情報（オプション）
+  remark?: string // 備考
 }
 
 // 社員一覧のレスポンス型
@@ -38,6 +39,7 @@ export type CreateEmployeeRequest = {
   email: string // メールアドレス
   department_ids: number[] // 部署IDの配列
   role_id: number | null // オプションの権限グループID
+  remark?: string // 備考
 }
 
 // 社員更新のリクエスト型
@@ -49,6 +51,7 @@ export type UpdateEmployeeRequest = {
   is_active: boolean // 有効フラグ
   department_ids: number[] // 部署IDの配列
   role_id: number | null // オプションの権限グループID
+  remark?: string // 備考
 }
 
 // 共通成功レスポンス型

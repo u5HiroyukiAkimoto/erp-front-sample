@@ -21,6 +21,7 @@ const searchConditions = defineModel<SearchEmployees>({
     fullName: '',
     email: '',
     roleGroup: '',
+    remark: '',
   },
 })
 
@@ -36,6 +37,7 @@ const resetForm = () => {
   searchConditions.value.fullName = ''
   searchConditions.value.email = ''
   searchConditions.value.roleGroup = ''
+  searchConditions.value.remark = ''
 }
 </script>
 
@@ -78,6 +80,15 @@ const resetForm = () => {
           v-model="searchConditions.email"
           label="メールアドレス"
           tooltip="メールアドレスを入力してください"
+        />
+      </v-col>
+
+      <!-- 備考 -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.remark"
+          label="備考"
+          tooltip="備考を入力してください"
         />
       </v-col>
     </v-row>

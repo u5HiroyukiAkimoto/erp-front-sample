@@ -16,13 +16,6 @@ export const EMPLOYEE_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: '役職',
-    value: 'positionName',
-    sortable: true,
-    color: 'primary',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-  },
-  {
     title: '氏名',
     value: 'fullName',
     sortable: true,
@@ -37,6 +30,12 @@ export const EMPLOYEE_TABLE_HEADERS = [
   {
     title: '権限グループ',
     value: 'roleGroup',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+  },
+  {
+    title: '備考',
+    value: 'remark',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
