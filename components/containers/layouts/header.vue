@@ -72,14 +72,6 @@ const department = computed(() => {
   return 'モバイル事業部' // デフォルト値
 })
 
-/**
- * FIXME: 役職情報の取得方法
- * 現在は固定値を使用
- */
-const position = computed(() => {
-  return '部長' // デフォルト値
-})
-
 // ログアウト処理
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
@@ -99,7 +91,6 @@ const handleLogout = async () => {
     :user-data="userData"
     :display-name="displayName"
     :department="department"
-    :position="position"
     :is-logged-in="isLoggedIn"
     @logout="handleLogout"
   />
