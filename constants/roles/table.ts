@@ -20,12 +20,26 @@ export const ROLE_TABLE_HEADERS = [
   },
   {
     title: 'オーダー管理',
-    value: 'order',
+    value: 'orderManage',
     sortable: false,
     color: 'primary',
     align: 'center',
     headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
+    children: [
+      {
+        title: `登録・編集`,
+        value: 'order',
+        sortable: false,
+        cellProps: { class: 'text-center' },
+      },
+      {
+        title: '原価移動',
+        value: 'orderMerge',
+        sortable: false,
+        cellProps: { class: 'text-center' },
+      },
+    ],
   },
   {
     title: '報告書管理',
@@ -60,20 +74,26 @@ export const ROLE_TABLE_HEADERS = [
     cellProps: { class: 'text-center' },
   },
   {
-    title: '管理者管理',
-    value: 'adminManage',
-    sortable: false,
-    align: 'center',
-    headerProps: { class: 'text-nowrap' },
-    cellProps: { class: 'text-center' },
-  },
-  {
     title: 'マスター管理',
     value: 'masterManage',
     sortable: false,
     align: 'center',
     headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
+    children: [
+      {
+        title: '管理本部系',
+        value: 'masterManageAdmin',
+        sortable: false,
+        cellProps: { class: 'text-center' },
+      },
+      {
+        title: '部門系',
+        value: 'masterManageDepartment',
+        sortable: false,
+        cellProps: { class: 'text-center' },
+      },
+    ],
   },
   {
     title: '',

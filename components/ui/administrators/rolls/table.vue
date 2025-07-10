@@ -5,12 +5,13 @@ type Item = {
   role: string
   transaction: boolean
   order: boolean
+  orderMerge: boolean
   report: boolean
   progress: boolean
   storage: boolean
   stockImport: boolean
-  adminManage: boolean
-  masterManage: boolean
+  masterManageAdmin: boolean
+  masterManageDepartment: boolean
 }
 
 type Props = {
@@ -69,6 +70,9 @@ const formatBooleanCircle = (value: boolean | null | undefined): string =>
       <template #[`item.order`]="{ item }">
         {{ formatBooleanCircle(item.order) }}
       </template>
+      <template #[`item.orderMerge`]="{ item }">
+        {{ formatBooleanCircle(item.orderMerge) }}
+      </template>
       <template #[`item.report`]="{ item }">
         {{ formatBooleanCircle(item.report) }}
       </template>
@@ -81,11 +85,11 @@ const formatBooleanCircle = (value: boolean | null | undefined): string =>
       <template #[`item.stockImport`]="{ item }">
         {{ formatBooleanCircle(item.stockImport) }}
       </template>
-      <template #[`item.adminManage`]="{ item }">
-        {{ formatBooleanCircle(item.adminManage) }}
+      <template #[`item.masterManageDepartment`]="{ item }">
+        {{ formatBooleanCircle(item.masterManageDepartment) }}
       </template>
-      <template #[`item.masterManage`]="{ item }">
-        {{ formatBooleanCircle(item.masterManage) }}
+      <template #[`item.masterManageAdmin`]="{ item }">
+        {{ formatBooleanCircle(item.masterManageAdmin) }}
       </template>
 
       <template #[`item.edit`]="{ item }">
