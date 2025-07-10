@@ -3,7 +3,6 @@ import type {
   DepartmentApiResponse,
   CreateDepartmentRequest,
   UpdateDepartmentRequest,
-  CommonSuccessResponse,
 } from '@/stores/departments/types/api'
 
 // 部門フォームの初期データ
@@ -35,7 +34,7 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
 
   // 部門作成
   const createDepartment = async (departmentData: CreateDepartmentRequest) => {
-    await post<CommonSuccessResponse>('/v1/departments', departmentData)
+    await post('/v1/departments', departmentData)
   }
 
   // 部門更新
@@ -43,7 +42,7 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
     id: number,
     departmentData: UpdateDepartmentRequest
   ) => {
-    await put<CommonSuccessResponse>(`/v1/departments/${id}`, departmentData)
+    await put(`/v1/departments/${id}`, departmentData)
   }
 
   // フォームデータをリセット

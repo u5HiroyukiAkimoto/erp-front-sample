@@ -31,10 +31,4 @@ export type UpdateDepartmentRequest = {
   abbreviation: string // 部門略称
 }
 
-// API共通レスポンス型
-export type CommonSuccessResponse = {}
-
-export type ErrorResponse = {
-  code: string // エラーコード
-  message: string // エラーメッセージ
-}
+// API共通レスポンス型は stores/types/api.ts から import して使用
