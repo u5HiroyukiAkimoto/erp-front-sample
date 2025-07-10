@@ -61,7 +61,7 @@ const resetForm = () => {
           v-model="searchConditions.roleId"
           label="権限グループ"
           tooltip="権限グループを選択してください"
-          :items="props.departmentOptions"
+          :items="props.roleGroupOptions"
           placeholder="権限グループを選択"
         />
       </v-col>
