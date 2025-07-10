@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RoleTableItem } from '@/components/containers/administrators/rolls/types/table'
+import type { RoleTableItem } from '@/components/containers/roles/types/table'
 
 const { handleApiError } = useApiErrorHandling()
 

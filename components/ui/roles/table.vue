@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ROLE_TABLE_HEADERS } from '@/constants/roles/table'
-import type { RoleTableItem } from '@/components/containers/administrators/rolls/types/table'
+import type { RoleTableItem } from '@/components/containers/roles/types/table'
 type Props = {
   items: RoleTableItem[]
   loading: boolean
