@@ -48,6 +48,11 @@ describe('useEmployeeEditStore', () => {
           abbreviation: '営業',
         },
       ],
+      role: {
+        id: 1,
+        name: 'admin',
+      },
+      remarks: '',
     }
 
     it('指定されたIDの社員を取得できる', async () => {
@@ -64,20 +69,9 @@ describe('useEmployeeEditStore', () => {
         firstName: '太郎',
         email: 'tanaka@example.com',
         isActive: true,
-        departments: [
-          {
-            id: 1,
-            code: 'DEV',
-            name: '開発部',
-            abbreviation: '開発',
-          },
-          {
-            id: 2,
-            code: 'SALES',
-            name: '営業部',
-            abbreviation: '営業',
-          },
-        ],
+        departmentIds: [1, 2],
+        roleId: 1,
+        remarks: '',
       })
     })
 
@@ -103,6 +97,11 @@ describe('useEmployeeEditStore', () => {
             abbreviation: 'マーケ',
           },
         ],
+        role: {
+          id: 2,
+          name: 'user',
+        },
+        remarks: '',
       }
       mockGet.mockResolvedValueOnce(newMockResponse)
       await store.getEmployeeById(2)
@@ -115,14 +114,9 @@ describe('useEmployeeEditStore', () => {
         firstName: '花子',
         email: 'sato@example.com',
         isActive: false,
-        departments: [
-          {
-            id: 3,
-            code: 'MKTG',
-            name: 'マーケティング部',
-            abbreviation: 'マーケ',
-          },
-        ],
+        departmentIds: [3],
+        roleId: 2,
+        remarks: '',
       })
     })
 
@@ -145,6 +139,11 @@ describe('useEmployeeEditStore', () => {
         email: 'suzuki@example.com',
         is_active: true,
         departments: [],
+        role: {
+          id: 3,
+          name: 'guest',
+        },
+        remarks: '',
       }
       mockGet.mockResolvedValue(mockResponseWithoutDepartments)
 
@@ -157,7 +156,9 @@ describe('useEmployeeEditStore', () => {
         firstName: '三郎',
         email: 'suzuki@example.com',
         isActive: true,
-        departments: [],
+        departmentIds: [],
+        roleId: 3,
+        remarks: '',
       })
     })
   })

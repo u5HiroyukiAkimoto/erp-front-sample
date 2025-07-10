@@ -44,6 +44,11 @@ describe('useEmployeeStore', () => {
             abbreviation: '開発',
           },
         ],
+        role: {
+          id: 1,
+          name: 'admin',
+        },
+        remarks: '',
       },
       {
         id: 2,
@@ -66,6 +71,11 @@ describe('useEmployeeStore', () => {
             abbreviation: 'マーケ',
           },
         ],
+        role: {
+          id: 2,
+          name: 'user',
+        },
+        remarks: 'テスト備考',
       },
     ]
 
@@ -91,6 +101,11 @@ describe('useEmployeeStore', () => {
             abbreviation: '開発',
           },
         ],
+        role: {
+          id: 1,
+          name: 'admin',
+        },
+        remarks: '',
       })
       expect(store.employees[1]).toEqual({
         id: 2,
@@ -113,21 +128,29 @@ describe('useEmployeeStore', () => {
             abbreviation: 'マーケ',
           },
         ],
+        role: {
+          id: 2,
+          name: 'user',
+        },
+        remarks: 'テスト備考',
       })
     })
 
     it('氏名で検索して社員一覧を取得できる', async () => {
       mockGet.mockResolvedValue(mockApiResponse)
       const searchQuery: SearchEmployees = {
-        fullName: '田中',
+        departmentId: null,
+        lastName: '田中',
+        firstName: '',
         email: '',
-        authorityGroup: '',
+        roleId: null,
+        remarks: '',
       }
 
       await store.fetchEmployees(searchQuery)
 
       expect(mockGet).toHaveBeenCalledWith(
-        '/v1/employees?full_name=%E7%94%B0%E4%B8%AD'
+        '/v1/employees?last-name=%E7%94%B0%E4%B8%AD'
       )
       expect(store.employees).toHaveLength(2)
     })
@@ -135,9 +158,12 @@ describe('useEmployeeStore', () => {
     it('メールアドレスで検索して社員一覧を取得できる', async () => {
       mockGet.mockResolvedValue(mockApiResponse)
       const searchQuery: SearchEmployees = {
-        fullName: '',
+        departmentId: null,
+        lastName: '',
+        firstName: '',
         email: 'tanaka@example.com',
-        authorityGroup: '',
+        roleId: null,
+        remarks: '',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -151,31 +177,35 @@ describe('useEmployeeStore', () => {
     it('権限グループで検索して社員一覧を取得できる', async () => {
       mockGet.mockResolvedValue(mockApiResponse)
       const searchQuery: SearchEmployees = {
-        fullName: '',
+        departmentId: null,
+        lastName: '',
+        firstName: '',
         email: '',
-        authorityGroup: 'admin',
+        roleId: 1,
+        remarks: '',
       }
 
       await store.fetchEmployees(searchQuery)
 
-      expect(mockGet).toHaveBeenCalledWith(
-        '/v1/employees?authority_group=admin'
-      )
+      expect(mockGet).toHaveBeenCalledWith('/v1/employees?role-id=1')
       expect(store.employees).toHaveLength(2)
     })
 
     it('複数の検索パラメータで社員一覧を取得できる', async () => {
       mockGet.mockResolvedValue(mockApiResponse)
       const searchQuery: SearchEmployees = {
-        fullName: '田中',
+        departmentId: null,
+        lastName: '田中',
+        firstName: '',
         email: 'tanaka@example.com',
-        authorityGroup: 'admin',
+        roleId: 1,
+        remarks: '',
       }
 
       await store.fetchEmployees(searchQuery)
 
       expect(mockGet).toHaveBeenCalledWith(
-        '/v1/employees?full_name=%E7%94%B0%E4%B8%AD&email=tanaka%40example.com&authority_group=admin'
+        '/v1/employees?last-name=%E7%94%B0%E4%B8%AD&email=tanaka%40example.com&role-id=1'
       )
       expect(store.employees).toHaveLength(2)
     })
@@ -183,9 +213,12 @@ describe('useEmployeeStore', () => {
     it('空の検索パラメータの場合はクエリパラメータを付与しない', async () => {
       mockGet.mockResolvedValue(mockApiResponse)
       const searchQuery: SearchEmployees = {
-        fullName: '',
+        departmentId: null,
+        lastName: '',
+        firstName: '',
         email: '',
-        authorityGroup: '',
+        roleId: null,
+        remarks: '',
       }
 
       await store.fetchEmployees(searchQuery)
@@ -197,15 +230,18 @@ describe('useEmployeeStore', () => {
     it('一部のパラメータが空の場合は設定されたもののみクエリパラメータに付与する', async () => {
       mockGet.mockResolvedValue(mockApiResponse)
       const searchQuery: SearchEmployees = {
-        fullName: '田中',
+        departmentId: null,
+        lastName: '田中',
+        firstName: '',
         email: '',
-        authorityGroup: 'admin',
+        roleId: 1,
+        remarks: '',
       }
 
       await store.fetchEmployees(searchQuery)
 
       expect(mockGet).toHaveBeenCalledWith(
-        '/v1/employees?full_name=%E7%94%B0%E4%B8%AD&authority_group=admin'
+        '/v1/employees?last-name=%E7%94%B0%E4%B8%AD&role-id=1'
       )
       expect(store.employees).toHaveLength(2)
     })
@@ -243,6 +279,11 @@ describe('useEmployeeStore', () => {
           email: 'suzuki@example.com',
           is_active: true,
           departments: [],
+          role: {
+            id: 1,
+            name: 'admin',
+          },
+          remarks: '',
         },
       ]
       mockGet.mockResolvedValueOnce(newMockResponse)
@@ -257,6 +298,11 @@ describe('useEmployeeStore', () => {
         email: 'suzuki@example.com',
         isActive: true,
         departments: [],
+        role: {
+          id: 1,
+          name: 'admin',
+        },
+        remarks: '',
       })
     })
   })

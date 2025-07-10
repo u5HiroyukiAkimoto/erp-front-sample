@@ -13,10 +13,13 @@ export const useEmployeeStore = defineStore('employee', () => {
     // 将来的に検索機能が追加された場合の対応
     if (searchQuery) {
       const params = new URLSearchParams()
-      if (searchQuery.fullName) params.append('full_name', searchQuery.fullName)
+      if (searchQuery.lastName) params.append('last-name', searchQuery.lastName)
+      if (searchQuery.firstName)
+        params.append('first-name', searchQuery.firstName)
       if (searchQuery.email) params.append('email', searchQuery.email)
-      if (searchQuery.authorityGroup)
-        params.append('authority_group', searchQuery.authorityGroup)
+      if (searchQuery.roleId)
+        params.append('role-id', searchQuery.roleId.toString())
+      if (searchQuery.remarks) params.append('remarks', searchQuery.remarks)
 
       const queryString = params.toString()
       if (queryString) {
@@ -34,6 +37,8 @@ export const useEmployeeStore = defineStore('employee', () => {
       email: employee.email,
       isActive: employee.is_active,
       departments: employee.departments,
+      role: employee.role,
+      remarks: employee.remarks,
     }))
   }
 

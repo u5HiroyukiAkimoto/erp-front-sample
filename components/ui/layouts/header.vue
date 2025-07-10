@@ -6,7 +6,6 @@ interface Props {
   userData: UserInfo | null
   displayName: string
   department: string
-  position: string
   isLoggedIn: boolean
 }
 
@@ -15,8 +14,7 @@ interface Emits {
   logout: []
 }
 
-const { userData, displayName, department, position, isLoggedIn } =
-  defineProps<Props>()
+const { userData, displayName, department, isLoggedIn } = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
 const title = '社内管理システム'
@@ -48,7 +46,7 @@ const handleLogout = () => {
 
       <!-- ログイン時のユーザー情報表示 -->
       <div v-if="isLoggedIn && userData" class="text-xs mr-7">
-        <span class="mr-4">{{ department }}&nbsp;{{ position }}</span>
+        <span class="mr-4">{{ department }}</span>
         <span>{{ displayName }}</span>
       </div>
 

@@ -2,18 +2,24 @@
 const route = useRoute()
 const employeeId = Number(route.params.id)
 
-const items = {
-  id: employeeId,
-  lastName: '山田',
-  firstName: '太郎',
-  employeeNumber: '123',
-  email: 'yamada@mail.com',
-  departmentName: 1,
-  departmentNumber: 11,
-  authorityGroup: 1,
-}
+const employeeEditStore = useEmployeeEditStore()
+const { employeeDisplay } = storeToRefs(employeeEditStore)
+const { getEmployeeByIdForDisplay } = employeeEditStore
+
+const { handleApiError } = useApiErrorHandling()
 
 const isFetching = ref(false)
+
+onMounted(async () => {
+  isFetching.value = true
+  try {
+    await getEmployeeByIdForDisplay(employeeId)
+  } catch (err) {
+    handleApiError(err, '社員データの取得に失敗しました。')
+  } finally {
+    isFetching.value = false
+  }
+})
 
 const onClickToEditPage = () => {
   navigateTo(`/employees/${employeeId}/edit`)
@@ -22,5 +28,8 @@ const onClickToEditPage = () => {
 
 <template>
   <UiLoading :is-fetching="isFetching" />
-  <UiEmployeesShowDisplay :items @to-edit-page="onClickToEditPage" />
+  <UiEmployeesShowDisplay
+    :employee="employeeDisplay"
+    @to-edit-page="onClickToEditPage"
+  />
 </template>

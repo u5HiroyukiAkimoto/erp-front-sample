@@ -80,6 +80,7 @@ const resetForm = () => {
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
       <!-- 支社名/支店名 -->
+      <!-- FIXME: 支社名/支店名の入力フィールドを追加 -->
       <v-col cols="12" md="5">
         <UiFormTextField
           v-model="searchConditions.branchCode"
