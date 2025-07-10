@@ -24,7 +24,7 @@ const fetching = defineModel<boolean>()
 
 onMounted(async () => {
   setSearchConditionsFromQuery(router.currentRoute.value.query, searchOrders)
-  await fetchDepartments()
+  await fetchDepartmentList()
 })
 
 const reFetchOrders = async () => {
@@ -50,6 +50,14 @@ const onSearch = async () => {
 const departmentStore = useDepartmentStore()
 const { fetchDepartments } = departmentStore
 const { departments } = storeToRefs(departmentStore)
+
+const fetchDepartmentList = async () => {
+  try {
+    await fetchDepartments()
+  } catch (error) {
+    handleApiError(error, '部門データの取得に失敗しました。')
+  }
+}
 
 const departmentOptions = computed(() => {
   return departments.value.map((dept) => ({

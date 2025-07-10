@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  DEPARTMENT_OPTIONS,
   IS_SB_RELATED_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
 } from '@/constants/transactions/search'
@@ -15,12 +14,14 @@ type Props = {
   sites: Items[]
   orders: Items[]
   suppliers: Items[]
+  departmentOptions: Items[]
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   sites: () => [],
   orders: () => [],
   suppliers: () => [],
+  departmentOptions: () => [],
 })
 
 const searchConditions = defineModel<SearchConditions>({
@@ -92,12 +93,12 @@ const resetForm = () => {
 
       <!-- 部門名/部門略称 -->
       <v-col cols="12" md="2">
-        <UiFormSelect
+        <UiFormAutocomplete
           v-model="searchConditions.departmentId"
-          label="部門名/部門略称"
-          tooltip="部門名または部門略称を選択してください"
-          :items="DEPARTMENT_OPTIONS"
-          placeholder="部門を選択"
+          label="所属部署"
+          tooltip="所属部署を選択してください"
+          :items="props.departmentOptions"
+          placeholder="所属部署を選択"
         />
       </v-col>
 
