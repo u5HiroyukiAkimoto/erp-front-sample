@@ -22,14 +22,9 @@ const searchEmployees = ref<SearchEmployees>({
 
 onMounted(async () => {
   setSearchConditionsFromQuery(route.query, searchEmployees)
-  try {
-    fetching.value = true
-    Promise.all([fetchDepartmentList(), fetchRoleList()])
-  } catch (error) {
-    handleApiError(error, '部門データの取得に失敗しました。')
-  } finally {
-    fetching.value = false
-  }
+  fetching.value = true
+  Promise.all([fetchDepartmentList(), fetchRoleList()])
+  fetching.value = false
 })
 const departmentStore = useDepartmentStore()
 const { fetchDepartments } = departmentStore

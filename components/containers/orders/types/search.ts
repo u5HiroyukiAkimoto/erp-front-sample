@@ -7,3 +7,7 @@ export type SearchOrders = {
   constructionStatus: string // 工事ステータス
   managerName: string // 担当者名
 }
+export type DepartmentOption = {
+  value: number
+  title: string
+}
