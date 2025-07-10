@@ -19,17 +19,19 @@ const { fetchRoles } = roleStore
 const { roles } = storeToRefs(roleStore)
 const items = computed<RoleTableItem[]>(() => {
   return roles.value.map((role) => ({
-    // id: role.id,
-    // role: role.name,
-    // transaction: role.financeAccess,
-    // order: role.orderProjectAccess,
-    // orderMerge: role.orderMerge,
-    // report: role.report,
-    // progress: role.progress,
-    // storage: role.storage,
-    // stockImport: role.stockImport,
-    // masterManageAdmin: role.masterManageAdmin,
-    // masterManageDepartment: role.masterManageDepartment,
+    id: role.id,
+    role: role.name,
+    creditDebit: role.creditDebitAccess,
+    report: role.reportAccess,
+    inventory: role.inventoryAccess,
+    editOrder: role.editOrderAccess,
+    transferOrder: role.transferOrderAccess,
+    corporateMaster: role.corporateMasterAccess,
+    departmentMaster: role.departmentMasterAccess,
+    budget: role.budgetAccess,
+    construction: role.constructionAccess,
+    storage: role.storageAccess,
+    systemAdmin: role.systemAdminAccess,
   }))
 })
 const fetchRoleList = async () => {
