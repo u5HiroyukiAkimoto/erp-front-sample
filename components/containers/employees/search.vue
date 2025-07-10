@@ -2,22 +2,12 @@
 import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
 import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
-type Props = {
-  modelValue?: boolean
-}
-
-type Emit = {
-  'update:modelValue': [value: boolean]
-}
-
-defineProps<Props>()
-
-const emit = defineEmits<Emit>()
-
 const { handleApiError } = useApiErrorHandling()
 const { buildQueryParams, setSearchConditionsFromQuery } =
   useEmployeeSearchQuery()
 const route = useRoute()
+
+const fetching = defineModel<boolean>({ default: false })
 
 const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
@@ -35,20 +25,20 @@ const searchEmployees = ref<SearchEmployees>({
   remarks: '',
 })
 
-// コンポーネントマウント時にURLクエリパラメータから検索条件を復元
 onMounted(async () => {
   setSearchConditionsFromQuery(route.query, searchEmployees)
   try {
-    await fetchDepartments() // 部門データの取得
+    fetching.value = true
+    await fetchDepartments()
   } catch (error) {
     handleApiError(error, '部門データの取得に失敗しました。')
+  } finally {
+    fetching.value = false
   }
 })
 
 const onSearch = async () => {
-  emit('update:modelValue', true)
   try {
-    // URLクエリパラメータを更新
     const router = useRouter()
     const queryString = buildQueryParams(searchEmployees.value)
 
@@ -59,13 +49,9 @@ const onSearch = async () => {
     router.push({
       query,
     })
-
-    // 直接storeのfetchメソッドを呼び出し
     await fetchEmployees(searchEmployees.value)
   } catch (err) {
     handleApiError(err, '社員データの検索に失敗しました。')
-  } finally {
-    emit('update:modelValue', false)
   }
 }
 
