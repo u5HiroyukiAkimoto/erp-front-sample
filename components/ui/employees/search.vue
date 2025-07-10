@@ -18,9 +18,10 @@ const props = withDefaults(defineProps<Props>(), {
 const searchConditions = defineModel<SearchEmployees>({
   default: {
     departmentId: null,
-    fullName: '',
+    lastName: '',
+    firstName: '',
     email: '',
-    roleGroup: '',
+    roleId: null,
     remark: '',
   },
 })
@@ -34,9 +35,10 @@ const handleSubmit = () => {
 // 入力リセット関数
 const resetForm = () => {
   searchConditions.value.departmentId = null
-  searchConditions.value.fullName = ''
+  searchConditions.value.lastName = ''
+  searchConditions.value.firstName = ''
   searchConditions.value.email = ''
-  searchConditions.value.roleGroup = ''
+  searchConditions.value.roleId = null
   searchConditions.value.remark = ''
 }
 </script>
@@ -58,19 +60,28 @@ const resetForm = () => {
       <!-- 権限グループ -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="searchConditions.roleGroup"
+          v-model="searchConditions.roleId"
           label="権限グループ"
           tooltip="権限グループを選択してください"
           :items="props.roleGroupOptions"
         />
       </v-col>
 
-      <!-- 氏名 -->
-      <v-col cols="12" md="4">
+      <!-- 姓 -->
+      <v-col cols="12" md="2">
         <UiFormTextField
-          v-model="searchConditions.fullName"
-          label="氏名"
-          tooltip="氏名を入力してください"
+          v-model="searchConditions.lastName"
+          label="姓"
+          tooltip="姓を入力してください"
+        />
+      </v-col>
+
+      <!-- 名 -->
+      <v-col cols="12" md="2">
+        <UiFormTextField
+          v-model="searchConditions.firstName"
+          label="名"
+          tooltip="名を入力してください"
         />
       </v-col>
 

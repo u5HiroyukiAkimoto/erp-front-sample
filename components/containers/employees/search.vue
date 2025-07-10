@@ -47,9 +47,11 @@ const fetchDepartments = async () => {
 
 const searchEmployees = ref<SearchEmployees>({
   departmentId: null,
-  fullName: '',
+  lastName: '',
+  firstName: '',
   email: '',
-  roleGroup: '',
+  roleId: null,
+  remark: '',
 })
 
 // コンポーネントマウント時にURLクエリパラメータから検索条件を復元

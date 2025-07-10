@@ -10,14 +10,20 @@ export const useEmployeeSearchQuery = () => {
     if (query.department_id && typeof query.department_id === 'string') {
       searchConditions.value.departmentId = Number(query.department_id)
     }
-    if (query.full_name && typeof query.full_name === 'string') {
-      searchConditions.value.fullName = query.full_name
+    if (query['last-name'] && typeof query['last-name'] === 'string') {
+      searchConditions.value.lastName = query['last-name']
+    }
+    if (query['first-name'] && typeof query['first-name'] === 'string') {
+      searchConditions.value.firstName = query['first-name']
     }
     if (query.email && typeof query.email === 'string') {
       searchConditions.value.email = query.email
     }
-    if (query.authority_group && typeof query.authority_group === 'string') {
-      searchConditions.value.roleGroup = query.authority_group
+    if (query['role-id'] && typeof query['role-id'] === 'string') {
+      searchConditions.value.roleId = Number(query['role-id'])
+    }
+    if (query.remark && typeof query.remark === 'string') {
+      searchConditions.value.remark = query.remark
     }
   }
 
@@ -27,14 +33,20 @@ export const useEmployeeSearchQuery = () => {
     if (searchConditions.departmentId) {
       params.append('department_id', searchConditions.departmentId.toString())
     }
-    if (searchConditions.fullName) {
-      params.append('full_name', searchConditions.fullName)
+    if (searchConditions.lastName) {
+      params.append('last-name', searchConditions.lastName)
+    }
+    if (searchConditions.firstName) {
+      params.append('first-name', searchConditions.firstName)
     }
     if (searchConditions.email) {
       params.append('email', searchConditions.email)
     }
-    if (searchConditions.roleGroup) {
-      params.append('authority_group', searchConditions.roleGroup)
+    if (searchConditions.roleId) {
+      params.append('role-id', searchConditions.roleId.toString())
+    }
+    if (searchConditions.remark) {
+      params.append('remark', searchConditions.remark)
     }
 
     return params.toString()
