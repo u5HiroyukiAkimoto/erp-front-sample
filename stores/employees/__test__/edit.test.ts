@@ -48,7 +48,11 @@ describe('useEmployeeEditStore', () => {
           abbreviation: '営業',
         },
       ],
-      role_group: null,
+      role: {
+        id: 1,
+        name: 'admin',
+      },
+      remarks: '',
     }
 
     it('指定されたIDの社員を取得できる', async () => {
@@ -66,7 +70,8 @@ describe('useEmployeeEditStore', () => {
         email: 'tanaka@example.com',
         isActive: true,
         departmentIds: [1, 2],
-        roleId: null,
+        roleId: 1,
+        remarks: '',
       })
     })
 
@@ -92,7 +97,11 @@ describe('useEmployeeEditStore', () => {
             abbreviation: 'マーケ',
           },
         ],
-        role_group: null,
+        role: {
+          id: 2,
+          name: 'user',
+        },
+        remarks: '',
       }
       mockGet.mockResolvedValueOnce(newMockResponse)
       await store.getEmployeeById(2)
@@ -106,7 +115,8 @@ describe('useEmployeeEditStore', () => {
         email: 'sato@example.com',
         isActive: false,
         departmentIds: [3],
-        roleId: null,
+        roleId: 2,
+        remarks: '',
       })
     })
 
@@ -129,7 +139,11 @@ describe('useEmployeeEditStore', () => {
         email: 'suzuki@example.com',
         is_active: true,
         departments: [],
-        role_group: null,
+        role: {
+          id: 3,
+          name: 'guest',
+        },
+        remarks: '',
       }
       mockGet.mockResolvedValue(mockResponseWithoutDepartments)
 
@@ -143,7 +157,8 @@ describe('useEmployeeEditStore', () => {
         email: 'suzuki@example.com',
         isActive: true,
         departmentIds: [],
-        roleId: null,
+        roleId: 3,
+        remarks: '',
       })
     })
   })
