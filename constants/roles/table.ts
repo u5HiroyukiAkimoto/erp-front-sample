@@ -1,5 +1,3 @@
-export const PER_PAGE_OPTIONS = [5, 10, 25, 50, 100, 200] as const
-
 export const ROLE_TABLE_HEADERS = [
   {
     title: '権限グループ',
