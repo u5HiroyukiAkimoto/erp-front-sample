@@ -15,3 +15,9 @@ export type RoleData = {
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
 }
+
+// 新規作成・更新用のフォームデータ型（idとタイムスタンプを除く）
+export type RoleFormData = Omit<RoleData, 'id' | 'createdAt' | 'updatedAt'>
+
+// 部分更新用の型（全フィールドをオプショナルにする）
+export type PartialRoleFormData = Partial<RoleFormData>
