@@ -2,41 +2,15 @@ import type { DepartmentData } from '@/stores/departments/types'
 import type { DepartmentsApiResponse } from '@/stores/departments/types/api'
 
 export const useDepartmentStore = defineStore('department', () => {
-  // const { get } = useAuthenticatedFetch()
+  const { get } = useAuthenticatedFetch()
   const departments = ref<DepartmentData[]>([])
 
+  // 部門一覧取得
   const fetchDepartments = async () => {
-    // const response = await get<DepartmentsApiResponse[]>('/v1/departments')
-    // APIがまだなので、仮のデータを使用
-    const response = [
-      {
-        id: 1,
-        code: 'HR',
-        name: 'Human Resources',
-        abbreviation: 'HR',
-        created_at: '2023-01-01T00:00:00Z',
-        updated_at: '2023-01-02T00:00:00Z',
-      },
-      {
-        id: 2,
-        code: 'IT',
-        name: 'Information Technology',
-        abbreviation: 'IT',
-        created_at: '2023-01-01T00:00:00Z',
-        updated_at: '2023-01-02T00:00:00Z',
-      },
-      {
-        id: 3,
-        code: 'FIN',
-        name: 'Finance',
-        abbreviation: 'FIN',
-        created_at: '2023-01-01T00:00:00Z',
-        updated_at: '2023-01-02T00:00:00Z',
-      },
-    ] as DepartmentsApiResponse[]
+    const response = await get<DepartmentsApiResponse[]>('/v1/departments')
 
     departments.value = response.map((department) => ({
-      id: department.id,
+      id: Number(department.id), // string から number に変換
       code: department.code,
       name: department.name,
       abbreviation: department.abbreviation,
@@ -46,7 +20,10 @@ export const useDepartmentStore = defineStore('department', () => {
   }
 
   return {
+    // State
     departments,
+
+    // Actions
     fetchDepartments,
   }
 })
