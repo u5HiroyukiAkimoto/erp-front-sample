@@ -20,32 +20,6 @@ type Props = {
 }
 
 const { items, loading } = defineProps<Props>()
-
-const formatBooleanCircle = (value: boolean | null | undefined): string =>
-  value === true ? '〇' : '-'
-
-// const getColumnIcon = (key: string): string | null => {
-//   switch (key) {
-//     case 'cash':
-//       return 'mdi-currency-jpy'
-//     case 'order':
-//       return 'mdi-order-bool-descending-variant'
-//     case 'report':
-//       return 'mdi-note-text'
-//     case 'progress':
-//       return 'mdi-notebook'
-//     case 'storage':
-//       return 'mdi-layers-triple'
-//     case 'stockImport':
-//       return 'mdi-database-import'
-//     case 'adminManage':
-//       return 'mdi-account-circle'
-//     case 'masterManage':
-//       return 'mdi-database-cog'
-//     default:
-//       return null
-//   }
-// }
 </script>
 
 <template>
@@ -65,31 +39,31 @@ const formatBooleanCircle = (value: boolean | null | undefined): string =>
       </template>
 
       <template #[`item.transaction`]="{ item }">
-        {{ formatBooleanCircle(item.transaction) }}
+        {{ item.transaction ? '◯' : '-' }}
       </template>
       <template #[`item.order`]="{ item }">
-        {{ formatBooleanCircle(item.order) }}
+        {{ item.order ? '◯' : '-' }}
       </template>
       <template #[`item.orderMerge`]="{ item }">
-        {{ formatBooleanCircle(item.orderMerge) }}
+        {{ item.orderMerge ? '◯' : '-' }}
       </template>
       <template #[`item.report`]="{ item }">
-        {{ formatBooleanCircle(item.report) }}
+        {{ item.report ? '◯' : '-' }}
       </template>
       <template #[`item.progress`]="{ item }">
-        {{ formatBooleanCircle(item.progress) }}
+        {{ item.progress ? '◯' : '-' }}
       </template>
       <template #[`item.storage`]="{ item }">
-        {{ formatBooleanCircle(item.storage) }}
+        {{ item.storage ? '◯' : '-' }}
       </template>
       <template #[`item.stockImport`]="{ item }">
-        {{ formatBooleanCircle(item.stockImport) }}
+        {{ item.stockImport ? '◯' : '-' }}
       </template>
       <template #[`item.masterManageDepartment`]="{ item }">
-        {{ formatBooleanCircle(item.masterManageDepartment) }}
+        {{ item.masterManageDepartment ? '◯' : '-' }}
       </template>
       <template #[`item.masterManageAdmin`]="{ item }">
-        {{ formatBooleanCircle(item.masterManageAdmin) }}
+        {{ item.masterManageAdmin ? '◯' : '-' }}
       </template>
 
       <template #[`item.edit`]="{ item }">
