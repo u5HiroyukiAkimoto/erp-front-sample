@@ -15,7 +15,7 @@ const formData = defineModel<EmployeeEditData>({
     isActive: true,
     departmentIds: null,
     roleId: null,
-    remark: '',
+    remarks: '',
   },
 })
 
@@ -33,6 +33,8 @@ const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'employees-new')
+
+const TEXT_AREA_MAX_LENGTH = 512
 
 // フォーム送信
 const handleSubmit = () => {
@@ -87,7 +89,7 @@ const handleSubmit = () => {
         :items="props.departmentOptions"
         :multiple="true"
         :chips="true"
-        class="lg:border-l lg:border-r border-t border-b"
+        class="lg:border-l lg:border-r border-t"
       />
 
       <UiFormRowAutocomplete
@@ -99,12 +101,13 @@ const handleSubmit = () => {
         class="lg:border-r border-t"
       />
 
-      <UiFormRowTextField
-        v-model="formData.remark"
+      <UiFormRowTextarea
+        v-model="formData.remarks"
+        :rows="1"
+        :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
-        tooltip="備考を入力してください（任意）"
-        placeholder="例: 特記事項があれば入力"
-        class="lg:border-l lg:border-r lg:col-span-2 border-t border-b"
+        tooltip="備考を入力"
+        class="lg:col-span-2 border-t border-b lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

@@ -22,8 +22,8 @@ export const useEmployeeSearchQuery = () => {
     if (query['role-id'] && typeof query['role-id'] === 'string') {
       searchConditions.value.roleId = Number(query['role-id'])
     }
-    if (query.remark && typeof query.remark === 'string') {
-      searchConditions.value.remark = query.remark
+    if (query.remarks && typeof query.remarks === 'string') {
+      searchConditions.value.remarks = query.remarks
     }
   }
 
@@ -45,8 +45,8 @@ export const useEmployeeSearchQuery = () => {
     if (searchConditions.roleId) {
       params.append('role-id', searchConditions.roleId.toString())
     }
-    if (searchConditions.remark) {
-      params.append('remark', searchConditions.remark)
+    if (searchConditions.remarks) {
+      params.append('remarks', searchConditions.remarks)
     }
 
     return params.toString()

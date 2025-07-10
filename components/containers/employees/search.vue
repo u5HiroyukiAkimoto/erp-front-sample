@@ -51,7 +51,7 @@ const searchEmployees = ref<SearchEmployees>({
   firstName: '',
   email: '',
   roleId: null,
-  remark: '',
+  remarks: '',
 })
 
 // コンポーネントマウント時にURLクエリパラメータから検索条件を復元

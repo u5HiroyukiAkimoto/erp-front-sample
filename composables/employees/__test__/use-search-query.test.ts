@@ -25,7 +25,7 @@ describe('useEmployeeSearchQuery', () => {
         email: '',
         roleId: null,
         departmentId: null,
-        remark: '',
+        remarks: '',
       })
 
       const query = {
@@ -34,7 +34,7 @@ describe('useEmployeeSearchQuery', () => {
         email: 'tanaka@example.com',
         'role-id': '1',
         department_id: '1',
-        remark: 'テスト備考',
+        remarks: 'テスト備考',
       }
 
       setSearchConditionsFromQuery(query, searchConditions)
@@ -44,7 +44,7 @@ describe('useEmployeeSearchQuery', () => {
       expect(searchConditions.value.email).toBe('tanaka@example.com')
       expect(searchConditions.value.roleId).toBe(1)
       expect(searchConditions.value.departmentId).toBe(1)
-      expect(searchConditions.value.remark).toBe('テスト備考')
+      expect(searchConditions.value.remarks).toBe('テスト備考')
     })
 
     it('一部のクエリパラメータが存在しない場合は初期値を維持する', () => {
@@ -55,7 +55,7 @@ describe('useEmployeeSearchQuery', () => {
         email: '',
         roleId: null,
         departmentId: null,
-        remark: '',
+        remarks: '',
       })
 
       const query = {
@@ -70,7 +70,7 @@ describe('useEmployeeSearchQuery', () => {
       expect(searchConditions.value.email).toBe('')
       expect(searchConditions.value.roleId).toBe(null)
       expect(searchConditions.value.departmentId).toBe(null)
-      expect(searchConditions.value.remark).toBe('')
+      expect(searchConditions.value.remarks).toBe('')
     })
 
     it('配列形式のクエリパラメータは無視する', () => {
@@ -81,7 +81,7 @@ describe('useEmployeeSearchQuery', () => {
         email: '',
         roleId: null,
         departmentId: null,
-        remark: '',
+        remarks: '',
       })
 
       const query = {
@@ -111,13 +111,13 @@ describe('useEmployeeSearchQuery', () => {
         email: 'tanaka@example.com',
         roleId: 1,
         departmentId: 1,
-        remark: 'テスト備考',
+        remarks: 'テスト備考',
       }
 
       const result = buildQueryParams(searchConditions)
 
       expect(result).toBe(
-        'department_id=1&last-name=%E7%94%B0%E4%B8%AD&first-name=%E5%A4%AA%E9%83%8E&email=tanaka%40example.com&role-id=1&remark=%E3%83%86%E3%82%B9%E3%83%88%E5%82%99%E8%80%83'
+        'department_id=1&last-name=%E7%94%B0%E4%B8%AD&first-name=%E5%A4%AA%E9%83%8E&email=tanaka%40example.com&role-id=1&remarks=%E3%83%86%E3%82%B9%E3%83%88%E5%82%99%E8%80%83'
       )
     })
 
@@ -129,7 +129,7 @@ describe('useEmployeeSearchQuery', () => {
         email: '',
         roleId: null,
         departmentId: null,
-        remark: '',
+        remarks: '',
       }
 
       const result = buildQueryParams(searchConditions)
@@ -145,7 +145,7 @@ describe('useEmployeeSearchQuery', () => {
         email: '',
         roleId: null,
         departmentId: null,
-        remark: '',
+        remarks: '',
       }
 
       const result = buildQueryParams(searchConditions)

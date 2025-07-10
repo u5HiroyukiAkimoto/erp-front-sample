@@ -15,7 +15,7 @@ export type employeeData = {
   email: string // メールアドレス
   isActive: boolean // 有効フラグ
   departments: Department[] // 部署情報
-  remark?: string // 備考
+  remarks?: string // 備考
 }
 
 // テーブル表示用の社員データ
@@ -27,7 +27,7 @@ export type TableDisplayEmployee = {
   fullName: string
   email: string
   departmentName: string[] // 部署名の配列
-  remark: string // 備考
+  remarks: string // 備考
   roleGroup: string // 権限グループ
   status: string // ステータス
 }

@@ -72,6 +72,13 @@ const roleLabel = computed(() => {
       class="lg:border-r border-t border-b"
     />
 
+    <UiFormRowDisplay
+      v-model="employee.remarks"
+      label="備考"
+      cols="6"
+      class="border-b lg:border-r lg:border-l lg:col-span-2"
+    />
+
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
       <v-btn color="primaryDark" @click="onClickToEditPage">
         <span class="font-bold px-4">編集</span>

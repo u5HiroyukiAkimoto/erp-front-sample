@@ -10,7 +10,7 @@ export type EmployeeEditData = {
   isActive: boolean // 有効フラグ
   departmentIds: number[] | null // 部署IDの配列
   roleId: number | null // 権限グループID
-  remark: string // 備考
+  remarks: string // 備考
 }
 
 export type EmployeeDisplayData = {
@@ -22,7 +22,7 @@ export type EmployeeDisplayData = {
   isActive: boolean // 有効フラグ
   departments: Department[] // 部署情報
   roleGroup?: RoleGroup | null // 権限グループ情報（オプション）
-  remark?: string // 備考
+  remarks?: string // 備考
 }
 
 type BaseAutoCompleteOption = {

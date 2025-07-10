@@ -35,7 +35,7 @@ export const EMPLOYEE_TABLE_HEADERS = [
   },
   {
     title: '備考',
-    value: 'remark',
+    value: 'remarks',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },

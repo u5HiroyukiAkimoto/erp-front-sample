@@ -19,7 +19,7 @@ export const useEmployeeStore = defineStore('employee', () => {
       if (searchQuery.email) params.append('email', searchQuery.email)
       if (searchQuery.roleId)
         params.append('role-id', searchQuery.roleId.toString())
-      if (searchQuery.remark) params.append('remark', searchQuery.remark)
+      if (searchQuery.remarks) params.append('remarks', searchQuery.remarks)
 
       const queryString = params.toString()
       if (queryString) {
@@ -37,7 +37,7 @@ export const useEmployeeStore = defineStore('employee', () => {
       email: employee.email,
       isActive: employee.is_active,
       departments: employee.departments,
-      remark: employee.remark || '',
+      remarks: employee.remarks || '',
       // roleGroup: employee.role_group FIXME: ロールグループの取得を追加
     }))
   }

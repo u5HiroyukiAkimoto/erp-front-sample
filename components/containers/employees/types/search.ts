@@ -5,5 +5,5 @@ export type SearchEmployees = {
   firstName: string // 名
   email: string // メールアドレス
   roleId: number | null // 権限グループID
-  remark: string // 備考
+  remarks: string // 備考
 }
