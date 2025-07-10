@@ -37,8 +37,8 @@ export const useEmployeeStore = defineStore('employee', () => {
       email: employee.email,
       isActive: employee.is_active,
       departments: employee.departments,
-      remarks: employee.remarks || '',
-      // roleGroup: employee.role_group FIXME: ロールグループの取得を追加
+      role: employee.role,
+      remarks: employee.remarks,
     }))
   }
 
