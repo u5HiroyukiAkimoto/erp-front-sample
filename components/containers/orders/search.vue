@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { DEPARTMENT_OPTIONS } from '@/constants/orders'
 import type { SearchOrders } from '@/components/containers/orders/types/search'
 import { useOrderSearchQuery } from '@/composables/orders/use-search-query'
 
@@ -8,7 +7,7 @@ const searchOrders = ref<SearchOrders>({
   name: '',
   siteCode: '',
   projectName: '',
-  departmentId: '',
+  departmentId: null,
   managerName: '',
   constructionStatus: '',
 })
@@ -23,8 +22,9 @@ const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()
 
-onMounted(() => {
+onMounted(async () => {
   setSearchConditionsFromQuery(router.currentRoute.value.query, searchOrders)
+  await fetchDepartmentList()
 })
 
 const reFetchOrders = async () => {
@@ -47,10 +47,22 @@ const onSearch = async () => {
   await reFetchOrders()
 }
 
+const departmentStore = useDepartmentStore()
+const { fetchDepartments } = departmentStore
+const { departments } = storeToRefs(departmentStore)
+
+const fetchDepartmentList = async () => {
+  try {
+    await fetchDepartments()
+  } catch (error) {
+    handleApiError(error, '部門データの取得に失敗しました。')
+  }
+}
+
 const departmentOptions = computed(() => {
-  return DEPARTMENT_OPTIONS.map((option) => ({
-    label: option.label,
-    value: option.value,
+  return departments.value.map((dept) => ({
+    value: dept.id,
+    title: dept.name,
   }))
 })
 </script>

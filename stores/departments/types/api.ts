@@ -1,8 +1,34 @@
+// 部門一覧取得のAPIレスポンス型
 export type DepartmentsApiResponse = {
-  id: number // 権限ID
-  code: string // 部門コード
+  id: string // 部門ID（一覧取得時はstring）
+  code: number // 部門コード
   name: string // 部門名
   abbreviation: string // 部門略称
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }
+
+// 部門詳細取得のAPIレスポンス型
+export type DepartmentApiResponse = {
+  id: number // 部門ID（詳細取得時はnumber）
+  code: number // 部門コード
+  name: string // 部門名
+  abbreviation: string // 部門略称
+  created_at: string // 作成日時
+  updated_at: string // 更新日時
+}
+
+// 部門作成・更新のリクエスト型
+export type CreateDepartmentRequest = {
+  code: number // 部門コード
+  name: string // 部門名
+  abbreviation: string // 部門略称
+}
+
+export type UpdateDepartmentRequest = {
+  code: number // 部門コード
+  name: string // 部門名
+  abbreviation: string // 部門略称
+}
+
+// API共通レスポンス型は stores/types/api.ts から import して使用

@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import type { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees'
-import type { SearchEmployees } from '@/components/containers/employees/types/search'
-
-type DepartmentOption = {
-  value: number
-  title: string
-}
+import type {
+  SearchEmployees,
+  RoleGroupOption,
+  DepartmentOption,
+} from '@/components/containers/employees/types/search'
 
 type Props = {
-  roleGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
+  roleGroupOptions: RoleGroupOption[]
   departmentOptions: DepartmentOption[]
 }
 const props = withDefaults(defineProps<Props>(), {
@@ -59,11 +57,12 @@ const resetForm = () => {
 
       <!-- 権限グループ -->
       <v-col cols="12" md="2">
-        <UiFormSelect
+        <UiFormAutocomplete
           v-model="searchConditions.roleId"
           label="権限グループ"
           tooltip="権限グループを選択してください"
           :items="props.roleGroupOptions"
+          placeholder="権限グループを選択"
         />
       </v-col>
 
@@ -73,6 +72,7 @@ const resetForm = () => {
           v-model="searchConditions.lastName"
           label="姓"
           tooltip="姓を入力してください"
+          placeholder="姓を入力"
         />
       </v-col>
 
@@ -82,6 +82,7 @@ const resetForm = () => {
           v-model="searchConditions.firstName"
           label="名"
           tooltip="名を入力してください"
+          placeholder="名を入力"
         />
       </v-col>
 
@@ -91,6 +92,7 @@ const resetForm = () => {
           v-model="searchConditions.email"
           label="メールアドレス"
           tooltip="メールアドレスを入力してください"
+          placeholder="メールアドレスを入力"
         />
       </v-col>
 
@@ -100,6 +102,7 @@ const resetForm = () => {
           v-model="searchConditions.remarks"
           label="備考"
           tooltip="備考を入力してください"
+          placeholder="備考を入力"
         />
       </v-col>
     </v-row>
