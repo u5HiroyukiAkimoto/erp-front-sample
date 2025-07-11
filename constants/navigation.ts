@@ -84,7 +84,7 @@ export const MENU_ITEMS = [
       },
       {
         title: '権限グループ',
-        to: '/administrators/rolls',
+        to: '/administrators/roles',
       },
     ],
   },
