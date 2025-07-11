@@ -369,6 +369,33 @@ describe('useOrderMergeTransactionStore', () => {
     })
   })
 
+  describe('resetTransactions', () => {
+    beforeEach(async () => {
+      // テスト用データを設定
+      mockGet
+        .mockResolvedValueOnce([{ id: '1', amount_pre_tax: 100000 }])
+        .mockResolvedValueOnce([{ id: '2', amount_pre_tax: 50000 }])
+
+      await store.fetchSourceTransactionsData()
+      store.selectedSourceTransactions = ['credit_1']
+    })
+
+    it('全てのトランザクションデータがリセットされる', () => {
+      // 初期状態ではデータが存在することを確認
+      expect(store.processedSourceTransactions).not.toEqual([])
+      expect(store.selectedSourceTransactions).not.toEqual([])
+
+      // リセットを実行
+      store.resetTransactions()
+
+      // 全てのデータがリセットされることを確認
+      expect(store.processedSourceTransactions).toEqual([])
+      expect(store.processedTargetTransactions).toEqual([])
+      expect(store.selectedSourceTransactions).toEqual([])
+      expect(store.sourceDebitsForSave).toEqual([])
+    })
+  })
+
   describe('相殺レコードの処理', () => {
     const mockTargetOrder = {
       id: 2,

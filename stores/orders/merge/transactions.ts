@@ -296,6 +296,15 @@ export const useOrderMergeTransactionStore = defineStore(
       await post<{}>(`/v1/orders/${sourceId}/transfer`, params)
     }
 
+    // データをリセットする関数
+    const resetTransactions = () => {
+      sourceCredits.value = []
+      sourceDebits.value = []
+      targetCredits.value = []
+      targetDebits.value = []
+      selectedSourceTransactions.value = []
+    }
+
     return {
       moveToTargetOrders,
       processedSourceTransactions,
@@ -305,6 +314,7 @@ export const useOrderMergeTransactionStore = defineStore(
       fetchTargetTransactionsData,
       sourceDebitsForSave,
       postMergeTransactions,
+      resetTransactions,
     }
   }
 )
