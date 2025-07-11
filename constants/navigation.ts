@@ -91,6 +91,6 @@ export const MENU_ITEMS = [
   {
     title: 'マスター管理',
     icon: 'mdi-database-cog',
-    to: '',
+    to: '/masters',
   },
 ] as const
