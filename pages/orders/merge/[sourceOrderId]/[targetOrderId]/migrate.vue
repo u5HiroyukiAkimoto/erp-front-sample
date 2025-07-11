@@ -132,9 +132,9 @@ const onSubmit = async () => {
         データを移動する
       </v-btn>
       <v-btn
-        color="grey"
         variant="outlined"
         prepend-icon="mdi-refresh"
+        :disabled="selectedOrderCount === 0"
         @click="onReset"
       >
         リセット
@@ -169,6 +169,7 @@ const onSubmit = async () => {
         color="primaryDark"
         variant="flat"
         prepend-icon="mdi-pencil"
+        :disabled="selectedOrderCount === 0"
         @click="onSubmit"
       >
         オーダー内容の変更を保存する
