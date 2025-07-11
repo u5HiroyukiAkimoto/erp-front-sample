@@ -23,12 +23,12 @@ definePageMeta({
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          選択したユーザー詳細
+          選択した権限グループ詳細
         </span>
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersUsersShowForm />
+        <ContainersRolesShowForm />
       </div>
     </v-card-item>
   </v-card>
