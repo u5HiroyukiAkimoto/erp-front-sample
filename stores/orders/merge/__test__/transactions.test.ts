@@ -230,8 +230,47 @@ describe('useOrderMergeTransactionStore', () => {
   })
 
   describe('moveToTargetOrders', () => {
-    beforeEach(() => {
-      // テスト用データを設定
+    const mockTargetOrder = {
+      id: 2,
+      code: 'TARGET001',
+      name: 'ターゲット工事',
+    }
+
+    const mockSourceCredit = {
+      id: '1',
+      department_name: 'テスト部署',
+      project_name: 'テストプロジェクト',
+      site_code: 'SITE001',
+      order_id: 1,
+      order_code: 'ORD001',
+      order_name: 'ソース工事',
+      supplier_name: 'テスト業者',
+      amount_pre_tax: 100000,
+      recording_date: '2024-01-01',
+      created_at: '2024-01-01T00:00:00Z',
+    }
+
+    const mockSourceDebit = {
+      id: '1',
+      department_name: 'テスト部署',
+      project_name: 'テストプロジェクト',
+      site_code: 'SITE001',
+      order_id: 1,
+      order_code: 'ORD001',
+      order_name: 'ソース工事',
+      supplier_name: 'テスト業者',
+      amount_pre_tax: 50000,
+      recording_date: '2024-01-01',
+      created_at: '2024-01-01T00:00:00Z',
+    }
+
+    beforeEach(async () => {
+      // APIレスポンスをモックして、fetchを実行してデータを設定
+      mockGet
+        .mockResolvedValueOnce([mockSourceCredit])
+        .mockResolvedValueOnce([mockSourceDebit])
+
+      await store.fetchSourceTransactionsData()
       store.selectedSourceTransactions = ['credit_1', 'debit_1']
     })
 
@@ -250,16 +289,61 @@ describe('useOrderMergeTransactionStore', () => {
 
     it('選択されたトランザクションがない場合は処理を中止する', () => {
       store.selectedSourceTransactions = []
-      const targetOrder = {
-        id: 1,
-        code: 'TARGET001',
-        name: 'ターゲット工事',
-      }
 
-      store.moveToTargetOrders(targetOrder)
+      const initialTargetTransactions = store.processedTargetTransactions.length
+      store.moveToTargetOrders(mockTargetOrder)
 
-      // 処理が実行されないことを確認（processedTargetTransactionsが変更されない）
-      expect(store.processedTargetTransactions).toEqual([])
+      // 処理が実行されないことを確認
+      expect(store.processedTargetTransactions).toHaveLength(
+        initialTargetTransactions
+      )
+    })
+
+    it('選択されたトランザクションをターゲットに移動し、ソースに相殺レコードを作成する', () => {
+      vi.clearAllMocks() // このテスト用にモックをクリア
+
+      store.moveToTargetOrders(mockTargetOrder)
+
+      // ターゲットにトランザクションが移動されることを確認
+      const targetCredits = store.processedTargetTransactions.filter(
+        (t) => t.type === '入金'
+      )
+      const targetDebits = store.processedTargetTransactions.filter(
+        (t) => t.type === '出金'
+      )
+      expect(targetCredits).toHaveLength(1)
+      expect(targetDebits).toHaveLength(1)
+      expect(targetCredits[0].orderId).toBe('2')
+      expect(targetCredits[0].code).toBe('TARGET001')
+      expect(targetCredits[0].constructionName).toBe('ターゲット工事')
+      expect(targetCredits[0].isSaveWaiting).toBe(true)
+
+      // ソースの元のトランザクションが相殺フラグ付きで残っていることを確認
+      const sourceCreditsWithOffset = store.processedSourceTransactions.filter(
+        (t) => t.type === '入金' && t.id === 'credit_1'
+      )
+      const sourceDebitsWithOffset = store.processedSourceTransactions.filter(
+        (t) => t.type === '出金' && t.id === 'debit_1'
+      )
+      expect(sourceCreditsWithOffset[0].isOffsetRecord).toBe(true)
+      expect(sourceDebitsWithOffset[0].isOffsetRecord).toBe(true)
+
+      // 相殺レコードが追加されていることを確認
+      const offsetCredits = store.processedSourceTransactions.filter(
+        (t) =>
+          t.type === '入金' && t.isOffsetRecord && t.invoiceAmountPreTax < 0
+      )
+      const offsetDebits = store.processedSourceTransactions.filter(
+        (t) =>
+          t.type === '出金' && t.isOffsetRecord && t.invoiceAmountPreTax < 0
+      )
+      expect(offsetCredits).toHaveLength(1)
+      expect(offsetDebits).toHaveLength(1)
+      expect(offsetCredits[0].invoiceAmountPreTax).toBe(-100000)
+      expect(offsetDebits[0].invoiceAmountPreTax).toBe(-50000)
+
+      // 選択状態がクリアされることを確認
+      expect(store.selectedSourceTransactions).toEqual([])
     })
   })
 
@@ -282,6 +366,63 @@ describe('useOrderMergeTransactionStore', () => {
       await expect(store.postMergeTransactions(1, 2)).rejects.toThrow(
         'Merge API Error'
       )
+    })
+  })
+
+  describe('相殺レコードの処理', () => {
+    const mockTargetOrder = {
+      id: 2,
+      code: 'TARGET001',
+      name: 'ターゲット工事',
+    }
+
+    const mockCredit = {
+      id: '1',
+      department_name: 'テスト部署',
+      project_name: 'テストプロジェクト',
+      site_code: 'SITE001',
+      order_id: 1,
+      order_code: 'ORD001',
+      order_name: 'ソース工事',
+      supplier_name: 'テスト業者',
+      amount_pre_tax: 100000,
+      recording_date: '2024-01-01',
+      created_at: '2024-01-01T00:00:00Z',
+    }
+
+    beforeEach(async () => {
+      // APIレスポンスをモックして、fetchを実行してデータを設定
+      mockGet.mockResolvedValueOnce([mockCredit]).mockResolvedValueOnce([])
+
+      await store.fetchSourceTransactionsData()
+    })
+
+    it('相殺レコードがマイナス計上で作成される', () => {
+      vi.clearAllMocks() // このテスト用にモックをクリア
+      store.selectedSourceTransactions = ['credit_1']
+      store.moveToTargetOrders(mockTargetOrder)
+
+      // 相殺レコードが作成されていることを確認
+      const offsetRecords = store.processedSourceTransactions.filter(
+        (t) => t.isOffsetRecord && t.invoiceAmountPreTax < 0
+      )
+      expect(offsetRecords).toHaveLength(1)
+      expect(offsetRecords[0].invoiceAmountPreTax).toBe(-100000)
+      expect(offsetRecords[0].isOffsetRecord).toBe(true)
+    })
+
+    it('移動したレコードがソースに残り、相殺フラグが設定される', () => {
+      vi.clearAllMocks() // このテスト用にモックをクリア
+      store.selectedSourceTransactions = ['credit_1']
+      store.moveToTargetOrders(mockTargetOrder)
+
+      // 元のレコードが残っていることを確認
+      const originalRecords = store.processedSourceTransactions.filter(
+        (t) => t.id === 'credit_1'
+      )
+      expect(originalRecords).toHaveLength(1)
+      expect(originalRecords[0].isOffsetRecord).toBe(true)
+      expect(originalRecords[0].invoiceAmountPreTax).toBe(100000) // 元の金額は変わらない
     })
   })
 
@@ -379,6 +520,36 @@ describe('useOrderMergeTransactionStore', () => {
 
       const item = store.processedSourceTransactions[0]
       expect(item.recordingDate).toBe('')
+    })
+
+    it('is_offset_recordフラグが正しくisOffsetRecordプロパティに反映される', async () => {
+      const creditWithOffsetFlag = {
+        ...mockCreditResponse,
+        is_offset_record: true,
+      }
+      mockGet
+        .mockResolvedValueOnce([creditWithOffsetFlag])
+        .mockResolvedValueOnce([])
+
+      await store.fetchSourceTransactionsData()
+
+      const item = store.processedSourceTransactions[0]
+      expect(item.isOffsetRecord).toBe(true)
+    })
+
+    it('is_save_waitingフラグが正しくisSaveWaitingプロパティに反映される', async () => {
+      const creditWithSaveWaitingFlag = {
+        ...mockCreditResponse,
+        is_save_waiting: true,
+      }
+      mockGet
+        .mockResolvedValueOnce([creditWithSaveWaitingFlag])
+        .mockResolvedValueOnce([])
+
+      await store.fetchSourceTransactionsData()
+
+      const item = store.processedSourceTransactions[0]
+      expect(item.isSaveWaiting).toBe(true)
     })
   })
 })
