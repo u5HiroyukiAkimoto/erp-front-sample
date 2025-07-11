@@ -11,6 +11,19 @@ export const useApiErrorHandling = () => {
     let errorCode = defaultCode
 
     if (err && typeof err === 'object') {
+      // HTTP ステータスコードをチェック
+      if ('status' in err && typeof err.status === 'number') {
+        if (err.status >= 500) {
+          errorMessage =
+            'サーバーで内部エラーが発生しました。時間をおいて再度お試しください。'
+          errorCode = `HTTP_${err.status}`
+        } else if (err.status >= 400) {
+          errorMessage =
+            'リクエストに問題があります。入力内容を確認してください。'
+          errorCode = `HTTP_${err.status}`
+        }
+      }
+
       if ('data' in err && err.data && typeof err.data === 'object') {
         const apiErrorData = err.data as {
           message?: unknown

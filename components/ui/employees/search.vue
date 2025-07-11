@@ -8,7 +8,7 @@ type DepartmentOption = {
 }
 
 type Props = {
-  authorityGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
+  roleGroupOptions: typeof AUTHORITY_GROUP_OPTIONS
   departmentOptions: DepartmentOption[]
 }
 const props = withDefaults(defineProps<Props>(), {
@@ -18,9 +18,11 @@ const props = withDefaults(defineProps<Props>(), {
 const searchConditions = defineModel<SearchEmployees>({
   default: {
     departmentId: null,
-    fullName: '',
+    lastName: '',
+    firstName: '',
     email: '',
-    authorityGroup: '',
+    roleId: null,
+    remarks: '',
   },
 })
 
@@ -33,9 +35,11 @@ const handleSubmit = () => {
 // 入力リセット関数
 const resetForm = () => {
   searchConditions.value.departmentId = null
-  searchConditions.value.fullName = ''
+  searchConditions.value.lastName = ''
+  searchConditions.value.firstName = ''
   searchConditions.value.email = ''
-  searchConditions.value.authorityGroup = ''
+  searchConditions.value.roleId = null
+  searchConditions.value.remarks = ''
 }
 </script>
 
@@ -56,19 +60,28 @@ const resetForm = () => {
       <!-- 権限グループ -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="searchConditions.authorityGroup"
+          v-model="searchConditions.roleId"
           label="権限グループ"
           tooltip="権限グループを選択してください"
-          :items="props.authorityGroupOptions"
+          :items="props.roleGroupOptions"
         />
       </v-col>
 
-      <!-- 氏名 -->
-      <v-col cols="12" md="4">
+      <!-- 姓 -->
+      <v-col cols="12" md="2">
         <UiFormTextField
-          v-model="searchConditions.fullName"
-          label="氏名"
-          tooltip="氏名を入力してください"
+          v-model="searchConditions.lastName"
+          label="姓"
+          tooltip="姓を入力してください"
+        />
+      </v-col>
+
+      <!-- 名 -->
+      <v-col cols="12" md="2">
+        <UiFormTextField
+          v-model="searchConditions.firstName"
+          label="名"
+          tooltip="名を入力してください"
         />
       </v-col>
 
@@ -80,20 +93,29 @@ const resetForm = () => {
           tooltip="メールアドレスを入力してください"
         />
       </v-col>
+
+      <!-- 備考 -->
+      <v-col cols="12" md="4">
+        <UiFormTextField
+          v-model="searchConditions.remarks"
+          label="備考"
+          tooltip="備考を入力してください"
+        />
+      </v-col>
     </v-row>
 
     <v-col class="flex justify-center">
-      <v-btn color="primaryDark" size="large" width="120" type="submit">
-        検索
+      <v-btn color="grey-lighten-1" size="large" width="120" @click="resetForm">
+        リセット
       </v-btn>
       <v-btn
-        color="grey-lighten-1"
+        color="primaryDark"
         size="large"
         width="120"
+        type="submit"
         class="ml-4"
-        @click="resetForm"
       >
-        リセット
+        検索
       </v-btn>
     </v-col>
   </v-form>

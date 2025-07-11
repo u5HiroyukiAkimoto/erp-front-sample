@@ -10,6 +10,8 @@ type Props = {
   readonly?: boolean
   isEditable?: boolean
   maxlength?: number
+  multiple?: boolean
+  chips?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -19,11 +21,12 @@ const props = withDefaults(defineProps<Props>(), {
   readonly: false,
   isEditable: true,
   maxlength: 100,
+  multiple: false,
 })
 
 const { required, maxlength } = toRefs(props)
 
-const modelValue = defineModel<string | number | null>()
+const modelValue = defineModel<string | string[] | number | number[] | null>()
 
 const rules = [
   (value: string | number | undefined) => {
@@ -75,7 +78,9 @@ const rules = [
         class="px-2 col-span-2"
         hide-details
         :rules
-      />
+        :chips
+        :multiple
+        />
     </template>
     <template v-else>
       <span class="p-2 text-gray-700">

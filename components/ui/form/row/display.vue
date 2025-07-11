@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
   appendText: '',
 })
 
-const modelValue = defineModel<string | number | string[] | number[]>()
+const modelValue = defineModel<string | number | string[] | number[] | null>()
 </script>
 
 <template>

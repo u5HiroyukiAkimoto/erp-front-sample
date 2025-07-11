@@ -6,6 +6,11 @@ export type Department = {
   abbreviation: string // 部署略称
 }
 
+export type Role = {
+  id: number // 権限グループID
+  name: string // 権限グループ名
+}
+
 // 社員データ
 export type employeeData = {
   id: number // 社員ID
@@ -15,6 +20,8 @@ export type employeeData = {
   email: string // メールアドレス
   isActive: boolean // 有効フラグ
   departments: Department[] // 部署情報
+  role: Role // 権限グループ情報
+  remarks: string // 備考
 }
 
 // テーブル表示用の社員データ
@@ -26,7 +33,7 @@ export type TableDisplayEmployee = {
   fullName: string
   email: string
   departmentName: string[] // 部署名の配列
-  positionName: string // 役職名
-  authorityGroup: string // 権限グループ
+  remarks: string // 備考
+  roleName: string // 権限グループ
   status: string // ステータス
 }

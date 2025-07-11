@@ -24,6 +24,6 @@ const fetching = ref(false)
   </div>
 
   <div class="mb-4">
-    <ContainersAdministratorsRollsTable :fetching="fetching" />
+    <ContainersRolesTable :fetching="fetching" />
   </div>
 </template>

@@ -1,33 +1,40 @@
 <script setup lang="ts">
-import { AUTHORITY_GROUP_OPTIONS } from '@/constants/employees/'
 import type {
-  EmployeeData,
-  departmentOption,
+  EmployeeEditData,
+  DepartmentOption,
+  RoleGroupOption,
 } from '@/components/containers/employees/edit/types'
 
-const formData = defineModel<EmployeeData>({
+const formData = defineModel<EmployeeEditData>({
   default: {
+    id: 0,
+    number: null,
     lastName: '',
     firstName: '',
-    employeeNumber: '',
     email: '',
-    departmentName: null,
-    authorityGroup: null,
+    isActive: true,
+    departmentIds: null,
+    roleId: null,
+    remarks: '',
   },
 })
 
 type Props = {
-  departments?: departmentOption[]
+  departmentOptions?: DepartmentOption[]
+  roleOptions?: RoleGroupOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  departments: () => [],
+  departmentOptions: () => [],
+  roleOptions: () => [],
 })
 
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'employees-new')
+
+const TEXT_AREA_MAX_LENGTH = 512
 
 // フォーム送信
 const handleSubmit = () => {
@@ -41,7 +48,6 @@ const handleSubmit = () => {
       <UiFormRowTextField
         v-model="formData.lastName"
         :required="true"
-        readonly
         label="姓"
         tooltip="姓を入力"
         placeholder="例: 山田"
@@ -58,7 +64,7 @@ const handleSubmit = () => {
       />
 
       <UiFormRowTextField
-        v-model="formData.employeeNumber"
+        v-model="formData.number"
         :required="true"
         label="社員番号"
         tooltip="社員番号を入力"
@@ -76,21 +82,32 @@ const handleSubmit = () => {
       />
 
       <UiFormRowAutocomplete
-        v-model="formData.departmentName"
+        v-model="formData.departmentIds"
         :required="true"
         label="所属部署"
         tooltip="所属部署を選択"
-        :items="props.departments"
+        :items="props.departmentOptions"
+        :multiple="true"
+        :chips="true"
         class="lg:border-l lg:border-r border-t"
       />
 
-      <UiFormRowSelect
-        v-model="formData.authorityGroup"
+      <UiFormRowAutocomplete
+        v-model="formData.roleId"
         :required="true"
         label="権限グループ"
-        tooltip="権限グループを選択してください"
-        :items="AUTHORITY_GROUP_OPTIONS"
-        class="lg:border-l lg:border-r border-t border-b"
+        tooltip="権限グループを選択してください（任意）"
+        :items="props.roleOptions"
+        class="lg:border-r border-t"
+      />
+
+      <UiFormRowTextarea
+        v-model="formData.remarks"
+        :rows="1"
+        :maxlength="TEXT_AREA_MAX_LENGTH"
+        label="備考"
+        tooltip="備考を入力"
+        class="lg:col-span-2 border-t border-b lg:border-r lg:border-l"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
