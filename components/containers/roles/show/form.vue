@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const route = useRoute()
-const rollId = Number(route.params.id)
+const roleId = Number(route.params.id)
 
 const items = {
-  id: rollId,
+  id: roleId,
   role: '役員／部門長',
   hasRole: ['cash', 'order', 'report', 'progress', 'storage', 'stockImport'],
 }
@@ -11,7 +11,7 @@ const items = {
 const isFetching = ref(false)
 
 const onClickToEditPage = () => {
-  navigateTo(`/administrators/rolls/${rollId}/edit`)
+  navigateTo(`/administrators/roles/${roleId}/edit`)
 }
 const onClickDelete = () => {
   console.log('delete')
@@ -20,7 +20,7 @@ const onClickDelete = () => {
 
 <template>
   <UiLoading :is-fetching="isFetching" />
-  <UiAdministratorsRollsShowDisplay
+  <UiRolesShowDisplay
     :items
     @to-edit-page="onClickToEditPage"
     @delete="onClickDelete"

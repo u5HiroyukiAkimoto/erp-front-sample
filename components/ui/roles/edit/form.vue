@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ROLES_OPTIONS } from '@/constants/administrators/rolls/form'
-import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
-const formData = defineModel<RollGroupEditData>({
+import { ROLES_OPTIONS } from '~/constants/roles/form'
+import type { RoleGroupData as RoleGroupEditData } from '~/components/containers/roles/edit/types'
+const formData = defineModel<RoleGroupEditData>({
   default: {
     id: null,
     role: '',
@@ -20,7 +20,7 @@ const formData = defineModel<RollGroupEditData>({
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'administrators-rolls-new')
+const isNewPage = computed(() => route.name === 'administrators-roles-new')
 
 // フォーム送信
 const handleSubmit = () => {
@@ -41,7 +41,7 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t"
       />
 
-      <UiAdministratorsFormRollCheckbox
+      <UiRolesFormRollCheckbox
         v-model="formData.hasRole"
         :required="true"
         :options="ROLES_OPTIONS"

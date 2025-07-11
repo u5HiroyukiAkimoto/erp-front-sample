@@ -8,11 +8,11 @@ definePageMeta({
     },
     {
       title: '権限グループ管理',
-      to: '/administrators/rolls',
+      to: '/administrators/roles',
     },
     {
-      title: '権限グループの編集',
-      to: '/administrators/rolls/${id}/edit',
+      title: '権限グループの詳細',
+      to: '/administrators/roles/${id}',
     },
   ],
 })
@@ -28,13 +28,13 @@ definePageMeta({
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersAdministratorsRollsEditForm />
+        <ContainersRolesShowForm />
       </div>
     </v-card-item>
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" to="/administrators/rolls">
+    <v-btn color="primaryDark" class="mt-4" to="/administrators/roles">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       一覧へ戻る
     </v-btn>

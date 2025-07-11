@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { ROLES_OPTIONS } from '@/constants/administrators/rolls/form'
-import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
+import { ROLES_OPTIONS } from '~/constants/roles/form'
+import type { RoleGroupData as RoleGroupEditData } from '~/components/containers/roles/edit/types'
 // import {
 //   DEPARTMENT_ID_OPTIONS,
 //   AUTHORITY_GROUP_OPTIONS,
 // } from '@/constants/users'
 
 type Props = {
-  items: RollGroupEditData
+  items: RoleGroupEditData
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -34,7 +34,7 @@ const onClickToEditPage = () => {
       class="lg:border-l lg:border-r border-t"
     />
 
-    <UiAdministratorsFormRollCheckbox
+    <UiRolesFormRollCheckbox
       v-model="items.hasRole"
       :required="false"
       :options="ROLES_OPTIONS"

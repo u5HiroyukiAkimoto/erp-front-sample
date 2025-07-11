@@ -1,4 +1,4 @@
-export type RollGroupData = {
+export type RoleGroupData = {
   id: number | null // ロールグループID
   role: string // ロールグループ名
   hasRole: string[] // 適用ロール

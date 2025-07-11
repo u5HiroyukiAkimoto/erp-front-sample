@@ -63,7 +63,7 @@ const { items, loading } = defineProps<Props>()
         color="primaryDark"
         variant="outlined"
         density="compact"
-        :to="'/administrators/rolls/' + item.id"
+        :to="'/administrators/roles/' + item.id"
       >
         <span class="text-xs">編集</span>
       </v-btn>

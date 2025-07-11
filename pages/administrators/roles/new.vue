@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RollGroupData as RollGroupEditData } from '@/components/containers/administrators/rolls/edit/types'
+import type { RoleGroupData as RoleGroupEditData } from '~/components/containers/roles/edit/types'
 definePageMeta({
   pageIcon: 'mdi-account-circle',
   breadcrumbs: [
@@ -9,16 +9,16 @@ definePageMeta({
     },
     {
       title: '権限グループ管理',
-      to: '/administrators/rolls',
+      to: '/administrators/roles',
     },
     {
       title: '権限グループの新規登録',
-      to: '/administrators/rolls/new',
+      to: '/administrators/roles/new',
     },
   ],
 })
 
-const formData = defineModel<RollGroupEditData>({
+const formData = defineModel<RoleGroupEditData>({
   default: {
     id: null,
     role: '',
@@ -45,11 +45,11 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersAdministratorsRollsEditForm v-model="formData" />
+      <ContainersRolesEditForm v-model="formData" />
     </v-card-item>
   </v-card>
 
-  <v-btn color="primaryDark" class="mt-4" to="/administrators/rolls">
+  <v-btn color="primaryDark" class="mt-4" to="/administrators/roles">
     <v-icon left class="mr-2">mdi-arrow-left</v-icon>
     一覧へ戻る
   </v-btn>
