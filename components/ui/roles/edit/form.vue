@@ -49,19 +49,11 @@ const handleSubmit = () => {
         tooltip="権限付与を選択"
         class="lg:col-span-2 border-b lg:border-r lg:border-l border-t"
       >
-      <!-- 
-      MEMO: 
-      - チェックボックスを表示させる
-      - 項目はstores/roles/types.tsのRoleFormDataに定義されている
-      - defineModelで定義する
-      -->
-
         <template v-for="option in ROLES_OPTIONS" :key="option.value">
           <UiRolesFormIconCheckbox
             v-model="formData[option.value]"
             :label="option.label"
             :icon="option.icon"
-            :tooltip="option.tooltip"
             class="mb-2 mr-2"
           />
         </template>

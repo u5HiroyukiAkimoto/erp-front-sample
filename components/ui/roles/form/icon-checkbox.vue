@@ -1,15 +1,12 @@
 <script setup lang="ts">
 type Props = {
   label: string
-  value: boolean
   icon?: string
-  tooltip?: string
   required?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   icon: '',
-  tooltip: '',
   required: false,
 })
 
@@ -21,7 +18,6 @@ const modelValue = defineModel<boolean>({
 <template>
   <v-checkbox-btn
     v-model="modelValue"
-    :value
     class="text-nowrap"
     color="primaryDark"
     density="compact"
