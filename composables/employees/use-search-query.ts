@@ -7,8 +7,8 @@ export const useEmployeeSearchQuery = () => {
     searchConditions: Ref<SearchEmployees>
   ) => {
     // URLクエリから検索条件を復元
-    if (query.department_id && typeof query.department_id === 'string') {
-      searchConditions.value.departmentId = Number(query.department_id)
+    if (query['department-id'] && typeof query['department-id'] === 'string') {
+      searchConditions.value.departmentId = Number(query['department-id'])
     }
     if (query['last-name'] && typeof query['last-name'] === 'string') {
       searchConditions.value.lastName = query['last-name']
@@ -31,7 +31,7 @@ export const useEmployeeSearchQuery = () => {
     const params = new URLSearchParams()
 
     if (searchConditions.departmentId) {
-      params.append('department_id', searchConditions.departmentId.toString())
+      params.append('department-id', searchConditions.departmentId.toString())
     }
     if (searchConditions.lastName) {
       params.append('last-name', searchConditions.lastName)
