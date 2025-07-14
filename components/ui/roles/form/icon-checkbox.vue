@@ -16,7 +16,7 @@ const modelValue = defineModel<boolean>({
 </script>
 
 <template>
-  <v-checkbox-btn
+  <v-checkbox
     v-model="modelValue"
     class="text-nowrap"
     color="primaryDark"
@@ -28,5 +28,5 @@ const modelValue = defineModel<boolean>({
         {{ props.label }}
       </span>
     </template>
-  </v-checkbox-btn>
+  </v-checkbox>
 </template>

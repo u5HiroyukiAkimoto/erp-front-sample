@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// import { ROLES_OPTIONS } from '~/constants/roles/form'
+import { ROLES_OPTIONS } from '~/constants/roles/form'
 import type { RoleFormData } from '@/stores/roles/types'
 
 const formData = defineModel<RoleFormData>({
@@ -19,6 +19,11 @@ const formData = defineModel<RoleFormData>({
   },
 })
 
+// 権限値を更新する関数
+const updateRoleAccess = (fieldName: string, value: boolean) => {
+  formData.value = { ...formData.value, [fieldName]: value }
+}
+
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
@@ -26,6 +31,7 @@ const isNewPage = computed(() => route.name === 'administrators-roles-new')
 
 // フォーム送信
 const handleSubmit = () => {
+  console.log('Current formData:', formData.value)
   emit('submit')
 }
 </script>
@@ -36,7 +42,6 @@ const handleSubmit = () => {
       <UiFormRowTextField
         v-model="formData.name"
         :required="true"
-        readonly
         label="グループ名称"
         tooltip="グループ名称を入力"
         placeholder="例: 権限グループ1"
@@ -50,10 +55,12 @@ const handleSubmit = () => {
         class="lg:col-span-2 border-b lg:border-r lg:border-l border-t"
       >
         <UiRolesFormIconCheckbox
-          v-model="formData.creditDebitAccess"
-          label="入出金管理"
-          icon="mdi-currency-jpy"
-          class="mb-2 mr-2"
+          v-for="option in ROLES_OPTIONS"
+          :key="option.value"
+          :model-value="formData[option.value]"
+          :label="option.label"
+          :icon="option.icon"
+          @update:model-value="(value: boolean) => updateRoleAccess(option.value, value)"
         />
       </UiRolesFormBaseRollFiled>
 
