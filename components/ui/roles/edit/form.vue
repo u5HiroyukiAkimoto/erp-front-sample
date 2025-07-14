@@ -19,9 +19,7 @@ const emit = defineEmits(['submit', 'cancel'])
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'administrators-roles-new')
 
-// フォーム送信
 const handleSubmit = () => {
-  console.log('Current formData:', formData.value)
   emit('submit')
 }
 </script>

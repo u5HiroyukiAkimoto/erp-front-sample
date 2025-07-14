@@ -29,6 +29,11 @@ export const useEditRoleStore = defineStore('editRole', () => {
   const { get, post, put } = useAuthenticatedFetch()
   const role = ref<RoleData>({ ...initialRoleData })
 
+  // リセット機能
+  const resetRole = () => {
+    role.value = { ...initialRoleData }
+  }
+
   // 詳細取得
   const getRoleById = async (roleId: number) => {
     const response = await get<RolesApiResponse>(`/v1/roles/${roleId}`)
@@ -94,6 +99,7 @@ export const useEditRoleStore = defineStore('editRole', () => {
 
   return {
     role,
+    resetRole,
     getRoleById,
     createRole,
     updateRole,
