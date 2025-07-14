@@ -22,11 +22,18 @@ const modelValue = defineModel<boolean>({
     density="compact"
     :prepend-icon="props.icon"
     :label="props.label"
+    :class="{
+      'text-primary-dark': modelValue,
+    }"
   />
 </template>
 
 <style scoped>
 :deep(.v-input__details) {
   display: none;
+}
+
+:deep(.v-checkbox.text-primary-dark .v-input__prepend .v-icon) {
+  color: rgb(var(--v-theme-primary-dark)) !important;
 }
 </style>
