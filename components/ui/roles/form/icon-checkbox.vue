@@ -18,15 +18,15 @@ const modelValue = defineModel<boolean>({
 <template>
   <v-checkbox
     v-model="modelValue"
-    class="text-nowrap"
     color="primaryDark"
     density="compact"
-  >
-    <template #label>
-      <v-icon v-if="props.icon" :icon color="primaryDark" size="small" />
-      <span class="text-nowrap">
-        {{ props.label }}
-      </span>
-    </template>
-  </v-checkbox>
+    :prepend-icon="props.icon"
+    :label="props.label"
+  />
 </template>
+
+<style scoped>
+:deep(.v-input__details) {
+  display: none;
+}
+</style>

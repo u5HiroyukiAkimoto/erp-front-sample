@@ -38,7 +38,8 @@ const { required } = toRefs(props)
       />
     </div>
 
-    <div class="p-2 col-span-4 lg:col-span-5 flex flex-wrap items-center">
+    <!-- 3列にしたい -->
+    <div class="col-span-4 lg:col-span-5">
       <slot />
     </div>
   </div>
