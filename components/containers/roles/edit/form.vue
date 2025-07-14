@@ -18,10 +18,9 @@ onMounted(async () => {
   isFetching.value = true
   try {
     resetRole()
+    if (isNewPage.value) return
 
-    if (!isNewPage.value) {
-      await fetchRoleById()
-    }
+    await fetchRoleById()
   } finally {
     isFetching.value = false
   }
@@ -31,14 +30,13 @@ const fetchRoleById = async () => {
   try {
     await getRoleById(id)
   } catch (err) {
-    handleApiError(err, 'ロールデータの取得に失敗しました。')
+    handleApiError(err, '権限グループの取得に失敗しました。')
   }
 }
 
 const onSubmit = async () => {
   if (!role.value) return
 
-  // バリデーション実行
   const validationResult = validateRoleData(role.value)
   if (!validationResult.isValid) {
     showError(
@@ -51,29 +49,29 @@ const onSubmit = async () => {
   try {
     if (isNewPage.value) {
       await createRole(role.value)
-      navigateTo({ name: 'administrators-roles' })
-      showSuccess('ロールを新規登録しました')
     } else {
       await updateRole(id, role.value)
-      navigateTo({ name: 'administrators-roles-id', params: { id } })
-      showSuccess('ロール情報を更新しました')
     }
+
+    navigateTo({ name: 'administrators-roles' })
+    showSuccess(
+      isNewPage.value
+        ? '権限グループを登録しました。'
+        : '権限グループを更新しました。',
+      5000
+    )
   } catch (err) {
     handleApiError(
       err,
       isNewPage.value
-        ? 'ロールの登録に失敗しました。'
-        : 'ロールの更新に失敗しました。'
+        ? '権限グループの登録に失敗しました。'
+        : '権限グループの更新に失敗しました。'
     )
   }
 }
 
 const onClickCancel = () => {
-  if (isNewPage.value) {
-    navigateTo({ name: 'administrators-roles' })
-    return
-  }
-  navigateTo({ name: 'administrators-roles-id', params: { id } })
+  navigateTo({ name: 'administrators-roles' })
 }
 </script>
 
