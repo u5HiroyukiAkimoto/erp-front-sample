@@ -10,7 +10,7 @@ const formData = defineModel<RoleData>({
 })
 
 // 権限値を更新する関数
-const updateRoleAccess = (fieldName: string, value: boolean) => {
+const updateRoleAccess = (fieldName: keyof RoleData, value: boolean) => {
   formData.value = { ...formData.value, [fieldName]: value }
 }
 

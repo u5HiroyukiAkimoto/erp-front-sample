@@ -30,7 +30,7 @@ export const useEmployeeSearchQuery = () => {
   const buildQueryParams = (searchConditions: SearchEmployees) => {
     const params = new URLSearchParams()
 
-    if (searchConditions.departmentId) {
+    if (searchConditions.departmentId !== null) {
       params.append('department-id', searchConditions.departmentId.toString())
     }
     if (searchConditions.lastName) {
