@@ -77,6 +77,7 @@ const onClickCancel = () => {
 
 const onClickDelete = async () => {
   if (!role.value) return
+  if (!confirm('本当に削除しますか？')) return
 
   try {
     await deleteRole(id)
