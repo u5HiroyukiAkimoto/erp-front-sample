@@ -38,9 +38,10 @@ const { required } = toRefs(props)
       />
     </div>
 
-    <!-- 3列にしたい -->
-    <div class="col-span-4 lg:col-span-5">
-      <slot />
+    <div class="col-span-4 lg:col-span-5 p-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        <slot />
+      </div>
     </div>
   </div>
 </template>
