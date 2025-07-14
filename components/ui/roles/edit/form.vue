@@ -1,21 +1,23 @@
 <script setup lang="ts">
 import { ROLES_OPTIONS } from '~/constants/roles/form'
-import type { RoleGroupData as RoleGroupEditData } from '~/components/containers/roles/edit/types'
-const formData = defineModel<RoleGroupEditData>({
+import type { RoleFormData } from '@/stores/roles/types'
+
+const formData = defineModel<RoleFormData>({
   default: {
-    id: null,
-    role: '',
-    hasRole: [],
+    name: '',
+    creditDebitAccess: false,
+    reportAccess: false,
+    inventoryAccess: false,
+    editOrderAccess: false,
+    transferOrderAccess: false,
+    corporateMasterAccess: false,
+    departmentMasterAccess: false,
+    budgetAccess: false,
+    constructionAccess: false,
+    storageAccess: false,
+    systemAdminAccess: false,
   },
 })
-
-// type Props = {
-//   departments?: departmentOption[]
-// }
-
-// const props = withDefaults(defineProps<Props>(), {
-//   departments: () => [],
-// })
 
 const emit = defineEmits(['submit', 'cancel'])
 
@@ -32,7 +34,7 @@ const handleSubmit = () => {
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
       <UiFormRowTextField
-        v-model="formData.role"
+        v-model="formData.name"
         :required="true"
         readonly
         label="グループ名称"
@@ -41,14 +43,29 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t"
       />
 
-      <UiRolesFormRollCheckbox
-        v-model="formData.hasRole"
+      <UiRolesFormBaseRollFiled
         :required="true"
-        :options="ROLES_OPTIONS"
         label="権限付与"
         tooltip="権限付与を選択"
         class="lg:col-span-2 border-b lg:border-r lg:border-l border-t"
-      />
+      >
+      <!-- 
+      MEMO: 
+      - チェックボックスを表示させる
+      - 項目はstores/roles/types.tsのRoleFormDataに定義されている
+      - defineModelで定義する
+      -->
+
+        <template v-for="option in ROLES_OPTIONS" :key="option.value">
+          <UiRolesFormIconCheckbox
+            v-model="formData[option.value]"
+            :label="option.label"
+            :icon="option.icon"
+            :tooltip="option.tooltip"
+            class="mb-2 mr-2"
+          />
+        </template>
+      </UiRolesFormBaseRollFiled>
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>

@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import type { RoleGroupData as RoleGroupEditData } from '~/components/containers/roles/edit/types'
-// const snackbarStore = useSnackbarStore()
+import type { RoleFormData } from '@/stores/roles/types'
 
 const route = useRoute()
 const id = Number(route.params.id)
 const isNewPage = computed(() => route.name === 'administrators-roles-new')
 const isFetching = ref(false)
 
-const formData = defineModel<RoleGroupEditData>({
+const formData = defineModel<RoleFormData>({
   default: {
-    id: null,
-    role: '',
-    hasRole: [],
+    name: '',
+    creditDebitAccess: false,
+    reportAccess: false,
+    inventoryAccess: false,
+    editOrderAccess: false,
+    transferOrderAccess: false,
+    corporateMasterAccess: false,
+    departmentMasterAccess: false,
+    budgetAccess: false,
+    constructionAccess: false,
+    storageAccess: false,
+    systemAdminAccess: false,
   },
 })
 
