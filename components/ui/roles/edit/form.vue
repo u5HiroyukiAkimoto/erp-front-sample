@@ -14,7 +14,7 @@ const updateRoleAccess = (fieldName: string, value: boolean) => {
   formData.value = { ...formData.value, [fieldName]: value }
 }
 
-const emit = defineEmits(['submit', 'cancel'])
+const emit = defineEmits(['submit', 'cancel', 'delete'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'administrators-roles-new')
@@ -54,7 +54,11 @@ const handleSubmit = () => {
       </UiRolesFormBaseRollFiled>
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-        <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
+        <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
+          >キャンセル</v-btn
+        >
+        <v-btn v-else color="error" @click="emit('delete')"> 削除 </v-btn>
+
         <v-btn color="primaryDark" type="submit">
           {{ isNewPage ? '登録' : '更新' }}
         </v-btn>

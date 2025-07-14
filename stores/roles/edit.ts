@@ -26,7 +26,7 @@ export const initialRoleData: RoleData = {
 }
 
 export const useEditRoleStore = defineStore('editRole', () => {
-  const { get, post, put } = useAuthenticatedFetch()
+  const { get, post, put, delete: del } = useAuthenticatedFetch()
   const role = ref<RoleData>({ ...initialRoleData })
 
   // リセット機能
@@ -97,11 +97,17 @@ export const useEditRoleStore = defineStore('editRole', () => {
     await put<CommonSuccessResponse>(`/v1/roles/${roleId}`, requestData)
   }
 
+  // 削除
+  const deleteRole = async (roleId: number) => {
+    await del<CommonSuccessResponse>(`/v1/roles/${roleId}`)
+  }
+
   return {
     role,
     resetRole,
     getRoleById,
     createRole,
     updateRole,
+    deleteRole,
   }
 })

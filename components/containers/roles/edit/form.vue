@@ -6,7 +6,8 @@ const isFetching = ref(false)
 
 const editRoleStore = useEditRoleStore()
 const { role } = storeToRefs(editRoleStore)
-const { getRoleById, createRole, updateRole, resetRole } = editRoleStore
+const { getRoleById, createRole, updateRole, resetRole, deleteRole } =
+  editRoleStore
 
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
@@ -73,9 +74,26 @@ const onSubmit = async () => {
 const onClickCancel = () => {
   navigateTo({ name: 'administrators-roles' })
 }
+
+const onClickDelete = async () => {
+  if (!role.value) return
+
+  try {
+    await deleteRole(id)
+    navigateTo({ name: 'administrators-roles' })
+    showSuccess('権限グループを削除しました。', 5000)
+  } catch (err) {
+    handleApiError(err, '権限グループの削除に失敗しました。')
+  }
+}
 </script>
 
 <template>
   <UiLoading :is-fetching />
-  <UiRolesEditForm v-model="role" @submit="onSubmit" @cancel="onClickCancel" />
+  <UiRolesEditForm
+    v-model="role"
+    @submit="onSubmit"
+    @cancel="onClickCancel"
+    @delete="onClickDelete"
+  />
 </template>
