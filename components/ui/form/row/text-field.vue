@@ -8,6 +8,7 @@ type Props = {
   readonly?: boolean
   isEditable?: boolean
   maxlength?: number
+  fullWidth?: boolean
   type?: 'text' | 'number'
 }
 
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   readonly: false,
   isEditable: true,
   maxlength: 100,
+  fullWidth: false,
   type: 'text',
 })
 
@@ -47,7 +49,12 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center !border-gray">
+  <div
+    class="text-sm grid grid-cols-3 items-center !border-gray"
+    :class="{
+      'grid-cols-6': fullWidth,
+    }"
+  >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
@@ -74,6 +81,7 @@ const rules = [
       <v-text-field
         v-model="modelValue"
         class="px-2 mt-4 col-span-2"
+        :class="{ 'col-span-5': fullWidth }"
         color="primaryDark"
         bg-color="white"
         variant="outlined"

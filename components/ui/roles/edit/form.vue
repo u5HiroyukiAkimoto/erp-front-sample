@@ -38,10 +38,11 @@ const handleSubmit = () => {
 
 <template>
   <form @submit.prevent="handleSubmit">
-    <div class="flex-col lg:grid lg:grid-cols-2">
+    <div class="flex-col lg:grid lg:grid-cols-1">
       <UiFormRowTextField
         v-model="formData.name"
         :required="true"
+        :full-width="true"
         label="グループ名称"
         tooltip="グループ名称を入力"
         placeholder="例: 権限グループ1"
