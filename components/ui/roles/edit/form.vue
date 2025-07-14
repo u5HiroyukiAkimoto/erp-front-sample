@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ROLES_OPTIONS } from '~/constants/roles/form'
+// import { ROLES_OPTIONS } from '~/constants/roles/form'
 import type { RoleFormData } from '@/stores/roles/types'
 
 const formData = defineModel<RoleFormData>({
@@ -49,14 +49,12 @@ const handleSubmit = () => {
         tooltip="権限付与を選択"
         class="lg:col-span-2 border-b lg:border-r lg:border-l border-t"
       >
-        <template v-for="option in ROLES_OPTIONS" :key="option.value">
-          <UiRolesFormIconCheckbox
-            v-model="formData[option.value]"
-            :label="option.label"
-            :icon="option.icon"
-            class="mb-2 mr-2"
-          />
-        </template>
+        <UiRolesFormIconCheckbox
+          v-model="formData.creditDebitAccess"
+          label="入出金管理"
+          icon="mdi-currency-jpy"
+          class="mb-2 mr-2"
+        />
       </UiRolesFormBaseRollFiled>
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
