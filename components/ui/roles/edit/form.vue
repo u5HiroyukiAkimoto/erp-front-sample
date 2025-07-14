@@ -1,21 +1,11 @@
 <script setup lang="ts">
 import { ROLES_OPTIONS } from '~/constants/roles/form'
-import type { RoleFormData } from '@/stores/roles/types'
+import { initialRoleData } from '@/stores/roles/edit'
+import type { RoleData } from '@/stores/roles/types'
 
-const formData = defineModel<RoleFormData>({
+const formData = defineModel<RoleData>({
   default: {
-    name: '',
-    creditDebitAccess: false,
-    reportAccess: false,
-    inventoryAccess: false,
-    editOrderAccess: false,
-    transferOrderAccess: false,
-    corporateMasterAccess: false,
-    departmentMasterAccess: false,
-    budgetAccess: false,
-    constructionAccess: false,
-    storageAccess: false,
-    systemAdminAccess: false,
+    ...initialRoleData,
   },
 })
 
