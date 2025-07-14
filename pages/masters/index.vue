@@ -11,4 +11,73 @@ definePageMeta({
 
 // const fetching = ref(false)
 </script>
-<template>マスター管理</template>
+<template>
+  <v-card class="mb-6">
+    <v-card-item>
+      <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-10">
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="部門マスター"
+          to="/masters"
+        />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="サイトマスター"
+          to="/masters"
+        />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="取引先マスター"
+          to="/masters"
+        />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="権限グループマスター"
+          to="/masters"
+        />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="ユーザー（社員）マスター"
+          to="/masters"
+        />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="技術者マスター"
+          to="/masters"
+        />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="建設業種マスター"
+          to="/masters"
+        />
+      </div>
+    </v-card-item>
+  </v-card>
+  <v-card>
+    <v-card-item>
+      <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-10">
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="プロジェクトマスター"
+          to="/masters"
+        />
+      </div>
+    </v-card-item>
+  </v-card>
+</template>
