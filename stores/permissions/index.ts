@@ -85,6 +85,56 @@ export const usePermissionsStore = defineStore('permissions', () => {
     return Boolean(userPermissions.value[permission])
   }
 
+  // 複数の権限のうち、いずれかを持っているかチェック
+  const hasAnyPermission = (
+    permissions: (keyof RolesApiResponse)[]
+  ): boolean => {
+    return permissions.some((permission) => hasPermission(permission))
+  }
+
+  // 複数の権限をすべて持っているかチェック
+  const hasAllPermissions = (
+    permissions: (keyof RolesApiResponse)[]
+  ): boolean => {
+    return permissions.every((permission) => hasPermission(permission))
+  }
+
+  // 権限を保証して実行する関数
+  const requirePermission = async (
+    permission: keyof RolesApiResponse
+  ): Promise<void> => {
+    if (!hasPermissions.value) {
+      await fetchUserPermissions()
+    }
+
+    if (!hasPermission(permission)) {
+      throw new Error(`必要な権限がありません: ${permission}`)
+    }
+  }
+
+  // 権限情報を取得し、権限がない場合は指定されたページにリダイレクト
+  const ensurePermissionOrRedirect = async (
+    permission: keyof RolesApiResponse,
+    redirectPath: string = '/'
+  ): Promise<boolean> => {
+    try {
+      if (!hasPermissions.value) {
+        await fetchUserPermissions()
+      }
+
+      if (!hasPermission(permission)) {
+        await navigateTo(redirectPath)
+        return false
+      }
+
+      return true
+    } catch (error) {
+      console.error('権限確認中にエラーが発生しました:', error)
+      await navigateTo(redirectPath)
+      return false
+    }
+  }
+
   // ページアクセス権限のチェック
   const canAccessPage = (path: string): boolean => {
     if (!userPermissions.value) return false
@@ -134,6 +184,10 @@ export const usePermissionsStore = defineStore('permissions', () => {
     refreshPermissions,
     clearPermissions,
     hasPermission,
+    hasAnyPermission,
+    hasAllPermissions,
+    requirePermission,
+    ensurePermissionOrRedirect,
     canAccessPage,
   }
 })

@@ -6,7 +6,6 @@
 
 - **Store**: `stores/permissions/index.ts` - 権限情報の管理
 - **Middleware**: `middleware/permissions.global.ts` - ページアクセス権限の自動チェック
-- **Composable**: `composables/use-permissions.ts` - コンポーネント内での権限チェック
 
 ## 自動権限取得
 
@@ -22,17 +21,28 @@ GET /v1/employees/me
 
 ## 使用方法
 
-### 1. Composable を使用した権限チェック
+### 1. Store を直接使用した権限チェック
 
 ```typescript
 <script setup>
-  const {(canAccessCreditDebit, canEditOrder, hasPermission, requirePermission)}{' '}
-  = usePermissions() // 特定の権限をチェック if (canAccessCreditDebit.value){' '}
+  const permissionsStore = usePermissionsStore() const{' '}
+  {(canAccessCreditDebit, canEditOrder, hasPermissions)} =
+  storeToRefs(permissionsStore) const{' '}
+  {(hasPermission, requirePermission, hasAnyPermission, hasAllPermissions)} =
+  permissionsStore // 特定の権限をチェック if (canAccessCreditDebit.value){' '}
   {
     // 入出金管理にアクセス可能
   }
   // 動的な権限チェック if (hasPermission('system_admin_access')) {
     // 管理者権限がある
+  }
+  // 複数権限のチェック if (hasAnyPermission(['credit_debit_access',
+  'report_access'])){' '}
+  {
+    // いずれかの権限がある
+  }
+  if (hasAllPermissions(['system_admin_access', 'department_master_access'])) {
+    // すべての権限がある
   }
   // 権限を保証して処理実行 try{' '}
   {
@@ -61,34 +71,21 @@ GET /v1/employees/me
     <!-- メニュー内容 -->
   </v-menu>
 </template>
+
+<script setup>
+const permissionsStore = usePermissionsStore()
+const { canAccessCreditDebit, canAccessSystemAdmin } =
+  storeToRefs(permissionsStore)
+</script>
 ```
 
-### 3. ナビゲーション項目のフィルタリング
-
-```typescript
-const navigationItems = [
-  {
-    title: '入出金管理',
-    path: '/transactions',
-    requiredPermission: 'credit_debit_access',
-  },
-  {
-    title: 'オーダー管理',
-    path: '/orders',
-    requiredPermission: 'edit_order_access',
-  },
-]
-
-const { filterNavigationItems } = usePermissions()
-const visibleItems = filterNavigationItems(navigationItems)
-```
-
-### 4. ページレベルでの権限チェック
+### 3. ページレベルでの権限チェック
 
 ```typescript
 // pages/orders/index.vue
 <script setup>
-const { ensurePermissionOrRedirect } = usePermissions()
+const permissionsStore = usePermissionsStore()
+const { ensurePermissionOrRedirect } = permissionsStore
 
 // ページアクセス時に権限チェック
 onMounted(async () => {
@@ -136,7 +133,8 @@ middleware により以下のパスで自動的に権限チェックが行われ
 強制的に権限情報を再取得したい場合：
 
 ```typescript
-const { refreshPermissions } = usePermissions()
+const permissionsStore = usePermissionsStore()
+const { refreshPermissions } = permissionsStore
 await refreshPermissions()
 ```
 
@@ -149,7 +147,6 @@ await refreshPermissions()
 権限管理機能のテストは以下のファイルで実装されています：
 
 - `stores/permissions/__test__/index.test.ts`
-- `composables/__test__/use-permissions.test.ts`
 
 ```bash
 npm run test
