@@ -48,6 +48,7 @@ const onSubmit = async () => {
   }
 
   try {
+    isFetching.value = true
     if (isNewPage.value) {
       await createRole(role.value)
     } else {
@@ -68,6 +69,8 @@ const onSubmit = async () => {
         ? '権限グループの登録に失敗しました。'
         : '権限グループの更新に失敗しました。'
     )
+  } finally {
+    isFetching.value = false
   }
 }
 
