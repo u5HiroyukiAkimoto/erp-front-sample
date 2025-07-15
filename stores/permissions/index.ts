@@ -1,7 +1,11 @@
-import type { RolesApiResponse } from '@/stores/roles/types/api'
+import type {
+  EmployeeDetailApiResponse,
+  Role,
+  PermissionKeys,
+} from '@/stores/permissions/types/api'
 
 export const usePermissionsStore = defineStore('permissions', () => {
-  const userPermissions = ref<RolesApiResponse | null>(null)
+  const userPermissions = ref<Role | null>(null)
   const lastFetchTime = ref<number | null>(null)
 
   // 5分間のキャッシュ
@@ -55,11 +59,11 @@ export const usePermissionsStore = defineStore('permissions', () => {
 
     try {
       const { authenticatedFetch } = useAuthenticatedFetch()
-      const response = await authenticatedFetch<RolesApiResponse>(
+      const response = await authenticatedFetch<EmployeeDetailApiResponse>(
         '/v1/employees/me'
       )
 
-      userPermissions.value = response
+      userPermissions.value = response.role
       lastFetchTime.value = Date.now()
     } catch (error) {
       console.error('権限情報の取得に失敗しました:', error)
@@ -80,28 +84,24 @@ export const usePermissionsStore = defineStore('permissions', () => {
   }
 
   // 特定の権限を確認する汎用関数
-  const hasPermission = (permission: keyof RolesApiResponse): boolean => {
+  const hasPermission = (permission: PermissionKeys): boolean => {
     if (!userPermissions.value) return false
     return Boolean(userPermissions.value[permission])
   }
 
   // 複数の権限のうち、いずれかを持っているかチェック
-  const hasAnyPermission = (
-    permissions: (keyof RolesApiResponse)[]
-  ): boolean => {
+  const hasAnyPermission = (permissions: PermissionKeys[]): boolean => {
     return permissions.some((permission) => hasPermission(permission))
   }
 
   // 複数の権限をすべて持っているかチェック
-  const hasAllPermissions = (
-    permissions: (keyof RolesApiResponse)[]
-  ): boolean => {
+  const hasAllPermissions = (permissions: PermissionKeys[]): boolean => {
     return permissions.every((permission) => hasPermission(permission))
   }
 
   // 権限を保証して実行する関数
   const requirePermission = async (
-    permission: keyof RolesApiResponse
+    permission: PermissionKeys
   ): Promise<void> => {
     if (!hasPermissions.value) {
       await fetchUserPermissions()
@@ -114,7 +114,7 @@ export const usePermissionsStore = defineStore('permissions', () => {
 
   // 権限情報を取得し、権限がない場合は指定されたページにリダイレクト
   const ensurePermissionOrRedirect = async (
-    permission: keyof RolesApiResponse,
+    permission: PermissionKeys,
     redirectPath: string = '/'
   ): Promise<boolean> => {
     try {
