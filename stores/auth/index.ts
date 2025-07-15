@@ -258,6 +258,10 @@ export const useAuthStore = defineStore('auth', () => {
    * ログアウト
    */
   const logout = async () => {
+    // 権限情報をクリア
+    const permissionsStore = usePermissionsStore()
+    permissionsStore.clearPermissions()
+
     // Cookieをクリア
     const accessTokenCookie = useCookie('access_token')
     const idTokenCookie = useCookie('id_token')
