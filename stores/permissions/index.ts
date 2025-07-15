@@ -1,51 +1,71 @@
 import type {
   EmployeeDetailApiResponse,
-  Role,
+  RoleCamelCase,
   PermissionKeys,
+  Role,
 } from '@/stores/permissions/types/api'
 
 export const usePermissionsStore = defineStore('permissions', () => {
-  const userPermissions = ref<Role | null>(null)
+  const userPermissions = ref<RoleCamelCase | null>(null)
   const lastFetchTime = ref<number | null>(null)
 
   // 5分間のキャッシュ
   const CACHE_DURATION = 5 * 60 * 1000
 
+  // APIレスポンスをキャメルケースに変換する関数
+  const convertRoleToCamelCase = (role: Role): RoleCamelCase => {
+    return {
+      id: role.id,
+      name: role.name,
+      creditDebitAccess: role.credit_debit_access,
+      reportAccess: role.report_access,
+      inventoryAccess: role.inventory_access,
+      editOrderAccess: role.edit_order_access,
+      transferOrderAccess: role.transfer_order_access,
+      corporateMasterAccess: role.corporate_master_access,
+      departmentMasterAccess: role.department_master_access,
+      budgetAccess: role.budget_access,
+      constructionAccess: role.construction_access,
+      storageAccess: role.storage_access,
+      systemAdminAccess: role.system_admin_access,
+    }
+  }
+
   const hasPermissions = computed(() => !!userPermissions.value)
 
   // 各権限のチェック関数
   const canAccessCreditDebit = computed(
-    () => userPermissions.value?.credit_debit_access ?? false
+    () => userPermissions.value?.creditDebitAccess ?? false
   )
   const canAccessReport = computed(
-    () => userPermissions.value?.report_access ?? false
+    () => userPermissions.value?.reportAccess ?? false
   )
   const canAccessInventory = computed(
-    () => userPermissions.value?.inventory_access ?? false
+    () => userPermissions.value?.inventoryAccess ?? false
   )
   const canEditOrder = computed(
-    () => userPermissions.value?.edit_order_access ?? false
+    () => userPermissions.value?.editOrderAccess ?? false
   )
   const canTransferOrder = computed(
-    () => userPermissions.value?.transfer_order_access ?? false
+    () => userPermissions.value?.transferOrderAccess ?? false
   )
   const canAccessCorporateMaster = computed(
-    () => userPermissions.value?.corporate_master_access ?? false
+    () => userPermissions.value?.corporateMasterAccess ?? false
   )
   const canAccessDepartmentMaster = computed(
-    () => userPermissions.value?.department_master_access ?? false
+    () => userPermissions.value?.departmentMasterAccess ?? false
   )
   const canAccessBudget = computed(
-    () => userPermissions.value?.budget_access ?? false
+    () => userPermissions.value?.budgetAccess ?? false
   )
   const canAccessConstruction = computed(
-    () => userPermissions.value?.construction_access ?? false
+    () => userPermissions.value?.constructionAccess ?? false
   )
   const canAccessStorage = computed(
-    () => userPermissions.value?.storage_access ?? false
+    () => userPermissions.value?.storageAccess ?? false
   )
   const canAccessSystemAdmin = computed(
-    () => userPermissions.value?.system_admin_access ?? false
+    () => userPermissions.value?.systemAdminAccess ?? false
   )
 
   const fetchUserPermissions = async (): Promise<void> => {
@@ -63,7 +83,7 @@ export const usePermissionsStore = defineStore('permissions', () => {
         '/v1/employees/me'
       )
 
-      userPermissions.value = response.role
+      userPermissions.value = convertRoleToCamelCase(response.role)
       lastFetchTime.value = Date.now()
     } catch (error) {
       console.error('権限情報の取得に失敗しました:', error)

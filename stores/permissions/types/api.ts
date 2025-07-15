@@ -12,7 +12,24 @@ export type RoleBasic = {
   name: string // 権限グループ名
 }
 
-// 権限の型定義（詳細権限情報を含む）
+// 権限の型定義（詳細権限情報を含む）- フロントエンド用キャメルケース
+export type RoleCamelCase = {
+  id: number // 権限ID
+  name: string // 権限グループ名
+  creditDebitAccess: boolean // 入出金管理を利用できるかどうか
+  reportAccess: boolean // 報告書作成を利用できるかどうか
+  inventoryAccess: boolean // 在庫関連を利用できるかどうか
+  editOrderAccess: boolean // オーダーID登録・編集を利用できるかどうか
+  transferOrderAccess: boolean // 原価移し替えを利用できるかどうか
+  corporateMasterAccess: boolean // 管理本部系マスタ管理を利用できるかどうか
+  departmentMasterAccess: boolean // 部門系マスタ管理を利用できるかどうか
+  budgetAccess: boolean // 予算書を利用できるかどうか
+  constructionAccess: boolean // 工事台帳システムを利用できるかどうか
+  storageAccess: boolean // 電帳ストレージを利用できるかどうか
+  systemAdminAccess: boolean // 管理者管理を利用できるかどうか
+}
+
+// 権限の型定義（詳細権限情報を含む）- API用スネークケース
 export type Role = {
   id: number // 権限ID
   name: string // 権限グループ名
@@ -57,18 +74,18 @@ export type EmployeeDetailApiResponse = {
   updated_at: string // 更新日時
 }
 
-// 権限チェック用の型定義（従来の RolesApiResponse と互換性を保つ）
+// 権限チェック用の型定義（キャメルケース）
 export type PermissionKeys = keyof Pick<
-  Role,
-  | 'credit_debit_access'
-  | 'report_access'
-  | 'inventory_access'
-  | 'edit_order_access'
-  | 'transfer_order_access'
-  | 'corporate_master_access'
-  | 'department_master_access'
-  | 'budget_access'
-  | 'construction_access'
-  | 'storage_access'
-  | 'system_admin_access'
+  RoleCamelCase,
+  | 'creditDebitAccess'
+  | 'reportAccess'
+  | 'inventoryAccess'
+  | 'editOrderAccess'
+  | 'transferOrderAccess'
+  | 'corporateMasterAccess'
+  | 'departmentMasterAccess'
+  | 'budgetAccess'
+  | 'constructionAccess'
+  | 'storageAccess'
+  | 'systemAdminAccess'
 >
