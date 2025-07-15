@@ -8,12 +8,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const { fetchUserPermissions, canAccessPage } = permissionsStore
 
   // ログインページ、パスワードリセットページ、インデックスページの場合は権限チェックをスキップ
-  if (
-    to.path === '/login' ||
-    to.path.startsWith('/login/reset') ||
-    to.path === '/'
-  )
-    return
+  if (to.path === '/login' || to.path.startsWith('/login/reset')) return
 
   // ログインしていない場合は認証middlewareがリダイレクトするのでここでは何もしない
   if (!isLoggedIn.value) return
