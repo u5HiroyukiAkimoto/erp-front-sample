@@ -27,14 +27,14 @@ definePageMeta({
           variant="outlined"
           size="large"
           text="サイトマスター"
-          to="/masters/sites"
+          to="サイトマスター"
         />
         <v-btn
           color="primaryDark"
           variant="outlined"
           size="large"
           text="取引先マスター"
-          to="/masters/supplier"
+          to="/masters/suppliers"
         />
         <v-btn
           color="primaryDark"

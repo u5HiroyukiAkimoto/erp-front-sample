@@ -1,10 +1,10 @@
 <script setup lang="ts">
 definePageMeta({
-  pageIcon: 'mdi-account-circle',
+  pageIcon: 'mdi-database-cog',
   breadcrumbs: [
     {
-      title: '管理者管理',
-      to: '/administrators',
+      title: 'マスター管理',
+      to: '/masters',
     },
     {
       title: '権限グループ管理',

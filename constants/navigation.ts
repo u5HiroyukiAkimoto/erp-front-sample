@@ -92,5 +92,44 @@ export const MENU_ITEMS = [
     title: 'マスター管理',
     icon: 'mdi-database-cog',
     to: '/masters',
+    subLinks: [
+      {
+        title: 'マスター一覧',
+        to: '/masters',
+      },
+
+      {
+        title: '部門マスター',
+        to: '/masters/departments',
+      },
+      {
+        title: 'サイトマスター',
+        to: '/masters/sites',
+      },
+      {
+        title: '取引先マスター',
+        to: '/masters/suppliers',
+      },
+      {
+        title: '権限グループマスター',
+        to: '/masters/roles',
+      },
+      {
+        title: 'ユーザー（社員）マスター',
+        to: '/masters/employees',
+      },
+      {
+        title: '技術者マスター',
+        to: '/masters/engineers',
+      },
+      {
+        title: '建設業種マスター',
+        to: '/masters/industries',
+      },
+      {
+        title: 'プロジェクトマスター',
+        to: '/masters/projects',
+      },
+    ],
   },
 ] as const
