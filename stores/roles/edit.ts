@@ -1,4 +1,4 @@
-import type { RoleData, RoleFormData } from '@/stores/roles/types'
+import type { RoleData } from '@/stores/roles/types'
 import type {
   RolesApiResponse,
   CreateRoleRequest,
@@ -7,9 +7,32 @@ import type {
 
 type CommonSuccessResponse = Record<string, never>
 
+export const initialRoleData: RoleData = {
+  id: 0,
+  name: '',
+  creditDebitAccess: false,
+  reportAccess: false,
+  inventoryAccess: false,
+  editOrderAccess: false,
+  transferOrderAccess: false,
+  corporateMasterAccess: false,
+  departmentMasterAccess: false,
+  budgetAccess: false,
+  constructionAccess: false,
+  storageAccess: false,
+  systemAdminAccess: false,
+  createdAt: '',
+  updatedAt: '',
+}
+
 export const useEditRoleStore = defineStore('editRole', () => {
-  const { get, post, put } = useAuthenticatedFetch()
-  const role = ref<RoleData | null>(null)
+  const { get, post, put, delete: del } = useAuthenticatedFetch()
+  const role = ref<RoleData>({ ...initialRoleData })
+
+  // リセット機能
+  const resetRole = () => {
+    role.value = { ...initialRoleData }
+  }
 
   // 詳細取得
   const getRoleById = async (roleId: number) => {
@@ -35,7 +58,7 @@ export const useEditRoleStore = defineStore('editRole', () => {
   }
 
   // 新規作成
-  const createRole = async (roleData: RoleFormData) => {
+  const createRole = async (roleData: RoleData) => {
     const requestData: CreateRoleRequest = {
       name: roleData.name,
       credit_debit_access: roleData.creditDebitAccess,
@@ -55,7 +78,7 @@ export const useEditRoleStore = defineStore('editRole', () => {
   }
 
   // 更新
-  const updateRole = async (roleId: number, roleData: RoleFormData) => {
+  const updateRole = async (roleId: number, roleData: RoleData) => {
     const requestData: UpdateRoleRequest = {
       name: roleData.name,
       credit_debit_access: roleData.creditDebitAccess,
@@ -74,10 +97,17 @@ export const useEditRoleStore = defineStore('editRole', () => {
     await put<CommonSuccessResponse>(`/v1/roles/${roleId}`, requestData)
   }
 
+  // 削除
+  const deleteRole = async (roleId: number) => {
+    await del<CommonSuccessResponse>(`/v1/roles/${roleId}`)
+  }
+
   return {
     role,
+    resetRole,
     getRoleById,
     createRole,
     updateRole,
+    deleteRole,
   }
 })

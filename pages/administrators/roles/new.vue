@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { RoleGroupData as RoleGroupEditData } from '~/components/containers/roles/edit/types'
 definePageMeta({
   pageIcon: 'mdi-account-circle',
   breadcrumbs: [
@@ -16,14 +15,6 @@ definePageMeta({
       to: '/administrators/roles/new',
     },
   ],
-})
-
-const formData = defineModel<RoleGroupEditData>({
-  default: {
-    id: null,
-    role: '',
-    hasRole: [],
-  },
 })
 
 const fetching = ref(false)
@@ -45,7 +36,7 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersRolesEditForm v-model="formData" />
+      <ContainersRolesEditForm />
     </v-card-item>
   </v-card>
 
