@@ -36,14 +36,9 @@ const { pageText } = useTablePagination(totalItemsRef)
     v-model="selected"
     :items="items"
     :loading
-    density="compact"
     :headers="TABLE_HEADERS"
     :items-per-page="perPage"
     :show-select
-    multi-sort
-    fixed-header
-    hide-default-footer
-    no-data-text="データがありません"
     :item-value="(item) => item.id"
   >
     <template #loading>
