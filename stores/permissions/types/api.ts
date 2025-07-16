@@ -1,5 +1,5 @@
 // 部門の型定義
-export type Department = {
+type DepartmentBasic = {
   id: number // 部門ID
   code: string // 部門コード
   name: string // 部門名
@@ -7,7 +7,7 @@ export type Department = {
 }
 
 // 権限の型定義（基本情報のみ）
-export type RoleBasic = {
+type RoleBasic = {
   id: number // 権限ID
   name: string // 権限グループ名
 }
@@ -54,7 +54,7 @@ export type EmployeeApiResponse = {
   first_name: string // 名
   email: string // メールアドレス
   is_active: boolean // 有効フラグ
-  departments: Department[] // 所属部門リスト
+  departments: DepartmentBasic[] // 所属部門リスト
   role: RoleBasic // 権限情報（基本情報のみ）
   remarks: string // 備考
 }
@@ -66,7 +66,7 @@ export type EmployeeDetailApiResponse = {
   last_name: string // 姓
   first_name: string // 名
   email: string // メールアドレス
-  departments: Department[] // 所属部門リスト
+  departments: DepartmentBasic[] // 所属部門リスト
   is_active: boolean // アクティブ状態
   role: PermissionsRole // 権限情報（詳細）
   remarks: string | null // 備考
