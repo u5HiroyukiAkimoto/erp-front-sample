@@ -46,6 +46,7 @@ export default defineVuetifyConfiguration({
       fixedHeader: true,
       hover: true,
       hideDefaultFooter: true,
+      noDataText: 'データがありません',
     },
   },
 })
