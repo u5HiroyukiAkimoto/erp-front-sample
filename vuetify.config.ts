@@ -47,6 +47,7 @@ export default defineVuetifyConfiguration({
       hover: true,
       hideDefaultFooter: true,
       noDataText: 'データがありません',
+      headerProps: { class: 'text-nowrap' },
     },
   },
 })
