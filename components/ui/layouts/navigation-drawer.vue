@@ -26,7 +26,7 @@ const rail = ref(false)
             variant="text"
             @click.stop="rail = !rail"
           >
-            <v-icon size="large" color="primaryDark" />
+            <v-icon color="primaryDark" />
           </v-btn>
         </template>
       </v-list-item>
