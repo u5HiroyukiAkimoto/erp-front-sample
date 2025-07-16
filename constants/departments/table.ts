@@ -1,6 +1,6 @@
 export const DEPARTMENT_TABLE_HEADERS = [
   {
-    title: '部門コード',
+    title: '部門ID',
     value: 'code',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },

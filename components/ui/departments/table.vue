@@ -24,16 +24,6 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <template #[`item.creditDebit`]="{ item }">
-      {{ item.code ? '◯' : '-' }}
-    </template>
-    <template #[`item.report`]="{ item }">
-      {{ item.name ? '◯' : '-' }}
-    </template>
-    <template #[`item.inventory`]="{ item }">
-      {{ item.abbreviation ? '◯' : '-' }}
-    </template>
-
     <template #[`item.edit`]="{ item }">
       <v-btn
         color="primaryDark"
