@@ -82,7 +82,7 @@ const download = () => {
 
   const link = document.createElement('a')
   link.href = url
-  link.download = '部門マスター 一覧' + makeDownloadDate() + '.csv'
+  link.download = '技術者マスター 一覧' + makeDownloadDate() + '.csv'
   link.click()
 
   URL.revokeObjectURL(url)
