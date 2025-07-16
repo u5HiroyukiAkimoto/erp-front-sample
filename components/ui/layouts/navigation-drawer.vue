@@ -5,13 +5,13 @@ import type { NavigationItem, SubLink } from '@/constants/navigation'
 const drawer = ref(true)
 const rail = ref(false)
 
-// 権限ストアを使用
 const permissionsStore = usePermissionsStore()
+const { fetchUserPermissions, hasPermission } = permissionsStore
 
 // コンポーネントマウント時に権限情報を取得
 onMounted(async () => {
   try {
-    await permissionsStore.fetchUserPermissions()
+    await fetchUserPermissions()
   } catch (error) {
     console.error('権限情報の取得に失敗しました:', error)
   }
@@ -20,7 +20,7 @@ onMounted(async () => {
 // 権限チェック関数
 const hasMenuPermission = (item: NavigationItem | SubLink): boolean => {
   if (!item.permission) return true // 権限が設定されていない場合は表示
-  return permissionsStore.hasPermission(item.permission)
+  return hasPermission(item.permission)
 }
 
 // メニューアイテムが利用可能かチェック
