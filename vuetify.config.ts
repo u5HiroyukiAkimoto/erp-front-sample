@@ -39,11 +39,13 @@ export default defineVuetifyConfiguration({
       variant: 'outlined',
       density: 'compact',
     },
-    VTable: {
+    VDataTable: {
       variant: 'outlined',
       density: 'compact',
+      multiSort: true,
       fixedHeader: true,
       hover: true,
+      hideDefaultFooter: true,
     },
   },
 })
