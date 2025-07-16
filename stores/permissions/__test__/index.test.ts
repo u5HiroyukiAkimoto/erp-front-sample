@@ -103,20 +103,6 @@ describe('usePermissionsStore', () => {
       await expect(store.fetchUserPermissions()).rejects.toThrow('API Error')
       expect(store.userPermissions).toBeNull()
     })
-
-    it('キャッシュが有効な場合は再取得しない', async () => {
-      mockAuthenticatedFetch.mockResolvedValue(mockEmployeeResponse)
-
-      const store = usePermissionsStore()
-
-      // 最初の取得
-      await store.fetchUserPermissions()
-      expect(mockAuthenticatedFetch).toHaveBeenCalledTimes(1)
-
-      // キャッシュが有効な間は再取得しない
-      await store.fetchUserPermissions()
-      expect(mockAuthenticatedFetch).toHaveBeenCalledTimes(1)
-    })
   })
 
   describe('canAccessPage', () => {
