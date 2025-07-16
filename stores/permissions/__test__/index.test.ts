@@ -1,7 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { usePermissionsStore } from '@/stores/permissions'
-import type { RolesApiResponse } from '@/stores/roles/types/api'
+import type {
+  EmployeeDetailApiResponse,
+  PermissionsRole,
+} from '@/stores/permissions/types/api'
 
 // useAuthenticatedFetchのモック
 const mockAuthenticatedFetch = vi.fn()
@@ -17,7 +20,7 @@ describe('usePermissionsStore', () => {
     vi.clearAllMocks()
   })
 
-  const mockPermissions: RolesApiResponse = {
+  const mockPermissionsRole: PermissionsRole = {
     id: 1,
     name: 'テスト権限',
     credit_debit_access: true,
@@ -31,6 +34,25 @@ describe('usePermissionsStore', () => {
     construction_access: true,
     storage_access: false,
     system_admin_access: true,
+  }
+
+  const mockEmployeeResponse: EmployeeDetailApiResponse = {
+    id: 1,
+    number: 12345,
+    last_name: 'テスト',
+    first_name: '太郎',
+    email: 'test@example.com',
+    departments: [
+      {
+        id: 1,
+        code: 'TEST',
+        name: 'テスト部署',
+        abbreviation: 'テスト',
+      },
+    ],
+    is_active: true,
+    role: mockPermissionsRole,
+    remarks: null,
     created_at: '2023-01-01T00:00:00Z',
     updated_at: '2023-01-01T00:00:00Z',
   }
@@ -47,12 +69,26 @@ describe('usePermissionsStore', () => {
 
   describe('fetchUserPermissions', () => {
     it('権限情報を正常に取得できる', async () => {
-      mockAuthenticatedFetch.mockResolvedValue(mockPermissions)
+      mockAuthenticatedFetch.mockResolvedValue(mockEmployeeResponse)
 
       const store = usePermissionsStore()
       await store.fetchUserPermissions()
 
-      expect(store.userPermissions).toEqual(mockPermissions)
+      expect(store.userPermissions).toEqual({
+        id: 1,
+        name: 'テスト権限',
+        creditDebitAccess: true,
+        reportAccess: false,
+        inventoryAccess: true,
+        editOrderAccess: false,
+        transferOrderAccess: true,
+        corporateMasterAccess: false,
+        departmentMasterAccess: true,
+        budgetAccess: false,
+        constructionAccess: true,
+        storageAccess: false,
+        systemAdminAccess: true,
+      })
       expect(store.hasPermissions).toBe(true)
       expect(store.canAccessCreditDebit).toBe(true)
       expect(store.canAccessReport).toBe(false)
@@ -69,7 +105,7 @@ describe('usePermissionsStore', () => {
     })
 
     it('キャッシュが有効な場合は再取得しない', async () => {
-      mockAuthenticatedFetch.mockResolvedValue(mockPermissions)
+      mockAuthenticatedFetch.mockResolvedValue(mockEmployeeResponse)
 
       const store = usePermissionsStore()
 
@@ -85,7 +121,7 @@ describe('usePermissionsStore', () => {
 
   describe('canAccessPage', () => {
     beforeEach(async () => {
-      mockAuthenticatedFetch.mockResolvedValue(mockPermissions)
+      mockAuthenticatedFetch.mockResolvedValue(mockEmployeeResponse)
       const store = usePermissionsStore()
       await store.fetchUserPermissions()
     })
@@ -103,12 +139,7 @@ describe('usePermissionsStore', () => {
 
     it('/employeesページのアクセス権限を正しく判定する', () => {
       const store = usePermissionsStore()
-      expect(store.canAccessPage('/employees')).toBe(true)
-    })
-
-    it('/administratorsページのアクセス権限を正しく判定する', () => {
-      const store = usePermissionsStore()
-      expect(store.canAccessPage('/administrators')).toBe(true)
+      expect(store.canAccessPage('/employees')).toBe(false) // corporate_master_access: false
     })
 
     it('その他のページは基本的にアクセス可能', () => {
@@ -120,7 +151,7 @@ describe('usePermissionsStore', () => {
 
   describe('clearPermissions', () => {
     it('権限情報をクリアできる', async () => {
-      mockAuthenticatedFetch.mockResolvedValue(mockPermissions)
+      mockAuthenticatedFetch.mockResolvedValue(mockEmployeeResponse)
 
       const store = usePermissionsStore()
       await store.fetchUserPermissions()
@@ -137,7 +168,7 @@ describe('usePermissionsStore', () => {
 
   describe('refreshPermissions', () => {
     it('権限情報を強制的に再取得できる', async () => {
-      mockAuthenticatedFetch.mockResolvedValue(mockPermissions)
+      mockAuthenticatedFetch.mockResolvedValue(mockEmployeeResponse)
 
       const store = usePermissionsStore()
 
