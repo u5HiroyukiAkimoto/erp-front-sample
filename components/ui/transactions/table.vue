@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { TRANSACTION_TABLE_HEADERS } from '~/constants/transactions/table'
-import { useTableFormatters } from '~/composables/transactions/table/use-formatting-data'
+import { useTableFormatters } from '~/composables/use-common-formatting-data'
+import { useTableTransactionFormatters } from '~/composables/transactions/table/use-formatting-data'
 import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 type Props = {
@@ -21,14 +22,13 @@ type Emit = {
 
 const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
+const { formatTaxCategory, formatTaxRate, formatPaymentMethod } =
+  useTableTransactionFormatters()
 const {
-  formatDate,
-  formatDateTime,
-  formatAmount,
   formatBooleanCircle,
-  formatTaxCategory,
-  formatTaxRate,
-  formatPaymentMethod,
+  formatDateTime,
+  formatDate,
+  formatAmount,
   formatTextOrDash,
 } = useTableFormatters()
 
