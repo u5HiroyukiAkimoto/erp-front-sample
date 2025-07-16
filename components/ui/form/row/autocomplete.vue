@@ -72,7 +72,7 @@ const rules = [
       bg-color="white"
       variant="outlined"
       density="compact"
-      class="px-2 col-span-2"
+      class="py-5 px-2 col-span-2"
       hide-details
       :rules
       :chips

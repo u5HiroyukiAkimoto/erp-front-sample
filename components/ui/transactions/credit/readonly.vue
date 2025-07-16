@@ -270,7 +270,7 @@ const formatAmount = (amount: number | null) => {
     <UiFormRowDisplay
       v-model="formData.remarks"
       label="備考"
-      cols="6"
+      :cols="6"
       class="border-b lg:border-r lg:border-l lg:col-span-2"
     />
 
