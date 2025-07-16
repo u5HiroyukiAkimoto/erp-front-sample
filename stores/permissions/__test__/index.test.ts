@@ -162,7 +162,6 @@ describe('usePermissionsStore', () => {
 
       expect(store.userPermissions).toBeNull()
       expect(store.hasPermissions).toBe(false)
-      expect(store.lastFetchTime).toBeNull()
     })
   })
 

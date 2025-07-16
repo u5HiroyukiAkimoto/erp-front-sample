@@ -7,10 +7,6 @@ import type {
 
 export const usePermissionsStore = defineStore('permissions', () => {
   const userPermissions = ref<RoleCamelCase | null>(null)
-  const lastFetchTime = ref<number | null>(null)
-
-  // 5分間のキャッシュ
-  const CACHE_DURATION = 5 * 60 * 1000
 
   // APIレスポンスをキャメルケースに変換する関数
   const convertRoleToCamelCase = (role: PermissionsRole): RoleCamelCase => {
@@ -69,14 +65,6 @@ export const usePermissionsStore = defineStore('permissions', () => {
   )
 
   const fetchUserPermissions = async (): Promise<void> => {
-    // キャッシュが有効な場合は再取得しない
-    if (
-      lastFetchTime.value &&
-      Date.now() - lastFetchTime.value < CACHE_DURATION
-    ) {
-      return
-    }
-
     try {
       const { authenticatedFetch } = useAuthenticatedFetch()
       const response = await authenticatedFetch<EmployeeDetailApiResponse>(
@@ -84,7 +72,6 @@ export const usePermissionsStore = defineStore('permissions', () => {
       )
 
       userPermissions.value = convertRoleToCamelCase(response.role)
-      lastFetchTime.value = Date.now()
     } catch (error) {
       console.error('権限情報の取得に失敗しました:', error)
       throw error
@@ -93,14 +80,12 @@ export const usePermissionsStore = defineStore('permissions', () => {
 
   // 権限の強制再取得
   const refreshPermissions = async (): Promise<void> => {
-    lastFetchTime.value = null
     await fetchUserPermissions()
   }
 
   // 権限情報をクリア
   const clearPermissions = (): void => {
     userPermissions.value = null
-    lastFetchTime.value = null
   }
 
   // 特定の権限を確認する汎用関数
@@ -187,7 +172,6 @@ export const usePermissionsStore = defineStore('permissions', () => {
   return {
     // State
     userPermissions: readonly(userPermissions),
-    lastFetchTime: readonly(lastFetchTime),
 
     // Getters
     hasPermissions,

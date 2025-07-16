@@ -3,7 +3,6 @@ import type { RolesApiResponse } from '@/stores/roles/types/api'
 // 権限ストアの状態を表す型
 export type PermissionsState = {
   userPermissions: RolesApiResponse | null
-  lastFetchTime: number | null
 }
 
 // 権限チェック用の型
