@@ -40,7 +40,7 @@ export const EMPLOYEE_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
   },
   {
-    title: 'ステータス',
+    title: 'ログイン可否',
     value: 'status',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },

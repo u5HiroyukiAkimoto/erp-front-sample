@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { STATUS_OPTIONS } from '@/constants/employees'
+
 import type {
   EmployeeEditData,
   DepartmentOption,
@@ -99,6 +101,15 @@ const handleSubmit = () => {
         tooltip="権限グループを選択してください（任意）"
         :items="props.roleOptions"
         class="lg:border-r border-t"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.isActive"
+        :required="true"
+        :options="STATUS_OPTIONS"
+        label="ログイン可否"
+        tooltip="ログイン可否を選択"
+        class="lg:border-l lg:border-r border-t"
       />
 
       <UiFormRowTextarea

@@ -8,7 +8,6 @@ type Props = {
   required?: boolean
   items: BaseAutoCompleteOption[]
   readonly?: boolean
-  isEditable?: boolean
   maxlength?: number
   multiple?: boolean
   chips?: boolean
@@ -19,7 +18,6 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: '',
   required: false,
   readonly: false,
-  isEditable: true,
   maxlength: 100,
   multiple: false,
 })
@@ -65,27 +63,20 @@ const rules = [
         class="text-xs text-red-500"
       />
     </div>
-    <template v-if="isEditable">
-      <v-autocomplete
-        v-model="modelValue"
-        :items="items"
-        :placeholder="placeholder"
-        :readonly="readonly"
-        color="primaryDark"
-        bg-color="white"
-        variant="outlined"
-        density="compact"
-        class="px-2 col-span-2"
-        hide-details
-        :rules
-        :chips
-        :multiple
-        />
-    </template>
-    <template v-else>
-      <span class="p-2 text-gray-700">
-        {{ modelValue }}
-      </span>
-    </template>
+    <v-autocomplete
+      v-model="modelValue"
+      :items="items"
+      :placeholder="placeholder"
+      :readonly="readonly"
+      color="primaryDark"
+      bg-color="white"
+      variant="outlined"
+      density="compact"
+      class="px-2 col-span-2"
+      hide-details
+      :rules
+      :chips
+      :multiple
+    />
   </div>
 </template>
