@@ -122,9 +122,11 @@ const constructionStatusOptions = computed(() => [
     </v-row>
 
     <v-col class="flex justify-center">
-      <v-btn color="primaryDark" width="120" type="submit"> 検索 </v-btn>
-      <v-btn color="grey-lighten-1" width="120" class="ml-4" @click="resetForm">
+      <v-btn color="grey-lighten-1" width="120" @click="resetForm">
         リセット
+      </v-btn>
+      <v-btn color="primaryDark" width="120" class="ml-4" type="submit">
+        検索
       </v-btn>
     </v-col>
   </v-form>
