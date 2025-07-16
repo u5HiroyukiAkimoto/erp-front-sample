@@ -2,6 +2,7 @@
 const route = useRoute()
 const isCurrentPath = (path: string) => route.path === path
 const LINK_PATH = {
+  top: '/transactions',
   credit: '/transactions/credit/new',
   debit: '/transactions/debit/new',
   csv: '/transactions/csv',
@@ -34,5 +35,6 @@ const LINK_PATH = {
       CSV一括登録
       <v-icon class="ml-1">mdi-plus</v-icon>
     </v-btn>
+    <ContainersTransactionsCsvDownload v-if="isCurrentPath(LINK_PATH.top)" />
   </div>
 </template>

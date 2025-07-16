@@ -21,12 +21,10 @@ const fetching = ref(false)
       取引先マスター新規登録
       <v-icon class="ml-1">mdi-plus</v-icon>
     </v-btn>
+    <ContainersSuppliersCsvDownload />
   </div>
 
   <div class="mb-4">
     <ContainersSuppliersTable :fetching="fetching" />
-  </div>
-  <div class="flex justify-end">
-    <ContainersSuppliersCsvDownload />
   </div>
 </template>

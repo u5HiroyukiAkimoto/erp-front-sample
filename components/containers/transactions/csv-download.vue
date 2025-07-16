@@ -149,13 +149,13 @@ const download = () => {
 
 <template>
   <v-btn
-    color="primaryDark"
-    text="CSVダウンロード"
+    color="primary"
     :disabled="!processedTransactions.length"
     @click="download"
   >
-    <template #prepend>
-      <v-icon icon="mdi-download" color="white" />
+    <template #append>
+      <v-icon icon="mdi-download" color="primaryDark" />
     </template>
+    <span class="text-primary-dark font-bold">CSVダウンロード</span>
   </v-btn>
 </template>

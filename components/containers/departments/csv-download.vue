@@ -94,14 +94,10 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn
-    color="primaryDark"
-    text="CSVダウンロード"
-    :disabled="!items.length"
-    @click="download"
-  >
-    <template #prepend>
-      <v-icon icon="mdi-download" color="white" />
+  <v-btn color="primary" :disabled="!items.length" @click="download">
+    <template #append>
+      <v-icon icon="mdi-download" color="primaryDark" />
     </template>
+    <span class="text-primary-dark font-bold">CSVダウンロード</span>
   </v-btn>
 </template>

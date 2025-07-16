@@ -33,6 +33,6 @@ export const PROJECT_TABLE_HEADERS = [
     value: 'edit',
     sortable: false,
     headerProps: { class: '!bg-primary-light text-center' },
-    cellProps: { class: 'text-center' },
+    cellProps: { class: 'text-right' },
   },
 ] as const
