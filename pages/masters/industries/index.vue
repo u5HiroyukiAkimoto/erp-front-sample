@@ -24,6 +24,9 @@ const fetching = ref(false)
   </div>
 
   <div class="mb-4">
-    <ContainersRolesTable :fetching="fetching" />
+    <ContainersIndustriesTable :fetching="fetching" />
+  </div>
+  <div class="flex justify-end">
+    <ContainersIndustriesCsvDownload />
   </div>
 </template>
