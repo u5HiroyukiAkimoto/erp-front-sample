@@ -56,6 +56,6 @@ const fetchInitialData = async () => {
     <ContainersEmployeesSearch v-model="fetching" />
   </div>
   <div class="mb-4">
-    <ContainersEmployeesTable :fetching="fetching" />
+    <ContainersEmployeesTable v-model="fetching" />
   </div>
 </template>

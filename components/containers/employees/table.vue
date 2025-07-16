@@ -4,10 +4,9 @@ import type {
   TableDisplayEmployee,
 } from '@/components/containers/employees/types'
 
-type Props = {
-  fetching?: boolean
-}
-const { fetching } = defineProps<Props>()
+const fetching = defineModel<boolean>({
+  default: false,
+})
 
 const employeeStore = useEmployeeStore()
 const { employees } = storeToRefs(employeeStore)
