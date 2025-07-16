@@ -30,7 +30,7 @@ export type RoleCamelCase = {
 }
 
 // 権限の型定義（詳細権限情報を含む）- API用スネークケース
-export type Role = {
+export type PermissionsRole = {
   id: number // 権限ID
   name: string // 権限グループ名
   credit_debit_access: boolean // 入出金管理を利用できるかどうか
@@ -68,7 +68,7 @@ export type EmployeeDetailApiResponse = {
   email: string // メールアドレス
   departments: Department[] // 所属部門リスト
   is_active: boolean // アクティブ状態
-  role: Role // 権限情報（詳細）
+  role: PermissionsRole // 権限情報（詳細）
   remarks: string | null // 備考
   created_at: string // 作成日時
   updated_at: string // 更新日時

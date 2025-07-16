@@ -1,15 +1,4 @@
-// 部署情報
-export type Department = {
-  id: number // 部署ID
-  code: string // 部署コード
-  name: string // 部署名
-  abbreviation: string // 部署略称
-}
-
-export type Role = {
-  id: number // 権限グループID
-  name: string // 権限グループ名
-}
+import type { Department, Role } from '@/stores/employees/types/api'
 
 // 社員データ
 export type employeeData = {

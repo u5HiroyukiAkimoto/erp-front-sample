@@ -2,7 +2,7 @@ import type {
   EmployeeDetailApiResponse,
   RoleCamelCase,
   PermissionKeys,
-  Role,
+  PermissionsRole,
 } from '@/stores/permissions/types/api'
 
 export const usePermissionsStore = defineStore('permissions', () => {
@@ -13,7 +13,7 @@ export const usePermissionsStore = defineStore('permissions', () => {
   const CACHE_DURATION = 5 * 60 * 1000
 
   // APIレスポンスをキャメルケースに変換する関数
-  const convertRoleToCamelCase = (role: Role): RoleCamelCase => {
+  const convertRoleToCamelCase = (role: PermissionsRole): RoleCamelCase => {
     return {
       id: role.id,
       name: role.name,
