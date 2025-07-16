@@ -27,7 +27,7 @@ definePageMeta({
           variant="outlined"
           size="large"
           text="サイトマスター"
-          to="サイトマスター"
+          to="/masters/sites"
         />
         <v-btn
           color="primaryDark"
