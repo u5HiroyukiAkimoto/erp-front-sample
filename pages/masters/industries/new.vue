@@ -1,18 +1,18 @@
 <script setup lang="ts">
 definePageMeta({
-  pageIcon: 'mdi-account-circle',
+  pageIcon: 'mdi-database-cog',
   breadcrumbs: [
     {
-      title: '管理者管理',
-      to: '/administrators',
+      title: 'マスター管理',
+      to: '/masters',
     },
     {
-      title: '権限グループ管理',
-      to: '/administrators/roles',
+      title: '建設業種マスター',
+      to: '/masters/industries',
     },
     {
-      title: '権限グループの新規登録',
-      to: '/administrators/roles/new',
+      title: '建設業種マスターの新規登録',
+      to: '/masters/industries/new',
     },
   ],
 })
@@ -26,7 +26,7 @@ const fetching = ref(false)
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          権限グループ新規登録
+          建設業種マスター新規登録
         </span>
         <span class="text-red-500 mr-1 text-sm">
           <font-awesome-icon
@@ -40,7 +40,7 @@ const fetching = ref(false)
     </v-card-item>
   </v-card>
 
-  <v-btn color="primaryDark" class="mt-4" to="/administrators/roles">
+  <v-btn color="primaryDark" class="mt-4" to="/masters/industries">
     <v-icon left class="mr-2">mdi-arrow-left</v-icon>
     一覧へ戻る
   </v-btn>
