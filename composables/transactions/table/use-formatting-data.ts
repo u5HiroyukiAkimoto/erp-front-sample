@@ -1,4 +1,3 @@
-import dayjs from 'dayjs'
 import type {
   CreditTaxCategory,
   DebitTaxCategory,
@@ -6,16 +5,7 @@ import type {
   PaymentCategory,
 } from '~/stores/transactions/types/api'
 
-export const useFormattingData = () => {
-  const formatDate = (dateString: string | null | undefined) => {
-    if (!dateString) return '-'
-
-    const d = dayjs(dateString, 'YYYY-MM-DD')
-    if (!d.isValid()) return '-'
-
-    return d.format('YYYY/MM/DD')
-  }
-
+export const useFormattingTransactionData = () => {
   const taxCategoryLabel = (category: DebitTaxCategory | CreditTaxCategory) => {
     switch (category) {
       case 'TAXABLE_31':
@@ -60,28 +50,15 @@ export const useFormattingData = () => {
     }
   }
   return {
-    formatDate,
     taxCategoryLabel,
     taxRateLabel,
     paymentMethodLabel,
   }
 }
 
-export const useTableFormatters = () => {
+export const useTableTransactionFormatters = () => {
   const { taxCategoryLabel, taxRateLabel, paymentMethodLabel } =
-    useFormattingData()
-
-  const formatDate = (value: string | null | undefined): string =>
-    value ? dayjs(value).format('YYYY/MM/DD') : '-'
-
-  const formatDateTime = (value: string | null | undefined): string =>
-    value ? dayjs(value).format('YYYY/MM/DD HH:mm') : '-'
-
-  const formatAmount = (value: number | null | undefined): string =>
-    value !== null && value !== undefined ? value.toLocaleString() : '-'
-
-  const formatBooleanCircle = (value: boolean | null | undefined): string =>
-    value === true ? '〇' : '✕'
+    useFormattingTransactionData()
 
   const formatTaxCategory = (
     value: CreditTaxCategory | DebitTaxCategory | null | undefined
@@ -94,19 +71,9 @@ export const useTableFormatters = () => {
     value: PaymentCategory | null | undefined
   ): string => (value ? paymentMethodLabel(value) : '-')
 
-  const formatTextOrDash = (
-    value: string | number | null | undefined
-  ): string =>
-    value !== null && value !== undefined && value !== '' ? String(value) : '-'
-
   return {
-    formatDate,
-    formatDateTime,
-    formatAmount,
-    formatBooleanCircle,
     formatTaxCategory,
     formatTaxRate,
     formatPaymentMethod,
-    formatTextOrDash,
   }
 }

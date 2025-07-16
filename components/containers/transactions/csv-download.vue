@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/transactions/csv'
 import { useTransactionStore } from '@/stores/transactions'
-import { useTableFormatters } from '~/composables/transactions/table/use-formatting-data'
+import { useTableFormatters } from '~/composables/use-common-formatting-data'
+import { useTableTransactionFormatters } from '~/composables/transactions/table/use-formatting-data'
 import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
@@ -9,16 +10,11 @@ import dayjs from 'dayjs'
 const transactionStore = useTransactionStore()
 const { processedTransactions } = storeToRefs(transactionStore)
 
-const {
-  formatBooleanCircle,
-  formatDateTime,
-  formatDate,
-  formatAmount,
-  formatTaxCategory,
-  formatTaxRate,
-  formatPaymentMethod,
-  formatTextOrDash,
-} = useTableFormatters()
+const { formatTaxCategory, formatTaxRate, formatPaymentMethod } =
+  useTableTransactionFormatters()
+
+const { formatBooleanCircle, formatDateTime, formatDate, formatTextOrDash } =
+  useTableFormatters()
 
 const formatterMap = {
   departmentCode: formatTextOrDash,
@@ -36,8 +32,8 @@ const formatterMap = {
   creditCategoryName: formatTextOrDash,
   creditIsSbRelated: formatBooleanCircle,
   creditQualifiedBusinessNumber: formatTextOrDash,
-  creditInvoiceAmountPreTax: formatAmount,
-  creditInvoiceAmountWithTax: formatAmount,
+  creditInvoiceAmountPreTax: formatTextOrDash,
+  creditInvoiceAmountWithTax: formatTextOrDash,
   creditTaxCategory: formatTaxCategory,
   creditTaxRate: formatTaxRate,
   creditRecordingDate: formatDate,
@@ -68,8 +64,8 @@ const formatterMap = {
   paymentCategoryName: formatTextOrDash,
   paymentIsSbRelated: formatBooleanCircle,
   paymentQualifiedBusinessNumber: formatTextOrDash,
-  paymentAmountPreTax: formatAmount,
-  paymentAmountWithTax: formatAmount,
+  paymentAmountPreTax: formatTextOrDash,
+  paymentAmountWithTax: formatTextOrDash,
   paymentTaxCategory: formatTaxCategory,
   paymentTaxRate: formatTaxRate,
   paymentRecordingDate: formatDate,
@@ -153,13 +149,13 @@ const download = () => {
 
 <template>
   <v-btn
-    color="primaryDark"
-    text="CSVダウンロード"
+    color="primary"
     :disabled="!processedTransactions.length"
     @click="download"
   >
-    <template #prepend>
-      <v-icon icon="mdi-download" color="white" />
+    <template #append>
+      <v-icon icon="mdi-download" color="primaryDark" />
     </template>
+    <span class="text-primary-dark font-bold">CSVダウンロード</span>
   </v-btn>
 </template>
