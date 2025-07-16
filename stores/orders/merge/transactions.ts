@@ -94,7 +94,7 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: c.amount_pre_tax,
           recordingDate: formatDate(c.recording_date),
           createdAt: c.created_at, // ソート用のキー
-          isOffsetRecord: false,
+          isOffsetRecord: c.is_offset_record || false, // 相殺レコードフラグ
           isSaveWaiting: c.is_save_waiting || false, // 保存待ちフラグ
         })),
         ...debits.map((d) => ({
@@ -111,7 +111,7 @@ export const useOrderMergeTransactionStore = defineStore(
           invoiceAmountPreTax: d.amount_pre_tax,
           recordingDate: formatDate(d.recording_date),
           createdAt: d.created_at, // ソート用のキー
-          isOffsetRecord: false, // 相殺レコードフラグ
+          isOffsetRecord: d.is_offset_record || false, // 相殺レコードフラグ
           isSaveWaiting: d.is_save_waiting || false, // 保存待ちフラグ
         })),
       ]
@@ -194,19 +194,20 @@ export const useOrderMergeTransactionStore = defineStore(
       offsetCredits: GetCreditApiResponseWithFlags[],
       offsetDebits: GetDebitApiResponseWithFlags[]
     ) => {
-      // ソースから選択されたトランザクションを削除し、相殺レコードを先頭に追加
-      sourceCredits.value = [
-        ...offsetCredits,
-        ...sourceCredits.value.filter(
-          (c) => !selectedCredits.some((sc) => sc.id === c.id)
-        ),
-      ]
-      sourceDebits.value = [
-        ...offsetDebits,
-        ...sourceDebits.value.filter(
-          (d) => !selectedDebits.some((sd) => sd.id === d.id)
-        ),
-      ]
+      // ソースの選択されたトランザクションに相殺レコードフラグを設定
+      sourceCredits.value = sourceCredits.value.map((credit) => {
+        const isSelected = selectedCredits.some((sc) => sc.id === credit.id)
+        return isSelected ? { ...credit, is_offset_record: true } : credit
+      })
+
+      sourceDebits.value = sourceDebits.value.map((debit) => {
+        const isSelected = selectedDebits.some((sd) => sd.id === debit.id)
+        return isSelected ? { ...debit, is_offset_record: true } : debit
+      })
+
+      // 相殺レコードを先頭に追加
+      sourceCredits.value = [...offsetCredits, ...sourceCredits.value]
+      sourceDebits.value = [...offsetDebits, ...sourceDebits.value]
     }
 
     const moveToTargetOrders = (
@@ -254,7 +255,7 @@ export const useOrderMergeTransactionStore = defineStore(
       // 2. ターゲットに移動
       moveTransactionsToTarget(targetOrder, selectedCredits, selectedDebits)
 
-      // 3. ソースを更新
+      // 3. ソースを更新（相殺レコードフラグを設定し、相殺レコードを追加）
       updateSourceWithOffsets(
         selectedCredits,
         selectedDebits,
@@ -295,6 +296,15 @@ export const useOrderMergeTransactionStore = defineStore(
       await post<{}>(`/v1/orders/${sourceId}/transfer`, params)
     }
 
+    // データをリセットする関数
+    const resetTransactions = () => {
+      sourceCredits.value = []
+      sourceDebits.value = []
+      targetCredits.value = []
+      targetDebits.value = []
+      selectedSourceTransactions.value = []
+    }
+
     return {
       moveToTargetOrders,
       processedSourceTransactions,
@@ -304,6 +314,7 @@ export const useOrderMergeTransactionStore = defineStore(
       fetchTargetTransactionsData,
       sourceDebitsForSave,
       postMergeTransactions,
+      resetTransactions,
     }
   }
 )

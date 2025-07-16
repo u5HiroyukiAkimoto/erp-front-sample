@@ -63,9 +63,10 @@ const { items, loading } = defineProps<Props>()
         color="primaryDark"
         variant="outlined"
         density="compact"
-        :to="'/administrators/roles/' + item.id"
+        :to="`/administrators/roles/${item.id}/edit`"
       >
-        <span class="text-xs">編集</span>
+        <v-icon icon="mdi-pencil" class="mr-1" />
+        編集
       </v-btn>
     </template>
   </v-data-table>

@@ -40,7 +40,13 @@ const targetOrderId = computed(() => route.params.targetOrderId as string)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
 const { selectedSourceTransactions } = storeToRefs(orderMergeTransactionStore)
-const { moveToTargetOrders, postMergeTransactions } = orderMergeTransactionStore
+const {
+  moveToTargetOrders,
+  postMergeTransactions,
+  fetchSourceTransactionsData,
+  fetchTargetTransactionsData,
+  resetTransactions,
+} = orderMergeTransactionStore
 
 const selectedOrderCount = computed(
   () => selectedSourceTransactions.value.length
@@ -48,6 +54,26 @@ const selectedOrderCount = computed(
 
 const onMove = () => {
   moveToTargetOrders(targetOrder.value)
+}
+
+const onReset = async () => {
+  if (!confirm('データをリセットしますか？移動した内容は元に戻ります。')) return
+
+  try {
+    // トランザクションストアのデータをリセット
+    resetTransactions()
+
+    // ソースとターゲットのトランザクションデータを再取得
+    const sourceParams = { 'order-ids': [sourceOrderId.value] }
+    const targetParams = { 'order-ids': [targetOrderId.value] }
+
+    await Promise.all([
+      fetchSourceTransactionsData(sourceParams),
+      fetchTargetTransactionsData(targetParams),
+    ])
+  } catch (error) {
+    handleApiError(error, 'データのリセットに失敗しました。')
+  }
 }
 
 const { handleApiError } = useApiErrorHandling()
@@ -96,14 +122,24 @@ const onSubmit = async () => {
 
   <div class="flex items-center justify-center gap-8 mb-4">
     <span class="text-lg font-bold">{{ selectedOrderCount }} 件 選択中</span>
-    <v-btn
-      color="primaryDark"
-      prepend-icon="mdi-arrow-down-circle"
-      :disabled="selectedOrderCount === 0"
-      @click="onMove"
-    >
-      データを移動する
-    </v-btn>
+    <div class="flex gap-4">
+      <v-btn
+        color="primaryDark"
+        prepend-icon="mdi-arrow-down-circle"
+        :disabled="selectedOrderCount === 0"
+        @click="onMove"
+      >
+        データを移動する
+      </v-btn>
+      <v-btn
+        variant="outlined"
+        prepend-icon="mdi-refresh"
+        :disabled="selectedOrderCount === 0"
+        @click="onReset"
+      >
+        リセット
+      </v-btn>
+    </div>
   </div>
 
   <v-card class="mb-4">
@@ -133,6 +169,7 @@ const onSubmit = async () => {
         color="primaryDark"
         variant="flat"
         prepend-icon="mdi-pencil"
+        :disabled="selectedOrderCount === 0"
         @click="onSubmit"
       >
         オーダー内容の変更を保存する

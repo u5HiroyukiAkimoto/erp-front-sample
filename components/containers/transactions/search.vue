@@ -35,7 +35,12 @@ onMounted(async () => {
   )
 
   fetching.value = true
-  await Promise.all([fetchSiteList(), fetchOrderList(), fetchSuppliersList()])
+  await Promise.all([
+    fetchSiteList(),
+    fetchOrderList(),
+    fetchSuppliersList(),
+    fetchDepartmentList(),
+  ])
   fetching.value = false
 })
 
@@ -58,6 +63,25 @@ const fetchSiteList = async () => {
     handleApiError(err, 'サイトの取得に失敗しました。')
   }
 }
+
+const departmentStore = useDepartmentStore()
+const { fetchDepartments } = departmentStore
+const { departments } = storeToRefs(departmentStore)
+
+const fetchDepartmentList = async () => {
+  try {
+    await fetchDepartments()
+  } catch (error) {
+    handleApiError(error, '部門データの取得に失敗しました。')
+  }
+}
+
+const departmentOptions = computed(() => {
+  return departments.value.map((dept) => ({
+    value: dept.id,
+    title: dept.name,
+  }))
+})
 
 const orderStore = useOrderStore()
 const { fetchOrders } = orderStore
@@ -148,6 +172,7 @@ const onSearch = async () => {
       :sites="siteOptions"
       :orders="ordersOptions"
       :suppliers="suppliersOptions"
+      :department-options
       @submit="onSearch"
     />
   </div>

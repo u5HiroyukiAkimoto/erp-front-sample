@@ -7,3 +7,12 @@ export type SearchEmployees = {
   roleId: number | null // 権限グループID
   remarks: string // 備考
 }
+
+export type DepartmentOption = {
+  value: number
+  title: string
+}
+export type RoleGroupOption = {
+  value: number
+  title: string
+}

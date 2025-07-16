@@ -33,7 +33,7 @@ describe('useEmployeeSearchQuery', () => {
         'first-name': '太郎',
         email: 'tanaka@example.com',
         'role-id': '1',
-        department_id: '1',
+        'department-id': '1',
         remarks: 'テスト備考',
       }
 
@@ -89,7 +89,7 @@ describe('useEmployeeSearchQuery', () => {
         'first-name': ['太郎', '花子'], // 配列形式
         email: 'tanaka@example.com',
         'role-id': '1',
-        department_id: ['1', '2'], // 配列形式
+        'department-id': ['1', '2'], // 配列形式
       }
 
       setSearchConditionsFromQuery(query, searchConditions)
@@ -117,7 +117,7 @@ describe('useEmployeeSearchQuery', () => {
       const result = buildQueryParams(searchConditions)
 
       expect(result).toBe(
-        'department_id=1&last-name=%E7%94%B0%E4%B8%AD&first-name=%E5%A4%AA%E9%83%8E&email=tanaka%40example.com&role-id=1&remarks=%E3%83%86%E3%82%B9%E3%83%88%E5%82%99%E8%80%83'
+        'department-id=1&last-name=%E7%94%B0%E4%B8%AD&first-name=%E5%A4%AA%E9%83%8E&email=tanaka%40example.com&role-id=1&remarks=%E3%83%86%E3%82%B9%E3%83%88%E5%82%99%E8%80%83'
       )
     })
 
