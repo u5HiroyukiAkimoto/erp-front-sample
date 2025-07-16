@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumbs: [
     {
       title: 'マスター管理',
-      to: '/masters',
+      to: '/masters/admin',
     },
     {
       title: '部門マスター',
@@ -36,7 +36,7 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersRolesEditForm />
+      <ContainersDepartmentsEditForm />
     </v-card-item>
   </v-card>
 
