@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumbs: [
     {
       title: 'マスター管理',
-      to: '/masters',
+      to: '/masters/admin',
     },
     {
       title: 'サイトマスター',

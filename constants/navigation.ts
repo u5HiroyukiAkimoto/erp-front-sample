@@ -91,11 +91,11 @@ export const MENU_ITEMS = [
   {
     title: 'マスター管理',
     icon: 'mdi-database-cog',
-    to: '/masters',
+    to: '/masters/admin',
     subLinks: [
       {
         title: '管理本部系',
-        to: '/masters',
+        to: '/masters/admin',
       },
 
       {
