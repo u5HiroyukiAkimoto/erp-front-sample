@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { ProjectsFormData } from '@/stores/projects/types'
+import type { ProjectFormData } from '@/stores/projects/types'
 
-const formData = defineModel<ProjectsFormData>({
+const formData = defineModel<ProjectFormData>({
   default: {
     code: '',
     name: '',
-    gross_profit_margin: 0,
-    operating_profit_margin: 0,
+    grossProfitMargin: 0,
+    operatingProfitMargin: 0,
   },
 })
 
@@ -40,7 +40,7 @@ const handleSubmit = () => {
         class="lg:border-r border-t"
       />
       <UiFormRowTextField
-        v-model="formData.gross_profit_margin"
+        v-model="formData.grossProfitMargin"
         :required="true"
         label="粗利益率"
         tooltip="粗利益率を入力"
@@ -48,7 +48,7 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t lg:border-b"
       />
       <UiFormRowTextField
-        v-model="formData.operating_profit_margin"
+        v-model="formData.operatingProfitMargin"
         :required="true"
         label="営業利益率"
         tooltip="営業利益率を入力"

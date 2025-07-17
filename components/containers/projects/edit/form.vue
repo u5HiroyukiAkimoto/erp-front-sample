@@ -7,8 +7,8 @@ const isFetching = ref(false)
 const project = ref({
   code: '',
   name: '',
-  gross_profit_margin: 0,
-  operating_profit_margin: 0,
+  grossProfitMargin: 0,
+  operatingProfitMargin: 0,
 })
 
 const onSubmit = async () => {
