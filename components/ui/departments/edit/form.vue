@@ -11,7 +11,7 @@ const formData = defineModel<DepartmentFormData>({
 const emit = defineEmits(['submit', 'cancel', 'delete'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'administrators-roles-new')
+const isNewPage = computed(() => route.name === 'masters-departments-new')
 
 const handleSubmit = () => {
   emit('submit')
