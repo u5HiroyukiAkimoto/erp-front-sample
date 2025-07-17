@@ -158,11 +158,19 @@ export const usePermissionsStore = defineStore('permissions', () => {
     }
 
     if (path.startsWith('/employees')) {
-      return canAccessCorporateMaster.value
+      return canAccessSystemAdmin.value
     }
 
     if (path.startsWith('/roles')) {
       return canAccessSystemAdmin.value
+    }
+
+    if (path.startsWith('/masters/admin')) {
+      return canAccessCorporateMaster.value
+    }
+
+    if (path.startsWith('/masters')) {
+      return canAccessDepartmentMaster.value
     }
 
     // デフォルトでは基本的なページにアクセス可能
