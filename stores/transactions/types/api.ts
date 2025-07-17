@@ -63,7 +63,6 @@ export type GetDebitApiResponse = {
   order_code: string // オーダーコード
   is_sb_related: boolean // SB関連工事か否か
   site_id: string // サイト ID
-  site_code: string // サイトコード
   supplier_id: number // 取引先 ID
   supplier_name: string // 取引先名
   category_id: number // 科目 ID
@@ -136,7 +135,6 @@ export type GetCreditApiResponse = {
   order_name: string // 工事名
   is_sb_related: boolean // SB関連工事か否か
   site_id: string // サイト ID
-  site_code: string // サイトコード
   supplier_id: number // 取引先 ID
   supplier_name: string // 取引先名
   category_id: number // 科目 ID

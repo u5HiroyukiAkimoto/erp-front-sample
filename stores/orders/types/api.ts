@@ -2,7 +2,7 @@ export type OrderApiResponse = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
-  site_code: string // サイトコード
+  site_id: string // サイトコード
   project_name: string // プロジェクト名
   supplier_name: string // 取引先名
   credits_count: number // 入金件数

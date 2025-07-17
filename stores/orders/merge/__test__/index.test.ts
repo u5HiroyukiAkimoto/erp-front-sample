@@ -45,7 +45,7 @@ describe('useOrderMergeStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
-        site_code: 'SITE001',
+        site_id: 'SITE001',
         project_name: 'プロジェクトA',
         supplier_name: '建設株式会社',
         credits_count: 5,
@@ -57,7 +57,7 @@ describe('useOrderMergeStore', () => {
         id: 2,
         code: 'ORD002',
         name: '大阪支社改修',
-        site_code: 'SITE002',
+        site_id: 'SITE002',
         project_name: 'プロジェクトB',
         supplier_name: '改修工業',
         credits_count: 2,
@@ -130,10 +130,7 @@ describe('useOrderMergeStore', () => {
       id: 1,
       code: 'ORD001',
       name: '東京本社ビル建設',
-      site: {
-        id: 1,
-        code: 'SITE001',
-      },
+      site_id: 'SITE001',
       project: {
         id: 1,
         code: 'PROJECT001',
@@ -191,10 +188,7 @@ describe('useOrderMergeStore', () => {
       id: 2,
       code: 'ORD002',
       name: '大阪支社改修',
-      site: {
-        id: 2,
-        code: 'SITE002',
-      },
+      site_id: 'SITE002',
       project: {
         id: 2,
         code: 'PROJECT002',
@@ -246,7 +240,7 @@ describe('useOrderMergeStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
-        site_code: 'SITE001',
+        site_id: 'SITE001',
         project_name: 'プロジェクトA',
         supplier_name: '建設株式会社',
         credits_count: 5,
@@ -261,6 +255,7 @@ describe('useOrderMergeStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '東京本社',
+        siteId: 'SITE001',
         projectName: 'プロジェクトA',
         departmentId: '1',
         managerName: '田中太郎',
@@ -273,7 +268,7 @@ describe('useOrderMergeStore', () => {
         params: {
           code: 'ORD001',
           name: '東京本社',
-          'site-code': 'SITE001',
+          'site-id': 'SITE001',
           'project-name': 'プロジェクトA',
           'department-id': '1',
           'manager-name': '田中太郎',
@@ -288,6 +283,7 @@ describe('useOrderMergeStore', () => {
       const searchConditions: SearchOrders = {
         code: '',
         name: '',
+        siteId: '',
         projectName: '',
         departmentId: null,
         managerName: '',
@@ -308,6 +304,7 @@ describe('useOrderMergeStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '',
+        siteId: 'SITE001',
         projectName: '',
         departmentId: null,
         managerName: '',
