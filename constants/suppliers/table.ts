@@ -1,0 +1,45 @@
+export const SUPPLIER_TABLE_HEADERS = [
+  {
+    title: '取引先ID',
+    value: 'code',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '取引先名',
+    value: 'name',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '適格事業者番号',
+    value: 'qualified_business_number',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '費用の種別',
+    value: 'cost_type',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '毎月の支払日',
+    value: 'monthly_debit_day',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '',
+    value: 'edit',
+    sortable: false,
+    headerProps: { class: '!bg-primary-light text-center' },
+    cellProps: { class: 'text-right' },
+  },
+] as const

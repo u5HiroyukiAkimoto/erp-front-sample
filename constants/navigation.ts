@@ -125,5 +125,16 @@ export const MENU_ITEMS: NavigationItem[] = [
     icon: 'mdi-database-cog',
     to: '',
     permission: 'departmentMasterAccess',
+    subLinks: [
+      {
+        title: '管理本部系',
+        to: '/masters/admin',
+      },
+
+      {
+        title: '部門系',
+        to: '/masters',
+      },
+    ],
   },
 ] as const
