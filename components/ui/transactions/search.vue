@@ -11,14 +11,12 @@ type Items = {
 }
 
 type Props = {
-  sites: Items[]
   orders: Items[]
   suppliers: Items[]
   departmentOptions: Items[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  sites: () => [],
   orders: () => [],
   suppliers: () => [],
   departmentOptions: () => [],
@@ -30,7 +28,6 @@ const searchConditions = defineModel<SearchConditions>({
     branchCode: '',
     departmentId: null,
     projectName: '',
-    siteIds: [],
     orderIds: [],
     orderName: '',
     supplierId: null,
@@ -59,7 +56,6 @@ const resetForm = () => {
   searchConditions.value.branchCode = ''
   searchConditions.value.departmentId = null
   searchConditions.value.projectName = ''
-  searchConditions.value.siteIds = []
   searchConditions.value.orderIds = []
   searchConditions.value.orderName = ''
   searchConditions.value.supplierId = null
@@ -109,19 +105,6 @@ const resetForm = () => {
           label="プロジェクト名"
           tooltip="プロジェクト名を入力してください"
           placeholder="プロジェクト名を入力"
-        />
-      </v-col>
-
-      <!-- サイトID -->
-      <v-col cols="12" md="3">
-        <UiFormAutocomplete
-          v-model="searchConditions.siteIds"
-          :items="sites"
-          :chips="true"
-          :multiple="true"
-          label="サイトID"
-          tooltip="サイトIDを入力してください"
-          placeholder="サイトIDを入力"
         />
       </v-col>
 
@@ -272,12 +255,7 @@ const resetForm = () => {
       <v-btn color="grey-lighten-1" width="120" @click="resetForm">
         リセット
       </v-btn>
-      <v-btn
-        color="primaryDark"
-        width="120"
-        type="submit"
-        class="ml-4"
-      >
+      <v-btn color="primaryDark" width="120" type="submit" class="ml-4">
         検索
       </v-btn>
     </v-col>

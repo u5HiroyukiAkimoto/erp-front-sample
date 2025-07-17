@@ -7,7 +7,6 @@ const searchConditions = ref<SearchConditions>({
   branchCode: '',
   departmentId: null,
   projectName: '',
-  siteIds: [],
   orderIds: [],
   orderName: '',
   supplierId: null,
@@ -36,7 +35,6 @@ onMounted(async () => {
 
   fetching.value = true
   await Promise.all([
-    fetchSiteList(),
     fetchOrderList(),
     fetchSuppliersList(),
     fetchDepartmentList(),
@@ -46,23 +44,6 @@ onMounted(async () => {
 
 const transactionStore = useTransactionStore()
 const { fetchTransactionsFromSearch } = transactionStore
-
-const siteStore = useSiteStore()
-const { fetchSites } = siteStore
-const { sites } = storeToRefs(siteStore)
-const siteOptions = computed(() => {
-  return sites.value.map((site) => ({
-    title: site.code,
-    value: site.id,
-  }))
-})
-const fetchSiteList = async () => {
-  try {
-    await fetchSites()
-  } catch (err) {
-    handleApiError(err, 'サイトの取得に失敗しました。')
-  }
-}
 
 const departmentStore = useDepartmentStore()
 const { fetchDepartments } = departmentStore
@@ -169,10 +150,9 @@ const onSearch = async () => {
 
     <UiTransactionsSearch
       v-model="searchConditions"
-      :sites="siteOptions"
       :orders="ordersOptions"
       :suppliers="suppliersOptions"
-      :department-options
+      :department-options="departmentOptions"
       @submit="onSearch"
     />
   </div>

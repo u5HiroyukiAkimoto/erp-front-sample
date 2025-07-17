@@ -11,11 +11,6 @@ export type OrderApiResponse = {
   updated_at: string // 更新日時
 }
 
-type Site = {
-  id: number // サイトID
-  code: string // サイトコード
-}
-
 type Project = {
   id: number // プロジェクトID
   code: string // プロジェクトコード
@@ -52,7 +47,8 @@ export type GetOrderResponseById = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
-  site: Site | null // サイト情報
+  site_id: string // サイトID
+  site_code: string // サイトコード
   project: Project // プロジェクト情報
   employee: Employee // 担当者情報
   is_sb_related: boolean // SB関連フラグ
@@ -64,7 +60,7 @@ export type GetOrderResponseById = {
 export type UpdateOrderRequestBody = {
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
-  site_id: number // サイトID
+  site_id: string // サイトID
   project_id: number // プロジェクトID
   order_status_id: number // 工事ステータスID
   is_sb_related: boolean // SB関連フラグ

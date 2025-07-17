@@ -3,7 +3,7 @@ export type OrderData = {
   code: string // オーダーコード(オーダー番号)
   department: string // 部門名
   name: string // オーダー名(工事名)
-  siteId: number | null // サイトID
+  siteId: string // サイトID
   siteCode: string // サイトコード
   projectId: number | null // プロジェクトID
   projectCode: string // プロジェクトコード
@@ -20,4 +20,3 @@ type BaseAutoCompleteOption = {
   title: string
 }
 export type ProjectOption = BaseAutoCompleteOption
-export type SiteOption = BaseAutoCompleteOption

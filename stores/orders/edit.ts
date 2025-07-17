@@ -9,7 +9,7 @@ export const initialOrdersFormData: OrdersEditData = {
   code: '',
   department: '',
   name: '',
-  siteId: null,
+  siteId: '',
   siteCode: '',
   projectId: null,
   projectCode: '',
@@ -36,8 +36,8 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       code: response.code,
       department: '', // FIXME: APIの修正待ち
       name: response.name,
-      siteId: response.site ? response.site.id : null,
-      siteCode: response.site ? response.site.code : '',
+      siteId: response.site_id,
+      siteCode: response.site_code,
       projectId: response.project ? response.project.id : null,
       projectCode: response.project ? response.project.code : '',
       projectName: response.project ? response.project.name : '',
@@ -53,7 +53,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     return {
       code: order.value?.code || '',
       name: order.value?.name || '',
-      site_id: order.value?.siteId || 0,
+      site_id: order.value?.siteId || '',
       project_id: order.value?.projectId || 0,
       order_status_id: order.value?.constructionStatusId || 0,
       is_sb_related: order.value?.isSbRelated || false,
