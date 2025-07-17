@@ -23,21 +23,21 @@ const hasMenuPermission = (item: NavigationItem | SubLink): boolean => {
   return hasPermission(item.permission)
 }
 
-// メニューアイテムが利用可能かチェック
-const isMenuItemAccessible = (item: NavigationItem | SubLink): boolean => {
-  return hasMenuPermission(item)
-}
+// アクセス可能なメニューアイテムのみをフィルタリング
+const accessibleMenuItems = computed(() => {
+  return MENU_ITEMS.filter((menuItem) => {
+    // サブリンクがない場合は、自身の権限をチェック
+    if (!('subLinks' in menuItem) || !menuItem.subLinks) {
+      return hasMenuPermission(menuItem)
+    }
 
-// アイコンを取得（権限がない場合は鍵マーク）
-const getMenuIcon = (item: NavigationItem): string => {
-  return isMenuItemAccessible(item) ? item.icon : 'mdi-lock'
-}
-
-// サブリンクが存在し、かつアクセス可能なものがあるかチェック
-const hasAccessibleSubLinks = (item: NavigationItem): boolean => {
-  if (!('subLinks' in item) || !item.subLinks) return false
-  return item.subLinks.some((subLink) => isMenuItemAccessible(subLink))
-}
+    // サブリンクがある場合は、少なくとも1つのアクセス可能なサブリンクがあるかチェック
+    const accessibleSubLinks = menuItem.subLinks.filter((subLink) =>
+      hasMenuPermission(subLink)
+    )
+    return accessibleSubLinks.length > 0
+  })
+})
 </script>
 
 <template>
@@ -70,52 +70,26 @@ const hasAccessibleSubLinks = (item: NavigationItem): boolean => {
     <v-divider />
 
     <v-list class="pa-0" open-strategy="single" density="default" nav>
-      <template v-for="menuItem in MENU_ITEMS" :key="menuItem.title">
+      <template v-for="menuItem in accessibleMenuItems" :key="menuItem.title">
+        <!-- サブリンクがないメニューアイテム -->
         <v-list-item
-          v-if="
-            (!('subLinks' in menuItem) || rail) &&
-            isMenuItemAccessible(menuItem)
-          "
+          v-if="!('subLinks' in menuItem) || rail"
           class="mb-0"
           active-class="currentMenu text-white"
           rounded="0"
           :title="menuItem.title"
-          :prepend-icon="getMenuIcon(menuItem)"
-          :to="isMenuItemAccessible(menuItem) ? menuItem.to : undefined"
-          :disabled="!isMenuItemAccessible(menuItem)"
+          :prepend-icon="menuItem.icon"
+          :to="menuItem.to"
           @click.stop
         >
           <template #prepend>
-            <v-icon
-              :color="isMenuItemAccessible(menuItem) ? 'primaryDark' : 'grey'"
-              class="ml-1 opacity-100"
-            />
+            <v-icon color="primaryDark" class="ml-1 opacity-100" />
           </template>
         </v-list-item>
 
-        <!-- 権限がない場合の鍵付きアイテム表示 -->
-        <v-list-item
-          v-else-if="
-            (!('subLinks' in menuItem) || rail) &&
-            !isMenuItemAccessible(menuItem)
-          "
-          class="mb-0"
-          rounded="0"
-          :title="menuItem.title"
-          prepend-icon="mdi-lock"
-          disabled
-          @click.stop
-        >
-          <template #prepend>
-            <v-icon color="grey" class="ml-1 opacity-100" />
-          </template>
-        </v-list-item>
-
+        <!-- サブリンクがあるメニューアイテム -->
         <v-list-group
-          v-else-if="
-            'subLinks' in menuItem &&
-            (isMenuItemAccessible(menuItem) || hasAccessibleSubLinks(menuItem))
-          "
+          v-else-if="'subLinks' in menuItem && menuItem.subLinks"
           :value="menuItem.title"
         >
           <template #activator="{ props }">
@@ -125,29 +99,18 @@ const hasAccessibleSubLinks = (item: NavigationItem): boolean => {
               rounded="0"
               v-bind="props"
               :title="menuItem.title"
-              :prepend-icon="getMenuIcon(menuItem)"
-              :disabled="
-                !isMenuItemAccessible(menuItem) &&
-                !hasAccessibleSubLinks(menuItem)
-              "
+              :prepend-icon="menuItem.icon"
               @click.stop
             >
               <template #prepend>
-                <v-icon
-                  :color="
-                    isMenuItemAccessible(menuItem) ||
-                    hasAccessibleSubLinks(menuItem)
-                      ? 'primaryDark'
-                      : 'grey'
-                  "
-                  class="ml-1 opacity-100"
-                />
+                <v-icon color="primaryDark" class="ml-1 opacity-100" />
               </template>
             </v-list-item>
           </template>
+          <!-- アクセス可能なサブリンクのみ表示 -->
           <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
             <v-list-item
-              v-if="isMenuItemAccessible(subLink)"
+              v-if="hasMenuPermission(subLink)"
               class="mb-0"
               active-class="text-primaryDark"
               rounded="0"
@@ -155,37 +118,8 @@ const hasAccessibleSubLinks = (item: NavigationItem): boolean => {
               :to="subLink.to"
               @click.stop
             />
-            <!-- 権限がないサブリンクは鍵マークで表示 -->
-            <v-list-item
-              v-else
-              class="mb-0"
-              rounded="0"
-              :title="subLink.title"
-              prepend-icon="mdi-lock"
-              disabled
-              @click.stop
-            >
-              <template #prepend>
-                <v-icon color="grey" size="small" class="ml-6 opacity-100" />
-              </template>
-            </v-list-item>
           </template>
         </v-list-group>
-
-        <!-- メインメニューに権限がなく、サブリンクもない/アクセスできない場合 -->
-        <v-list-item
-          v-else
-          class="mb-0"
-          rounded="0"
-          :title="menuItem.title"
-          prepend-icon="mdi-lock"
-          disabled
-          @click.stop
-        >
-          <template #prepend>
-            <v-icon color="grey" class="ml-1 opacity-100" />
-          </template>
-        </v-list-item>
       </template>
     </v-list>
   </v-navigation-drawer>
@@ -206,18 +140,5 @@ const hasAccessibleSubLinks = (item: NavigationItem): boolean => {
 }
 :deep(.v-list-group__items) {
   @apply bg-primary-light;
-}
-
-/* 権限がないメニューアイテムのスタイル */
-:deep(.v-list-item--disabled) {
-  opacity: 0.5;
-}
-
-:deep(.v-list-item--disabled .v-list-item__content) {
-  color: #9e9e9e !important;
-}
-
-:deep(.v-list-item--disabled .v-icon) {
-  color: #9e9e9e !important;
 }
 </style>
