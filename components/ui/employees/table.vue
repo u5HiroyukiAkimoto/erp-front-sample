@@ -36,12 +36,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       :loading
       :headers="EMPLOYEE_TABLE_HEADERS"
       :items-per-page="perPage"
-      multi-sort
       class="max-h-[700px]"
-      density="compact"
-      hover
-      fixed-header
-      hide-default-footer
       @click:row="onClickSelect"
     >
       <template #loading>

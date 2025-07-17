@@ -26,5 +26,28 @@ export default defineVuetifyConfiguration({
     },
   },
   localeMessages: ['zhHans', 'pl'],
-  defaults: {},
+  defaults: {
+    VTextField: {
+      variant: 'outlined',
+      density: 'compact',
+    },
+    VSelect: {
+      variant: 'outlined',
+      density: 'compact',
+    },
+    VCheckbox: {
+      variant: 'outlined',
+      density: 'compact',
+    },
+    VDataTable: {
+      variant: 'outlined',
+      density: 'compact',
+      multiSort: true,
+      fixedHeader: true,
+      hover: true,
+      hideDefaultFooter: true,
+      noDataText: 'データがありません',
+      headerProps: { class: 'text-nowrap' },
+    },
+  },
 })

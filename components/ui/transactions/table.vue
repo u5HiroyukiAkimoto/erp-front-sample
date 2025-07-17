@@ -56,14 +56,8 @@ const pageText = (page: number, itemsPerPage: number) => {
     :loading
     :headers
     :items-per-page="perPage"
-    multi-sort
     class="max-h-[650px]"
-    hover
-    density="compact"
-    fixed-header
     item-selectable
-    hide-default-footer
-    no-data-text="データがありません"
     @click:row="onClickSelect"
   >
     <template #loading>

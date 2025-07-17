@@ -42,8 +42,6 @@ const handleLogout = () => {
     </template>
 
     <template #append>
-      <v-btn icon="mdi-cog" color="primaryDark" class="mr-3" />
-
       <!-- ログイン時のユーザー情報表示 -->
       <div v-if="isLoggedIn && userData" class="text-xs mr-7">
         <span class="mr-4">{{ department }}</span>
