@@ -157,368 +157,392 @@ const showSplitAmountFields = computed(
 
 <template>
   <form @submit.prevent="handleSubmit">
-    <div class="flex-col lg:grid lg:grid-cols-2">
-      <UiFormRowTextField
-        v-model="formData.orderNumber"
-        :required="true"
-        label="注文書番号"
-        tooltip="受注書番号を入力"
-        placeholder="例: 123456"
-        class="border-b lg:border-r lg:border-l border-t"
-      />
+    <!-- 基本情報 -->
+    <div class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+      >
+        📋 基本情報
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+        <UiFormRowTextField
+          v-model="formData.orderNumber"
+          :required="true"
+          label="注文書番号"
+          tooltip="受注書番号を入力"
+          placeholder="例: 123456"
+        />
 
-      <UiFormRowAutocomplete
-        v-model="formData.orderId"
-        :required="true"
-        label="オーダーID/物件ID"
-        tooltip="オーダー名を選択または入力"
-        placeholder="例: order123"
-        :items="props.orders"
-        class="border-b lg:border-r lg:border-t"
-      />
+        <UiFormRowAutocomplete
+          v-model="formData.orderId"
+          :required="true"
+          label="オーダーID/物件ID"
+          tooltip="オーダー名を選択または入力"
+          placeholder="例: order123"
+          :items="props.orders"
+        />
 
-      <UiFormRowAutocomplete
-        v-model="formData.supplierId"
-        :required="true"
-        label="顧客名"
-        tooltip="顧客名を選択"
-        placeholder="例: 株式会社ABC"
-        :items="props.suppliers"
-        class="border-b lg:border-r lg:border-l"
-        @update:model-value="handleSupplierChange"
-      />
+        <UiFormRowAutocomplete
+          v-model="formData.supplierId"
+          :required="true"
+          label="顧客名"
+          tooltip="顧客名を選択"
+          placeholder="例: 株式会社ABC"
+          :items="props.suppliers"
+          @update:model-value="handleSupplierChange"
+        />
 
-      <UiFormRowTextField
-        v-model="formData.constructionName"
-        :is-editable="false"
-        label="工事名"
-        tooltip="工事名を入力"
-        placeholder="例: 〇〇工事"
-        class="border-b lg:border-r"
-      />
+        <UiFormRowTextField
+          v-model="formData.constructionName"
+          :is-editable="false"
+          label="工事名"
+          tooltip="工事名を入力"
+          placeholder="例: 〇〇工事"
+        />
 
-      <UiFormRowTextField
-        v-model="formData.branchCode"
-        :required="false"
-        label="枝番号"
-        tooltip="枝番号を入力"
-        placeholder="例: 001-支店"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.taxRate"
-        :required="true"
-        label="税率"
-        tooltip="税率を選択"
-        :options="taxRateOptions"
-        class="border-b lg:border-r"
-        @update:model-value="handleTaxRateChange"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.qualifiedBusinessNumber"
-        label="適格事業者番号"
-        tooltip="適格事業者番号を入力"
-        placeholder="例: 1234567890"
-        class="border-b lg:border-r lg:border-l"
-        @blur="handleQualifiedBusinessNumberChange"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.amountWithTax"
-        :required="true"
-        label="請求金額（税込）"
-        tooltip="請求金額（税込）を入力"
-        type="number"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r"
-        @blur="handleAmountWithTaxInput"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.amountPreTax"
-        :required="true"
-        type="number"
-        label="請求金額（税別）"
-        tooltip="請求金額（税別）を入力"
-        placeholder="例: 1000000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <!-- 中間金フィールド -->
-      <UiFormRowTextField
-        v-model="formData.interimWipReceivedWithTax"
-        :required="isInterimInvoice"
-        :disabled="!isInterimInvoice"
-        type="number"
-        label="中間金内 未成受入相当額（税込）"
-        tooltip="中間金内 未成受入相当額（税込）を入力"
-        placeholder="例: 500000"
-        append-text="円"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.interimCompletedWorkWithTax"
-        :required="isInterimInvoice"
-        :disabled="!isInterimInvoice"
-        type="number"
-        label="中間金内 完成出来高相当額（税込）"
-        tooltip="中間金内 完成出来高相当額（税込）を入力"
-        placeholder="例: 500000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.interimWipReceivedPreTax"
-        :required="isInterimInvoice"
-        :disabled="!isInterimInvoice"
-        type="number"
-        label="中間金内 未成受入相当額（税別）"
-        tooltip="中間金内 未成受入相当額（税別）を入力"
-        placeholder="例: 454545"
-        append-text="円"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.interimCompletedWorkPreTax"
-        :required="isInterimInvoice"
-        :disabled="!isInterimInvoice"
-        type="number"
-        label="中間金内 完成出来高相当額（税別）"
-        tooltip="中間金内 完成出来高相当額（税別）を入力"
-        placeholder="例: 454545"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.invoiceNumber"
-        :required="true"
-        label="請求書番号"
-        tooltip="請求書番号を入力"
-        placeholder="例: INV-2023-001"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowDate
-        v-model="formData.invoiceDate"
-        :required="true"
-        label="請求日"
-        tooltip="請求日を入力"
-        placeholder="例: 2023/10/01"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.recordingDate"
-        :required="true"
-        label="計上日"
-        tooltip="計上日を入力"
-        placeholder="例: 2023/10/31"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.invoiceType"
-        :required="true"
-        label="請求の種別"
-        tooltip="請求の種別を選択"
-        :options="INVOICE_TYPE_OPTIONS"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.categoryId"
-        :required="true"
-        label="科目名"
-        tooltip="科目名を選択"
-        :options="CREDIT_CATEGORY_OPTIONS"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowDate
-        v-model="formData.acceptanceDate"
-        :required="true"
-        label="検収日"
-        tooltip="検収日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.creditDate"
-        label="入金日"
-        tooltip="入金日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
-      />
-
-      <!-- 現金入金確認日とでんさい/手形入金確認日 -->
-      <UiFormRowDate
-        v-model="formData.cashCreditConfirmationDate"
-        :disabled="!isCashSelected"
-        label="現金入金確認日"
-        tooltip="現金入金確認日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowDate
-        v-model="formData.billCreditConfirmationDate"
-        :disabled="!isErmcSelected && !isNotePaymentSelected"
-        label="でんさい/手形入金確認日"
-        tooltip="でんさい/手形入金確認日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowCheckbox
-        v-model="formData.paymentMethod"
-        :required="true"
-        :options="paymentMethods"
-        label="入金方法"
-        tooltip="入金方法を選択"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.siteData"
-        :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
-        :disabled="!areDetailedPaymentFieldsApplicable"
-        :options="SITE_OPTIONS"
-        label="でんさい/手形比率"
-        tooltip="でんさい/手形比率を30, 60, 90, 120日から選択または入力"
-        placeholder="例: 30"
-        append-text="%"
-        class="border-b lg:border-r"
-      />
-
-      <!-- 現金とでんさい/手形の分割金額フィールド -->
-      <UiFormRowTextField
-        v-model="formData.cashAmountWithTax"
-        :required="showSplitAmountFields"
-        :disabled="!showSplitAmountFields"
-        type="number"
-        label="現金振込額（税込）"
-        tooltip="現金振込額（税込）を入力"
-        placeholder="例: 500000"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.billAmountWithTax"
-        :required="showSplitAmountFields"
-        :disabled="!showSplitAmountFields"
-        type="number"
-        label="でんさい/手形 振込額（税込）"
-        tooltip="でんさい/手形 振込額（税込）を入力"
-        placeholder="例: 500000"
-        append-text="円"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.cashAmountPreTax"
-        :required="showSplitAmountFields"
-        :disabled="!showSplitAmountFields"
-        type="number"
-        label="現金振込額（税別）"
-        tooltip="現金振込額（税別）を入力"
-        placeholder="例: 454545"
-        append-text="円"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowTextField
-        v-model="formData.billAmountPreTax"
-        :required="showSplitAmountFields"
-        :disabled="!showSplitAmountFields"
-        type="number"
-        label="でんさい/手形 振込額（税別）"
-        tooltip="でんさい/手形 振込額（税別）を入力"
-        placeholder="例: 454545"
-        append-text="円"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowDate
-        v-model="formData.expectedCreditDate"
-        :required="isExpectedCreditDateApplicable"
-        :disabled="!isExpectedCreditDateApplicable"
-        label="入金予定日"
-        tooltip="入金予定日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowDate
-        v-model="formData.billIssueDate"
-        :required="areDetailedPaymentFieldsApplicable"
-        :disabled="!areDetailedPaymentFieldsApplicable"
-        label="発生日"
-        tooltip="発生日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.siteData"
-        :required="areDetailedPaymentFieldsApplicable"
-        :is-editable="areDetailedPaymentFieldsApplicable"
-        :disabled="!areDetailedPaymentFieldsApplicable"
-        :options="SITE_OPTIONS"
-        label="サイト"
-        tooltip="サイトを30, 60, 90, 120日から選択または入力"
-        placeholder="例: 30"
-        append-text="日"
-        class="border-b lg:border-r"
-      />
-
-      <UiFormRowDate
-        v-model="formData.billDueDate"
-        :required="areDetailedPaymentFieldsApplicable"
-        :disabled="!areDetailedPaymentFieldsApplicable"
-        label="支払期日"
-        tooltip="支払期日を入力"
-        placeholder="例: 2023/11/30"
-        class="border-b lg:border-r lg:border-l"
-      />
-
-      <UiFormRowNumberField
-        v-model="formData.billRatio"
-        :required="areDetailedPaymentFieldsApplicable"
-        :disabled="!areDetailedPaymentFieldsApplicable"
-        :max-count="100"
-        label="比率"
-        tooltip="比率を入力"
-        placeholder="例: 30"
-        class="border-b lg:border-r"
-        append-text="%"
-      />
-
-      <UiFormRowTextarea
-        v-model="formData.remarks"
-        :rows="4"
-        :maxlength="TEXT_AREA_MAX_LENGTH"
-        label="備考"
-        tooltip="備考を入力"
-        class="lg:col-span-2 border-b lg:border-r lg:border-l"
-      />
-
-      <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-        <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
-        <v-btn color="primaryDark" type="submit">{{
-          isNewPage ? '登録' : '更新'
-        }}</v-btn>
+        <UiFormRowTextField
+          v-model="formData.branchCode"
+          :required="false"
+          label="枝番号"
+          tooltip="枝番号を入力"
+          placeholder="例: 001-支店"
+        />
       </div>
+    </div>
+
+    <!-- 金額情報 -->
+    <div class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-purple-500 pb-2"
+      >
+        💰 金額情報
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+        <UiFormRowTextField
+          v-model="formData.qualifiedBusinessNumber"
+          label="適格事業者番号"
+          tooltip="適格事業者番号を入力"
+          placeholder="例: 1234567890"
+          @blur="handleQualifiedBusinessNumberChange"
+        />
+
+        <UiFormRowRadio
+          v-model="formData.taxRate"
+          :required="true"
+          label="税率"
+          tooltip="税率を選択"
+          :options="taxRateOptions"
+          @update:model-value="handleTaxRateChange"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.amountWithTax"
+          :required="true"
+          label="請求金額（税込）"
+          tooltip="請求金額（税込）を入力"
+          type="number"
+          placeholder="例: 1000000"
+          append-text="円"
+          @blur="handleAmountWithTaxInput"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.amountPreTax"
+          :required="true"
+          type="number"
+          label="請求金額（税別）"
+          tooltip="請求金額（税別）を入力"
+          placeholder="例: 1000000"
+          append-text="円"
+        />
+      </div>
+    </div>
+
+    <!-- 請求情報 -->
+    <div class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-green-500 pb-2"
+      >
+        📊 請求情報
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+        <UiFormRowRadio
+          v-model="formData.invoiceType"
+          :required="true"
+          label="請求の種別"
+          tooltip="請求の種別を選択"
+          :options="INVOICE_TYPE_OPTIONS"
+        />
+
+        <UiFormRowRadio
+          v-model="formData.categoryId"
+          :required="true"
+          label="科目名"
+          tooltip="科目名を選択"
+          :options="CREDIT_CATEGORY_OPTIONS"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.invoiceNumber"
+          :required="true"
+          label="請求書番号"
+          tooltip="請求書番号を入力"
+          placeholder="例: INV-2023-001"
+        />
+
+        <UiFormRowDate
+          v-model="formData.invoiceDate"
+          :required="true"
+          label="請求日"
+          tooltip="請求日を入力"
+          placeholder="例: 2023/10/01"
+        />
+
+        <UiFormRowDate
+          v-model="formData.recordingDate"
+          :required="true"
+          label="計上日"
+          tooltip="計上日を入力"
+          placeholder="例: 2023/10/31"
+        />
+
+        <UiFormRowDate
+          v-model="formData.acceptanceDate"
+          :required="true"
+          label="検収日"
+          tooltip="検収日を入力"
+          placeholder="例: 2023/11/30"
+        />
+      </div>
+    </div>
+
+    <!-- 中間金情報（中間金の場合のみ表示） -->
+    <div v-if="isInterimInvoice" class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-orange-500 pb-2"
+      >
+        🏗️ 中間金内訳
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-orange-50 p-4 rounded-lg">
+        <UiFormRowTextField
+          v-model="formData.interimWipReceivedWithTax"
+          :required="isInterimInvoice"
+          type="number"
+          label="未成受入相当額（税込）"
+          tooltip="中間金内 未成受入相当額（税込）を入力"
+          placeholder="例: 500000"
+          append-text="円"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.interimCompletedWorkWithTax"
+          :required="isInterimInvoice"
+          type="number"
+          label="完成出来高相当額（税込）"
+          tooltip="中間金内 完成出来高相当額（税込）を入力"
+          placeholder="例: 500000"
+          append-text="円"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.interimWipReceivedPreTax"
+          :required="isInterimInvoice"
+          type="number"
+          label="未成受入相当額（税別）"
+          tooltip="中間金内 未成受入相当額（税別）を入力"
+          placeholder="例: 454545"
+          append-text="円"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.interimCompletedWorkPreTax"
+          :required="isInterimInvoice"
+          type="number"
+          label="完成出来高相当額（税別）"
+          tooltip="中間金内 完成出来高相当額（税別）を入力"
+          placeholder="例: 454545"
+          append-text="円"
+        />
+      </div>
+    </div>
+
+    <!-- 入金方法・期日 -->
+    <div class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+      >
+        💳 入金方法・期日情報
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-blue-50 p-4 rounded-lg">
+        <UiFormRowCheckbox
+          v-model="formData.paymentMethod"
+          :required="true"
+          :options="paymentMethods"
+          label="入金方法"
+          tooltip="入金方法を選択"
+        />
+
+        <UiFormRowDate
+          v-model="formData.expectedCreditDate"
+          :required="isExpectedCreditDateApplicable"
+          :disabled="!isExpectedCreditDateApplicable"
+          label="入金予定日"
+          tooltip="入金予定日を入力"
+          placeholder="例: 2023/11/30"
+        />
+
+        <UiFormRowDate
+          v-model="formData.creditDate"
+          label="入金日"
+          tooltip="入金日を入力"
+          placeholder="例: 2023/11/30"
+        />
+
+        <!-- 入金確認日 -->
+        <UiFormRowDate
+          v-model="formData.cashCreditConfirmationDate"
+          :disabled="!isCashSelected"
+          label="現金入金確認日"
+          tooltip="現金入金確認日を入力"
+          placeholder="例: 2023/11/30"
+        />
+
+        <UiFormRowDate
+          v-model="formData.billCreditConfirmationDate"
+          :disabled="!isErmcSelected && !isNotePaymentSelected"
+          label="でんさい/手形入金確認日"
+          tooltip="でんさい/手形入金確認日を入力"
+          placeholder="例: 2023/11/30"
+        />
+      </div>
+    </div>
+
+    <!-- 分割入金情報（現金+でんさい/手形の場合のみ表示） -->
+    <div v-if="showSplitAmountFields" class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-teal-500 pb-2"
+      >
+        💵 分割入金内訳
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-teal-50 p-4 rounded-lg">
+        <UiFormRowTextField
+          v-model="formData.cashAmountWithTax"
+          :required="showSplitAmountFields"
+          type="number"
+          label="現金振込額（税込）"
+          tooltip="現金振込額（税込）を入力"
+          placeholder="例: 500000"
+          append-text="円"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.billAmountWithTax"
+          :required="showSplitAmountFields"
+          type="number"
+          label="でんさい/手形 振込額（税込）"
+          tooltip="でんさい/手形 振込額（税込）を入力"
+          placeholder="例: 500000"
+          append-text="円"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.cashAmountPreTax"
+          :required="showSplitAmountFields"
+          type="number"
+          label="現金振込額（税別）"
+          tooltip="現金振込額（税別）を入力"
+          placeholder="例: 454545"
+          append-text="円"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.billAmountPreTax"
+          :required="showSplitAmountFields"
+          type="number"
+          label="でんさい/手形 振込額（税別）"
+          tooltip="でんさい/手形 振込額（税別）を入力"
+          placeholder="例: 454545"
+          append-text="円"
+        />
+      </div>
+    </div>
+
+    <!-- でんさい/手形詳細（でんさい/手形が選択された場合のみ表示） -->
+    <div v-if="areDetailedPaymentFieldsApplicable" class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2"
+      >
+        📄 でんさい/手形詳細
+      </h3>
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-indigo-50 p-4 rounded-lg">
+        <UiFormRowDate
+          v-model="formData.billIssueDate"
+          :required="areDetailedPaymentFieldsApplicable"
+          label="発生日"
+          tooltip="発生日を入力"
+          placeholder="例: 2023/11/30"
+        />
+
+        <UiFormRowRadio
+          v-model="formData.siteData"
+          :required="areDetailedPaymentFieldsApplicable"
+          :is-editable="areDetailedPaymentFieldsApplicable"
+          :options="SITE_OPTIONS"
+          label="サイト"
+          tooltip="サイトを30, 60, 90, 120日から選択または入力"
+          placeholder="例: 30"
+          append-text="日"
+        />
+
+        <UiFormRowDate
+          v-model="formData.billDueDate"
+          :required="areDetailedPaymentFieldsApplicable"
+          label="支払期日"
+          tooltip="支払期日を入力"
+          placeholder="例: 2023/11/30"
+        />
+
+        <UiFormRowNumberField
+          v-model="formData.billRatio"
+          :required="areDetailedPaymentFieldsApplicable"
+          :max-count="100"
+          label="比率"
+          tooltip="比率を入力"
+          placeholder="例: 30"
+          append-text="%"
+        />
+      </div>
+    </div>
+
+    <!-- 備考 -->
+    <div class="mb-8">
+      <h3
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-gray-500 pb-2"
+      >
+        📝 備考
+      </h3>
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <UiFormRowTextarea
+          v-model="formData.remarks"
+          :rows="4"
+          :maxlength="TEXT_AREA_MAX_LENGTH"
+          label="備考"
+          tooltip="備考を入力"
+          class="w-full"
+        />
+      </div>
+    </div>
+
+    <!-- 操作ボタン -->
+    <div
+      class="flex gap-10 my-10 justify-center bg-white p-6 rounded-lg shadow-md"
+    >
+      <v-btn color="gray" size="large" @click="emit('cancel')">
+        キャンセル
+      </v-btn>
+      <v-btn color="primaryDark" size="large" type="submit">
+        {{ isNewPage ? '登録' : '更新' }}
+      </v-btn>
     </div>
   </form>
 </template>
