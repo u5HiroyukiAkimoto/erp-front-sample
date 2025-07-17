@@ -103,65 +103,21 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   /**
-   * JWTトークンのexp値からCookieのmaxAgeを計算
-   */
-  const calculateCookieMaxAge = (token: string): number => {
-    try {
-      const decoded = jwtDecode<JWTPayload>(token)
-
-      // expが存在しない場合はデフォルト値を返す
-      if (!decoded.exp || typeof decoded.exp !== 'number') {
-        return 60 * 60
-      }
-
-      const now = Math.floor(Date.now() / 1000)
-      const expiresIn = decoded.exp - now
-
-      // 最小1分、最大30日の範囲でクランプ
-      const minAge = 60 // 1分
-      const maxAge = 30 * 24 * 60 * 60 // 30日
-
-      return Math.max(minAge, Math.min(expiresIn, maxAge))
-    } catch {
-      // トークンが無効な場合は1時間をデフォルトとする
-      return 60 * 60
-    }
-  }
-
-  /**
    * 認証トークンをCookieに保存
    */
   const setAuthTokens = async (tokens: AuthTokens) => {
     try {
-      // アクセストークンからCookie有効期限を計算
-      const accessTokenMaxAge = calculateCookieMaxAge(tokens.accessToken)
-
-      // IDトークンからCookie有効期限を計算
-      const idTokenMaxAge = calculateCookieMaxAge(tokens.idToken)
-
-      // リフレッシュトークンは長期間有効なので30日固定
-      const refreshTokenMaxAge = 30 * 24 * 60 * 60
-
-      const accessTokenCookie = useCookie('access_token', {
+      // セッションCookie設定（ブラウザを閉じたらログアウト）
+      const cookieOptions = {
         httpOnly: false,
         secure: true,
-        sameSite: 'strict',
-        maxAge: accessTokenMaxAge, // JWTの有効期限に基づく
-      })
+        sameSite: 'strict' as const,
+        // maxAgeを設定しないことでセッションCookieになる
+      }
 
-      const idTokenCookie = useCookie('id_token', {
-        httpOnly: false,
-        secure: true,
-        sameSite: 'strict',
-        maxAge: idTokenMaxAge, // JWTの有効期限に基づく
-      })
-
-      const refreshTokenCookie = useCookie('refresh_token', {
-        httpOnly: false,
-        secure: true,
-        sameSite: 'strict',
-        maxAge: refreshTokenMaxAge, // 30日固定（リフレッシュトークンは長期間有効）
-      })
+      const accessTokenCookie = useCookie('access_token', cookieOptions)
+      const idTokenCookie = useCookie('id_token', cookieOptions)
+      const refreshTokenCookie = useCookie('refresh_token', cookieOptions)
 
       accessTokenCookie.value = tokens.accessToken
       idTokenCookie.value = tokens.idToken
@@ -355,7 +311,6 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     respondToChallenge,
     setAuthTokens,
-    calculateCookieMaxAge,
     loadFromCookies,
     refreshTokens,
     logout,
