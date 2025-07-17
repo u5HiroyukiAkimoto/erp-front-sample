@@ -21,7 +21,7 @@ export type GetOrdersParams = {
   'department-id'?: string // 部門ID
   code?: string // オーダーコード(オーダー番号)
   name?: string // オーダー名(工事名)
-  'site-code'?: string // サイトコード
+  'site-id'?: string // サイトコード
   'project-name'?: string // プロジェクト名
   'construction-status'?: string // 工事ステータス
   'manager-name'?: string // 担当者名
@@ -48,7 +48,6 @@ export type GetOrderResponseById = {
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
   site_id: string // サイトID
-  site_code: string // サイトコード
   project: Project // プロジェクト情報
   employee: Employee // 担当者情報
   is_sb_related: boolean // SB関連フラグ

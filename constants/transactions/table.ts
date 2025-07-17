@@ -21,7 +21,7 @@ export const TRANSACTION_TABLE_HEADERS = [
   },
   {
     title: 'サイトID',
-    value: 'siteCode',
+    value: 'siteId',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
   },

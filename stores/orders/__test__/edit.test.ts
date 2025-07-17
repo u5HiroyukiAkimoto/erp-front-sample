@@ -90,7 +90,6 @@ describe('useOrderEditStore', () => {
         department: '', // APIの修正待ちのため空文字
         name: '東京本社ビル建設',
         siteId: 1,
-        siteCode: 'SITE001',
         projectId: 1,
         projectCode: 'PROJ001',
         projectName: 'プロジェクトA',
@@ -135,7 +134,6 @@ describe('useOrderEditStore', () => {
         department: '',
         name: 'テストオーダー',
         siteId: null,
-        siteCode: '',
         projectId: 1,
         projectCode: 'PROJ001',
         projectName: 'デフォルトプロジェクト',

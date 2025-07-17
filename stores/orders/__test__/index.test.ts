@@ -68,7 +68,6 @@ describe('useOrderStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
-        siteCode: 'SITE001',
         projectName: 'プロジェクトA',
         supplierName: '建設株式会社',
         creditsCount: 5,
@@ -141,7 +140,6 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '東京本社',
-        siteCode: 'SITE001',
         projectName: 'プロジェクトA',
         departmentId: '1',
         managerName: '田中太郎',
@@ -169,7 +167,6 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: '',
         name: '',
-        siteCode: '',
         projectName: '',
         departmentId: null,
         managerName: '',
@@ -189,7 +186,6 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '',
-        siteCode: 'SITE001',
         projectName: '',
         departmentId: null,
         managerName: '',
@@ -214,7 +210,6 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '',
-        siteCode: '',
         projectName: '',
         departmentId: null,
         managerName: '',

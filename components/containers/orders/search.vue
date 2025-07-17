@@ -5,7 +5,7 @@ import { useOrderSearchQuery } from '@/composables/orders/use-search-query'
 const searchOrders = ref<SearchOrders>({
   code: '',
   name: '',
-  siteCode: '',
+  siteId: '',
   projectName: '',
   departmentId: null,
   managerName: '',

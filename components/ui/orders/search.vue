@@ -14,7 +14,7 @@ const searchConditions = defineModel<SearchOrders>({
   default: {
     code: '',
     name: '',
-    siteCode: '',
+    siteId: '',
     projectName: '',
     departmentId: null,
     managerName: '',
@@ -32,7 +32,7 @@ const handleSubmit = () => {
 const resetForm = () => {
   searchConditions.value.departmentId = null
   searchConditions.value.projectName = ''
-  searchConditions.value.siteCode = ''
+  searchConditions.value.siteId = ''
   searchConditions.value.code = ''
   searchConditions.value.name = ''
   searchConditions.value.constructionStatus = ''
@@ -62,7 +62,7 @@ const constructionStatusOptions = computed(() => [
       <!-- サイトID -->
       <v-col cols="12" md="5">
         <UiFormTextField
-          v-model="searchConditions.siteCode"
+          v-model="searchConditions.siteId"
           label="サイトID"
           tooltip="サイトIDを入力してください"
           placeholder="サイトIDを入力"

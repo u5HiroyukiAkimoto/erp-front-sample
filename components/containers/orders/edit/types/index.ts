@@ -4,7 +4,6 @@ export type OrderData = {
   department: string // 部門名
   name: string // オーダー名(工事名)
   siteId: string // サイトID
-  siteCode: string // サイトコード
   projectId: number | null // プロジェクトID
   projectCode: string // プロジェクトコード
   projectName: string // プロジェクト名

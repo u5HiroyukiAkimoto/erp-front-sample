@@ -10,7 +10,6 @@ export const initialOrdersFormData: OrdersEditData = {
   department: '',
   name: '',
   siteId: '',
-  siteCode: '',
   projectId: null,
   projectCode: '',
   projectName: '',
@@ -37,7 +36,6 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       department: '', // FIXME: APIの修正待ち
       name: response.name,
       siteId: response.site_id,
-      siteCode: response.site_code,
       projectId: response.project ? response.project.id : null,
       projectCode: response.project ? response.project.code : '',
       projectName: response.project ? response.project.name : '',
