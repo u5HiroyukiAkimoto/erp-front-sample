@@ -39,21 +39,23 @@ const handleSubmit = () => {
         placeholder="例: 部門名1"
         class="lg:border-r border-t"
       />
-      <UiFormRowTextField
+      <UiFormRowNumberField
         v-model="formData.grossProfitMargin"
         :required="true"
         label="粗利益率"
         tooltip="粗利益率を入力"
         placeholder="0"
         class="lg:border-l lg:border-r border-t lg:border-b"
+        append-text="%"
       />
-      <UiFormRowTextField
+      <UiFormRowNumberField
         v-model="formData.operatingProfitMargin"
         :required="true"
         label="営業利益率"
         tooltip="営業利益率を入力"
         placeholder="0"
         class="lg:border-r border-t border-b"
+        append-text="%"
       />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
