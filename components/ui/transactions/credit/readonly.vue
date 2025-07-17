@@ -378,9 +378,7 @@ const formatAmount = (amount: number | null) => {
   </div>
 
   <!-- 操作ボタン -->
-  <div
-    class="flex gap-10 my-10 justify-between bg-white p-6 rounded-lg shadow-md"
-  >
+  <div class="flex gap-10 my-10 justify-center p-6">
     <v-btn color="error" size="large" @click="emit('delete')">
       <span class="text-white font-bold px-4">削除</span>
     </v-btn>

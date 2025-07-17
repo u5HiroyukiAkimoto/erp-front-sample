@@ -217,9 +217,7 @@ const showSplitAmountFields = computed(
       >
         💰 金額情報
       </h3>
-      <div
-        class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg"
-      >
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
           v-model="formData.qualifiedBusinessNumber"
           label="適格事業者番号"
@@ -325,9 +323,7 @@ const showSplitAmountFields = computed(
       >
         🏗️ 中間金内訳
       </h3>
-      <div
-        class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg"
-      >
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
           v-model="formData.interimWipReceivedWithTax"
           :required="isInterimInvoice"
@@ -377,9 +373,7 @@ const showSplitAmountFields = computed(
       >
         💳 入金方法・期日情報
       </h3>
-      <div
-        class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg"
-      >
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowCheckbox
           v-model="formData.paymentMethod"
           :required="true"
@@ -540,9 +534,7 @@ const showSplitAmountFields = computed(
     </div>
 
     <!-- 操作ボタン -->
-    <div
-      class="flex gap-10 my-10 justify-center bg-white p-6 rounded-lg shadow-md"
-    >
+    <div class="flex gap-10 my-10 justify-center p-6">
       <v-btn color="gray" size="large" @click="emit('cancel')">
         キャンセル
       </v-btn>
