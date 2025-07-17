@@ -7,7 +7,7 @@ export const PROJECT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '取引先名',
+    title: 'プロジェクト名',
     value: 'name',
     sortable: true,
     color: 'primary',
@@ -15,15 +15,15 @@ export const PROJECT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '部門ID',
-    value: 'departmentCode',
+    title: '粗利益率',
+    value: 'grossProfitMargin',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '部門名',
-    value: 'departmentName',
+    title: '営業利益率',
+    value: 'operatingProfitMargin',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
