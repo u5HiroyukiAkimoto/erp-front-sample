@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// const route = useRoute()
+// const id = Number(route.params.id)
+// const isNewPage = computed(() => route.name === 'masters-departments-new')
 const isFetching = ref(false)
 
 const department = ref({
