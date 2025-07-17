@@ -4,7 +4,6 @@ type Props = {
   tooltip?: string
   placeholder?: string
   required?: boolean
-  isEditable?: boolean
   disabled?: boolean
 }
 
@@ -12,7 +11,6 @@ const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: 'YYYY/MM/DD',
   required: false,
-  isEditable: true,
   disabled: false,
 })
 

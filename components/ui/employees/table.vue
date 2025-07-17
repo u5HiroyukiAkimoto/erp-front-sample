@@ -71,6 +71,19 @@ const pageText = (page: number, itemsPerPage: number) => {
           </v-chip>
         </div>
       </template>
+
+      <template #[`item.status`]="{ item }">
+        <v-chip
+          :color="item.status === '可' ? 'success' : 'error'"
+          class="text-capitalize w-14"
+          size="small"
+          variant="outlined"
+          label
+          :prepend-icon="item.status === '可' ? 'mdi-check' : 'mdi-close'"
+          >
+          {{ item.status }}
+        </v-chip>
+      </template>
     </v-data-table>
   </div>
 </template>

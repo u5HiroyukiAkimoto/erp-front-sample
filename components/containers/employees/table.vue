@@ -4,10 +4,9 @@ import type {
   TableDisplayEmployee,
 } from '@/components/containers/employees/types'
 
-type Props = {
-  fetching?: boolean
-}
-const { fetching } = defineProps<Props>()
+const fetching = defineModel<boolean>({
+  default: false,
+})
 
 const employeeStore = useEmployeeStore()
 const { employees } = storeToRefs(employeeStore)
@@ -23,7 +22,7 @@ const formattedItems = computed<TableDisplayEmployee[]>(() =>
     departmentName: employee.departments.map((dept) => dept.name),
     remarks: employee.remarks,
     roleName: employee.role.name,
-    status: employee.isActive ? '在籍' : '退職',
+    status: employee.isActive ? '可' : '不可',
   }))
 )
 

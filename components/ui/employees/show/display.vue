@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { STATUS_OPTIONS } from '@/constants/employees'
 import type { EmployeeDisplayData } from '@/components/containers/employees/edit/types'
 type Props = {
   employee?: EmployeeDisplayData
@@ -25,6 +26,13 @@ const onClickToEditPage = () => {
 
 const roleLabel = computed(() => {
   return employee.value.roleGroup ? employee.value.roleGroup.name : '未設定'
+})
+
+const isActiveLabel = computed(() => {
+  return (
+    STATUS_OPTIONS.find((option) => option.value === employee.value.isActive)
+      ?.label || '未設定'
+  )
 })
 </script>
 
@@ -73,10 +81,16 @@ const roleLabel = computed(() => {
     />
 
     <UiFormRowDisplay
+      v-model="isActiveLabel"
+      label="ログイン可否"
+      tooltip="ログインができるかどうか"
+      class="lg:border-l lg:border-r border-b"
+    />
+
+    <UiFormRowDisplay
       v-model="employee.remarks"
       label="備考"
-      cols="6"
-      class="border-b lg:border-r lg:border-l lg:col-span-2"
+      class="border-b lg:border-r"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

@@ -59,7 +59,9 @@ const { items, loading } = defineProps<Props>()
     </template>
 
     <template #[`item.edit`]="{ item }">
+      <!-- MEMO: ID = 1 はデフォルトの権限グループなので編集不可 -->
       <v-btn
+        v-if="item.id !== 1"
         color="primaryDark"
         variant="outlined"
         density="compact"

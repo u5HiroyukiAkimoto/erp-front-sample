@@ -1,8 +1,43 @@
 <script setup lang="ts">
 import { MENU_ITEMS } from '@/constants/navigation'
+import type { NavigationItem, SubLink } from '@/constants/navigation'
 
 const drawer = ref(true)
 const rail = ref(false)
+
+const permissionsStore = usePermissionsStore()
+const { fetchUserPermissions, hasPermission } = permissionsStore
+
+// コンポーネントマウント時に権限情報を取得
+onMounted(async () => {
+  try {
+    await fetchUserPermissions()
+  } catch (error) {
+    console.error('権限情報の取得に失敗しました:', error)
+  }
+})
+
+// 権限チェック関数
+const hasMenuPermission = (item: NavigationItem | SubLink): boolean => {
+  if (!item.permission) return true // 権限が設定されていない場合は表示
+  return hasPermission(item.permission)
+}
+
+// メニューアイテムが利用可能かチェック
+const isMenuItemAccessible = (item: NavigationItem | SubLink): boolean => {
+  return hasMenuPermission(item)
+}
+
+// アイコンを取得（権限がない場合は鍵マーク）
+const getMenuIcon = (item: NavigationItem): string => {
+  return isMenuItemAccessible(item) ? item.icon : 'mdi-lock'
+}
+
+// サブリンクが存在し、かつアクセス可能なものがあるかチェック
+const hasAccessibleSubLinks = (item: NavigationItem): boolean => {
+  if (!('subLinks' in item) || !item.subLinks) return false
+  return item.subLinks.some((subLink) => isMenuItemAccessible(subLink))
+}
 </script>
 
 <template>
@@ -37,20 +72,52 @@ const rail = ref(false)
     <v-list class="pa-0" open-strategy="single" density="default" nav>
       <template v-for="menuItem in MENU_ITEMS" :key="menuItem.title">
         <v-list-item
-          v-if="!('subLinks' in menuItem) || rail"
+          v-if="
+            (!('subLinks' in menuItem) || rail) &&
+            isMenuItemAccessible(menuItem)
+          "
           class="mb-0"
           active-class="currentMenu text-white"
           rounded="0"
           :title="menuItem.title"
-          :prepend-icon="menuItem.icon"
-          :to="menuItem.to"
+          :prepend-icon="getMenuIcon(menuItem)"
+          :to="isMenuItemAccessible(menuItem) ? menuItem.to : undefined"
+          :disabled="!isMenuItemAccessible(menuItem)"
           @click.stop
         >
           <template #prepend>
-            <v-icon color="primaryDark" class="ml-1 opacity-100" />
+            <v-icon
+              :color="isMenuItemAccessible(menuItem) ? 'primaryDark' : 'grey'"
+              class="ml-1 opacity-100"
+            />
           </template>
         </v-list-item>
-        <v-list-group v-else :value="menuItem.title">
+
+        <!-- 権限がない場合の鍵付きアイテム表示 -->
+        <v-list-item
+          v-else-if="
+            (!('subLinks' in menuItem) || rail) &&
+            !isMenuItemAccessible(menuItem)
+          "
+          class="mb-0"
+          rounded="0"
+          :title="menuItem.title"
+          prepend-icon="mdi-lock"
+          disabled
+          @click.stop
+        >
+          <template #prepend>
+            <v-icon color="grey" class="ml-1 opacity-100" />
+          </template>
+        </v-list-item>
+
+        <v-list-group
+          v-else-if="
+            'subLinks' in menuItem &&
+            (isMenuItemAccessible(menuItem) || hasAccessibleSubLinks(menuItem))
+          "
+          :value="menuItem.title"
+        >
           <template #activator="{ props }">
             <v-list-item
               class="mb-0"
@@ -58,16 +125,29 @@ const rail = ref(false)
               rounded="0"
               v-bind="props"
               :title="menuItem.title"
-              :prepend-icon="menuItem.icon"
+              :prepend-icon="getMenuIcon(menuItem)"
+              :disabled="
+                !isMenuItemAccessible(menuItem) &&
+                !hasAccessibleSubLinks(menuItem)
+              "
               @click.stop
             >
               <template #prepend>
-                <v-icon color="primaryDark" class="ml-1 opacity-100" />
+                <v-icon
+                  :color="
+                    isMenuItemAccessible(menuItem) ||
+                    hasAccessibleSubLinks(menuItem)
+                      ? 'primaryDark'
+                      : 'grey'
+                  "
+                  class="ml-1 opacity-100"
+                />
               </template>
             </v-list-item>
           </template>
           <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
             <v-list-item
+              v-if="isMenuItemAccessible(subLink)"
               class="mb-0"
               active-class="text-primaryDark"
               rounded="0"
@@ -75,8 +155,37 @@ const rail = ref(false)
               :to="subLink.to"
               @click.stop
             />
+            <!-- 権限がないサブリンクは鍵マークで表示 -->
+            <v-list-item
+              v-else
+              class="mb-0"
+              rounded="0"
+              :title="subLink.title"
+              prepend-icon="mdi-lock"
+              disabled
+              @click.stop
+            >
+              <template #prepend>
+                <v-icon color="grey" size="small" class="ml-6 opacity-100" />
+              </template>
+            </v-list-item>
           </template>
         </v-list-group>
+
+        <!-- メインメニューに権限がなく、サブリンクもない/アクセスできない場合 -->
+        <v-list-item
+          v-else
+          class="mb-0"
+          rounded="0"
+          :title="menuItem.title"
+          prepend-icon="mdi-lock"
+          disabled
+          @click.stop
+        >
+          <template #prepend>
+            <v-icon color="grey" class="ml-1 opacity-100" />
+          </template>
+        </v-list-item>
       </template>
     </v-list>
   </v-navigation-drawer>
@@ -97,5 +206,18 @@ const rail = ref(false)
 }
 :deep(.v-list-group__items) {
   @apply bg-primary-light;
+}
+
+/* 権限がないメニューアイテムのスタイル */
+:deep(.v-list-item--disabled) {
+  opacity: 0.5;
+}
+
+:deep(.v-list-item--disabled .v-list-item__content) {
+  color: #9e9e9e !important;
+}
+
+:deep(.v-list-item--disabled .v-icon) {
+  color: #9e9e9e !important;
 }
 </style>

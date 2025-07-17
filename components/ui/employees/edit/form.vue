@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { STATUS_OPTIONS } from '@/constants/employees'
+
 import type {
   EmployeeEditData,
   DepartmentOption,
@@ -33,8 +35,6 @@ const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
 const isNewPage = computed(() => route.name === 'employees-new')
-
-const TEXT_AREA_MAX_LENGTH = 512
 
 // フォーム送信
 const handleSubmit = () => {
@@ -101,13 +101,21 @@ const handleSubmit = () => {
         class="lg:border-r border-t"
       />
 
-      <UiFormRowTextarea
+      <UiFormRowRadio
+        v-model="formData.isActive"
+        :required="true"
+        :options="STATUS_OPTIONS"
+        label="ログイン可否"
+        tooltip="ログイン可否を選択"
+        class="lg:border-l lg:border-r border-t lg:border-b"
+      />
+
+      <UiFormRowTextField
         v-model="formData.remarks"
-        :rows="1"
-        :maxlength="TEXT_AREA_MAX_LENGTH"
         label="備考"
         tooltip="備考を入力"
-        class="lg:col-span-2 border-t border-b lg:border-r lg:border-l"
+        placeholder="例: 特になし"
+        class="lg:border-r border-t border-b"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

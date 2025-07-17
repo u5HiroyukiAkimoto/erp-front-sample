@@ -1,4 +1,4 @@
-import type { Department, RoleGroup } from '@/stores/employees/types/api'
+import type { Department, Role } from '@/stores/employees/types/api'
 
 // 社員データ
 export type EmployeeEditData = {
@@ -21,7 +21,7 @@ export type EmployeeDisplayData = {
   email: string // メールアドレス
   isActive: boolean // 有効フラグ
   departments: Department[] // 部署情報
-  roleGroup?: RoleGroup | null // 権限グループ情報（オプション）
+  roleGroup?: Role | null // 権限グループ情報（オプション）
   remarks?: string // 備考
 }
 

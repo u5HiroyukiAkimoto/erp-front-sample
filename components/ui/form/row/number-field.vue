@@ -5,7 +5,6 @@ type Props = {
   placeholder?: string
   required?: boolean
   readonly?: boolean
-  isEditable?: boolean
   precision?: number
   maxlength?: number
   appendText?: string
@@ -18,7 +17,6 @@ const props = withDefaults(defineProps<Props>(), {
   placeholder: '',
   required: false,
   readonly: false,
-  isEditable: true,
   precision: 0,
   maxlength: 100,
   appendText: '',
@@ -68,32 +66,23 @@ const rules = [
         class="text-xs text-red-500"
       />
     </div>
-    <template v-if="isEditable">
-      <v-number-input
-        v-model="modelValue"
-        class="px-2 mt-4 col-span-2"
-        color="primaryDark"
-        bg-color="white"
-        density="compact"
-        variant="outlined"
-        control-variant="hidden"
-        :disabled
-        :placeholder
-        :precision
-        :rules
-        :max="maxCount"
-      >
-        <template v-if="appendText" #append>
-          <span class="text-gray-700">{{ appendText }}</span>
-        </template>
-      </v-number-input>
-    </template>
-
-    <template v-else>
-      <span class="p-2 text-gray-700">
-        {{ modelValue }}
-        <span v-if="appendText" class="ml-1">{{ appendText }} </span>
-      </span>
-    </template>
+    <v-number-input
+      v-model="modelValue"
+      class="px-2 mt-4 col-span-2"
+      color="primaryDark"
+      bg-color="white"
+      density="compact"
+      variant="outlined"
+      control-variant="hidden"
+      :disabled
+      :placeholder
+      :precision
+      :rules
+      :max="maxCount"
+    >
+      <template v-if="appendText" #append>
+        <span class="text-gray-700">{{ appendText }}</span>
+      </template>
+    </v-number-input>
   </div>
 </template>
