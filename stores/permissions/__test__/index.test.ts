@@ -125,7 +125,7 @@ describe('usePermissionsStore', () => {
 
     it('/employeesページのアクセス権限を正しく判定する', () => {
       const store = usePermissionsStore()
-      expect(store.canAccessPage('/employees')).toBe(false) // corporate_master_access: false
+      expect(store.canAccessPage('/employees')).toBe(true) // system_admin_access: true
     })
 
     it('その他のページは基本的にアクセス可能', () => {
