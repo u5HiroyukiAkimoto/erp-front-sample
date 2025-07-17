@@ -10,14 +10,12 @@ type Props = {
   tooltip?: string
   options: readonly Option[]
   required?: boolean
-  isEditable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   options: () => [],
   required: false,
-  isEditable: true,
 })
 
 const { required } = toRefs(props)
@@ -56,7 +54,7 @@ const rules = [
       />
     </div>
 
-    <div v-if="isEditable" class="p-2 flex items-center col-span-2">
+    <div class="p-2 flex items-center col-span-2">
       <v-checkbox-btn
         v-for="option in options"
         :key="option.value"
@@ -75,14 +73,6 @@ const rules = [
       </v-checkbox-btn>
 
       <slot />
-    </div>
-
-    <div v-else class="p-2 flex items-center flex-grow">
-      <span v-for="(value, index) in modelValue" :key="index" class="mr-2">
-        {{ value }}
-
-        <slot />
-      </span>
     </div>
   </div>
 </template>

@@ -2,20 +2,25 @@
 type Props = {
   label: string
   tooltip?: string
-  cols?: string
-  col?: string
+  cols?: number
+  col?: number
   appendText?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   placeholder: '',
-  cols: '3',
-  col: '1',
+  cols: 3,
+  col: 1,
   appendText: '',
 })
 
 const modelValue = defineModel<string | number | string[] | number[] | null>()
+
+const valueCols = computed(() => {
+  const result = props.cols - props.col
+  return Math.max(1, Math.min(12, result))
+})
 </script>
 
 <template>
@@ -40,7 +45,7 @@ const modelValue = defineModel<string | number | string[] | number[] | null>()
         </v-tooltip>
       </div>
     </div>
-    <span class="p-2 text-gray-700">
+    <span class="p-2 text-gray-700" :class="`col-span-${valueCols}`">
       {{ modelValue }}
       <span v-if="appendText" class="ml-1">{{ appendText }} </span>
     </span>

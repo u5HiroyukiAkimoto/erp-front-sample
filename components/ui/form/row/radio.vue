@@ -11,7 +11,6 @@ type Props = {
   options: Option[] | readonly Option[]
   required?: boolean
   column?: boolean // ラジオボタンを縦並びにするかどうか
-  isEditable?: boolean // 編集可能かどうか
   col?: number // カラム数
   fullWidth?: boolean
 }
@@ -20,7 +19,6 @@ const props = withDefaults(defineProps<Props>(), {
   tooltip: '',
   required: false,
   column: false,
-  isEditable: true,
   col: 3,
   fullWidth: false,
 })
@@ -67,7 +65,6 @@ const rules = [
       <v-radio-group
         v-model="modelValue"
         :inline="!column"
-        :disabled="!isEditable"
         color="primaryDark"
         density="compact"
       >
@@ -76,7 +73,7 @@ const rules = [
           :key="`${option.value}`"
           :label="option.label"
           :value="option.value"
-          :disabled="option.active === false || !isEditable"
+          :disabled="option.active === false"
           class="mr-4"
           :rules
         />

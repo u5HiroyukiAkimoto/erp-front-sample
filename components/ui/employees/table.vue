@@ -36,12 +36,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       :loading
       :headers="EMPLOYEE_TABLE_HEADERS"
       :items-per-page="perPage"
-      multi-sort
       class="max-h-[700px]"
-      density="compact"
-      hover
-      fixed-header
-      hide-default-footer
       @click:row="onClickSelect"
     >
       <template #loading>
@@ -70,6 +65,19 @@ const pageText = (page: number, itemsPerPage: number) => {
             {{ department }}
           </v-chip>
         </div>
+      </template>
+
+      <template #[`item.status`]="{ item }">
+        <v-chip
+          :color="item.status === '可' ? 'success' : 'error'"
+          class="text-capitalize w-14"
+          size="small"
+          variant="outlined"
+          label
+          :prepend-icon="item.status === '可' ? 'mdi-check' : 'mdi-close'"
+          >
+          {{ item.status }}
+        </v-chip>
       </template>
     </v-data-table>
   </div>

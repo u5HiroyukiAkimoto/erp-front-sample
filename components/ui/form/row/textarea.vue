@@ -6,7 +6,6 @@ type Props = {
   required?: boolean
   rows?: number
   maxlength?: number
-  isEditable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -15,7 +14,6 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   rows: 3, // デフォルトの行数
   maxlength: 100, // デフォルトの最大文字数
-  isEditable: true,
 })
 
 const { required, maxlength } = toRefs(props)
@@ -62,7 +60,6 @@ const rules = [
     </div>
 
     <v-textarea
-      v-if="isEditable"
       v-model="modelValue"
       class="px-2 mt-4 col-span-4 lg:col-span-5"
       color="primaryDark"
@@ -74,10 +71,5 @@ const rules = [
       :placeholder
       auto-grow
     />
-
-    <!-- // 上下中央寄せにしたい -->
-    <div v-else class="col-span-4 lg:col-span-5 px-2 h-full flex items-center">
-      <p class="text-gray-700">{{ modelValue || '未入力' }}</p>
-    </div>
   </div>
 </template>

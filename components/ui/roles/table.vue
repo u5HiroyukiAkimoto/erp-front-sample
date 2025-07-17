@@ -10,16 +10,7 @@ const { items, loading } = defineProps<Props>()
 </script>
 
 <template>
-  <v-data-table
-    :items
-    :loading
-    :headers="ROLE_TABLE_HEADERS"
-    multi-sort
-    density="compact"
-    hover
-    fixed-header
-    hide-default-footer
-  >
+  <v-data-table :items :loading :headers="ROLE_TABLE_HEADERS">
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
     </template>
@@ -59,7 +50,9 @@ const { items, loading } = defineProps<Props>()
     </template>
 
     <template #[`item.edit`]="{ item }">
+      <!-- MEMO: ID = 1 はデフォルトの権限グループなので編集不可 -->
       <v-btn
+        v-if="item.id !== 1"
         color="primaryDark"
         variant="outlined"
         density="compact"

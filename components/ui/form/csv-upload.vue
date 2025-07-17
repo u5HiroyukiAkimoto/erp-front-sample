@@ -57,7 +57,6 @@ const handleFileChange = (files: File[]) => {
       <v-btn
         color="primaryDark"
         text="アップロード"
-        size="large"
         :disabled="!fileData.length || errorMessage.length > 1"
       >
         <template #prepend>

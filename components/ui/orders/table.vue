@@ -14,7 +14,6 @@ type Emit = {
 const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
-
 const onClickSelect = (e: Event, row: { item: TableDisplayOrder }) => {
   const id: number | string = row.item.id
   emit('click', id)
@@ -34,12 +33,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       :loading
       :headers="ORDER_TABLE_HEADERS"
       :items-per-page="perPage"
-      multi-sort
       class="max-h-[700px]"
-      hover
-      density="compact"
-      fixed-header
-      hide-default-footer
       @click:row="onClickSelect"
     >
       <template #loading>

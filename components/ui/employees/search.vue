@@ -108,16 +108,10 @@ const resetForm = () => {
     </v-row>
 
     <v-col class="flex justify-center">
-      <v-btn color="grey-lighten-1" size="large" width="120" @click="resetForm">
+      <v-btn color="grey-lighten-1" width="120" @click="resetForm">
         リセット
       </v-btn>
-      <v-btn
-        color="primaryDark"
-        size="large"
-        width="120"
-        type="submit"
-        class="ml-4"
-      >
+      <v-btn color="primaryDark" width="120" type="submit" class="ml-4">
         検索
       </v-btn>
     </v-col>

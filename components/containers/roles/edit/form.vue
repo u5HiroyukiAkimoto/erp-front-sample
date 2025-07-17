@@ -16,6 +16,13 @@ const { handleApiError } = useApiErrorHandling()
 const { validateRoleData } = useRoleValidation()
 
 onMounted(async () => {
+  // MEMO: ID = 1 はデフォルトの権限グループなので編集不可
+  if (id === 1) {
+    navigateTo({ name: 'administrators-roles' })
+    showError('デフォルトの権限グループは編集できません。', 5000)
+    return
+  }
+
   isFetching.value = true
   try {
     resetRole()

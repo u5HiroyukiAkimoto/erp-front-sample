@@ -91,19 +91,4 @@ describe('CheckboxComponent', () => {
     // emit された値が親に反映される
     expect(wrapper.emitted()['update:modelValue']?.[0]).toEqual([['A']])
   })
-
-  it('renders non-editable view when isEditable is false', async () => {
-    const wrapper = await mountSuspended(CheckboxComponent, {
-      props: {
-        ...baseProps,
-        modelValue: [2],
-        isEditable: false,
-      },
-    })
-    // チェックボックスは表示されず、選択済みの値がテキストとして表示される
-    expect(wrapper.findComponent({ name: 'v-checkbox-btn' }).exists()).toBe(
-      false
-    )
-    expect(wrapper.text()).toContain('選択項目2')
-  })
 })

@@ -9,7 +9,6 @@ interface Props {
   required?: boolean
   appendText?: string
   readonly?: boolean
-  isEditable?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -17,7 +16,6 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   appendText: '',
   readonly: false,
-  isEditable: true,
 })
 
 const { required } = toRefs(props)
@@ -48,25 +46,17 @@ const modelValue = defineModel<string | number | boolean | null>()
         class="text-xs text-red-500"
       />
     </div>
-    <template v-if="isEditable">
-      <v-select
-        v-model="modelValue"
-        :items="items"
-        item-title="label"
-        item-value="value"
-        class="px-2 mt-4 col-span-2"
-        color="primaryDark"
-        bg-color="white"
-        variant="outlined"
-        density="compact"
-        :readonly
-      />
-    </template>
-
-    <template v-else>
-      <span class="p-2 text-gray-700">
-        {{ modelValue }}
-      </span>
-    </template>
+    <v-select
+      v-model="modelValue"
+      :items="items"
+      item-title="label"
+      item-value="value"
+      class="px-2 mt-4 col-span-2"
+      color="primaryDark"
+      bg-color="white"
+      variant="outlined"
+      density="compact"
+      :readonly
+    />
   </div>
 </template>

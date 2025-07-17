@@ -13,7 +13,6 @@ export const ROLE_TABLE_HEADERS = [
     sortable: false,
     color: 'primary',
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
   },
   {
@@ -21,7 +20,6 @@ export const ROLE_TABLE_HEADERS = [
     value: 'report',
     sortable: false,
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
   },
   {
@@ -29,7 +27,6 @@ export const ROLE_TABLE_HEADERS = [
     value: 'inventory',
     sortable: false,
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
   },
   {
@@ -38,7 +35,6 @@ export const ROLE_TABLE_HEADERS = [
     sortable: false,
     color: 'primary',
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
     children: [
       {
@@ -60,7 +56,6 @@ export const ROLE_TABLE_HEADERS = [
     value: 'budget',
     sortable: false,
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
   },
   {
@@ -68,7 +63,6 @@ export const ROLE_TABLE_HEADERS = [
     value: 'construction',
     sortable: false,
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
   },
   {
@@ -76,7 +70,6 @@ export const ROLE_TABLE_HEADERS = [
     value: 'storage',
     sortable: false,
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
   },
   {
@@ -84,7 +77,6 @@ export const ROLE_TABLE_HEADERS = [
     value: 'masterManage',
     sortable: false,
     align: 'center',
-    headerProps: { class: 'text-nowrap' },
     cellProps: { class: 'text-center' },
     children: [
       {
