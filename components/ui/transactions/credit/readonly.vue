@@ -192,7 +192,7 @@ const formatAmount = (amount: number | null) => {
   <!-- 請求情報 -->
   <div class="mb-8">
     <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-green-500 pb-2"
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-gray-500 pb-2"
     >
       📊 請求情報
     </h3>
@@ -242,7 +242,7 @@ const formatAmount = (amount: number | null) => {
   <!-- 金額情報 -->
   <div class="mb-8">
     <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-purple-500 pb-2"
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2"
     >
       💰 金額情報
     </h3>
@@ -279,12 +279,12 @@ const formatAmount = (amount: number | null) => {
   <!-- 中間金情報（中間金の場合のみ表示） -->
   <div v-if="formData.invoiceType === 'INTERIM'" class="mb-8">
     <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-orange-500 pb-2"
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2"
     >
       🏗️ 中間金内訳
     </h3>
     <div
-      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-orange-50 p-4 rounded-lg"
+      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-blue-100 p-4 rounded-lg"
     >
       <UiFormRowDisplay
         :model-value="formatAmount(formData.interimWipReceivedWithTax)"
@@ -328,7 +328,7 @@ const formatAmount = (amount: number | null) => {
       💳 入金方法・期日情報
     </h3>
     <div
-      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-blue-50 p-4 rounded-lg"
+      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-blue-100 p-4 rounded-lg"
     >
       <UiFormRowDisplay
         :model-value="paymentMethodLabels"
@@ -368,12 +368,12 @@ const formatAmount = (amount: number | null) => {
     class="mb-8"
   >
     <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-teal-500 pb-2"
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-gray-500 pb-2"
     >
       💵 分割入金内訳
     </h3>
     <div
-      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-teal-50 p-4 rounded-lg"
+      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg"
     >
       <UiFormRowDisplay
         :model-value="formatAmount(formData.cashAmountWithTax)"
@@ -408,12 +408,12 @@ const formatAmount = (amount: number | null) => {
   <!-- でんさい/手形詳細（該当する場合のみ表示） -->
   <div v-if="formData.billIssueDate || formData.billDueDate" class="mb-8">
     <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2"
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2"
     >
       📄 でんさい/手形詳細
     </h3>
     <div
-      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-indigo-50 p-4 rounded-lg"
+      class="flex-col lg:grid lg:grid-cols-2 gap-4 bg-blue-100 p-4 rounded-lg"
     >
       <UiFormRowDisplay
         v-model="formatBillIssueDate"

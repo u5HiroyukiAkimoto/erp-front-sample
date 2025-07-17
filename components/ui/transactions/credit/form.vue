@@ -213,11 +213,13 @@ const showSplitAmountFields = computed(
     <!-- 金額情報 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-purple-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
       >
         💰 金額情報
       </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+      <div
+        class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg"
+      >
         <UiFormRowTextField
           v-model="formData.qualifiedBusinessNumber"
           label="適格事業者番号"
@@ -261,7 +263,7 @@ const showSplitAmountFields = computed(
     <!-- 請求情報 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-green-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
       >
         📊 請求情報
       </h3>
@@ -319,11 +321,13 @@ const showSplitAmountFields = computed(
     <!-- 中間金情報（中間金の場合のみ表示） -->
     <div v-if="isInterimInvoice" class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-orange-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
       >
         🏗️ 中間金内訳
       </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-orange-50 p-4 rounded-lg">
+      <div
+        class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg"
+      >
         <UiFormRowTextField
           v-model="formData.interimWipReceivedWithTax"
           :required="isInterimInvoice"
@@ -373,7 +377,9 @@ const showSplitAmountFields = computed(
       >
         💳 入金方法・期日情報
       </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-blue-50 p-4 rounded-lg">
+      <div
+        class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg"
+      >
         <UiFormRowCheckbox
           v-model="formData.paymentMethod"
           :required="true"
@@ -420,11 +426,11 @@ const showSplitAmountFields = computed(
     <!-- 分割入金情報（現金+でんさい/手形の場合のみ表示） -->
     <div v-if="showSplitAmountFields" class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-teal-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
       >
         💵 分割入金内訳
       </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-teal-50 p-4 rounded-lg">
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
           v-model="formData.cashAmountWithTax"
           :required="showSplitAmountFields"
@@ -470,11 +476,11 @@ const showSplitAmountFields = computed(
     <!-- でんさい/手形詳細（でんさい/手形が選択された場合のみ表示） -->
     <div v-if="areDetailedPaymentFieldsApplicable" class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-indigo-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2"
       >
         📄 でんさい/手形詳細
       </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-indigo-50 p-4 rounded-lg">
+      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowDate
           v-model="formData.billIssueDate"
           :required="areDetailedPaymentFieldsApplicable"
@@ -517,7 +523,7 @@ const showSplitAmountFields = computed(
     <!-- 備考 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-gray-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
       >
         📝 備考
       </h3>
