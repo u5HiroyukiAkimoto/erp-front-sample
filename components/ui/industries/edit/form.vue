@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { initialDepartmentFormData } from '@/stores/departments/edit'
-import type { DepartmentFormData } from '@/stores/departments/types'
+import type { IndustrieFormData } from '@/stores/industries/types'
 
-const formData = defineModel<DepartmentFormData>({
+const formData = defineModel<IndustrieFormData>({
   default: {
-    ...initialDepartmentFormData,
+    code: 0,
+    name: '',
+    abbreviation: '',
   },
 })
 
 const emit = defineEmits(['submit', 'cancel', 'delete'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'administrators-roles-new')
+const isNewPage = computed(() => route.name === 'masters-industries-new')
 
 const handleSubmit = () => {
   emit('submit')
