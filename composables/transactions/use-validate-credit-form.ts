@@ -122,8 +122,62 @@ const FIELD_LABELS: Record<
 export const useValidateCreditForm = () => {
   const validate = (formData: Ref<TransactionCreditFormData>) => {
     const errors: string[] = []
+    const selectedPaymentMethods = formData.value.paymentMethod
 
-    // 基本的な必須項目のバリデーション
+    // 支払い方法の判定
+    const hasCash = selectedPaymentMethods.includes(CASH_NUM)
+    const hasERMCOrBill =
+      selectedPaymentMethods.includes(ERMC_NUM) ||
+      selectedPaymentMethods.includes(NOTE_PAYMENT_NUM)
+    const isSplitPayment =
+      hasCash && hasERMCOrBill && selectedPaymentMethods.length === 2
+    const isInterimInvoice = formData.value.invoiceType === 'INTERIM'
+
+    // ====================================
+    // 1. 基本必須項目のバリデーション
+    // ====================================
+    validateRequiredFields(formData, errors)
+
+    // ====================================
+    // 2. 金額フィールドの形式チェック
+    // ====================================
+    validateAmountFormat(formData, errors)
+
+    // ====================================
+    // 3. 条件付き必須項目のバリデーション
+    // ====================================
+    validateConditionalRequiredFields(formData, selectedPaymentMethods, errors)
+
+    // ====================================
+    // 4. 中間金特有のバリデーション
+    // ====================================
+    if (isInterimInvoice) {
+      validateInterimRequiredFields(formData, errors)
+      validateInterimAmountConsistency(formData, errors)
+    }
+
+    // ====================================
+    // 5. 分割入金特有のバリデーション
+    // ====================================
+    if (isSplitPayment) {
+      validateSplitPaymentRequiredFields(formData, errors)
+      validateSplitPaymentAmountConsistency(formData, errors)
+    }
+
+    return errors
+  }
+
+  // ====================================
+  // バリデーション関数群
+  // ====================================
+
+  /**
+   * 基本必須項目のバリデーション
+   */
+  const validateRequiredFields = (
+    formData: Ref<TransactionCreditFormData>,
+    errors: string[]
+  ) => {
     for (const field of BASE_REQUIRED_FIELDS) {
       const value =
         formData.value[
@@ -132,20 +186,25 @@ export const useValidateCreditForm = () => {
             (typeof BASE_REQUIRED_FIELDS)[number]
           >
         ]
+
       if (
         value === '' ||
         value === null ||
         (Array.isArray(value) && value.length === 0)
       ) {
-        if (field in FIELD_LABELS) {
-          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS])
-        } else {
-          errors.push(field)
-        }
+        const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
+        errors.push(label)
       }
     }
+  }
 
-    // 金額フィールドの小数点チェック
+  /**
+   * 金額フィールドの形式チェック（整数のみ許可）
+   */
+  const validateAmountFormat = (
+    formData: Ref<TransactionCreditFormData>,
+    errors: string[]
+  ) => {
     const amountFields = [
       { field: 'amountPreTax', label: '請求金額（税別）' },
       { field: 'amountWithTax', label: '請求金額（税込）' },
@@ -160,9 +219,16 @@ export const useValidateCreditForm = () => {
         }
       }
     }
+  }
 
-    // 条件付き必須項目のバリデーション
-    const selectedPaymentMethods = formData.value.paymentMethod
+  /**
+   * 条件付き必須項目のバリデーション（入金方法に応じて）
+   */
+  const validateConditionalRequiredFields = (
+    formData: Ref<TransactionCreditFormData>,
+    selectedPaymentMethods: number[],
+    errors: string[]
+  ) => {
     for (const field in CONDITIONAL_REQUIRED_FIELDS_MAP) {
       const key = field as keyof typeof CONDITIONAL_REQUIRED_FIELDS_MAP
       const requiredForMethods = CONDITIONAL_REQUIRED_FIELDS_MAP[key]
@@ -180,37 +246,104 @@ export const useValidateCreditForm = () => {
           value === 0 ||
           (Array.isArray(value) && value.length === 0)
         ) {
-          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+          const label =
+            FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
+          errors.push(label)
         }
       }
     }
+  }
 
-    // 中間金の場合の必須項目バリデーション
-    if (formData.value.invoiceType === 'INTERIM') {
-      for (const field of INTERIM_REQUIRED_FIELDS) {
-        const value = formData.value[field]
-        if (value === null || value === 0 || value === '') {
-          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
-        }
+  /**
+   * 中間金の必須項目バリデーション
+   */
+  const validateInterimRequiredFields = (
+    formData: Ref<TransactionCreditFormData>,
+    errors: string[]
+  ) => {
+    for (const field of INTERIM_REQUIRED_FIELDS) {
+      const value = formData.value[field]
+      if (value === null || value === 0 || value === '') {
+        const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
+        errors.push(label)
       }
     }
+  }
 
-    // 現金+でんさい/手形の場合の必須項目バリデーション
-    const hasCash = selectedPaymentMethods.includes(1) // CASH_NUM
-    const hasERMCOrBill =
-      selectedPaymentMethods.includes(2) || // ERMC_NUM
-      selectedPaymentMethods.includes(3) // NOTE_PAYMENT_NUM
+  /**
+   * 中間金の金額整合性チェック
+   * 未成受入相当額 + 完成出来高相当額 = 請求金額（税込・税別それぞれ）
+   */
+  const validateInterimAmountConsistency = (
+    formData: Ref<TransactionCreditFormData>,
+    errors: string[]
+  ) => {
+    const wipReceivedWithTax = formData.value.interimWipReceivedWithTax || 0
+    const completedWorkWithTax = formData.value.interimCompletedWorkWithTax || 0
+    const wipReceivedPreTax = formData.value.interimWipReceivedPreTax || 0
+    const completedWorkPreTax = formData.value.interimCompletedWorkPreTax || 0
+    const amountWithTax = formData.value.amountWithTax || 0
+    const amountPreTax = formData.value.amountPreTax || 0
 
-    if (hasCash && hasERMCOrBill && selectedPaymentMethods.length === 2) {
-      for (const field of SPLIT_PAYMENT_REQUIRED_FIELDS) {
-        const value = formData.value[field]
-        if (value === null || value === 0 || value === '') {
-          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
-        }
-      }
+    // 税込金額の整合性チェック
+    const totalInterimWithTax = wipReceivedWithTax + completedWorkWithTax
+    if (totalInterimWithTax !== amountWithTax) {
+      errors.push('中間金内訳の税込金額の合計が請求金額（税込）と一致しません')
     }
 
-    return errors
+    // 税別金額の整合性チェック
+    const totalInterimPreTax = wipReceivedPreTax + completedWorkPreTax
+    if (totalInterimPreTax !== amountPreTax) {
+      errors.push('中間金内訳の税別金額の合計が請求金額（税別）と一致しません')
+    }
+  }
+
+  /**
+   * 分割入金の必須項目バリデーション
+   */
+  const validateSplitPaymentRequiredFields = (
+    formData: Ref<TransactionCreditFormData>,
+    errors: string[]
+  ) => {
+    for (const field of SPLIT_PAYMENT_REQUIRED_FIELDS) {
+      const value = formData.value[field]
+      if (value === null || value === 0 || value === '') {
+        const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
+        errors.push(label)
+      }
+    }
+  }
+
+  /**
+   * 分割入金の金額整合性チェック
+   * 現金振込額 + でんさい/手形振込額 = 請求金額（税込・税別それぞれ）
+   */
+  const validateSplitPaymentAmountConsistency = (
+    formData: Ref<TransactionCreditFormData>,
+    errors: string[]
+  ) => {
+    const cashAmountWithTax = formData.value.cashAmountWithTax || 0
+    const billAmountWithTax = formData.value.billAmountWithTax || 0
+    const cashAmountPreTax = formData.value.cashAmountPreTax || 0
+    const billAmountPreTax = formData.value.billAmountPreTax || 0
+    const amountWithTax = formData.value.amountWithTax || 0
+    const amountPreTax = formData.value.amountPreTax || 0
+
+    // 税込金額の整合性チェック
+    const totalSplitWithTax = cashAmountWithTax + billAmountWithTax
+    if (totalSplitWithTax !== amountWithTax) {
+      errors.push(
+        '分割入金内訳の税込金額の合計が請求金額（税込）と一致しません'
+      )
+    }
+
+    // 税別金額の整合性チェック
+    const totalSplitPreTax = cashAmountPreTax + billAmountPreTax
+    if (totalSplitPreTax !== amountPreTax) {
+      errors.push(
+        '分割入金内訳の税別金額の合計が請求金額（税別）と一致しません'
+      )
+    }
   }
 
   return { validate }
