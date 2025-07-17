@@ -115,6 +115,20 @@ const billRatioLabel = computed(() => {
   return `${formData.value.billRatio}%`
 })
 
+const formatCashCreditConfirmationDate = computed(() => {
+  if (formData.value.cashCreditConfirmationDate === '-') return '-'
+  return formData.value.cashCreditConfirmationDate
+    ? dayjs(formData.value.cashCreditConfirmationDate).format('YYYY/MM/DD')
+    : ''
+})
+
+const formatBillCreditConfirmationDate = computed(() => {
+  if (formData.value.billCreditConfirmationDate === '-') return '-'
+  return formData.value.billCreditConfirmationDate
+    ? dayjs(formData.value.billCreditConfirmationDate).format('YYYY/MM/DD')
+    : ''
+})
+
 const formatAmount = (amount: number | null) => {
   return amount ? amount.toLocaleString() : '-'
 }
@@ -187,6 +201,39 @@ const formatAmount = (amount: number | null) => {
       append-text="円"
     />
 
+    <!-- 中間金フィールド -->
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.interimWipReceivedWithTax)"
+      label="中間金内 未成受入相当額（税込）"
+      tooltip="中間金内 未成受入相当額（税込）"
+      class="border-b lg:border-r"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.interimCompletedWorkWithTax)"
+      label="中間金内 完成出来高相当額（税込）"
+      tooltip="中間金内 完成出来高相当額（税込）"
+      class="border-b lg:border-r lg:border-l"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.interimWipReceivedPreTax)"
+      label="中間金内 未成受入相当額（税別）"
+      tooltip="中間金内 未成受入相当額（税別）"
+      class="border-b lg:border-r"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.interimCompletedWorkPreTax)"
+      label="中間金内 完成出来高相当額（税別）"
+      tooltip="中間金内 完成出来高相当額（税別）"
+      class="border-b lg:border-r lg:border-l"
+      append-text="円"
+    />
+
     <UiFormRowDisplay
       v-model="formData.invoiceNumber"
       label="請求書番号"
@@ -228,6 +275,48 @@ const formatAmount = (amount: number | null) => {
     <UiFormRowDisplay
       v-model="formatCreditDate"
       label="入金日"
+      class="border-b lg:border-r"
+    />
+
+    <!-- 分割金額フィールド -->
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.cashAmountWithTax)"
+      label="現金振込額（税込）"
+      class="border-b lg:border-r lg:border-l"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.billAmountWithTax)"
+      label="でんさい/手形 振込額（税込）"
+      class="border-b lg:border-r"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.cashAmountPreTax)"
+      label="現金振込額（税別）"
+      class="border-b lg:border-r lg:border-l"
+      append-text="円"
+    />
+
+    <UiFormRowDisplay
+      :model-value="formatAmount(formData.billAmountPreTax)"
+      label="でんさい/手形 振込額（税別）"
+      class="border-b lg:border-r"
+      append-text="円"
+    />
+
+    <!-- 入金確認日フィールド -->
+    <UiFormRowDisplay
+      v-model="formatCashCreditConfirmationDate"
+      label="現金入金確認日"
+      class="border-b lg:border-r lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      v-model="formatBillCreditConfirmationDate"
+      label="でんさい/手形入金確認日"
       class="border-b lg:border-r"
     />
 

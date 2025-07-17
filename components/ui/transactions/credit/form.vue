@@ -143,6 +143,16 @@ const taxRateOptions = computed(() => {
     option.value === 'STANDARD_8' ? { ...option, active: false } : option
   )
 })
+
+// 中間金フィールドの表示条件
+const isInterimInvoice = computed(
+  () => formData.value.invoiceType === 'INTERIM'
+)
+
+// 現金とでんさい/手形の組み合わせの時に分割金額フィールドを表示
+const showSplitAmountFields = computed(
+  () => isCashAndErmc.value || isCashAndNotePayment.value
+)
 </script>
 
 <template>
@@ -238,6 +248,55 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r lg:border-l"
       />
 
+      <!-- 中間金フィールド -->
+      <UiFormRowTextField
+        v-model="formData.interimWipReceivedWithTax"
+        :required="isInterimInvoice"
+        :disabled="!isInterimInvoice"
+        type="number"
+        label="中間金内 未成受入相当額（税込）"
+        tooltip="中間金内 未成受入相当額（税込）を入力"
+        placeholder="例: 500000"
+        append-text="円"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.interimCompletedWorkWithTax"
+        :required="isInterimInvoice"
+        :disabled="!isInterimInvoice"
+        type="number"
+        label="中間金内 完成出来高相当額（税込）"
+        tooltip="中間金内 完成出来高相当額（税込）を入力"
+        placeholder="例: 500000"
+        append-text="円"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.interimWipReceivedPreTax"
+        :required="isInterimInvoice"
+        :disabled="!isInterimInvoice"
+        type="number"
+        label="中間金内 未成受入相当額（税別）"
+        tooltip="中間金内 未成受入相当額（税別）を入力"
+        placeholder="例: 454545"
+        append-text="円"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.interimCompletedWorkPreTax"
+        :required="isInterimInvoice"
+        :disabled="!isInterimInvoice"
+        type="number"
+        label="中間金内 完成出来高相当額（税別）"
+        tooltip="中間金内 完成出来高相当額（税別）を入力"
+        placeholder="例: 454545"
+        append-text="円"
+        class="border-b lg:border-r lg:border-l"
+      />
+
       <UiFormRowTextField
         v-model="formData.invoiceNumber"
         :required="true"
@@ -300,6 +359,25 @@ const taxRateOptions = computed(() => {
         class="border-b lg:border-r"
       />
 
+      <!-- 現金入金確認日とでんさい/手形入金確認日 -->
+      <UiFormRowDate
+        v-model="formData.cashCreditConfirmationDate"
+        :disabled="!isCashSelected"
+        label="現金入金確認日"
+        tooltip="現金入金確認日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowDate
+        v-model="formData.billCreditConfirmationDate"
+        :disabled="!isErmcSelected && !isNotePaymentSelected"
+        label="でんさい/手形入金確認日"
+        tooltip="でんさい/手形入金確認日を入力"
+        placeholder="例: 2023/11/30"
+        class="border-b lg:border-r"
+      />
+
       <UiFormRowCheckbox
         v-model="formData.paymentMethod"
         :required="true"
@@ -307,6 +385,68 @@ const taxRateOptions = computed(() => {
         label="入金方法"
         tooltip="入金方法を選択"
         class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowRadio
+        v-model="formData.siteData"
+        :required="areDetailedPaymentFieldsApplicable"
+        :is-editable="areDetailedPaymentFieldsApplicable"
+        :disabled="!areDetailedPaymentFieldsApplicable"
+        :options="SITE_OPTIONS"
+        label="でんさい/手形比率"
+        tooltip="でんさい/手形比率を30, 60, 90, 120日から選択または入力"
+        placeholder="例: 30"
+        append-text="%"
+        class="border-b lg:border-r"
+      />
+
+      <!-- 現金とでんさい/手形の分割金額フィールド -->
+      <UiFormRowTextField
+        v-model="formData.cashAmountWithTax"
+        :required="showSplitAmountFields"
+        :disabled="!showSplitAmountFields"
+        type="number"
+        label="現金振込額（税込）"
+        tooltip="現金振込額（税込）を入力"
+        placeholder="例: 500000"
+        append-text="円"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.billAmountWithTax"
+        :required="showSplitAmountFields"
+        :disabled="!showSplitAmountFields"
+        type="number"
+        label="でんさい/手形 振込額（税込）"
+        tooltip="でんさい/手形 振込額（税込）を入力"
+        placeholder="例: 500000"
+        append-text="円"
+        class="border-b lg:border-r"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.cashAmountPreTax"
+        :required="showSplitAmountFields"
+        :disabled="!showSplitAmountFields"
+        type="number"
+        label="現金振込額（税別）"
+        tooltip="現金振込額（税別）を入力"
+        placeholder="例: 454545"
+        append-text="円"
+        class="border-b lg:border-r lg:border-l"
+      />
+
+      <UiFormRowTextField
+        v-model="formData.billAmountPreTax"
+        :required="showSplitAmountFields"
+        :disabled="!showSplitAmountFields"
+        type="number"
+        label="でんさい/手形 振込額（税別）"
+        tooltip="でんさい/手形 振込額（税別）を入力"
+        placeholder="例: 454545"
+        append-text="円"
+        class="border-b lg:border-r"
       />
 
       <UiFormRowDate

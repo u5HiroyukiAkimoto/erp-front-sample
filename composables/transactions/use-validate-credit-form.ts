@@ -41,6 +41,22 @@ const CONDITIONAL_REQUIRED_FIELDS_MAP = {
   readonly number[]
 >
 
+// 中間金の場合に必須となるフィールド
+const INTERIM_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
+  'interimWipReceivedWithTax',
+  'interimWipReceivedPreTax',
+  'interimCompletedWorkWithTax',
+  'interimCompletedWorkPreTax',
+]
+
+// 現金+でんさい/手形の場合に必須となるフィールド
+const SPLIT_PAYMENT_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
+  'cashAmountWithTax',
+  'cashAmountPreTax',
+  'billAmountWithTax',
+  'billAmountPreTax',
+]
+
 type RequiredLabelKeys =
   | 'orderNumber'
   | 'orderId'
@@ -61,6 +77,14 @@ type RequiredLabelKeys =
   | 'siteData'
   | 'billIssueDate'
   | 'billDueDate'
+  | 'interimWipReceivedWithTax'
+  | 'interimWipReceivedPreTax'
+  | 'interimCompletedWorkWithTax'
+  | 'interimCompletedWorkPreTax'
+  | 'cashAmountWithTax'
+  | 'cashAmountPreTax'
+  | 'billAmountWithTax'
+  | 'billAmountPreTax'
 
 const FIELD_LABELS: Record<
   keyof Pick<TransactionCreditFormData, RequiredLabelKeys>,
@@ -85,6 +109,14 @@ const FIELD_LABELS: Record<
   siteData: 'サイト',
   billIssueDate: '発生日',
   billDueDate: '支払期日',
+  interimWipReceivedWithTax: '中間金内 未成受入相当額（税込）',
+  interimWipReceivedPreTax: '中間金内 未成受入相当額（税別）',
+  interimCompletedWorkWithTax: '中間金内 完成出来高相当額（税込）',
+  interimCompletedWorkPreTax: '中間金内 完成出来高相当額（税別）',
+  cashAmountWithTax: '現金振込額（税込）',
+  cashAmountPreTax: '現金振込額（税別）',
+  billAmountWithTax: 'でんさい/手形 振込額（税込）',
+  billAmountPreTax: 'でんさい/手形 振込額（税別）',
 }
 
 export const useValidateCreditForm = () => {
@@ -152,6 +184,32 @@ export const useValidateCreditForm = () => {
         }
       }
     }
+
+    // 中間金の場合の必須項目バリデーション
+    if (formData.value.invoiceType === 'INTERIM') {
+      for (const field of INTERIM_REQUIRED_FIELDS) {
+        const value = formData.value[field]
+        if (value === null || value === 0 || value === '') {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+        }
+      }
+    }
+
+    // 現金+でんさい/手形の場合の必須項目バリデーション
+    const hasCash = selectedPaymentMethods.includes(1) // CASH_NUM
+    const hasERMCOrBill =
+      selectedPaymentMethods.includes(2) || // ERMC_NUM
+      selectedPaymentMethods.includes(3) // NOTE_PAYMENT_NUM
+
+    if (hasCash && hasERMCOrBill && selectedPaymentMethods.length === 2) {
+      for (const field of SPLIT_PAYMENT_REQUIRED_FIELDS) {
+        const value = formData.value[field]
+        if (value === null || value === 0 || value === '') {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+        }
+      }
+    }
+
     return errors
   }
 

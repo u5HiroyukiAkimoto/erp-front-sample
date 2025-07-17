@@ -29,6 +29,11 @@ export type TransactionCreditFormData = {
   taxRate: TaxRate | null // 税率
   amountPreTax: number | null // 請求金額（税別）
   amountWithTax: number | null // 請求金額（税込）
+  // 中間金関連の金額情報
+  interimWipReceivedWithTax: number | null // 中間金内 未成受入相当額（税込）
+  interimWipReceivedPreTax: number | null // 中間金内 未成受入相当額（税別）
+  interimCompletedWorkWithTax: number | null // 中間金内 完成出来高相当額（税込）
+  interimCompletedWorkPreTax: number | null // 中間金内 完成出来高相当額（税別）
   // 請求情報
   creditDate: string // 入金日
   qualifiedBusinessNumber: string // 適格事業者番号
@@ -39,6 +44,14 @@ export type TransactionCreditFormData = {
   invoiceType: InvoiceType // 請求種別
   categoryId: number // 科目ID
   paymentMethod: number[] // 複数選択可能
+  // 現金・でんさい/手形の金額情報
+  cashAmountWithTax: number | null // 現金振込額（税込）
+  cashAmountPreTax: number | null // 現金振込額（税別）
+  billAmountWithTax: number | null // でんさい/手形 振込額（税込）
+  billAmountPreTax: number | null // でんさい/手形 振込額（税別）
+  // 入金確認日
+  cashCreditConfirmationDate: string // 現金入金確認日
+  billCreditConfirmationDate: string // でんさい/手形入金確認日
   expectedCreditDate: string // 入金予定日
   billIssueDate: string // 発生日
   siteData: number | null // サイト
