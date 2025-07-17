@@ -36,7 +36,7 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersRolesEditForm />
+      <ContainersSuppliersEditForm />
     </v-card-item>
   </v-card>
 
