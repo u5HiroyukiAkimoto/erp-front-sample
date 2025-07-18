@@ -220,15 +220,16 @@ const handleSupplierChange = () => {
 
   if (!selectedSupplier) return
 
-  // 支払予定日を計算（monthlyPaymentDueDateがある場合のみ）
-  if (selectedSupplier.monthlyPaymentDueDate) {
-    const dueDate = calculatePaymentDate(selectedSupplier.monthlyPaymentDueDate)
+  // FIXME: マスター対応でこちらも修正する
+  // 支払予定日を計算（monthlyDebitDayがある場合のみ）
+  if (selectedSupplier.monthlyDebitDay) {
+    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
     updateExpectedCreditDate(dueDate)
   }
 
   // 適格事業者番号が設定されている場合、適格事業者番号をセットし、請求金額リセット
-  if (selectedSupplier.qualifiedBusinessCode) {
-    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessCode)
+  if (selectedSupplier.qualifiedBusinessNumber) {
+    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessNumber)
     updateAmountWithTax(0)
     updateAmountPreTax(0)
   }
