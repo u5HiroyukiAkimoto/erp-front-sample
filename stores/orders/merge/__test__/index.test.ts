@@ -80,6 +80,7 @@ describe('useOrderMergeStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
+        siteId: 'SITE001',
         projectName: 'プロジェクトA',
         supplierName: '建設株式会社',
         creditsCount: 5,

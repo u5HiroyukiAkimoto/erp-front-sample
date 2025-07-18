@@ -23,6 +23,7 @@ export const useOrderStore = defineStore('order', () => {
       id: order.id,
       code: order.code,
       name: order.name,
+      siteId: order.site_id,
       projectName: order.project_name,
       supplierName: order.supplier_name,
       creditsCount: order.credits_count,
@@ -37,6 +38,7 @@ export const useOrderStore = defineStore('order', () => {
     const fieldMapping: Record<keyof SearchOrders, keyof GetOrdersParams> = {
       code: 'code',
       name: 'name',
+      siteId: 'site-id',
       projectName: 'project-name',
       departmentId: 'department-id',
       managerName: 'manager-name',
@@ -61,6 +63,7 @@ export const useOrderStore = defineStore('order', () => {
       id: order.id,
       code: order.code,
       name: order.name,
+      siteId: order.site_id,
       projectName: order.project_name,
       supplierName: order.supplier_name,
       creditsCount: order.credits_count,
