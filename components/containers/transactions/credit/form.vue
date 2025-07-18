@@ -204,15 +204,15 @@ const handleSupplierChange = () => {
 
   if (!selectedSupplier) return
 
-  // 支払予定日を計算（monthlyDebitDayがある場合のみ）
-  if (selectedSupplier.monthlyDebitDay) {
-    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
+  // 支払予定日を計算（monthlyPaymentDueDateがある場合のみ）
+  if (selectedSupplier.monthlyPaymentDueDate) {
+    const dueDate = calculatePaymentDate(selectedSupplier.monthlyPaymentDueDate)
     updateExpectedCreditDate(dueDate)
   }
 
   // 適格事業者番号が設定されている場合、適格事業者番号をセットし、請求金額リセット
-  if (selectedSupplier.qualifiedBusinessNumber) {
-    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessNumber)
+  if (selectedSupplier.qualifiedBusinessCode) {
+    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessCode)
     updateAmountWithTax(0)
     updateAmountPreTax(0)
   }
