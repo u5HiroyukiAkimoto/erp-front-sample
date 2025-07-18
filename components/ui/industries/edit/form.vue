@@ -3,9 +3,8 @@ import type { IndustrieFormData } from '@/stores/industries/types'
 
 const formData = defineModel<IndustrieFormData>({
   default: {
-    code: 0,
+    code: '',
     name: '',
-    abbreviation: '',
   },
 })
 
@@ -23,31 +22,22 @@ const handleSubmit = () => {
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-1">
       <UiFormRowTextField
-        v-model="formData.code"
+        v-model="formData.name"
         :required="true"
         :full-width="true"
-        label="部門ID"
-        tooltip="部門IDを入力"
+        label="建設業業種コード"
+        tooltip="建設業業種コードを入力"
         placeholder="例: 123"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:col-span-2 lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.name"
         :required="true"
         :full-width="true"
-        label="部門名"
-        tooltip="部門名を入力"
-        placeholder="例: 部門名1"
+        label="建設業業種名"
+        tooltip="建設業業種名を入力"
+        placeholder="例: 土木工事業"
         class="lg:col-span-2 lg:border-l lg:border-r border-t"
-      />
-      <UiFormRowTextField
-        v-model="formData.abbreviation"
-        :required="true"
-        :full-width="true"
-        label="部門略称"
-        tooltip="部門略称を入力"
-        placeholder="例: 略称1"
-        class="lg:col-span-2 lg:border-l lg:border-r border-t border-b"
       />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
