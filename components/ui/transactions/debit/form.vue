@@ -37,6 +37,7 @@ const emit = defineEmits([
   'tax-rate-changed',
   'qualified-business-number-changed',
   'supplier-changed',
+  'payment-method-changed',
 ])
 
 const route = useRoute()
@@ -60,6 +61,11 @@ const handleQualifiedBusinessNumberChange = () => {
 // 支払先変更時のハンドラー
 const handleSupplierChange = () => {
   emit('supplier-changed')
+}
+
+// 支払方法変更時のハンドラー
+const handlePaymentMethodChange = () => {
+  emit('payment-method-changed')
 }
 
 // フォーム送信
@@ -301,6 +307,7 @@ const taxRateOptions = computed(() => {
           :options="paymentMethods"
           label="支払方法"
           tooltip="支払方法を選択"
+          @update:model-value="handlePaymentMethodChange"
         />
 
         <UiFormRowDate

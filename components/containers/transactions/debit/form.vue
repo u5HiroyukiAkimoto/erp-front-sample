@@ -102,38 +102,35 @@ watch(
   }
 )
 
-// 支払方法の変更を監視
-watch(
-  () => formData.value.paymentMethod,
-  (newVal) => {
-    if (newVal === undefined) return
+// 支払方法変更時の処理
+const handlePaymentMethodChange = () => {
+  const paymentMethod = formData.value.paymentMethod
+  if (!paymentMethod) return
 
-    const newIncludesCash = newVal.includes(CASH_NUM)
-    const newIncludesERMC = newVal.includes(ERMC_NUM)
-    const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
+  const newIncludesCash = paymentMethod.includes(CASH_NUM)
+  const newIncludesERMC = paymentMethod.includes(ERMC_NUM)
+  const newIncludesNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
 
-    // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
-    // それ以外（手形のみ、でんさいのみ）はクリア
-    if (
-      !(newIncludesCash && newVal.length > 0) &&
-      (newIncludesERMC || newIncludesNotePayment) &&
-      newVal.length <= 1
-    ) {
-      updateExpectedDebitDate('')
-    }
+  // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
+  // それ以外（手形のみ、でんさいのみ）はクリア
+  if (
+    !(newIncludesCash && paymentMethod.length > 0) &&
+    (newIncludesERMC || newIncludesNotePayment) &&
+    paymentMethod.length <= 1
+  ) {
+    updateExpectedDebitDate('')
+  }
 
-    // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-    if (!newIncludesNotePayment && !newIncludesERMC) {
-      updateBillFields({
-        billIssueDate: '',
-        siteData: 0,
-        billDueDate: '',
-        billRatio: 0,
-      })
-    }
-  },
-  { deep: true }
-)
+  // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
+  if (!newIncludesNotePayment && !newIncludesERMC) {
+    updateBillFields({
+      billIssueDate: '',
+      siteData: 0,
+      billDueDate: '',
+      billRatio: 0,
+    })
+  }
+}
 
 const { validate } = useValidateDebitForm()
 
@@ -207,15 +204,15 @@ const handleSupplierChange = () => {
 
   if (!selectedSupplier) return
 
-  // 支払予定日を計算（monthlyDebitDayがある場合のみ）
-  if (selectedSupplier.monthlyDebitDay) {
-    const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
+  // 支払予定日を計算（monthlyPaymentDueDateがある場合のみ）
+  if (selectedSupplier.monthlyPaymentDueDate) {
+    const dueDate = calculatePaymentDate(selectedSupplier.monthlyPaymentDueDate)
     updateExpectedDebitDate(dueDate)
   }
 
   // 適格事業者番号が設定されている場合、適格事業者番号をセットし、請求金額リセット
-  if (selectedSupplier.qualifiedBusinessNumber) {
-    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessNumber)
+  if (selectedSupplier.qualifiedBusinessCode) {
+    updateQualifiedBusinessNumber(selectedSupplier.qualifiedBusinessCode)
     updateAmountWithTax(0)
     updateAmountPreTax(0)
   }
@@ -234,6 +231,7 @@ const handleSupplierChange = () => {
     @tax-rate-changed="handleTaxRateChange"
     @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
     @supplier-changed="handleSupplierChange"
+    @payment-method-changed="handlePaymentMethodChange"
   />
 
   <UiTransactionsDebitReadonly
