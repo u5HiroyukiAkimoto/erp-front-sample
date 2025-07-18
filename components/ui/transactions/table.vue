@@ -90,8 +90,8 @@ const pageText = (page: number, itemsPerPage: number) => {
       >{{ formatTextOrDash(item.project) }}
     </template>
 
-    <template #[`item.siteCode`]="{ item }"
-      >{{ formatTextOrDash(item.siteCode) }}
+    <template #[`item.siteId`]="{ item }"
+      >{{ formatTextOrDash(item.siteId) }}
     </template>
 
     <template #[`item.code`]="{ item }"

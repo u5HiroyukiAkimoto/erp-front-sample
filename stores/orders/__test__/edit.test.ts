@@ -41,7 +41,7 @@ describe('useOrderEditStore', () => {
       // orderの値を変更
       store.order.code = 'TEST001'
       store.order.name = 'テストオーダー'
-      store.order.siteId = 1
+      store.order.siteId = 'SITE001'
 
       // リセット実行
       store.resetOrder()
@@ -55,10 +55,7 @@ describe('useOrderEditStore', () => {
       id: 1,
       code: 'ORD001',
       name: '東京本社ビル建設',
-      site: {
-        id: 1,
-        code: 'SITE001',
-      },
+      site_id: 'SITE001',
       project: {
         id: 1,
         code: 'PROJ001',
@@ -89,8 +86,7 @@ describe('useOrderEditStore', () => {
         code: 'ORD001',
         department: '', // APIの修正待ちのため空文字
         name: '東京本社ビル建設',
-        siteId: 1,
-        siteCode: 'SITE001',
+        siteId: 'SITE001',
         projectId: 1,
         projectCode: 'PROJ001',
         projectName: 'プロジェクトA',
@@ -102,12 +98,12 @@ describe('useOrderEditStore', () => {
       })
     })
 
-    it('site、projectがnullの場合も正しく処理できる', async () => {
+    it('siteが空文字、projectがnullの場合も正しく処理できる', async () => {
       const mockResponseWithoutSiteProject: GetOrderResponseById = {
         id: 2,
         code: 'ORD002',
         name: 'テストオーダー',
-        site: null,
+        site_id: '',
         project: {
           id: 1,
           code: 'PROJ001',
@@ -134,8 +130,7 @@ describe('useOrderEditStore', () => {
         code: 'ORD002',
         department: '',
         name: 'テストオーダー',
-        siteId: null,
-        siteCode: '',
+        siteId: '',
         projectId: 1,
         projectCode: 'PROJ001',
         projectName: 'デフォルトプロジェクト',
@@ -163,7 +158,7 @@ describe('useOrderEditStore', () => {
       // orderの値を設定
       store.order.code = 'NEW001'
       store.order.name = '新規オーダー'
-      store.order.siteId = 1
+      store.order.siteId = 'SITE001'
       store.order.projectId = 2
       store.order.constructionStatusId = 1
       store.order.isSbRelated = true
@@ -173,7 +168,7 @@ describe('useOrderEditStore', () => {
       expect(mockPost).toHaveBeenCalledWith('/v1/orders', {
         code: 'NEW001',
         name: '新規オーダー',
-        site_id: 1,
+        site_id: 'SITE001',
         project_id: 2,
         order_status_id: 1,
         is_sb_related: true,
@@ -192,7 +187,7 @@ describe('useOrderEditStore', () => {
       expect(mockPost).toHaveBeenCalledWith('/v1/orders', {
         code: 'MINIMAL001',
         name: 'ミニマルオーダー',
-        site_id: 0,
+        site_id: '',
         project_id: 0,
         order_status_id: 0,
         is_sb_related: false,
@@ -214,7 +209,7 @@ describe('useOrderEditStore', () => {
       // orderの値を設定
       store.order.code = 'UPD001'
       store.order.name = '更新オーダー'
-      store.order.siteId = 3
+      store.order.siteId = 'SITE001'
       store.order.projectId = 4
       store.order.constructionStatusId = 2
       store.order.isSbRelated = false
@@ -224,7 +219,7 @@ describe('useOrderEditStore', () => {
       expect(mockPut).toHaveBeenCalledWith('/v1/orders/1', {
         code: 'UPD001',
         name: '更新オーダー',
-        site_id: 3,
+        site_id: 'SITE001',
         project_id: 4,
         order_status_id: 2,
         is_sb_related: false,

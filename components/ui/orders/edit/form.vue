@@ -7,17 +7,14 @@ import {
 import type {
   OrderData as OrdersEditData,
   ProjectOption,
-  SiteOption,
 } from '@/components/containers/orders/edit/types'
 
 type Props = {
   projects?: ProjectOption[]
-  sites?: SiteOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
   projects: () => [],
-  sites: () => [],
 })
 
 const formData = defineModel<OrdersEditData>({
@@ -47,12 +44,12 @@ const handleSubmit = () => {
         class="lg:border-l lg:border-r border-t"
       />
 
-      <UiFormRowAutocomplete
+      <UiFormRowTextField
         v-model="formData.siteId"
+        :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
-        placeholder="例: 123456"
-        :items="props.sites"
+        placeholder="例: site123"
         class="lg:border-r border-t"
       />
 

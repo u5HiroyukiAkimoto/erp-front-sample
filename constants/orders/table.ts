@@ -10,7 +10,7 @@ export const ORDER_TABLE_HEADERS = [
   },
   {
     title: 'サイトID',
-    value: 'siteCode',
+    value: 'siteId',
     sortable: true,
     color: 'primary',
     headerProps: { class: '!bg-primary-light' },

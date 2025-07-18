@@ -7,7 +7,7 @@ export const useOrderSearchQuery = () => {
   const apiToSearchMap: Record<keyof GetOrdersParams, keyof SearchOrders> = {
     'department-id': 'departmentId',
     'project-name': 'projectName',
-    'site-code': 'siteCode',
+    'site-id': 'siteId',
     code: 'code',
     name: 'name',
     'construction-status': 'constructionStatus',
@@ -61,7 +61,7 @@ export const useOrderSearchQuery = () => {
     const baseData: GetOrdersParams = {
       'department-id': searchConditions.departmentId || undefined,
       'project-name': searchConditions.projectName || undefined,
-      'site-code': searchConditions.siteCode || undefined,
+      'site-id': searchConditions.siteId || undefined,
       code: searchConditions.code || undefined,
       name: searchConditions.name || undefined,
       'construction-status': searchConditions.constructionStatus || undefined,

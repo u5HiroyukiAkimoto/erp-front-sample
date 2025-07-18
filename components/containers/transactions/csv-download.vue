@@ -23,7 +23,7 @@ const formatterMap = {
   projectCode: formatTextOrDash,
   code: formatTextOrDash,
   constructionName: formatTextOrDash,
-  siteCode: formatTextOrDash,
+  siteId: formatTextOrDash,
   creditOrderNumber: formatTextOrDash,
   creditSupplierId: formatTextOrDash,
   creditSupplierName: formatTextOrDash,

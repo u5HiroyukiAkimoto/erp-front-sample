@@ -33,7 +33,7 @@ describe('useOrderStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
-        site_code: 'SITE001',
+        site_id: 'SITE001',
         project_name: 'プロジェクトA',
         supplier_name: '建設株式会社',
         credits_count: 5,
@@ -45,7 +45,7 @@ describe('useOrderStore', () => {
         id: 2,
         code: 'ORD002',
         name: '大阪支社改修',
-        site_code: 'SITE002',
+        site_id: 'SITE002',
         project_name: 'プロジェクトB',
         supplier_name: '改修工業',
         credits_count: 2,
@@ -68,7 +68,7 @@ describe('useOrderStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
-        siteCode: 'SITE001',
+        siteId: 'SITE001',
         projectName: 'プロジェクトA',
         supplierName: '建設株式会社',
         creditsCount: 5,
@@ -126,7 +126,7 @@ describe('useOrderStore', () => {
         id: 1,
         code: 'ORD001',
         name: '東京本社ビル建設',
-        site_code: 'SITE001',
+        site_id: 'SITE001',
         project_name: 'プロジェクトA',
         supplier_name: '建設株式会社',
         credits_count: 5,
@@ -141,7 +141,7 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '東京本社',
-        siteCode: 'SITE001',
+        siteId: 'SITE001',
         projectName: 'プロジェクトA',
         departmentId: '1',
         managerName: '田中太郎',
@@ -154,7 +154,7 @@ describe('useOrderStore', () => {
         params: {
           code: 'ORD001',
           name: '東京本社',
-          'site-code': 'SITE001',
+          'site-id': 'SITE001',
           'project-name': 'プロジェクトA',
           'department-id': '1',
           'manager-name': '田中太郎',
@@ -169,7 +169,7 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: '',
         name: '',
-        siteCode: '',
+        siteId: '',
         projectName: '',
         departmentId: null,
         managerName: '',
@@ -189,7 +189,7 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '',
-        siteCode: 'SITE001',
+        siteId: 'SITE001',
         projectName: '',
         departmentId: null,
         managerName: '',
@@ -201,7 +201,7 @@ describe('useOrderStore', () => {
       expect(mockGet).toHaveBeenCalledWith('/v1/orders', {
         params: {
           code: 'ORD001',
-          'site-code': 'SITE001',
+          'site-id': 'SITE001',
           'construction-status': '進行中',
         },
       })
@@ -214,7 +214,7 @@ describe('useOrderStore', () => {
       const searchConditions: SearchOrders = {
         code: 'ORD001',
         name: '',
-        siteCode: '',
+        siteId: 'SITE001',
         projectName: '',
         departmentId: null,
         managerName: '',
