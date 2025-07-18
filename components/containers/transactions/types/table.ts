@@ -29,6 +29,14 @@ export type TransactionsTableItem = {
   creditQualifiedBusinessNumber: string | null
   creditInvoiceAmountPreTax: number | null // .toLocaleString()
   creditInvoiceAmountWithTax: number | null // .toLocaleString()
+  creditInterimWipReceivedWithTax: number | null // 中間金内 未成受入相当額（税込）
+  creditInterimWipReceivedPreTax: number | null // 中間金内 未成受入相当額（税別）
+  creditInterimCompletedWorkWithTax: number | null // 中間金内 完成出来高相当額（税込）
+  creditInterimCompletedWorkPreTax: number | null // 中間金内 完成出来高相当額（税別）
+  creditCashAmountWithTax: number | null // 現金振込額（税込）
+  creditCashAmountPreTax: number | null // 現金振込額（税別）
+  creditBillAmountWithTax: number | null // でんさい/手形 振込額（税込）
+  creditBillAmountPreTax: number | null // でんさい/手形 振込額（税別）
   creditTaxCategory: CreditTaxCategory | null
   creditTaxRate: TaxRate | null
   creditRecordingDate: string | null

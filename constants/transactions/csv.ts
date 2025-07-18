@@ -28,6 +28,32 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '適格事業者番号', value: 'creditQualifiedBusinessNumber' },
       { title: '金額(税別)', value: 'creditInvoiceAmountPreTax' },
       { title: '金額(税込)', value: 'creditInvoiceAmountWithTax' },
+      {
+        title: '中間金内 未成受入相当額（税込）',
+        value: 'creditInterimWipReceivedWithTax',
+      },
+      {
+        title: '中間金内 未成受入相当額（税別）',
+        value: 'creditInterimWipReceivedPreTax',
+      },
+      {
+        title: '中間金内 完成出来高相当額（税込）',
+        value: 'creditInterimCompletedWorkWithTax',
+      },
+      {
+        title: '中間金内 完成出来高相当額（税別）',
+        value: 'creditInterimCompletedWorkPreTax',
+      },
+      { title: '現金振込額（税込）', value: 'creditCashAmountWithTax' },
+      { title: '現金振込額（税別）', value: 'creditCashAmountPreTax' },
+      {
+        title: 'でんさい/手形 振込額（税込）',
+        value: 'creditBillAmountWithTax',
+      },
+      {
+        title: 'でんさい/手形 振込額（税別）',
+        value: 'creditBillAmountPreTax',
+      },
       { title: '課税区分', value: 'creditTaxCategory' },
       { title: '税率', value: 'creditTaxRate' },
       { title: '計上日 (YYYY-MM-DD)', value: 'creditRecordingDate' },
