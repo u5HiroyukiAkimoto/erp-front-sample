@@ -33,9 +33,7 @@ const fetching = ref(false)
 onMounted(async () => {
   resetForm()
   fetching.value = true
-  await fetchData()
-  await fetchOrderList()
-  await fetchSupplierList()
+  await Promise.all([fetchData(), fetchOrderList(), fetchSupplierList()])
   fetching.value = false
 })
 
