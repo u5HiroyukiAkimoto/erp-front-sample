@@ -263,7 +263,8 @@ export const useValidateCreditForm = () => {
   ) => {
     for (const field of INTERIM_REQUIRED_FIELDS) {
       const value = formData.value[field]
-      if (value === null || value === 0 || value === '') {
+      const numValue = Number(value)
+      if (value === null || value === '' || numValue === 0 || isNaN(numValue)) {
         const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
         errors.push(label)
       }
@@ -278,12 +279,16 @@ export const useValidateCreditForm = () => {
     formData: Ref<TransactionCreditFormData>,
     errors: string[]
   ) => {
-    const wipReceivedWithTax = formData.value.interimWipReceivedWithTax || 0
-    const completedWorkWithTax = formData.value.interimCompletedWorkWithTax || 0
-    const wipReceivedPreTax = formData.value.interimWipReceivedPreTax || 0
-    const completedWorkPreTax = formData.value.interimCompletedWorkPreTax || 0
-    const amountWithTax = formData.value.amountWithTax || 0
-    const amountPreTax = formData.value.amountPreTax || 0
+    const wipReceivedWithTax =
+      Number(formData.value.interimWipReceivedWithTax) || 0
+    const completedWorkWithTax =
+      Number(formData.value.interimCompletedWorkWithTax) || 0
+    const wipReceivedPreTax =
+      Number(formData.value.interimWipReceivedPreTax) || 0
+    const completedWorkPreTax =
+      Number(formData.value.interimCompletedWorkPreTax) || 0
+    const amountWithTax = Number(formData.value.amountWithTax) || 0
+    const amountPreTax = Number(formData.value.amountPreTax) || 0
 
     // 税込金額の整合性チェック
     const totalInterimWithTax = wipReceivedWithTax + completedWorkWithTax
@@ -307,7 +312,8 @@ export const useValidateCreditForm = () => {
   ) => {
     for (const field of SPLIT_PAYMENT_REQUIRED_FIELDS) {
       const value = formData.value[field]
-      if (value === null || value === 0 || value === '') {
+      const numValue = Number(value)
+      if (value === null || value === '' || numValue === 0 || isNaN(numValue)) {
         const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
         errors.push(label)
       }
@@ -322,12 +328,12 @@ export const useValidateCreditForm = () => {
     formData: Ref<TransactionCreditFormData>,
     errors: string[]
   ) => {
-    const cashAmountWithTax = formData.value.cashAmountWithTax || 0
-    const billAmountWithTax = formData.value.billAmountWithTax || 0
-    const cashAmountPreTax = formData.value.cashAmountPreTax || 0
-    const billAmountPreTax = formData.value.billAmountPreTax || 0
-    const amountWithTax = formData.value.amountWithTax || 0
-    const amountPreTax = formData.value.amountPreTax || 0
+    const cashAmountWithTax = Number(formData.value.cashAmountWithTax) || 0
+    const billAmountWithTax = Number(formData.value.billAmountWithTax) || 0
+    const cashAmountPreTax = Number(formData.value.cashAmountPreTax) || 0
+    const billAmountPreTax = Number(formData.value.billAmountPreTax) || 0
+    const amountWithTax = Number(formData.value.amountWithTax) || 0
+    const amountPreTax = Number(formData.value.amountPreTax) || 0
 
     // 税込金額の整合性チェック
     const totalSplitWithTax = cashAmountWithTax + billAmountWithTax
