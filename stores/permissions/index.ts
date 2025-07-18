@@ -149,12 +149,12 @@ export const usePermissionsStore = defineStore('permissions', () => {
       return canAccessCreditDebit.value
     }
 
-    if (path.startsWith('/orders')) {
-      return canEditOrder.value
-    }
-
     if (path.startsWith('/orders/merge')) {
       return canTransferOrder.value
+    }
+
+    if (path.startsWith('/orders')) {
+      return canEditOrder.value
     }
 
     if (path.startsWith('/employees')) {
