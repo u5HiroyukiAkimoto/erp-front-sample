@@ -99,138 +99,141 @@ const formatAmount = (amount: number | null) => {
 </script>
 
 <template>
-  <div class="flex-col lg:grid lg:grid-cols-2">
-    <UiFormRowDisplay
-      v-model="formData.orderNumber"
-      label="注文書番号"
-      class="border-b lg:border-r lg:border-l border-t"
-    />
+  <!-- 基本情報 -->
+  <div class="mb-8">
+    <h3
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
+    >
+      <v-icon icon="mdi-clipboard-text" size="20" color="primaryDark" />
+      基本情報
+    </h3>
+    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+      <UiFormRowDisplay v-model="formData.orderNumber" label="注文書番号" />
 
-    <UiFormRowDisplay
-      v-model="formData.orderCode"
-      label="オーダーID"
-      class="border-b lg:border-r lg:border-t"
-    />
+      <UiFormRowDisplay v-model="formData.orderCode" label="オーダーID" />
 
-    <UiFormRowDisplay
-      v-model="formData.constructionName"
-      label="工事名"
-      class="border-b lg:border-r lg:border-l"
-    />
+      <UiFormRowDisplay v-model="formData.constructionName" label="工事名" />
 
-    <UiFormRowDisplay
-      v-model="formData.supplierName"
-      label="支払先"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="subjectLabel"
-      label="科目名"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="taxRateLabel"
-      label="税率"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formData.qualifiedBusinessNumber"
-      label="適格事業者番号"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatAmount(formData.amountWithTax)"
-      label="支払金額（税込）"
-      append-text="円"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatAmount(formData.amountPreTax)"
-      label="支払金額（税別）"
-      append-text="円"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formData.invoiceNumber"
-      label="請求書番号"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatInvoiceIssueDate"
-      label="請求日"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatRecordingDate"
-      label="計上日"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatDebitDate"
-      label="支払日"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="paymentMethodLabels"
-      label="支払方法"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatExpectedDebitDate"
-      label="支払予定日"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatBillIssueDate"
-      label="発生日"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      :model-value="siteLabel"
-      label="サイト"
-      class="border-b lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      :model-value="formatBillDueDate"
-      label="支払期日"
-      class="border-b lg:border-r"
-    />
-
-    <UiFormRowDisplay
-      v-model="billRatioLabel"
-      label="比率"
-      append-text="%"
-      class="lg:border-r lg:border-l"
-    />
-
-    <UiFormRowDisplay
-      v-model="formData.remarks"
-      label="備考"
-      :cols="6"
-      class="border-b border-t lg:border-r lg:border-l lg:col-span-2"
-    />
-
-    <div class="lg:col-span-2 flex gap-10 my-10 justify-between">
-      <v-btn color="error" @click="emit('delete')">
-        <span class="text-white font-bold px-4">削除</span>
-      </v-btn>
-      <v-btn color="primaryDark" @click="onClickToEditPage">
-        <span class="font-bold px-4">編集</span>
-      </v-btn>
+      <UiFormRowDisplay v-model="formData.supplierName" label="支払先" />
     </div>
+  </div>
+
+  <!-- 金額情報 -->
+  <div class="mb-8">
+    <h3
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
+    >
+      <v-icon icon="mdi-currency-jpy" size="20" color="primaryDark" />
+      金額情報
+    </h3>
+    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+      <UiFormRowDisplay
+        :model-value="formData.qualifiedBusinessNumber"
+        label="適格事業者番号"
+      />
+
+      <UiFormRowDisplay :model-value="taxRateLabel" label="税率" />
+
+      <UiFormRowDisplay
+        :model-value="formatAmount(formData.amountWithTax)"
+        label="支払金額（税込）"
+        append-text="円"
+      />
+
+      <UiFormRowDisplay
+        :model-value="formatAmount(formData.amountPreTax)"
+        label="支払金額（税別）"
+        append-text="円"
+      />
+    </div>
+  </div>
+
+  <!-- 請求情報 -->
+  <div class="mb-8">
+    <h3
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
+    >
+      <v-icon icon="mdi-file-document" size="20" color="primaryDark" />
+      請求情報
+    </h3>
+    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+      <UiFormRowDisplay :model-value="subjectLabel" label="科目名" />
+
+      <UiFormRowDisplay
+        :model-value="formData.invoiceNumber"
+        label="請求書番号"
+      />
+
+      <UiFormRowDisplay :model-value="formatInvoiceIssueDate" label="請求日" />
+
+      <UiFormRowDisplay :model-value="formatRecordingDate" label="計上日" />
+    </div>
+  </div>
+
+  <!-- 支払方法・期日 -->
+  <div class="mb-8">
+    <h3
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
+    >
+      <v-icon icon="mdi-credit-card" size="20" color="primaryDark" />
+      支払方法・期日情報
+    </h3>
+    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+      <UiFormRowDisplay :model-value="paymentMethodLabels" label="支払方法" />
+
+      <UiFormRowDisplay
+        :model-value="formatExpectedDebitDate"
+        label="支払予定日"
+      />
+
+      <UiFormRowDisplay :model-value="formatDebitDate" label="支払日" />
+    </div>
+  </div>
+
+  <!-- でんさい/手形詳細（該当する場合のみ表示） -->
+  <div v-if="formData.billIssueDate || formData.billDueDate" class="mb-8">
+    <h3
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
+    >
+      <v-icon icon="mdi-file-document-outline" size="20" color="primaryDark" />
+      でんさい/手形詳細
+    </h3>
+    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
+      <UiFormRowDisplay :model-value="formatBillIssueDate" label="発生日" />
+
+      <UiFormRowDisplay :model-value="siteLabel" label="サイト" />
+
+      <UiFormRowDisplay :model-value="formatBillDueDate" label="支払期日" />
+
+      <UiFormRowDisplay v-model="billRatioLabel" label="比率" append-text="%" />
+    </div>
+  </div>
+
+  <!-- 備考 -->
+  <div v-if="formData.remarks" class="mb-8">
+    <h3
+      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
+    >
+      <v-icon icon="mdi-comment-text" size="20" color="primaryDark" />
+      備考
+    </h3>
+    <div class="bg-gray-50 p-4 rounded-lg">
+      <UiFormRowDisplay
+        v-model="formData.remarks"
+        label="備考"
+        :cols="6"
+        class="w-full"
+      />
+    </div>
+  </div>
+
+  <!-- 操作ボタン -->
+  <div class="flex gap-10 my-10 justify-center p-6">
+    <v-btn color="error" size="large" @click="emit('delete')">
+      <span class="text-white font-bold px-4">削除</span>
+    </v-btn>
+    <v-btn color="primaryDark" size="large" @click="onClickToEditPage">
+      <span class="font-bold px-4">編集</span>
+    </v-btn>
   </div>
 </template>
