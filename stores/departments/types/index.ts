@@ -6,3 +6,8 @@ export type DepartmentData = {
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
 }
+
+export type DepartmentFormData = Omit<
+  DepartmentData,
+  'id' | 'createdAt' | 'updatedAt'
+>
