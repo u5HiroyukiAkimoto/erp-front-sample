@@ -43,7 +43,7 @@ const constructionStatusLabel = computed(() => {
     />
 
     <UiFormRowDisplay
-      :model-value="items.siteCode"
+      :model-value="items.siteId"
       label="サイトID"
       tooltip="サイトIDを入力"
       class="lg:border-r border-t"

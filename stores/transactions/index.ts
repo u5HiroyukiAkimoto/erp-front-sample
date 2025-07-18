@@ -83,7 +83,6 @@ export const useTransactionStore = defineStore('transaction', () => {
         code: c.order_code, // オーダーコード
         constructionName: c.order_name, // 工事名
         siteId: c.site_id, // サイトID
-        siteCode: c.site_code, // サイトコード
         creditOrderNumber: c.order_number, // 注文書番号
         creditSupplierId: c.supplier_id, // 取引先 ID
         creditSupplierName: c.supplier_name, // 取引先名
@@ -160,7 +159,6 @@ export const useTransactionStore = defineStore('transaction', () => {
         code: d.order_code, // オーダーコード
         constructionName: d.order_name, // 工事名
         siteId: d.site_id, // サイトID
-        siteCode: d.site_code, // サイトコード
         creditOrderNumber: null,
         creditSupplierId: null,
         creditSupplierName: null,

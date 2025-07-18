@@ -18,8 +18,7 @@ export type TransactionsTableItem = {
   orderId: number
   code: string
   constructionName: string
-  siteId: number
-  siteCode: string
+  siteId: string
   creditOrderNumber: string | null
   creditSupplierId: number | null
   creditSupplierName: string | null
