@@ -133,6 +133,84 @@ describe('usePermissionsStore', () => {
       expect(store.canAccessPage('/')).toBe(true)
       expect(store.canAccessPage('/other-page')).toBe(true)
     })
+
+    describe('/orders/merge (原価移動) のアクセス権限', () => {
+      it('オーダー一覧・検索の権限なし + 原価移動の権限ありの場合、アクセス可能', async () => {
+        const mockRoleWithTransferOnly: PermissionsRole = {
+          ...mockPermissionsRole,
+          edit_order_access: false, // オーダー一覧・検索の権限なし
+          transfer_order_access: true, // 原価移動の権限あり
+        }
+
+        const mockResponseWithTransferOnly: EmployeeDetailApiResponse = {
+          ...mockEmployeeResponse,
+          role: mockRoleWithTransferOnly,
+        }
+
+        mockAuthenticatedFetch.mockResolvedValue(mockResponseWithTransferOnly)
+        const store = usePermissionsStore()
+        await store.fetchUserPermissions()
+
+        expect(store.canAccessPage('/orders/merge')).toBe(true)
+      })
+
+      it('オーダー一覧・検索の権限あり + 原価移動の権限なしの場合、アクセス不可', async () => {
+        const mockRoleWithEditOnly: PermissionsRole = {
+          ...mockPermissionsRole,
+          edit_order_access: true, // オーダー一覧・検索の権限あり
+          transfer_order_access: false, // 原価移動の権限なし
+        }
+
+        const mockResponseWithEditOnly: EmployeeDetailApiResponse = {
+          ...mockEmployeeResponse,
+          role: mockRoleWithEditOnly,
+        }
+
+        mockAuthenticatedFetch.mockResolvedValue(mockResponseWithEditOnly)
+        const store = usePermissionsStore()
+        await store.fetchUserPermissions()
+
+        expect(store.canAccessPage('/orders/merge')).toBe(false)
+      })
+
+      it('オーダー一覧・検索の権限あり + 原価移動の権限ありの場合、アクセス可能', async () => {
+        const mockRoleWithBoth: PermissionsRole = {
+          ...mockPermissionsRole,
+          edit_order_access: true, // オーダー一覧・検索の権限あり
+          transfer_order_access: true, // 原価移動の権限あり
+        }
+
+        const mockResponseWithBoth: EmployeeDetailApiResponse = {
+          ...mockEmployeeResponse,
+          role: mockRoleWithBoth,
+        }
+
+        mockAuthenticatedFetch.mockResolvedValue(mockResponseWithBoth)
+        const store = usePermissionsStore()
+        await store.fetchUserPermissions()
+
+        expect(store.canAccessPage('/orders/merge')).toBe(true)
+      })
+
+      it('両方の権限なしの場合、アクセス不可', async () => {
+        const mockRoleWithNeither: PermissionsRole = {
+          ...mockPermissionsRole,
+          edit_order_access: false, // オーダー一覧・検索の権限なし
+          transfer_order_access: false, // 原価移動の権限なし
+        }
+
+        const mockResponseWithNeither: EmployeeDetailApiResponse = {
+          ...mockEmployeeResponse,
+          role: mockRoleWithNeither,
+        }
+
+        mockAuthenticatedFetch.mockResolvedValue(mockResponseWithNeither)
+        const store = usePermissionsStore()
+        await store.fetchUserPermissions()
+
+        expect(store.canAccessPage('/orders/merge')).toBe(false)
+      })
+    })
   })
 
   describe('clearPermissions', () => {
