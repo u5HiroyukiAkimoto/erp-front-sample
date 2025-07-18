@@ -160,9 +160,10 @@ const showSplitAmountFields = computed(
     <!-- 基本情報 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        📋 基本情報
+        <v-icon icon="mdi-clipboard-text" size="20" color="primaryDark" />
+        基本情報
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
@@ -213,9 +214,10 @@ const showSplitAmountFields = computed(
     <!-- 金額情報 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        💰 金額情報
+        <v-icon icon="mdi-currency-jpy" size="20" color="primaryDark" />
+        金額情報
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
@@ -261,9 +263,10 @@ const showSplitAmountFields = computed(
     <!-- 請求情報 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        📊 請求情報
+        <v-icon icon="mdi-file-document" size="20" color="primaryDark" />
+        請求情報
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowRadio
@@ -319,9 +322,10 @@ const showSplitAmountFields = computed(
     <!-- 中間金情報（中間金の場合のみ表示） -->
     <div v-if="isInterimInvoice" class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        🏗️ 中間金内訳
+        <v-icon icon="mdi-hammer-wrench" size="20" color="primaryDark" />
+        中間金内訳
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
@@ -350,7 +354,7 @@ const showSplitAmountFields = computed(
           type="number"
           label="未成受入相当額（税別）"
           tooltip="中間金内 未成受入相当額（税別）を入力"
-          placeholder="例: 454545"
+          placeholder="例: 500000"
           append-text="円"
         />
 
@@ -360,7 +364,7 @@ const showSplitAmountFields = computed(
           type="number"
           label="完成出来高相当額（税別）"
           tooltip="中間金内 完成出来高相当額（税別）を入力"
-          placeholder="例: 454545"
+          placeholder="例: 500000"
           append-text="円"
         />
       </div>
@@ -369,9 +373,10 @@ const showSplitAmountFields = computed(
     <!-- 入金方法・期日 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        💳 入金方法・期日情報
+        <v-icon icon="mdi-credit-card" size="20" color="primaryDark" />
+        入金方法・期日情報
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowCheckbox
@@ -420,9 +425,10 @@ const showSplitAmountFields = computed(
     <!-- 分割入金情報（現金+でんさい/手形の場合のみ表示） -->
     <div v-if="showSplitAmountFields" class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        💵 分割入金内訳
+        <v-icon icon="mdi-cash-multiple" size="20" color="primaryDark" />
+        分割入金内訳
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextField
@@ -470,9 +476,14 @@ const showSplitAmountFields = computed(
     <!-- でんさい/手形詳細（でんさい/手形が選択された場合のみ表示） -->
     <div v-if="areDetailedPaymentFieldsApplicable" class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2 flex items-center gap-2"
       >
-        📄 でんさい/手形詳細
+        <v-icon
+          icon="mdi-file-document-outline"
+          size="20"
+          color="primaryDark"
+        />
+        でんさい/手形詳細
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowDate
@@ -517,9 +528,10 @@ const showSplitAmountFields = computed(
     <!-- 備考 -->
     <div class="mb-8">
       <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
       >
-        📝 備考
+        <v-icon icon="mdi-comment-text" size="20" color="primaryDark" />
+        備考
       </h3>
       <div class="bg-gray-50 p-4 rounded-lg">
         <UiFormRowTextarea
