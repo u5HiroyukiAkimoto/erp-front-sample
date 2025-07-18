@@ -30,5 +30,3 @@ export type UpdateDepartmentRequest = {
   name: string // 部門名
   abbreviation: string // 部門略称
 }
-
-// API共通レスポンス型は stores/types/api.ts から import して使用

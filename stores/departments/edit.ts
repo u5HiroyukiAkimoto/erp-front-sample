@@ -6,15 +6,18 @@ import type {
 } from '@/stores/departments/types/api'
 
 // 部門フォームの初期データ
-export const initialDepartmentFormData: CreateDepartmentRequest = {
+export const initialDepartmentFormData: DepartmentData = {
+  id: 0,
   code: 0,
   name: '',
   abbreviation: '',
+  createdAt: '',
+  updatedAt: '',
 }
 
 export const useDepartmentEditStore = defineStore('departmentEdit', () => {
   const { get, post, put } = useAuthenticatedFetch()
-  const department = ref<DepartmentData | null>(null)
+  const department = ref<DepartmentData>({ ...initialDepartmentFormData })
 
   // 部門詳細取得（編集用）
   const getDepartmentById = async (id: number) => {
@@ -28,8 +31,6 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }
-
-    return department.value
   }
 
   // 部門作成
@@ -47,7 +48,7 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
 
   // フォームデータをリセット
   const resetDepartment = () => {
-    department.value = null
+    department.value = { ...initialDepartmentFormData }
   }
 
   return {

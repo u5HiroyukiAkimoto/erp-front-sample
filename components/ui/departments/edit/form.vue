@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { initialDepartmentFormData } from '@/stores/departments/edit'
-import type { DepartmentFormData } from '@/stores/departments/types'
-
-const formData = defineModel<DepartmentFormData>({
+import type { DepartmentData } from '@/stores/departments/types'
+const formData = defineModel<DepartmentData>({
   default: {
     ...initialDepartmentFormData,
   },

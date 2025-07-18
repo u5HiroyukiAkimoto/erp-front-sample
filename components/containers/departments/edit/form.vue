@@ -1,14 +1,18 @@
 <script setup lang="ts">
-// const route = useRoute()
-// const id = Number(route.params.id)
+const route = useRoute()
+const id = Number(route.params.id)
 // const isNewPage = computed(() => route.name === 'masters-departments-new')
-const isFetching = ref(false)
+const fetching = ref(false)
 
-const department = ref({
-  code: 0,
-  name: '',
-  abbreviation: '',
+onMounted(async () => {
+  fetching.value = true
+  await getDepartmentById(id)
+  fetching.value = false
 })
+
+const departmentEditStore = useDepartmentEditStore()
+const { getDepartmentById } = departmentEditStore
+const { department } = storeToRefs(departmentEditStore)
 
 const onSubmit = async () => {
   console.log('submit')
@@ -24,7 +28,7 @@ const onClickDelete = async () => {
 </script>
 
 <template>
-  <UiLoading :is-fetching />
+  <UiLoading :is-fetching="fetching" />
   <UiDepartmentsEditForm
     v-model="department"
     @submit="onSubmit"
