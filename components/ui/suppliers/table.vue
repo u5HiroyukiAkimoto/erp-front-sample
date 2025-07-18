@@ -7,6 +7,8 @@ type Props = {
 }
 
 const { items, loading } = defineProps<Props>()
+const { formatAccountType, formatIsInMutualAid } = useTableSupplierFormatters()
+const { formatTextOrDash } = useTableFormatters()
 </script>
 
 <template>
@@ -24,8 +26,53 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <template #[`item.monthly_debit_day`]="{ item }">
-      {{ item.monthly_debit_day }}日
+    <template #[`item.code`]="{ item }">
+      {{ formatTextOrDash(item.code) }}
+    </template>
+    <template #[`item.name`]="{ item }">
+      {{ formatTextOrDash(item.name) }}
+    </template>
+    <template #[`item.jdlName`]="{ item }">
+      {{ formatTextOrDash(item.jdlName) }}
+    </template>
+    <template #[`item.bankName`]="{ item }">
+      {{ formatTextOrDash(item.bankName) }}
+    </template>
+    <template #[`item.bankCode`]="{ item }">
+      {{ formatTextOrDash(item.bankCode) }}
+    </template>
+    <template #[`item.branchName`]="{ item }">
+      {{ formatTextOrDash(item.branchName) }}
+    </template>
+    <template #[`item.branchCode`]="{ item }">
+      {{ formatTextOrDash(item.branchCode) }}
+    </template>
+    <template #[`item.accountType`]="{ item }">
+      {{ formatAccountType(item.accountType) }}
+    </template>
+    <template #[`item.accountNumber`]="{ item }">
+      {{ formatTextOrDash(item.accountNumber) }}
+    </template>
+    <template #[`item.accountHolderKana`]="{ item }">
+      {{ formatTextOrDash(item.accountHolderKana) }}
+    </template>
+    <template #[`item.phoneNumber`]="{ item }">
+      {{ formatTextOrDash(item.phoneNumber) }}
+    </template>
+    <template #[`item.address`]="{ item }">
+      {{ formatTextOrDash(item.address) }}
+    </template>
+    <template #[`item.qualifiedBusinessCode`]="{ item }">
+      {{ formatTextOrDash(item.qualifiedBusinessCode) }}
+    </template>
+    <template #[`item.monthlyPaymentDueDate`]="{ item }">
+      {{ formatTextOrDash(item.monthlyPaymentDueDate) }}
+    </template>
+    <template #[`item.isInMutualAid`]="{ item }">
+      {{ formatIsInMutualAid(item.isInMutualAid) }}
+    </template>
+    <template #[`item.remarks`]="{ item }">
+      {{ formatTextOrDash(item.remarks) }}
     </template>
 
     <template #[`item.edit`]="{ item }">
@@ -33,7 +80,7 @@ const { items, loading } = defineProps<Props>()
         color="primaryDark"
         variant="outlined"
         density="compact"
-        :to="'/masters/suppliers/' + item.id"
+        :to="'/masters/suppliers/' + item.id + '/edit'"
       >
         <span class="text-xs">編集</span>
       </v-btn>

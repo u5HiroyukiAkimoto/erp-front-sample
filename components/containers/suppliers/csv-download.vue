@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/suppliers/csv'
-import { useTableFormatters } from '~/composables/use-common-formatting-data'
 import type { SuppliersTableItem } from '@/components/containers/suppliers/types/table'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
@@ -10,23 +9,46 @@ const items: SuppliersTableItem[] = [
     id: 1,
     code: 11111,
     name: '取引先名1',
-    qualified_business_number: '1234567890',
-    cost_type: '材料費',
-    monthly_debit_day: 1,
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
+    jdlName: 'JDL取引先名XXXX',
+    bankName: '銀行名XXXX',
+    bankCode: '12345',
+    branchName: '支店名XXXX',
+    branchCode: '12345',
+    accountType: 1,
+    accountNumber: '12345',
+    accountHolderKana: 'ﾀﾅｶ ﾀﾛｳ',
+    phoneNumber: '000-0000-0000',
+    address: '所在地住所が入ります',
+    qualifiedBusinessCode: '12345',
+    monthlyPaymentDueDate: 1,
+    isInMutualAid: 1,
+    remarks: '備考が入ります',
+    createdAt: '2025-06-18T12:15:25',
+    updatedAt: '2025-06-18T12:15:25',
   },
   {
     id: 2,
     code: 11111,
     name: '取引先名1',
-    qualified_business_number: '1234567890',
-    cost_type: '材料費',
-    monthly_debit_day: 1,
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
+    jdlName: 'JDL取引先名XXXX',
+    bankName: '銀行名XXXX',
+    bankCode: '12345',
+    branchName: '支店名XXXX',
+    branchCode: '12345',
+    accountType: 1,
+    accountNumber: '12345',
+    accountHolderKana: 'ﾀﾅｶ ﾀﾛｳ',
+    phoneNumber: '000-0000-0000',
+    address: '所在地住所が入ります',
+    qualifiedBusinessCode: '12345',
+    monthlyPaymentDueDate: 1,
+    isInMutualAid: 1,
+    remarks: '備考が入ります',
+    createdAt: '2025-06-18T12:15:25',
+    updatedAt: '2025-06-18T12:15:25',
   },
 ]
+const { formatAccountType, formatIsInMutualAid } = useTableSupplierFormatters()
 
 const { formatDateTime, formatTextOrDash } = useTableFormatters()
 
@@ -34,11 +56,22 @@ const formatterMap = {
   id: formatTextOrDash,
   code: formatTextOrDash,
   name: formatTextOrDash,
-  qualified_business_number: formatTextOrDash,
-  cost_type: formatTextOrDash,
-  monthly_debit_day: formatTextOrDash,
-  created_at: formatDateTime,
-  updated_at: formatDateTime,
+  jdlName: formatTextOrDash,
+  bankName: formatTextOrDash,
+  bankCode: formatTextOrDash,
+  branchName: formatTextOrDash,
+  branchCode: formatTextOrDash,
+  accountType: formatAccountType, // API等組み込みの際に修正
+  accountNumber: formatTextOrDash,
+  accountHolderKana: formatTextOrDash,
+  phoneNumber: formatTextOrDash,
+  address: formatTextOrDash,
+  qualifiedBusinessCode: formatTextOrDash,
+  monthlyPaymentDueDate: formatTextOrDash,
+  isInMutualAid: formatIsInMutualAid, // API等組み込みの際に修正
+  remarks: formatTextOrDash,
+  createdAt: formatDateTime,
+  updatedAt: formatDateTime,
 }
 
 const buildCsvHeader = (header: CsvHeader[]) => {

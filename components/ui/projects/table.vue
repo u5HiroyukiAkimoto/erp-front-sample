@@ -24,12 +24,19 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
+    <template #[`item.grossProfitMargin`]="{ item }">
+      {{ item.grossProfitMargin }}%
+    </template>
+    <template #[`item.operatingProfitMargin`]="{ item }">
+      {{ item.operatingProfitMargin }}%
+    </template>
+
     <template #[`item.edit`]="{ item }">
       <v-btn
         color="primaryDark"
         variant="outlined"
         density="compact"
-        :to="'/masters/projects/' + item.id"
+        :to="'/masters/projects/' + item.id + '/edit'"
       >
         <span class="text-xs">編集</span>
       </v-btn>

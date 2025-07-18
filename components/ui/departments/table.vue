@@ -29,7 +29,7 @@ const { items, loading } = defineProps<Props>()
         color="primaryDark"
         variant="outlined"
         density="compact"
-        :to="'/masters/departments/' + item.id"
+        :to="'/masters/departments/' + item.id + '/edit'"
       >
         <span class="text-xs">編集</span>
       </v-btn>

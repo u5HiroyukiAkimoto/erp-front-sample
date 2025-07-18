@@ -32,13 +32,6 @@ definePageMeta({
           color="primaryDark"
           variant="outlined"
           size="large"
-          text="サイトマスター"
-          to="/masters/sites"
-        />
-        <v-btn
-          color="primaryDark"
-          variant="outlined"
-          size="large"
           text="取引先マスター"
           to="/masters/suppliers"
         />

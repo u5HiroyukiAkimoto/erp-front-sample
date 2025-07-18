@@ -12,6 +12,7 @@ type Props = {
   required?: boolean
   column?: boolean // ラジオボタンを縦並びにするかどうか
   col?: number // カラム数
+  fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   column: false,
   col: 3,
+  fullWidth: false,
 })
 
 const { options, required } = toRefs(props)
@@ -34,7 +36,7 @@ const rules = [
 <template>
   <div
     class="text-sm grid items-center !border-gray"
-    :class="`grid-cols-${col}`"
+    :class="fullWidth ? `grid-cols-6` : `grid-cols-${col}`"
   >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
