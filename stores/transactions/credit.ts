@@ -24,6 +24,11 @@ export const initialCreditFormData: TransactionCreditFormData = {
   taxRate: null,
   amountPreTax: null,
   amountWithTax: null,
+  // 中間金関連の金額情報
+  interimWipReceivedWithTax: null,
+  interimWipReceivedPreTax: null,
+  interimCompletedWorkWithTax: null,
+  interimCompletedWorkPreTax: null,
   qualifiedBusinessNumber: '',
   invoiceNumber: '',
   invoiceDate: '',
@@ -32,6 +37,14 @@ export const initialCreditFormData: TransactionCreditFormData = {
   categoryId: 1,
   // 入金方法
   paymentMethod: [CASH_NUM],
+  // 現金・でんさい/手形の金額情報
+  cashAmountWithTax: null,
+  cashAmountPreTax: null,
+  billAmountWithTax: null,
+  billAmountPreTax: null,
+  // 入金確認日
+  cashCreditConfirmationDate: '',
+  billCreditConfirmationDate: '',
   expectedCreditDate: '',
   billIssueDate: '', // 発生日
   siteData: 0,
@@ -81,6 +94,40 @@ export const useCreditStore = defineStore('credit', () => {
   // 請求金額（税抜）を更新するアクション
   const updateAmountPreTax = (amountPreTax: number) => {
     formData.value.amountPreTax = amountPreTax
+  }
+
+  // 中間金関連の金額を更新するアクション
+  const updateInterimWipReceivedWithTax = (amount: number | null) => {
+    formData.value.interimWipReceivedWithTax = amount
+  }
+
+  const updateInterimWipReceivedPreTax = (amount: number | null) => {
+    formData.value.interimWipReceivedPreTax = amount
+  }
+
+  const updateInterimCompletedWorkWithTax = (amount: number | null) => {
+    formData.value.interimCompletedWorkWithTax = amount
+  }
+
+  const updateInterimCompletedWorkPreTax = (amount: number | null) => {
+    formData.value.interimCompletedWorkPreTax = amount
+  }
+
+  // 現金・でんさい/手形の金額を更新するアクション
+  const updateCashAmountWithTax = (amount: number | null) => {
+    formData.value.cashAmountWithTax = amount
+  }
+
+  const updateCashAmountPreTax = (amount: number | null) => {
+    formData.value.cashAmountPreTax = amount
+  }
+
+  const updateBillAmountWithTax = (amount: number | null) => {
+    formData.value.billAmountWithTax = amount
+  }
+
+  const updateBillAmountPreTax = (amount: number | null) => {
+    formData.value.billAmountPreTax = amount
   }
 
   // 手形関連フィールドを更新するアクション
@@ -184,6 +231,11 @@ export const useCreditStore = defineStore('credit', () => {
           : apiData.tax_rate,
       amountPreTax: apiData.amount_pre_tax,
       amountWithTax: apiData.amount_with_tax,
+      // 中間金関連の金額情報
+      interimWipReceivedWithTax: apiData.interim_wip_received_with_tax,
+      interimWipReceivedPreTax: apiData.interim_wip_received_pre_tax,
+      interimCompletedWorkWithTax: apiData.interim_completed_work_with_tax,
+      interimCompletedWorkPreTax: apiData.interim_completed_work_pre_tax,
       qualifiedBusinessNumber: apiData.qualified_business_number,
       invoiceNumber: apiData.invoice_number,
       invoiceDate: apiData.invoice_date,
@@ -191,6 +243,14 @@ export const useCreditStore = defineStore('credit', () => {
       invoiceType: apiData.invoice_type,
       categoryId: apiData.category_id,
       paymentMethod,
+      // 現金・でんさい/手形の金額情報
+      cashAmountWithTax: apiData.cash_amount_with_tax,
+      cashAmountPreTax: apiData.cash_amount_pre_tax,
+      billAmountWithTax: apiData.bill_amount_with_tax,
+      billAmountPreTax: apiData.bill_amount_pre_tax,
+      // 入金確認日（現在のAPIスキーマにはないため空文字で初期化）
+      cashCreditConfirmationDate: '',
+      billCreditConfirmationDate: '',
       expectedCreditDate: apiData.expected_credit_date || '',
       billIssueDate: apiData.bill_issue_date || '', // 発生日
       siteData: apiData.bill_site_days,
@@ -223,6 +283,18 @@ export const useCreditStore = defineStore('credit', () => {
       credit_date: convertDate(data.creditDate),
       amount_pre_tax: Number(data.amountPreTax),
       amount_with_tax: Number(data.amountWithTax),
+      interim_wip_received_with_tax: data.interimWipReceivedWithTax
+        ? Number(data.interimWipReceivedWithTax)
+        : null,
+      interim_wip_received_pre_tax: data.interimWipReceivedPreTax
+        ? Number(data.interimWipReceivedPreTax)
+        : null,
+      interim_completed_work_with_tax: data.interimCompletedWorkWithTax
+        ? Number(data.interimCompletedWorkWithTax)
+        : null,
+      interim_completed_work_pre_tax: data.interimCompletedWorkPreTax
+        ? Number(data.interimCompletedWorkPreTax)
+        : null,
       tax_category: data.taxCategory as GetCreditApiResponse['tax_category'],
       tax_rate:
         data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
@@ -234,6 +306,18 @@ export const useCreditStore = defineStore('credit', () => {
       expected_credit_date: convertDate(data.expectedCreditDate),
       invoice_type: data.invoiceType,
       credit_method: debitMethod,
+      cash_amount_with_tax: data.cashAmountWithTax
+        ? Number(data.cashAmountWithTax)
+        : null,
+      cash_amount_pre_tax: data.cashAmountPreTax
+        ? Number(data.cashAmountPreTax)
+        : null,
+      bill_amount_with_tax: data.billAmountWithTax
+        ? Number(data.billAmountWithTax)
+        : null,
+      bill_amount_pre_tax: data.billAmountPreTax
+        ? Number(data.billAmountPreTax)
+        : null,
       bill_issue_date: convertDate(data.billIssueDate),
       bill_site_days: data.siteData,
       bill_due_date: convertDate(data.billDueDate),
@@ -270,6 +354,14 @@ export const useCreditStore = defineStore('credit', () => {
     updateQualifiedBusinessNumber,
     updateAmountWithTax,
     updateAmountPreTax,
+    updateInterimWipReceivedWithTax,
+    updateInterimWipReceivedPreTax,
+    updateInterimCompletedWorkWithTax,
+    updateInterimCompletedWorkPreTax,
+    updateCashAmountWithTax,
+    updateCashAmountPreTax,
+    updateBillAmountWithTax,
+    updateBillAmountPreTax,
     updateBillFields,
     resetForm,
     setFormData,

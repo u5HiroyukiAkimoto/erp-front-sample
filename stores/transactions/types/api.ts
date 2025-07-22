@@ -145,6 +145,10 @@ export type GetCreditApiResponse = {
   branch_code: string // 枝番
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
+  interim_wip_received_with_tax: number | null // 中間金内 未成受入相当額（税込）
+  interim_wip_received_pre_tax: number | null // 中間金内 未成受入相当額（税別）
+  interim_completed_work_with_tax: number | null // 中間金内 完成出来高相当額（税込）
+  interim_completed_work_pre_tax: number | null // 中間金内 完成出来高相当額（税別）
   tax_category: CreditTaxCategory // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
   tax_rate: TaxRate // 税率
   qualified_business_number: string // 適格事業者番号
@@ -155,6 +159,10 @@ export type GetCreditApiResponse = {
   expected_credit_date: string // 入金予定日 (YYYY-MM-DD)
   invoice_type: InvoiceType // 請求書種類
   credit_method: PaymentCategory // 入金方法
+  cash_amount_with_tax: number | null // 現金振込額（税込）
+  cash_amount_pre_tax: number | null // 現金振込額（税別）
+  bill_amount_with_tax: number | null // でんさい/手形 振込額（税込）
+  bill_amount_pre_tax: number | null // でんさい/手形 振込額（税別）
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
@@ -179,6 +187,10 @@ export type PostCreditApiRequest = {
   credit_date: string // 入金日 (YYYY-MM-DD)
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
+  interim_wip_received_with_tax: number | null // 中間金内 未成受入相当額（税込）
+  interim_wip_received_pre_tax: number | null // 中間金内 未成受入相当額（税別）
+  interim_completed_work_with_tax: number | null // 中間金内 完成出来高相当額（税込）
+  interim_completed_work_pre_tax: number | null // 中間金内 完成出来高相当額（税別）
   tax_category: CreditTaxCategory // 課税区分
   tax_rate: TaxRate | '' // 税率
   qualified_business_number: string | null // 適格事業者番号
@@ -189,6 +201,10 @@ export type PostCreditApiRequest = {
   expected_credit_date: string | null // 入金予定日 (YYYY-MM-DD)
   invoice_type: InvoiceType // 請求書種類
   credit_method: PaymentCategory // 入金方法
+  cash_amount_with_tax: number | null // 現金振込額（税込）
+  cash_amount_pre_tax: number | null // 現金振込額（税別）
+  bill_amount_with_tax: number | null // でんさい/手形 振込額（税込）
+  bill_amount_pre_tax: number | null // でんさい/手形 振込額（税別）
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)

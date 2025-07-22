@@ -37,6 +37,10 @@ const {
   updateBillFields,
   updateAmountWithTax,
   updateAmountPreTax,
+  updateCashAmountWithTax,
+  updateCashAmountPreTax,
+  updateBillAmountWithTax,
+  updateBillAmountPreTax,
   resetForm,
 } = creditStore
 
@@ -100,38 +104,50 @@ watch(
   }
 )
 
-// 入金方法の変更を監視
-watch(
-  () => formData.value.paymentMethod,
-  (newVal) => {
-    if (newVal === undefined) return
+// 入金方法変更時の処理
+const handlePaymentMethodChange = () => {
+  const paymentMethod = formData.value.paymentMethod
+  if (!paymentMethod) return
 
-    const newIncludesCash = newVal.includes(CASH_NUM)
-    const newIncludesERMC = newVal.includes(ERMC_NUM)
-    const newIncludesNotePayment = newVal.includes(NOTE_PAYMENT_NUM)
+  const newIncludesCash = paymentMethod.includes(CASH_NUM)
+  const newIncludesERMC = paymentMethod.includes(ERMC_NUM)
+  const newIncludesNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
 
-    // 現金のみ、または現金と何か、の場合、入金予定日をクリアしない
-    // それ以外（手形のみ、でんさいのみ）はクリア
-    if (
-      !(newIncludesCash && newVal.length > 0) &&
-      (newIncludesERMC || newIncludesNotePayment) &&
-      newVal.length <= 1
-    ) {
-      updateExpectedCreditDate('')
-    }
+  // 現金のみ、または現金と何か、の場合、入金予定日をクリアしない
+  // それ以外（手形のみ、でんさいのみ）はクリア
+  if (
+    !(newIncludesCash && paymentMethod.length > 0) &&
+    (newIncludesERMC || newIncludesNotePayment) &&
+    paymentMethod.length <= 1
+  ) {
+    updateExpectedCreditDate('')
+  }
 
-    // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-    if (!newIncludesNotePayment && !newIncludesERMC) {
-      updateBillFields({
-        billIssueDate: '-',
-        siteData: 0,
-        billDueDate: '-',
-        billRatio: 0,
-      })
-    }
-  },
-  { deep: true }
-)
+  // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
+  if (!newIncludesNotePayment && !newIncludesERMC) {
+    updateBillFields({
+      billIssueDate: '-',
+      siteData: 0,
+      billDueDate: '-',
+      billRatio: 0,
+    })
+  }
+
+  // 分割入金内訳が非表示になる場合、関連フィールドをリセット
+  const isCashAndErmc =
+    newIncludesCash && newIncludesERMC && paymentMethod.length === 2
+  const isCashAndNotePayment =
+    newIncludesCash && newIncludesNotePayment && paymentMethod.length === 2
+  const showSplitAmountFields = isCashAndErmc || isCashAndNotePayment
+
+  if (!showSplitAmountFields) {
+    // 分割入金内訳の値をリセット
+    updateCashAmountWithTax(null)
+    updateCashAmountPreTax(null)
+    updateBillAmountWithTax(null)
+    updateBillAmountPreTax(null)
+  }
+}
 
 const { showError } = useSnackbarStore()
 
@@ -204,6 +220,7 @@ const handleSupplierChange = () => {
 
   if (!selectedSupplier) return
 
+  // FIXME: マスター対応でこちらも修正する
   // 支払予定日を計算（monthlyDebitDayがある場合のみ）
   if (selectedSupplier.monthlyDebitDay) {
     const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
@@ -231,6 +248,7 @@ const handleSupplierChange = () => {
     @tax-rate-changed="handleTaxRateChange"
     @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
     @supplier-changed="handleSupplierChange"
+    @payment-method-changed="handlePaymentMethodChange"
   />
 
   <UiTransactionsCreditReadonly

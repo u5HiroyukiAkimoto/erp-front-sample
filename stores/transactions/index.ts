@@ -93,6 +93,14 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditQualifiedBusinessNumber: c.qualified_business_number, // 適格事業者番号
         creditInvoiceAmountPreTax: c.amount_pre_tax, // 金額(税別)
         creditInvoiceAmountWithTax: c.amount_with_tax, // 金額(税込)
+        creditInterimWipReceivedWithTax: c.interim_wip_received_with_tax, // 中間金内 未成受入相当額（税込）
+        creditInterimWipReceivedPreTax: c.interim_wip_received_pre_tax, // 中間金内 未成受入相当額（税別）
+        creditInterimCompletedWorkWithTax: c.interim_completed_work_with_tax, // 中間金内 完成出来高相当額（税込）
+        creditInterimCompletedWorkPreTax: c.interim_completed_work_pre_tax, // 中間金内 完成出来高相当額（税別）
+        creditCashAmountWithTax: c.cash_amount_with_tax, // 現金振込額（税込）
+        creditCashAmountPreTax: c.cash_amount_pre_tax, // 現金振込額（税別）
+        creditBillAmountWithTax: c.bill_amount_with_tax, // でんさい/手形 振込額（税込）
+        creditBillAmountPreTax: c.bill_amount_pre_tax, // でんさい/手形 振込額（税別）
         creditTaxCategory: c.tax_category, // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
         creditTaxRate: c.tax_rate, // 税率
         creditRecordingDate: c.recording_date, // 計上日 (YYYY-MM-DD)
@@ -169,6 +177,14 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditQualifiedBusinessNumber: null,
         creditInvoiceAmountPreTax: null,
         creditInvoiceAmountWithTax: null,
+        creditInterimWipReceivedWithTax: null,
+        creditInterimWipReceivedPreTax: null,
+        creditInterimCompletedWorkWithTax: null,
+        creditInterimCompletedWorkPreTax: null,
+        creditCashAmountWithTax: null,
+        creditCashAmountPreTax: null,
+        creditBillAmountWithTax: null,
+        creditBillAmountPreTax: null,
         creditTaxCategory: null,
         creditTaxRate: null,
         creditRecordingDate: null,
