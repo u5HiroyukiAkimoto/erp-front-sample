@@ -199,12 +199,11 @@ const showSplitAmountFields = computed(
           @update:model-value="handleSupplierChange"
         />
 
-        <UiFormRowTextField
+        <!-- // 工事名はオーダーを選択時取得するため読み取り専用で表示のみ -->
+        <UiFormRowDisplay
           v-model="formData.constructionName"
-          :is-editable="false"
           label="工事名"
           tooltip="工事名を入力"
-          placeholder="例: 〇〇工事"
         />
 
         <UiFormRowTextField
