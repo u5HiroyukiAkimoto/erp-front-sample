@@ -2,11 +2,15 @@
 import type { SearchEmployees } from '@/components/containers/employees/types/search'
 
 definePageMeta({
-  pageIcon: 'mdi-clipboard-account',
+  pageIcon: 'mdi-database-cog',
   breadcrumbs: [
     {
-      title: 'ユーザー管理',
-      to: '/employees',
+      title: 'マスター管理',
+      to: '/masters/admin',
+    },
+    {
+      title: '社員一覧',
+      to: '/masters/employees',
     },
   ],
 })
@@ -46,7 +50,7 @@ const fetchInitialData = async () => {
 </script>
 <template>
   <div class="flex justify-end items-center gap-2 mb-4">
-    <v-btn color="primaryDark" to="/employees/new">
+    <v-btn color="primaryDark" to="/masters/employees/new">
       個別登録
       <v-icon class="ml-1">mdi-plus</v-icon>
     </v-btn>

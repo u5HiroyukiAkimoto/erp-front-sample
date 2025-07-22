@@ -22,7 +22,7 @@ onMounted(async () => {
 })
 
 const onClickToEditPage = () => {
-  navigateTo(`/employees/${employeeId}/edit`)
+  navigateTo(`/masters/employees/${employeeId}/edit`)
 }
 </script>
 

@@ -34,7 +34,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'employees-new')
+const isNewPage = computed(() => route.name === 'masters-employees-new')
 
 // フォーム送信
 const handleSubmit = () => {

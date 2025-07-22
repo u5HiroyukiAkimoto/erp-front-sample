@@ -1,14 +1,18 @@
 <script setup lang="ts">
 definePageMeta({
-  pageIcon: 'mdi-clipboard-account',
+  pageIcon: 'mdi-database-cog',
   breadcrumbs: [
     {
-      title: 'ユーザー管理',
-      to: '/employees',
+      title: 'マスター管理',
+      to: '/masters/admin',
     },
     {
-      title: 'ユーザーの詳細',
-      to: '/employees/${id}',
+      title: '社員一覧',
+      to: '/masters/employees',
+    },
+    {
+      title: '社員の編集',
+      to: '/masters/employees/${id}/edit',
     },
   ],
 })
@@ -19,18 +23,18 @@ definePageMeta({
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          選択したユーザー詳細
+          選択した社員詳細
         </span>
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersEmployeesShowForm />
+        <ContainersEmployeesEditForm />
       </div>
     </v-card-item>
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" to="/employees">
+    <v-btn color="primaryDark" class="mt-4" to="/masters/employees">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       一覧へ戻る
     </v-btn>
