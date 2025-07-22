@@ -39,7 +39,6 @@ const { department } = storeToRefs(departmentEditStore)
 const isSubmitting = ref(false)
 const onSubmit = async () => {
   if (isSubmitting.value) return
-  if (!department.value) return
 
   // バリデーション実行
   const validationResult = validateDepartmentData(department.value)
@@ -79,7 +78,6 @@ const onClickCancel = () => {
 }
 
 const onClickDelete = async () => {
-  if (!department.value) return
   if (!confirm('本当に削除しますか？')) return
 
   try {
