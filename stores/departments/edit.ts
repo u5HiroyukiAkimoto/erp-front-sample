@@ -16,7 +16,7 @@ export const initialDepartmentFormData: DepartmentData = {
 }
 
 export const useDepartmentEditStore = defineStore('departmentEdit', () => {
-  const { get, post, put } = useAuthenticatedFetch()
+  const { get, post, put, delete: del } = useAuthenticatedFetch()
   const department = ref<DepartmentData>({ ...initialDepartmentFormData })
 
   // 部門詳細取得（編集用）
@@ -34,21 +34,33 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
   }
 
   // 部門作成
-  const createDepartment = async (departmentData: CreateDepartmentRequest) => {
+  const createDepartment = async () => {
+    const departmentData: CreateDepartmentRequest = {
+      code: department.value.code,
+      name: department.value.name,
+      abbreviation: department.value.abbreviation,
+    }
     await post('/v1/departments', departmentData)
   }
 
   // 部門更新
-  const updateDepartment = async (
-    id: number,
-    departmentData: UpdateDepartmentRequest
-  ) => {
+  const updateDepartment = async (id: number) => {
+    const departmentData: UpdateDepartmentRequest = {
+      code: department.value.code,
+      name: department.value.name,
+      abbreviation: department.value.abbreviation,
+    }
     await put(`/v1/departments/${id}`, departmentData)
   }
 
   // フォームデータをリセット
   const resetDepartment = () => {
     department.value = { ...initialDepartmentFormData }
+  }
+
+  // 部門削除
+  const deleteDepartment = async (id: number) => {
+    await del(`/v1/departments/${id}`)
   }
 
   return {
@@ -60,5 +72,6 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
     createDepartment,
     updateDepartment,
     resetDepartment,
+    deleteDepartment,
   }
 })

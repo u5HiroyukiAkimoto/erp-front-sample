@@ -16,12 +16,8 @@ definePageMeta({
     },
   ],
 })
-
-const fetching = ref(false)
 </script>
 <template>
-  <UiLoading :is-fetching="fetching" />
-
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
