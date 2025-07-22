@@ -105,7 +105,7 @@ export const MENU_ITEMS: NavigationItem[] = [
       {
         title: '社員一覧',
         to: '/masters/employees',
-        permission: 'systemAdminAccess',
+        permission: 'corporateMasterAccess',
       },
       {
         title: '権限グループ',
