@@ -1,18 +1,18 @@
 <script setup lang="ts">
 definePageMeta({
-  pageIcon: 'mdi-account-circle',
+  pageIcon: 'mdi-database-cog',
   breadcrumbs: [
     {
-      title: '管理者管理',
-      to: '/administrators',
+      title: 'マスター管理',
+      to: '/masters/admin',
     },
     {
       title: '権限グループ管理',
-      to: '/administrators/roles',
+      to: '/masters/roles',
     },
     {
       title: '権限グループの編集',
-      to: '/administrators/roles/${id}/edit',
+      to: '/masters/roles/${id}/edit',
     },
   ],
 })
@@ -34,7 +34,7 @@ definePageMeta({
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" to="/administrators/roles">
+    <v-btn color="primaryDark" class="mt-4" to="/masters/roles">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       一覧へ戻る
     </v-btn>

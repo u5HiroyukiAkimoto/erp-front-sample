@@ -17,7 +17,7 @@ const updateRoleAccess = (fieldName: keyof RoleData, value: boolean) => {
 const emit = defineEmits(['submit', 'cancel', 'delete'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'administrators-roles-new')
+const isNewPage = computed(() => route.name === 'masters-roles-new')
 
 const handleSubmit = () => {
   emit('submit')
