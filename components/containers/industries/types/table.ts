@@ -1,6 +1,6 @@
 export type IndustriesTableItem = {
   id: number
-  code: number
+  code: string
   name: string
   created_at: string
   updated_at: string

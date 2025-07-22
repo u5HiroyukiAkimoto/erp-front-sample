@@ -5,9 +5,8 @@
 const isFetching = ref(false)
 
 const industrie = ref({
-  code: 0,
+  code: '',
   name: '',
-  abbreviation: '',
 })
 
 const onSubmit = async () => {
