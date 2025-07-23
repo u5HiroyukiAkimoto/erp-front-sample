@@ -3,6 +3,56 @@ import { mountSuspended, mockComponent } from '@nuxt/test-utils/runtime'
 import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 import TransactionsTable from '../table.vue'
 
+// useRouter のモック
+const mockPush = vi.fn()
+vi.mock('#app', () => ({
+  useRouter: () => ({
+    push: mockPush,
+  }),
+}))
+
+// useTransactionStore のモック
+const mockTransactionStore = {
+  processedTransactions: [],
+  credits: [],
+  debits: [],
+  fetchTransactions: vi.fn(),
+  fetchTransactionsData: vi.fn(),
+}
+
+vi.mock('@/stores/transactions', () => ({
+  useTransactionStore: () => mockTransactionStore,
+}))
+
+// storeToRefs のモック
+vi.mock('vue', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('vue')>()
+  return {
+    ...actual,
+    storeToRefs: () => ({
+      processedTransactions: {
+        value: mockTransactionStore.processedTransactions,
+      },
+    }),
+    toRefs: () => ({
+      loading: { value: false },
+    }),
+  }
+})
+
+// UiTransactionsTable コンポーネントのモック
+mockComponent('~/components/ui/transactions/table.vue', {
+  props: ['items', 'perPage', 'loading'],
+  emits: ['click'],
+  template: `
+    <div data-testid="ui-transactions-table">
+      <div v-for="item in items" :key="item.id" @click="$emit('click', item)">
+        {{ item.type }} - {{ item.id }}
+      </div>
+    </div>
+  `,
+})
+
 // モックデータ
 const mockTransactionData: TransactionsTableItem[] = [
   {
@@ -177,38 +227,6 @@ const mockTransactionData: TransactionsTableItem[] = [
   },
 ]
 
-// Vue Router のモック
-const mockRouter = {
-  push: vi.fn(),
-}
-
-// Nuxt imports のモック
-vi.mock('#app', () => ({
-  useRouter: () => mockRouter,
-}))
-
-// useTransactionStore のモック
-vi.mock('@/stores/transactions', () => ({
-  useTransactionStore: () => ({
-    processedTransactions: mockTransactionData,
-    credits: [],
-    debits: [],
-    fetchTransactions: vi.fn(),
-    fetchTransactionsData: vi.fn(),
-  }),
-}))
-
-// storeToRefs のモック - importOriginalを使用してVueの機能を保持
-vi.mock('vue', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('vue')>()
-  return {
-    ...actual,
-    storeToRefs: () => ({
-      processedTransactions: { value: mockTransactionData },
-    }),
-  }
-})
-
 // UiTransactionsTable コンポーネントのモック
 mockComponent('~/components/ui/transactions/table.vue', {
   props: ['items', 'perPage', 'loading'],
@@ -225,6 +243,11 @@ mockComponent('~/components/ui/transactions/table.vue', {
 describe('TransactionsTable', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+
+    // モックデータの設定
+    Object.assign(mockTransactionStore, {
+      processedTransactions: mockTransactionData,
+    })
   })
 
   it('正常にマウントされる', async () => {
