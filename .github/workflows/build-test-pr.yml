@@ -4,6 +4,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,9 +31,25 @@ jobs:
         run: |
           pnpm run lint
 
-      - name: ユニットテストの実行
+      - name: ユニットテストの実行（カバレッジ付き）
         run: |
-          pnpm run test
+          pnpm run test:coverage
+
+      - name: カバレッジレポートをPRにコメント
+        uses: davelosert/vitest-coverage-report-action@v2
+        if: always()
+        with:
+          json-summary-path: './coverage/coverage-summary.json'
+          json-final-path: './coverage/coverage-final.json'
+          vite-config-path: './vitest.config.ts'
+
+      - name: カバレッジレポートをアーティファクトとして保存
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 30
 
       - name: ビルドテストの実行
         run: |
