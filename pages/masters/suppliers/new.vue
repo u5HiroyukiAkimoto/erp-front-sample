@@ -17,6 +17,15 @@ definePageMeta({
   ],
 })
 
+const router = useRouter()
+const safeBack = () => {
+  if (window.history.length > 1) {
+    router.back()
+  } else {
+    router.push('/')
+  }
+}
+
 const fetching = ref(false)
 </script>
 <template>
@@ -40,7 +49,7 @@ const fetching = ref(false)
     </v-card-item>
   </v-card>
 
-  <v-btn color="primaryDark" class="mt-4" @click="$router.back()">
+  <v-btn color="primaryDark" class="mt-4" @click="safeBack()">
     <v-icon left class="mr-2">mdi-arrow-left</v-icon>
     戻る
   </v-btn>
