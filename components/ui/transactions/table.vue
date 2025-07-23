@@ -111,11 +111,11 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.creditInvoiceAmountPreTax`]="{ item }"
-      >{{ formatAmount(item.creditInvoiceAmountPreTax) }}
+      ><span class="text-right block">{{ formatAmount(item.creditInvoiceAmountPreTax) }}</span>
     </template>
 
     <template #[`item.creditInvoiceAmountWithTax`]="{ item }"
-      >{{ formatAmount(item.creditInvoiceAmountWithTax) }}
+      ><span class="text-right block">{{ formatAmount(item.creditInvoiceAmountWithTax) }}</span>
     </template>
 
     <template #[`item.creditTaxCategory`]="{ item }"
@@ -179,11 +179,11 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.paymentAmountPreTax`]="{ item }"
-      >{{ formatAmount(item.paymentAmountPreTax) }}
+      ><span class="text-right block">{{ formatAmount(item.paymentAmountPreTax) }}</span>
     </template>
 
     <template #[`item.paymentAmountWithTax`]="{ item }"
-      >{{ formatAmount(item.paymentAmountWithTax) }}
+      ><span class="text-right block">{{ formatAmount(item.paymentAmountWithTax) }}</span>
     </template>
 
     <template #[`item.paymentTaxCategory`]="{ item }"
