@@ -1,36 +1,27 @@
 <script setup lang="ts">
-import type { DepartmentsTableItem } from '@/components/containers/departments/types/table'
+const { handleApiError } = useApiErrorHandling()
 
-const isFetching = ref(false)
+const fetching = ref(false)
 
-const items: DepartmentsTableItem[] = [
-  {
-    id: 1,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 2,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 3,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-]
+onMounted(async () => {
+  fetching.value = true
+  await fetchDepartmentList()
+  fetching.value = false
+})
+
+const departmentStore = useDepartmentStore()
+const { fetchDepartments } = departmentStore
+const { departments } = storeToRefs(departmentStore)
+
+const fetchDepartmentList = async () => {
+  try {
+    await fetchDepartments()
+  } catch (error) {
+    handleApiError(error, '部門データの取得に失敗しました。')
+  }
+}
 </script>
 
 <template>
-  <UiDepartmentsTable :items :loading="isFetching" />
+  <UiDepartmentsTable :items="departments" :loading="fetching" />
 </template>

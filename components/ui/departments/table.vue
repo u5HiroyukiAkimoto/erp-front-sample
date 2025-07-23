@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { DEPARTMENT_TABLE_HEADERS } from '@/constants/departments/table'
-import type { DepartmentsTableItem } from '@/components/containers/departments/types/table'
+import type { DepartmentData } from '@/stores/departments/types'
 type Props = {
-  items: DepartmentsTableItem[]
+  items: DepartmentData[]
   loading: boolean
 }
 
