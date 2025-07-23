@@ -90,11 +90,11 @@ const onSubmit = async () => {
   try {
     if (isNewPage.value) {
       await createEmployee()
-      navigateTo({ name: 'employees' })
+      navigateTo({ name: 'masters-employees' })
       showSuccess('社員を新規登録しました')
     } else {
       await updateEmployee(id)
-      navigateTo({ name: 'employees-id', params: { id } })
+      navigateTo({ name: 'masters-employees-id', params: { id } })
       showSuccess('社員情報を更新しました')
     }
   } catch (err) {

@@ -157,11 +157,11 @@ export const usePermissionsStore = defineStore('permissions', () => {
       return canEditOrder.value
     }
 
-    if (path.startsWith('/employees')) {
+    if (path.startsWith('/masters/employees')) {
       return canAccessSystemAdmin.value
     }
 
-    if (path.startsWith('/roles')) {
+    if (path.startsWith('/masters/roles')) {
       return canAccessSystemAdmin.value
     }
 
