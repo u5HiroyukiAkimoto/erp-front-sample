@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { PROJECT_TABLE_HEADERS } from '@/constants/projects/table'
-import type { ProjectsTableItem } from '@/components/containers/projects/types/table'
+import type { ProjectData } from '@/stores/projects/types'
 type Props = {
-  items: ProjectsTableItem[]
+  items: ProjectData[]
   loading: boolean
 }
 
 const { items, loading } = defineProps<Props>()
+const { formatPercentage } = useTableFormatters()
 </script>
 
 <template>
@@ -24,11 +25,15 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <template #[`item.grossProfitMargin`]="{ item }">
-      {{ item.grossProfitMargin }}%
+    <template #[`item.targetGrossProfitRate`]="{ item }">
+      <span class="text-right block">{{
+        formatPercentage(item.targetGrossProfitRate)
+      }}</span>
     </template>
-    <template #[`item.operatingProfitMargin`]="{ item }">
-      {{ item.operatingProfitMargin }}%
+    <template #[`item.targetOrdinaryProfitRate`]="{ item }">
+      <span class="text-right block">{{
+        formatPercentage(item.targetOrdinaryProfitRate)
+      }}</span>
     </template>
 
     <template #[`item.edit`]="{ item }">

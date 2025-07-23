@@ -18,11 +18,15 @@ export const useTableFormatters = () => {
   ): string =>
     value !== null && value !== undefined && value !== '' ? String(value) : '-'
 
+  const formatPercentage = (value: number | null | undefined): string =>
+    value !== null && value !== undefined ? `${value}%` : '-'
+
   return {
     formatDate,
     formatDateTime,
     formatAmount,
     formatBooleanCircle,
     formatTextOrDash,
+    formatPercentage,
   }
 }
