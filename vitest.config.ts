@@ -31,7 +31,7 @@ export default defineVitestConfig({
         '**/plugins/**',
         '**/middleware/**',
         '**/layouts/**',
-        '**/pages/**',
+        '**/types/**',
         '**/assets/**',
         '**/public/**',
         '**/server/**',
