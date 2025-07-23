@@ -1,12 +1,19 @@
 <script setup lang="ts">
+import { initialProjectFormData } from '@/stores/projects/edit'
 import type { ProjectFormData } from '@/stores/projects/types'
+import type { departmentOption } from '@/components/containers/projects/edit/types'
+
+type Props = {
+  departments?: departmentOption[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  departments: () => [],
+})
 
 const formData = defineModel<ProjectFormData>({
   default: {
-    code: '',
-    name: '',
-    grossProfitMargin: 0,
-    operatingProfitMargin: 0,
+    ...initialProjectFormData,
   },
 })
 
@@ -39,8 +46,17 @@ const handleSubmit = () => {
         placeholder="例: 部門名1"
         class="lg:border-r border-t"
       />
+      <UiFormRowAutocomplete
+        v-model="formData.department.id"
+        :required="true"
+        label="部門名"
+        tooltip="部門IDを入力すると表示されます"
+        placeholder="例: 部門 XXX"
+        :items="props.departments"
+        class="lg:border-r border-t lg:border-l"
+      />
       <UiFormRowNumberField
-        v-model="formData.grossProfitMargin"
+        v-model="formData.targetGrossProfitRate"
         :required="true"
         label="粗利益率"
         tooltip="粗利益率を入力"
@@ -49,7 +65,7 @@ const handleSubmit = () => {
         append-text="%"
       />
       <UiFormRowNumberField
-        v-model="formData.operatingProfitMargin"
+        v-model="formData.targetOrdinaryProfitRate"
         :required="true"
         label="営業利益率"
         tooltip="営業利益率を入力"
