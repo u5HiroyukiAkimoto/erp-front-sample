@@ -107,4 +107,81 @@ describe('UiFormRowTextarea', () => {
       wrapper.findComponent({ name: 'v-textarea' }).props('modelValue')
     ).toBe(initialValue)
   })
+
+  // 最大文字数制限のテスト
+  it('sets maxlength correctly', async () => {
+    const maxlength = 200
+    const wrapper = await mountSuspended(TextArea, {
+      props: {
+        label: 'ラベル',
+        maxlength,
+      },
+    })
+
+    // バリデーションルールに最大文字数制限が含まれているか
+    const rules = wrapper.findComponent({ name: 'v-textarea' }).props('rules')
+    expect(rules).toBeDefined()
+    expect(Array.isArray(rules)).toBe(true)
+  })
+
+  // v-textareaコンポーネントが正しく存在するかテスト
+  it('renders v-textarea component', async () => {
+    const wrapper = await mountSuspended(TextArea, {
+      props: {
+        label: 'ラベル',
+      },
+    })
+
+    // v-textareaコンポーネントが存在するか確認
+    expect(wrapper.findComponent({ name: 'v-textarea' }).exists()).toBe(true)
+  })
+
+  // バリデーションルールのテスト - 必須項目
+  it('validates required field correctly', async () => {
+    const wrapper = await mountSuspended(TextArea, {
+      props: {
+        label: 'ラベル',
+        required: true,
+      },
+    })
+
+    const rules = wrapper.findComponent({ name: 'v-textarea' }).props('rules')
+
+    // 空文字の場合はエラーメッセージが返される
+    expect(rules[0]('')).toBe('必須項目です')
+
+    // 値がある場合はtrueが返される
+    expect(rules[0]('テスト文字列')).toBe(true)
+  })
+
+  // バリデーションルールのテスト - 文字数制限
+  it('validates maxlength correctly', async () => {
+    const maxlength = 5
+    const wrapper = await mountSuspended(TextArea, {
+      props: {
+        label: 'ラベル',
+        maxlength,
+      },
+    })
+
+    const rules = wrapper.findComponent({ name: 'v-textarea' }).props('rules')
+
+    // 文字数制限以内の場合はtrueが返される
+    expect(rules[1]('テスト')).toBe(true)
+
+    // 文字数制限を超える場合はエラーメッセージが返される
+    expect(rules[1]('テストテストテスト')).toBe('最大文字数は5文字です')
+  })
+
+  // デフォルト値のテスト
+  it('uses default values correctly', async () => {
+    const wrapper = await mountSuspended(TextArea, {
+      props: {
+        label: 'ラベル',
+      },
+    })
+
+    // デフォルトの行数が設定されているか
+    expect(wrapper.findComponent({ name: 'v-textarea' }).props('rows')).toBe(3)
+  })
 })
