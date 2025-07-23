@@ -30,6 +30,7 @@ export default defineVitestConfig({
         '**/*.config.*',
         '**/plugins/**',
         '**/middleware/**',
+        '**/constants/**',
         '**/layouts/**',
         '**/types/**',
         '**/assets/**',
