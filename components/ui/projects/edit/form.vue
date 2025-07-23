@@ -49,11 +49,12 @@ const handleSubmit = () => {
       <UiFormRowAutocomplete
         v-model="formData.department.id"
         :required="true"
+        :full-width="true"
         label="部門名"
         tooltip="部門IDを入力すると表示されます"
         placeholder="例: 部門 XXX"
         :items="props.departments"
-        class="lg:border-r border-t lg:border-l"
+        class="lg:col-span-2 lg:border-r border-t lg:border-l"
       />
       <UiFormRowNumberField
         v-model="formData.targetGrossProfitRate"

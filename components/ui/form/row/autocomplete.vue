@@ -11,6 +11,7 @@ type Props = {
   maxlength?: number
   multiple?: boolean
   chips?: boolean
+  fullWidth?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -20,6 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
   readonly: false,
   maxlength: 100,
   multiple: false,
+  fullWidth: false,
 })
 
 const { required, maxlength } = toRefs(props)
@@ -41,7 +43,10 @@ const rules = [
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center !border-gray">
+  <div
+    class="text-sm grid items-center !border-gray"
+    :class="fullWidth ? 'grid-cols-6' : 'grid-cols-3'"
+  >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
