@@ -147,11 +147,16 @@ describe('UiFormRowTextarea', () => {
 
     const rules = wrapper.findComponent({ name: 'v-textarea' }).props('rules')
 
+    // 必須バリデーションルールを特定
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const requiredRule = rules.find((rule: any) => rule('') === '必須項目です')
+    expect(requiredRule).toBeDefined()
+
     // 空文字の場合はエラーメッセージが返される
-    expect(rules[0]('')).toBe('必須項目です')
+    expect(requiredRule('')).toBe('必須項目です')
 
     // 値がある場合はtrueが返される
-    expect(rules[0]('テスト文字列')).toBe(true)
+    expect(requiredRule('テスト文字列')).toBe(true)
   })
 
   // バリデーションルールのテスト - 文字数制限
@@ -166,11 +171,15 @@ describe('UiFormRowTextarea', () => {
 
     const rules = wrapper.findComponent({ name: 'v-textarea' }).props('rules')
 
+    // ルールが2つあることを確認（必須 + maxlength）
+    expect(rules).toHaveLength(2)
+    const [, maxlengthRule] = rules
+
     // 文字数制限以内の場合はtrueが返される
-    expect(rules[1]('テスト')).toBe(true)
+    expect(maxlengthRule('テスト')).toBe(true)
 
     // 文字数制限を超える場合はエラーメッセージが返される
-    expect(rules[1]('テストテストテスト')).toBe('最大文字数は5文字です')
+    expect(maxlengthRule('テストテストテスト')).toBe('最大文字数は5文字です')
   })
 
   // デフォルト値のテスト

@@ -207,10 +207,14 @@ describe('UiFormRowAutocomplete', () => {
       .findComponent({ name: 'v-autocomplete' })
       .props('rules')
 
+    // ルールが2つあることを確認（必須 + maxlength）
+    expect(rules).toHaveLength(2)
+    const [, maxlengthRule] = rules
+
     // 文字数制限以内の場合はtrueが返される
-    expect(rules[1]('test')).toBe(true)
+    expect(maxlengthRule('test')).toBe(true)
 
     // 文字数制限を超える場合はエラーメッセージが返される
-    expect(rules[1]('testtesttest')).toBe('最大文字数は5文字です')
+    expect(maxlengthRule('testtesttest')).toBe('最大文字数は5文字です')
   })
 })
