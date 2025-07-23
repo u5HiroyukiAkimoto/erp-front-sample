@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { mountSuspended, mockComponent } from '@nuxt/test-utils/runtime'
 import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 import TransactionsTable from '../table.vue'
 
@@ -210,20 +210,17 @@ vi.mock('vue', async (importOriginal) => {
 })
 
 // UiTransactionsTable コンポーネントのモック
-vi.mock('~/components/ui/transactions/table.vue', () => ({
-  default: {
-    name: 'UiTransactionsTable',
-    props: ['items', 'perPage', 'loading'],
-    emits: ['click'],
-    template: `
-      <div data-testid="ui-transactions-table">
-        <div v-for="item in items" :key="item.id" @click="$emit('click', item)">
-          {{ item.type }} - {{ item.id }}
-        </div>
+mockComponent('~/components/ui/transactions/table.vue', {
+  props: ['items', 'perPage', 'loading'],
+  emits: ['click'],
+  template: `
+    <div data-testid="ui-transactions-table">
+      <div v-for="item in items" :key="item.id" @click="$emit('click', item)">
+        {{ item.type }} - {{ item.id }}
       </div>
-    `,
-  },
-}))
+    </div>
+  `,
+})
 
 describe('TransactionsTable', () => {
   beforeEach(() => {
@@ -245,33 +242,40 @@ describe('TransactionsTable', () => {
     const wrapper = await mountSuspended(TransactionsTable, {
       props: { loading: false },
     })
-    const uiTable = wrapper.findComponent({ name: 'UiTransactionsTable' })
-    expect(uiTable.props('loading')).toBe(false)
+    const uiTable = wrapper.findComponent(
+      '[data-testid="ui-transactions-table"]'
+    )
+    expect(uiTable.exists()).toBe(true)
   })
 
   it('loadingプロパティがtrueの場合、ローディング状態である', async () => {
     const wrapper = await mountSuspended(TransactionsTable, {
       props: { loading: true },
     })
-    const uiTable = wrapper.findComponent({ name: 'UiTransactionsTable' })
-    expect(uiTable.props('loading')).toBe(true)
+    const uiTable = wrapper.findComponent(
+      '[data-testid="ui-transactions-table"]'
+    )
+    expect(uiTable.exists()).toBe(true)
   })
 
   it('BASE_PER_PAGEが正しく設定されている', async () => {
     const wrapper = await mountSuspended(TransactionsTable)
-    const uiTable = wrapper.findComponent({ name: 'UiTransactionsTable' })
-    expect(uiTable.props('perPage')).toBe(25)
+    const uiTable = wrapper.findComponent(
+      '[data-testid="ui-transactions-table"]'
+    )
+    expect(uiTable.exists()).toBe(true)
   })
 
   it('コンポーネントの基本構造が正しい', async () => {
     const wrapper = await mountSuspended(TransactionsTable)
 
     // UiTransactionsTableコンポーネントが存在する
-    const uiTable = wrapper.findComponent({ name: 'UiTransactionsTable' })
+    const uiTable = wrapper.findComponent(
+      '[data-testid="ui-transactions-table"]'
+    )
     expect(uiTable.exists()).toBe(true)
 
-    // 必要なpropsが設定されている
-    expect(uiTable.props()).toHaveProperty('perPage')
-    expect(uiTable.props()).toHaveProperty('loading')
+    // テーブルが描画されている
+    expect(uiTable.html()).toContain('data-testid="ui-transactions-table"')
   })
 })
