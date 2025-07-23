@@ -36,8 +36,8 @@ definePageMeta({
     </v-card-item>
   </v-card>
 
-  <v-btn color="primaryDark" class="mt-4" to="/masters/employees">
+  <v-btn color="primaryDark" class="mt-4" @click="$router.back()">
     <v-icon left class="mr-2">mdi-arrow-left</v-icon>
-    一覧へ戻る
+    戻る
   </v-btn>
 </template>
