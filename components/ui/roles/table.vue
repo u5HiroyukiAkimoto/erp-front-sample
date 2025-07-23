@@ -56,7 +56,7 @@ const { items, loading } = defineProps<Props>()
         color="primaryDark"
         variant="outlined"
         density="compact"
-        :to="`/administrators/roles/${item.id}/edit`"
+        :to="`/masters/roles/${item.id}/edit`"
       >
         <v-icon icon="mdi-pencil" class="mr-1" />
         編集

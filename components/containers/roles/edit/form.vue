@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const id = Number(route.params.id)
-const isNewPage = computed(() => route.name === 'administrators-roles-new')
+const isNewPage = computed(() => route.name === 'masters-roles-new')
 const isFetching = ref(false)
 
 const editRoleStore = useEditRoleStore()
@@ -18,7 +18,7 @@ const { validateRoleData } = useRoleValidation()
 onMounted(async () => {
   // MEMO: ID = 1 はデフォルトの権限グループなので編集不可
   if (id === 1) {
-    navigateTo({ name: 'administrators-roles' })
+    navigateTo({ name: 'masters-roles' })
     showError('デフォルトの権限グループは編集できません。', 5000)
     return
   }
@@ -62,7 +62,7 @@ const onSubmit = async () => {
       await updateRole(id, role.value)
     }
 
-    navigateTo({ name: 'administrators-roles' })
+    navigateTo({ name: 'masters-roles' })
     showSuccess(
       isNewPage.value
         ? '権限グループを登録しました。'
@@ -82,7 +82,7 @@ const onSubmit = async () => {
 }
 
 const onClickCancel = () => {
-  navigateTo({ name: 'administrators-roles' })
+  navigateTo({ name: 'masters-roles' })
 }
 
 const onClickDelete = async () => {
@@ -91,7 +91,7 @@ const onClickDelete = async () => {
 
   try {
     await deleteRole(id)
-    navigateTo({ name: 'administrators-roles' })
+    navigateTo({ name: 'masters-roles' })
     showSuccess('権限グループを削除しました。', 5000)
   } catch (err) {
     handleApiError(err, '権限グループの削除に失敗しました。')

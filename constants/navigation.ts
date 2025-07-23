@@ -56,6 +56,12 @@ export const MENU_ITEMS: NavigationItem[] = [
     ],
   },
   {
+    title: '在庫データ取り込み',
+    icon: 'mdi-database-import',
+    to: '',
+    permission: 'inventoryAccess',
+  },
+  {
     title: '報告書管理',
     icon: 'mdi-note-text',
     to: '',
@@ -79,10 +85,10 @@ export const MENU_ITEMS: NavigationItem[] = [
     ],
   },
   {
-    title: 'ユーザー管理',
-    icon: 'mdi-clipboard-account',
-    to: '/employees',
-    permission: 'corporateMasterAccess',
+    title: '電報法ストレージ',
+    icon: 'mdi-layers-triple',
+    to: '',
+    permission: 'storageAccess',
   },
   {
     title: '工事台帳管理',
@@ -91,31 +97,19 @@ export const MENU_ITEMS: NavigationItem[] = [
     permission: 'constructionAccess',
   },
   {
-    title: '電報法ストレージ',
-    icon: 'mdi-layers-triple',
-    to: '',
-    permission: 'storageAccess',
-  },
-  {
-    title: '在庫データ取り込み',
-    icon: 'mdi-database-import',
-    to: '',
-    permission: 'inventoryAccess',
-  },
-  {
-    title: '管理者管理',
-    icon: 'mdi-account-circle',
-    to: '/administrators',
-    permission: 'systemAdminAccess',
+    title: 'ユーザー管理',
+    icon: 'mdi-clipboard-account',
+    to: '/masters/employees',
+    permission: 'corporateMasterAccess',
     subLinks: [
       {
-        title: '管理者情報',
-        to: '/administrators',
-        permission: 'systemAdminAccess',
+        title: '社員一覧',
+        to: '/masters/employees',
+        permission: 'corporateMasterAccess',
       },
       {
         title: '権限グループ',
-        to: '/administrators/roles',
+        to: '/masters/roles',
         permission: 'systemAdminAccess',
       },
     ],
@@ -130,7 +124,6 @@ export const MENU_ITEMS: NavigationItem[] = [
         to: '/masters/admin',
         permission: 'corporateMasterAccess',
       },
-
       {
         title: '部門系',
         to: '/masters',

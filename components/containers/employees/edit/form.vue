@@ -12,7 +12,7 @@ const { validateEmployeeData } = useEmployeeValidation()
 
 const route = useRoute()
 const id = Number(route.params.id)
-const isNewPage = computed(() => route.name === 'employees-new')
+const isNewPage = computed(() => route.name === 'masters-employees-new')
 
 const isFetching = ref(false)
 
@@ -90,11 +90,11 @@ const onSubmit = async () => {
   try {
     if (isNewPage.value) {
       await createEmployee()
-      navigateTo({ name: 'employees' })
+      navigateTo({ name: 'masters-employees' })
       showSuccess('社員を新規登録しました')
     } else {
       await updateEmployee(id)
-      navigateTo({ name: 'employees-id', params: { id } })
+      navigateTo({ name: 'masters-employees-id', params: { id } })
       showSuccess('社員情報を更新しました')
     }
   } catch (err) {
@@ -109,10 +109,10 @@ const onSubmit = async () => {
 
 const onClickCancel = () => {
   if (isNewPage.value) {
-    navigateTo({ name: 'employees' })
+    navigateTo({ name: 'masters-employees' })
     return
   }
-  navigateTo({ name: 'employees-id', params: { id } })
+  navigateTo({ name: 'masters-employees-id', params: { id } })
 }
 </script>
 

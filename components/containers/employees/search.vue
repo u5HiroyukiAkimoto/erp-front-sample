@@ -86,7 +86,7 @@ const onSearch = async () => {
     <div class="flex justify-between items-center mb-4">
       <div class="flex items-center py-3">
         <v-icon class="mr-5">mdi-magnify</v-icon>
-        <p class="text-sm font-bold">ユーザー検索</p>
+        <p class="text-sm font-bold">社員検索</p>
       </div>
     </div>
 
