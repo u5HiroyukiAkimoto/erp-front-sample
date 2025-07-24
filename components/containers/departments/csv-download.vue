@@ -5,32 +5,27 @@ import type { DepartmentsTableItem } from '@/components/containers/departments/t
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
-const items: DepartmentsTableItem[] = [
-  {
-    id: 1,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
+const department = useDepartmentStore()
+const items = ref<DepartmentsTableItem[]>([])
+watch(
+  () => department.$state.departments,
+  (list) => {
+    if (list.length > 0) {
+      list.some((obj) => {
+        const adjust_obj = {
+          id: obj.id,
+          code: obj.code,
+          name: obj.name,
+          abbreviation: obj.abbreviation,
+          created_at: obj.createdAt,
+          updated_at: obj.updatedAt
+        }
+        items.value.push(adjust_obj)
+      })
+    }
   },
-  {
-    id: 2,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 3,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-]
+  { immediate: true }
+)
 
 const { formatDateTime, formatTextOrDash } = useTableFormatters()
 
@@ -62,14 +57,14 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!items.length) {
+  if (!items.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = items.map((item) =>
+  const rowData = items.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
       const value = item[k as keyof DepartmentsTableItem]
