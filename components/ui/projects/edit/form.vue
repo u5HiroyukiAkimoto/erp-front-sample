@@ -42,8 +42,8 @@ const handleSubmit = () => {
         v-model="formData.name"
         :required="true"
         label="プロジェクト名"
-        tooltip="部門名を入力"
-        placeholder="例: 部門名1"
+        tooltip="プロジェクト名を入力"
+        placeholder="例: プロジェクト名1"
         class="lg:border-r border-t"
       />
       <UiFormRowAutocomplete
