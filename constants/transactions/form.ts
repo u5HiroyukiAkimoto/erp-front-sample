@@ -12,9 +12,17 @@ export const INVOICE_TYPE_OPTIONS = [
 ] as const
 
 export const CREDIT_CATEGORY_OPTIONS = [
+  { label: '-', value: 0 },
   { label: '未成工事受入金', value: 1 },
   { label: '完成工事高', value: 2 },
 ] as const
+
+// 請求種別に対応する科目のマッピング
+export const INVOICE_TYPE_TO_CATEGORY = {
+  INITIAL: 1, // 着手金 → 未成工事受入金
+  INTERIM: 0, // 中間金 → ハイフン
+  FINAL: 2, // 完了 → 完成工事高
+} as const
 
 export const DEBIT_CATEGORY_OPTIONS = [
   { label: '外注', value: 1 },

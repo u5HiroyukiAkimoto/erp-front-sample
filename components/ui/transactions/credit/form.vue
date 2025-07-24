@@ -6,6 +6,7 @@ import {
   NOTE_PAYMENT_NUM,
   SITE_OPTIONS,
   CREDIT_CATEGORY_OPTIONS,
+  INVOICE_TYPE_TO_CATEGORY,
   TAX_RATE_OPTIONS,
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
@@ -68,11 +69,19 @@ const handleSubmit = () => {
 }
 
 const categoryLabel = computed(() => {
-  if (formData.value.invoiceType === 'FINAL')
-    return CREDIT_CATEGORY_OPTIONS[1].label // 完成工事高
-  if (formData.value.invoiceType === 'INITIAL')
-    return CREDIT_CATEGORY_OPTIONS[0].label // 未成工事受入金
-  return '-'
+  // 請求種別が未選択の場合
+  if (!formData.value.invoiceType) return '-'
+  // 請求種別に対応する科目のvalueを取得
+  const categoryValue =
+    INVOICE_TYPE_TO_CATEGORY[
+      formData.value.invoiceType as keyof typeof INVOICE_TYPE_TO_CATEGORY
+    ]
+
+  // valueに対応するlabelを検索
+  const category = CREDIT_CATEGORY_OPTIONS.find(
+    (option) => option.value === categoryValue
+  )
+  return category?.label || '-'
 })
 
 const TEXT_AREA_MAX_LENGTH = 512
