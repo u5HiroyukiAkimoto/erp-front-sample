@@ -50,7 +50,7 @@ const rules = [
   <div
     class="text-sm grid grid-cols-3 items-center !border-gray"
     :class="{
-      'grid-cols-6': fullWidth,
+      'lg:grid-cols-6': fullWidth,
     }"
   >
     <div
@@ -78,7 +78,7 @@ const rules = [
     <v-text-field
       v-model="modelValue"
       class="px-2 mt-4 col-span-2"
-      :class="{ 'col-span-5': fullWidth }"
+      :class="{ 'lg:col-span-5': fullWidth }"
       color="primaryDark"
       bg-color="white"
       variant="outlined"
