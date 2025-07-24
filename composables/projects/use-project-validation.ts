@@ -22,7 +22,7 @@ export const useProjectValidation = () => {
     }
 
     // 部門名/ID（必須）
-    if (!project.department.code || project.department.code <= 0) {
+    if (!project.department.id || project.department.id <= 0) {
       errors.push('部門名')
     }
 
