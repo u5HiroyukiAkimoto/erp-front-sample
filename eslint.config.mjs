@@ -1,7 +1,12 @@
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt({
-  ignores: ['**/coverage', '.vscode/**'],
+  ignores: [
+    '**/coverage',
+    '.vscode/**',
+    'test-results/**',
+    'playwright-report/**',
+  ],
   rules: {
     'no-unused-vars': 'error',
     'no-extra-parens': 'off',
@@ -12,4 +17,14 @@ export default withNuxt({
     'vue/no-multiple-template-root': 'off',
     '@typescript-eslint/no-empty-object-type': 'off',
   },
+  // E2Eテスト用の設定
+  overrides: [
+    {
+      files: ['tests/e2e/**/*.ts', 'tests/e2e/**/*.js'],
+      rules: {
+        'no-unused-vars': 'off',
+        '@typescript-eslint/no-unused-vars': 'off',
+      },
+    },
+  ],
 })
