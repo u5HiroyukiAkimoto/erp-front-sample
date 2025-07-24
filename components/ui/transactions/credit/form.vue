@@ -67,6 +67,14 @@ const handleSubmit = () => {
   emit('submit')
 }
 
+const categoryLabel = computed(() => {
+  if (formData.value.invoiceType === 'FINAL')
+    return CREDIT_CATEGORY_OPTIONS[1].label // 完成工事高
+  if (formData.value.invoiceType === 'INITIAL')
+    return CREDIT_CATEGORY_OPTIONS[0].label // 未成工事受入金
+  return '-'
+})
+
 const TEXT_AREA_MAX_LENGTH = 512
 
 const paymentMethods = computed(() =>
@@ -282,13 +290,7 @@ const showSplitAmountFields = computed(
           :options="INVOICE_TYPE_OPTIONS"
         />
 
-        <UiFormRowRadio
-          v-model="formData.categoryId"
-          :required="true"
-          label="科目名"
-          tooltip="科目名を選択"
-          :options="CREDIT_CATEGORY_OPTIONS"
-        />
+        <UiFormRowDisplay :model-value="categoryLabel" label="科目名" />
 
         <UiFormRowTextField
           v-model="formData.invoiceNumber"
