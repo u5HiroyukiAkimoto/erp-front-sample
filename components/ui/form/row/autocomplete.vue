@@ -44,8 +44,10 @@ const rules = [
 
 <template>
   <div
-    class="text-sm grid items-center !border-gray"
-    :class="fullWidth ? 'grid-cols-6' : 'grid-cols-3'"
+    class="text-sm grid items-center !border-gray grid-cols-3"
+    :class="{
+      'lg:grid-cols-6': fullWidth,
+    }"
   >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
@@ -78,6 +80,7 @@ const rules = [
       variant="outlined"
       density="compact"
       class="py-5 px-2 col-span-2"
+      :class="{ 'lg:col-span-5': fullWidth }"
       hide-details
       :rules
       :chips
