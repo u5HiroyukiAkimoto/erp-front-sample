@@ -62,6 +62,7 @@ const handleSubmit = () => {
         label="粗利益率"
         tooltip="粗利益率を入力"
         placeholder="0"
+        :precision="2"
         class="lg:border-l lg:border-r border-t lg:border-b"
         append-text="%"
       />
@@ -71,6 +72,7 @@ const handleSubmit = () => {
         label="営業利益率"
         tooltip="営業利益率を入力"
         placeholder="0"
+        :precision="2"
         class="lg:border-r border-t border-b"
         append-text="%"
       />
