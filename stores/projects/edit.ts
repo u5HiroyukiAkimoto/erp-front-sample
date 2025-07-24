@@ -11,8 +11,8 @@ export const initialProjectFormData: ProjectData = {
   code: '',
   name: '',
   department: {
-    id: '',
-    code: '',
+    id: 0,
+    code: 0,
     name: '',
   },
   targetGrossProfitRate: 0,

@@ -13,16 +13,16 @@ export const useProjectValidation = () => {
 
     // プロジェクトコード（必須）
     if (!project.code || project.code.trim() === '') {
-      errors.push('部門ID')
+      errors.push('プロジェクトコード')
     }
 
     // プロジェクト名（必須）
     if (!project.name || project.name.trim() === '') {
-      errors.push('部門名')
+      errors.push('プロジェクト名')
     }
 
-    // 部門名（必須）
-    if (!project.department.id || project.department.id.trim() === '') {
+    // 部門名/ID（必須）
+    if (!project.department.code || project.department.code <= 0) {
       errors.push('部門名')
     }
 
