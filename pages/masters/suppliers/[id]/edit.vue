@@ -16,6 +16,15 @@ definePageMeta({
     },
   ],
 })
+
+const router = useRouter()
+const safeBack = () => {
+  if (window.history.length > 1) {
+    router.back()
+  } else {
+    router.push('/')
+  }
+}
 </script>
 
 <template>
@@ -34,9 +43,9 @@ definePageMeta({
   </v-card>
 
   <div>
-    <v-btn color="primaryDark" class="mt-4" to="/masters/suppliers">
+    <v-btn color="primaryDark" class="mt-4" @click="safeBack()">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
-      一覧へ戻る
+      戻る
     </v-btn>
   </div>
 </template>
