@@ -5,6 +5,10 @@
 - Pinia による状態管理
 - Tailwind CSS, Vuetify による UI フレームワーク
 - E2E/ユニットテスト環境（Vitest, Playwright）
+- GitHub Actions による CI/CD パイプライン
+
+![Build Status](https://github.com/mediatec-isshin/ERP-Front/workflows/Build%20Test%20on%20PR/badge.svg)
+![E2E Tests](https://github.com/mediatec-isshin/ERP-Front/workflows/E2E%20Tests/badge.svg)
 
 ---
 
@@ -81,10 +85,40 @@ pnpm preview
 
 ---
 
+## CI/CD
+
+このプロジェクトでは GitHub Actions を使用して自動化されたテストとデプロイを行っています。
+
+### ワークフロー
+
+1. **Build Test on PR** (`.github/workflows/build-test-pr.yml`)
+
+   - プルリクエスト作成・更新時に実行
+   - リント、ユニットテスト、E2E テスト（Chromium）を実行
+   - カバレッジレポートを PR にコメント
+
+2. **E2E Tests** (`.github/workflows/e2e-tests.yml`)
+
+   - 複数ブラウザ（Chromium、Firefox、WebKit）での E2E テスト
+   - 手動実行も可能
+   - テスト結果とスクリーンショットを保存
+
+3. **Test Status Check** (`.github/workflows/test-status.yml`)
+   - テスト結果のサマリーを PR にコメント
+
+### バッジ
+
+![Build Status](https://github.com/mediatec-isshin/ERP-Front/workflows/Build%20Test%20on%20PR/badge.svg)
+![E2E Tests](https://github.com/mediatec-isshin/ERP-Front/workflows/E2E%20Tests/badge.svg)
+
+---
+
 ## 参考
 
 - [Nuxt 公式ドキュメント](https://nuxt.com/docs/getting-started/introduction)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Vuetify](https://vuetifyjs.com/ja/)
+- [Playwright ドキュメント](https://playwright.dev/)
+- [Vitest ドキュメント](https://vitest.dev/)
 
 ---
