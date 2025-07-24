@@ -278,7 +278,6 @@ export const useCreditStore = defineStore('credit', () => {
       order_id: Number(data.orderId),
       branch_code: data.branchCode,
       supplier_id: Number(data.supplierId),
-      category_id: data.categoryId,
       order_number: data.orderNumber,
       credit_date: convertDate(data.creditDate),
       amount_pre_tax: Number(data.amountPreTax),

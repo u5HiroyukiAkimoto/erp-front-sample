@@ -18,7 +18,6 @@ const BASE_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
   'invoiceDate',
   'recordingDate',
   'invoiceType',
-  'categoryId',
   'paymentMethod',
   'acceptanceDate',
 ]
@@ -70,7 +69,6 @@ type RequiredLabelKeys =
   | 'recordingDate'
   | 'expectedCreditDate'
   | 'invoiceType'
-  | 'categoryId'
   | 'paymentMethod'
   | 'billRatio'
   | 'acceptanceDate'
@@ -102,7 +100,6 @@ const FIELD_LABELS: Record<
   recordingDate: '計上日',
   expectedCreditDate: '入金予定日',
   invoiceType: '請求の種別',
-  categoryId: '科目名',
   paymentMethod: '入金方法',
   billRatio: '比率',
   acceptanceDate: '検収日',

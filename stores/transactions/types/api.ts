@@ -181,7 +181,6 @@ export type GetCreditApiResponse = {
 export type PostCreditApiRequest = {
   order_id: number // オーダーID
   supplier_id: number // 取引先 ID
-  category_id: number // 科目 ID
   branch_code: string // 枝番
   order_number: string // 注文書番号
   credit_date: string // 入金日 (YYYY-MM-DD)
