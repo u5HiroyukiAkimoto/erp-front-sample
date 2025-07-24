@@ -99,8 +99,15 @@ jobs:
       - name: E2Eテスト用にPlaywrightブラウザをインストール
         run: npx playwright install --with-deps chromium
 
+      - name: 開発サーバーをバックグラウンドで起動
+        run: |
+          pnpm run dev &
+          npx wait-on http://localhost:3000 --timeout 120000
+        env:
+          CI: true
+
       - name: E2Eテストの実行（Chromiumのみ）
-        run: pnpm run test:e2e -- --project=chromium
+        run: npx playwright test --project=chromium
         env:
           CI: true
 
