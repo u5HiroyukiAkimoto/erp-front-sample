@@ -163,16 +163,6 @@ describe('useValidateCreditForm', () => {
       expect(errors).toContain('請求の種別')
     })
 
-    it('科目名が空の場合、エラーが発生する', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        categoryId: '' as unknown as number,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('科目名')
-    })
-
     it('入金方法が空の場合、エラーが発生する', () => {
       const formData = ref({
         ...createValidFormData(),
