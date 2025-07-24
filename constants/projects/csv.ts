@@ -2,8 +2,8 @@ export type ProjectCsvRow = {
   id: number
   code: string
   name: string
-  departmentCode: string
-  departmentName: string
+  departmentCode: number | null
+  departmentName: string | null
   targetGrossProfitRate: number
   targetOrdinaryProfitRate: number
   createdAt: string
@@ -18,7 +18,7 @@ export type CsvHeader = {
 
 export const CSV_HEADER: CsvHeader[] = [
   { title: 'プロジェクトID', value: 'code' },
-  { title: '取引先名', value: 'name' },
+  { title: 'プロジェクト名', value: 'name' },
   { title: '部門名', value: 'departmentName' },
   { title: '粗利益率', value: 'targetGrossProfitRate' },
   { title: '営業利益率', value: 'targetOrdinaryProfitRate' },
