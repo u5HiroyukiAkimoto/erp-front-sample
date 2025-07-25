@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { initialIndustrieFormData } from '@/stores/industries/edit'
 import type { IndustrieFormData } from '@/stores/industries/types'
 
 const formData = defineModel<IndustrieFormData>({
   default: {
-    code: '',
-    name: '',
+    ...initialIndustrieFormData,
   },
 })
 
@@ -22,7 +22,7 @@ const handleSubmit = () => {
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-1">
       <UiFormRowTextField
-        v-model="formData.name"
+        v-model="formData.code"
         :required="true"
         :full-width="true"
         label="建設業業種コード"
@@ -37,7 +37,7 @@ const handleSubmit = () => {
         label="建設業業種名"
         tooltip="建設業業種名を入力"
         placeholder="例: 土木工事業"
-        class="lg:col-span-2 lg:border-l lg:border-r border-t"
+        class="lg:col-span-2 lg:border-l lg:border-r border-t border-b"
       />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
