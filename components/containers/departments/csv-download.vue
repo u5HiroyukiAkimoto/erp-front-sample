@@ -6,26 +6,17 @@ import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
 const department = useDepartmentStore()
-const items = ref<DepartmentsTableItem[]>([])
-watch(
-  () => department.$state.departments,
-  (list) => {
-    if (list.length > 0) {
-      list.some((obj) => {
-        const adjust_obj = {
-          id: obj.id,
-          code: obj.code,
-          name: obj.name,
-          abbreviation: obj.abbreviation,
-          created_at: obj.createdAt,
-          updated_at: obj.updatedAt
-        }
-        items.value.push(adjust_obj)
-      })
-    }
-  },
-  { immediate: true }
-)
+const items = computed<DepartmentsTableItem[]>(() => department.$state.departments.map(obj => {
+  const adjust_obj = {
+    id: obj.id,
+    code: obj.code,
+    name: obj.name,
+    abbreviation: obj.abbreviation,
+    created_at: obj.createdAt,
+    updated_at: obj.updatedAt
+  }
+  return adjust_obj
+}))
 
 const { formatDateTime, formatTextOrDash } = useTableFormatters()
 
