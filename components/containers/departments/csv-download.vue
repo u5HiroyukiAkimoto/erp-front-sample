@@ -6,17 +6,7 @@ import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
 const department = useDepartmentStore()
-const items = computed<DepartmentsTableItem[]>(() => department.$state.departments.map(obj => {
-  const adjust_obj = {
-    id: obj.id,
-    code: obj.code,
-    name: obj.name,
-    abbreviation: obj.abbreviation,
-    created_at: obj.createdAt,
-    updated_at: obj.updatedAt
-  }
-  return adjust_obj
-}))
+const { departments } = storeToRefs(department)
 
 const { formatDateTime, formatTextOrDash } = useTableFormatters()
 
@@ -48,14 +38,14 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!items.value.length) {
+  if (!departments.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = items.value.map((item) =>
+  const rowData = departments.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
       const value = item[k as keyof DepartmentsTableItem]
@@ -80,7 +70,7 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primary" :disabled="!items.length" @click="download">
+  <v-btn color="primary" :disabled="!departments.length" @click="download">
     <template #append>
       <v-icon icon="mdi-download" color="primaryDark" />
     </template>

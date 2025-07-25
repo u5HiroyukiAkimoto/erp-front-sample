@@ -3,6 +3,6 @@ export type DepartmentsTableItem = {
   code: number
   name: string
   abbreviation: string
-  created_at: string
-  updated_at: string
+  createdAt: string
+  updatedAt: string
 }
