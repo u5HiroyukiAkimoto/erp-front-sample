@@ -34,7 +34,7 @@
     "eslint": "^9.0.0",
     "import-in-the-middle": "^1.13.1",
     "jwt-decode": "^4.0.0",
-    "nuxt": "^3.15.4",
+    "nuxt": "^3.16.0",
     "papaparse": "^5.5.3",
     "pinia": "^3.0.0",
     "vue": "^3.5.13",
