@@ -8,7 +8,7 @@ export type ProjectData = {
     name: string | null // 部門名
   }
   targetGrossProfitRate: number // 粗利益率
-  targetOrdinaryProfitRate: number // 営業利益率
+  targetOrdinaryProfitRate: number // 経常利益率
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
 }
