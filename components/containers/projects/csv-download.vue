@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import {
-  CSV_HEADER,
-  type CsvHeader,
-  type ProjectCsvRow,
-} from '~/constants/projects/csv'
+import { CSV_HEADER } from '~/constants/projects/csv'
+import type {
+  CsvHeader,
+  ProjectCsvRow,
+} from '@/components/containers/projects/types/csv'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
