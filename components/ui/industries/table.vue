@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { INDUSTRIE_TABLE_HEADERS } from '@/constants/industries/table'
-import type { IndustriesTableItem } from '@/components/containers/industries/types/table'
+import type { IndustrieData } from '@/stores/industries/types'
 type Props = {
-  items: IndustriesTableItem[]
+  items: IndustrieData[]
   loading: boolean
 }
 
