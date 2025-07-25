@@ -91,10 +91,11 @@ const onClickDelete = async () => {
     isSubmitting.value = false
   }
 }
+const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
-  <UiLoading :is-fetching="fetching" />
+  <UiLoading :is-fetching="apiFetching" />
   <UiIndustriesEditForm
     v-model="industry"
     @submit="onSubmit"
