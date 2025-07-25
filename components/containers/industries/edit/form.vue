@@ -5,43 +5,43 @@ const isNewPage = computed(() => route.name === 'masters-industries-new')
 const fetching = ref(false)
 
 const { handleApiError } = useApiErrorHandling()
-const { validateIndustrieData } = useIndustrieValidation()
+const { validateIndustryData } = useIndustryValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
 onMounted(async () => {
-  resetIndustrie()
+  resetIndustry()
   if (isNewPage.value) return
 
   fetching.value = true
-  await fetchIndustrieById()
+  await fetchIndustryById()
   fetching.value = false
 })
 
-const fetchIndustrieById = async () => {
+const fetchIndustryById = async () => {
   try {
-    await getIndustrieById(id)
+    await getIndustryById(id)
   } catch (err) {
     handleApiError(err, '業種データの取得に失敗しました。')
   }
 }
 
-const industrieEditStore = useIndustrieEditStore()
+const industryEditStore = useIndustryEditStore()
 const {
-  getIndustrieById,
-  createIndustrie,
-  updateIndustrie,
-  resetIndustrie,
-  deleteIndustrie,
-} = industrieEditStore
-const { industrie } = storeToRefs(industrieEditStore)
+  getIndustryById,
+  createIndustry,
+  updateIndustry,
+  resetIndustry,
+  deleteIndustry,
+} = industryEditStore
+const { industry } = storeToRefs(industryEditStore)
 
 const isSubmitting = ref(false)
 const onSubmit = async () => {
   if (isSubmitting.value) return
 
   // バリデーション実行
-  const validationResult = validateIndustrieData(industrie.value)
+  const validationResult = validateIndustryData(industry.value)
   if (!validationResult.isValid) {
     showError(
       `必須項目が未入力です: ${validationResult.errors.join(', ')}`,
@@ -54,10 +54,10 @@ const onSubmit = async () => {
     isSubmitting.value = true
 
     if (isNewPage.value) {
-      await createIndustrie()
+      await createIndustry()
       showSuccess('業種を新規登録しました')
     } else {
-      await updateIndustrie(id)
+      await updateIndustry(id)
       showSuccess('業種を更新しました')
     }
     navigateTo('/masters/industries')
@@ -82,7 +82,7 @@ const onClickDelete = async () => {
 
   try {
     isSubmitting.value = true
-    await deleteIndustrie(id)
+    await deleteIndustry(id)
     showSuccess('建設業種を削除しました')
     navigateTo('/masters/industries')
   } catch (err) {
@@ -96,7 +96,7 @@ const onClickDelete = async () => {
 <template>
   <UiLoading :is-fetching="fetching" />
   <UiIndustriesEditForm
-    v-model="industrie"
+    v-model="industry"
     @submit="onSubmit"
     @cancel="onClickCancel"
     @delete="onClickDelete"

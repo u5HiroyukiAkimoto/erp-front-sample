@@ -4,15 +4,15 @@ const fetching = ref(false)
 
 onMounted(async () => {
   fetching.value = true
-  await fetchIndustrieList()
+  await fetchIndustryList()
   fetching.value = false
 })
 
-const industrieStore = useIndustrieStore()
-const { fetchIndustries } = industrieStore
-const { industries } = storeToRefs(industrieStore)
+const industryStore = useIndustryStore()
+const { fetchIndustries } = industryStore
+const { industries } = storeToRefs(industryStore)
 
-const fetchIndustrieList = async () => {
+const fetchIndustryList = async () => {
   try {
     await fetchIndustries()
   } catch (error) {

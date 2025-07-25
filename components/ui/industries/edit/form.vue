@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { initialIndustrieFormData } from '@/stores/industries/edit'
-import type { IndustrieFormData } from '@/stores/industries/types'
+import { initialIndustryFormData } from '@/stores/industries/edit'
+import type { IndustryFormData } from '@/stores/industries/types'
 
-const formData = defineModel<IndustrieFormData>({
+const formData = defineModel<IndustryFormData>({
   default: {
-    ...initialIndustrieFormData,
+    ...initialIndustryFormData,
   },
 })
 

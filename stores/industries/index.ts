@@ -1,19 +1,19 @@
-import type { IndustrieData } from '@/stores/industries/types'
-import type { IndustrieApiResponse } from '@/stores/industries/types/api'
+import type { IndustryData } from '@/stores/industries/types'
+import type { IndustryApiResponse } from '@/stores/industries/types/api'
 
-export const useIndustrieStore = defineStore('industrie', () => {
+export const useIndustryStore = defineStore('industry', () => {
   const { get } = useAuthenticatedFetch()
-  const industries = ref<IndustrieData[]>([])
+  const industries = ref<IndustryData[]>([])
 
   const fetchIndustries = async () => {
-    const response = await get<IndustrieApiResponse[]>('/v1/industries')
+    const response = await get<IndustryApiResponse[]>('/v1/industries')
 
-    industries.value = response.map((industrie) => ({
-      id: Number(industrie.id),
-      code: industrie.code,
-      name: industrie.name,
-      createdAt: industrie.created_at,
-      updatedAt: industrie.updated_at,
+    industries.value = response.map((industry) => ({
+      id: Number(industry.id),
+      code: industry.code,
+      name: industry.name,
+      createdAt: industry.created_at,
+      updatedAt: industry.updated_at,
     }))
   }
 

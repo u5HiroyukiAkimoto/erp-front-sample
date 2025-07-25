@@ -1,23 +1,23 @@
-import type { IndustrieData } from '@/stores/industries/types'
+import type { IndustryData } from '@/stores/industries/types'
 
-export interface IndustrieValidationResult {
+export interface industryValidationResult {
   isValid: boolean
   errors: string[]
 }
 
-export const useIndustrieValidation = () => {
-  const validateIndustrieData = (
-    industrie: IndustrieData
-  ): IndustrieValidationResult => {
+export const useIndustryValidation = () => {
+  const validateIndustryData = (
+    industry: IndustryData
+  ): industryValidationResult => {
     const errors: string[] = []
 
     // 業種コード（必須）
-    if (!industrie.code || industrie.code.trim() === '') {
+    if (!industry.code || industry.code.trim() === '') {
       errors.push('業種コード')
     }
 
     // 業種名（必須）
-    if (!industrie.name || industrie.name.trim() === '') {
+    if (!industry.name || industry.name.trim() === '') {
       errors.push('業種名')
     }
 
@@ -28,6 +28,6 @@ export const useIndustrieValidation = () => {
   }
 
   return {
-    validateIndustrieData,
+    validateIndustryData,
   }
 }

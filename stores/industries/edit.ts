@@ -1,12 +1,12 @@
-import type { IndustrieData } from '@/stores/industries/types'
+import type { IndustryData } from '@/stores/industries/types'
 import type {
-  IndustrieApiResponse,
-  CreateIndustrieRequest,
-  UpdateIndustrieRequest,
+  IndustryApiResponse,
+  CreateIndustryRequest,
+  UpdateIndustryRequest,
 } from '@/stores/industries/types/api'
 
 // 建設業種フォームの初期データ
-export const initialIndustrieFormData: IndustrieData = {
+export const initialIndustryFormData: IndustryData = {
   id: 0,
   code: '',
   name: '',
@@ -14,15 +14,15 @@ export const initialIndustrieFormData: IndustrieData = {
   updatedAt: '',
 }
 
-export const useIndustrieEditStore = defineStore('industrieEdit', () => {
+export const useIndustryEditStore = defineStore('industryEdit', () => {
   const { get, post, put, delete: del } = useAuthenticatedFetch()
-  const industrie = ref<IndustrieData>({ ...initialIndustrieFormData })
+  const industry = ref<IndustryData>({ ...initialIndustryFormData })
 
   // 建設業種詳細取得（編集用）
-  const getIndustrieById = async (id: number) => {
-    const response = await get<IndustrieApiResponse>(`/v1/industries/${id}`)
+  const getIndustryById = async (id: number) => {
+    const response = await get<IndustryApiResponse>(`/v1/industries/${id}`)
 
-    industrie.value = {
+    industry.value = {
       id: Number(response.id),
       code: response.code,
       name: response.name,
@@ -32,42 +32,42 @@ export const useIndustrieEditStore = defineStore('industrieEdit', () => {
   }
 
   // 建設業種作成
-  const createIndustrie = async () => {
-    const industrieData: CreateIndustrieRequest = {
-      code: industrie.value.code,
-      name: industrie.value.name,
+  const createIndustry = async () => {
+    const industryData: CreateIndustryRequest = {
+      code: industry.value.code,
+      name: industry.value.name,
     }
-    await post('/v1/industries', industrieData)
+    await post('/v1/industries', industryData)
   }
 
   // 建設業種更新
-  const updateIndustrie = async (id: number) => {
-    const industrieData: UpdateIndustrieRequest = {
-      code: industrie.value.code,
-      name: industrie.value.name,
+  const updateIndustry = async (id: number) => {
+    const industryData: UpdateIndustryRequest = {
+      code: industry.value.code,
+      name: industry.value.name,
     }
-    await put(`/v1/industries/${id}`, industrieData)
+    await put(`/v1/industries/${id}`, industryData)
   }
 
   // フォームデータをリセット
-  const resetIndustrie = () => {
-    industrie.value = { ...initialIndustrieFormData }
+  const resetIndustry = () => {
+    industry.value = { ...initialIndustryFormData }
   }
 
   // 建設業種削除
-  const deleteIndustrie = async (id: number) => {
+  const deleteIndustry = async (id: number) => {
     await del(`/v1/industries/${id}`)
   }
 
   return {
     // State
-    industrie,
+    industry,
 
     // Actions
-    getIndustrieById,
-    createIndustrie,
-    updateIndustrie,
-    resetIndustrie,
-    deleteIndustrie,
+    getIndustryById,
+    createIndustry,
+    updateIndustry,
+    resetIndustry,
+    deleteIndustry,
   }
 })

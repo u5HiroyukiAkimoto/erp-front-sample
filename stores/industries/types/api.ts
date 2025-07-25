@@ -1,4 +1,4 @@
-export type IndustrieApiResponse = {
+export type IndustryApiResponse = {
   id: string // 業種ID
   code: string // 業種コード
   name: string // 業種名
@@ -7,12 +7,12 @@ export type IndustrieApiResponse = {
 }
 
 // 作成・更新のリクエスト型
-export type CreateIndustrieRequest = {
+export type CreateIndustryRequest = {
   code: string // 業種コード
   name: string // 業種名
 }
 
-export type UpdateIndustrieRequest = {
+export type UpdateIndustryRequest = {
   code: string // 業種コード
   name: string // 業種名
 }
