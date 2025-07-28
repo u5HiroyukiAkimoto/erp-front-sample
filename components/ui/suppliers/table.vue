@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { SUPPLIER_TABLE_HEADERS } from '@/constants/suppliers/table'
-import type { SuppliersTableItem } from '@/components/containers/suppliers/types/table'
+import type { SupplierData } from '@/stores/suppliers/types'
 type Props = {
-  items: SuppliersTableItem[]
+  items: SupplierData[]
   loading: boolean
 }
 
 const { items, loading } = defineProps<Props>()
-const { formatAccountType, formatIsInMutualAid } = useTableSupplierFormatters()
-const { formatTextOrDash } = useTableFormatters()
+const { formatAccountType } = useTableSupplierFormatters()
+const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
 </script>
 
 <template>
@@ -33,8 +33,11 @@ const { formatTextOrDash } = useTableFormatters()
     <template #[`item.name`]="{ item }">
       {{ formatTextOrDash(item.name) }}
     </template>
-    <template #[`item.jdlName`]="{ item }">
-      {{ formatTextOrDash(item.jdlName) }}
+    <template #[`item.category`]="{ item }">
+      {{ formatBooleanCircle(item.category) }}
+    </template>
+    <template #[`item.jdlRegisteredName`]="{ item }">
+      {{ formatTextOrDash(item.jdlRegisteredName) }}
     </template>
     <template #[`item.bankName`]="{ item }">
       {{ formatTextOrDash(item.bankName) }}
@@ -63,14 +66,14 @@ const { formatTextOrDash } = useTableFormatters()
     <template #[`item.address`]="{ item }">
       {{ formatTextOrDash(item.address) }}
     </template>
-    <template #[`item.qualifiedBusinessCode`]="{ item }">
-      {{ formatTextOrDash(item.qualifiedBusinessCode) }}
+    <template #[`item.qualifiedBusinessNumber`]="{ item }">
+      {{ formatTextOrDash(item.qualifiedBusinessNumber) }}
     </template>
-    <template #[`item.monthlyPaymentDueDate`]="{ item }">
-      {{ formatTextOrDash(item.monthlyPaymentDueDate) }}
+    <template #[`item.monthlyDebitDay`]="{ item }">
+      {{ formatTextOrDash(item.monthlyDebitDay) }}日
     </template>
-    <template #[`item.isInMutualAid`]="{ item }">
-      {{ formatIsInMutualAid(item.isInMutualAid) }}
+    <template #[`item.hasMutualAid`]="{ item }">
+      {{ formatBooleanCircle(item.hasMutualAid) }}
     </template>
     <template #[`item.remarks`]="{ item }">
       {{ formatTextOrDash(item.remarks) }}

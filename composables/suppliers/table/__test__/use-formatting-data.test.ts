@@ -5,7 +5,7 @@ import {
 } from '../use-formatting-data'
 
 describe('useFormattingSupplierData', () => {
-  const { accountTypeLabel, isInMutualAidLabel } = useFormattingSupplierData()
+  const { accountTypeLabel } = useFormattingSupplierData()
 
   describe('accountTypeLabel', () => {
     it('1の場合は「普通」を返す', () => {
@@ -43,38 +43,10 @@ describe('useFormattingSupplierData', () => {
       expect(result).toBe('普通')
     })
   })
-
-  describe('isInMutualAidLabel', () => {
-    it('1の場合は「○」を返す', () => {
-      const result = isInMutualAidLabel(1)
-      expect(result).toBe('○')
-    })
-
-    it('2の場合は「✕」を返す', () => {
-      const result = isInMutualAidLabel(2)
-      expect(result).toBe('✕')
-    })
-
-    it('未定義の値の場合はデフォルトで「✕」を返す', () => {
-      const result = isInMutualAidLabel(3)
-      expect(result).toBe('✕')
-    })
-
-    it('0の場合はデフォルトで「✕」を返す', () => {
-      const result = isInMutualAidLabel(0)
-      expect(result).toBe('✕')
-    })
-
-    it('負の値の場合はデフォルトで「✕」を返す', () => {
-      const result = isInMutualAidLabel(-1)
-      expect(result).toBe('✕')
-    })
-  })
 })
 
 describe('useTableSupplierFormatters', () => {
-  const { formatAccountType, formatIsInMutualAid } =
-    useTableSupplierFormatters()
+  const { formatAccountType } = useTableSupplierFormatters()
 
   describe('formatAccountType', () => {
     it('有効な値の場合は対応するラベルを返す', () => {
@@ -97,27 +69,6 @@ describe('useTableSupplierFormatters', () => {
     it('truthyな値の場合はラベルを返す', () => {
       const result = formatAccountType(5)
       expect(result).toBe('普通') // デフォルト値
-    })
-  })
-
-  describe('formatIsInMutualAid', () => {
-    it('有効な値の場合は対応するラベルを返す', () => {
-      expect(formatIsInMutualAid(1)).toBe('○')
-      expect(formatIsInMutualAid(2)).toBe('✕')
-    })
-
-    it('0の場合は「-」を返す', () => {
-      const result = formatIsInMutualAid(0)
-      expect(result).toBe('-')
-    })
-
-    it('falsyな値の場合は「-」を返す', () => {
-      expect(formatIsInMutualAid(NaN)).toBe('-')
-    })
-
-    it('truthyな値の場合はラベルを返す', () => {
-      const result = formatIsInMutualAid(3)
-      expect(result).toBe('✕') // デフォルト値
     })
   })
 })
