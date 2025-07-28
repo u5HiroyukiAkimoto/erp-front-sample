@@ -1,13 +1,13 @@
 export const useFormattingSupplierData = () => {
-  const accountTypeLabel = (category: number) => {
+  const accountTypeLabel = (category: string) => {
     switch (category) {
-      case 1:
+      case '1':
         return '普通'
-      case 2:
+      case '2':
         return '当座'
-      case 3:
+      case '3':
         return '貯蓄'
-      case 4:
+      case '4':
         return '定期'
       default:
         return '普通'
@@ -21,8 +21,7 @@ export const useFormattingSupplierData = () => {
 export const useTableSupplierFormatters = () => {
   const { accountTypeLabel } = useFormattingSupplierData()
 
-  const formatAccountType = (value: number): string =>
-    value ? accountTypeLabel(value) : '-'
+  const formatAccountType = (value: string): string => accountTypeLabel(value)
 
   return {
     formatAccountType,
