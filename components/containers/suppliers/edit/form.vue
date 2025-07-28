@@ -1,30 +1,77 @@
 <script setup lang="ts">
-// const route = useRoute()
-// const id = Number(route.params.id)
-// const isNewPage = computed(() => route.name === 'masters-suppliers-new')
-const isFetching = ref(false)
+const route = useRoute()
+const id = Number(route.params.id)
+const isNewPage = computed(() => route.name === 'masters-suppliers-new')
+const fetching = ref(false)
 
-const supplier = ref({
-  code: '',
-  name: '',
-  jdlName: '',
-  bankName: '',
-  bankCode: '',
-  branchName: '',
-  branchCode: '',
-  accountType: 1,
-  accountNumber: '',
-  accountHolderKana: '',
-  phoneNumber: '',
-  address: '',
-  qualifiedBusinessCode: '',
-  monthlyPaymentDueDate: 0,
-  isInMutualAid: 1,
-  remarks: '',
+const { handleApiError } = useApiErrorHandling()
+const { validateSupplierData } = useSupplierValidation()
+const snackbarStore = useSnackbarStore()
+const { showSuccess, showError } = snackbarStore
+
+onMounted(async () => {
+  resetSupplier()
+  if (isNewPage.value) return
+
+  fetching.value = true
+  await fetchSupplierById()
+  fetching.value = false
 })
 
+const fetchSupplierById = async () => {
+  try {
+    await getSupplierById(id)
+  } catch (err) {
+    handleApiError(err, '業種データの取得に失敗しました。')
+  }
+}
+
+const supplierEditStore = useSupplierEditStore()
+const {
+  getSupplierById,
+  createSupplier,
+  updateSupplier,
+  resetSupplier,
+  deleteSupplier,
+} = supplierEditStore
+const { supplier } = storeToRefs(supplierEditStore)
+
+const isSubmitting = ref(false)
+
 const onSubmit = async () => {
-  console.log('submit')
+  if (isSubmitting.value) return
+
+  // バリデーション実行
+  const validationResult = validateSupplierData(supplier.value)
+  if (!validationResult.isValid) {
+    showError(
+      `必須項目が未入力です: ${validationResult.errors.join(', ')}`,
+      5000
+    )
+    return
+  }
+
+  try {
+    isSubmitting.value = true
+
+    if (isNewPage.value) {
+      await createSupplier()
+      showSuccess('業種を新規登録しました')
+    } else {
+      await updateSupplier(id)
+      showSuccess('業種を更新しました')
+    }
+    navigateTo('/masters/industries')
+  } catch (err) {
+    handleApiError(
+      err,
+      isNewPage.value
+        ? '業種の登録に失敗しました。'
+        : '業種の更新に失敗しました。'
+    )
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 const onClickCancel = () => {
@@ -32,12 +79,25 @@ const onClickCancel = () => {
 }
 
 const onClickDelete = async () => {
-  console.log('delete')
+  if (!confirm('本当に削除しますか？')) return
+
+  try {
+    isSubmitting.value = true
+    await deleteSupplier(id)
+    showSuccess('建設業種を削除しました')
+    navigateTo('/masters/suppliers')
+  } catch (err) {
+    handleApiError(err, '建設業種の削除に失敗しました。')
+  } finally {
+    isSubmitting.value = false
+  }
 }
+
+const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
-  <UiLoading :is-fetching />
+  <UiLoading :is-fetching="apiFetching" />
   <UiSuppliersEditForm
     v-model="supplier"
     @submit="onSubmit"

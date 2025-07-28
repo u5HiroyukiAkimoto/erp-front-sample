@@ -9,8 +9,8 @@ export const useSupplierStore = defineStore('supplier', () => {
     const response = await get<SupplierApiResponse[]>('/v1/suppliers')
 
     suppliers.value = response.map((supplier) => ({
-      id: supplier.id, // id
-      code: supplier.code, // 取引先コード
+      id: Number(supplier.id), // id
+      code: Number(supplier.code), // 取引先コード
       name: supplier.name, // 取引先名
       category: supplier.category, // 種別
       jdlRegisteredName: supplier.jdl_registered_name, // JDL登録取引先名

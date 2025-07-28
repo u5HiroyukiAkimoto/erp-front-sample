@@ -1,28 +1,15 @@
 <script setup lang="ts">
+import { initialSupplierFormData } from '@/stores/suppliers/edit'
 import type { SupplierFormData } from '@/stores/suppliers/types'
 import {
   MUTUAl_AID_CATEGORY_OPTIONS,
+  CATEGORY_OPTIONS,
   BANK_ACCOUNT_OPTIONS,
 } from '~/constants/suppliers/form'
 
 const formData = defineModel<SupplierFormData>({
   default: {
-    code: '',
-    name: '',
-    jdlName: '',
-    bankName: '',
-    bankCode: '',
-    branchName: '',
-    branchCode: '',
-    accountType: 1,
-    accountNumber: '',
-    accountHolderKana: '',
-    phoneNumber: '',
-    address: '',
-    qualifiedBusinessCode: '',
-    monthlyPaymentDueDate: 0,
-    isInMutualAid: 1,
-    remarks: '',
+    ...initialSupplierFormData,
   },
 })
 
@@ -41,7 +28,7 @@ const TEXT_AREA_MAX_LENGTH = 512
 <template>
   <form @submit.prevent="handleSubmit">
     <div class="flex-col lg:grid lg:grid-cols-2">
-      <UiFormRowTextField
+      <UiFormRowNumberField
         v-model="formData.code"
         :required="true"
         label="取引先ID"
@@ -57,14 +44,21 @@ const TEXT_AREA_MAX_LENGTH = 512
         placeholder="例: 取引先名1"
         class="lg:border-r border-t"
       />
-
+      <UiFormRowRadio
+        v-model="formData.category"
+        :required="true"
+        label="種別"
+        tooltip="種別を選択"
+        :options="CATEGORY_OPTIONS"
+        class="lg:border-l lg:border-r border-t"
+      />
       <UiFormRowTextField
-        v-model="formData.jdlName"
+        v-model="formData.jdlRegisteredName"
         :required="true"
         label="JDL取引先名"
         tooltip="JDL取引先名を入力"
         placeholder="例: JDL取引先名XXX"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.bankName"
@@ -72,7 +66,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="銀行名"
         tooltip="銀行名を入力"
         placeholder="例: 銀行名XXX"
-        class="lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.bankCode"
@@ -80,7 +74,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="金融機関コード"
         tooltip="金融機関コードを入力"
         placeholder="例: 金融機関コードXXX"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.branchName"
@@ -88,7 +82,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="支店名"
         tooltip="支店名を入力"
         placeholder="例: 支店名XXX"
-        class="lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.branchCode"
@@ -96,7 +90,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="支店コード"
         tooltip="支店コードを入力"
         placeholder="例: 支店コードXXX"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
       <UiFormRowRadio
         v-model="formData.accountType"
@@ -104,7 +98,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="口座種別"
         tooltip="口座種別を入力"
         :options="BANK_ACCOUNT_OPTIONS"
-        class="lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.accountNumber"
@@ -112,7 +106,7 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="口座番号"
         tooltip="口座番号を入力"
         placeholder="例: 口座番号XXX"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.accountHolderKana"
@@ -120,15 +114,14 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="口座名義"
         tooltip="口座名義を入力"
         placeholder="例: 口座名義XXX"
-        class="lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.phoneNumber"
-        :required="true"
         label="電話番号"
         tooltip="電話番号を入力"
         placeholder="例: 電話番号XXX"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
       <UiFormRowTextField
         v-model="formData.address"
@@ -136,33 +129,31 @@ const TEXT_AREA_MAX_LENGTH = 512
         label="所在地"
         tooltip="所在地を入力"
         placeholder="例: 所在地XXX"
-        class="lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
-        v-model="formData.qualifiedBusinessCode"
-        :required="true"
+        v-model="formData.qualifiedBusinessNumber"
         label="適格事業者コード"
         tooltip="適格事業者コードを入力"
         placeholder="例: 適格事業者コードXXX"
-        class="lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
       <UiFormRowNumberField
-        v-model="formData.monthlyPaymentDueDate"
+        v-model="formData.monthlyDebitDay"
         :required="true"
         label="毎月支払期限日"
         tooltip="毎月支払期限日を入力"
         placeholder="0"
-        class="lg:border-r border-t"
+        class="lg:border-l lg:border-r border-t"
         append-text="日"
       />
       <UiFormRowRadio
-        v-model="formData.isInMutualAid"
+        v-model="formData.hasMutualAid"
         :required="true"
-        :full-width="true"
         label="互助会参加有無"
-        tooltip="互助会参加有無を入力"
+        tooltip="互助会参加有無を選択"
         :options="MUTUAl_AID_CATEGORY_OPTIONS"
-        class="lg:col-span-2 lg:border-l lg:border-r border-t"
+        class="lg:border-r border-t"
       />
 
       <UiFormRowTextarea

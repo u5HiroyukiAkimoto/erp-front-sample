@@ -22,7 +22,7 @@ export type SupplierApiResponse = {
 }
 
 // 作成・更新のリクエスト型
-export type CreateIndustryRequest = {
+export type CreateSupplierRequest = {
   code: number // 取引先コード
   name: string // 取引先名
   category: boolean // 種別
@@ -42,7 +42,7 @@ export type CreateIndustryRequest = {
   remarks: string // 備考
 }
 
-export type UpdateIndustryRequest = {
+export type UpdateSupplierRequest = {
   code: number // 取引先コード
   name: string // 取引先名
   category: boolean // 種別
