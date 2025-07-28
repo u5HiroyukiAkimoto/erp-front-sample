@@ -69,8 +69,8 @@ const handleSubmit = () => {
       <UiFormRowNumberField
         v-model="formData.targetOrdinaryProfitRate"
         :required="true"
-        label="営業利益率"
-        tooltip="営業利益率を入力"
+        label="経常利益率"
+        tooltip="経常利益率を入力"
         placeholder="0"
         :precision="2"
         class="lg:border-r border-t border-b"

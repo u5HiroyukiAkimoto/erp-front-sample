@@ -15,11 +15,12 @@ const { formatPercentage } = useTableFormatters()
     :items
     :loading
     :headers="PROJECT_TABLE_HEADERS"
+    :items-per-page="-1"
+    class="max-h-[650px]"
     multi-sort
     density="compact"
     hover
     fixed-header
-    hide-default-footer
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />

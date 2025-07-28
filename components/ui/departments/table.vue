@@ -14,11 +14,12 @@ const { items, loading } = defineProps<Props>()
     :items
     :loading
     :headers="DEPARTMENT_TABLE_HEADERS"
+    :items-per-page="-1"
+    class="max-h-[650px]"
     multi-sort
     density="compact"
     hover
     fixed-header
-    hide-default-footer
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />

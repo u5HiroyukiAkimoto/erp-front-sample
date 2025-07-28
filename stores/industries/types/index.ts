@@ -1,4 +1,4 @@
-export type IndustrieData = {
+export type IndustryData = {
   id: number // 建設業業種ID
   code: string // 建設業業種コード
   name: string // 建設業業種名
@@ -6,7 +6,7 @@ export type IndustrieData = {
   updatedAt: string // 更新日時
 }
 
-export type IndustrieFormData = Omit<
-  IndustrieData,
+export type IndustryFormData = Omit<
+  IndustryData,
   'id' | 'createdAt' | 'updatedAt'
 >
