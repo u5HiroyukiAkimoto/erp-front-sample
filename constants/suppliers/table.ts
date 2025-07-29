@@ -15,6 +15,14 @@ export const SUPPLIER_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
+    title: '取引先種別',
+    value: 'supplierTypeId',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
     title: 'JDL取引先名',
     value: 'jdlRegisteredName',
     sortable: true,

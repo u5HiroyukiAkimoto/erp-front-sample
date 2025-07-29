@@ -13,17 +13,31 @@ export const useFormattingSupplierData = () => {
         return '普通'
     }
   }
+  const supplierTypeLabel = (category: number) => {
+    switch (category) {
+      case 1:
+        return '売上'
+      case 2:
+        return '支払い'
+      default:
+        return '売上'
+    }
+  }
   return {
     accountTypeLabel,
+    supplierTypeLabel,
   }
 }
 
 export const useTableSupplierFormatters = () => {
-  const { accountTypeLabel } = useFormattingSupplierData()
+  const { accountTypeLabel, supplierTypeLabel } = useFormattingSupplierData()
 
   const formatAccountType = (value: string): string => accountTypeLabel(value)
 
+  const formatSupplierType = (value: number): string => supplierTypeLabel(value)
+
   return {
     formatAccountType,
+    formatSupplierType,
   }
 }

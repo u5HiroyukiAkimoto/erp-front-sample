@@ -7,7 +7,7 @@ type Props = {
 }
 
 const { items, loading } = defineProps<Props>()
-const { formatAccountType } = useTableSupplierFormatters()
+const { formatAccountType, formatSupplierType } = useTableSupplierFormatters()
 const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
 </script>
 
@@ -33,8 +33,8 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
     <template #[`item.name`]="{ item }">
       {{ formatTextOrDash(item.name) }}
     </template>
-    <template #[`item.category`]="{ item }">
-      {{ formatBooleanCircle(item.category) }}
+    <template #[`item.supplierTypeId`]="{ item }">
+      {{ formatSupplierType(item.supplierTypeId) }}
     </template>
     <template #[`item.jdlRegisteredName`]="{ item }">
       {{ formatTextOrDash(item.jdlRegisteredName) }}

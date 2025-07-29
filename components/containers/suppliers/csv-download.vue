@@ -7,7 +7,7 @@ import dayjs from 'dayjs'
 const supplierStore = useSupplierStore()
 const { suppliers } = storeToRefs(supplierStore)
 
-const { formatAccountType } = useTableSupplierFormatters()
+const { formatAccountType, formatSupplierType } = useTableSupplierFormatters()
 const { formatDateTime, formatTextOrDash, formatBooleanCircle } =
   useTableFormatters()
 
@@ -15,7 +15,7 @@ const formatterMap = {
   id: formatTextOrDash,
   code: formatTextOrDash,
   name: formatTextOrDash,
-  category: formatBooleanCircle,
+  supplierTypeId: formatSupplierType,
   jdlRegisteredName: formatTextOrDash,
   bankName: formatTextOrDash,
   bankCode: formatTextOrDash,

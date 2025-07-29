@@ -10,7 +10,7 @@ export const MUTUAl_AID_CATEGORY_OPTIONS = [
   { label: '有', value: true },
 ] as const
 
-export const CATEGORY_OPTIONS = [
-  { label: 'off', value: false },
-  { label: 'on', value: true },
+export const SUPPLIER_TYPE_OPTIONS = [
+  { label: '売上', value: 1 },
+  { label: '支払', value: 2 },
 ] as const

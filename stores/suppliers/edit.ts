@@ -5,12 +5,12 @@ import type {
   UpdateSupplierRequest,
 } from '@/stores/suppliers/types/api'
 
-// 建設業種フォームの初期データ
+// 取引先フォームの初期データ
 export const initialSupplierFormData: SupplierData = {
   id: 0,
   code: 0,
   name: '',
-  category: false,
+  supplierTypeId: 1,
   jdlRegisteredName: '',
   qualifiedBusinessNumber: '',
   bankName: '',
@@ -39,9 +39,9 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
 
     supplier.value = {
       id: Number(response.id),
-      code: response.code,
+      code: Number(response.code),
       name: response.name,
-      category: response.category,
+      supplierTypeId: response.supplier_type_id,
       jdlRegisteredName: response.jdl_registered_name,
       qualifiedBusinessNumber: response.qualified_business_number,
       bankName: response.bank_name,
@@ -66,7 +66,7 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
     const supplierData: CreateSupplierRequest = {
       code: supplier.value.code,
       name: supplier.value.name,
-      category: supplier.value.category,
+      supplier_type_id: supplier.value.supplierTypeId,
       jdl_registered_name: supplier.value.jdlRegisteredName,
       qualified_business_number: supplier.value.qualifiedBusinessNumber,
       bank_name: supplier.value.bankName,
@@ -90,7 +90,7 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
     const supplierData: UpdateSupplierRequest = {
       code: supplier.value.code,
       name: supplier.value.name,
-      category: supplier.value.category,
+      supplier_type_id: supplier.value.supplierTypeId,
       jdl_registered_name: supplier.value.jdlRegisteredName,
       qualified_business_number: supplier.value.qualifiedBusinessNumber,
       bank_name: supplier.value.bankName,

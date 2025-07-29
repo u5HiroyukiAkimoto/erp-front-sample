@@ -61,7 +61,7 @@ const onSubmit = async () => {
       await updateSupplier(id)
       showSuccess('業種を更新しました')
     }
-    navigateTo('/masters/industries')
+    navigateTo('/masters/suppliers')
   } catch (err) {
     handleApiError(
       err,

@@ -2,7 +2,7 @@ export type SupplierData = {
   id: number // id
   code: number // 取引先コード
   name: string // 取引先名
-  category: boolean // 種別
+  supplierTypeId: number // 取引先種別
   jdlRegisteredName: string // JDL登録取引先名
   qualifiedBusinessNumber: string // 事業者番号
   bankName: string // 銀行名

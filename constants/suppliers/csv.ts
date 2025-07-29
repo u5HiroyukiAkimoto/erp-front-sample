@@ -9,7 +9,7 @@ export type CsvHeader = {
 export const CSV_HEADER: CsvHeader[] = [
   { title: '取引先ID', value: 'code' },
   { title: '取引先名', value: 'name' },
-  { title: '種別', value: 'category' },
+  { title: '取引先種別', value: 'supplierTypeId' },
   { title: 'JDL取引先名', value: 'jdlRegisteredName' },
   { title: '銀行名', value: 'bankName' },
   { title: '金融機関コード', value: 'bankCode' },

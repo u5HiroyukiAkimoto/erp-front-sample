@@ -2,7 +2,7 @@ export type SupplierApiResponse = {
   id: number // id
   code: number // 取引先コード
   name: string // 取引先名
-  category: boolean // 種別
+  supplier_type_id: number // 取引先種別
   jdl_registered_name: string // JDL登録取引先名
   qualified_business_number: string // 事業者番号
   bank_name: string // 銀行名
@@ -25,7 +25,7 @@ export type SupplierApiResponse = {
 export type CreateSupplierRequest = {
   code: number // 取引先コード
   name: string // 取引先名
-  category: boolean // 種別
+  supplier_type_id: number // 取引先種別
   jdl_registered_name: string // JDL登録取引先名
   qualified_business_number: string // 事業者番号
   bank_name: string // 銀行名
@@ -45,7 +45,7 @@ export type CreateSupplierRequest = {
 export type UpdateSupplierRequest = {
   code: number // 取引先コード
   name: string // 取引先名
-  category: boolean // 種別
+  supplier_type_id: number // 取引先種別
   jdl_registered_name: string // JDL登録取引先名
   qualified_business_number: string // 事業者番号
   bank_name: string // 銀行名

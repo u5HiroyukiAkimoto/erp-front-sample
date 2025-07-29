@@ -3,7 +3,7 @@ import { initialSupplierFormData } from '@/stores/suppliers/edit'
 import type { SupplierFormData } from '@/stores/suppliers/types'
 import {
   MUTUAl_AID_CATEGORY_OPTIONS,
-  CATEGORY_OPTIONS,
+  SUPPLIER_TYPE_OPTIONS,
   BANK_ACCOUNT_OPTIONS,
 } from '~/constants/suppliers/form'
 
@@ -45,11 +45,11 @@ const TEXT_AREA_MAX_LENGTH = 512
         class="lg:border-r border-t"
       />
       <UiFormRowRadio
-        v-model="formData.category"
+        v-model="formData.supplierTypeId"
         :required="true"
-        label="種別"
-        tooltip="種別を選択"
-        :options="CATEGORY_OPTIONS"
+        label="取引先種別"
+        tooltip="取引先種別を選択"
+        :options="SUPPLIER_TYPE_OPTIONS"
         class="lg:border-l lg:border-r border-t"
       />
       <UiFormRowTextField
