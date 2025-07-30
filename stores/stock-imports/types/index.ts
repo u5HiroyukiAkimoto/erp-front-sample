@@ -9,4 +9,4 @@ export type StockData = {
   remarks: string // 備考
 }
 
-export type StockFormData = Omit<StockData, 'id' | 'createdAt' | 'updatedAt'>
+export type StockFormData = Omit<StockData, 'id'>
