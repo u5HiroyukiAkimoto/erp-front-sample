@@ -7,7 +7,8 @@ definePageMeta({
 
 const orderMergeStore = useOrderMergeStore()
 const { fetchSourceOrder, fetchTargetOrder } = orderMergeStore
-const { targetOrder, sourceOrder } = storeToRefs(orderMergeStore)
+const { targetOrder, sourceOrder } =
+  storeToRefs(orderMergeStore)
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
@@ -39,7 +40,7 @@ const sourceOrderId = computed(() => route.params.sourceOrderId as string)
 const targetOrderId = computed(() => route.params.targetOrderId as string)
 
 const orderMergeTransactionStore = useOrderMergeTransactionStore()
-const { selectedSourceTransactions } = storeToRefs(orderMergeTransactionStore)
+const { selectedSourceTransactions, sourceDebitsForSave } = storeToRefs(orderMergeTransactionStore)
 const {
   moveToTargetOrders,
   postMergeTransactions,
@@ -169,7 +170,7 @@ const onSubmit = async () => {
         color="primaryDark"
         variant="flat"
         prepend-icon="mdi-pencil"
-        :disabled="selectedOrderCount === 0"
+        :disabled="sourceDebitsForSave.length === 0"
         @click="onSubmit"
       >
         オーダー内容の変更を保存する
