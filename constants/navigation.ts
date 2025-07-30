@@ -74,7 +74,7 @@ export const MENU_ITEMS: NavigationItem[] = [
       },
       {
         title: '完成未成報告書',
-        to: '',
+        to: '/reports',
         permission: 'reportAccess',
       },
       {

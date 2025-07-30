@@ -1,33 +1,11 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/industries/csv'
-import { useTableFormatters } from '~/composables/use-common-formatting-data'
-import type { IndustriesTableItem } from '@/components/containers/industries/types/table'
+import type { IndustryData } from '@/stores/industries/types'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
-const items: IndustriesTableItem[] = [
-  {
-    id: 1,
-    code: '11111',
-    name: '建設業種名1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 2,
-    code: '11111',
-    name: '建設業種名1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 3,
-    code: '11111',
-    name: '建設業種名1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-]
+const industryStore = useIndustryStore()
+const { industries } = storeToRefs(industryStore)
 
 const { formatDateTime, formatTextOrDash } = useTableFormatters()
 
@@ -58,17 +36,17 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!items.length) {
+  if (!industries.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = items.map((item) =>
+  const rowData = industries.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof IndustriesTableItem]
+      const value = item[k as keyof IndustryData]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
@@ -90,7 +68,7 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primary" :disabled="!items.length" @click="download">
+  <v-btn color="primary" :disabled="!industries.length" @click="download">
     <template #append>
       <v-icon icon="mdi-download" color="primaryDark" />
     </template>

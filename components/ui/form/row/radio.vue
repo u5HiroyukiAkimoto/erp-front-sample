@@ -36,7 +36,7 @@ const rules = [
 <template>
   <div
     class="text-sm grid items-center !border-gray"
-    :class="fullWidth ? `grid-cols-6` : `grid-cols-${col}`"
+    :class="fullWidth ? `lg:grid-cols-6 grid-cols-${col}` : `grid-cols-${col}`"
   >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
@@ -61,7 +61,7 @@ const rules = [
       />
     </div>
 
-    <div class="px-2 mt-4 col-span-2">
+    <div class="px-2 mt-4 col-span-2" :class="{ 'lg:col-span-5': fullWidth }">
       <v-radio-group
         v-model="modelValue"
         :inline="!column"

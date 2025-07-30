@@ -1,4 +1,4 @@
-export const INDUSTRIE_TABLE_HEADERS = [
+export const INDUSTRY_TABLE_HEADERS = [
   {
     title: '建設業種ID',
     value: 'code',
