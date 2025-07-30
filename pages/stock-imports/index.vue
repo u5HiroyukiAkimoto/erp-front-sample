@@ -12,16 +12,9 @@ definePageMeta({
 // const fetching = ref(false)
 </script>
 <template>
-  <div v-if="true" class="mb-4">
-    <UiTransactionsCsvCardTemplateDownload />
-  </div>
-
   <div class="mb-4">
-    <ContainersTransactionsCsvImport />
+    <ContainersStockImportsImport />
   </div>
 
-  <div v-if="true" class="mb-4">
-    <UiTransactionsCsvCardOcrNotice />
-  </div>
-  <ContainersTransactionsCsvTable />
+  <ContainersStockImportsTable />
 </template>
