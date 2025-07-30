@@ -69,10 +69,21 @@
 
 ## セットアップ・起動方法
 
+### 初回セットアップ
+
 ```bash
 # 依存パッケージのインストール
 pnpm install
 
+# E2Eテスト用ブラウザのインストール（初回のみ必須）
+pnpm run test:e2e:install
+# または
+pnpm exec playwright install
+```
+
+### 開発サーバー
+
+```bash
 # 開発サーバー起動
 pnpm dev
 
@@ -82,6 +93,30 @@ pnpm build
 # 本番ビルドのプレビュー
 pnpm preview
 ```
+
+### テストの実行
+
+```bash
+# ユニットテスト
+pnpm test
+
+# ユニットテスト（ウォッチモード）
+pnpm test:watch
+
+# ユニットテスト（カバレッジ付き）
+pnpm test:coverage
+
+# E2Eテスト（全ブラウザ）
+pnpm test:e2e
+
+# E2Eテスト（UIモード）
+pnpm test:e2e:ui
+
+# E2Eテスト（デバッグモード）
+pnpm test:e2e:debug
+```
+
+> **注意**: E2E テストを初めて実行する場合は、必ず `pnpm run test:e2e:install` を実行してブラウザをインストールしてください。
 
 ---
 
