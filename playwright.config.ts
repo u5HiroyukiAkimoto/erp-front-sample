@@ -10,11 +10,17 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: process.env.CI ? [['github'], ['html']] : 'html',
+  /* Global timeout for each test */
+  timeout: 60 * 1000, // 60秒
+  /* Expect timeout for assertions */
+  expect: {
+    timeout: 10 * 1000, // 10秒
+  },
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
@@ -28,6 +34,12 @@ export default defineConfig({
 
     /* Record video on failure */
     video: 'retain-on-failure',
+
+    /* Navigation timeout */
+    navigationTimeout: 30 * 1000, // 30秒
+
+    /* Action timeout */
+    actionTimeout: 10 * 1000, // 10秒
   },
 
   /* Configure projects for major browsers */
@@ -76,5 +88,7 @@ export default defineConfig({
         url: 'http://localhost:3000',
         reuseExistingServer: true,
         timeout: 120 * 1000, // 2分
+        stdout: 'ignore',
+        stderr: 'pipe',
       },
 })

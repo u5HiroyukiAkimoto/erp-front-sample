@@ -22,10 +22,16 @@ export class LoginPage {
   }
 
   /**
-   * ログインページに移動
+   * ログインページに移動（Windows環境対応）
    */
   async goto() {
-    await this.page.goto('/login')
+    await this.page.goto('/login', {
+      waitUntil: 'domcontentloaded',
+      timeout: 30000,
+    })
+
+    // ページが安定するまで少し待つ
+    await this.page.waitForTimeout(1000)
   }
 
   /**
@@ -69,12 +75,48 @@ export class LoginPage {
   }
 
   /**
-   * ページの要素が正しく表示されているかチェック
+   * ページの要素が正しく表示されているかチェック（Windows環境対応）
    */
   async isPageLoaded() {
-    await this.page.locator(this.selectors.usernameField).first().waitFor()
-    await this.page.locator(this.selectors.passwordField).first().waitFor()
-    await this.page.locator(this.selectors.loginButton).first().waitFor()
+    // より寛容な待機戦略
+    const timeout = 15000
+
+    try {
+      await Promise.all([
+        this.page.locator(this.selectors.usernameField).first().waitFor({
+          state: 'visible',
+          timeout,
+        }),
+        this.page.locator(this.selectors.passwordField).first().waitFor({
+          state: 'visible',
+          timeout,
+        }),
+        this.page.locator(this.selectors.loginButton).first().waitFor({
+          state: 'visible',
+          timeout,
+        }),
+      ])
+    } catch (error) {
+      // より詳細なエラー情報をログに出力
+      console.log('Page load check failed:', error)
+
+      // 個別にチェックして、どの要素が見つからないかを確認
+      const elements = [
+        { name: 'username field', selector: this.selectors.usernameField },
+        { name: 'password field', selector: this.selectors.passwordField },
+        { name: 'login button', selector: this.selectors.loginButton },
+      ]
+
+      for (const element of elements) {
+        const isVisible = await this.page
+          .locator(element.selector)
+          .first()
+          .isVisible()
+        console.log(`${element.name}: ${isVisible ? 'visible' : 'not visible'}`)
+      }
+
+      throw error
+    }
   }
 
   /**

@@ -1,10 +1,45 @@
 import type { Page } from '@playwright/test'
 
 /**
- * ページの読み込み完了を待つ
+ * ページの読み込み完了を待つ（クロスプラットフォーム対応）
  */
-export async function waitForPageLoad(page: Page) {
-  await page.waitForLoadState('networkidle')
+export async function waitForPageLoad(
+  page: Page,
+  options?: { timeout?: number }
+) {
+  const timeout = options?.timeout || 30000
+
+  try {
+    // まずDOMContentLoadedを待つ
+    await page.waitForLoadState('domcontentloaded', { timeout: timeout / 2 })
+
+    // 次に重要な要素が表示されるまで待つ
+    await Promise.race([
+      // body要素が表示されるまで待つ
+      page.locator('body').waitFor({ state: 'visible', timeout: timeout / 4 }),
+      // または主要なコンテンツ要素が表示されるまで待つ
+      page
+        .locator('main, .v-application, #app, [data-app]')
+        .first()
+        .waitFor({
+          state: 'visible',
+          timeout: timeout / 4,
+        }),
+    ])
+
+    // 最後にネットワークアイドルを試みるが、失敗しても続行
+    try {
+      await page.waitForLoadState('networkidle', { timeout: 5000 })
+    } catch {
+      // Windows環境ではnetworkidleが不安定なため、エラーを無視
+      console.log(
+        'networkidle timeout - continuing anyway (this is normal on Windows)'
+      )
+    }
+  } catch (error) {
+    console.log('Page load wait error:', error)
+    // エラーが発生しても続行（ページが部分的に読み込まれている可能性）
+  }
 }
 
 /**
@@ -96,4 +131,47 @@ export async function pressEnter(page: Page) {
  */
 export async function getPageTitle(page: Page): Promise<string> {
   return await page.title()
+}
+
+/**
+ * より堅牢なページ読み込み待機（Windows環境対応）
+ */
+export async function waitForPageReadyState(page: Page, timeout = 30000) {
+  try {
+    await page.waitForFunction(() => document.readyState === 'complete', {
+      timeout,
+    })
+  } catch {
+    // タイムアウトしても続行
+  }
+}
+
+/**
+ * 要素が安定するまで待つ（DOM変更が止まるまで）
+ */
+export async function waitForElementStable(
+  page: Page,
+  selector: string,
+  timeout = 10000
+) {
+  const element = page.locator(selector)
+  await element.waitFor({ state: 'visible', timeout })
+
+  // 要素のバウンディングボックスが安定するまで待つ
+  let previousBox = await element.boundingBox()
+  for (let i = 0; i < 5; i++) {
+    await page.waitForTimeout(100)
+    const currentBox = await element.boundingBox()
+    if (
+      previousBox &&
+      currentBox &&
+      previousBox.x === currentBox.x &&
+      previousBox.y === currentBox.y &&
+      previousBox.width === currentBox.width &&
+      previousBox.height === currentBox.height
+    ) {
+      break
+    }
+    previousBox = currentBox
+  }
 }

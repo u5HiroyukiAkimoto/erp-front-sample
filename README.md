@@ -114,9 +114,35 @@ pnpm test:e2e:ui
 
 # E2Eテスト（デバッグモード）
 pnpm test:e2e:debug
+
+# E2Eテスト（ヘッド付きモード - ブラウザを表示）
+pnpm test:e2e:headed
+
+# E2Eテスト（特定ブラウザのみ）
+pnpm test:e2e:chromium   # Chromiumのみ
+pnpm test:e2e:firefox    # Firefoxのみ
+pnpm test:e2e:webkit     # WebKitのみ
 ```
 
 > **注意**: E2E テストを初めて実行する場合は、必ず `pnpm run test:e2e:install` を実行してブラウザをインストールしてください。
+
+### Windows 環境での E2E テスト
+
+Windows 環境で E2E テストが不安定な場合は、以下の専用設定を使用してください：
+
+```bash
+# Windows環境向けの設定でテスト実行
+npx playwright test --config=playwright.config.windows.ts
+
+# Chromiumのみでテスト（最も安定）
+pnpm test:e2e:chromium
+```
+
+**Windows 環境での注意点:**
+
+- ネットワーク関連のエラーが発生しやすいため、再試行が自動的に行われます
+- `networkidle` 待機でタイムアウトが発生する場合がありますが、テストは続行されます
+- 並列実行を無効化してワーカー数を 1 に制限しています
 
 ---
 
