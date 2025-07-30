@@ -22,7 +22,7 @@ const fetchSupplierById = async () => {
   try {
     await getSupplierById(id)
   } catch (err) {
-    handleApiError(err, '業種データの取得に失敗しました。')
+    handleApiError(err, '取引先データの取得に失敗しました。')
   }
 }
 

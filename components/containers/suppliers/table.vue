@@ -16,7 +16,7 @@ const fetchSupplierList = async () => {
   try {
     await fetchSuppliers()
   } catch (error) {
-    handleApiError(error, '建築業種データの取得に失敗しました。')
+    handleApiError(error, '取引先データの取得に失敗しました。')
   }
 }
 </script>
