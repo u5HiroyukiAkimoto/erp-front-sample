@@ -28,7 +28,6 @@ describe('useValidateCreditForm', () => {
     invoiceDate: '2024-01-01',
     recordingDate: '2024-01-10',
     invoiceType: 'INITIAL',
-    categoryId: 1,
     paymentMethod: [1], // 現金振込
     cashAmountWithTax: null,
     cashAmountPreTax: null,
