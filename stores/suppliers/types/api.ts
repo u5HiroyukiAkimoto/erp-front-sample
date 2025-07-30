@@ -1,15 +1,31 @@
+/**
+ * 取引先種別
+ * 1: 売上
+ * 2: 支払
+ */
+export type supplierCategory = 1 | 2 // 取引先種別
+
+/**
+ * 口座種別
+ * '1': 普通
+ * '2': 当座
+ * '3': 貯蓄
+ * '4': 定期
+ */
+export type accountCategory = '1' | '2' | '3' | '4' // 口座種別
+
 export type SupplierApiResponse = {
   id: number // id
   code: number // 取引先コード
   name: string // 取引先名
-  supplier_type_id: 1 | 2 // 取引先種別
+  supplier_type_id: supplierCategory // 取引先種別
   jdl_registered_name: string // JDL登録取引先名
   qualified_business_number: string // 事業者番号
   bank_name: string // 銀行名
   bank_code: string // 金融機関コード
   branch_name: string // 支店名
   branch_code: string // 支店コード
-  account_type: '1' | '2' | '3' | '4' // 口座種別
+  account_type: accountCategory // 口座種別
   account_number: string // 口座番号
   account_holder_kana: string // 口座名義人カナ
   phone_number: string // 電話番号
@@ -25,14 +41,14 @@ export type SupplierApiResponse = {
 export type SupplierRequestBase = {
   code: number // 取引先コード
   name: string // 取引先名
-  supplier_type_id: 1 | 2 // 取引先種別
+  supplier_type_id: supplierCategory // 取引先種別
   jdl_registered_name: string // JDL登録取引先名
   qualified_business_number: string // 事業者番号
   bank_name: string // 銀行名
   bank_code: string // 金融機関コード
   branch_name: string // 支店名
   branch_code: string // 支店コード
-  account_type: '1' | '2' | '3' | '4' // 口座種別
+  account_type: accountCategory // 口座種別
   account_number: string // 口座番号
   account_holder_kana: string // 口座名義人カナ
   phone_number: string // 電話番号

@@ -1,15 +1,20 @@
+import type {
+  supplierCategory,
+  accountCategory,
+} from '@/stores/suppliers/types/api'
+
 export type SupplierData = {
   id: number // id
   code: number // 取引先コード
   name: string // 取引先名
-  supplierTypeId: 1 | 2 // 取引先種別
+  supplierTypeId: supplierCategory // 取引先種別
   jdlRegisteredName: string // JDL登録取引先名
   qualifiedBusinessNumber: string // 事業者番号
   bankName: string // 銀行名
   bankCode: string // 金融機関コード
   branchName: string // 支店名
   branchCode: string // 支店コード
-  accountType: '1' | '2' | '3' | '4' // 口座種別
+  accountType: accountCategory // 口座種別
   accountNumber: string // 口座番号
   accountHolderKana: string // 口座名義人カナ
   phoneNumber: string // 電話番号
