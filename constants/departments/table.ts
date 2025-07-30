@@ -15,7 +15,7 @@ export const DEPARTMENT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '部門略称（表示用）',
+    title: '部門略称',
     value: 'abbreviation',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },

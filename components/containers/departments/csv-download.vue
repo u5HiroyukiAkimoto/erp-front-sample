@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/departments/csv'
 import { useTableFormatters } from '~/composables/use-common-formatting-data'
-import type { DepartmentsTableItem } from '@/components/containers/departments/types/table'
+import type { DepartmentData } from '@/stores/departments/types'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
@@ -48,7 +48,7 @@ const download = () => {
   const rowData = departments.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof DepartmentsTableItem]
+      const value = item[k as keyof DepartmentData]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
