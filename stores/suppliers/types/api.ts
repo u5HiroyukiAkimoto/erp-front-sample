@@ -9,7 +9,7 @@ export type SupplierApiResponse = {
   bank_code: string // 金融機関コード
   branch_name: string // 支店名
   branch_code: string // 支店コード
-  account_type: 1 | 2 | 3 | 4 // 口座種別
+  account_type: '1' | '2' | '3' | '4' // 口座種別
   account_number: string // 口座番号
   account_holder_kana: string // 口座名義人カナ
   phone_number: string // 電話番号
@@ -32,7 +32,7 @@ export type SupplierRequestBase = {
   bank_code: string // 金融機関コード
   branch_name: string // 支店名
   branch_code: string // 支店コード
-  account_type: 1 | 2 | 3 | 4 // 口座種別
+  account_type: '1' | '2' | '3' | '4' // 口座種別
   account_number: string // 口座番号
   account_holder_kana: string // 口座名義人カナ
   phone_number: string // 電話番号
