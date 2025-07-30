@@ -1,5 +1,5 @@
-import type { CategoryName } from '@/components/containers/transactions/types'
-import type { PaymentCategory } from '@/stores/transactions/types/api'
+// import type { CategoryName } from '@/components/containers/transactions/types'
+// import type { PaymentCategory } from '@/stores/transactions/types/api'
 
 export type Tabs = 'all' | 'finished' | 'unfinished'
 

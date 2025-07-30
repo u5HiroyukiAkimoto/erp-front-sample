@@ -148,16 +148,16 @@ export const useReportsSearchQuery = () => {
   }
 
   // ヘルパー関数：日付値のフォーマット
-  const formatDateValue = (
-    value: string | Date | undefined
-  ): string | undefined => {
-    return value ? dayjs(value).format('YYYY-MM-DD') : undefined
-  }
+  // const formatDateValue = (
+  //   value: string | Date | undefined
+  // ): string | undefined => {
+  //   return value ? dayjs(value).format('YYYY-MM-DD') : undefined
+  // }
 
-  // ヘルパー関数：配列の結合
-  const joinArrayValue = (value: number[] | null): string | undefined => {
-    return value?.length ? value.join(',') : undefined
-  }
+  // // ヘルパー関数：配列の結合
+  // const joinArrayValue = (value: number[] | null): string | undefined => {
+  //   return value?.length ? value.join(',') : undefined
+  // }
 
   // ヘルパー関数：値のフィルタリング
   const isValidValue = (value: unknown): boolean => {

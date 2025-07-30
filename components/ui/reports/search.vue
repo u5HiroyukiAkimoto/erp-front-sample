@@ -6,38 +6,37 @@
 // import { CONSTRUCTION_STATUS_OPTIONS } from '@/constants/orders'
 import type { SearchConditions } from '@/components/containers/reports/types/search'
 
-type Items = {
-  value: number
-  title: string
-}
+// type Items = {
+//   value: number
+//   title: string
+// }
 
-type Props = {
-  orders: Items[]
-  suppliers: Items[]
-  departmentOptions: Items[]
-}
+// type Props = {
+//   orders: Items[]
+//   suppliers: Items[]
+//   departmentOptions: Items[]
+// }
 
-const props = withDefaults(defineProps<Props>(), {
-  orders: () => [],
-  suppliers: () => [],
-  departmentOptions: () => [],
-})
+// const props = withDefaults(defineProps<Props>(), {
+//   orders: () => [],
+//   suppliers: () => [],
+//   departmentOptions: () => [],
+// })
 
 const targetYearList = ref<string[]>([])
 onMounted(() => {
   const now = new Date()
   const currentYear = now.getFullYear()
   for (let i = 0; i < 3; i++) {
-    console.log('year', currentYear)
     targetYearList.value.push(String(currentYear - i))
   }
-  console.log('targetYearList', targetYearList)
-  watch(
-    () => searchConditions.value.targetYear,
-    () => {
-      returnSelectMonth()
-    }
-  )
+  // console.log('targetYearList', targetYearList)
+  // watch(
+  //   () => searchConditions.value.targetYear,
+  //   () => {
+  //     returnSelectMonth()
+  //   }
+  // )
 })
 
 const targetMonthList: string[] = [
@@ -57,8 +56,8 @@ const targetMonthList: string[] = [
 
 const searchConditions = defineModel<SearchConditions>({
   default: {
-    targetYear: '',
-    targetMonth: '',
+    targetYear: '2025',
+    targetMonth: '6',
     code: '',
     siteId: '',
     type: 'all',

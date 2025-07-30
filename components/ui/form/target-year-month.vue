@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
 })
 
-const modelValue = defineModel<string | string[] | number | number[] | null>()
+const modelValue = defineModel<string>()
 </script>
 
 <template>

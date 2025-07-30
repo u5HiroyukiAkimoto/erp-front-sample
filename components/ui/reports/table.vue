@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { REPORTS_TABLE_HEADERS } from '~/constants/reports/table'
-import { useTableFormatters } from '~/composables/use-common-formatting-data'
-import { useTableTransactionFormatters } from '~/composables/transactions/table/use-formatting-data'
+// import { useTableFormatters } from '~/composables/use-common-formatting-data'
+// import { useTableTransactionFormatters } from '~/composables/transactions/table/use-formatting-data'
 import type { ReportsTableItem } from '~/components/containers/reports/types/table'
 
 type Props = {
@@ -11,36 +11,36 @@ type Props = {
   loading: boolean
 }
 
-type Emit = {
-  click: [
-    params: {
-      type: ReportsTableItem['type']
-      id: ReportsTableItem['id']
-    }
-  ]
-}
+// type Emit = {
+//   click: [
+//     params: {
+//       type: ReportsTableItem['type']
+//       id: ReportsTableItem['id']
+//     }
+//   ]
+// }
 
 const { items, perPage, loading } = defineProps<Props>()
-const emit = defineEmits<Emit>()
-const { formatTaxCategory, formatTaxRate, formatPaymentMethod } =
-  useTableTransactionFormatters()
-const {
-  formatBooleanCircle,
-  formatDateTime,
-  formatDate,
-  formatAmount,
-  formatTextOrDash,
-} = useTableFormatters()
+// const emit = defineEmits<Emit>()
+// const { formatTaxCategory, formatTaxRate, formatPaymentMethod } =
+//   useTableTransactionFormatters()
+// const {
+//   formatBooleanCircle,
+//   formatDateTime,
+//   formatDate,
+//   formatAmount,
+//   formatTextOrDash,
+// } = useTableFormatters()
 
 const headers = REPORTS_TABLE_HEADERS
 
-const onClickSelect = (e: Event, row: { item: TransactionsTableItem }) => {
-  const params: {
-    type: TransactionsTableItem['type']
-    id: TransactionsTableItem['id']
-  } = { type: row.item.type, id: `${row.item.id}` }
-  emit('click', params)
-}
+// const onClickSelect = (e: Event, row: { item: TransactionsTableItem }) => {
+//   const params: {
+//     type: TransactionsTableItem['type']
+//     id: TransactionsTableItem['id']
+//   } = { type: row.item.type, id: `${row.item.id}` }
+//   emit('click', params)
+// }
 
 const pageText = (page: number, itemsPerPage: number) => {
   return `全${items.length}件中 ${
@@ -58,8 +58,8 @@ const pageText = (page: number, itemsPerPage: number) => {
     :items-per-page="perPage"
     class="max-h-[650px]"
     item-selectable
-    @click:row="onClickSelect"
   >
+    <!-- @click:row="onClickSelect" -->
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
     </template>

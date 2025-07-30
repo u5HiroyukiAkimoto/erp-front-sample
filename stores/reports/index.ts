@@ -3,7 +3,7 @@ import type { LocationQuery } from 'vue-router'
 import type {
   GetCreditApiResponse,
   GetDebitApiResponse,
-  TransactionApiRequest,
+  // TransactionApiRequest,
 } from '~/stores/transactions/types/api'
 import type {
   // GetCreditApiResponse,
@@ -11,7 +11,7 @@ import type {
   ReportsApiRequest,
 } from '~/stores/reports/api'
 import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
-import type { Tabs } from '@/components/containers/transactions/types/search'
+// import type { Tabs } from '@/components/containers/transactions/types/search'
 
 export const useReportsStore = defineStore('transaction', () => {
   const { get } = useAuthenticatedFetch()
@@ -31,49 +31,50 @@ export const useReportsStore = defineStore('transaction', () => {
     debits.value = debitsResponse
   }
 
-  const fetchCredits = async (query?: LocationQuery) => {
-    credits.value = await get<GetCreditApiResponse[]>('/v1/credits', {
-      params: query,
-    })
-  }
+  // const fetchCredits = async (query?: LocationQuery) => {
+  //   credits.value = await get<GetCreditApiResponse[]>('/v1/credits', {
+  //     params: query,
+  //   })
+  // }
 
-  const fetchDebits = async (query?: LocationQuery) => {
-    debits.value = await get<GetDebitApiResponse[]>('/v1/debits', {
-      params: query,
-    })
-  }
+  // const fetchDebits = async (query?: LocationQuery) => {
+  //   debits.value = await get<GetDebitApiResponse[]>('/v1/debits', {
+  //     params: query,
+  //   })
+  // }
 
-  const fetchReports = async (query: LocationQuery, tab: Tabs) => {
-    // query オブジェクトから 'tab' プロパティを除外
-    const restQuery = Object.fromEntries(
-      Object.entries(query).filter(([key]) => key !== 'tab')
-    )
-    console.log('tab', tab)
-    console.log('query', query)
-    console.log('restQuery', restQuery)
+  // const fetchReports = async (query: LocationQuery, tab: Tabs) => {
+  //   // query オブジェクトから 'tab' プロパティを除外
+  //   const restQuery = Object.fromEntries(
+  //     Object.entries(query).filter(([key]) => key !== 'tab')
+  //   )
+  //   console.log('tab', tab)
+  //   console.log('query', query)
+  //   console.log('restQuery', restQuery)
 
-    if (tab === 'credits') {
-      await fetchCredits(restQuery)
-      debits.value = []
-    } else if (tab === 'debits') {
-      await fetchDebits(restQuery)
-      credits.value = []
-    } else {
-      await fetchTransactionsData(restQuery)
-    }
-  }
+  //   if (tab === 'credits') {
+  //     await fetchCredits(restQuery)
+  //     debits.value = []
+  //   } else if (tab === 'debits') {
+  //     await fetchDebits(restQuery)
+  //     credits.value = []
+  //   } else {
+  //     await fetchTransactionsData(restQuery)
+  //   }
+  // }
 
   const fetchReportsFromSearch = async (
     params: ReportsApiRequest
   ): Promise<void> => {
+    console.log('fetchReportsFromSearch', params)
     // query オブジェクトから 値がないプロパティを除外
-    const restQuery = Object.fromEntries(
-      Object.entries(params).filter(
-        ([, value]) => value !== '' && value !== null
-      )
-    ) as LocationQuery
+    // const restQuery = Object.fromEntries(
+    //   Object.entries(params).filter(
+    //     ([, value]) => value !== '' && value !== null
+    //   )
+    // ) as LocationQuery
 
-    await fetchReports(restQuery, params.type)
+    // await fetchReports(restQuery, params.type)
   }
 
   const processedTransactions = computed<TransactionsTableItem[]>(() => {
@@ -288,7 +289,7 @@ export const useReportsStore = defineStore('transaction', () => {
     debits,
     credits,
     processedTransactions,
-    fetchTransactions,
+    // fetchTransactions,
     fetchTransactionsData,
     fetchReportsFromSearch,
     creditTotals,
