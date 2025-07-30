@@ -56,18 +56,18 @@ const onSubmit = async () => {
 
     if (isNewPage.value) {
       await createSupplier()
-      showSuccess('業種を新規登録しました')
+      showSuccess('取引先を新規登録しました')
     } else {
       await updateSupplier(id)
-      showSuccess('業種を更新しました')
+      showSuccess('取引先を更新しました')
     }
     navigateTo('/masters/suppliers')
   } catch (err) {
     handleApiError(
       err,
       isNewPage.value
-        ? '業種の登録に失敗しました。'
-        : '業種の更新に失敗しました。'
+        ? '取引先の登録に失敗しました。'
+        : '取引先の更新に失敗しました。'
     )
   } finally {
     isSubmitting.value = false
@@ -84,10 +84,10 @@ const onClickDelete = async () => {
   try {
     isSubmitting.value = true
     await deleteSupplier(id)
-    showSuccess('建設業種を削除しました')
+    showSuccess('取引先を削除しました')
     navigateTo('/masters/suppliers')
   } catch (err) {
-    handleApiError(err, '建設業種の削除に失敗しました。')
+    handleApiError(err, '取引先の削除に失敗しました。')
   } finally {
     isSubmitting.value = false
   }
