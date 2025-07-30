@@ -5,6 +5,14 @@ export default defineVitestConfig({
   test: {
     environment: 'nuxt',
     pool: 'threads',
+    include: ['**/*.{test,spec}.{js,ts}', '**/__test__/**/*.{js,ts}'],
+    exclude: [
+      '**/tests/e2e/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
+      '**/node_modules/**',
+      '**/dist/**',
+    ],
     poolOptions: {
       threads: {
         maxThreads: 4,
@@ -38,6 +46,7 @@ export default defineVitestConfig({
         '**/server/**',
         '**/__test__/**',
         '**/test/**',
+        '**/tests/e2e/**',
         '**/*.test.*',
         '**/*.spec.*',
       ],
@@ -57,6 +66,6 @@ export default defineVitestConfig({
         },
       },
     },
-    setupFiles: ['./test/setup.ts'],
+    setupFiles: ['./tests/setup.ts'],
   },
 })

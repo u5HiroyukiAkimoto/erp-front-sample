@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mountSuspended, mockComponent } from '@nuxt/test-utils/runtime'
-import { mockTransactionData } from '~/test/fixtures/transaction-data'
+import { mockTransactionData } from '~/tests/fixtures/transaction-data'
 import TransactionsTable from '../table.vue'
 
 // useRouter のモック
