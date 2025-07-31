@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { REPORTS_EDIT_TABLE_HEADERS } from '@/constants/reports/edit/table'
-import type { ReportsEditTableItem } from '@/components/containers/reports/edit/types/table'
+import type { ReportsEditData } from '@/stores/reports/edit/types'
 type Props = {
-  items: ReportsEditTableItem[]
+  items: ReportsEditData[]
   loading: boolean
 }
 

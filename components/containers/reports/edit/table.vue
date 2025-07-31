@@ -1,71 +1,91 @@
 <script setup lang="ts">
-import type { ReportsEditTableItem } from '@/components/containers/reports/edit/types/table'
 import type { ReportsEditData } from '@/stores/reports/edit/types'
+
+// export type ReportsEditData = {
+//   id: string
+//   departmentId: number
+//   status: ConstructionStatus // FIXME: テーブル設計にはない値なので同判断するか確認
+//   departmentCode: string
+//   departmentName: string
+//   projectId: number
+//   projectName: string
+//   projectCode: string
+//   orderId: number
+//   orderCode: string
+//   orderName: string
+//   salesAmount: number
+//   subcontractingCostMonthly: number
+//   subcontractingCostCumulative: number
+//   subcontractingCostUnpaid: number
+//   materialCostMonthly: number
+//   materialCostCumulative: number
+//   materialCostUnpaid: number
+//   profitMargin: number
+//   recordingDate: string
+//   remarks: string
+//   createdAt: string
+//   updatedAt: string
+//   deletedAt: string | null
+// }
+
 const dummyItems: ReportsEditData[] = [
   {
-    id: 1,
+    id: '1',
+    departmentId: 1,
     status: '完成',
-    orderId: 'ORD-001',
-    projectId: 'PRJ-001',
-    name: 'プロジェクトA',
-    salesAmount: 1000000,
-    subcontractorCost: {
-      currentMonth: 200000,
-      cumulative: 500000,
-      unpaid: 100000,
-    },
-    materialCost: {
-      currentMonth: 150000,
-      cumulative: 300000,
-      unpaid: 50000,
-    },
-    profit: 250000,
-    remarks: '特になし',
+    departmentCode: 'D001',
+    departmentName: 'Sales',
+    projectId: 101,
+    projectName: 'Project Alpha',
+    projectCode: 'P001',
+    orderId: 1001,
+    orderCode: 'O001',
+    orderName: 'Order One',
+    salesAmount: 100000,
+    subcontractingCostMonthly: 20000,
+    subcontractingCostCumulative: 50000,
+    subcontractingCostUnpaid: 10000,
+    materialCostMonthly: 15000,
+    materialCostCumulative: 30000,
+    materialCostUnpaid: 5000,
+    profitMargin: 0.3,
+    recordingDate: '2023-10-01',
+    remarks: 'Initial entry',
+    createdAt: '2023-10-01T12:00:00Z',
+    updatedAt: '2023-10-01T12:00:00Z',
+    deletedAt: null,
   },
   {
-    id: 2,
+    id: '2',
+    departmentId: 2,
     status: '未成',
-    orderId: 'ORD-002',
-    projectId: 'PRJ-002',
-    name: 'プロジェクトB',
-    salesAmount: 2000000,
-    subcontractorCost: {
-      currentMonth: 300000,
-      cumulative: 800000,
-      unpaid: 200000,
-    },
-    materialCost: {
-      currentMonth: 250000,
-      cumulative: 600000,
-      unpaid: 100000,
-    },
-    profit: 400000,
-    remarks: '進行中',
+    departmentCode: 'D002',
+    departmentName: 'Marketing',
+    projectId: 102,
+    projectName: 'Project Beta',
+    projectCode: 'P002',
+    orderId: 1002,
+    orderCode: 'O002',
+    orderName: 'Order Two',
+    salesAmount: 200000,
+    subcontractingCostMonthly: 30000,
+    subcontractingCostCumulative: 70000,
+    subcontractingCostUnpaid: 15000,
+    materialCostMonthly: 25000,
+    materialCostCumulative: 60000,
+    materialCostUnpaid: 10000,
+    profitMargin: 0.25,
+    recordingDate: '2023-10-02',
+    remarks: 'Follow-up entry',
+    createdAt: '2023-10-02T12:00:00Z',
+    updatedAt: '2023-10-02T12:00:00Z',
+    deletedAt: null,
   },
 ]
 
 const fetching = ref(false)
-
-const convertFlatItems = computed<ReportsEditTableItem[]>(() => {
-  return dummyItems.map((item) => ({
-    id: item.id,
-    status: item.status,
-    orderId: item.orderId,
-    projectId: item.projectId,
-    name: item.name,
-    salesAmount: item.salesAmount,
-    subcontractorCurrentMonth: item.subcontractorCost.currentMonth,
-    subcontractorCumulative: item.subcontractorCost.cumulative,
-    subcontractorUnpaid: item.subcontractorCost.unpaid,
-    materialCurrentMonth: item.materialCost.currentMonth,
-    materialCumulative: item.materialCost.cumulative,
-    materialUnpaid: item.materialCost.unpaid,
-    profit: item.profit,
-    remarks: item.remarks,
-  }))
-})
 </script>
 
 <template>
-  <UiReportsEditTable :items="convertFlatItems" :loading="fetching" />
+  <UiReportsEditTable :items="dummyItems" :loading="fetching" />
 </template>

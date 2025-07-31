@@ -15,7 +15,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
   },
   {
     title: '工事名',
-    value: 'name',
+    value: 'orderName',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
@@ -36,21 +36,21 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'subcontractorCurrentMonth',
+        value: 'subcontractingCostMonthly',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
-        value: 'subcontractorCumulative',
+        value: 'subcontractingCostCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
-        value: 'subcontractorUnpaid',
+        value: 'subcontractingCostUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
@@ -66,21 +66,21 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'materialCurrentMonth',
+        value: 'materialCostMonthly',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
-        value: 'materialCumulative',
+        value: 'materialCostCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
-        value: 'materialUnpaid',
+        value: 'materialCostUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
@@ -89,7 +89,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
   },
   {
     title: '差益',
-    value: 'profit',
+    value: 'profitMargin',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
