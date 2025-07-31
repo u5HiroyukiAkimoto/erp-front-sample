@@ -1,4 +1,4 @@
-import type { InvoiceType } from '@/components/containers/transactions/types'
+import type { InvoiceTypeId } from '@/components/containers/transactions/types'
 import type { Tabs } from '@/components/containers/transactions/types/search'
 
 /**
@@ -157,7 +157,7 @@ export type GetCreditApiResponse = {
   acceptance_date: string // 検収日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_credit_date: string // 入金予定日 (YYYY-MM-DD)
-  invoice_type: InvoiceType // 請求書種類
+  invoice_type_id: InvoiceTypeId // 請求書種類
   credit_method: PaymentCategory // 入金方法
   cash_amount_with_tax: number | null // 現金振込額（税込）
   cash_amount_pre_tax: number | null // 現金振込額（税別）
@@ -198,7 +198,7 @@ export type PostCreditApiRequest = {
   acceptance_date: string | null // 検収日 (YYYY-MM-DD)
   recording_date: string | null // 計上日 (YYYY-MM-DD)
   expected_credit_date: string | null // 入金予定日 (YYYY-MM-DD)
-  invoice_type: InvoiceType // 請求書種類
+  invoice_type_id: InvoiceTypeId // 請求書種類
   credit_method: PaymentCategory // 入金方法
   cash_amount_with_tax: number | null // 現金振込額（税込）
   cash_amount_pre_tax: number | null // 現金振込額（税別）
