@@ -1,74 +1,34 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/suppliers/csv'
-import type { SuppliersTableItem } from '@/components/containers/suppliers/types/table'
+import type { SupplierData } from '@/stores/suppliers/types'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
-const items: SuppliersTableItem[] = [
-  {
-    id: 1,
-    code: 11111,
-    name: '取引先名1',
-    jdlName: 'JDL取引先名XXXX',
-    bankName: '銀行名XXXX',
-    bankCode: '12345',
-    branchName: '支店名XXXX',
-    branchCode: '12345',
-    accountType: 1,
-    accountNumber: '12345',
-    accountHolderKana: 'ﾀﾅｶ ﾀﾛｳ',
-    phoneNumber: '000-0000-0000',
-    address: '所在地住所が入ります',
-    qualifiedBusinessCode: '12345',
-    monthlyPaymentDueDate: 1,
-    isInMutualAid: 1,
-    remarks: '備考が入ります',
-    createdAt: '2025-06-18T12:15:25',
-    updatedAt: '2025-06-18T12:15:25',
-  },
-  {
-    id: 2,
-    code: 11111,
-    name: '取引先名1',
-    jdlName: 'JDL取引先名XXXX',
-    bankName: '銀行名XXXX',
-    bankCode: '12345',
-    branchName: '支店名XXXX',
-    branchCode: '12345',
-    accountType: 1,
-    accountNumber: '12345',
-    accountHolderKana: 'ﾀﾅｶ ﾀﾛｳ',
-    phoneNumber: '000-0000-0000',
-    address: '所在地住所が入ります',
-    qualifiedBusinessCode: '12345',
-    monthlyPaymentDueDate: 1,
-    isInMutualAid: 1,
-    remarks: '備考が入ります',
-    createdAt: '2025-06-18T12:15:25',
-    updatedAt: '2025-06-18T12:15:25',
-  },
-]
-const { formatAccountType, formatIsInMutualAid } = useTableSupplierFormatters()
+const supplierStore = useSupplierStore()
+const { suppliers } = storeToRefs(supplierStore)
 
-const { formatDateTime, formatTextOrDash } = useTableFormatters()
+const { formatAccountType, formatSupplierType } = useTableSupplierFormatters()
+const { formatDateTime, formatTextOrDash, formatBooleanCircle } =
+  useTableFormatters()
 
 const formatterMap = {
   id: formatTextOrDash,
   code: formatTextOrDash,
   name: formatTextOrDash,
-  jdlName: formatTextOrDash,
+  supplierTypeId: formatSupplierType,
+  jdlRegisteredName: formatTextOrDash,
   bankName: formatTextOrDash,
   bankCode: formatTextOrDash,
   branchName: formatTextOrDash,
   branchCode: formatTextOrDash,
-  accountType: formatAccountType, // API等組み込みの際に修正
+  accountType: formatAccountType,
   accountNumber: formatTextOrDash,
   accountHolderKana: formatTextOrDash,
   phoneNumber: formatTextOrDash,
   address: formatTextOrDash,
-  qualifiedBusinessCode: formatTextOrDash,
-  monthlyPaymentDueDate: formatTextOrDash,
-  isInMutualAid: formatIsInMutualAid, // API等組み込みの際に修正
+  qualifiedBusinessNumber: formatTextOrDash,
+  monthlyDebitDay: formatTextOrDash,
+  hasMutualAid: formatBooleanCircle,
   remarks: formatTextOrDash,
   createdAt: formatDateTime,
   updatedAt: formatDateTime,
@@ -93,17 +53,17 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!items.length) {
+  if (!suppliers.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = items.map((item) =>
+  const rowData = suppliers.value.map((supplier) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof SuppliersTableItem]
+      const value = supplier[k as keyof SupplierData]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
@@ -125,7 +85,7 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primary" :disabled="!items.length" @click="download">
+  <v-btn color="primary" :disabled="!suppliers.length" @click="download">
     <template #append>
       <v-icon icon="mdi-download" color="primaryDark" />
     </template>

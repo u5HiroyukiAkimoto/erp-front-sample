@@ -73,7 +73,7 @@ watch(
     const selectedOrder = orders.value.find((order) => order.id === newOrderId)
 
     if (!selectedOrder) return
-    updateConstructionName(selectedOrder.projectName)
+    updateConstructionName(selectedOrder.name)
 
     // 以前のorderベースの支払予定日計算は削除
     // 今後はsupplierIdの変更時に計算する
