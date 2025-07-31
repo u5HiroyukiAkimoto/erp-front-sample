@@ -58,7 +58,7 @@ export const MENU_ITEMS: NavigationItem[] = [
   {
     title: '在庫データ取り込み',
     icon: 'mdi-database-import',
-    to: '',
+    to: '/stock-imports',
     permission: 'inventoryAccess',
   },
   {
