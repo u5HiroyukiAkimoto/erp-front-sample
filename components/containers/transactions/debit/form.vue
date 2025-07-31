@@ -204,7 +204,6 @@ const handleSupplierChange = () => {
 
   if (!selectedSupplier) return
 
-  // FIXME: マスター対応でこちらも修正する
   // 支払予定日を計算（monthlyDebitDayがある場合のみ）
   if (selectedSupplier.monthlyDebitDay) {
     const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)
