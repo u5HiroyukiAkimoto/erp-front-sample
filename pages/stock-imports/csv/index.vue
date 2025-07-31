@@ -12,8 +12,6 @@ definePageMeta({
     },
   ],
 })
-
-// const fetching = ref(false)
 </script>
 <template>
   <div class="mb-4">
