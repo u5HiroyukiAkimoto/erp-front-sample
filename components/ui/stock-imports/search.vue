@@ -18,15 +18,13 @@ const handleSubmit = () => {
 <template>
   <v-form @submit.prevent="handleSubmit">
     <v-row dense>
-      <!-- 検索期間 -->
+      <!-- 月選択 -->
       <v-col cols="12" md="4">
-        <UiFormMonthRange
-          v-model:start="searchConditions.recordingStart"
-          v-model:end="searchConditions.recordingEnd"
-          label="検索期間"
-          tooltip="検索期間を選択してください"
-          start-placeholder="開始月を選択"
-          end-placeholder="終了月を選択"
+        <UiFormMonthSelect
+          v-model="searchConditions.recordingStart"
+          label="検索月選択"
+          tooltip="検索月を選択してください"
+          placeholder="月を選択"
         />
       </v-col>
     </v-row>
