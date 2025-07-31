@@ -12,7 +12,7 @@ export type OrderOption = BaseAutoCompleteOption
 export type SupplierOption = BaseAutoCompleteOption
 
 export type CategoryName = '外注' | '材料'
-export type InvoiceType = 'INITIAL' | 'INTERIM' | 'FINAL' // INITIAL: 着手金, INTERIM: 中間金, FINAL: 完成
+export type InvoiceTypeId = 1 | 2 | 3 // 1: 着手金, 2: 中間金, 3: 完了
 // 入金
 export type TransactionCreditFormData = {
   // 注文情報
@@ -41,7 +41,7 @@ export type TransactionCreditFormData = {
   invoiceDate: string // 請求日
   recordingDate: string // 計上日
   // 分類情報
-  invoiceType: InvoiceType // 請求種別
+  invoiceTypeId: InvoiceTypeId // 請求種別
   categoryId: number // 科目ID
   paymentMethod: number[] // 複数選択可能
   // 現金・でんさい/手形の金額情報

@@ -6,23 +6,16 @@ export const TAX_RATE_OPTIONS = [
 ] as const
 
 export const INVOICE_TYPE_OPTIONS = [
-  { label: '着手金', value: 'INITIAL' },
-  { label: '中間金', value: 'INTERIM' },
-  { label: '完了', value: 'FINAL' },
+  { label: '着手金', value: 1 },
+  { label: '中間金', value: 2 },
+  { label: '完了', value: 3 },
 ] as const
 
 export const CREDIT_CATEGORY_OPTIONS = [
-  { label: '-', value: 0 },
+  { label: '-', value: 2 },
   { label: '未成工事受入金', value: 1 },
-  { label: '完成工事高', value: 2 },
+  { label: '完成工事高', value: 3 },
 ] as const
-
-// 請求種別に対応する科目のマッピング
-export const INVOICE_TYPE_TO_CATEGORY = {
-  INITIAL: 1, // 着手金 → 未成工事受入金
-  INTERIM: 0, // 中間金 → ハイフン
-  FINAL: 2, // 完了 → 完成工事高
-} as const
 
 export const DEBIT_CATEGORY_OPTIONS = [
   { label: '外注', value: 1 },

@@ -6,7 +6,6 @@ import {
   NOTE_PAYMENT_NUM,
   SITE_OPTIONS,
   CREDIT_CATEGORY_OPTIONS,
-  INVOICE_TYPE_TO_CATEGORY,
   TAX_RATE_OPTIONS,
   INVOICE_TYPE_OPTIONS,
   PAYMENT_METHOD_OPTIONS,
@@ -70,16 +69,10 @@ const handleSubmit = () => {
 
 const categoryLabel = computed(() => {
   // 請求種別が未選択の場合
-  if (!formData.value.invoiceType) return '-'
-  // 請求種別に対応する科目のvalueを取得
-  const categoryValue =
-    INVOICE_TYPE_TO_CATEGORY[
-      formData.value.invoiceType as keyof typeof INVOICE_TYPE_TO_CATEGORY
-    ]
-
+  if (!formData.value.invoiceTypeId) return '-'
   // valueに対応するlabelを検索
   const category = CREDIT_CATEGORY_OPTIONS.find(
-    (option) => option.value === categoryValue
+    (option) => option.value === formData.value.invoiceTypeId
   )
   return category?.label || '-'
 })
@@ -169,7 +162,7 @@ const taxRateOptions = computed(() => {
 
 // 中間金フィールドの表示条件
 const isInterimInvoice = computed(
-  () => formData.value.invoiceType === 'INTERIM'
+  () => formData.value.invoiceTypeId === 2 // 中間金の場合
 )
 
 // 現金とでんさい/手形の組み合わせの時に分割金額フィールドを表示
@@ -292,7 +285,7 @@ const showSplitAmountFields = computed(
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowRadio
-          v-model="formData.invoiceType"
+          v-model="formData.invoiceTypeId"
           :required="true"
           label="請求の種別"
           tooltip="請求の種別を選択"
