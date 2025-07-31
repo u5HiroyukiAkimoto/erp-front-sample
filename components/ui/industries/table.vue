@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { INDUSTRIE_TABLE_HEADERS } from '@/constants/industries/table'
-import type { IndustriesTableItem } from '@/components/containers/industries/types/table'
+import { INDUSTRY_TABLE_HEADERS } from '@/constants/industries/table'
+import type { IndustryData } from '@/stores/industries/types'
 type Props = {
-  items: IndustriesTableItem[]
+  items: IndustryData[]
   loading: boolean
 }
 
@@ -13,12 +13,13 @@ const { items, loading } = defineProps<Props>()
   <v-data-table
     :items
     :loading
-    :headers="INDUSTRIE_TABLE_HEADERS"
+    :headers="INDUSTRY_TABLE_HEADERS"
+    :items-per-page="-1"
+    class="max-h-[650px]"
     multi-sort
     density="compact"
     hover
     fixed-header
-    hide-default-footer
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />

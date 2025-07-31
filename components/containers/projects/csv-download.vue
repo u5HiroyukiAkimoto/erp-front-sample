@@ -1,44 +1,17 @@
 <script setup lang="ts">
-import { CSV_HEADER, type CsvHeader } from '~/constants/projects/csv'
-import { useTableFormatters } from '~/composables/use-common-formatting-data'
-import type { ProjectsTableItem } from '@/components/containers/projects/types/table'
+import { CSV_HEADER } from '~/constants/projects/csv'
+import type {
+  CsvHeader,
+  ProjectCsvRow,
+} from '@/components/containers/projects/types/csv'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
-const items: ProjectsTableItem[] = [
-  {
-    id: 1,
-    code: 'project-code-1',
-    name: 'プロジェクト名1',
-    departmentId: 1,
-    departmentCode: 'department-code-1',
-    departmentName: '部門名1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 2,
-    code: 'project-code-1',
-    name: 'プロジェクト名1',
-    departmentId: 1,
-    departmentCode: 'department-code-1',
-    departmentName: '部門名1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 3,
-    code: 'project-code-1',
-    name: 'プロジェクト名1',
-    departmentId: 1,
-    departmentCode: 'department-code-1',
-    departmentName: '部門名1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-]
+const projectStore = useProjectStore()
+const { projects } = storeToRefs(projectStore)
 
-const { formatDateTime, formatTextOrDash } = useTableFormatters()
+const { formatDateTime, formatTextOrDash, formatPercentage } =
+  useTableFormatters()
 
 const formatterMap = {
   id: formatTextOrDash,
@@ -46,8 +19,10 @@ const formatterMap = {
   name: formatTextOrDash,
   departmentCode: formatTextOrDash,
   departmentName: formatTextOrDash,
-  created_at: formatDateTime,
-  updated_at: formatDateTime,
+  targetGrossProfitRate: formatPercentage,
+  targetOrdinaryProfitRate: formatPercentage,
+  createdAt: formatDateTime,
+  updatedAt: formatDateTime,
 }
 
 const buildCsvHeader = (header: CsvHeader[]) => {
@@ -69,17 +44,29 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!items.length) {
+  if (!projects.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
+  const flatProjects: ProjectCsvRow[] = projects.value.map((p) => ({
+    id: p.id,
+    code: p.code,
+    name: p.name,
+    departmentCode: p.department.code,
+    departmentName: p.department.name,
+    targetGrossProfitRate: p.targetGrossProfitRate,
+    targetOrdinaryProfitRate: p.targetOrdinaryProfitRate,
+    createdAt: p.createdAt,
+    updatedAt: p.updatedAt,
+  }))
+
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = items.map((item) =>
+  const rowData = flatProjects.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof ProjectsTableItem]
+      const value = item[k as keyof ProjectCsvRow]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
@@ -101,7 +88,7 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primary" :disabled="!items.length" @click="download">
+  <v-btn color="primary" :disabled="!projects.length" @click="download">
     <template #append>
       <v-icon icon="mdi-download" color="primaryDark" />
     </template>

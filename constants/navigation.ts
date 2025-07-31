@@ -56,26 +56,9 @@ export const MENU_ITEMS: NavigationItem[] = [
     ],
   },
   {
-    title: '報告書出力',
-    icon: 'mdi-note-text',
-    to: '/reports',
-    subLinks: [
-      {
-        title: '完成未成報告書',
-        to: '/reports',
-        permission: 'reportAccess',
-      },
-      // {
-      //   title: '当月原価予測',
-      //   to: '/reports/merge',
-      //   permission: 'transferOrderAccess',
-      // },
-    ],
-  },
-  {
     title: '在庫データ取り込み',
     icon: 'mdi-database-import',
-    to: '',
+    to: '/stock-imports',
     permission: 'inventoryAccess',
   },
   {
@@ -91,7 +74,7 @@ export const MENU_ITEMS: NavigationItem[] = [
       },
       {
         title: '完成未成報告書',
-        to: '',
+        to: '/reports',
         permission: 'reportAccess',
       },
       {
