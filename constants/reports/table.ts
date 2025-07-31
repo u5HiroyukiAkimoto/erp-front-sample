@@ -63,7 +63,7 @@ export const REPORTS_TABLE_HEADERS = [
     align: 'center',
     headerProps: {
       class:
-        '!bg-primary-ldark !border-l border-gray-300 !border-separate !left-auto',
+        '!bg-primary-lighten5 !border-l border-gray-300 !border-separate !left-auto',
     },
     children: [
       {
@@ -71,7 +71,8 @@ export const REPORTS_TABLE_HEADERS = [
         value: 'key_8',
         sortable: true,
         headerProps: {
-          class: '!bg-primary-ldark !border-l border-gray-300 !border-separate',
+          class:
+            '!bg-primary-lighten5 !border-l border-gray-300 !border-separate',
         },
         cellProps: { class: '!border-l border-gray-300 !border-separate' },
       },
@@ -79,13 +80,13 @@ export const REPORTS_TABLE_HEADERS = [
         title: '累計',
         value: 'key_9',
         sortable: true,
-        headerProps: { class: '!bg-primary-ldark' },
+        headerProps: { class: '!bg-primary-lighten5' },
       },
       {
         title: '未払',
         value: 'key_10',
         sortable: true,
-        headerProps: { class: '!bg-primary-ldark' },
+        headerProps: { class: '!bg-primary-lighten5' },
       },
     ],
   },

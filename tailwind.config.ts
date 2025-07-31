@@ -12,6 +12,7 @@ module.exports = {
     },
     '!bg-primary-ldark',
     '!bg-primary-light',
+    '!bg-primary-lighten5',
   ],
   theme: {
     extend: {
@@ -20,6 +21,7 @@ module.exports = {
           light: '#E0EEFD',
           DEFAULT: '#CFE4FC',
           ldark: '#C9E0F7', // little dark
+          lighten5: '#E3F2FD',
           dark: '#0360C3',
         },
         gray: {
