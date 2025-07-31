@@ -7,16 +7,12 @@ export type ReportsEditTableItem = {
   projectId: string
   name: string
   salesAmount: number
-  subcontractorCost: {
-    currentMonth: number
-    cumulative: number
-    unpaid: number
-  }
-  materialCost: {
-    currentMonth: number
-    cumulative: number
-    unpaid: number
-  }
+  subcontractorCurrentMonth: number
+  subcontractorCumulative: number
+  subcontractorUnpaid: number
+  materialCurrentMonth: number
+  materialCumulative: number
+  materialUnpaid: number
   profit: number
   remarks: string
 }

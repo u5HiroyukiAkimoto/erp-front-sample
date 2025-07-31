@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ReportsEditTableItem } from '@/components/containers/reports/edit/types/table'
-
-const dummyItems: ReportsEditTableItem[] = [
+import type { ReportsEditData } from '@/stores/reports/edit/types'
+const dummyItems: ReportsEditData[] = [
   {
     id: 1,
     status: '完成',
@@ -45,8 +45,27 @@ const dummyItems: ReportsEditTableItem[] = [
 ]
 
 const fetching = ref(false)
+
+const convertFlatItems = computed<ReportsEditTableItem[]>(() => {
+  return dummyItems.map((item) => ({
+    id: item.id,
+    status: item.status,
+    orderId: item.orderId,
+    projectId: item.projectId,
+    name: item.name,
+    salesAmount: item.salesAmount,
+    subcontractorCurrentMonth: item.subcontractorCost.currentMonth,
+    subcontractorCumulative: item.subcontractorCost.cumulative,
+    subcontractorUnpaid: item.subcontractorCost.unpaid,
+    materialCurrentMonth: item.materialCost.currentMonth,
+    materialCumulative: item.materialCost.cumulative,
+    materialUnpaid: item.materialCost.unpaid,
+    profit: item.profit,
+    remarks: item.remarks,
+  }))
+})
 </script>
 
 <template>
-  <UiReportsEditTable :items="dummyItems" :loading="fetching" />
+  <UiReportsEditTable :items="convertFlatItems" :loading="fetching" />
 </template>

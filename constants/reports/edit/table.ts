@@ -36,21 +36,21 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'currentMonth',
+        value: 'subcontractorCurrentMonth',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
-        value: 'cumulative',
+        value: 'subcontractorCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
-        value: 'unpaid',
+        value: 'subcontractorUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
@@ -66,21 +66,21 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'currentMonth',
+        value: 'materialCurrentMonth',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
-        value: 'cumulative',
+        value: 'materialCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
-        value: 'unpaid',
+        value: 'materialUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
