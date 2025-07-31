@@ -17,6 +17,6 @@ definePageMeta({
 </script>
 <template>
   <div class="mb-4">
-    <ContainersStockImportsImport />
+    <ContainersStockImportsCsvImport />
   </div>
 </template>

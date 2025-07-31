@@ -21,6 +21,10 @@ const fetching = ref(false)
   </div>
 
   <div class="mb-4">
+    <ContainersTransactionsSearch v-model="fetching" />
+  </div>
+
+  <div class="mb-4">
     <ContainersStockImportsTable :fetching="fetching" />
   </div>
 </template>
