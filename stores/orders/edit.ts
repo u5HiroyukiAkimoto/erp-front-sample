@@ -7,7 +7,6 @@ import type {
 export const initialOrdersFormData: OrdersEditData = {
   id: null,
   code: '',
-  department: '',
   name: '',
   siteId: '',
   projectId: null,
@@ -33,7 +32,6 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     order.value = {
       id: response.id,
       code: response.code,
-      department: '', // FIXME: APIの修正待ち
       name: response.name,
       siteId: response.site_id,
       projectId: response.project ? response.project.id : null,
