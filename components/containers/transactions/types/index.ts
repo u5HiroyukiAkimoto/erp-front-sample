@@ -42,7 +42,7 @@ export type TransactionCreditFormData = {
   recordingDate: string // 計上日
   // 分類情報
   invoiceTypeId: InvoiceTypeId // 請求種別
-  categoryId: number // 科目ID
+  categoryId?: number // 科目ID
   paymentMethod: number[] // 複数選択可能
   // 現金・でんさい/手形の金額情報
   cashAmountWithTax: number | null // 現金振込額（税込）

@@ -1,4 +1,4 @@
-import type { InvoiceType } from '@/components/containers/transactions/types'
+import type { InvoiceTypeId } from '@/components/containers/transactions/types'
 import type {
   TaxRate,
   DebitTaxCategory,
@@ -42,7 +42,7 @@ export type TransactionsTableItem = {
   creditRecordingDate: string | null
   creditInvoiceDate: string | null
   creditInvoiceNumber: string | null
-  creditInvoiceType: InvoiceType | null
+  creditInvoiceTypeId: InvoiceTypeId | null
   creditBranchCode: string | null
   creditAcceptanceDate: string | null
   creditExecutedPaymentDate: string | null
