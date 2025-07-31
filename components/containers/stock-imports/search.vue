@@ -2,8 +2,7 @@
 import type { SearchConditions } from '@/components/containers/stock-imports/types/search'
 
 const searchConditions = ref<SearchConditions>({
-  recordingStart: '',
-  recordingEnd: '',
+  createMonth: '',
 })
 
 const onSearch = async () => {

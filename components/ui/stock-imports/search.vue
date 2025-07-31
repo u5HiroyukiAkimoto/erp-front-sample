@@ -3,8 +3,7 @@ import type { SearchConditions } from '@/components/containers/stock-imports/typ
 
 const searchConditions = defineModel<SearchConditions>({
   default: {
-    recordingStart: '',
-    recordingEnd: '',
+    createMonth: '',
   },
 })
 
@@ -21,7 +20,7 @@ const handleSubmit = () => {
       <!-- 月選択 -->
       <v-col cols="12" md="4">
         <UiFormMonthSelect
-          v-model="searchConditions.recordingStart"
+          v-model="searchConditions.createMonth"
           label="検索月選択"
           tooltip="検索月を選択してください"
           placeholder="月を選択"
