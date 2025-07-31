@@ -19,10 +19,10 @@ const handleSubmit = () => {
 // 入力リセット関数
 const resetForm = () => {
   if (searchConditions.value) {
-    const currentMonth = dayjs().subtract(1, 'month').startOf('day').toDate()
+    const targetMonth = dayjs().subtract(1, 'month').startOf('day').toDate()
     searchConditions.value.siteId = ''
     searchConditions.value.code = ''
-    searchConditions.value.targetMonth = currentMonth
+    searchConditions.value.targetMonth = targetMonth
     searchConditions.value.type = 'all'
   }
 }

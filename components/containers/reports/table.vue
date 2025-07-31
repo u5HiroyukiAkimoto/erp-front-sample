@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
-
 type Props = {
   loading?: boolean
 }
@@ -55,15 +53,6 @@ const processedReports = [
 ]
 
 const BASE_PER_PAGE = 25
-
-const router = useRouter()
-const onClickRow = (item: {
-  type: TransactionsTableItem['type']
-  id: TransactionsTableItem['id']
-}) => {
-  const typeEn = item.type === '入金' ? 'credit' : 'debit'
-  router.push(`/transactions/${typeEn}/${item.id}`)
-}
 </script>
 
 <template>
@@ -71,6 +60,5 @@ const onClickRow = (item: {
     :items="processedReports"
     :per-page="BASE_PER_PAGE"
     :loading
-    @click="onClickRow"
   />
 </template>

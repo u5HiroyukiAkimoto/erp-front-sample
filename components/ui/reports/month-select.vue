@@ -39,7 +39,12 @@ const monthPickerModel = computed({
       typeof newValue.year === 'number'
     ) {
       // 選択された月の1日をセットして親に通知
-      modelValue.value = dayjs().subtract(1, 'month').startOf('day').toDate()
+      modelValue.value = dayjs()
+        .year(newValue.year)
+        .month(newValue.month)
+        .date(1)
+        .startOf('month')
+        .toDate()
     } else {
       modelValue.value = null
     }
