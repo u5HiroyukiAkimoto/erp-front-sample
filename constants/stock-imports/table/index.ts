@@ -15,6 +15,13 @@ export const STOCK_IMPORT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
+    title: '工事名',
+    value: 'constructionName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
     title: '出庫金額',
     value: 'outboundAmount',
     sortable: true,
@@ -24,29 +31,6 @@ export const STOCK_IMPORT_TABLE_HEADERS = [
   {
     title: '科目',
     value: 'category',
-    sortable: true,
-    color: 'primary',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-    cellProps: { class: 'text-nowrap' },
-  },
-  {
-    title: '在庫管理コード',
-    value: 'stockCode',
-    sortable: true,
-    color: 'primary',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-    cellProps: { class: 'text-nowrap' },
-  },
-  {
-    title: '月末在庫高',
-    value: 'stockValue',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-    cellProps: { class: 'text-nowrap' },
-  },
-  {
-    title: '備考',
-    value: 'remarks',
     sortable: true,
     color: 'primary',
     headerProps: { class: '!bg-primary-light text-nowrap' },
