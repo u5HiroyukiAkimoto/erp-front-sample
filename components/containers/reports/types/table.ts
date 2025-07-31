@@ -1,11 +1,3 @@
-// import type { InvoiceType } from '@/components/containers/transactions/types'
-// import type {
-//   TaxRate,
-//   DebitTaxCategory,
-//   CreditTaxCategory,
-//   PaymentCategory,
-// } from '~/stores/transactions/types/api'
-
 export type ReportsTableItem = {
   type: string
   key_2: string

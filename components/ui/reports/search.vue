@@ -1,27 +1,6 @@
 <script setup lang="ts">
-// import {
-//   IS_SB_RELATED_TYPE_OPTIONS,
-//   PAYMENT_METHOD_OPTIONS,
-// } from '@/constants/transactions/search'
-// import { CONSTRUCTION_STATUS_OPTIONS } from '@/constants/orders'
 import type { SearchConditions } from '@/components/containers/reports/types/search'
-
-// type Items = {
-//   value: number
-//   title: string
-// }
-
-// type Props = {
-//   orders: Items[]
-//   suppliers: Items[]
-//   departmentOptions: Items[]
-// }
-
-// const props = withDefaults(defineProps<Props>(), {
-//   orders: () => [],
-//   suppliers: () => [],
-//   departmentOptions: () => [],
-// })
+import dayjs from 'dayjs'
 
 const targetYearList = ref<string[]>([])
 onMounted(() => {
@@ -30,44 +9,17 @@ onMounted(() => {
   for (let i = 0; i < 3; i++) {
     targetYearList.value.push(String(currentYear - i))
   }
-  // console.log('targetYearList', targetYearList)
-  // watch(
-  //   () => searchConditions.value.targetYear,
-  //   () => {
-  //     returnSelectMonth()
-  //   }
-  // )
 })
-
-const targetMonthList: string[] = [
-  '1',
-  '2',
-  '3',
-  '4',
-  '5',
-  '6',
-  '7',
-  '8',
-  '9',
-  '10',
-  '11',
-  '12',
-]
 
 const searchConditions = defineModel<SearchConditions>({
   default: {
-    targetYear: '2025',
-    targetMonth: '6',
+    targetYear: dayjs().subtract(1, 'month').startOf('day').toDate(),
+    targetMonth: dayjs().subtract(1, 'month').startOf('day').toDate(),
     code: '',
     siteId: '',
     type: 'all',
   },
 })
-
-// const constructionStatusOptions = computed(() => [
-//   { label: '全て', value: '' },
-//   ...CONSTRUCTION_STATUS_OPTIONS,
-// ])
 
 const typeList = [
   { label: '全て', value: 'all' },
@@ -83,10 +35,11 @@ const handleSubmit = () => {
 
 // 入力リセット関数
 const resetForm = () => {
+  const currentMonth = dayjs().subtract(1, 'month').startOf('day').toDate()
   searchConditions.value.siteId = ''
   searchConditions.value.code = ''
-  searchConditions.value.targetYear = ''
-  searchConditions.value.targetMonth = ''
+  searchConditions.value.targetStartMonth = currentMonth
+  searchConditions.value.targetEndMonth = currentMonth
   searchConditions.value.type = 'all'
 }
 </script>
@@ -96,38 +49,15 @@ const resetForm = () => {
     <v-row dense>
       <!-- 対象年月 -->
       <v-col cols="12" md="6">
-        <v-row dense>
-          <v-col cols="6">
-            <UiFormTargetYearMonth
-              v-model="searchConditions.targetYear"
-              :items="targetYearList"
-              label="対象年月"
-              type="year"
-              tooltip="対象の年月を選択してください"
-              placeholder=""
-            />
-          </v-col>
-          <v-col cols="6">
-            <UiFormTargetYearMonth
-              v-model="searchConditions.targetMonth"
-              :items="targetMonthList"
-              label="&nbsp;"
-              type="month"
-              placeholder=""
-            />
-          </v-col>
-        </v-row>
-      </v-col>
-
-      <!-- プロジェクト名 -->
-      <!-- <v-col cols="12" md="7">
-        <UiFormTextField
-          v-model="searchConditions.projectName"
-          label="プロジェクト名"
-          tooltip="プロジェクト名を入力してください"
-          placeholder="プロジェクト名を入力"
+        <UiFormMonthRange
+          v-model:start="searchConditions.targetStartMonth"
+          v-model:end="searchConditions.targetEndMonth"
+          label="対象年月"
+          tooltip="対象の年月を選択してください"
+          start-placeholder="開始月を選択"
+          end-placeholder="終了月を選択"
         />
-      </v-col> -->
+      </v-col>
 
       <!-- オーダーID/物件ID -->
       <v-col cols="12" md="6">
@@ -149,57 +79,6 @@ const resetForm = () => {
         />
       </v-col>
 
-      <!-- 取引先 -->
-      <!-- <v-col cols="12" md="5">
-        <UiFormAutocomplete
-          v-model="searchConditions.supplierId"
-          :items="suppliers"
-          :label="searchConditions.tab === 'credits' ? '顧客' : '取引先'"
-          :tooltip="
-            searchConditions.tab === 'credits'
-              ? '顧客を選択してください'
-              : '取引先を選択してください'
-          "
-          :placeholder="
-            searchConditions.tab === 'credits'
-              ? '顧客を選択してください'
-              : '取引先を選択してください'
-          "
-        />
-      </v-col> -->
-
-      <!-- 工事名 -->
-      <!-- <v-col cols="12" md="7">
-        <UiFormTextField
-          v-model="searchConditions.orderName"
-          label="工事名"
-          tooltip="工事名を入力してください"
-          placeholder="工事名を入力"
-        />
-      </v-col> -->
-
-      <!-- 金額（税別） -->
-      <!-- <v-col cols="12" md="5">
-        <UiFormAmountRange
-          v-model:min-value="searchConditions.amountMin"
-          v-model:max-value="searchConditions.amountMax"
-          label="金額（税別）"
-          tooltip="金額範囲を入力してください"
-        />
-      </v-col> -->
-
-      <!-- 入金予定日 -->
-      <!-- :required="isExpectedCreditDateApplicable"
-      :disabled="!isExpectedCreditDateApplicable" -->
-      <!-- <v-col cols="12" md="2">
-        <UiReportsDate
-          v-model="searchConditions.expectedCreditDate"
-          label="入金予定日"
-          tooltip="入金予定日を入力"
-          placeholder="例: 2023/11/30"
-        />
-      </v-col> -->
-
       <!-- 完成/未成の種別 -->
       <v-col cols="12" md="2">
         <UiFormSelect
@@ -210,16 +89,6 @@ const resetForm = () => {
           placeholder="完成/未成の種別を選択"
         />
       </v-col>
-
-      <!-- 備考 -->
-      <!-- <v-col cols="12">
-        <UiFormTextField
-          v-model="searchConditions.remarks"
-          label="備考"
-          tooltip="備考を入力してください"
-          placeholder="備考を入力"
-        />
-      </v-col> -->
     </v-row>
 
     <v-col class="flex justify-center">
