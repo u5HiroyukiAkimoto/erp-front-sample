@@ -2,9 +2,10 @@
 import type { SearchConditions } from '@/components/containers/reports/types/search'
 import dayjs from 'dayjs'
 
+const currentMonth = dayjs().subtract(1, 'month').startOf('day').toDate()
+console.log('currentMonth', currentMonth)
 const searchConditions = ref<SearchConditions>({
-  targetStartMonth: dayjs().subtract(1, 'month').startOf('day').toDate(),
-  targetEndMonth: dayjs().subtract(1, 'month').startOf('day').toDate(),
+  targetMonth: currentMonth,
   code: '',
   siteId: '',
   type: 'all',

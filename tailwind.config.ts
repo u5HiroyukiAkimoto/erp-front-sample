@@ -21,7 +21,7 @@ module.exports = {
           light: '#E0EEFD',
           DEFAULT: '#CFE4FC',
           ldark: '#C9E0F7', // little dark
-          lighten5: '#E3F2FD',
+          lighten5: '#87CEFA',
           dark: '#0360C3',
         },
         gray: {

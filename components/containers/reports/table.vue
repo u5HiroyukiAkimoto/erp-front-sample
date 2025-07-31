@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// import { useTransactionStore } from '@/stores/transactions'
 import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 type Props = {
@@ -10,8 +9,6 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const { loading } = toRefs(props)
 
-// const transactionStore = useTransactionStore()
-// const { processedTransactions } = storeToRefs(transactionStore)
 const processedReports = [
   {
     type: '完成',
