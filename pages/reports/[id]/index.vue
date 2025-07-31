@@ -30,6 +30,8 @@ const safeBack = () => {
         </span>
       </v-card-title>
 
+      <UiReportsEditActionButtons />
+
       <div class="mb-4">
         <ContainersReportsEditTable />
       </div>
