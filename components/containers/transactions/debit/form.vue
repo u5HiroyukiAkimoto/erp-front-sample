@@ -74,7 +74,7 @@ watch(
     const selectedOrder = orders.value.find((order) => order.id === newOrderId)
 
     if (!selectedOrder) return
-    updateConstructionName(selectedOrder.projectName)
+    updateConstructionName(selectedOrder.name)
   }
 )
 
