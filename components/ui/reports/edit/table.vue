@@ -15,6 +15,16 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
+    <template #[`item.status`]="{ item }">
+      <v-chip
+        :color="item.status === '完成' ? 'success' : 'error'"
+        size="small"
+        class="text-capitalize"
+      >
+        {{ item.status }}
+      </v-chip>
+    </template>
+
     <template #[`item.salesAmount`]="{ item }">
       <span class="text-nowrap text-right block">{{
         item.salesAmount.toLocaleString()
