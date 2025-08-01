@@ -19,12 +19,12 @@ onMounted(async () => {
   try {
     resetOrder()
 
-    const promises = [fetchProjectList()]
-    if (!isNewPage.value) {
-      promises.push(fetchOrderById())
-    }
-
+    const promises = [fetchProjectList(), fetchEmployeeList()]
     await Promise.all(promises)
+
+    if (!isNewPage.value) {
+      await fetchOrderById()
+    }
   } finally {
     isFetching.value = false
   }
@@ -42,6 +42,9 @@ const fetchOrderById = async () => {
   }
 }
 
+/**
+ * プロジェクト一覧を取得
+ */
 const projectStore = useProjectStore()
 const { fetchProjects } = projectStore
 const { projects } = storeToRefs(projectStore)
@@ -56,6 +59,19 @@ const fetchProjectList = async () => {
     await fetchProjects()
   } catch (err) {
     handleApiError(err, 'プロジェクトの取得に失敗しました。')
+  }
+}
+
+/**
+ * ユーザー一覧を取得
+ */
+const employeeStore = useEmployeeStore()
+const { fetchEmployees } = employeeStore
+const fetchEmployeeList = async () => {
+  try {
+    await fetchEmployees()
+  } catch (err) {
+    handleApiError(err, '社員データの取得に失敗しました。')
   }
 }
 
