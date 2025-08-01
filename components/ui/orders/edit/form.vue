@@ -7,14 +7,17 @@ import {
 import type {
   OrderData as OrdersEditData,
   ProjectOption,
+  EmployeeOption,
 } from '@/components/containers/orders/edit/types'
 
 type Props = {
   projects?: ProjectOption[]
+  employees?: EmployeeOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
   projects: () => [],
+  employees: () => [],
 })
 
 const formData = defineModel<OrdersEditData>({
@@ -80,12 +83,14 @@ const handleSubmit = () => {
         class="lg:border-r border-t lg:border-l"
       />
 
-      <UiFormRowTextField
-        v-model="formData.managerName"
+
+      <UiFormRowAutocomplete
+        v-model="formData.employeeId"
         :required="true"
         label="担当者"
-        tooltip="担当者（社員）を入力"
+        tooltip="担当者を入力すると表示されます"
         placeholder="例: 田中太郎"
+        :items="props.employees"
         class="lg:border-r border-t lg:border-b"
       />
 

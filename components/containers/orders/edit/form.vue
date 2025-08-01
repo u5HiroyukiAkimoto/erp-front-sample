@@ -67,6 +67,13 @@ const fetchProjectList = async () => {
  */
 const employeeStore = useEmployeeStore()
 const { fetchEmployees } = employeeStore
+const { employees } = storeToRefs(employeeStore)
+const employeeOptions = computed(() => {
+  return employees.value.map((employee) => ({
+    title: `${employee.lastName} ${employee.firstName}`,
+    value: employee.id,
+  }))
+})
 const fetchEmployeeList = async () => {
   try {
     await fetchEmployees()
@@ -119,6 +126,7 @@ const onClickCancel = () => {
   <UiOrdersEditForm
     v-model="order"
     :projects="projectOptions"
+    :employees="employeeOptions"
     @submit="onSubmit"
     @cancel="onClickCancel"
   />
