@@ -21,7 +21,7 @@ const safeBack = () => {
 }
 
 const reportEditStore = useReportEditStore()
-const { report } = storeToRefs(reportEditStore)
+const { report, isCompleted } = storeToRefs(reportEditStore)
 
 const reportName = computed(() => report.value?.orderName)
 </script>
@@ -36,7 +36,7 @@ const reportName = computed(() => report.value?.orderName)
       </v-card-title>
 
       <div class="mb-4">
-        <UiReportsEditProcessButtons />
+        <UiReportsEditProcessButtons :is-completed />
       </div>
 
       <div class="mb-8">

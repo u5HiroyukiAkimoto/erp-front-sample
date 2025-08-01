@@ -32,6 +32,8 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const { get } = useAuthenticatedFetch()
   const report = ref<ReportsEditData>(dummyItems)
 
+  const isCompleted = computed(() => report.value.status === '完成')
+
   const fetchReport = async () => {
     const response = await get<GetReportApiResponse>('/v1/reports')
 
@@ -65,6 +67,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
 
   return {
     report,
+    isCompleted,
     fetchReport,
   }
 })

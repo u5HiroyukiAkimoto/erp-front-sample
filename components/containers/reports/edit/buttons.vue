@@ -1,8 +1,6 @@
 <script setup lang="ts">
 const reportEditStore = useReportEditStore()
-const { report } = storeToRefs(reportEditStore)
-
-const isCompleted = computed(() => report.value.status === '完成')
+const { isCompleted } = storeToRefs(reportEditStore)
 
 const reset = () => {
   // リセットの処理
