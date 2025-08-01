@@ -19,9 +19,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
+          cache: 'npm'
 
       - name: pnpm のセットアップ
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: 依存パッケージのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
@@ -52,15 +63,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
+          cache: 'npm'
 
       - name: pnpm のセットアップ
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: 依存パッケージのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
 
       - name: 'ユニットテストの実行'
-        run: npx vitest --coverage.enabled true
+        run: npx vitest --coverage.enabled true --run --reporter=verbose --pool=threads --poolOptions.threads.minThreads=1 --poolOptions.threads.maxThreads=4
       - name: 'Upload Coverage'
         uses: actions/upload-artifact@v4
         with:
@@ -96,9 +118,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
+          cache: 'npm'
 
       - name: pnpm のセットアップ
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: 依存パッケージのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      - name: Playwrightブラウザのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
 
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
@@ -109,12 +150,12 @@ jobs:
       - name: 開発サーバーをバックグラウンドで起動
         run: |
           pnpm run dev &
-          npx wait-on http://localhost:3000 --timeout 120000
+          npx wait-on http://localhost:3000 --timeout 60000
         env:
           CI: true
 
       - name: E2Eテストの実行（Chromiumのみ）
-        run: npx playwright test --project=chromium
+        run: npx playwright test --project=chromium --workers=2
         env:
           CI: true
 
@@ -144,9 +185,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
+          cache: 'npm'
 
       - name: pnpm のセットアップ
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: 依存パッケージのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile

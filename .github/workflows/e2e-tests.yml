@@ -29,9 +29,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
+          cache: 'npm'
 
       - name: pnpm のセットアップ
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: latest
+
+      - name: 依存パッケージのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
+
+      - name: Playwrightブラウザのキャッシュ
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
 
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
@@ -48,7 +67,7 @@ jobs:
         run: npx wait-on http://localhost:3000 --timeout 60000
 
       - name: E2Eテストを実行 (${{ matrix.browser }})
-        run: pnpm run test:e2e --project=${{ matrix.browser }}
+        run: pnpm run test:e2e --project=${{ matrix.browser }} --workers=2
         env:
           CI: true
           PLAYWRIGHT_BASE_URL: http://localhost:3000
