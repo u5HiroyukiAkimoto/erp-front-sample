@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
-          cache: 'npm'
 
       - name: pnpm のセットアップ
         uses: pnpm/action-setup@v2
@@ -63,7 +62,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
-          cache: 'npm'
 
       - name: pnpm のセットアップ
         uses: pnpm/action-setup@v2
@@ -118,7 +116,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
-          cache: 'npm'
 
       - name: pnpm のセットアップ
         uses: pnpm/action-setup@v2
@@ -185,7 +182,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
-          cache: 'npm'
 
       - name: pnpm のセットアップ
         uses: pnpm/action-setup@v2
