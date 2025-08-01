@@ -7,17 +7,10 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: 'オーダーID',
-    value: 'orderId',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
-    cellProps: { class: 'text-nowrap' },
-  },
-  {
     title: '工事名',
     value: 'orderName',
     sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
   {
@@ -30,29 +23,30 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
   {
     title: '外注費',
     value: 'subcontractorCost',
+    align: 'center',
     sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
     children: [
       {
         title: '当月発生',
         value: 'subcontractingCostMonthly',
         sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
+        headerProps: { class: '!bg-primary-ldark text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
         value: 'subcontractingCostCumulative',
         sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
+        headerProps: { class: '!bg-primary-ldark text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
         value: 'subcontractingCostUnpaid',
         sortable: true,
-        headerProps: { class: '!bg-primary-light text-nowrap' },
+        headerProps: { class: '!bg-primary-ldark text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
     ],
@@ -60,6 +54,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
   {
     title: '材料費',
     value: 'materialCost',
+    align: 'center',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
@@ -91,7 +86,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     title: '差益',
     value: 'profitMargin',
     sortable: true,
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
   {

@@ -19,6 +19,11 @@ const safeBack = () => {
     router.push('/')
   }
 }
+
+const reportEditStore = useReportEditStore()
+const { report } = storeToRefs(reportEditStore)
+
+const reportName = computed(() => report.value?.orderName)
 </script>
 
 <template>
@@ -26,19 +31,19 @@ const safeBack = () => {
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          完成未成報告書詳細
+          {{ reportName }} の完成未成報告書詳細
         </span>
       </v-card-title>
 
-      <UiReportsEditProcessButtons />
-
       <div class="mb-4">
+        <UiReportsEditProcessButtons />
+      </div>
+
+      <div class="mb-8">
         <ContainersReportsEditTable />
       </div>
 
-      <div class="mb-4">
-        <ContainersReportsEditButtons />
-      </div>
+      <ContainersReportsEditButtons />
     </v-card-item>
   </v-card>
 

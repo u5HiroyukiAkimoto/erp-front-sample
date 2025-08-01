@@ -14,5 +14,53 @@ const { items, loading } = defineProps<Props>()
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
     </template>
+
+    <template #[`item.salesAmount`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.salesAmount.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.subcontractingCostMonthly`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.subcontractingCostMonthly.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.subcontractingCostCumulative`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.subcontractingCostCumulative.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.subcontractingCostUnpaid`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.subcontractingCostUnpaid.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.materialCostMonthly`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.materialCostMonthly.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.materialCostCumulative`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.materialCostCumulative.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.materialCostUnpaid`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.materialCostUnpaid.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.profitMargin`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        `${(item.profitMargin * 100).toFixed(2)}%`
+      }}</span>
+    </template>
   </v-data-table>
 </template>
