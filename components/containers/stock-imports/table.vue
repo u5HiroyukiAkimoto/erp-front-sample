@@ -10,6 +10,7 @@ const stocks = [
     constructionName: '工事名AAA',
     outboundAmount: 1000000,
     category: '材料',
+    remarks: '備考テキスト',
   },
   {
     id: 2,
@@ -18,6 +19,7 @@ const stocks = [
     constructionName: '工事名AAA',
     outboundAmount: 1000000,
     category: '材料',
+    remarks: '備考テキスト',
   },
   {
     id: 3,
@@ -26,6 +28,7 @@ const stocks = [
     constructionName: '工事名AAA',
     outboundAmount: 1000000,
     category: '材料',
+    remarks: '備考テキスト',
   },
 ]
 

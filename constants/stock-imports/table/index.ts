@@ -36,4 +36,12 @@ export const STOCK_IMPORT_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
+  {
+    title: '備考',
+    value: 'remarks',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
 ] as const
