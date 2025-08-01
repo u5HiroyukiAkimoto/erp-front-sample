@@ -7,14 +7,13 @@ import type {
 export const initialOrdersFormData: OrdersEditData = {
   id: null,
   code: '',
-  department: '',
   name: '',
   siteId: '',
   projectId: null,
   projectCode: '',
   projectName: '',
   isSbRelated: false,
-  constructionStatusId: 0,
+  constructionStatusId: 1,
   managerName: '',
   createdAt: '',
   updatedAt: '',
@@ -33,7 +32,6 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
     order.value = {
       id: response.id,
       code: response.code,
-      department: '', // FIXME: APIの修正待ち
       name: response.name,
       siteId: response.site_id,
       projectId: response.project ? response.project.id : null,
@@ -53,7 +51,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       name: order.value?.name || '',
       site_id: order.value?.siteId || '',
       project_id: order.value?.projectId || 0,
-      order_status_id: order.value?.constructionStatusId || 0,
+      order_status_id: order.value?.constructionStatusId || 1,
       is_sb_related: order.value?.isSbRelated || false,
     }
   }

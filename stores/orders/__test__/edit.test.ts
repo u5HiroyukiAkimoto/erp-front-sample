@@ -84,7 +84,6 @@ describe('useOrderEditStore', () => {
       expect(store.order).toEqual({
         id: 1,
         code: 'ORD001',
-        department: '', // APIの修正待ちのため空文字
         name: '東京本社ビル建設',
         siteId: 'SITE001',
         projectId: 1,
@@ -128,7 +127,6 @@ describe('useOrderEditStore', () => {
       expect(store.order).toEqual({
         id: 2,
         code: 'ORD002',
-        department: '',
         name: 'テストオーダー',
         siteId: '',
         projectId: 1,
@@ -189,7 +187,7 @@ describe('useOrderEditStore', () => {
         name: 'ミニマルオーダー',
         site_id: '',
         project_id: 0,
-        order_status_id: 0,
+        order_status_id: 1,
         is_sb_related: false,
       })
     })
