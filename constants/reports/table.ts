@@ -9,7 +9,7 @@ export const REPORTS_TABLE_HEADERS = [
     title: 'オーダーID/物件ID',
     value: 'key_2',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-ldark' },
     cellProps: { class: 'text-nowrap' },
   },
   {
@@ -25,14 +25,14 @@ export const REPORTS_TABLE_HEADERS = [
     value: 'key_4',
     sortable: true,
     cellProps: { class: 'text-nowrap' },
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-ldark' },
   },
   {
     title: '外注費',
     align: 'center',
     headerProps: {
       class:
-        '!bg-primary-ldark !border-l border-gray-300 !border-separate !left-auto',
+        '!bg-primary-light !border-l border-gray-300 !border-separate !left-auto',
     },
     children: [
       {
@@ -40,7 +40,7 @@ export const REPORTS_TABLE_HEADERS = [
         value: 'key_5',
         sortable: true,
         headerProps: {
-          class: '!bg-primary-ldark !border-l border-gray-300 !border-separate',
+          class: '!bg-primary-light !border-l border-gray-300 !border-separate',
         },
         cellProps: { class: '!border-l border-gray-300 !border-separate' },
       },
@@ -48,13 +48,13 @@ export const REPORTS_TABLE_HEADERS = [
         title: '累計',
         value: 'key_6',
         sortable: true,
-        headerProps: { class: '!bg-primary-ldark' },
+        headerProps: { class: '!bg-primary-light' },
       },
       {
         title: '未払',
         value: 'key_7',
         sortable: true,
-        headerProps: { class: '!bg-primary-ldark' },
+        headerProps: { class: '!bg-primary-light' },
       },
     ],
   },
@@ -63,7 +63,7 @@ export const REPORTS_TABLE_HEADERS = [
     align: 'center',
     headerProps: {
       class:
-        '!bg-primary-lighten5 !border-l border-gray-300 !border-separate !left-auto',
+        '!bg-primary-ldark !border-l border-gray-300 !border-separate !left-auto',
     },
     children: [
       {
@@ -71,8 +71,7 @@ export const REPORTS_TABLE_HEADERS = [
         value: 'key_8',
         sortable: true,
         headerProps: {
-          class:
-            '!bg-primary-lighten5 !border-l border-gray-300 !border-separate',
+          class: '!bg-primary-ldark !border-l border-gray-300 !border-separate',
         },
         cellProps: { class: '!border-l border-gray-300 !border-separate' },
       },
@@ -80,13 +79,13 @@ export const REPORTS_TABLE_HEADERS = [
         title: '累計',
         value: 'key_9',
         sortable: true,
-        headerProps: { class: '!bg-primary-lighten5' },
+        headerProps: { class: '!bg-primary-ldark' },
       },
       {
         title: '未払',
         value: 'key_10',
         sortable: true,
-        headerProps: { class: '!bg-primary-lighten5' },
+        headerProps: { class: '!bg-primary-ldark' },
       },
     ],
   },
@@ -101,6 +100,6 @@ export const REPORTS_TABLE_HEADERS = [
     title: '備考',
     value: 'remarks',
     sortable: true,
-    headerProps: { class: '!bg-primary-light' },
+    headerProps: { class: '!bg-primary-ldark' },
   },
 ] as const

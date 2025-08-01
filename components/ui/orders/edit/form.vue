@@ -46,7 +46,6 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.siteId"
-        :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: site123"
@@ -90,12 +89,12 @@ const handleSubmit = () => {
         class="lg:border-r border-t lg:border-b"
       />
 
-      <UiFormRowSelect
+      <UiFormRowRadio
         v-model="formData.isSbRelated"
         :required="true"
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"
-        :items="SB_RELATED_WORK_OPTIONS"
+        :options="SB_RELATED_WORK_OPTIONS"
         class="lg:border-r border-t border-b lg:border-l"
       />
 

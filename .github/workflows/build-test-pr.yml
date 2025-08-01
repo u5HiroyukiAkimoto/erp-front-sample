@@ -31,9 +31,22 @@ jobs:
 
   unit-tests:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - branch: main
+            artifact: main
+          - branch: ${{ github.head_ref }}
+            artifact: pull-request
+    permissions:
+      # Required to checkout the code
+      contents: read
     steps:
       - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: Node.js をセットアップ
         uses: actions/setup-node@v4
@@ -46,38 +59,32 @@ jobs:
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
 
-      - name: ユニットテストの実行（カバレッジ付き）
-        run: |
-          pnpm run test:coverage
-          # カバレッジディレクトリが存在しない場合は作成
-          mkdir -p coverage
-          # カバレッジファイルが存在しない場合はダミーファイルを作成
-          if [ ! -f coverage/coverage-summary.json ]; then
-            echo '{"total":{"lines":{"total":0,"covered":0,"skipped":0,"pct":0},"functions":{"total":0,"covered":0,"skipped":0,"pct":0},"statements":{"total":0,"covered":0,"skipped":0,"pct":0},"branches":{"total":0,"covered":0,"skipped":0,"pct":0}}}' > coverage/coverage-summary.json
-          fi
-
-      - name: カバレッジファイルの確認
-        run: |
-          echo "=== Coverage directory contents ==="
-          ls -la coverage/ || echo "Coverage directory not found"
-          echo "=== Coverage summary file ==="
-          cat coverage/coverage-summary.json || echo "Coverage summary not found"
-
-      - name: カバレッジレポートをPRにコメント
-        uses: davelosert/vitest-coverage-report-action@v2
-        if: always()
-        with:
-          json-summary-path: './coverage/coverage-summary.json'
-          json-final-path: './coverage/coverage-final.json'
-          vite-config-path: './vitest.config.ts'
-
-      - name: カバレッジレポートをアーティファクトとして保存
+      - name: 'ユニットテストの実行'
+        run: npx vitest --coverage.enabled true
+      - name: 'Upload Coverage'
         uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: coverage-report
-          path: coverage/
-          retention-days: 30
+          name: coverage-${{ matrix.artifact }}
+          path: coverage
+
+  report-coverage:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 'Download Coverage Artifacts'
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-pull-request
+          path: coverage
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage-main
+          path: coverage-main
+      - name: 'Report Coverage'
+        uses: davelosert/vitest-coverage-report-action@v2
+        with:
+          json-summary-compare-path: coverage-main/coverage-summary.json
 
   e2e-tests:
     runs-on: ubuntu-latest
