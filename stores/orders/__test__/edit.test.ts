@@ -187,7 +187,7 @@ describe('useOrderEditStore', () => {
         name: 'ミニマルオーダー',
         site_id: '',
         project_id: 0,
-        order_status_id: 0,
+        order_status_id: 1,
         is_sb_related: false,
       })
     })
