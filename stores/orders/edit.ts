@@ -51,7 +51,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       name: order.value?.name || '',
       site_id: order.value?.siteId || '',
       project_id: order.value?.projectId || 0,
-      order_status_id: order.value?.constructionStatusId || 0,
+      order_status_id: order.value?.constructionStatusId || 1,
       is_sb_related: order.value?.isSbRelated || false,
     }
   }
