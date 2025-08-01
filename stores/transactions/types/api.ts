@@ -156,7 +156,7 @@ export type GetCreditApiResponse = {
   invoice_date: string // 請求書発行日 (YYYY-MM-DD)
   acceptance_date: string // 検収日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
-  expected_credit_date: string // 入金予定日 (YYYY-MM-DD)
+  expected_credit_date: string // 現金入金予定日 (YYYY-MM-DD)
   invoice_type: InvoiceType // 請求書種類
   credit_method: PaymentCategory // 入金方法
   cash_amount_with_tax: number | null // 現金振込額（税込）
@@ -198,7 +198,7 @@ export type PostCreditApiRequest = {
   invoice_date: string | null // 請求書発行日 (YYYY-MM-DD)
   acceptance_date: string | null // 検収日 (YYYY-MM-DD)
   recording_date: string | null // 計上日 (YYYY-MM-DD)
-  expected_credit_date: string | null // 入金予定日 (YYYY-MM-DD)
+  expected_credit_date: string | null // 現金入金予定日 (YYYY-MM-DD)
   invoice_type: InvoiceType // 請求書種類
   credit_method: PaymentCategory // 入金方法
   cash_amount_with_tax: number | null // 現金振込額（税込）

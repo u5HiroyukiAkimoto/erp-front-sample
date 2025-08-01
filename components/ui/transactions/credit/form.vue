@@ -90,7 +90,7 @@ const paymentMethods = computed(() =>
 )
 
 // 選択された支払い方法に関するcomputedプロパティ
-// 入金予定日が選択されているか
+// 現金入金予定日が選択されているか
 const isCashSelected = computed(() =>
   formData.value.paymentMethod.includes(CASH_NUM)
 )
@@ -397,8 +397,8 @@ const showSplitAmountFields = computed(
           v-model="formData.expectedCreditDate"
           :required="isExpectedCreditDateApplicable"
           :disabled="!isExpectedCreditDateApplicable"
-          label="入金予定日"
-          tooltip="入金予定日を入力"
+          label="現金入金予定日"
+          tooltip="現金入金予定日を入力"
           placeholder="例: 2023/11/30"
         />
 

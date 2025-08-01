@@ -52,7 +52,7 @@ export type TransactionCreditFormData = {
   // 入金確認日
   cashCreditConfirmationDate: string // 現金入金確認日
   billCreditConfirmationDate: string // でんさい/手形入金確認日
-  expectedCreditDate: string // 入金予定日
+  expectedCreditDate: string // 現金入金予定日
   billIssueDate: string // 発生日
   siteData: number | null // サイト
   billDueDate: string // 支払期日

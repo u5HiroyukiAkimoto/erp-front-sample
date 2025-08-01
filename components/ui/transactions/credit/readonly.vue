@@ -294,7 +294,10 @@ const formatAmount = (amount: number | null) => {
     <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
       <UiFormRowDisplay :model-value="paymentMethodLabels" label="入金方法" />
 
-      <UiFormRowDisplay v-model="formatExpectedCreditDate" label="入金予定日" />
+      <UiFormRowDisplay
+        v-model="formatExpectedCreditDate"
+        label="現金入金予定日"
+      />
 
       <UiFormRowDisplay v-model="formatCreditDate" label="入金日" />
 

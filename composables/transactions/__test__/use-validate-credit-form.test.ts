@@ -195,7 +195,7 @@ describe('useValidateCreditForm', () => {
   })
 
   describe('条件付き必須項目のバリデーション', () => {
-    it('現金振込（1）が選択されている場合、入金予定日が必須', () => {
+    it('現金振込（1）が選択されている場合、現金入金予定日が必須', () => {
       const formData = ref({
         ...createValidFormData(),
         paymentMethod: [1], // 現金振込
@@ -203,7 +203,7 @@ describe('useValidateCreditForm', () => {
       })
       const errors = validate(formData)
 
-      expect(errors).toContain('入金予定日')
+      expect(errors).toContain('現金入金予定日')
     })
 
     it('でんさい（2）が選択されている場合、発生日・サイト・支払期日・比率が必須', () => {
@@ -252,7 +252,7 @@ describe('useValidateCreditForm', () => {
       })
       const errors = validate(formData)
 
-      expect(errors).toContain('入金予定日')
+      expect(errors).toContain('現金入金予定日')
       expect(errors).toContain('発生日')
       expect(errors).toContain('サイト')
       expect(errors).toContain('支払期日')
@@ -551,7 +551,7 @@ describe('useValidateCreditForm', () => {
       expect(errors).toContain('注文書番号')
       expect(errors).toContain('顧客名')
       expect(errors).toContain('工事名')
-      expect(errors).toContain('入金予定日')
+      expect(errors).toContain('現金入金予定日')
       expect(errors.length).toBeGreaterThan(3)
     })
 
@@ -576,7 +576,7 @@ describe('useValidateCreditForm', () => {
       expect(errors).toContain('中間金内 完成出来高相当額（税込）')
       expect(errors).toContain('現金振込額（税込）')
       expect(errors).toContain('でんさい/手形 振込額（税込）')
-      expect(errors).toContain('入金予定日')
+      expect(errors).toContain('現金入金予定日')
       expect(errors).toContain('発生日')
     })
   })
