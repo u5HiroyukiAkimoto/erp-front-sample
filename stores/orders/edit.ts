@@ -13,7 +13,7 @@ export const initialOrdersFormData: OrdersEditData = {
   projectCode: '',
   projectName: '',
   isSbRelated: false,
-  constructionStatusId: 0,
+  constructionStatusId: 1,
   managerName: '',
   createdAt: '',
   updatedAt: '',
