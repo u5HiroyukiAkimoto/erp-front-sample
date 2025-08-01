@@ -418,12 +418,14 @@ const showSplitAmountFields = computed(
           placeholder="例: 2023/11/30"
         />
 
-        <UiFormRowDate
-          v-model="formData.billCreditConfirmationDate"
-          :disabled="!isErmcSelected && !isNotePaymentSelected"
-          label="でんさい/手形入金確認日"
-          tooltip="でんさい/手形入金確認日を入力"
-          placeholder="例: 2023/11/30"
+        <UiFormRowNumberField
+          v-model="formData.billRatio"
+          :required="areDetailedPaymentFieldsApplicable"
+          :max-count="100"
+          label="でんさい/手形比率"
+          tooltip="でんさい/手形比率を入力"
+          placeholder="例: 30"
+          append-text="%"
         />
       </div>
     </div>
@@ -519,14 +521,12 @@ const showSplitAmountFields = computed(
           placeholder="例: 2023/11/30"
         />
 
-        <UiFormRowNumberField
-          v-model="formData.billRatio"
-          :required="areDetailedPaymentFieldsApplicable"
-          :max-count="100"
-          label="比率"
-          tooltip="比率を入力"
-          placeholder="例: 30"
-          append-text="%"
+        <UiFormRowDate
+          v-model="formData.billCreditConfirmationDate"
+          :disabled="!isErmcSelected && !isNotePaymentSelected"
+          label="でんさい/手形入金確認日"
+          tooltip="でんさい/手形入金確認日を入力"
+          placeholder="例: 2023/11/30"
         />
       </div>
     </div>

@@ -306,10 +306,7 @@ const formatAmount = (amount: number | null) => {
         label="現金入金確認日"
       />
 
-      <UiFormRowDisplay
-        v-model="formatBillCreditConfirmationDate"
-        label="でんさい/手形入金確認日"
-      />
+      <UiFormRowDisplay v-model="billRatioLabel" label="でんさい/手形比率" />
     </div>
   </div>
 
@@ -366,7 +363,10 @@ const formatAmount = (amount: number | null) => {
 
       <UiFormRowDisplay v-model="formatBillDueDate" label="支払期日" />
 
-      <UiFormRowDisplay v-model="billRatioLabel" label="比率" />
+      <UiFormRowDisplay
+        v-model="formatBillCreditConfirmationDate"
+        label="でんさい/手形入金確認日"
+      />
     </div>
   </div>
 
