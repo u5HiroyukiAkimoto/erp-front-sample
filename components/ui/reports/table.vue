@@ -29,6 +29,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     :items-per-page="perPage"
     class="max-h-[650px]"
     item-selectable
+    show-select
   >
     <!-- @click:row="onClickSelect" -->
     <template #loading>

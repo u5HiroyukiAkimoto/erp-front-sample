@@ -9,7 +9,7 @@ const { loading } = toRefs(props)
 
 const processedReports = [
   {
-    type: '完成',
+    type: '未成',
     key_2: 'ORD-11111',
     key_3: '第57エネコム専用線(供給)',
     key_4: '999,999,999円',
