@@ -13,6 +13,8 @@ const { items, perPage, loading } = defineProps<Props>()
 
 const headers = REPORTS_TABLE_HEADERS
 
+const selected = defineModel<ReportsTableItem['key_2'][]>()
+
 const pageText = (page: number, itemsPerPage: number) => {
   return `全${items.length}件中 ${
     items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
@@ -22,8 +24,9 @@ const pageText = (page: number, itemsPerPage: number) => {
 
 <template>
   <v-data-table
+    v-model="selected"
     :items
-    :item-value="'viewNumber'"
+    :item-value="(item) => item.key_2"
     :loading
     :headers
     :items-per-page="perPage"
@@ -31,7 +34,6 @@ const pageText = (page: number, itemsPerPage: number) => {
     item-selectable
     show-select
   >
-    <!-- @click:row="onClickSelect" -->
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
     </template>
@@ -44,6 +46,7 @@ const pageText = (page: number, itemsPerPage: number) => {
         :items-length="items.length"
       />
     </template>
+
     <template #[`item.type`]="{ item }">
       <v-chip
         :color="item.type === '完成' ? 'success' : 'error'"
