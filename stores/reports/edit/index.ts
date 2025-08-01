@@ -5,7 +5,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const dummyItems: ReportsEditData = {
     id: '1',
     departmentId: 1,
-    status: '完成',
+    status: '未成',
     departmentCode: 'D001',
     departmentName: 'Sales',
     projectId: 101,
