@@ -136,7 +136,7 @@ jobs:
 
   build-test:
     runs-on: ubuntu-latest
-    needs: [lint, unit-tests]
+    needs: [lint]
     steps:
       - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
