@@ -35,6 +35,14 @@ const reportName = computed(() => report.value?.orderName)
         </span>
       </v-card-title>
 
+      <div v-if="isCompleted" class="mb-4">
+        <v-alert
+          text="ステータスが「完成」のため、編集できません。"
+          type="warning"
+          variant="tonal"
+        />
+      </div>
+
       <div class="mb-4">
         <UiReportsEditProcessButtons :is-completed />
       </div>
