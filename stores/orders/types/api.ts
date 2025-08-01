@@ -27,14 +27,6 @@ export type GetOrdersParams = {
   'manager-name'?: string // 担当者名
 }
 
-// "employee": {
-// "id": 1,
-// "last_name": "山田",
-// "first_name": "太郎",
-// "number": 11111,
-// "email": "test1@gmail.com"
-// },
-
 type Employee = {
   id: number // 社員ID
   last_name: string // 姓

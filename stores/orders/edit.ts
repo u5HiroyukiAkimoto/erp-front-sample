@@ -40,6 +40,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       projectName: response.project ? response.project.name : '',
       isSbRelated: response.is_sb_related,
       constructionStatusId: response.order_status_id,
+      // MEMO: managerNameはUI用に担当者名を定義更新するデータとしては使わない
       managerName: `${response.employee.last_name} ${response.employee.first_name}`,
       employeeId: response.employee.id,
       createdAt: response.created_at,
