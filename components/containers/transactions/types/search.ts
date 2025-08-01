@@ -3,7 +3,6 @@ import type { PaymentCategory } from '@/stores/transactions/types/api'
 
 export type Tabs = 'all' | 'credits' | 'debits'
 
-// FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
   tab: Tabs
   branchCode: string

@@ -1,7 +1,6 @@
 export type OrderData = {
   id: number | null // オーダーID
   code: string // オーダーコード(オーダー番号)
-  department: string // 部門名
   name: string // オーダー名(工事名)
   siteId: string // サイトID
   projectId: number | null // プロジェクトID
