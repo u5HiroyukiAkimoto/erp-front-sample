@@ -220,7 +220,7 @@ describe('useValidateCreditForm', () => {
       expect(errors).toContain('発生日')
       expect(errors).toContain('サイト')
       expect(errors).toContain('支払期日')
-      expect(errors).toContain('比率')
+      expect(errors).toContain('でんさい/手形比率')
     })
 
     it('手形（3）が選択されている場合、発生日・サイト・支払期日・比率が必須', () => {
@@ -237,7 +237,7 @@ describe('useValidateCreditForm', () => {
       expect(errors).toContain('発生日')
       expect(errors).toContain('サイト')
       expect(errors).toContain('支払期日')
-      expect(errors).toContain('比率')
+      expect(errors).toContain('でんさい/手形比率')
     })
 
     it('現金振込とでんさいが両方選択されている場合、すべての条件付き必須項目が必要', () => {
@@ -256,7 +256,7 @@ describe('useValidateCreditForm', () => {
       expect(errors).toContain('発生日')
       expect(errors).toContain('サイト')
       expect(errors).toContain('支払期日')
-      expect(errors).toContain('比率')
+      expect(errors).toContain('でんさい/手形比率')
     })
 
     it('現金振込のみが選択されている場合、でんさい・手形固有の項目は不要', () => {
