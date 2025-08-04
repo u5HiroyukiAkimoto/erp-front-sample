@@ -26,3 +26,8 @@ export type ReportsEditData = {
   updatedAt: string
   deletedAt: string | null
 }
+
+export type InspectionUpdateParams = {
+  materialCost: number
+  subcontractingCost: number
+}

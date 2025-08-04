@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { InspectionFormData } from '@/components/containers/reports/edit/inspection/types'
 
 const route = useRoute()
 
@@ -63,37 +62,6 @@ const reportEditStore = useReportEditStore()
 const { report, isCompleted } = storeToRefs(reportEditStore)
 
 const reportName = computed(() => report.value?.orderName)
-
-// ローディング状態
-const isLoading = ref(false)
-
-// 仕掛処理の保存
-const handleInspectionSave = async (data: InspectionFormData) => {
-  try {
-    isLoading.value = true
-    // TODO: API呼び出しの実装
-    console.log('仕掛処理保存:', data)
-
-    // 成功メッセージ
-    const snackbarStore = useSnackbarStore()
-    snackbarStore.showSuccess('仕掛処理を保存しました')
-
-    // 詳細画面に戻る
-    await navigateTo(`/reports/${route.params.id}/${year}/${month}`)
-  } catch (error) {
-    console.error('仕掛処理保存エラー:', error)
-    const snackbarStore = useSnackbarStore()
-    snackbarStore.showError('仕掛処理の保存に失敗しました')
-  } finally {
-    isLoading.value = false
-  }
-}
-
-// キャンセル処理
-const handleInspectionCancel = () => {
-  // 詳細画面に戻る
-  navigateTo(`/reports/${route.params.id}/${year}/${month}`)
-}
 </script>
 
 <template>
@@ -118,12 +86,7 @@ const handleInspectionCancel = () => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsEditInspectionCard
-          :report-data="report"
-          :loading="isLoading"
-          @save="handleInspectionSave"
-          @cancel="handleInspectionCancel"
-        />
+        <ContainersReportsEditInspectionCard />
       </div>
     </v-card-item>
   </v-card>

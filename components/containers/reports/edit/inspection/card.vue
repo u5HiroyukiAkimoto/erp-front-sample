@@ -1,33 +1,35 @@
 <script setup lang="ts">
-import type { ReportsEditData } from '@/stores/reports/edit/types'
-import type { InspectionFormData } from './types'
+const reportEditStore = useReportEditStore()
+const { saveInspection } = reportEditStore
+const { report, inspectionFormData } = storeToRefs(reportEditStore)
+const { showError } = useSnackbarStore()
 
-type Props = {
-  reportData?: ReportsEditData
-  loading?: boolean
-}
+const { isFormValid, getCurrentValues, getFormData } = useInspectionForm(report)
 
-const { reportData, loading = false } = defineProps<Props>()
+const route = useRoute()
+const year = route.params.year as string
+const month = route.params.month as string
+const reportId = route.params.id as string
 
-const emit = defineEmits<{
-  save: [data: InspectionFormData]
-  cancel: []
-}>()
-
-// Composableを使用してロジックを分離
-const { inspectionForm, isFormValid, getCurrentValues, getFormData } =
-  useInspectionForm(reportData)
-
-// 保存処理
-const handleSave = () => {
+// 保存処理（storeを経由）
+const isLoading = ref(false)
+const handleSave = async () => {
   if (isFormValid.value) {
-    emit('save', getFormData())
+    try {
+      isLoading.value = true
+      await saveInspection(reportId, year, month, getFormData())
+    } catch (error) {
+      console.error('保存に失敗しました:', error)
+      showError('保存に失敗しました。もう一度お試しください。', 5000)
+    } finally {
+      isLoading.value = false
+    }
   }
 }
 
 // キャンセル処理
 const handleCancel = () => {
-  emit('cancel')
+  navigateTo(`/reports/${reportId}`)
 }
 
 // 現在値の計算
@@ -36,12 +38,12 @@ const currentValues = computed(() => getCurrentValues())
 
 <template>
   <UiReportsEditInspectionForm
-    v-model:material-cost="inspectionForm.materialCost"
-    v-model:subcontracting-cost="inspectionForm.subcontractingCost"
+    v-model:material-cost="inspectionFormData?.materialCost"
+    v-model:subcontracting-cost="inspectionFormData?.subcontractingCost"
     v-model:is-form-valid="isFormValid"
     :current-material-cost="currentValues.materialCost"
     :current-subcontracting-cost="currentValues.subcontractingCost"
-    :loading="loading"
+    :loading="isLoading"
     @save="handleSave"
     @cancel="handleCancel"
   />
