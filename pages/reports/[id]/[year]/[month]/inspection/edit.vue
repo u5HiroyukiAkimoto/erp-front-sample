@@ -1,5 +1,37 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
+
 const route = useRoute()
+
+// パスパラメータから年月を取得（必須パラメータとして扱う）
+const year = route.params.year as string
+const month = route.params.month as string
+
+// 年月の妥当性チェック
+const isValidDate = computed(() => {
+  const yearNum = parseInt(year)
+  const monthNum = parseInt(month)
+  return (
+    !isNaN(yearNum) &&
+    !isNaN(monthNum) &&
+    yearNum >= 2000 &&
+    yearNum <= 2099 &&
+    monthNum >= 1 &&
+    monthNum <= 12
+  )
+})
+
+// 無効な日付の場合は当月にリダイレクト
+watchEffect(() => {
+  if (!isValidDate.value) {
+    const currentYear = dayjs().year().toString()
+    const currentMonth = dayjs().month().toString()
+    navigateTo(
+      `/reports/${route.params.id}/${currentYear}/${currentMonth}/inspection/edit`
+    )
+  }
+})
+
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
   route.meta.breadcrumbs = [
@@ -9,11 +41,10 @@ onMounted(async () => {
     },
     {
       title: '完成未成報告書詳細',
-      to: `/reports/${route.params.id}`,
+      to: `/reports/${route.params.id}/${year}/${month}`,
     },
     {
-      title: '編集',
-      to: `/reports/${route.params.id}/inspection/edit`,
+      title: '仕掛処理編集',
     },
   ]
 })

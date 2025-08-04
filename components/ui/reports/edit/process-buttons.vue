@@ -11,9 +11,9 @@ withDefaults(defineProps<Props>(), {
 const route = useRoute()
 const reportsId = route.params.id as string
 
-// MEMO: Queryから年月を取得
-const year = route.query.year || dayjs().year().toString()
-const month = route.query.month || dayjs().month().toString()
+// パスパラメータから年月を取得（必須パラメータとして扱う）
+const year = (route.params.year as string) || dayjs().year().toString()
+const month = (route.params.month as string) || dayjs().month().toString()
 </script>
 
 <template>
