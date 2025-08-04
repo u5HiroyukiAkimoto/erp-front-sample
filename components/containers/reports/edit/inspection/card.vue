@@ -4,7 +4,9 @@ const { saveInspection } = reportEditStore
 const { report, inspectionFormData } = storeToRefs(reportEditStore)
 const { showError } = useSnackbarStore()
 
-const { isFormValid, getCurrentValues, getFormData } = useInspectionForm(report)
+const { isFormValid, getCurrentValues, getFormData } = useInspectionForm(
+  report.value
+)
 
 const route = useRoute()
 const year = route.params.year as string
@@ -38,9 +40,7 @@ const currentValues = computed(() => getCurrentValues())
 
 <template>
   <UiReportsEditInspectionForm
-    v-model:material-cost="inspectionFormData?.materialCost"
-    v-model:subcontracting-cost="inspectionFormData?.subcontractingCost"
-    v-model:is-form-valid="isFormValid"
+    :items="inspectionFormData"
     :current-material-cost="currentValues.materialCost"
     :current-subcontracting-cost="currentValues.subcontractingCost"
     :loading="isLoading"

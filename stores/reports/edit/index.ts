@@ -32,9 +32,14 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     deletedAt: null,
   }
 
+  const initInspectionFormData: InspectionUpdateParams = {
+    materialCost: 0,
+    subcontractingCost: 0,
+  }
+
   const { get } = useAuthenticatedFetch()
   const report = ref<ReportsEditData>(dummyItems)
-  const inspectionFormData = ref<InspectionUpdateParams | null>(null)
+  const inspectionFormData = ref<InspectionUpdateParams>(initInspectionFormData)
 
   const isCompleted = computed(() => report.value.status === '完成')
 
