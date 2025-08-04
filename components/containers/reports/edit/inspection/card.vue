@@ -29,7 +29,7 @@ const handleSave = async () => {
 
 // キャンセル処理
 const handleCancel = () => {
-  navigateTo(`/reports/${reportId}`)
+  navigateTo(`/reports/${reportId}/${year}/${month}`)
 }
 
 const currentValues = computed(() => {
