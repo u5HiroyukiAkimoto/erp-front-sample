@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
+
 definePageMeta({
   breadcrumbs: [
     {
@@ -10,6 +12,14 @@ definePageMeta({
     },
   ],
 })
+
+const route = useRoute()
+// パスパラメータから年月を取得（必須パラメータとして扱う）
+const year = route.params.year as string
+const month = route.params.month as string
+
+// 年月の妥当性チェックと自動リダイレクト
+useYearMonthRedirect(year, month, `/reports/${route.params.id}/{year}/{month}`)
 
 const router = useRouter()
 const safeBack = () => {

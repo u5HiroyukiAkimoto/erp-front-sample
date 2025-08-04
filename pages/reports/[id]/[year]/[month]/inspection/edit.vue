@@ -1,36 +1,17 @@
 <script setup lang="ts">
-import dayjs from 'dayjs'
+import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 
 const route = useRoute()
-
 // パスパラメータから年月を取得（必須パラメータとして扱う）
 const year = route.params.year as string
 const month = route.params.month as string
 
-// 年月の妥当性チェック
-const isValidDate = computed(() => {
-  const yearNum = parseInt(year)
-  const monthNum = parseInt(month)
-  return (
-    !isNaN(yearNum) &&
-    !isNaN(monthNum) &&
-    yearNum >= 2000 &&
-    yearNum <= 2099 &&
-    monthNum >= 1 &&
-    monthNum <= 12
-  )
-})
-
-// 無効な日付の場合は当月にリダイレクト
-watchEffect(() => {
-  if (!isValidDate.value) {
-    const currentYear = dayjs().year().toString()
-    const currentMonth = dayjs().month().toString()
-    navigateTo(
-      `/reports/${route.params.id}/${currentYear}/${currentMonth}/inspection/edit`
-    )
-  }
-})
+// 年月の妥当性チェックと自動リダイレクト
+useYearMonthRedirect(
+  year,
+  month,
+  `/reports/${route.params.id}/{year}/{month}/inspection/edit`
+)
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
