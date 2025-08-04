@@ -75,34 +75,23 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }
 
   // 仕掛処理の保存
-  const saveInspection = async (
-    reportId: string,
-    year: string,
-    month: string,
-    data: InspectionUpdateParams
-  ) => {
-    try {
-      // TODO: API呼び出しの実装
-      console.log('仕掛処理API呼び出し:', {
-        reportId,
-        year,
-        month,
-        data,
-      })
+  const saveInspection = async ({
+    id,
+    year,
+    month,
+  }: {
+    id: string
+    year: string
+    month: string
+  }) => {
+    // TODO: API呼び出しの実装
+    console.log('仕掛処理API呼び出し:', {
+      id,
+      year,
+      month,
+    })
 
-      // ダミーデータの更新（実際のAPIが実装されるまで）
-      report.value = {
-        ...report.value,
-        materialCostMonthly: data.materialCost,
-        subcontractingCostMonthly: data.subcontractingCost,
-        updatedAt: new Date().toISOString(),
-      }
-
-      return true
-    } catch (error) {
-      console.error('仕掛処理保存エラー:', error)
-      throw error
-    }
+    return true
   }
 
   return {

@@ -4,9 +4,7 @@ const { saveInspection } = reportEditStore
 const { report, inspectionFormData } = storeToRefs(reportEditStore)
 const { showError } = useSnackbarStore()
 
-const { isFormValid, getCurrentValues, getFormData } = useInspectionForm(
-  report.value
-)
+const { validateForm } = useInspectionForm()
 
 const route = useRoute()
 const year = route.params.year as string
@@ -15,11 +13,19 @@ const reportId = route.params.id as string
 
 const isLoading = ref(false)
 const handleSave = async () => {
-  if (!isFormValid.value) return
+  if (!validateForm(inspectionFormData.value)) {
+    showError('入力内容に誤りがあります。確認してください。', 5000)
+    return
+  }
 
   try {
     isLoading.value = true
-    await saveInspection(reportId, year, month, getFormData())
+    const params = {
+      id: reportId,
+      year,
+      month,
+    }
+    await saveInspection(params)
   } catch (error) {
     console.error('保存に失敗しました:', error)
     showError('保存に失敗しました。もう一度お試しください。', 5000)
@@ -33,8 +39,12 @@ const handleCancel = () => {
   navigateTo(`/reports/${reportId}`)
 }
 
-// 現在値の計算
-const currentValues = computed(() => getCurrentValues())
+const currentValues = computed(() => {
+  return {
+    materialCost: report.value?.materialCostMonthly || 0,
+    subcontractingCost: report.value?.subcontractingCostMonthly || 0,
+  }
+})
 </script>
 
 <template>
