@@ -111,7 +111,7 @@ export const TRANSACTION_TABLE_HEADERS = [
         headerProps: { class: '!bg-primary-ldark' },
       },
       {
-        title: '入金予定日',
+        title: '現金入金予定日',
         value: 'creditExpectedPaymentDate',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark' },
