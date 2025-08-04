@@ -104,7 +104,7 @@ const FIELD_LABELS: Record<
   invoiceType: '請求の種別',
   categoryId: '科目名',
   paymentMethod: '入金方法',
-  billRatio: '比率',
+  billRatio: 'でんさい/手形比率',
   acceptanceDate: '検収日',
   siteData: 'サイト',
   billIssueDate: '発生日',
