@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import type { InspectionFormData } from '@/components/containers/reports/edit/inspection/types'
 
 const route = useRoute()
 
@@ -67,10 +68,7 @@ const reportName = computed(() => report.value?.orderName)
 const isLoading = ref(false)
 
 // 仕掛処理の保存
-const handleInspectionSave = async (data: {
-  materialCost: number
-  subcontractingCost: number
-}) => {
+const handleInspectionSave = async (data: InspectionFormData) => {
   try {
     isLoading.value = true
     // TODO: API呼び出しの実装

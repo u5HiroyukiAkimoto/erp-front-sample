@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ReportsEditData } from '@/stores/reports/edit/types'
-import type { InspectionData } from '@/composables/reports/use-inspection-form'
+import type { InspectionFormData } from './types'
 
 type Props = {
   reportData?: ReportsEditData
@@ -10,7 +10,7 @@ type Props = {
 const { reportData, loading = false } = defineProps<Props>()
 
 const emit = defineEmits<{
-  save: [data: InspectionData]
+  save: [data: InspectionFormData]
   cancel: []
 }>()
 

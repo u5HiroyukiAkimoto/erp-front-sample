@@ -1,13 +1,9 @@
 import type { ReportsEditData } from '@/stores/reports/edit/types'
-
-export interface InspectionData {
-  materialCost: number
-  subcontractingCost: number
-}
+import type { InspectionFormData } from '@/components/containers/reports/edit/inspection/types'
 
 export const useInspectionForm = (reportData?: ReportsEditData) => {
   // フォームデータ
-  const inspectionForm = ref<InspectionData>({
+  const inspectionForm = ref<InspectionFormData>({
     materialCost: reportData?.materialCostMonthly || 0,
     subcontractingCost: reportData?.subcontractingCostMonthly || 0,
   })
@@ -38,7 +34,7 @@ export const useInspectionForm = (reportData?: ReportsEditData) => {
   }
 
   // フォームデータの取得
-  const getFormData = (): InspectionData => ({
+  const getFormData = (): InspectionFormData => ({
     ...inspectionForm.value,
   })
 

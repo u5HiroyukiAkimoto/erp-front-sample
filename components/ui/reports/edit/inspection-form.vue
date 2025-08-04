@@ -1,24 +1,20 @@
 <script setup lang="ts">
-interface Props {
-  materialCost: number
-  subcontractingCost: number
-  currentMaterialCost?: number
-  currentSubcontractingCost?: number
-  loading?: boolean
-}
+import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
 
 const {
-  materialCost,
-  subcontractingCost,
   currentMaterialCost = 0,
   currentSubcontractingCost = 0,
   loading = false,
-} = defineProps<Props>()
+} = defineProps<InspectionFormProps>()
+
+// defineModelを使用してv-modelを簡潔に定義
+const materialCost = defineModel<number>('material-cost', { default: 0 })
+const subcontractingCost = defineModel<number>('subcontracting-cost', {
+  default: 0,
+})
+const isFormValid = defineModel<boolean>('is-form-valid', { default: false })
 
 const emit = defineEmits<{
-  'update:materialCost': [value: number]
-  'update:subcontractingCost': [value: number]
-  'update:isFormValid': [value: boolean]
   save: []
   cancel: []
 }>()
@@ -38,7 +34,7 @@ const formValid = ref(false)
 
 // フォーム妥当性の監視
 watch(formValid, (newValue) => {
-  emit('update:isFormValid', newValue)
+  isFormValid.value = newValue
 })
 
 // 保存処理
@@ -46,17 +42,6 @@ const handleSave = () => {
   if (formValid.value) {
     emit('save')
   }
-}
-
-// 値の更新処理
-const updateMaterialCost = (value: string | number) => {
-  const numValue = typeof value === 'string' ? parseFloat(value) || 0 : value
-  emit('update:materialCost', numValue)
-}
-
-const updateSubcontractingCost = (value: string | number) => {
-  const numValue = typeof value === 'string' ? parseFloat(value) || 0 : value
-  emit('update:subcontractingCost', numValue)
 }
 </script>
 
@@ -66,7 +51,7 @@ const updateSubcontractingCost = (value: string | number) => {
       <v-row>
         <v-col cols="12" md="6">
           <v-text-field
-            :model-value="materialCost"
+            v-model.number="materialCost"
             label="材料費（税抜）"
             variant="outlined"
             type="number"
@@ -76,13 +61,12 @@ const updateSubcontractingCost = (value: string | number) => {
             :rules="[rules.required]"
             :loading="loading"
             hide-details="auto"
-            @update:model-value="updateMaterialCost"
           />
         </v-col>
 
         <v-col cols="12" md="6">
           <v-text-field
-            :model-value="subcontractingCost"
+            v-model.number="subcontractingCost"
             label="外注費（税抜）"
             variant="outlined"
             type="number"
@@ -92,7 +76,6 @@ const updateSubcontractingCost = (value: string | number) => {
             :rules="[rules.required]"
             :loading="loading"
             hide-details="auto"
-            @update:model-value="updateSubcontractingCost"
           />
         </v-col>
       </v-row>
