@@ -31,30 +31,18 @@ onMounted(async () => {
 })
 
 const reportEditStore = useReportEditStore()
-const { report, isCompleted } = storeToRefs(reportEditStore)
+const { report } = storeToRefs(reportEditStore)
 
 const reportName = computed(() => report.value?.orderName)
 </script>
 
 <template>
-  <!-- メインカード -->
   <v-card class="mb-6" variant="text">
     <v-card-item>
-      <!-- ヘッダー -->
       <v-card-title class="mb-4">
         <div class="text-h5 font-weight-bold">{{ reportName }}</div>
         <div class="text-subtitle-1 text-grey-darken-1">仕掛処理</div>
       </v-card-title>
-
-      <!-- 完成状態の警告 -->
-      <div v-if="isCompleted" class="mb-6">
-        <v-alert
-          text="ステータスが「完成」のため、編集できません。"
-          type="warning"
-          variant="tonal"
-          icon="mdi-alert"
-        />
-      </div>
 
       <!-- データテーブルセクション -->
       <v-card class="m-2 mb-12 p-4" elevation="3">
