@@ -13,19 +13,18 @@ const year = route.params.year as string
 const month = route.params.month as string
 const reportId = route.params.id as string
 
-// 保存処理（storeを経由）
 const isLoading = ref(false)
 const handleSave = async () => {
-  if (isFormValid.value) {
-    try {
-      isLoading.value = true
-      await saveInspection(reportId, year, month, getFormData())
-    } catch (error) {
-      console.error('保存に失敗しました:', error)
-      showError('保存に失敗しました。もう一度お試しください。', 5000)
-    } finally {
-      isLoading.value = false
-    }
+  if (!isFormValid.value) return
+
+  try {
+    isLoading.value = true
+    await saveInspection(reportId, year, month, getFormData())
+  } catch (error) {
+    console.error('保存に失敗しました:', error)
+    showError('保存に失敗しました。もう一度お試しください。', 5000)
+  } finally {
+    isLoading.value = false
   }
 }
 

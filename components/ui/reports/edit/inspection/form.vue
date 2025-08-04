@@ -2,11 +2,12 @@
 import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
 import type { InspectionUpdateParams } from '@/stores/reports/edit/types'
 
-const {
-  currentMaterialCost = 0,
-  currentSubcontractingCost = 0,
-  loading = false,
-} = defineProps<InspectionFormProps>()
+const { currentMaterialCost, currentSubcontractingCost, loading } =
+  withDefaults(defineProps<InspectionFormProps>(), {
+    currentMaterialCost: 0,
+    currentSubcontractingCost: 0,
+    loading: false,
+  })
 
 // defineModelを使用してv-modelを簡潔に定義
 const items = defineModel<InspectionUpdateParams>('items', {
@@ -27,9 +28,7 @@ const rules = {
 }
 
 // 数値フォーマット
-const formatCurrency = (value: number) => {
-  return value.toLocaleString()
-}
+const formatCurrency = (value: number) => value.toLocaleString()
 
 // フォームの妥当性
 const formValid = ref(false)
@@ -76,7 +75,7 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.required]"
-            :loading="loading"
+            :loading
             hide-details="auto"
           />
         </v-col>
@@ -92,7 +91,7 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.required]"
-            :loading="loading"
+            :loading
             hide-details="auto"
           />
         </v-col>
@@ -114,9 +113,3 @@ const handleSave = () => {
     </v-form>
   </div>
 </template>
-
-<style scoped>
-.gap-3 {
-  gap: 12px;
-}
-</style>

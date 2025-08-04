@@ -1,10 +1,10 @@
 // 仕掛処理フォーム関連の型定義
-export interface InspectionFormData {
+export type InspectionFormData = {
   materialCost: number
   subcontractingCost: number
 }
 
-export interface InspectionFormProps {
+export type InspectionFormProps = {
   currentMaterialCost?: number
   currentSubcontractingCost?: number
   loading?: boolean
