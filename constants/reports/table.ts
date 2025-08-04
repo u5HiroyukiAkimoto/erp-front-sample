@@ -1,10 +1,5 @@
 export const REPORTS_TABLE_HEADERS = [
   {
-    text: '選択',
-    value: 'checkbox',
-    sortable: false,
-  },
-  {
     title: '完成/未成',
     value: 'type',
     sortable: true,
