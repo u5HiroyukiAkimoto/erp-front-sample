@@ -4,8 +4,6 @@ const { saveInspection } = reportEditStore
 const { report, inspectionFormData } = storeToRefs(reportEditStore)
 const { showError } = useSnackbarStore()
 
-const { validateForm } = useInspectionForm()
-
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
@@ -13,11 +11,6 @@ const reportId = route.params.id as string
 
 const isLoading = ref(false)
 const handleSave = async () => {
-  if (!validateForm(inspectionFormData.value)) {
-    showError('入力内容に誤りがあります。確認してください。', 5000)
-    return
-  }
-
   try {
     isLoading.value = true
     const params = {
