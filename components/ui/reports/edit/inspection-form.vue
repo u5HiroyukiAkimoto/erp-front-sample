@@ -48,9 +48,10 @@ const handleSave = () => {
       <v-row>
         <v-col cols="12" md="6">
           <v-text-field
-            v-model.number="items.materialCost"
-            label="材料費（税抜）"
+            v-model.number="items.subcontractingCost"
+            label="外注費（税抜）"
             variant="outlined"
+            color="primaryDark"
             type="number"
             min="0"
             step="1"
@@ -63,8 +64,9 @@ const handleSave = () => {
 
         <v-col cols="12" md="6">
           <v-text-field
-            v-model.number="items.subcontractingCost"
-            label="外注費（税抜）"
+            v-model.number="items.materialCost"
+            label="材料費（税抜）"
+            color="primaryDark"
             variant="outlined"
             type="number"
             min="0"
@@ -85,12 +87,12 @@ const handleSave = () => {
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の材料費: {{ formatCurrency(currentMaterialCost) }}円
+              現在の外注費: {{ formatCurrency(currentSubcontractingCost) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の外注費: {{ formatCurrency(currentSubcontractingCost) }}円
+              現在の材料費: {{ formatCurrency(currentMaterialCost) }}円
             </div>
           </v-col>
         </v-row>

@@ -81,11 +81,15 @@ const reportName = computed(() => report.value?.orderName)
         />
       </div>
 
-      <div class="mb-8">
+      <div class="mb-12">
         <ContainersReportsEditTable />
       </div>
 
-      <div class="mb-8">
+      <v-card-subtitle class="mb-4 border-b-2 border-primary-dark">
+        <span> 仕掛処理 </span>
+      </v-card-subtitle>
+
+      <div class="mb-12">
         <ContainersReportsEditInspectionCard />
       </div>
     </v-card-item>
