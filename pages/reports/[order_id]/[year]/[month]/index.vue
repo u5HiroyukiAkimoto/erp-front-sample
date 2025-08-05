@@ -93,6 +93,15 @@ const orderName = computed(() => {
         </div>
 
         <div class="mb-8">
+          <div class="mb-4">
+            <h4
+              class="text-lg font-semibold text-gray-800 flex items-center gap-2"
+            >
+              <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+              未成工事一覧
+            </h4>
+          </div>
+
           <ContainersReportsEditTable :records="pendingRecords" />
         </div>
 
@@ -101,11 +110,22 @@ const orderName = computed(() => {
     </v-card-item>
 
     <v-card-item v-if="hasCompletedRecords">
-      <v-card-subtitle class="mb-2">
-        仕掛処理後の完成未成報告書詳細
-      </v-card-subtitle>
+      <div class="mb-8">
+        <div class="mb-4">
+          <h4
+            class="text-lg font-semibold text-gray-800 flex items-center gap-2"
+          >
+            <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+            未成工事一覧 仕掛り処理後
+          </h4>
+        </div>
 
-      <ContainersReportsEditTable :records="completedRecords" />
+        <ContainersReportsEditTable :records="completedRecords" />
+      </div>
+
+      <div class="mb-8">
+        <ContainersReportsWorkInProgressDetails />
+      </div>
     </v-card-item>
   </v-card>
 
