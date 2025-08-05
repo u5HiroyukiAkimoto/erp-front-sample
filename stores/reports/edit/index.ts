@@ -1,11 +1,68 @@
-import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
+// TODO: 実際のAPI実装時にコメントアウトを解除
+// import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
 import type {
   ConstructionFinancialData,
   InspectionUpdateParams,
 } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
-  const { get } = useAuthenticatedFetch()
+  // TODO: 実際のAPI実装時にコメントアウトを解除
+  // const { get } = useAuthenticatedFetch()
+
+  // 暫定対応：ダミーデータ
+  const dummyData: ConstructionFinancialData[] = [
+    {
+      id: 1,
+      orderId: 12,
+      salesAmount: 1000000,
+      outsourcingCost: 200000,
+      outsourcingCumulative: 500000,
+      outsourcingUnpaid: 50000,
+      materialCost: 150000,
+      materialCumulative: 300000,
+      materialUnpaid: 30000,
+      recordingDate: '2025-06-27',
+      profitMargin: 350000,
+      isDone: false,
+      remarks: '仕掛処理前のダミーデータ',
+      createdAt: '2025-06-27T12:41:25',
+      updatedAt: '2025-06-27T12:41:25',
+    },
+    {
+      id: 2,
+      orderId: 12,
+      salesAmount: 1000000,
+      outsourcingCost: 220000,
+      outsourcingCumulative: 520000,
+      outsourcingUnpaid: 52000,
+      materialCost: 180000,
+      materialCumulative: 320000,
+      materialUnpaid: 32000,
+      recordingDate: '2025-06-27',
+      profitMargin: 326000,
+      isDone: false,
+      remarks: '仕掛処理前のダミーデータ2',
+      createdAt: '2025-06-27T12:41:25',
+      updatedAt: '2025-06-27T12:41:25',
+    },
+    {
+      id: 3,
+      orderId: 12,
+      salesAmount: 1000000,
+      outsourcingCost: 250000,
+      outsourcingCumulative: 550000,
+      outsourcingUnpaid: 0,
+      materialCost: 200000,
+      materialCumulative: 350000,
+      materialUnpaid: 0,
+      recordingDate: '2025-06-27',
+      profitMargin: 300000,
+      isDone: true,
+      remarks: '仕掛処理後のダミーデータ',
+      createdAt: '2025-06-27T12:41:25',
+      updatedAt: '2025-06-27T13:15:30',
+    },
+  ]
 
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
@@ -36,6 +93,9 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 仕掛処理後のレコードが存在するかどうか
   const hasCompletedRecords = computed(() => completedRecords.value.length > 0)
 
+  // hasCompletedRecords = computed(() => completedRecords.value.length > 0)
+
+  /* TODO: 実際のAPI実装時にコメントアウトを解除
   // APIレスポンスを内部型に変換
   const transformApiResponse = (
     apiData: GetConstructionFinancialApiResponse
@@ -58,6 +118,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
       updatedAt: record.updated_at,
     }))
   }
+  */
 
   // 完成未成レポートデータを取得
   const fetchConstructionFinancial = async (params?: {
@@ -66,7 +127,16 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     month?: string
   }) => {
     try {
-      // TODO: パラメータに応じてクエリパラメータを構築
+      console.log('暫定対応：ダミーデータを使用しています', params)
+
+      // 暫定対応：ダミーデータを使用
+      await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
+      constructionFinancial.value = [...dummyData]
+
+      return constructionFinancial.value
+
+      /* TODO: 実際のAPI実装時にコメントアウトを解除
+      // パラメータに応じてクエリパラメータを構築
       const queryParams = new URLSearchParams()
       if (params?.id) queryParams.append('construction_financial_id', params.id)
       if (params?.year) queryParams.append('year', params.year)
@@ -80,6 +150,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
       constructionFinancial.value = transformApiResponse(response)
 
       return constructionFinancial.value
+      */
     } catch (error) {
       console.error('完成未成レポートの取得に失敗しました:', error)
       throw error
