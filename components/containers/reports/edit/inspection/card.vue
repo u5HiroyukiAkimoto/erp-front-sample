@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const inspectionStore = useInspectionStore()
-const { constructionFinancialDetail, inspectionForm, loading } =
+const { constructionFinancialDetail, inspectionForm } =
   storeToRefs(inspectionStore)
 const { fetchConstructionFinancialDetail, updateInspection } = inspectionStore
 
@@ -17,17 +17,20 @@ onMounted(async () => {
   await fetchInspectionDetail()
 })
 
+const isLoading = ref(true)
 const fetchInspectionDetail = async () => {
   if (!constructionFinancialId) {
     showError('完成未成IDが取得できませんでした', 5000)
     return
   }
-
+  isLoading.value = true
   try {
     await fetchConstructionFinancialDetail(constructionFinancialId)
   } catch (error) {
     console.error('データの取得に失敗:', error)
     showError('データの取得に失敗しました', 5000)
+  } finally {
+    isLoading.value = false
   }
 }
 
@@ -64,10 +67,10 @@ const currentValues = computed(() => {
 
 <template>
   <UiReportsEditInspectionForm
-    v-model:items="inspectionForm"
+    :items="inspectionForm"
     :current-material-cost="currentValues.materialCost"
     :current-outsourcing-cost="currentValues.outsourcingCost"
-    :loading="loading"
+    :is-loading
     @save="handleSave"
     @cancel="handleCancel"
   />

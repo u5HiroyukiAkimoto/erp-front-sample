@@ -17,7 +17,7 @@ const { records, loading = false } = defineProps<Props>()
     :headers="REPORTS_EDIT_TABLE_HEADERS"
   >
     <template #loading>
-      <v-skeleton-loader type="table-row@10" />
+      <v-skeleton-loader type="table-row@1" />
     </template>
 
     <template #[`item.isDone`]="{ item }">

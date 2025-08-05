@@ -2,14 +2,14 @@
 import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
 import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
 
-const { currentMaterialCost, currentOutsourcingCost, loading } = withDefaults(
-  defineProps<InspectionFormProps>(),
-  {
-    currentMaterialCost: 0,
-    currentOutsourcingCost: 0,
-    loading: false,
-  }
-)
+withDefaults(defineProps<InspectionFormProps>(), {
+  currentMaterialCost: 0,
+  currentOutsourcingCost: 0,
+})
+
+const isLoading = defineModel<boolean>('isLoading', {
+  default: false,
+})
 
 // defineModelを使用してv-modelを簡潔に定義
 const items = defineModel<InspectionFormData>('items', {
@@ -77,7 +77,7 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.required]"
-            :loading
+            :loading="isLoading"
             hide-details="auto"
           />
         </v-col>
@@ -93,7 +93,7 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.required]"
-            :loading
+            :loading="isLoading"
             hide-details="auto"
           />
         </v-col>
@@ -106,7 +106,7 @@ const handleSave = () => {
         <v-btn
           color="primaryDark"
           :disabled="!formValid"
-          :loading="loading"
+          :loading="isLoading"
           type="submit"
         >
           仕掛りを登録する

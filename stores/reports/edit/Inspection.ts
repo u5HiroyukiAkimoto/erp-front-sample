@@ -57,86 +57,65 @@ export const useInspectionStore = defineStore('inspection', () => {
     outsourcingCost: 0,
   })
 
-  // ローディング状態
-  const loading = ref(false)
-
-  // エラー状態
-  const error = ref<string | null>(null)
-
   /**
    * 指定された完成未成工事の詳細を取得
    */
   const fetchConstructionFinancialDetail = async (
     constructionFinancialId: string
   ) => {
-    loading.value = true
-    error.value = null
+    // TODO: 実際のAPI実装時にコメントアウトを解除
+    console.log(
+      '暫定対応：ダミーデータを使用しています',
+      constructionFinancialId
+    )
 
-    try {
-      // TODO: 実際のAPI実装時にコメントアウトを解除
-      console.log(
-        '暫定対応：ダミーデータを使用しています',
-        constructionFinancialId
-      )
+    // 暫定対応：ダミーデータを使用
+    await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
+    const apiResponse = { ...dummyApiData }
+    const response = transformApiResponse(apiResponse)
 
-      // 暫定対応：ダミーデータを使用
-      await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
-      const apiResponse = { ...dummyApiData }
-      const response = transformApiResponse(apiResponse)
-
-      /* TODO: 実際のAPI実装時にコメントアウトを解除
+    /* TODO: 実際のAPI実装時にコメントアウトを解除
       const apiResponse = await get<ConstructionFinancialDetailApi>(
         `/construction-financials/${constructionFinancialId}`
       )
       const response = transformApiResponse(apiResponse)
       */
 
-      constructionFinancialDetail.value = response
+    constructionFinancialDetail.value = response
 
-      // フォームに現在の値をセット
-      if (response) {
-        inspectionForm.value = {
-          materialCost: response.materialCost,
-          outsourcingCost: response.outsourcingCost,
-        }
+    // フォームに現在の値をセット
+    if (response) {
+      inspectionForm.value = {
+        materialCost: response.materialCost,
+        outsourcingCost: response.outsourcingCost,
       }
-
-      return response
-    } catch (err) {
-      console.error('完成未成工事の詳細取得に失敗:', err)
-      error.value = '完成未成工事の詳細取得に失敗しました'
-      throw err
-    } finally {
-      loading.value = false
     }
+
+    return response
   }
 
   /**
    * 仕掛処理の保存
    */
   const updateInspection = async (constructionFinancialId: string) => {
-    loading.value = true
-    error.value = null
+    // TODO: 実際のAPI実装時にコメントアウトを解除
+    console.log('仕掛処理API呼び出し（暫定対応）:', {
+      constructionFinancialId,
+      data: inspectionForm.value,
+    })
 
-    try {
-      // TODO: 実際のAPI実装時にコメントアウトを解除
-      console.log('仕掛処理API呼び出し（暫定対応）:', {
-        constructionFinancialId,
-        data: inspectionForm.value,
-      })
+    // 暫定対応：ダミーレスポンス
+    await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
+    const updatedApiData: ConstructionFinancialDetailApi = {
+      ...dummyApiData,
+      material_cost: inspectionForm.value.materialCost,
+      outsourcing_cost: inspectionForm.value.outsourcingCost,
+      is_done: true,
+      updated_at: new Date().toISOString(),
+    }
+    const response = transformApiResponse(updatedApiData)
 
-      // 暫定対応：ダミーレスポンス
-      await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
-      const updatedApiData: ConstructionFinancialDetailApi = {
-        ...dummyApiData,
-        material_cost: inspectionForm.value.materialCost,
-        outsourcing_cost: inspectionForm.value.outsourcingCost,
-        is_done: true,
-        updated_at: new Date().toISOString(),
-      }
-      const response = transformApiResponse(updatedApiData)
-
-      /* TODO: 実際のAPI実装時にコメントアウトを解除
+    /* TODO: 実際のAPI実装時にコメントアウトを解除
       const apiResponse = await put<ConstructionFinancialDetailApi>(
         `/construction-financials/${constructionFinancialId}`,
         {
@@ -149,15 +128,8 @@ export const useInspectionStore = defineStore('inspection', () => {
       const response = transformApiResponse(apiResponse)
       */
 
-      constructionFinancialDetail.value = response
-      return response
-    } catch (err) {
-      console.error('仕掛処理の保存に失敗:', err)
-      error.value = '仕掛処理の保存に失敗しました'
-      throw err
-    } finally {
-      loading.value = false
-    }
+    constructionFinancialDetail.value = response
+    return response
   }
 
   /**
@@ -176,7 +148,6 @@ export const useInspectionStore = defineStore('inspection', () => {
   const resetStore = () => {
     constructionFinancialDetail.value = null
     resetForm()
-    error.value = null
   }
 
   // 計算されたプロパティ
@@ -216,8 +187,6 @@ export const useInspectionStore = defineStore('inspection', () => {
     // データ
     constructionFinancialDetail,
     inspectionForm,
-    loading,
-    error,
 
     // 計算されたプロパティ
     hasData,
