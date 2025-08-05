@@ -28,7 +28,7 @@ const constructionFinancialId = computed(() =>
 
     <v-btn
       color="primaryDark"
-      :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/inspection/edit?isOutsourcing=true`"
+      :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/unpaid/edit`"
       :disabled="!hasPendingRecords"
     >
       未払処理をする

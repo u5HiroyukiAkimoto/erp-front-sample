@@ -1,5 +1,6 @@
 import type { ConstructionFinancialDetailApi } from '@/stores/reports/edit/types/api'
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
+import type { UnpaidFormData } from '@/components/containers/reports/edit/unpaid/types'
 
 export const useUnpaidStore = defineStore('unpaid', () => {
   // TODO: 実際のAPI実装時にコメントアウトを解除
@@ -41,7 +42,7 @@ export const useUnpaidStore = defineStore('unpaid', () => {
     recording_date: '2025-06-27',
     profit_margin: 350000,
     is_done: false,
-    remarks: '仕掛処理前のダミーデータ',
+    remarks: '未払処理前のダミーデータ',
     created_at: '2025-06-27T12:41:25',
     updated_at: '2025-06-27T12:41:25',
   }
@@ -51,10 +52,9 @@ export const useUnpaidStore = defineStore('unpaid', () => {
     null
   )
 
-  // 仕掛処理フォームデータ
-  const inspectionForm = ref<InspectionFormData>({
-    materialCost: 0,
-    outsourcingCost: 0,
+  // 未払処理フォームデータ
+  const unpaidForm = ref<UnpaidFormData>({
+    items: [],
   })
 
   /**
@@ -83,11 +83,10 @@ export const useUnpaidStore = defineStore('unpaid', () => {
 
     constructionFinancialDetail.value = response
 
-    // フォームに現在の値をセット
+    // フォームに既存の未払い項目をセット（もしあれば）
     if (response) {
-      inspectionForm.value = {
-        materialCost: response.materialCost,
-        outsourcingCost: response.outsourcingCost,
+      unpaidForm.value = {
+        items: [],
       }
     }
 
@@ -95,21 +94,26 @@ export const useUnpaidStore = defineStore('unpaid', () => {
   }
 
   /**
-   * 仕掛処理の保存
+   * 未払処理の保存
    */
-  const updateInspection = async (constructionFinancialId: string) => {
+  const updateUnpaid = async (constructionFinancialId: string) => {
     // TODO: 実際のAPI実装時にコメントアウトを解除
-    console.log('仕掛処理API呼び出し（暫定対応）:', {
+    console.log('未払処理API呼び出し（暫定対応）:', {
       constructionFinancialId,
-      data: inspectionForm.value,
+      data: unpaidForm.value,
     })
 
     // 暫定対応：ダミーレスポンス
     await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
     const updatedApiData: ConstructionFinancialDetailApi = {
       ...dummyApiData,
-      material_cost: inspectionForm.value.materialCost,
-      outsourcing_cost: inspectionForm.value.outsourcingCost,
+      // 未払い項目の合計を計算して反映
+      material_unpaid: unpaidForm.value.items
+        .filter((item) => item.category === 'material')
+        .reduce((sum, item) => sum + item.amount, 0),
+      outsourcing_unpaid: unpaidForm.value.items
+        .filter((item) => item.category === 'outsourcing')
+        .reduce((sum, item) => sum + item.amount, 0),
       is_done: true,
       updated_at: new Date().toISOString(),
     }
@@ -117,12 +121,16 @@ export const useUnpaidStore = defineStore('unpaid', () => {
 
     /* TODO: 実際のAPI実装時にコメントアウトを解除
       const apiResponse = await put<ConstructionFinancialDetailApi>(
-        `/construction-financials/${constructionFinancialId}`,
+        `/construction-financials/${constructionFinancialId}/unpaid`,
         {
-          material_cost: inspectionForm.value.materialCost,
-          outsourcing_cost: inspectionForm.value.outsourcingCost,
-          remarks: inspectionForm.value.remarks,
-          is_done: true // 仕掛処理完了フラグを立てる
+          unpaid_items: unpaidForm.value.items.map(item => ({
+            supplier: item.supplier,
+            amount: item.amount,
+            category: item.category,
+            expected_payment_month: item.expectedPaymentMonth,
+            reason: item.reason,
+          })),
+          is_done: true // 未払処理完了フラグを立てる
         }
       )
       const response = transformApiResponse(apiResponse)
@@ -136,9 +144,8 @@ export const useUnpaidStore = defineStore('unpaid', () => {
    * フォームデータをリセット
    */
   const resetForm = () => {
-    inspectionForm.value = {
-      materialCost: 0,
-      outsourcingCost: 0,
+    unpaidForm.value = {
+      items: [],
     }
   }
 
@@ -183,10 +190,29 @@ export const useUnpaidStore = defineStore('unpaid', () => {
     )
   })
 
+  // 未払い項目の合計金額
+  const totalUnpaidAmount = computed(() => {
+    return unpaidForm.value.items.reduce((sum, item) => sum + item.amount, 0)
+  })
+
+  // 材料費の未払い合計
+  const materialUnpaidTotal = computed(() => {
+    return unpaidForm.value.items
+      .filter((item) => item.category === 'material')
+      .reduce((sum, item) => sum + item.amount, 0)
+  })
+
+  // 外注費の未払い合計
+  const outsourcingUnpaidTotal = computed(() => {
+    return unpaidForm.value.items
+      .filter((item) => item.category === 'outsourcing')
+      .reduce((sum, item) => sum + item.amount, 0)
+  })
+
   return {
     // データ
     constructionFinancialDetail,
-    inspectionForm,
+    unpaidForm,
 
     // 計算されたプロパティ
     hasData,
@@ -194,10 +220,13 @@ export const useUnpaidStore = defineStore('unpaid', () => {
     canEdit,
     calculatedProfit,
     calculatedProfitMargin,
+    totalUnpaidAmount,
+    materialUnpaidTotal,
+    outsourcingUnpaidTotal,
 
     // アクション
     fetchConstructionFinancialDetail,
-    updateInspection,
+    updateUnpaid,
     resetForm,
     resetStore,
   }

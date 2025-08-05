@@ -1,8 +1,7 @@
 <script setup lang="ts">
-const inspectionStore = useInspectionStore()
-const { constructionFinancialDetail, inspectionForm } =
-  storeToRefs(inspectionStore)
-const { fetchConstructionFinancialDetail, updateInspection } = inspectionStore
+const unpaidStore = useUnpaidStore()
+const { constructionFinancialDetail, unpaidForm } = storeToRefs(unpaidStore)
+const { fetchConstructionFinancialDetail, updateUnpaid } = unpaidStore
 
 const { showError, showSuccess } = useSnackbarStore()
 
@@ -14,11 +13,11 @@ const constructionFinancialId = route.params.construction_financial_id as string
 
 // データを初期化
 onMounted(async () => {
-  await fetchInspectionDetail()
+  await fetchUnpaidDetail()
 })
 
 const isLoading = ref(true)
-const fetchInspectionDetail = async () => {
+const fetchUnpaidDetail = async () => {
   if (!constructionFinancialId) {
     showError('完成未成IDが取得できませんでした', 5000)
     return
@@ -42,8 +41,8 @@ const handleSave = async () => {
   }
 
   try {
-    await updateInspection(constructionFinancialId)
-    showSuccess('仕掛処理を保存しました', 3000)
+    await updateUnpaid(constructionFinancialId)
+    showSuccess('未払処理を保存しました', 3000)
     // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
@@ -68,11 +67,11 @@ const currentValues = computed(() => {
 </script>
 
 <template>
-  <UiReportsEditInspectionForm
-    :items="inspectionForm"
+  <UiReportsEditUnpaidForm
+    v-model:items="unpaidForm.items"
+    v-model:is-loading="isLoading"
     :current-material-cumulative="currentValues.materialCumulative"
     :current-outsourcing-cumulative="currentValues.outsourcingCumulative"
-    :is-loading
     @save="handleSave"
     @cancel="handleCancel"
   />

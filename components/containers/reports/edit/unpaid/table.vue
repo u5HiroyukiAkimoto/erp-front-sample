@@ -2,9 +2,9 @@
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 
-const inspectionStore = useInspectionStore()
-const { constructionFinancialDetail } = storeToRefs(inspectionStore)
-const { fetchConstructionFinancialDetail } = inspectionStore
+const unpaidStore = useUnpaidStore()
+const { constructionFinancialDetail } = storeToRefs(unpaidStore)
+const { fetchConstructionFinancialDetail } = unpaidStore
 const loading = ref(false)
 
 const records = computed(() => {

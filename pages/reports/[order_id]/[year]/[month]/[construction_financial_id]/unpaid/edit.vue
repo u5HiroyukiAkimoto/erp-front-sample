@@ -8,7 +8,7 @@ const month = route.params.month as string
 useYearMonthRedirect(
   year,
   month,
-  `/reports/${route.params.id}/{year}/{month}/inspection/edit`
+  `/reports/${route.params.order_id}/{year}/{month}/unpaid/edit`
 )
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
@@ -20,7 +20,7 @@ onMounted(async () => {
     },
     {
       title: '完成未成報告書詳細',
-      to: `/reports/${route.params.id}/${year}/${month}`,
+      to: `/reports/${route.params.order_id}/${year}/${month}`,
     },
     {
       title: '未払処理編集',
@@ -28,13 +28,13 @@ onMounted(async () => {
   ]
 })
 
-const inspectionStore = useInspectionStore()
-const { constructionFinancialDetail } = storeToRefs(inspectionStore)
+const unpaidStore = useUnpaidStore()
+const { constructionFinancialDetail } = storeToRefs(unpaidStore)
 
 const reportName = computed(
   () =>
     `オーダーID: ${
-      constructionFinancialDetail.value?.orderId || route.params.id
+      constructionFinancialDetail.value?.orderId || route.params.order_id
     }`
 )
 </script>
@@ -54,18 +54,20 @@ const reportName = computed(
           完成未成報告書詳細
         </v-card-title>
         <v-card-text class="pa-4">
-          <ContainersReportsEditInspectionTable />
+          <ContainersReportsEditUnpaidTable />
         </v-card-text>
       </v-card>
 
-      <!-- 仕掛処理セクション -->
+      <!-- 未払処理セクション -->
       <v-card class="mb-4" variant="text">
         <v-card-title>
-          <v-icon class="mr-2" color="primary-dark">mdi-hammer-wrench</v-icon>
+          <v-icon class="mr-2" color="primary-dark"
+            >mdi-credit-card-outline</v-icon
+          >
           未払処理
         </v-card-title>
         <v-card-text class="pa-4">
-          <!-- <ContainersReportsEditInspectionForm /> -->
+          <ContainersReportsEditUnpaidForm />
         </v-card-text>
       </v-card>
     </v-card-item>
