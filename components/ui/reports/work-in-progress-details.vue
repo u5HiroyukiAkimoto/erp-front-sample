@@ -11,82 +11,67 @@ interface WorkInProgressDetail {
 
 interface Props {
   details: WorkInProgressDetail[]
-  loading?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  loading: false,
-})
+const props = defineProps<Props>()
 
-// propsから取得
-const { details, loading } = toRefs(props)
-
-// テーブルヘッダー
-const headers = WORK_IN_PROGRESS_DETAILS_TABLE_HEADERS
-
-// アイコンの取得
-const getCategoryIcon = (category: string) => {
-  return category === '材料費' ? 'mdi-package-variant' : 'mdi-account-hard-hat'
-}
-
-// カテゴリカラーの取得
-const getCategoryColor = (category: string) => {
-  return category === '材料費' ? 'success' : 'primaryDark'
+// アイコンとカラーの取得関数を統合
+const getCategoryConfig = (category: string) => {
+  return category === '材料費'
+    ? { icon: 'mdi-package-variant', color: 'success' }
+    : { icon: 'mdi-account-hard-hat', color: 'primaryDark' }
 }
 </script>
 
 <template>
-  <!-- ヘッダー -->
-  <div class="mb-4">
-    <h4 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
-      <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
-      仕掛り明細
-    </h4>
-    <p class="text-sm text-gray-600 mt-1">
-      仕掛処理で入力された材料費・外注費の詳細情報
-    </p>
-  </div>
-
-  <!-- データがない場合の表示 -->
-  <div v-if="details.length === 0 && !loading" class="text-center py-12">
-    <div class="bg-gray-50 rounded-lg p-8">
-      <v-icon
-        icon="mdi-information-outline"
-        size="64"
-        color="gray"
-        class="mb-4"
-      />
-      <h3 class="text-lg font-medium text-gray-800 mb-2">
-        仕掛り明細データがありません
-      </h3>
-      <p class="text-gray-500">
-        仕掛処理が完了していないか、材料費・外注費の入力がありません
+  <div>
+    <!-- ヘッダー -->
+    <div class="mb-4">
+      <h4 class="text-lg font-semibold text-gray-800 flex items-center gap-2">
+        <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+        仕掛り明細
+      </h4>
+      <p class="text-sm text-gray-600 mt-1">
+        仕掛処理で入力された材料費・外注費の詳細情報
       </p>
     </div>
-  </div>
 
-  <!-- テーブル表示 -->
-  <div v-else>
-    <v-card variant="outlined" class="mb-4">
+    <!-- データがない場合の表示 -->
+    <div v-if="!props.details.length" class="text-center py-12">
+      <div class="bg-gray-50 rounded-lg p-8">
+        <v-icon
+          icon="mdi-information-outline"
+          size="64"
+          color="gray"
+          class="mb-4"
+        />
+        <h3 class="text-lg font-medium text-gray-800 mb-2">
+          仕掛り明細データがありません
+        </h3>
+        <p class="text-gray-500">
+          仕掛処理が完了していないか、材料費・外注費の入力がありません
+        </p>
+      </div>
+    </div>
+
+    <!-- テーブル表示 -->
+    <v-card v-else variant="outlined" class="mb-4">
       <v-data-table
-        :headers="headers"
-        :items="details"
-        :loading="loading"
-        loading-text="データを読み込み中..."
-        no-data-text="データがありません"
+        :headers="WORK_IN_PROGRESS_DETAILS_TABLE_HEADERS"
+        :items="props.details"
         items-per-page="10"
         density="comfortable"
       >
         <!-- カテゴリカラムのカスタマイズ -->
         <template #[`item.category`]="{ item }">
           <v-chip
-            :color="getCategoryColor(item.category)"
+            :color="getCategoryConfig(item.category).color"
             size="small"
             variant="tonal"
             class="font-bold"
           >
             <v-icon
-              :icon="getCategoryIcon(item.category)"
+              :icon="getCategoryConfig(item.category).icon"
               size="16"
               class="mr-1"
             />
@@ -117,7 +102,10 @@ const getCategoryColor = (category: string) => {
     </v-card>
 
     <!-- フッター情報 -->
-    <div class="mt-3 text-sm text-gray-600 text-center">
+    <div
+      v-if="props.details.length"
+      class="mt-3 text-sm text-gray-600 text-center"
+    >
       <v-icon icon="mdi-information" size="16" class="mr-1" />
       表示されている金額は税抜価格です
     </div>
