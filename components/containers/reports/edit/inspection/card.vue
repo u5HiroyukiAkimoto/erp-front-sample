@@ -2,37 +2,47 @@
 const inspectionStore = useInspectionStore()
 const { constructionFinancialDetail, inspectionForm, loading } =
   storeToRefs(inspectionStore)
+const { fetchConstructionFinancialDetail, updateInspection } = inspectionStore
 
 const { showError, showSuccess } = useSnackbarStore()
 
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
-const constructionFinancialId = route.params.id as string
+const orderId = route.params.id as string
+const constructionFinancialId = route.params.construction_financial_id as string
 
 // データを初期化
 onMounted(async () => {
-  if (constructionFinancialId) {
-    try {
-      await inspectionStore.fetchConstructionFinancialDetail(
-        constructionFinancialId
-      )
-    } catch (error) {
-      console.error('データの取得に失敗:', error)
-      showError('データの取得に失敗しました', 5000)
-    }
-  }
+  await fetchInspectionDetail()
 })
+
+const fetchInspectionDetail = async () => {
+  if (!constructionFinancialId) {
+    showError('完成未成IDが取得できませんでした', 5000)
+    return
+  }
+
+  try {
+    await fetchConstructionFinancialDetail(constructionFinancialId)
+  } catch (error) {
+    console.error('データの取得に失敗:', error)
+    showError('データの取得に失敗しました', 5000)
+  }
+}
 
 // 保存処理
 const handleSave = async () => {
-  if (!constructionFinancialId) return
+  if (!constructionFinancialId) {
+    showError('完成未成IDが取得できませんでした', 5000)
+    return
+  }
 
   try {
-    await inspectionStore.updateInspection(constructionFinancialId)
+    await updateInspection(constructionFinancialId)
     showSuccess('仕掛処理を保存しました', 3000)
     // 成功後にリダイレクト
-    navigateTo(`/reports/${constructionFinancialId}/${year}/${month}`)
+    navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     console.error('保存に失敗しました:', error)
     showError('保存に失敗しました。もう一度お試しください。', 5000)
@@ -41,7 +51,7 @@ const handleSave = async () => {
 
 // キャンセル処理
 const handleCancel = () => {
-  navigateTo(`/reports/${constructionFinancialId}/${year}/${month}`)
+  navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
 
 const currentValues = computed(() => {

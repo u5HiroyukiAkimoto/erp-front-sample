@@ -9,14 +9,18 @@ const year = (route.params.year as string) || dayjs().year().toString()
 const month = (route.params.month as string) || dayjs().month().toString()
 
 const reportEditStore = useReportEditStore()
-const { hasPendingRecords } = storeToRefs(reportEditStore)
+const { hasPendingRecords, pendingRecords } = storeToRefs(reportEditStore)
+
+const constructionFinancialId = computed(() =>
+  pendingRecords.value.length > 0 ? pendingRecords.value[0].id : ''
+)
 </script>
 
 <template>
   <div class="flex justify-end items-center gap-2">
     <v-btn
       color="primaryDark"
-      :to="`/reports/${reportsId}/${year}/${month}/inspection/edit`"
+      :to="`/reports/${reportsId}/${year}/${month}/${constructionFinancialId}/inspection/edit`"
       :disabled="!hasPendingRecords"
     >
       仕掛処理をする
@@ -24,7 +28,7 @@ const { hasPendingRecords } = storeToRefs(reportEditStore)
 
     <v-btn
       color="primaryDark"
-      :to="`/reports/${reportsId}/${year}/${month}/unpaid/edit`"
+      :to="`/reports/${reportsId}/${year}/${month}/${constructionFinancialId}/inspection/edit?isOutsourcing=true`"
       :disabled="!hasPendingRecords"
     >
       未払処理をする
