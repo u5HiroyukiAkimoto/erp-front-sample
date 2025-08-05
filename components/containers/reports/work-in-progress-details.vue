@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
+
 type Props = {
   loading?: boolean
 }
@@ -24,13 +26,7 @@ const workInProgressDetails = computed(() => {
   }> = []
 
   completedRecords.value.forEach((record) => {
-    const targetMonth = new Date(record.recordingDate).toLocaleDateString(
-      'ja-JP',
-      {
-        year: 'numeric',
-        month: 'long',
-      }
-    )
+    const targetMonth = dayjs(record.recordingDate).format('YYYY年M月')
 
     // 材料費の明細
     if (record.materialCost > 0) {
