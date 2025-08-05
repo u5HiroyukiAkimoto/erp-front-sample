@@ -95,7 +95,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
 
   // 完成未成レポートデータを取得
   const fetchConstructionFinancial = async (params?: {
-    id?: string
+    orderId?: string
     year?: string
     month?: string
   }) => {

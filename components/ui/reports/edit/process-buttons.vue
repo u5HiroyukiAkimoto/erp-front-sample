@@ -2,7 +2,7 @@
 import dayjs from 'dayjs'
 
 const route = useRoute()
-const reportsId = route.params.id as string
+const orderId = route.params.order_id as string
 
 // パスパラメータから年月を取得（必須パラメータとして扱う）
 const year = (route.params.year as string) || dayjs().year().toString()
@@ -20,7 +20,7 @@ const constructionFinancialId = computed(() =>
   <div class="flex justify-end items-center gap-2">
     <v-btn
       color="primaryDark"
-      :to="`/reports/${reportsId}/${year}/${month}/${constructionFinancialId}/inspection/edit`"
+      :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/inspection/edit`"
       :disabled="!hasPendingRecords"
     >
       仕掛処理をする
@@ -28,7 +28,7 @@ const constructionFinancialId = computed(() =>
 
     <v-btn
       color="primaryDark"
-      :to="`/reports/${reportsId}/${year}/${month}/${constructionFinancialId}/inspection/edit?isOutsourcing=true`"
+      :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/inspection/edit?isOutsourcing=true`"
       :disabled="!hasPendingRecords"
     >
       未払処理をする

@@ -9,7 +9,7 @@ const { showError, showSuccess } = useSnackbarStore()
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
-const orderId = route.params.id as string
+const orderId = route.params.order_id as string
 const constructionFinancialId = route.params.construction_financial_id as string
 
 // データを初期化

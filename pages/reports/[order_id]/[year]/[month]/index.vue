@@ -15,12 +15,12 @@ definePageMeta({
 
 const route = useRoute()
 // パスパラメータから年月を取得（必須パラメータとして扱う）
-const id = route.params.id as string
+const orderId = route.params.order_id as string
 const year = route.params.year as string
 const month = route.params.month as string
 
 // 年月の妥当性チェックと自動リダイレクト
-useYearMonthRedirect(year, month, `/reports/${id}/{year}/{month}`)
+useYearMonthRedirect(year, month, `/reports/${orderId}/{year}/{month}`)
 
 const router = useRouter()
 const safeBack = () => {
@@ -49,7 +49,7 @@ onMounted(async () => {
 const fetchConstructionFinancialData = async () => {
   loading.value = true
   try {
-    await fetchConstructionFinancial({ id, year, month })
+    await fetchConstructionFinancial({ orderId, year, month })
   } catch (error) {
     console.error('データの取得に失敗:', error)
     useSnackbarStore().showError('データの取得に失敗しました', 5000)
