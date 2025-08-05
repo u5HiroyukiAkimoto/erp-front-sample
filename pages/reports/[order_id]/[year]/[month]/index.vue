@@ -32,8 +32,12 @@ const safeBack = () => {
 }
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords, completedRecords, hasCompletedRecords } =
-  storeToRefs(reportEditStore)
+const {
+  pendingRecords,
+  hasPendingRecords,
+  completedRecords,
+  hasCompletedRecords,
+} = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial, resetStore } = reportEditStore
 
 // ページ読み込み時にデータを取得
@@ -74,7 +78,7 @@ const orderName = computed(() => {
       </v-card-title>
 
       <div class="mb-4">
-        <div class="mb-4">
+        <div v-if="hasPendingRecords" class="mb-4">
           <UiReportsEditProcessButtons />
         </div>
 
