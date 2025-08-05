@@ -1,5 +1,8 @@
 import type { GetReportApiResponse } from '@/stores/reports/edit/types/api'
-import type { ReportsEditData } from '@/stores/reports/edit/types'
+import type {
+  ReportsEditData,
+  InspectionUpdateParams,
+} from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
   const dummyItems: ReportsEditData = {
@@ -29,8 +32,14 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     deletedAt: null,
   }
 
+  const initInspectionFormData: InspectionUpdateParams = {
+    materialCost: 0,
+    subcontractingCost: 0,
+  }
+
   const { get } = useAuthenticatedFetch()
   const report = ref<ReportsEditData>(dummyItems)
+  const inspectionFormData = ref<InspectionUpdateParams>(initInspectionFormData)
 
   const isCompleted = computed(() => report.value.status === '完成')
 
@@ -65,9 +74,31 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     }
   }
 
+  // 仕掛処理の保存
+  const saveInspection = async ({
+    id,
+    year,
+    month,
+  }: {
+    id: string
+    year: string
+    month: string
+  }) => {
+    // TODO: API呼び出しの実装
+    console.log('仕掛処理API呼び出し:', {
+      id,
+      year,
+      month,
+    })
+
+    return true
+  }
+
   return {
     report,
+    inspectionFormData,
     isCompleted,
     fetchReport,
+    saveInspection,
   }
 })
