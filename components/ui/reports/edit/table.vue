@@ -1,27 +1,32 @@
 <script setup lang="ts">
 import { REPORTS_EDIT_TABLE_HEADERS } from '@/constants/reports/edit/table'
-import type { ReportsEditData } from '@/stores/reports/edit/types'
+import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
+
 type Props = {
-  items: ReportsEditData[]
-  loading: boolean
+  records: ConstructionFinancialData[]
+  loading?: boolean
 }
 
-const { items, loading } = defineProps<Props>()
+const { records, loading = false } = defineProps<Props>()
 </script>
 
 <template>
-  <v-data-table :items :loading :headers="REPORTS_EDIT_TABLE_HEADERS">
+  <v-data-table
+    :items="records"
+    :loading="loading"
+    :headers="REPORTS_EDIT_TABLE_HEADERS"
+  >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <template #[`item.status`]="{ item }">
+    <template #[`item.isDone`]="{ item }">
       <v-chip
-        :color="item.status === '完成' ? 'success' : 'error'"
+        :color="item.isDone ? 'success' : 'warning'"
         size="small"
         class="text-capitalize"
       >
-        {{ item.status }}
+        {{ item.isDone ? '完了' : '未完了' }}
       </v-chip>
     </template>
 
@@ -31,45 +36,45 @@ const { items, loading } = defineProps<Props>()
       }}</span>
     </template>
 
-    <template #[`item.subcontractingCostMonthly`]="{ item }">
+    <template #[`item.outsourcingCost`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        item.subcontractingCostMonthly.toLocaleString()
+        item.outsourcingCost.toLocaleString()
       }}</span>
     </template>
 
-    <template #[`item.subcontractingCostCumulative`]="{ item }">
+    <template #[`item.outsourcingCumulative`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        item.subcontractingCostCumulative.toLocaleString()
+        item.outsourcingCumulative.toLocaleString()
       }}</span>
     </template>
 
-    <template #[`item.subcontractingCostUnpaid`]="{ item }">
+    <template #[`item.outsourcingUnpaid`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        item.subcontractingCostUnpaid.toLocaleString()
+        item.outsourcingUnpaid.toLocaleString()
       }}</span>
     </template>
 
-    <template #[`item.materialCostMonthly`]="{ item }">
+    <template #[`item.materialCost`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        item.materialCostMonthly.toLocaleString()
+        item.materialCost.toLocaleString()
       }}</span>
     </template>
 
-    <template #[`item.materialCostCumulative`]="{ item }">
+    <template #[`item.materialCumulative`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        item.materialCostCumulative.toLocaleString()
+        item.materialCumulative.toLocaleString()
       }}</span>
     </template>
 
-    <template #[`item.materialCostUnpaid`]="{ item }">
+    <template #[`item.materialUnpaid`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        item.materialCostUnpaid.toLocaleString()
+        item.materialUnpaid.toLocaleString()
       }}</span>
     </template>
 
     <template #[`item.profitMargin`]="{ item }">
       <span class="text-nowrap text-right block">{{
-        `${(item.profitMargin * 100).toFixed(2)}%`
+        item.profitMargin.toLocaleString()
       }}</span>
     </template>
   </v-data-table>

@@ -1,12 +1,5 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-type Props = {
-  isCompleted?: boolean
-}
-
-withDefaults(defineProps<Props>(), {
-  isCompleted: false,
-})
 
 const route = useRoute()
 const reportsId = route.params.id as string
@@ -14,6 +7,9 @@ const reportsId = route.params.id as string
 // パスパラメータから年月を取得（必須パラメータとして扱う）
 const year = (route.params.year as string) || dayjs().year().toString()
 const month = (route.params.month as string) || dayjs().month().toString()
+
+const reportEditStore = useReportEditStore()
+const { hasPendingRecords } = storeToRefs(reportEditStore)
 </script>
 
 <template>
@@ -21,7 +17,7 @@ const month = (route.params.month as string) || dayjs().month().toString()
     <v-btn
       color="primaryDark"
       :to="`/reports/${reportsId}/${year}/${month}/inspection/edit`"
-      :disabled="isCompleted"
+      :disabled="!hasPendingRecords"
     >
       仕掛処理をする
     </v-btn>
@@ -29,7 +25,7 @@ const month = (route.params.month as string) || dayjs().month().toString()
     <v-btn
       color="primaryDark"
       :to="`/reports/${reportsId}/${year}/${month}/unpaid/edit`"
-      :disabled="isCompleted"
+      :disabled="!hasPendingRecords"
     >
       未払処理をする
     </v-btn>

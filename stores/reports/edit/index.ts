@@ -1,76 +1,88 @@
-import type { GetReportApiResponse } from '@/stores/reports/edit/types/api'
+import type { GetConstructionFinancialsApiResponse } from '@/stores/reports/edit/types/api'
 import type {
-  ReportsEditData,
+  ConstructionFinancialData,
   InspectionUpdateParams,
 } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
-  const dummyItems: ReportsEditData = {
-    id: '1',
-    departmentId: 1,
-    status: '未成',
-    departmentCode: 'D001',
-    departmentName: 'Sales',
-    projectId: 101,
-    projectName: 'Project Alpha',
-    projectCode: 'P001',
-    orderId: 1001,
-    orderCode: 'O001',
-    orderName: 'Order One',
-    salesAmount: 100000,
-    subcontractingCostMonthly: 20000,
-    subcontractingCostCumulative: 50000,
-    subcontractingCostUnpaid: 10000,
-    materialCostMonthly: 15000,
-    materialCostCumulative: 30000,
-    materialCostUnpaid: 5000,
-    profitMargin: 0.3,
-    recordingDate: '2023-10-01',
-    remarks: 'Initial entry',
-    createdAt: '2023-10-01T12:00:00Z',
-    updatedAt: '2023-10-01T12:00:00Z',
-    deletedAt: null,
-  }
+  const { get } = useAuthenticatedFetch()
+
+  // 完成未成レポートの全データ
+  const constructionFinancials = ref<ConstructionFinancialData[]>([])
+
+  // 仕掛処理前のレコード（is_done: false）
+  const pendingRecords = computed(() =>
+    constructionFinancials.value.filter((record) => !record.isDone)
+  )
+
+  // 仕掛処理後のレコード（is_done: true）
+  const completedRecords = computed(() =>
+    constructionFinancials.value.filter((record) => record.isDone)
+  )
 
   const initInspectionFormData: InspectionUpdateParams = {
     materialCost: 0,
-    subcontractingCost: 0,
+    outsourcingCost: 0,
   }
 
-  const { get } = useAuthenticatedFetch()
-  const report = ref<ReportsEditData>(dummyItems)
   const inspectionFormData = ref<InspectionUpdateParams>(initInspectionFormData)
 
-  const isCompleted = computed(() => report.value.status === '完成')
+  // レコードが存在するかどうか
+  const hasRecords = computed(() => constructionFinancials.value.length > 0)
 
-  const fetchReport = async () => {
-    const response = await get<GetReportApiResponse>('/v1/reports')
+  // 仕掛処理前のレコードが存在するかどうか
+  const hasPendingRecords = computed(() => pendingRecords.value.length > 0)
 
-    report.value = {
-      id: response.id,
-      departmentId: response.department_id,
-      status: response.department_name === '完成' ? '完成' : '未成', // FIXME: テーブル設計にはない値なので同判断するか確認
-      departmentCode: response.department_code,
-      departmentName: response.department_name,
-      projectId: response.project_id,
-      projectName: response.project_name,
-      projectCode: response.project_code,
-      orderId: response.order_id,
-      orderCode: response.order_code,
-      orderName: response.order_name,
-      salesAmount: response.sales_amount,
-      subcontractingCostMonthly: response.subcontracting_cost_monthly,
-      subcontractingCostCumulative: response.subcontracting_cost_cumulative,
-      subcontractingCostUnpaid: response.subcontracting_cost_unpaid,
-      materialCostMonthly: response.material_cost_monthly,
-      materialCostCumulative: response.material_cost_cumulative,
-      materialCostUnpaid: response.material_cost_unpaid,
-      profitMargin: response.profit_margin,
-      recordingDate: response.recording_date,
-      remarks: response.remarks,
-      createdAt: response.created_at,
-      updatedAt: response.updated_at,
-      deletedAt: response.deleted_at,
+  // 仕掛処理後のレコードが存在するかどうか
+  const hasCompletedRecords = computed(() => completedRecords.value.length > 0)
+
+  // APIレスポンスを内部型に変換
+  const transformApiResponse = (
+    apiData: GetConstructionFinancialsApiResponse
+  ): ConstructionFinancialData[] => {
+    return apiData.map((record) => ({
+      id: record.id,
+      orderId: record.order_id,
+      salesAmount: record.sales_amount,
+      outsourcingCost: record.outsourcing_cost,
+      outsourcingCumulative: record.outsourcing_cumulative,
+      outsourcingUnpaid: record.outsourcing_unpaid,
+      materialCost: record.material_cost,
+      materialCumulative: record.material_cumulative,
+      materialUnpaid: record.material_unpaid,
+      recordingDate: record.recording_date,
+      profitMargin: record.profit_margin,
+      isDone: record.is_done,
+      remarks: record.remarks,
+      createdAt: record.created_at,
+      updatedAt: record.updated_at,
+    }))
+  }
+
+  // 完成未成レポートデータを取得
+  const fetchConstructionFinancials = async (params?: {
+    id?: string
+    year?: string
+    month?: string
+  }) => {
+    try {
+      // TODO: パラメータに応じてクエリパラメータを構築
+      const queryParams = new URLSearchParams()
+      if (params?.id) queryParams.append('order_id', params.id)
+      if (params?.year) queryParams.append('year', params.year)
+      if (params?.month) queryParams.append('month', params.month)
+
+      const url = `/construction-financials${
+        queryParams.toString() ? `?${queryParams.toString()}` : ''
+      }`
+      const response = await get<GetConstructionFinancialsApiResponse>(url)
+
+      constructionFinancials.value = transformApiResponse(response)
+
+      return constructionFinancials.value
+    } catch (error) {
+      console.error('完成未成レポートの取得に失敗しました:', error)
+      throw error
     }
   }
 
@@ -84,21 +96,41 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     year: string
     month: string
   }) => {
-    // TODO: API呼び出しの実装
-    console.log('仕掛処理API呼び出し:', {
-      id,
-      year,
-      month,
-    })
+    try {
+      // TODO: API呼び出しの実装
+      console.log('仕掛処理API呼び出し:', {
+        id,
+        year,
+        month,
+        data: inspectionFormData.value,
+      })
 
-    return true
+      // 成功時にデータを再取得
+      await fetchConstructionFinancials({ id, year, month })
+
+      return true
+    } catch (error) {
+      console.error('仕掛処理の保存に失敗しました:', error)
+      throw error
+    }
+  }
+
+  // ストアのリセット
+  const resetStore = () => {
+    constructionFinancials.value = []
+    inspectionFormData.value = { ...initInspectionFormData }
   }
 
   return {
-    report,
+    constructionFinancials,
+    pendingRecords,
+    completedRecords,
     inspectionFormData,
-    isCompleted,
-    fetchReport,
+    hasRecords,
+    hasPendingRecords,
+    hasCompletedRecords,
+    fetchConstructionFinancials,
     saveInspection,
+    resetStore,
   }
 })
