@@ -1,4 +1,12 @@
 <script setup lang="ts">
+type Props = {
+  loading?: boolean
+}
+
+withDefaults(defineProps<Props>(), {
+  loading: false,
+})
+
 // Store
 const reportEditStore = useReportEditStore()
 const { completedRecords } = storeToRefs(reportEditStore)
@@ -57,5 +65,5 @@ const workInProgressDetails = computed(() => {
 </script>
 
 <template>
-  <UiReportsWorkInProgressDetails :details="workInProgressDetails" />
+  <UiReportsWorkInProgressDetails :details="workInProgressDetails" :loading />
 </template>

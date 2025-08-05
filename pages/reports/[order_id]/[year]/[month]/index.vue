@@ -32,12 +32,8 @@ const safeBack = () => {
 }
 
 const reportEditStore = useReportEditStore()
-const {
-  pendingRecords,
-  completedRecords,
-  hasPendingRecords,
-  hasCompletedRecords,
-} = storeToRefs(reportEditStore)
+const { pendingRecords, completedRecords, hasCompletedRecords } =
+  storeToRefs(reportEditStore)
 const { fetchConstructionFinancial, resetStore } = reportEditStore
 
 // ページ読み込み時にデータを取得
@@ -69,8 +65,6 @@ const orderName = computed(() => {
 </script>
 
 <template>
-  <UiLoading :is-fetching="loading" />
-
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
@@ -79,15 +73,7 @@ const orderName = computed(() => {
         </span>
       </v-card-title>
 
-      <div v-if="!hasPendingRecords" class="mb-4">
-        <v-alert
-          text="仕掛処理前のレコードがありません。"
-          type="info"
-          variant="tonal"
-        />
-      </div>
-
-      <div v-if="hasPendingRecords" class="mb-4">
+      <div class="mb-4">
         <div class="mb-4">
           <UiReportsEditProcessButtons />
         </div>
@@ -102,7 +88,7 @@ const orderName = computed(() => {
             </h4>
           </div>
 
-          <ContainersReportsEditTable :records="pendingRecords" />
+          <ContainersReportsEditTable :records="pendingRecords" :loading />
         </div>
 
         <ContainersReportsEditButtons />
@@ -120,11 +106,11 @@ const orderName = computed(() => {
           </h4>
         </div>
 
-        <ContainersReportsEditTable :records="completedRecords" />
+        <ContainersReportsEditTable :records="completedRecords" :loading />
       </div>
 
       <div class="mb-8">
-        <ContainersReportsWorkInProgressDetails />
+        <ContainersReportsWorkInProgressDetails :loading="loading" />
       </div>
     </v-card-item>
   </v-card>

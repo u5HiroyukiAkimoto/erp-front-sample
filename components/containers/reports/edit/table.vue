@@ -3,13 +3,12 @@ import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 type Props = {
   records: ConstructionFinancialData[]
+  loading?: boolean
 }
 
-const { records } = defineProps<Props>()
-
-const loading = ref(false)
+defineProps<Props>()
 </script>
 
 <template>
-  <UiReportsEditTable :records="records" :loading="loading" />
+  <UiReportsEditTable :records :loading />
 </template>

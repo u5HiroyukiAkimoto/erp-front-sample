@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { WORK_IN_PROGRESS_DETAILS_TABLE_HEADERS } from '@/constants/reports/work-in-progress-details'
 
-interface WorkInProgressDetail {
+type WorkInProgressDetail = {
   amount: number
   category: string
   targetMonth: string
@@ -9,11 +9,14 @@ interface WorkInProgressDetail {
   formattedAmount: string
 }
 
-interface Props {
+type Props = {
   details: WorkInProgressDetail[]
+  loading?: boolean
 }
 
-const props = defineProps<Props>()
+withDefaults(defineProps<Props>(), {
+  loading: false,
+})
 
 // アイコンとカラーの取得関数を統合
 const getCategoryConfig = (category: string) => {
@@ -36,29 +39,12 @@ const getCategoryConfig = (category: string) => {
       </p>
     </div>
 
-    <!-- データがない場合の表示 -->
-    <div v-if="!props.details.length" class="text-center py-12">
-      <div class="bg-gray-50 rounded-lg p-8">
-        <v-icon
-          icon="mdi-information-outline"
-          size="64"
-          color="gray"
-          class="mb-4"
-        />
-        <h3 class="text-lg font-medium text-gray-800 mb-2">
-          仕掛り明細データがありません
-        </h3>
-        <p class="text-gray-500">
-          仕掛処理が完了していないか、材料費・外注費の入力がありません
-        </p>
-      </div>
-    </div>
-
     <!-- テーブル表示 -->
-    <v-card v-else variant="outlined" class="mb-4">
+    <v-card variant="outlined" class="mb-4">
       <v-data-table
         :headers="WORK_IN_PROGRESS_DETAILS_TABLE_HEADERS"
-        :items="props.details"
+        :loading
+        :items="details"
         items-per-page="10"
         density="comfortable"
       >
@@ -102,10 +88,7 @@ const getCategoryConfig = (category: string) => {
     </v-card>
 
     <!-- フッター情報 -->
-    <div
-      v-if="props.details.length"
-      class="mt-3 text-sm text-gray-600 text-center"
-    >
+    <div class="mt-3 text-sm text-gray-600 text-center">
       <v-icon icon="mdi-information" size="16" class="mr-1" />
       表示されている金額は税抜価格です
     </div>
