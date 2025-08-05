@@ -100,7 +100,7 @@ const orderName = computed(() => {
         仕掛処理後の完成未成報告書詳細
       </v-card-subtitle>
 
-      <ContainersReportsEditInspectionTable :records="completedRecords" />
+      <ContainersReportsEditTable :records="completedRecords" />
     </v-card-item>
   </v-card>
 
