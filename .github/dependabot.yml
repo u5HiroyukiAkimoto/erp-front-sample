@@ -1,0 +1,72 @@
+# Dependabot設定ファイル
+# このファイルでDependabotが依存関係の更新を自動で行うよう設定されています
+
+version: 2
+updates:
+  # Node.js依存関係の更新設定
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly' # 毎週実行
+      day: 'monday' # 月曜日に実行
+      time: '10:00' # 日本時間10:00に実行
+      timezone: 'Asia/Tokyo'
+
+    # PRの作成設定
+    pull-request-branch-name:
+      separator: '/'
+
+    # コミットメッセージの設定
+    commit-message:
+      prefix: 'chore' # コミットメッセージのプレフィックス
+      prefix-development: 'chore'
+      include: 'scope'
+
+    # 更新対象の制限
+    allow:
+      - dependency-type: 'direct' # 直接依存関係
+      - dependency-type: 'indirect' # 間接依存関係
+
+    # セマンティックバージョニングによる更新レベル設定
+    ignore:
+      # メジャーバージョンの更新は手動レビュー用に除外
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+    # 同時に作成するPRの数を制限
+    open-pull-requests-limit: 5
+
+    # 自動リベース設定
+    rebase-strategy: 'auto'
+
+    # レビュアーとアサインの設定（必要に応じて調整）
+    reviewers:
+      - 'mediatec-isshin'
+
+    # ラベルの設定
+    labels:
+      - 'dependencies'
+      - 'auto-merge'
+
+  # GitHub Actions依存関係の更新設定
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '10:00'
+      timezone: 'Asia/Tokyo'
+
+    commit-message:
+      prefix: 'ci'
+
+    labels:
+      - 'github-actions'
+      - 'auto-merge'
+
+    open-pull-requests-limit: 2
+
+    # GitHub Actionsは通常メジャーバージョン更新も受け入れる
+    allow:
+      - dependency-type: 'direct'
+      - dependency-type: 'indirect'
