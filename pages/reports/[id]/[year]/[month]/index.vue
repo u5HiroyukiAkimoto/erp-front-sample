@@ -43,7 +43,7 @@ const {
 const loading = ref(true)
 onMounted(async () => {
   try {
-    await reportEditStore.fetchConstructionFinancials({ id, year, month })
+    await reportEditStore.fetchConstructionFinancial({ id, year, month })
   } catch (error) {
     console.error('データの取得に失敗しました:', error)
   } finally {

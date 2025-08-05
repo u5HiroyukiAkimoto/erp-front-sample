@@ -17,4 +17,4 @@ export type ConstructionFinancialRecord = {
   updated_at: string // 更新日時
 }
 
-export type GetConstructionFinancialsApiResponse = ConstructionFinancialRecord[]
+export type GetConstructionFinancialApiResponse = ConstructionFinancialRecord[]

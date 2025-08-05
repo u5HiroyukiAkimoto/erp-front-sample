@@ -1,4 +1,4 @@
-import type { GetConstructionFinancialsApiResponse } from '@/stores/reports/edit/types/api'
+import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
 import type {
   ConstructionFinancialData,
   InspectionUpdateParams,
@@ -8,16 +8,16 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const { get } = useAuthenticatedFetch()
 
   // 完成未成レポートの全データ
-  const constructionFinancials = ref<ConstructionFinancialData[]>([])
+  const constructionFinancial = ref<ConstructionFinancialData[]>([])
 
   // 仕掛処理前のレコード（is_done: false）
   const pendingRecords = computed(() =>
-    constructionFinancials.value.filter((record) => !record.isDone)
+    constructionFinancial.value.filter((record) => !record.isDone)
   )
 
   // 仕掛処理後のレコード（is_done: true）
   const completedRecords = computed(() =>
-    constructionFinancials.value.filter((record) => record.isDone)
+    constructionFinancial.value.filter((record) => record.isDone)
   )
 
   const initInspectionFormData: InspectionUpdateParams = {
@@ -28,7 +28,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const inspectionFormData = ref<InspectionUpdateParams>(initInspectionFormData)
 
   // レコードが存在するかどうか
-  const hasRecords = computed(() => constructionFinancials.value.length > 0)
+  const hasRecords = computed(() => constructionFinancial.value.length > 0)
 
   // 仕掛処理前のレコードが存在するかどうか
   const hasPendingRecords = computed(() => pendingRecords.value.length > 0)
@@ -38,7 +38,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
 
   // APIレスポンスを内部型に変換
   const transformApiResponse = (
-    apiData: GetConstructionFinancialsApiResponse
+    apiData: GetConstructionFinancialApiResponse
   ): ConstructionFinancialData[] => {
     return apiData.map((record) => ({
       id: record.id,
@@ -60,7 +60,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }
 
   // 完成未成レポートデータを取得
-  const fetchConstructionFinancials = async (params?: {
+  const fetchConstructionFinancial = async (params?: {
     id?: string
     year?: string
     month?: string
@@ -75,11 +75,11 @@ export const useReportEditStore = defineStore('reportEdit', () => {
       const url = `/construction-financials${
         queryParams.toString() ? `?${queryParams.toString()}` : ''
       }`
-      const response = await get<GetConstructionFinancialsApiResponse>(url)
+      const response = await get<GetConstructionFinancialApiResponse>(url)
 
-      constructionFinancials.value = transformApiResponse(response)
+      constructionFinancial.value = transformApiResponse(response)
 
-      return constructionFinancials.value
+      return constructionFinancial.value
     } catch (error) {
       console.error('完成未成レポートの取得に失敗しました:', error)
       throw error
@@ -106,7 +106,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
       })
 
       // 成功時にデータを再取得
-      await fetchConstructionFinancials({ id, year, month })
+      await fetchConstructionFinancial({ id, year, month })
 
       return true
     } catch (error) {
@@ -117,19 +117,19 @@ export const useReportEditStore = defineStore('reportEdit', () => {
 
   // ストアのリセット
   const resetStore = () => {
-    constructionFinancials.value = []
+    constructionFinancial.value = []
     inspectionFormData.value = { ...initInspectionFormData }
   }
 
   return {
-    constructionFinancials,
+    constructionFinancial,
     pendingRecords,
     completedRecords,
     inspectionFormData,
     hasRecords,
     hasPendingRecords,
     hasCompletedRecords,
-    fetchConstructionFinancials,
+    fetchConstructionFinancial,
     saveInspection,
     resetStore,
   }
