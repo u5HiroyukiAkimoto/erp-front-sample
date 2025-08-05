@@ -99,8 +99,8 @@ const monthOptions = generateMonthOptions()
 <template>
   <v-form v-model="formValid" @submit.prevent="handleSave">
     <!-- 未払い処理セクション -->
-    <v-card variant="plain" class="mb-6">
-      <v-card-text class="border">
+    <div class="mb-6">
+      <div class="border rounded pa-4">
         <!-- テーブルヘッダー -->
         <div class="mb-3 bg-gray-200 px-4 pb-1 rounded">
           <v-row>
@@ -120,18 +120,14 @@ const monthOptions = generateMonthOptions()
               <div class="text-body-2">理由</div>
             </v-col>
             <v-col cols="1" class="py-2">
-              <div class="text-body-2">操作</div>
+              <div class="text-body-2" />
             </v-col>
           </v-row>
           <v-divider class="mt-2" />
         </div>
 
         <!-- 未払い項目 -->
-        <div
-          v-for="(item, index) in unpaidItems"
-          :key="item.id"
-          class="unpaid-item mb-3"
-        >
+        <div v-for="(item, index) in unpaidItems" :key="item.id" class="mb-3">
           <v-row align="center">
             <!-- 発注先 -->
             <v-col cols="3">
@@ -215,7 +211,6 @@ const monthOptions = generateMonthOptions()
             <!-- 削除ボタン -->
             <v-col cols="1" class="d-flex justify-center">
               <v-btn
-                v-if="unpaidItems.length > 1"
                 icon="mdi-delete-outline"
                 color="error"
                 variant="text"
@@ -239,8 +234,8 @@ const monthOptions = generateMonthOptions()
             追加する
           </v-btn>
         </div>
-      </v-card-text>
-    </v-card>
+      </div>
+    </div>
 
     <!-- アクションボタン -->
     <div class="d-flex justify-center gap-4">
