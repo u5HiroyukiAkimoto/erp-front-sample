@@ -4,11 +4,12 @@ import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
+const orderId = route.params.order_id as string
 
 useYearMonthRedirect(
   year,
   month,
-  `/reports/${route.params.order_id}/{year}/{month}/unpaid/edit`
+  `/reports/${orderId}/${year}/${month}/unpaid/edit`
 )
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
@@ -20,7 +21,7 @@ onMounted(async () => {
     },
     {
       title: '完成未成報告書詳細',
-      to: `/reports/${route.params.order_id}/${year}/${month}`,
+      to: `/reports/${orderId}/${year}/${month}`,
     },
     {
       title: '未払処理編集',
@@ -32,10 +33,7 @@ const unpaidStore = useUnpaidStore()
 const { constructionFinancialDetail } = storeToRefs(unpaidStore)
 
 const reportName = computed(
-  () =>
-    `オーダーID: ${
-      constructionFinancialDetail.value?.orderId || route.params.order_id
-    }`
+  () => `オーダーID: ${constructionFinancialDetail.value?.orderId}`
 )
 </script>
 
