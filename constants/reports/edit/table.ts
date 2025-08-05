@@ -1,13 +1,13 @@
 export const REPORTS_EDIT_TABLE_HEADERS = [
   {
     title: 'ステータス',
-    value: 'status',
+    value: 'isDone',
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
   {
     title: '工事名',
-    value: 'orderName',
+    value: 'constructionName',
     headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
@@ -19,26 +19,26 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
   },
   {
     title: '外注費',
-    value: 'subcontractorCost',
+    value: 'outsourcingCost',
     align: 'center',
     headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
     children: [
       {
-        title: '当月発生',
-        value: 'subcontractingCostMonthly',
+        title: '当月',
+        value: 'outsourcingCost',
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
-        value: 'subcontractingCostCumulative',
+        value: 'outsourcingCumulative',
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
-        value: 'subcontractingCostUnpaid',
+        value: 'outsourcingUnpaid',
         headerProps: { class: '!bg-primary-ldark text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
@@ -52,20 +52,20 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
     children: [
       {
-        title: '当月発生',
-        value: 'materialCostMonthly',
+        title: '当月',
+        value: 'materialCost',
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '累計',
-        value: 'materialCostCumulative',
+        value: 'materialCumulative',
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
       {
         title: '未払',
-        value: 'materialCostUnpaid',
+        value: 'materialUnpaid',
         headerProps: { class: '!bg-primary-light text-nowrap' },
         cellProps: { class: 'text-nowrap' },
       },
@@ -78,9 +78,15 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
+    title: '計上日',
+    value: 'recordingDate',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
     title: '備考',
     value: 'remarks',
-    headerProps: { class: '!bg-primary-light text-nowrap' },
+    headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
 ] as const

@@ -2,11 +2,9 @@
 import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 
 const route = useRoute()
-// パスパラメータから年月を取得（必須パラメータとして扱う）
 const year = route.params.year as string
 const month = route.params.month as string
 
-// 年月の妥当性チェックと自動リダイレクト
 useYearMonthRedirect(
   year,
   month,
@@ -30,10 +28,15 @@ onMounted(async () => {
   ]
 })
 
-const reportEditStore = useReportEditStore()
-const { report } = storeToRefs(reportEditStore)
+const inspectionStore = useInspectionStore()
+const { constructionFinancialDetail } = storeToRefs(inspectionStore)
 
-const reportName = computed(() => report.value?.orderName)
+const reportName = computed(
+  () =>
+    `オーダーID: ${
+      constructionFinancialDetail.value?.orderId || route.params.id
+    }`
+)
 </script>
 
 <template>
@@ -51,7 +54,7 @@ const reportName = computed(() => report.value?.orderName)
           完成未成報告書詳細
         </v-card-title>
         <v-card-text class="pa-4">
-          <ContainersReportsEditTable />
+          <ContainersReportsEditInspectionTable />
         </v-card-text>
       </v-card>
 
@@ -62,7 +65,7 @@ const reportName = computed(() => report.value?.orderName)
           仕掛処理
         </v-card-title>
         <v-card-text class="pa-4">
-          <ContainersReportsEditInspectionCard />
+          <ContainersReportsEditInspectionForm />
         </v-card-text>
       </v-card>
     </v-card-item>
