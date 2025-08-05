@@ -68,7 +68,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     try {
       // TODO: パラメータに応じてクエリパラメータを構築
       const queryParams = new URLSearchParams()
-      if (params?.id) queryParams.append('order_id', params.id)
+      if (params?.id) queryParams.append('construction_financial_id', params.id)
       if (params?.year) queryParams.append('year', params.year)
       if (params?.month) queryParams.append('month', params.month)
 
