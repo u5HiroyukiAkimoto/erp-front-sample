@@ -59,8 +59,10 @@ const handleCancel = () => {
 
 const currentValues = computed(() => {
   return {
-    materialCost: constructionFinancialDetail.value?.materialCumulative || 0,
-    outsourcingCost: constructionFinancialDetail.value?.outsourcingCumulative || 0,
+    materialCumulative:
+      constructionFinancialDetail.value?.materialCumulative || 0,
+    outsourcingCumulative:
+      constructionFinancialDetail.value?.outsourcingCumulative || 0,
   }
 })
 </script>
@@ -68,8 +70,8 @@ const currentValues = computed(() => {
 <template>
   <UiReportsEditInspectionForm
     :items="inspectionForm"
-    :current-material-cost="currentValues.materialCost"
-    :current-outsourcing-cost="currentValues.outsourcingCost"
+    :current-material-cumulative="currentValues.materialCumulative"
+    :current-outsourcing-cumulative="currentValues.outsourcingCumulative"
     :is-loading
     @save="handleSave"
     @cancel="handleCancel"

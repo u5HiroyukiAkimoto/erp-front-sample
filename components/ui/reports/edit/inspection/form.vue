@@ -3,8 +3,8 @@ import type { InspectionFormProps } from '@/components/containers/reports/edit/i
 import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
 
 withDefaults(defineProps<InspectionFormProps>(), {
-  currentMaterialCost: 0,
-  currentOutsourcingCost: 0,
+  materialCumulative: 0,
+  outsourcingCumulative: 0,
 })
 
 const isLoading = defineModel<boolean>('isLoading', {
@@ -48,18 +48,18 @@ const handleSave = () => {
     <v-form v-model="formValid" @submit.prevent="handleSave">
       <!-- 現在値表示 -->
       <div
-        v-if="currentMaterialCost > 0 || currentOutsourcingCost > 0"
+        v-if="materialCumulative > 0 || outsourcingCumulative > 0"
         class="mt-4"
       >
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の外注費: {{ formatCurrency(currentOutsourcingCost) }}円
+              現在の外注費累計: {{ formatCurrency(outsourcingCumulative) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の材料費: {{ formatCurrency(currentMaterialCost) }}円
+              現在の材料費累計: {{ formatCurrency(materialCumulative) }}円
             </div>
           </v-col>
         </v-row>
