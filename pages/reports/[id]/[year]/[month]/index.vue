@@ -38,22 +38,27 @@ const {
   hasPendingRecords,
   hasCompletedRecords,
 } = storeToRefs(reportEditStore)
+const { fetchConstructionFinancial, resetStore } = reportEditStore
 
 // ページ読み込み時にデータを取得
 const loading = ref(true)
 onMounted(async () => {
-  try {
-    await reportEditStore.fetchConstructionFinancial({ id, year, month })
-  } catch (error) {
-    console.error('データの取得に失敗しました:', error)
-  } finally {
-    loading.value = false
-  }
+  await fetchConstructionFinancialData()
 })
 
-// ページ離脱時にストアをリセット
+const fetchConstructionFinancialData = async () => {
+  loading.value = true
+  try {
+    await fetchConstructionFinancial({ id, year, month })
+  } catch (error) {
+    console.error('データの取得に失敗:', error)
+    useSnackbarStore().showError('データの取得に失敗しました', 5000)
+  }
+  loading.value = false
+}
+
 onUnmounted(() => {
-  reportEditStore.resetStore()
+  resetStore()
 })
 
 // 工事名は最初のレコードから取得（全レコードで同じorder_idのため）
