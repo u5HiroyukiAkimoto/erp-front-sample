@@ -64,57 +64,50 @@ const orderName = computed(() => {
 </script>
 
 <template>
-  <div v-if="loading" class="d-flex justify-center align-center py-8">
-    <v-progress-circular indeterminate color="primary" />
-    <span class="ml-4">データを読み込み中...</span>
-  </div>
+  <UiLoading :is-fetching="loading" />
 
-  <div v-else>
-    <v-card class="mb-4">
-      <v-card-item>
-        <v-card-title class="mb-2">
-          <span class="border-l-4 border-primary-dark pl-2 mr-2">
-            {{ orderName }} の完成未成報告書詳細
-          </span>
-        </v-card-title>
+  <v-card class="mb-4">
+    <v-card-item>
+      <v-card-title class="mb-2">
+        <span class="border-l-4 border-primary-dark pl-2 mr-2">
+          {{ orderName }} の完成未成報告書詳細
+        </span>
+      </v-card-title>
 
-        <div v-if="!hasPendingRecords" class="mb-4">
-          <v-alert
-            text="仕掛処理前のレコードがありません。"
-            type="info"
-            variant="tonal"
-          />
+      <div v-if="!hasPendingRecords" class="mb-4">
+        <v-alert
+          text="仕掛処理前のレコードがありません。"
+          type="info"
+          variant="tonal"
+        />
+      </div>
+
+      <div v-if="hasPendingRecords" class="mb-4">
+        <div class="mb-4">
+          <UiReportsEditProcessButtons />
         </div>
 
-        <div v-if="hasPendingRecords" class="mb-4">
-          <div class="mb-4">
-            <UiReportsEditProcessButtons />
-          </div>
-
-          <div class="mb-8">
-            <ContainersReportsEditTable :records="pendingRecords" />
-          </div>
-
-          <ContainersReportsEditButtons />
+        <div class="mb-8">
+          <ContainersReportsEditTable :records="pendingRecords" />
         </div>
-      </v-card-item>
 
-      <v-card-item v-if="hasCompletedRecords">
-        <v-card-subtitle class="mb-2">
-          <span class="border-l-4 border-primary-dark pl-2 mr-2">
-            仕掛処理後の完成未成報告書詳細
-          </span>
-        </v-card-subtitle>
+        <ContainersReportsEditButtons />
+      </div>
+    </v-card-item>
 
-        <ContainersReportsEditInspectionTable :records="completedRecords" />
-      </v-card-item>
-    </v-card>
+    <v-card-item v-if="hasCompletedRecords">
+      <v-card-subtitle class="mb-2">
+        仕掛処理後の完成未成報告書詳細
+      </v-card-subtitle>
 
-    <div>
-      <v-btn color="primaryDark" class="mt-4" @click="safeBack()">
-        <v-icon left class="mr-2">mdi-arrow-left</v-icon>
-        戻る
-      </v-btn>
-    </div>
+      <ContainersReportsEditInspectionTable :records="completedRecords" />
+    </v-card-item>
+  </v-card>
+
+  <div>
+    <v-btn color="primaryDark" class="mt-4" @click="safeBack()">
+      <v-icon left class="mr-2">mdi-arrow-left</v-icon>
+      戻る
+    </v-btn>
   </div>
 </template>
