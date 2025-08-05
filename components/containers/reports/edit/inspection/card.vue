@@ -59,8 +59,8 @@ const handleCancel = () => {
 
 const currentValues = computed(() => {
   return {
-    materialCost: constructionFinancialDetail.value?.materialCost || 0,
-    outsourcingCost: constructionFinancialDetail.value?.outsourcingCost || 0,
+    materialCost: constructionFinancialDetail.value?.materialCumulative || 0,
+    outsourcingCost: constructionFinancialDetail.value?.outsourcingCumulative || 0,
   }
 })
 </script>
