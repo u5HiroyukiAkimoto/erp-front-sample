@@ -65,7 +65,7 @@ const reportName = computed(
           仕掛処理
         </v-card-title>
         <v-card-text class="pa-4">
-          <ContainersReportsEditInspectionCard />
+          <ContainersReportsEditInspectionForm />
         </v-card-text>
       </v-card>
     </v-card-item>

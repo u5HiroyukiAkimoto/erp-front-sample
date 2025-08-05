@@ -6,7 +6,6 @@ export type InspectionFormData = {
 }
 
 export type InspectionFormProps = {
-  materialCumulative?: number
-  outsourcingCumulative?: number
-  loading?: boolean
+  currentMaterialCumulative: number
+  currentOutsourcingCumulative: number
 }
