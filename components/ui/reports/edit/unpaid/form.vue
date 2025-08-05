@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 import { UNPAID_CATEGORY_OPTIONS } from '@/components/containers/reports/edit/unpaid/types'
 
@@ -74,18 +75,11 @@ const handleSave = () => {
 // 月選択の年月オプションを生成（現在月から1年後まで）
 const generateMonthOptions = () => {
   const options = []
-  const currentDate = new Date()
 
   for (let i = 0; i <= 12; i++) {
-    const date = new Date(
-      currentDate.getFullYear(),
-      currentDate.getMonth() + i,
-      1
-    )
-    const year = date.getFullYear()
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    const value = `${year}-${month}`
-    const label = `${year}年${month}月`
+    const date = dayjs().add(i, 'month')
+    const value = date.format('YYYY-MM')
+    const label = date.format('YYYY年MM月')
 
     options.push({ label, value })
   }
@@ -100,9 +94,9 @@ const monthOptions = generateMonthOptions()
   <v-form v-model="formValid" @submit.prevent="handleSave">
     <!-- 未払い処理セクション -->
     <div class="mb-6">
-      <div class="border rounded pa-4">
+      <div class="border rounded py-3">
         <!-- テーブルヘッダー -->
-        <div class="mb-3 bg-gray-200 px-4 pb-1 rounded">
+        <div class="mb-3 bg-gray-200 px-4 pb-1 rounded-t">
           <v-row>
             <v-col cols="3" class="py-2">
               <div class="text-body-2">発注先</div>
@@ -223,7 +217,7 @@ const monthOptions = generateMonthOptions()
         </div>
 
         <!-- 追加ボタン -->
-        <div class="d-flex justify-center mt-6">
+        <div class="d-flex justify-center">
           <v-btn
             color="primaryDark"
             variant="outlined"
