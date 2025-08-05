@@ -18,3 +18,5 @@ export type ConstructionFinancialRecord = {
 }
 
 export type GetConstructionFinancialApiResponse = ConstructionFinancialRecord[]
+export type ConstructionFinancialDetailApi = ConstructionFinancialRecord
+

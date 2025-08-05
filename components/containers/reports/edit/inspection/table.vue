@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
-
-type Props = {
-  records: ConstructionFinancialData[]
-}
-
-const { records } = defineProps<Props>()
+const inspectionStore = useInspectionStore()
+const { constructionFinancialDetail } = storeToRefs(inspectionStore)
 
 const loading = ref(false)
+
+const records = computed(() => {
+  return constructionFinancialDetail.value
+    ? [constructionFinancialDetail.value]
+    : []
+})
 </script>
 
 <template>
-  <UiReportsEditTable :records="records" :loading="loading" />
+  <UiReportsEditTable :records :loading />
 </template>

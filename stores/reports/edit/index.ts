@@ -1,9 +1,6 @@
 // TODO: 実際のAPI実装時にコメントアウトを解除
 // import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
-import type {
-  ConstructionFinancialData,
-  InspectionUpdateParams,
-} from '@/stores/reports/edit/types'
+import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
   // TODO: 実際のAPI実装時にコメントアウトを解除
@@ -59,13 +56,6 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const completedRecords = computed(() =>
     constructionFinancial.value.filter((record) => record.isDone)
   )
-
-  const initInspectionFormData: InspectionUpdateParams = {
-    materialCost: 0,
-    outsourcingCost: 0,
-  }
-
-  const inspectionFormData = ref<InspectionUpdateParams>(initInspectionFormData)
 
   // レコードが存在するかどうか
   const hasRecords = computed(() => constructionFinancial.value.length > 0)
@@ -140,51 +130,19 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     }
   }
 
-  // 仕掛処理の保存
-  const saveInspection = async ({
-    id,
-    year,
-    month,
-  }: {
-    id: string
-    year: string
-    month: string
-  }) => {
-    try {
-      // TODO: API呼び出しの実装
-      console.log('仕掛処理API呼び出し:', {
-        id,
-        year,
-        month,
-        data: inspectionFormData.value,
-      })
-
-      // 成功時にデータを再取得
-      await fetchConstructionFinancial({ id, year, month })
-
-      return true
-    } catch (error) {
-      console.error('仕掛処理の保存に失敗しました:', error)
-      throw error
-    }
-  }
-
   // ストアのリセット
   const resetStore = () => {
     constructionFinancial.value = []
-    inspectionFormData.value = { ...initInspectionFormData }
   }
 
   return {
     constructionFinancial,
     pendingRecords,
     completedRecords,
-    inspectionFormData,
     hasRecords,
     hasPendingRecords,
     hasCompletedRecords,
     fetchConstructionFinancial,
-    saveInspection,
     resetStore,
   }
 })

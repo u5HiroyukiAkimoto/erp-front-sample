@@ -15,8 +15,3 @@ export type ConstructionFinancialData = {
   createdAt: string
   updatedAt: string
 }
-
-export type InspectionUpdateParams = {
-  materialCost: number
-  outsourcingCost: number
-}
