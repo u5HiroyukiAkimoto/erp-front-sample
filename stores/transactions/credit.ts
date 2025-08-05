@@ -74,7 +74,7 @@ export const useCreditStore = defineStore('credit', () => {
     formData.value.taxRate = taxRate
   }
 
-  // 入金予定日を更新するアクション
+  // 現金入金予定日を更新するアクション
   const updateExpectedCreditDate = (expectedCreditDate: string) => {
     formData.value.expectedCreditDate = expectedCreditDate
   }
