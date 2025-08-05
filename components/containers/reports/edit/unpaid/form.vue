@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const unpaidStore = useUnpaidStore()
-const { constructionFinancialDetail, unpaidForm } = storeToRefs(unpaidStore)
+const { unpaidForm } = storeToRefs(unpaidStore)
 const { fetchConstructionFinancialDetail, updateUnpaid } = unpaidStore
 
 const { showError, showSuccess } = useSnackbarStore()
@@ -55,23 +55,12 @@ const handleSave = async () => {
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
-
-const currentValues = computed(() => {
-  return {
-    materialCumulative:
-      constructionFinancialDetail.value?.materialCumulative || 0,
-    outsourcingCumulative:
-      constructionFinancialDetail.value?.outsourcingCumulative || 0,
-  }
-})
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
     v-model:items="unpaidForm.items"
     v-model:is-loading="isLoading"
-    :current-material-cumulative="currentValues.materialCumulative"
-    :current-outsourcing-cumulative="currentValues.outsourcingCumulative"
     @save="handleSave"
     @cancel="handleCancel"
   />

@@ -17,19 +17,25 @@ const constructionFinancialId = computed(() =>
 </script>
 
 <template>
-  <div class="flex justify-end items-center gap-2">
+  <div class="d-flex justify-end align-center gap-3">
     <v-btn
-      color="primaryDark"
+      color="primary"
+      variant="elevated"
+      prepend-icon="mdi-hammer-wrench"
       :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/inspection/edit`"
       :disabled="!hasPendingRecords"
+      size="large"
     >
       仕掛処理をする
     </v-btn>
 
     <v-btn
       color="primaryDark"
+      variant="elevated"
+      prepend-icon="mdi-credit-card-outline"
       :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/unpaid/edit`"
       :disabled="!hasPendingRecords"
+      size="large"
     >
       未払処理をする
     </v-btn>

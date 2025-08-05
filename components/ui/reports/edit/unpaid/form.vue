@@ -1,14 +1,6 @@
 <script setup lang="ts">
-import type {
-  UnpaidFormProps,
-  UnpaidItem,
-} from '@/components/containers/reports/edit/unpaid/types'
+import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 import { UNPAID_CATEGORY_OPTIONS } from '@/components/containers/reports/edit/unpaid/types'
-
-withDefaults(defineProps<UnpaidFormProps>(), {
-  currentMaterialCumulative: 0,
-  currentOutsourcingCumulative: 0,
-})
 
 const isLoading = defineModel<boolean>('isLoading', {
   default: false,
@@ -23,9 +15,6 @@ const emit = defineEmits<{
   save: []
   cancel: []
 }>()
-
-// 数値フォーマット
-const formatCurrency = (value: number) => value.toLocaleString()
 
 // フォームの妥当性
 const formValid = ref(false)
@@ -108,64 +97,44 @@ const monthOptions = generateMonthOptions()
 </script>
 
 <template>
-  <div>
-    <v-form v-model="formValid" @submit.prevent="handleSave">
-      <!-- 現在値表示 -->
-      <div
-        v-if="currentMaterialCumulative > 0 || currentOutsourcingCumulative > 0"
-        class="mt-4 mb-6"
-      >
-        <v-row>
-          <v-col cols="12" md="6">
-            <div class="text-body-2 text-grey-darken-1">
-              現在の外注費累計:
-              {{ formatCurrency(currentOutsourcingCumulative) }}円
-            </div>
-          </v-col>
-          <v-col cols="12" md="6">
-            <div class="text-body-2 text-grey-darken-1">
-              現在の材料費累計:
-              {{ formatCurrency(currentMaterialCumulative) }}円
-            </div>
-          </v-col>
-        </v-row>
-      </div>
-
-      <!-- 未払い処理テーブル -->
-      <div class="mb-6">
-        <h4 class="text-lg font-semibold mb-4">未払い処理</h4>
-
-        <!-- ヘッダー -->
-        <v-row class="mb-2">
-          <v-col cols="12" md="3">
-            <div class="text-sm font-medium text-grey-darken-2">発注先</div>
-          </v-col>
-          <v-col cols="12" md="2">
-            <div class="text-sm font-medium text-grey-darken-2">
-              金額（税抜）
-            </div>
-          </v-col>
-          <v-col cols="12" md="2">
-            <div class="text-sm font-medium text-grey-darken-2">
-              区分（材料費/外注費）
-            </div>
-          </v-col>
-          <v-col cols="12" md="2">
-            <div class="text-sm font-medium text-grey-darken-2">入金予定月</div>
-          </v-col>
-          <v-col cols="12" md="2">
-            <div class="text-sm font-medium text-grey-darken-2">理由</div>
-          </v-col>
-          <v-col cols="12" md="1">
-            <div class="text-sm font-medium text-grey-darken-2">操作</div>
-          </v-col>
-        </v-row>
+  <v-form v-model="formValid" @submit.prevent="handleSave">
+    <!-- 未払い処理セクション -->
+    <v-card variant="plain" class="mb-6">
+      <v-card-text class="border">
+        <!-- テーブルヘッダー -->
+        <div class="mb-3 bg-gray-200 px-4 pb-1 rounded">
+          <v-row>
+            <v-col cols="3" class="py-2">
+              <div class="text-body-2">発注先</div>
+            </v-col>
+            <v-col cols="2" class="py-2">
+              <div class="text-body-2">金額（税抜）</div>
+            </v-col>
+            <v-col cols="2" class="py-2">
+              <div class="text-body-2">区分（材料費/外注費）</div>
+            </v-col>
+            <v-col cols="2" class="py-2">
+              <div class="text-body-2">入金予定月</div>
+            </v-col>
+            <v-col cols="2" class="py-2">
+              <div class="text-body-2">理由</div>
+            </v-col>
+            <v-col cols="1" class="py-2">
+              <div class="text-body-2">操作</div>
+            </v-col>
+          </v-row>
+          <v-divider class="mt-2" />
+        </div>
 
         <!-- 未払い項目 -->
-        <div v-for="(item, index) in unpaidItems" :key="item.id" class="mb-3">
-          <v-row>
+        <div
+          v-for="(item, index) in unpaidItems"
+          :key="item.id"
+          class="unpaid-item mb-3"
+        >
+          <v-row align="center">
             <!-- 発注先 -->
-            <v-col cols="12" md="3">
+            <v-col cols="3">
               <v-text-field
                 v-model="item.supplier"
                 variant="outlined"
@@ -179,7 +148,7 @@ const monthOptions = generateMonthOptions()
             </v-col>
 
             <!-- 金額（税抜） -->
-            <v-col cols="12" md="2">
+            <v-col cols="2">
               <v-text-field
                 v-model.number="item.amount"
                 variant="outlined"
@@ -197,7 +166,7 @@ const monthOptions = generateMonthOptions()
             </v-col>
 
             <!-- 区分 -->
-            <v-col cols="12" md="2">
+            <v-col cols="2">
               <v-select
                 v-model="item.category"
                 :items="UNPAID_CATEGORY_OPTIONS"
@@ -212,7 +181,7 @@ const monthOptions = generateMonthOptions()
             </v-col>
 
             <!-- 入金予定月 -->
-            <v-col cols="12" md="2">
+            <v-col cols="2">
               <v-select
                 v-model="item.expectedPaymentMonth"
                 :items="monthOptions"
@@ -229,7 +198,7 @@ const monthOptions = generateMonthOptions()
             </v-col>
 
             <!-- 理由 -->
-            <v-col cols="12" md="2">
+            <v-col cols="2">
               <v-text-field
                 v-model="item.reason"
                 variant="outlined"
@@ -244,10 +213,10 @@ const monthOptions = generateMonthOptions()
             </v-col>
 
             <!-- 削除ボタン -->
-            <v-col cols="12" md="1" class="d-flex align-center">
+            <v-col cols="1" class="d-flex justify-center">
               <v-btn
                 v-if="unpaidItems.length > 1"
-                icon="mdi-delete"
+                icon="mdi-delete-outline"
                 color="error"
                 variant="text"
                 size="small"
@@ -255,42 +224,47 @@ const monthOptions = generateMonthOptions()
               />
             </v-col>
           </v-row>
+          <v-divider v-if="index < unpaidItems.length - 1" class="my-3" />
         </div>
 
         <!-- 追加ボタン -->
-        <div class="d-flex justify-center mt-4">
+        <div class="d-flex justify-center mt-6">
           <v-btn
-            color="grey-lighten-1"
+            color="primaryDark"
             variant="outlined"
             prepend-icon="mdi-plus"
+            :disabled="isLoading"
             @click="addUnpaidItem"
           >
             追加する
           </v-btn>
         </div>
-      </div>
+      </v-card-text>
+    </v-card>
 
-      <!-- アクションボタン -->
-      <div class="d-flex justify-center gap-3 mt-8">
-        <v-btn
-          color="grey-lighten-1"
-          variant="outlined"
-          size="large"
-          @click="emit('cancel')"
-        >
-          キャンセル
-        </v-btn>
+    <!-- アクションボタン -->
+    <div class="d-flex justify-center gap-4">
+      <v-btn
+        color="grey"
+        variant="outlined"
+        size="large"
+        min-width="120"
+        :disabled="isLoading"
+        @click="emit('cancel')"
+      >
+        キャンセル
+      </v-btn>
 
-        <v-btn
-          color="primaryDark"
-          size="large"
-          :disabled="!formValid || unpaidItems.length === 0"
-          :loading="isLoading"
-          type="submit"
-        >
-          未払いを登録する
-        </v-btn>
-      </div>
-    </v-form>
-  </div>
+      <v-btn
+        color="primaryDark"
+        size="large"
+        min-width="160"
+        :disabled="!formValid || unpaidItems.length === 0"
+        :loading="isLoading"
+        type="submit"
+      >
+        未払いを登録する
+      </v-btn>
+    </div>
+  </v-form>
 </template>
