@@ -14,8 +14,8 @@ const isLoading = defineModel<boolean>('isLoading', {
 // defineModelを使用してv-modelを簡潔に定義
 const items = defineModel<InspectionFormData>('items', {
   default: {
-    material_cost: 0,
-    outsourcing_cost: 0,
+    materialCost: 0,
+    outsourcingCost: 0,
   },
 })
 
