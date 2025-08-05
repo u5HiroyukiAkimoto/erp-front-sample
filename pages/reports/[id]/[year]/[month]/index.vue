@@ -63,6 +63,16 @@ const reportName = computed(() => report.value?.orderName)
 
       <ContainersReportsEditButtons />
     </v-card-item>
+
+    <v-card-item>
+      <v-card-subtitle class="mb-2">
+        <span class="border-l-4 border-primary-dark pl-2 mr-2">
+          仕掛処理後の完成未成報告書詳細
+        </span>
+      </v-card-subtitle>
+
+        <ContainersReportsEditInspectionTable />
+    </v-card-item>
   </v-card>
 
   <div>
