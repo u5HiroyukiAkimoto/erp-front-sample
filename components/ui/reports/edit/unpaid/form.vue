@@ -2,6 +2,7 @@
 import dayjs from 'dayjs'
 import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 import { UNPAID_CATEGORY_OPTIONS } from '@/components/containers/reports/edit/unpaid/types'
+import { useUnpaidValidation } from '@/composables/reports/use-unpaid-validation'
 
 const isLoading = defineModel<boolean>('isLoading', {
   default: false,
@@ -19,6 +20,12 @@ const emit = defineEmits<{
 
 // フォームの妥当性
 const formValid = ref(false)
+
+// バリデーション用composable
+const { validationRules } = useUnpaidValidation()
+
+// バリデーションルールのエイリアス（テンプレートでの使用を簡潔にするため）
+const rules = validationRules
 
 // 簡単なUUID生成関数
 const generateId = () => {
@@ -41,21 +48,6 @@ const addUnpaidItem = () => {
 // 項目を削除
 const removeUnpaidItem = (index: number) => {
   unpaidItems.value.splice(index, 1)
-}
-
-// バリデーションルール
-const rules = {
-  required: (value: string | number) => {
-    if (typeof value === 'string') {
-      return !!value || '必須項目です'
-    }
-    return value > 0 || '0より大きい値を入力してください'
-  },
-  supplier: (value: string) => !!value.trim() || '発注先を入力してください',
-  amount: (value: number) => value > 0 || '0より大きい金額を入力してください',
-  expectedPaymentMonth: (value: string) =>
-    !!value || '入金予定月を選択してください',
-  reason: (value: string) => !!value.trim() || '理由を入力してください',
 }
 
 // 初期項目を追加（空の状態の場合）
