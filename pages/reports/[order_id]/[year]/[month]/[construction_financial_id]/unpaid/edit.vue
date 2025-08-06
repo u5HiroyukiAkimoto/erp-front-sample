@@ -34,13 +34,16 @@ onMounted(async () => {
   await fetchConstructionFinancialData()
 })
 
+const loading = ref(true)
 const fetchConstructionFinancialData = async () => {
+  loading.value = true
   try {
     await fetchConstructionFinancial({ orderId, year, month })
   } catch (error) {
     console.error('データの取得に失敗:', error)
     useSnackbarStore().showError('データの取得に失敗しました', 5000)
   }
+  loading.value = false
 }
 
 const reportName = computed(
@@ -62,7 +65,7 @@ const reportName = computed(
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細
         </v-card-title>
-        <ContainersReportsEditUnpaidTable />
+        <ContainersReportsEditUnpaidTable :loading />
       </v-card>
 
       <!-- 未払処理セクション -->
@@ -73,7 +76,7 @@ const reportName = computed(
           >
           未払処理
         </v-card-title>
-        <ContainersReportsEditUnpaidForm />
+        <ContainersReportsEditUnpaidForm :loading />
       </v-card>
     </v-card-item>
   </v-card>

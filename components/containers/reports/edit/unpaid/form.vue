@@ -17,20 +17,23 @@ onMounted(async () => {
   await fetchUnpaidDetail()
 })
 
-const isLoading = ref(true)
+const loading = defineModel('loading', {
+  type: Boolean,
+  default: false,
+})
 const fetchUnpaidDetail = async () => {
   if (!constructionFinancialId) {
     showError('完成未成IDが取得できませんでした', 5000)
     return
   }
-  isLoading.value = true
+  loading.value = true
   try {
     await getUnpaidDebit(constructionFinancialId)
   } catch (error) {
     console.error('データの取得に失敗:', error)
     showError('データの取得に失敗しました', 5000)
   } finally {
-    isLoading.value = false
+    loading.value = false
   }
 }
 
@@ -41,6 +44,7 @@ const handleSave = async () => {
     return
   }
 
+  loading.value = true
   try {
     await updateUnpaidDebit(constructionFinancialId)
     showSuccess('未払処理を保存しました', 3000)
@@ -50,6 +54,7 @@ const handleSave = async () => {
     console.error('保存に失敗しました:', error)
     showError('保存に失敗しました。もう一度お試しください。', 5000)
   }
+  loading.value = false
 }
 
 // キャンセル処理
@@ -73,7 +78,7 @@ const convertToUnpaidItem = computed<UnpaidItem[]>(() => {
 <template>
   <UiReportsEditUnpaidForm
     v-model:items="convertToUnpaidItem"
-    v-model:is-loading="isLoading"
+    v-model:is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"
   />
