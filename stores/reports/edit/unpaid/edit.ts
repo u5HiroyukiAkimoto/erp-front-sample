@@ -35,13 +35,15 @@ const initialUnpaidDebit: UnpaidDebit[] = [
 ]
 
 export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
-  const { get, post, put, delete: del } = useAuthenticatedFetch()
+  // eslint-disable-next-line no-unused-vars
+  const { get: _get, post, put, delete: del } = useAuthenticatedFetch()
 
   // 編集中の未払いデータ
   const unpaidDebit = ref<UnpaidDebit[]>([...initialUnpaidDebit])
 
   // APIレスポンスをフロントエンド用データに変換
-  const transformApiResponse = (apiData: UnpaidDebitApi[]): UnpaidDebit[] => {
+  // eslint-disable-next-line no-unused-vars
+  const _transformApiResponse = (apiData: UnpaidDebitApi[]): UnpaidDebit[] => {
     return apiData.map((item) => ({
       id: item.id,
       order: {
@@ -101,14 +103,72 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
    * 指定された未払いの詳細を取得
    */
   const getUnpaidDebit = async (
-    unpaidDebitId: string
+    // eslint-disable-next-line no-unused-vars
+    _unpaidDebitId: string
   ): Promise<UnpaidDebit[]> => {
-    const response = await get<UnpaidDebitApi[]>(
-      `/v1/unpaid-debits/${unpaidDebitId}`
-    )
-    const transformedData = transformApiResponse(response)
-    unpaidDebit.value = transformedData
-    return transformedData
+    // TODO: 一時的なダミーデータ（API実装後に削除）
+    const dummyData: UnpaidDebit[] = [
+      {
+        id: 1,
+        order: {
+          id: 1,
+          code: 'ORD-001',
+          name: '◯◯ビル新築工事',
+        },
+        payee: {
+          id: 1,
+          name: '◯◯電気株式会社',
+          code: 'SUP-001',
+        },
+        expectedAmount: 150000,
+        actualAmount: 0,
+        profit: 0,
+        categoryId: 1,
+        dueDate: '2025-09',
+        reason: '材料費の支払い遅延',
+        employeeId: 1,
+        lastName: '山田',
+        firstName: '太郎',
+        createdAt: '2025-08-01T10:00:00',
+        updatedAt: '2025-08-01T10:00:00',
+      },
+      {
+        id: 2,
+        order: {
+          id: 1,
+          code: 'ORD-001',
+          name: '◯◯ビル新築工事',
+        },
+        payee: {
+          id: 2,
+          name: '◯◯建設株式会社',
+          code: 'SUP-002',
+        },
+        expectedAmount: 250000,
+        actualAmount: 0,
+        profit: 0,
+        categoryId: 2,
+        dueDate: '2025-10',
+        reason: '外注費の支払い遅延',
+        employeeId: 1,
+        lastName: '山田',
+        firstName: '太郎',
+        createdAt: '2025-08-01T11:00:00',
+        updatedAt: '2025-08-01T11:00:00',
+      },
+    ]
+
+    // ダミーデータを設定
+    unpaidDebit.value = dummyData
+    return dummyData
+
+    // 実際のAPI呼び出し（現在はコメントアウト）
+    // const response = await _get<UnpaidDebitApi[]>(
+    //   `/v1/unpaid-debits/${_unpaidDebitId}`
+    // )
+    // const transformedData = _transformApiResponse(response)
+    // unpaidDebit.value = transformedData
+    // return transformedData
   }
 
   /**
