@@ -12,9 +12,8 @@ export const INVOICE_TYPE_OPTIONS = [
 ] as const
 
 export const CREDIT_CATEGORY_OPTIONS = [
-  { label: '-', value: 2 },
   { label: '未成工事受入金', value: 1 },
-  { label: '完成工事高', value: 3 },
+  { label: '完成工事高', value: 2 },
 ] as const
 
 export const DEBIT_CATEGORY_OPTIONS = [

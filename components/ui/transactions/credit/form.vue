@@ -68,13 +68,25 @@ const handleSubmit = () => {
 }
 
 const categoryLabel = computed(() => {
-  // 請求種別が未選択の場合
-  if (!formData.value.invoiceTypeId) return '-'
-  // valueに対応するlabelを検索
-  const category = CREDIT_CATEGORY_OPTIONS.find(
-    (option) => option.value === formData.value.invoiceTypeId
-  )
-  return category?.label || '-'
+  switch (formData.value.invoiceTypeId) {
+    case 1:
+      // 着手金の場合は「未成工事受入金」
+      return (
+        CREDIT_CATEGORY_OPTIONS.find((option) => option.value === 1)?.label ||
+        '-'
+      )
+    case 2:
+      // 中間金の場合は表示なし
+      return '-'
+    case 3:
+      // 完了の場合は「完成工事高」
+      return (
+        CREDIT_CATEGORY_OPTIONS.find((option) => option.value === 2)?.label ||
+        '-'
+      )
+    default:
+      return '-'
+  }
 })
 
 const TEXT_AREA_MAX_LENGTH = 512
