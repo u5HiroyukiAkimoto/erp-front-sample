@@ -21,15 +21,10 @@ const emit = defineEmits<{
 const { validationRules } = useUnpaidValidation()
 const rules = validationRules
 
-// 簡単なUUID生成関数
-const generateId = () => {
-  return Date.now().toString(36) + Math.random().toString(36).substr(2)
-}
-
 // 新しい項目を追加
 const addUnpaidItem = () => {
   const newItem: UnpaidItem = {
-    id: generateId(),
+    id: useId(),
     supplier: '',
     amount: 0,
     category: 'material',
