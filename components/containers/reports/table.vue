@@ -17,8 +17,8 @@ const onClickRow = (item: ReportsData) => {
   const [month, date]: string[] = dayjs(item.recordingDate)
     .format('YYYY-MM')
     .split('-')
-  const order_id: number = item.orderId
-  router.push(`/reports/${order_id}/${month}/${date}`)
+  const orderId: number = item.orderId
+  router.push(`/reports/${orderId}/${month}/${date}`)
 }
 
 const BASE_PER_PAGE = 25
