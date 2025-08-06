@@ -2,9 +2,6 @@
  * 未払いAPI関連の型定義
  */
 
-// 共通レスポンス型
-export type CommonSuccessResponse = Record<string, unknown>
-
 export type ErrorResponse = {
   code: string
   message: string
