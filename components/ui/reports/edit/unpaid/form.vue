@@ -77,22 +77,22 @@ const monthOptions = generateMonthOptions()
         <!-- テーブルヘッダー -->
         <div class="mb-3 bg-gray-200 px-4 pb-1 rounded-t">
           <v-row>
-            <v-col cols="3" class="py-2">
+            <v-col cols="3">
               <div class="text-body-2">発注先</div>
             </v-col>
-            <v-col cols="2" class="py-2">
+            <v-col cols="2">
               <div class="text-body-2">金額（税抜）</div>
             </v-col>
-            <v-col cols="2" class="py-2">
+            <v-col cols="2">
               <div class="text-body-2">区分（材料費/外注費）</div>
             </v-col>
-            <v-col cols="2" class="py-2">
+            <v-col cols="2">
               <div class="text-body-2">入金予定月</div>
             </v-col>
-            <v-col cols="2" class="py-2">
+            <v-col cols="2">
               <div class="text-body-2">理由</div>
             </v-col>
-            <v-col cols="1" class="py-2">
+            <v-col cols="1">
               <div class="text-body-2" />
             </v-col>
           </v-row>
@@ -113,6 +113,7 @@ const monthOptions = generateMonthOptions()
                 :rules="[rules.supplier]"
                 :loading="isLoading"
                 hide-details="auto"
+                class="ml-2"
               />
             </v-col>
 
