@@ -2,11 +2,12 @@
 
 // 未払い項目の型定義
 export type UnpaidItem = {
-  id: string // 一意のID（フロントエンド用）
-  supplier: string // 発注先
-  amount: number // 金額（税抜）
+  id: number | null // 一意のID
+  payeeName: string // 発注先
+  expectedAmount: number // 予定金額
+  actualAmount: number // 実際金額
   category: 'material' | 'outsourcing' // 区分（材料費/外注費）
-  expectedPaymentMonth: string // 入金予定月（YYYY-MM形式）
+  dueDate: string // 支払期日(YYYY-MM)
   reason: string // 理由
 }
 

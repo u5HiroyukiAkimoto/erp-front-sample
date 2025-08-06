@@ -24,11 +24,12 @@ const rules = validationRules
 // 新しい項目を追加
 const addUnpaidItem = () => {
   const newItem: UnpaidItem = {
-    id: useId(),
-    supplier: '',
-    amount: 0,
+    id: null,
+    payeeName: '',
+    expectedAmount: 0,
+    actualAmount: 0,
     category: 'material',
-    expectedPaymentMonth: '',
+    dueDate: '',
     reason: '',
   }
   unpaidItems.value.push(newItem)

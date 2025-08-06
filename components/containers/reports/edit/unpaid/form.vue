@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const unpaidStore = useUnpaidStore()
-const { unpaidForm } = storeToRefs(unpaidStore)
-const { fetchConstructionFinancialDetail, updateUnpaid } = unpaidStore
+import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+const unpaidEditStore = useUnpaidEditStore()
+const { unpaidDebit } = storeToRefs(unpaidEditStore)
+const { getUnpaidDebit, updateUnpaidDebit } = unpaidEditStore
 
 const { showError, showSuccess } = useSnackbarStore()
 
@@ -24,7 +25,7 @@ const fetchUnpaidDetail = async () => {
   }
   isLoading.value = true
   try {
-    await fetchConstructionFinancialDetail(constructionFinancialId)
+    await getUnpaidDebit(constructionFinancialId)
   } catch (error) {
     console.error('データの取得に失敗:', error)
     showError('データの取得に失敗しました', 5000)
@@ -41,7 +42,7 @@ const handleSave = async () => {
   }
 
   try {
-    await updateUnpaid(constructionFinancialId)
+    await updateUnpaidDebit(constructionFinancialId)
     showSuccess('未払処理を保存しました', 3000)
     // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
@@ -55,11 +56,23 @@ const handleSave = async () => {
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
+
+const convertToUnpaidItem = computed<UnpaidItem[]>(() => {
+  return unpaidDebit.value.map((unpaidDebit) => ({
+    id: unpaidDebit.id,
+    payeeName: unpaidDebit.payee.name,
+    expectedAmount: unpaidDebit.expectedAmount,
+    actualAmount: unpaidDebit.actualAmount,
+    category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
+    dueDate: unpaidDebit.dueDate,
+    reason: unpaidDebit.reason,
+  }))
+})
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
-    v-model:items="unpaidForm.items"
+    v-model:items="convertToUnpaidItem"
     v-model:is-loading="isLoading"
     @save="handleSave"
     @cancel="handleCancel"
