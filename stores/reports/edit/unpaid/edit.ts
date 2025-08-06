@@ -41,6 +41,35 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
     }
   }
 
+  // フロントエンド用データをAPI用データに変換（作成用）
+  const transformToCreateRequest = (
+    data: UnpaidDebit
+  ): CreateUnpaidDebitRequest => {
+    return {
+      order_id: data.order.id,
+      payee_id: data.payee.id,
+      expected_amount: data.expectedAmount,
+      category_id: data.categoryId,
+      due_date: data.dueDate,
+      reason: data.reason,
+    }
+  }
+
+  // フロントエンド用データをAPI用データに変換（更新用）
+  const transformToUpdateRequest = (
+    data: UnpaidDebit
+  ): UpdateUnpaidDebitRequest => {
+    return {
+      id: data.id,
+      order_id: data.order.id,
+      payee_id: data.payee.id,
+      expected_amount: data.expectedAmount,
+      category_id: data.categoryId,
+      due_date: data.dueDate,
+      reason: data.reason,
+    }
+  }
+
   /**
    * 指定された未払いの詳細を取得
    */
@@ -58,36 +87,46 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   /**
    * 未払いを作成
    */
-  const createUnpaidDebit = async (
-    data: CreateUnpaidDebitRequest
-  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+  const createUnpaidDebit = async (): Promise<
+    ApiSuccessResponse<Record<string, unknown>>
+  > => {
+    if (!unpaidDebit.value) {
+      throw new Error('未払いデータが設定されていません')
+    }
+    const requestData = transformToCreateRequest(unpaidDebit.value)
     return await post<ApiSuccessResponse<Record<string, unknown>>>(
       '/v1/unpaid-debits',
-      data
+      requestData
     )
   }
 
   /**
    * 未払いを更新
    */
-  const updateUnpaidDebit = async (
-    unpaidDebitId: number,
-    data: UpdateUnpaidDebitRequest
-  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+  const updateUnpaidDebit = async (): Promise<
+    ApiSuccessResponse<Record<string, unknown>>
+  > => {
+    if (!unpaidDebit.value) {
+      throw new Error('未払いデータが設定されていません')
+    }
+    const requestData = transformToUpdateRequest(unpaidDebit.value)
     return await put<ApiSuccessResponse<Record<string, unknown>>>(
-      `/v1/unpaid-debits/${unpaidDebitId}`,
-      data
+      `/v1/unpaid-debits/${unpaidDebit.value.id}`,
+      requestData
     )
   }
 
   /**
    * 未払いを削除
    */
-  const deleteUnpaidDebit = async (
-    unpaidDebitId: number
-  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+  const deleteUnpaidDebit = async (): Promise<
+    ApiSuccessResponse<Record<string, unknown>>
+  > => {
+    if (!unpaidDebit.value) {
+      throw new Error('未払いデータが設定されていません')
+    }
     return await del<ApiSuccessResponse<Record<string, unknown>>>(
-      `/v1/unpaid-debits/${unpaidDebitId}`,
+      `/v1/unpaid-debits/${unpaidDebit.value.id}`,
       {}
     )
   }
@@ -96,12 +135,17 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
    * 引き去り処理
    */
   const payUnpaidDebit = async (
-    unpaidDebitId: number,
-    data: PayUnpaidDebitRequest
+    actualAmount: number
   ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+    if (!unpaidDebit.value) {
+      throw new Error('未払いデータが設定されていません')
+    }
+    const paymentData: PayUnpaidDebitRequest = {
+      actual_amount: actualAmount,
+    }
     return await post<ApiSuccessResponse<Record<string, unknown>>>(
-      `/v1/unpaid-debits/${unpaidDebitId}/pay`,
-      data
+      `/v1/unpaid-debits/${unpaidDebit.value.id}/pay`,
+      paymentData
     )
   }
 
