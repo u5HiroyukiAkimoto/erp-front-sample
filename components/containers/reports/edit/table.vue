@@ -1,12 +1,14 @@
 <script setup lang="ts">
-const reportEditStore = useReportEditStore()
-const { report } = storeToRefs(reportEditStore)
+import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
-const fetching = ref(false)
-// MEMO: tableで表現するためオブジェクトを配列にする
-const reportItems = computed(() => [report.value])
+type Props = {
+  records: ConstructionFinancialData[]
+  loading?: boolean
+}
+
+defineProps<Props>()
 </script>
 
 <template>
-  <UiReportsEditTable :items="reportItems" :loading="fetching" />
+  <UiReportsEditTable :records :loading />
 </template>

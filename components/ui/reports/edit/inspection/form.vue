@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
-import type { InspectionUpdateParams } from '@/stores/reports/edit/types'
+import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
 
-const { currentMaterialCost, currentSubcontractingCost, loading } =
-  withDefaults(defineProps<InspectionFormProps>(), {
-    currentMaterialCost: 0,
-    currentSubcontractingCost: 0,
-    loading: false,
-  })
+withDefaults(defineProps<InspectionFormProps>(), {
+  currentMaterialCumulative: 0,
+  currentOutsourcingCumulative: 0,
+})
+
+const isLoading = defineModel<boolean>('isLoading', {
+  default: false,
+})
 
 // defineModelを使用してv-modelを簡潔に定義
-const items = defineModel<InspectionUpdateParams>('items', {
+const items = defineModel<InspectionFormData>('items', {
   default: {
     materialCost: 0,
-    subcontractingCost: 0,
+    outsourcingCost: 0,
   },
 })
 
@@ -46,18 +48,18 @@ const handleSave = () => {
     <v-form v-model="formValid" @submit.prevent="handleSave">
       <!-- 現在値表示 -->
       <div
-        v-if="currentMaterialCost > 0 || currentSubcontractingCost > 0"
+        v-if="currentMaterialCumulative > 0 || currentOutsourcingCumulative > 0"
         class="mt-4"
       >
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の外注費: {{ formatCurrency(currentSubcontractingCost) }}円
+              現在の外注費累計: {{ formatCurrency(currentOutsourcingCumulative) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の材料費: {{ formatCurrency(currentMaterialCost) }}円
+              現在の材料費累計: {{ formatCurrency(currentMaterialCumulative) }}円
             </div>
           </v-col>
         </v-row>
@@ -66,7 +68,7 @@ const handleSave = () => {
       <v-row class="mt-4 mb-4">
         <v-col cols="12" md="6">
           <v-text-field
-            v-model.number="items.subcontractingCost"
+            v-model.number="items.outsourcingCost"
             label="外注費（税抜）"
             variant="outlined"
             color="primaryDark"
@@ -75,7 +77,7 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.required]"
-            :loading
+            :loading="isLoading"
             hide-details="auto"
           />
         </v-col>
@@ -91,7 +93,7 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.required]"
-            :loading
+            :loading="isLoading"
             hide-details="auto"
           />
         </v-col>
@@ -104,7 +106,7 @@ const handleSave = () => {
         <v-btn
           color="primaryDark"
           :disabled="!formValid"
-          :loading="loading"
+          :loading="isLoading"
           type="submit"
         >
           仕掛りを登録する
