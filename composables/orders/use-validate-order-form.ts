@@ -5,7 +5,7 @@ const REQUIRED_FIELDS: (keyof OrdersEditData)[] = [
   'code',
   'name',
   'constructionStatusId',
-  'managerName',
+  'employeeId',
   'isSbRelated',
 ]
 
@@ -13,14 +13,14 @@ const REQUIRED_FIELDS: (keyof OrdersEditData)[] = [
 const FIELD_LABELS: Record<
   keyof Pick<
     OrdersEditData,
-    'code' | 'name' | 'constructionStatusId' | 'managerName' | 'isSbRelated'
+    'code' | 'name' | 'constructionStatusId' | 'employeeId' | 'isSbRelated'
   >,
   string
 > = {
   code: 'オーダーID',
   name: '工事名',
   constructionStatusId: '工事の状態',
-  managerName: '担当者',
+  employeeId: '担当者',
   isSbRelated: 'SB関連工事か否か',
 }
 
