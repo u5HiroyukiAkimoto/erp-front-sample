@@ -8,68 +8,40 @@ definePageMeta({
   ],
 })
 
-const processedReports = [
-  {
-    type: '未成',
-    // type: '完成',
-    key_2: 'ORD-11111',
-    key_3: '第57エネコム専用線(供給)',
-    key_4: '999,999,999円',
-    key_5: '999,999円',
-    key_6: '999,999円',
-    key_7: '0円',
-    key_8: '999,999円',
-    key_9: '999,999円',
-    key_10: '0円',
-    key_11: '999,999,999円',
-    remarks: '備考A',
-  },
-  {
-    type: '未成',
-    // type: '完成',
-    key_2: 'ORD-22222',
-    key_3: '第57エネコム専用線(供給)',
-    key_4: '999,999,999円',
-    key_5: '999,999円',
-    key_6: '999,999円',
-    key_7: '0円',
-    key_8: '999,999円',
-    key_9: '999,999円',
-    key_10: '0円',
-    key_11: '999,999,999円',
-    remarks: '備考B',
-  },
-  {
-    type: '未成',
-    // type: '完成',
-    key_2: 'ORD-33333',
-    key_3: '第57エネコム専用線(供給)',
-    key_4: '999,999,999円',
-    key_5: '999,999円',
-    key_6: '999,999円',
-    key_7: '0円',
-    key_8: '999,999円',
-    key_9: '999,999円',
-    key_10: '0円',
-    key_11: '999,999,999円',
-    remarks: '備考C',
-  },
-]
+const { handleApiError } = useApiErrorHandling()
+const router = useRouter()
+
+const reportStore = useReportStore()
+const { fetchReport, reports } = reportStore
+
+const fetching = ref(false)
+
+onMounted(async () => {
+  await fetchReportList()
+})
 
 const isCompletionReportOnly = computed(() => {
   return (
-    processedReports.filter((obj) => obj.type === '完成').length !==
-    processedReports.length
+    reports.filter((obj) => obj.status === '完成').length !== reports.length
   )
 })
 const isCancelCompletionReportOnly = computed(() => {
   return (
-    processedReports.filter((obj) => obj.type === '未成').length !==
-    processedReports.length
+    reports.filter((obj) => obj.status === '未成').length !== reports.length
   )
 })
 
-const fetching = ref(false)
+const fetchReportList = async () => {
+  fetching.value = true
+  try {
+    // クエリパラメータがあればそれを渡す
+    await fetchReport(router.currentRoute.value.query)
+  } catch (err) {
+    handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
 </script>
 
 <template>

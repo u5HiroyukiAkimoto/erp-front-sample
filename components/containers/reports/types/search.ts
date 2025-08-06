@@ -1,9 +1,9 @@
-export type Types = 'all' | 'finished' | 'unfinished'
+export type Status = 'all' | 'finished' | 'unfinished'
 
 // FIXME: プロパティ名をAPIのパラメータベースに統一する
 export type SearchConditions = {
-  targetMonth: Date
+  targetMonth: Date | string
   code: string
   siteId: string
-  type: Types
+  status: Status
 }
