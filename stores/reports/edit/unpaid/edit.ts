@@ -2,7 +2,7 @@ import type { ConstructionFinancialDetailApi } from '@/stores/reports/edit/types
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 import type { UnpaidFormData } from '@/components/containers/reports/edit/unpaid/types'
 
-export const useUnpaidStore = defineStore('unpaid', () => {
+export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   // TODO: 実際のAPI実装時にコメントアウトを解除
   // const { get, put } = useAuthenticatedFetch()
 
