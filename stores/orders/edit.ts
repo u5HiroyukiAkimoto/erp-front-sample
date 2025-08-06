@@ -14,6 +14,7 @@ export const initialOrdersFormData: OrdersEditData = {
   projectName: '',
   isSbRelated: false,
   constructionStatusId: 1,
+  employeeId: null,
   managerName: '',
   createdAt: '',
   updatedAt: '',
@@ -39,7 +40,9 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       projectName: response.project ? response.project.name : '',
       isSbRelated: response.is_sb_related,
       constructionStatusId: response.order_status_id,
+      // MEMO: managerNameはUI用に担当者名を定義更新するデータとしては使わない
       managerName: `${response.employee.last_name} ${response.employee.first_name}`,
+      employeeId: response.employee.id,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }
@@ -51,6 +54,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       name: order.value?.name || '',
       site_id: order.value?.siteId || '',
       project_id: order.value?.projectId || 0,
+      employee_id: order.value?.employeeId || 0,
       order_status_id: order.value?.constructionStatusId || 1,
       is_sb_related: order.value?.isSbRelated || false,
     }
