@@ -24,7 +24,7 @@ const BASE_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
 ]
 
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
-  expectedCreditDate: [CASH_NUM] as const, // 入金予定日
+  expectedCreditDate: [CASH_NUM] as const, // 現金入金予定日
   billIssueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 発生日
   siteData: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // サイト
   billDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 支払期日
@@ -100,11 +100,11 @@ const FIELD_LABELS: Record<
   invoiceNumber: '請求書番号',
   invoiceDate: '請求日',
   recordingDate: '計上日',
-  expectedCreditDate: '入金予定日',
+  expectedCreditDate: '現金入金予定日',
   invoiceType: '請求の種別',
   categoryId: '科目名',
   paymentMethod: '入金方法',
-  billRatio: '比率',
+  billRatio: 'でんさい/手形比率',
   acceptanceDate: '検収日',
   siteData: 'サイト',
   billIssueDate: '発生日',

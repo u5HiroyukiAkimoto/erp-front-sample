@@ -46,7 +46,6 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.siteId"
-        :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: site123"

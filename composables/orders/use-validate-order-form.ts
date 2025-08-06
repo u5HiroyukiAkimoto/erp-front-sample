@@ -31,8 +31,21 @@ export const useValidateOrderForm = () => {
     // 必須項目のバリデーション
     for (const field of REQUIRED_FIELDS) {
       const value = formData.value[field]
-      if (value === '' || value === null || value === undefined) {
-        errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+
+      // constructionStatusIdの場合は0も無効値として扱う
+      if (field === 'constructionStatusId') {
+        if (
+          value === '' ||
+          value === null ||
+          value === undefined ||
+          value === 0
+        ) {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+        }
+      } else {
+        if (value === '' || value === null || value === undefined) {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+        }
       }
     }
 

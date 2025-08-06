@@ -51,7 +51,7 @@ describe('useCreditStore', () => {
     expect(store.formData.taxRate).toBe('STANDARD_10')
   })
 
-  it('updateExpectedCreditDate - 入金予定日を更新できる', () => {
+  it('updateExpectedCreditDate - 現金入金予定日を更新できる', () => {
     const store = useCreditStore()
     store.updateExpectedCreditDate('2024-12-31')
     expect(store.formData.expectedCreditDate).toBe('2024-12-31')
