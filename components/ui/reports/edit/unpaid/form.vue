@@ -18,13 +18,7 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-// フォームの妥当性
-const formValid = ref(false)
-
-// バリデーション用composable
 const { validationRules } = useUnpaidValidation()
-
-// バリデーションルールのエイリアス（テンプレートでの使用を簡潔にするため）
 const rules = validationRules
 
 // 簡単なUUID生成関数
@@ -59,9 +53,7 @@ onMounted(() => {
 
 // 保存処理
 const handleSave = () => {
-  if (formValid.value) {
-    emit('save')
-  }
+  emit('save')
 }
 
 // 月選択の年月オプションを生成（現在月から1年後まで）
@@ -83,7 +75,7 @@ const monthOptions = generateMonthOptions()
 </script>
 
 <template>
-  <v-form v-model="formValid" @submit.prevent="handleSave">
+  <v-form @submit.prevent="handleSave">
     <!-- 未払い処理セクション -->
     <div class="mb-6">
       <div class="border rounded py-3">
@@ -240,7 +232,7 @@ const monthOptions = generateMonthOptions()
         color="primaryDark"
         size="large"
         min-width="160"
-        :disabled="!formValid || unpaidItems.length === 0"
+        :disabled="unpaidItems.length === 0"
         :loading="isLoading"
         type="submit"
       >

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
 import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
+import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
 withDefaults(defineProps<InspectionFormProps>(), {
   currentMaterialCumulative: 0,
@@ -24,13 +25,8 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-// バリデーションルール
-const rules = {
-  required: (value: number) => value >= 0 || '0以上の値を入力してください',
-}
-
-// 数値フォーマット
-const formatCurrency = (value: number) => value.toLocaleString()
+const { validationRules, formatCurrency } = useInspectionValidation()
+const rules = validationRules
 
 // フォームの妥当性
 const formValid = ref(false)
@@ -54,12 +50,14 @@ const handleSave = () => {
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の外注費累計: {{ formatCurrency(currentOutsourcingCumulative) }}円
+              現在の外注費累計:
+              {{ formatCurrency(currentOutsourcingCumulative) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の材料費累計: {{ formatCurrency(currentMaterialCumulative) }}円
+              現在の材料費累計:
+              {{ formatCurrency(currentMaterialCumulative) }}円
             </div>
           </v-col>
         </v-row>
@@ -76,7 +74,7 @@ const handleSave = () => {
             min="0"
             step="1"
             suffix="円"
-            :rules="[rules.required]"
+            :rules="[rules.outsourcingCost]"
             :loading="isLoading"
             hide-details="auto"
           />
@@ -92,7 +90,7 @@ const handleSave = () => {
             min="0"
             step="1"
             suffix="円"
-            :rules="[rules.required]"
+            :rules="[rules.materialCost]"
             :loading="isLoading"
             hide-details="auto"
           />
