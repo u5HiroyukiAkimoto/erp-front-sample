@@ -8,6 +8,7 @@ export type OrderData = {
   projectName: string // プロジェクト名
   isSbRelated: boolean // SB関連フラグ
   constructionStatusId: number // 工事ステータス
+  employeeId: number | null // 担当者ID
   managerName: string // 担当者名
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
@@ -18,3 +19,4 @@ type BaseAutoCompleteOption = {
   title: string
 }
 export type ProjectOption = BaseAutoCompleteOption
+export type EmployeeOption = BaseAutoCompleteOption
