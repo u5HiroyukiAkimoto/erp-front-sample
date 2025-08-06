@@ -174,6 +174,39 @@ pnpm test:e2e:chromium
 
 ---
 
+## 🤖 Dependabot 依存関係自動更新
+
+このプロジェクトでは Dependabot を使用して依存関係の自動更新を行っています。
+
+### 設定内容
+
+- **更新頻度**: 毎週月曜日 10:00 (JST)
+- **対象**: npm パッケージ、GitHub Actions
+- **自動マージ**: パッチ・マイナーバージョン（テスト成功時）
+- **手動レビュー**: メジャーバージョン更新のみ
+
+### 自動マージ条件
+
+以下の条件をすべて満たした場合、Dependabot PR が自動マージされます：
+
+1. パッチまたはマイナーバージョン更新
+2. リンターエラーなし (`pnpm run lint`)
+3. ユニットテスト成功 (`pnpm run test`)
+4. ビルド成功 (`pnpm run build-dev`)
+
+### メジャーバージョン更新
+
+メジャーバージョン更新は破壊的変更を含む可能性があるため、自動マージされません。
+手動でコードレビューを行い、必要に応じてコードの修正を行った後にマージしてください。
+
+### 設定ファイル
+
+- `.github/dependabot.yml` - Dependabot 設定
+- `.github/workflows/dependabot-auto-merge.yml` - 自動マージワークフロー
+- `.github/PULL_REQUEST_TEMPLATE/dependabot.md` - Dependabot PR テンプレート
+
+---
+
 ## 参考
 
 - [Nuxt 公式ドキュメント](https://nuxt.com/docs/getting-started/introduction)
