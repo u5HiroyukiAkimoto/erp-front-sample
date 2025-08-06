@@ -2,11 +2,6 @@
  * 未払いAPI関連の型定義
  */
 
-export type ErrorResponse = {
-  code: string
-  message: string
-}
-
 // オーダー情報型
 export type OrderInfo = {
   id: number

@@ -45,9 +45,10 @@ const handleCancel = () => {
 }
 
 const currentValues = computed(() => {
+  const firstRecord = pendingRecords.value[0]
   return {
-    materialCumulative: pendingRecords.value[0].materialCumulative || 0,
-    outsourcingCumulative: pendingRecords.value[0].outsourcingCumulative || 0,
+    materialCumulative: firstRecord?.materialCumulative || 0,
+    outsourcingCumulative: firstRecord?.outsourcingCumulative || 0,
   }
 })
 </script>
