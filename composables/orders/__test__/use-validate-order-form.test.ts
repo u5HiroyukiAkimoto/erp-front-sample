@@ -16,6 +16,7 @@ describe('useValidateOrderForm', () => {
     projectName: 'プロジェクト名',
     isSbRelated: true,
     constructionStatusId: 1,
+    employeeId: 1,
     managerName: '担当者名',
     createdAt: '2023-01-01T00:00:00Z',
     updatedAt: '2023-01-01T00:00:00Z',
@@ -99,6 +100,7 @@ describe('useValidateOrderForm', () => {
     it('managerNameが空の場合はエラーを返す', () => {
       const formData = ref({
         ...createValidFormData(),
+        employeeId: null,
         managerName: '',
       })
 
@@ -124,6 +126,7 @@ describe('useValidateOrderForm', () => {
         code: '',
         name: '',
         constructionStatusId: 0,
+        employeeId: null,
         managerName: '',
         projectId: null,
       })
