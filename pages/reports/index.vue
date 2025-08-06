@@ -12,7 +12,8 @@ const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const reportStore = useReportStore()
-const { fetchReport, reports } = reportStore
+const { reports } = storeToRefs(reportStore)
+const { fetchReport } = reportStore
 
 const fetching = ref(false)
 
@@ -22,12 +23,12 @@ onMounted(async () => {
 
 const isCompletionReportOnly = computed(() => {
   return (
-    reports.filter((obj) => obj.status === '完成').length !== reports.length
+    reports.value.filter((obj) => obj.isDone).length !== reports.value.length
   )
 })
 const isCancelCompletionReportOnly = computed(() => {
   return (
-    reports.filter((obj) => obj.status === '未成').length !== reports.length
+    reports.value.filter((obj) => !obj.isDone).length !== reports.value.length
   )
 })
 

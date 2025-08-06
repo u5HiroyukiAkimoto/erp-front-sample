@@ -4,9 +4,7 @@ import type {
   SearchConditions,
   Status,
 } from '@/components/containers/reports/types/search'
-// import type { GetReportsParams } from '@/stores/reports/edit/types/api'
 import type { GetReportsParams } from '@/stores/reports/types/api'
-// keyof GetOrdersParams
 
 export const useReportsSearchQuery = () => {
   // APIクエリパラメータキーからSearchReportsキーへのマッピング
@@ -17,7 +15,6 @@ export const useReportsSearchQuery = () => {
       'site-id': 'siteId',
       status: 'status',
     }
-  console.log('apiToSearchMap', apiToSearchMap)
 
   const setSearchConditionsFromQuery = (
     query: LocationQuery,
@@ -38,17 +35,17 @@ export const useReportsSearchQuery = () => {
           )
         ) {
           const rawValue = query[queryApiKey]
-          // 値がnullまたはundefinedの場合はスキップ
           if (rawValue === null || rawValue === undefined) {
             continue
           }
 
-          // 後続の解析のために値を文字列に強制変換
           if (searchConditionKey === 'status') {
-            // ✅ TypeScript は key === 'status' の場合のみ status と推論する
             searchConditions.value[searchConditionKey] = rawValue as Status
+          } else if (searchConditionKey === 'targetMonth') {
+            const adjustMonth = Array.isArray(rawValue) ? rawValue[0] : rawValue
+            searchConditions.value[searchConditionKey] =
+              dayjs(adjustMonth).toDate()
           } else {
-            // それ以外は文字列として扱う
             searchConditions.value[searchConditionKey] = String(rawValue)
           }
         }

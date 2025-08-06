@@ -2,7 +2,6 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { REPORTS_TABLE_HEADERS } from '~/constants/reports/table'
 import type { ReportsData } from '~/components/containers/reports/types/index'
-import dayjs from 'dayjs'
 
 type Props = {
   items: ReportsData[]
@@ -15,16 +14,12 @@ const { items, perPage, loading } = defineProps<Props>()
 const headers = REPORTS_TABLE_HEADERS
 
 type Emit = {
-  click: [id: string, month: string, date: string]
+  click: [item: ReportsData]
 }
 const emit = defineEmits<Emit>()
 
 const onClickSelect = (e: Event, row: { item: ReportsData }) => {
-  const [month, date]: string[] = dayjs(row.item.createdAt)
-    .format('YYYY-MM')
-    .split('-')
-  const id: string = row.item.id
-  emit('click', id, month, date)
+  emit('click', row.item)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {
@@ -58,13 +53,13 @@ const pageText = (page: number, itemsPerPage: number) => {
       />
     </template>
 
-    <template #[`item.status`]="{ item }">
+    <template #[`item.isDone`]="{ item }">
       <v-chip
-        :color="item.status === '完成' ? 'success' : 'error'"
+        :color="item.isDone ? 'success' : 'error'"
         size="small"
         class="text-capitalize"
       >
-        {{ item.status }}
+        {{ item.isDone ? '完成' : '未成' }}
       </v-chip>
     </template>
 

@@ -1,7 +1,7 @@
 export const REPORTS_TABLE_HEADERS = [
   {
     title: '完成/未成',
-    value: 'status',
+    value: 'isDone',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
   },
@@ -37,7 +37,7 @@ export const REPORTS_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'subcontractingCostMonthly',
+        value: 'outsourcingCost',
         sortable: true,
         headerProps: {
           class: '!bg-primary-light !border-l border-gray-300 !border-separate',
@@ -46,13 +46,13 @@ export const REPORTS_TABLE_HEADERS = [
       },
       {
         title: '累計',
-        value: 'subcontractingCostCumulative',
+        value: 'outsourcingCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-light' },
       },
       {
         title: '未払',
-        value: 'subcontractingCostUnpaid',
+        value: 'outsourcingUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-light' },
       },
@@ -68,7 +68,7 @@ export const REPORTS_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'materialCostMonthly',
+        value: 'materialCost',
         sortable: true,
         headerProps: {
           class: '!bg-primary-ldark !border-l border-gray-300 !border-separate',
@@ -77,13 +77,13 @@ export const REPORTS_TABLE_HEADERS = [
       },
       {
         title: '累計',
-        value: 'materialCostCumulative',
+        value: 'materialCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark' },
       },
       {
         title: '未払',
-        value: 'materialCostUnpaid',
+        value: 'materialUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark' },
       },
