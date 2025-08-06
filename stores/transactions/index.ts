@@ -110,7 +110,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditBranchCode: c.branch_code, // 枝番
         creditAcceptanceDate: c.acceptance_date, // 検収日 (YYYY-MM-DD)
         creditExecutedPaymentDate: c.credit_date, // 入金日 (YYYY-MM-DD)
-        creditExpectedPaymentDate: c.expected_credit_date, // 入金予定日 (YYYY-MM-DD)
+        creditExpectedPaymentDate: c.expected_credit_date, // 現金入金予定日 (YYYY-MM-DD)
         creditElectronicBill: c.credit_method, // 入金方法
         creditBillIssueDate: c.bill_issue_date, // 手形発生日 (YYYY-MM-DD)
         creditBillSiteDays: c.bill_site_days, // サイト日数(手形の場合)

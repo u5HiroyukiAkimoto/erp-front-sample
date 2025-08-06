@@ -63,7 +63,10 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '枝番', value: 'creditBranchCode' },
       { title: '検収日 (YYYY-MM-DD)', value: 'creditAcceptanceDate' },
       { title: '入金日 (YYYY-MM-DD)', value: 'creditExecutedPaymentDate' },
-      { title: '入金予定日 (YYYY-MM-DD)', value: 'creditExpectedPaymentDate' },
+      {
+        title: '現金入金予定日 (YYYY-MM-DD)',
+        value: 'creditExpectedPaymentDate',
+      },
       { title: '入金方法', value: 'creditElectronicBill' },
       { title: '手形発生日 (YYYY-MM-DD)', value: 'creditBillIssueDate' },
       { title: 'サイト日数(手形の場合)', value: 'creditBillSiteDays' },

@@ -83,7 +83,7 @@ export type GetDebitApiResponse = {
   bill_issue_date: string // 発生日
   bill_site_days: number // サイト日数(手形の場合)
   bill_due_date: string // 手形期日
-  bill_ratio: number // 手形比率
+  bill_ratio: number // でんさい/手形比率
   remarks: string // 備考
   employee_id: number // 作成者 (社員 ID)
   employee_number: number // 社員番号
@@ -114,7 +114,7 @@ export type PostDebitApiRequest = {
   bill_issue_date: string | null // 発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // 手形比率
+  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
 }
 
@@ -166,7 +166,7 @@ export type GetCreditApiResponse = {
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // 手形比率
+  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
   employee_id: number // 作成者 (社員 ID)
   employee_number: number // 社員番号
@@ -207,7 +207,7 @@ export type PostCreditApiRequest = {
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // 手形比率
+  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
 }
 

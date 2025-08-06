@@ -294,7 +294,10 @@ const formatAmount = (amount: number | null) => {
     <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
       <UiFormRowDisplay :model-value="paymentMethodLabels" label="入金方法" />
 
-      <UiFormRowDisplay v-model="formatExpectedCreditDate" label="入金予定日" />
+      <UiFormRowDisplay
+        v-model="formatExpectedCreditDate"
+        label="現金入金予定日"
+      />
 
       <UiFormRowDisplay v-model="formatCreditDate" label="入金日" />
 
@@ -303,10 +306,7 @@ const formatAmount = (amount: number | null) => {
         label="現金入金確認日"
       />
 
-      <UiFormRowDisplay
-        v-model="formatBillCreditConfirmationDate"
-        label="でんさい/手形入金確認日"
-      />
+      <UiFormRowDisplay v-model="billRatioLabel" label="でんさい/手形比率" />
     </div>
   </div>
 
@@ -363,7 +363,10 @@ const formatAmount = (amount: number | null) => {
 
       <UiFormRowDisplay v-model="formatBillDueDate" label="支払期日" />
 
-      <UiFormRowDisplay v-model="billRatioLabel" label="比率" />
+      <UiFormRowDisplay
+        v-model="formatBillCreditConfirmationDate"
+        label="でんさい/手形入金確認日"
+      />
     </div>
   </div>
 
