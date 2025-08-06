@@ -98,7 +98,7 @@ const FIELD_LABELS: Record<
   invoiceNumber: '請求書番号',
   invoiceDate: '請求日',
   recordingDate: '計上日',
-  expectedCreditDate: '入金予定日',
+  expectedCreditDate: '現金入金予定日',
   invoiceTypeId: '請求の種別',
   paymentMethod: '入金方法',
   billRatio: 'でんさい/手形比率',
