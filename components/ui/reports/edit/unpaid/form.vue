@@ -101,17 +101,17 @@ const monthOptions = generateMonthOptions()
         </div>
 
         <!-- 未払い項目 -->
-        <div v-for="(item, index) in unpaidItems" :key="item.id" class="mb-3">
+        <div v-for="(item, index) in unpaidItems" :key="index" class="mb-3">
           <v-row align="center">
             <!-- 発注先 -->
             <v-col cols="3">
               <v-text-field
-                v-model="item.supplier"
+                v-model="item.payeeName"
                 variant="outlined"
                 color="primaryDark"
                 density="compact"
                 placeholder="例: ※※※※※※電気株式会社"
-                :rules="[rules.supplier]"
+                :rules="[rules.payeeName]"
                 :loading="isLoading"
                 hide-details="auto"
                 class="ml-2"
@@ -121,7 +121,7 @@ const monthOptions = generateMonthOptions()
             <!-- 金額（税抜） -->
             <v-col cols="2">
               <v-text-field
-                v-model.number="item.amount"
+                v-model.number="item.expectedAmount"
                 variant="outlined"
                 color="primaryDark"
                 density="compact"
@@ -130,7 +130,7 @@ const monthOptions = generateMonthOptions()
                 step="1"
                 suffix="円"
                 placeholder="9,999,999"
-                :rules="[rules.amount]"
+                :rules="[rules.expectedAmount]"
                 :loading="isLoading"
                 hide-details="auto"
               />
@@ -154,7 +154,7 @@ const monthOptions = generateMonthOptions()
             <!-- 入金予定月 -->
             <v-col cols="2">
               <v-select
-                v-model="item.expectedPaymentMonth"
+                v-model="item.dueDate"
                 :items="monthOptions"
                 item-title="label"
                 item-value="value"
@@ -162,7 +162,7 @@ const monthOptions = generateMonthOptions()
                 color="primaryDark"
                 density="compact"
                 placeholder="選択"
-                :rules="[rules.expectedPaymentMonth]"
+                :rules="[rules.dueDate]"
                 :loading="isLoading"
                 hide-details="auto"
               />
