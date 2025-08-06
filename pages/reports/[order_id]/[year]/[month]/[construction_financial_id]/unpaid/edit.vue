@@ -11,6 +11,9 @@ useYearMonthRedirect(
   month,
   `/reports/${orderId}/${year}/${month}/unpaid/edit`
 )
+const reportEditStore = useReportEditStore()
+const { pendingRecords } = storeToRefs(reportEditStore)
+const { fetchConstructionFinancial } = reportEditStore
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
@@ -27,13 +30,21 @@ onMounted(async () => {
       title: '未払処理編集',
     },
   ]
+
+  await fetchConstructionFinancialData()
 })
 
-const unpaidStore = useUnpaidStore()
-const { constructionFinancialDetail } = storeToRefs(unpaidStore)
+const fetchConstructionFinancialData = async () => {
+  try {
+    await fetchConstructionFinancial({ orderId, year, month })
+  } catch (error) {
+    console.error('データの取得に失敗:', error)
+    useSnackbarStore().showError('データの取得に失敗しました', 5000)
+  }
+}
 
 const reportName = computed(
-  () => `オーダーID: ${constructionFinancialDetail.value?.orderId}`
+  () => `オーダーID: ${pendingRecords.value[0]?.orderId}`
 )
 </script>
 
