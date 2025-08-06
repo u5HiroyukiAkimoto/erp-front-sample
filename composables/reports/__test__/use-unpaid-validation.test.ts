@@ -41,6 +41,22 @@ describe('useUnpaidValidation', () => {
       })
     })
 
+    describe('actualAmount', () => {
+      it('負の値の場合はエラーメッセージを返す', () => {
+        expect(validationRules.actualAmount(-100)).toBe(
+          '0以上の金額を入力してください'
+        )
+      })
+
+      it('0の場合はtrueを返す', () => {
+        expect(validationRules.actualAmount(0)).toBe(true)
+      })
+
+      it('正の値の場合はtrueを返す', () => {
+        expect(validationRules.actualAmount(1000)).toBe(true)
+      })
+    })
+
     describe('dueDate', () => {
       it('空文字の場合はエラーメッセージを返す', () => {
         expect(validationRules.dueDate('')).toBe('入金予定月を選択してください')
@@ -88,7 +104,7 @@ describe('useUnpaidValidation', () => {
         id: 1,
         payeeName: '',
         expectedAmount: 0,
-        actualAmount: 0,
+        actualAmount: -100,
         category: 'material',
         dueDate: '',
         reason: '',
@@ -96,9 +112,10 @@ describe('useUnpaidValidation', () => {
 
       const result = validateUnpaidItem(invalidItem)
       expect(result.isValid).toBe(false)
-      expect(result.errors).toHaveLength(4)
+      expect(result.errors).toHaveLength(5)
       expect(result.errors).toContain('発注先を入力してください')
       expect(result.errors).toContain('0より大きい金額を入力してください')
+      expect(result.errors).toContain('0以上の金額を入力してください')
       expect(result.errors).toContain('入金予定月を選択してください')
       expect(result.errors).toContain('理由を入力してください')
     })

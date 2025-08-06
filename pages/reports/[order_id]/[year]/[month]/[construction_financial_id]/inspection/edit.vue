@@ -46,14 +46,12 @@ const reportName = computed(
       </v-card-title>
 
       <!-- データテーブルセクション -->
-      <v-card class="m-2 mb-12 p-4" elevation="3">
+      <v-card class="m-2 mb-12" variant="text">
         <v-card-title>
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細
         </v-card-title>
-        <v-card-text class="pa-4">
-          <ContainersReportsEditInspectionTable />
-        </v-card-text>
+        <ContainersReportsEditInspectionTable />
       </v-card>
 
       <!-- 仕掛処理セクション -->

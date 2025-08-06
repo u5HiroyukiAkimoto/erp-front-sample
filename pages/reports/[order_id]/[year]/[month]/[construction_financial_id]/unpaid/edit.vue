@@ -57,27 +57,23 @@ const reportName = computed(
       </v-card-title>
 
       <!-- データテーブルセクション -->
-      <v-card class="m-2 mb-12 p-4" elevation="3">
-        <v-card-title>
+      <v-card class="m-2 mb-12" variant="text">
+        <v-card-title class="mb-4">
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細
         </v-card-title>
-        <v-card-text class="pa-4">
-          <ContainersReportsEditUnpaidTable />
-        </v-card-text>
+        <ContainersReportsEditUnpaidTable />
       </v-card>
 
       <!-- 未払処理セクション -->
       <v-card class="mb-4" variant="text">
-        <v-card-title>
+        <v-card-title class="mb-4">
           <v-icon class="mr-2" color="primary-dark"
             >mdi-credit-card-outline</v-icon
           >
           未払処理
         </v-card-title>
-        <v-card-text class="pa-4">
-          <ContainersReportsEditUnpaidForm />
-        </v-card-text>
+        <ContainersReportsEditUnpaidForm />
       </v-card>
     </v-card-item>
   </v-card>
