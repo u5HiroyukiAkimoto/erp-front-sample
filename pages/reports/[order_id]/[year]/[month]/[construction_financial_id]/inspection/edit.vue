@@ -4,11 +4,12 @@ import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
+const orderId = route.params.order_id as string
 
 useYearMonthRedirect(
   year,
   month,
-  `/reports/${route.params.id}/{year}/{month}/inspection/edit`
+  `/reports/${orderId}/${year}/${month}/inspection/edit`
 )
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
@@ -20,7 +21,7 @@ onMounted(async () => {
     },
     {
       title: '完成未成報告書詳細',
-      to: `/reports/${route.params.id}/${year}/${month}`,
+      to: `/reports/${orderId}/${year}/${month}`,
     },
     {
       title: '仕掛処理編集',
@@ -28,14 +29,35 @@ onMounted(async () => {
   ]
 })
 
-const inspectionStore = useInspectionStore()
-const { constructionFinancialDetail } = storeToRefs(inspectionStore)
+const reportEditStore = useReportEditStore()
+const { pendingRecords } = storeToRefs(reportEditStore)
+const { fetchConstructionFinancial } = reportEditStore
+
+const snackbarStore = useSnackbarStore()
+const { showError } = snackbarStore
+
+onMounted(async () => {
+  await fetchConstructionFinancialData()
+})
+
+const loading = ref(false)
+const fetchConstructionFinancialData = async () => {
+  loading.value = true
+  try {
+    await fetchConstructionFinancial({
+      orderId,
+      year,
+      month,
+    })
+  } catch (error) {
+    console.error('データの取得に失敗:', error)
+    showError('データの取得に失敗しました', 5000)
+  }
+  loading.value = false
+}
 
 const reportName = computed(
-  () =>
-    `オーダーID: ${
-      constructionFinancialDetail.value?.orderId || route.params.id
-    }`
+  () => `オーダーID: ${pendingRecords.value[0]?.orderId}`
 )
 </script>
 
@@ -48,14 +70,12 @@ const reportName = computed(
       </v-card-title>
 
       <!-- データテーブルセクション -->
-      <v-card class="m-2 mb-12 p-4" elevation="3">
+      <v-card class="m-2 mb-12" variant="text">
         <v-card-title>
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細
         </v-card-title>
-        <v-card-text class="pa-4">
-          <ContainersReportsEditInspectionTable />
-        </v-card-text>
+        <ContainersReportsEditInspectionTable :loading />
       </v-card>
 
       <!-- 仕掛処理セクション -->
@@ -65,7 +85,7 @@ const reportName = computed(
           仕掛処理
         </v-card-title>
         <v-card-text class="pa-4">
-          <ContainersReportsEditInspectionForm />
+          <ContainersReportsEditInspectionForm :loading />
         </v-card-text>
       </v-card>
     </v-card-item>
