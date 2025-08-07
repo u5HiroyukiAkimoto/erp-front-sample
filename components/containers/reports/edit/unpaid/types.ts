@@ -2,7 +2,7 @@
 
 // 基本の未払い項目の型定義（新規追加用のベース）
 export type UnpaidItem = {
-  id: number | null // 一意のID
+  id: number // 一意のID
   payeeName: string // 発注先
   expectedAmount: number // 予定金額
   category: 'material' | 'outsourcing' // 区分（材料費/外注費）

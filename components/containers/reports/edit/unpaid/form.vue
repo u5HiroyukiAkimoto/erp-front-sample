@@ -103,15 +103,16 @@ const suppliersOptions = computed(() => {
 
 // 新規データをUI表示用に変換
 const convertNewToUnpaidItem = computed<NewUnpaidItem[]>(() => {
-  return newUnpaidDebit.value.map((unpaidDebit) => ({
+  return newUnpaidDebit.value.map((unpaidDebit, index) => ({
+    id: index, // インデックスを一時的なIDとして使用
     payeeName:
       suppliersOptions.value.find(
         (supplier) => supplier.value === unpaidDebit.payeeId
       )?.title || '未選択',
-    expectedAmount: unpaidDebit.expectedAmount,
+    expectedAmount: unpaidDebit.expectedAmount || 0,
     category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
-    dueDate: unpaidDebit.dueDate,
-    reason: unpaidDebit.reason,
+    dueDate: unpaidDebit.dueDate || '',
+    reason: unpaidDebit.reason || '',
     isEditable: true,
   }))
 })
