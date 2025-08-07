@@ -71,14 +71,14 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
    * 未払いを更新
    */
   const updateUnpaidDebit = async (
-    unpaidDebitId: string
+    orderId: string
   ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
     if (newUnpaidDebit.value.length === 0) {
       throw new Error('新規未払いデータが設定されていません')
     }
     const requestData = transformToCreateRequest(newUnpaidDebit.value)
     return await put<ApiSuccessResponse<Record<string, unknown>>>(
-      `/v1/unpaid-debits/${unpaidDebitId}`,
+      `/v1/unpaid-debits/${orderId}`,
       requestData
     )
   }

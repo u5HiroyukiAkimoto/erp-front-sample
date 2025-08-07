@@ -19,7 +19,6 @@ const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
 const orderId = route.params.order_id as string
-const constructionFinancialId = route.params.construction_financial_id as string
 
 const loading = defineModel('loading', {
   type: Boolean,
@@ -49,7 +48,7 @@ const fetchUnpaidDetail = async () => {
 const handleSave = async () => {
   loading.value = true
   try {
-    await updateUnpaidDebit(constructionFinancialId)
+    await updateUnpaidDebit(orderId)
     showSuccess('未払処理を保存しました', 3000)
     // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)

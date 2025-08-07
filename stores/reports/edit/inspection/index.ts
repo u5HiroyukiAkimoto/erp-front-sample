@@ -22,8 +22,15 @@ export const useInspectionStore = defineStore('inspection', () => {
   /**
    * 仕掛処理の保存
    */
-  // eslint-disable-next-line no-unused-vars
-  const updateInspection = async (constructionFinancialId: string) => {
+  const updateInspection = async ({
+    // eslint-disable-next-line no-unused-vars
+    orderId,
+    // eslint-disable-next-line no-unused-vars
+    date,
+  }: {
+    orderId: string
+    date: string
+  }) => {
     // TODO: 実際のAPI実装時にコメントアウトを解除
     // 暫定対応：ダミーレスポンス
     await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
