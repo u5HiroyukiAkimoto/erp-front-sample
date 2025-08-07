@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 
 type Props = {
@@ -64,7 +65,7 @@ withDefaults(defineProps<Props>(), {
         <!-- 支払期日 -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm">
-            {{ item.dueDate }}
+            {{ dayjs(item.dueDate).format('YYYY年MM月') }}
           </div>
         </v-col>
 
