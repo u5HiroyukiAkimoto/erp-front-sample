@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
 const unpaidStore = useUnpaidStore()
 const { unpaidDebits } = storeToRefs(unpaidStore)
 const { fetchUnpaidDebits } = unpaidStore
 
 const unpaidEditStore = useUnpaidEditStore()
 const { newUnpaidDebit } = storeToRefs(unpaidEditStore)
-const { updateUnpaidDebit, addNewUnpaidItem, removeNewUnpaidItem } =
-  unpaidEditStore
+const {
+  updateUnpaidDebit,
+  addNewUnpaidItem,
+  removeNewUnpaidItem,
+  updateNewUnpaidItem,
+} = unpaidEditStore
 
 const { handleApiError } = useApiErrorHandling()
 const { showSuccess } = useSnackbarStore()
@@ -106,6 +111,14 @@ const handleAddNewItem = () => {
 const handleRemoveNewItem = (index: number) => {
   removeNewUnpaidItem(index)
 }
+
+// 新規項目更新ハンドラー
+const handleUpdateNewItem = (
+  index: number,
+  updates: Partial<CreateUnpaidForm>
+) => {
+  updateNewUnpaidItem(index, updates)
+}
 </script>
 
 <template>
@@ -118,5 +131,6 @@ const handleRemoveNewItem = (index: number) => {
     @cancel="handleCancel"
     @add-new-item="handleAddNewItem"
     @remove-new-item="handleRemoveNewItem"
+    @update-new-item="handleUpdateNewItem"
   />
 </template>

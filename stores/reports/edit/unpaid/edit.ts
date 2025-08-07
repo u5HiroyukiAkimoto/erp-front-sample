@@ -54,6 +54,21 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   }
 
   /**
+   * 新規未払い項目を更新
+   */
+  const updateNewUnpaidItem = (
+    index: number,
+    updates: Partial<CreateUnpaidForm>
+  ) => {
+    if (index >= 0 && index < newUnpaidDebit.value.length) {
+      newUnpaidDebit.value[index] = {
+        ...newUnpaidDebit.value[index],
+        ...updates,
+      }
+    }
+  }
+
+  /**
    * 未払いを作成
    */
   const createUnpaidDebit = async (
@@ -114,5 +129,6 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
     // 新規データ管理用アクション
     addNewUnpaidItem,
     removeNewUnpaidItem,
+    updateNewUnpaidItem,
   }
 })

@@ -59,6 +59,15 @@ const removeNewUnpaidItem = (index: number) => {
   emit('removeNewItem', index)
 }
 
+// 個別項目を更新
+const updateNewItem = (
+  index: number,
+  field: keyof NewUnpaidItem,
+  value: string | number | null
+) => {
+  emit('updateNewItem', index, { [field]: value })
+}
+
 // 初期項目を追加（新規項目が空の状態の場合）
 onMounted(() => {
   if (newItems.value.length === 0 && persistedItems.value.length === 0) {
@@ -186,7 +195,7 @@ const monthOptions = generateMonthOptions()
             <!-- 発注先 -->
             <v-col cols="3">
               <v-autocomplete
-                v-model="newItems[index].payeeId"
+                :model-value="newItems[index].payeeId"
                 :items="suppliers"
                 placeholder="例: ※※※※※※電気株式会社"
                 item-value="value"
@@ -196,13 +205,14 @@ const monthOptions = generateMonthOptions()
                 variant="outlined"
                 density="compact"
                 hide-details
+                @update:model-value="updateNewItem(index, 'payeeId', $event)"
               />
             </v-col>
 
             <!-- 予定金額（税抜） -->
             <v-col cols="2">
               <v-text-field
-                v-model="newItems[index].expectedAmount"
+                :model-value="newItems[index].expectedAmount"
                 variant="outlined"
                 color="primaryDark"
                 density="compact"
@@ -214,13 +224,16 @@ const monthOptions = generateMonthOptions()
                 :rules="[rules.expectedAmount]"
                 :loading="isLoading"
                 hide-details="auto"
+                @update:model-value="
+                  updateNewItem(index, 'expectedAmount', Number($event))
+                "
               />
             </v-col>
 
             <!-- 区分 -->
             <v-col cols="2">
               <v-select
-                v-model="newItems[index].categoryId"
+                :model-value="newItems[index].categoryId"
                 :items="UNPAID_CATEGORY_OPTIONS"
                 item-title="label"
                 item-value="value"
@@ -229,13 +242,14 @@ const monthOptions = generateMonthOptions()
                 density="compact"
                 :loading="isLoading"
                 hide-details="auto"
+                @update:model-value="updateNewItem(index, 'categoryId', $event)"
               />
             </v-col>
 
             <!-- 入金予定月 -->
             <v-col cols="2">
               <v-select
-                v-model="item.dueDate"
+                :model-value="newItems[index].dueDate"
                 :items="monthOptions"
                 item-title="label"
                 item-value="value"
@@ -246,6 +260,7 @@ const monthOptions = generateMonthOptions()
                 :rules="[rules.dueDate]"
                 :loading="isLoading"
                 hide-details="auto"
+                @update:model-value="updateNewItem(index, 'dueDate', $event)"
               />
             </v-col>
 
@@ -253,7 +268,7 @@ const monthOptions = generateMonthOptions()
             <v-col cols="3">
               <div class="flex items-center gap-1">
                 <v-text-field
-                  v-model="item.reason"
+                  :model-value="newItems[index].reason"
                   variant="outlined"
                   color="primaryDark"
                   density="compact"
@@ -262,6 +277,7 @@ const monthOptions = generateMonthOptions()
                   :rules="[rules.reason]"
                   :loading="isLoading"
                   hide-details="auto"
+                  @update:model-value="updateNewItem(index, 'reason', $event)"
                 />
 
                 <v-btn
