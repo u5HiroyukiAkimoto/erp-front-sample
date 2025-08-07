@@ -8,7 +8,7 @@ definePageMeta({
   breadcrumbs: [
     {
       title: '完成未成報告書一覧',
-      href: '/reports',
+      to: '/reports',
     },
     {
       title: '完成未成報告書詳細',

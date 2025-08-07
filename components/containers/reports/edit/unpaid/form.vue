@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const unpaidStore = useUnpaidStore()
-const { unpaidForm } = storeToRefs(unpaidStore)
-const { fetchConstructionFinancialDetail, updateUnpaid } = unpaidStore
+import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+const unpaidEditStore = useUnpaidEditStore()
+const { unpaidDebit } = storeToRefs(unpaidEditStore)
+const { getUnpaidDebit, updateUnpaidDebit } = unpaidEditStore
 
 const { showError, showSuccess } = useSnackbarStore()
 
@@ -16,20 +17,23 @@ onMounted(async () => {
   await fetchUnpaidDetail()
 })
 
-const isLoading = ref(true)
+const loading = defineModel('loading', {
+  type: Boolean,
+  default: false,
+})
 const fetchUnpaidDetail = async () => {
   if (!constructionFinancialId) {
     showError('完成未成IDが取得できませんでした', 5000)
     return
   }
-  isLoading.value = true
+  loading.value = true
   try {
-    await fetchConstructionFinancialDetail(constructionFinancialId)
+    await getUnpaidDebit(constructionFinancialId)
   } catch (error) {
     console.error('データの取得に失敗:', error)
     showError('データの取得に失敗しました', 5000)
   } finally {
-    isLoading.value = false
+    loading.value = false
   }
 }
 
@@ -40,8 +44,9 @@ const handleSave = async () => {
     return
   }
 
+  loading.value = true
   try {
-    await updateUnpaid(constructionFinancialId)
+    await updateUnpaidDebit(constructionFinancialId)
     showSuccess('未払処理を保存しました', 3000)
     // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
@@ -49,18 +54,31 @@ const handleSave = async () => {
     console.error('保存に失敗しました:', error)
     showError('保存に失敗しました。もう一度お試しください。', 5000)
   }
+  loading.value = false
 }
 
 // キャンセル処理
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
+
+const convertToUnpaidItem = computed<UnpaidItem[]>(() => {
+  return unpaidDebit.value.map((unpaidDebit) => ({
+    id: unpaidDebit.id,
+    payeeName: unpaidDebit.payee.name,
+    expectedAmount: unpaidDebit.expectedAmount,
+    actualAmount: unpaidDebit.actualAmount,
+    category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
+    dueDate: unpaidDebit.dueDate,
+    reason: unpaidDebit.reason,
+  }))
+})
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
-    v-model:items="unpaidForm.items"
-    v-model:is-loading="isLoading"
+    v-model:items="convertToUnpaidItem"
+    v-model:is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"
   />

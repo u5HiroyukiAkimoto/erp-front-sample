@@ -8,10 +8,12 @@ export const useUnpaidValidation = () => {
    * 個別項目のバリデーションルール
    */
   const validationRules = {
-    supplier: (value: string) => !!value.trim() || '発注先を入力してください',
-    amount: (value: number) => value > 0 || '0より大きい金額を入力してください',
-    expectedPaymentMonth: (value: string) =>
-      !!value || '入金予定月を選択してください',
+    payeeName: (value: string) => !!value.trim() || '発注先を入力してください',
+    expectedAmount: (value: number) =>
+      value > 0 || '0より大きい金額を入力してください',
+    actualAmount: (value: number) =>
+      value >= 0 || '0以上の金額を入力してください',
+    dueDate: (value: string) => !!value || '入金予定月を選択してください',
     reason: (value: string) => !!value.trim() || '理由を入力してください',
   }
 
@@ -22,23 +24,29 @@ export const useUnpaidValidation = () => {
     const errors: string[] = []
 
     // 発注先
-    const supplierResult = validationRules.supplier(item.supplier)
-    if (supplierResult !== true) {
-      errors.push(supplierResult)
+    const payeeNameResult = validationRules.payeeName(item.payeeName)
+    if (payeeNameResult !== true) {
+      errors.push(payeeNameResult)
     }
 
     // 金額
-    const amountResult = validationRules.amount(item.amount)
-    if (amountResult !== true) {
-      errors.push(amountResult)
+    const expectedAmountResult = validationRules.expectedAmount(
+      item.expectedAmount
+    )
+    if (expectedAmountResult !== true) {
+      errors.push(expectedAmountResult)
+    }
+
+    // 実清算計上金額
+    const actualAmountResult = validationRules.actualAmount(item.actualAmount)
+    if (actualAmountResult !== true) {
+      errors.push(actualAmountResult)
     }
 
     // 入金予定月
-    const expectedPaymentMonthResult = validationRules.expectedPaymentMonth(
-      item.expectedPaymentMonth
-    )
-    if (expectedPaymentMonthResult !== true) {
-      errors.push(expectedPaymentMonthResult)
+    const dueDateResult = validationRules.dueDate(item.dueDate)
+    if (dueDateResult !== true) {
+      errors.push(dueDateResult)
     }
 
     // 理由

@@ -7,47 +7,63 @@ describe('useUnpaidValidation', () => {
     useUnpaidValidation()
 
   describe('validationRules', () => {
-    describe('supplier', () => {
+    describe('payeeName', () => {
       it('空文字の場合はエラーメッセージを返す', () => {
-        expect(validationRules.supplier('')).toBe('発注先を入力してください')
+        expect(validationRules.payeeName('')).toBe('発注先を入力してください')
       })
 
       it('空白のみの場合はエラーメッセージを返す', () => {
-        expect(validationRules.supplier('   ')).toBe('発注先を入力してください')
+        expect(validationRules.payeeName('   ')).toBe(
+          '発注先を入力してください'
+        )
       })
 
       it('有効な発注先の場合はtrueを返す', () => {
-        expect(validationRules.supplier('テスト電気株式会社')).toBe(true)
+        expect(validationRules.payeeName('テスト電気株式会社')).toBe(true)
       })
     })
 
-    describe('amount', () => {
+    describe('expectedAmount', () => {
       it('0の場合はエラーメッセージを返す', () => {
-        expect(validationRules.amount(0)).toBe(
+        expect(validationRules.expectedAmount(0)).toBe(
           '0より大きい金額を入力してください'
         )
       })
 
       it('負の値の場合はエラーメッセージを返す', () => {
-        expect(validationRules.amount(-100)).toBe(
+        expect(validationRules.expectedAmount(-100)).toBe(
           '0より大きい金額を入力してください'
         )
       })
 
       it('正の値の場合はtrueを返す', () => {
-        expect(validationRules.amount(1000)).toBe(true)
+        expect(validationRules.expectedAmount(1000)).toBe(true)
       })
     })
 
-    describe('expectedPaymentMonth', () => {
-      it('空文字の場合はエラーメッセージを返す', () => {
-        expect(validationRules.expectedPaymentMonth('')).toBe(
-          '入金予定月を選択してください'
+    describe('actualAmount', () => {
+      it('負の値の場合はエラーメッセージを返す', () => {
+        expect(validationRules.actualAmount(-100)).toBe(
+          '0以上の金額を入力してください'
         )
       })
 
+      it('0の場合はtrueを返す', () => {
+        expect(validationRules.actualAmount(0)).toBe(true)
+      })
+
+      it('正の値の場合はtrueを返す', () => {
+        expect(validationRules.actualAmount(1000)).toBe(true)
+      })
+    })
+
+    describe('dueDate', () => {
+      it('空文字の場合はエラーメッセージを返す', () => {
+        expect(validationRules.dueDate('')).toBe('入金予定月を選択してください')
+      })
+
       it('有効な年月の場合はtrueを返す', () => {
-        expect(validationRules.expectedPaymentMonth('2025-08')).toBe(true)
+        expect(validationRules.dueDate('2025-08')).toBe(true)
       })
     })
 
@@ -69,11 +85,12 @@ describe('useUnpaidValidation', () => {
   describe('validateUnpaidItem', () => {
     it('有効なアイテムの場合はisValid: trueを返す', () => {
       const validItem: UnpaidItem = {
-        id: '1',
-        supplier: 'テスト電気株式会社',
-        amount: 1000,
+        id: 1,
+        payeeName: 'テスト電気株式会社',
+        expectedAmount: 1000,
+        actualAmount: 0,
         category: 'material',
-        expectedPaymentMonth: '2025-08',
+        dueDate: '2025-08',
         reason: '材料費の遅延',
       }
 
@@ -84,19 +101,21 @@ describe('useUnpaidValidation', () => {
 
     it('無効なアイテムの場合はisValid: falseとエラーメッセージを返す', () => {
       const invalidItem: UnpaidItem = {
-        id: '1',
-        supplier: '',
-        amount: 0,
+        id: 1,
+        payeeName: '',
+        expectedAmount: 0,
+        actualAmount: -100,
         category: 'material',
-        expectedPaymentMonth: '',
+        dueDate: '',
         reason: '',
       }
 
       const result = validateUnpaidItem(invalidItem)
       expect(result.isValid).toBe(false)
-      expect(result.errors).toHaveLength(4)
+      expect(result.errors).toHaveLength(5)
       expect(result.errors).toContain('発注先を入力してください')
       expect(result.errors).toContain('0より大きい金額を入力してください')
+      expect(result.errors).toContain('0以上の金額を入力してください')
       expect(result.errors).toContain('入金予定月を選択してください')
       expect(result.errors).toContain('理由を入力してください')
     })
@@ -114,19 +133,21 @@ describe('useUnpaidValidation', () => {
     it('すべて有効なアイテムの場合はisValid: trueを返す', () => {
       const validItems: UnpaidItem[] = [
         {
-          id: '1',
-          supplier: 'テスト電気株式会社',
-          amount: 1000,
+          id: 1,
+          payeeName: 'テスト電気株式会社',
+          expectedAmount: 1000,
+          actualAmount: 0,
           category: 'material',
-          expectedPaymentMonth: '2025-08',
+          dueDate: '2025-08',
           reason: '材料費の遅延',
         },
         {
-          id: '2',
-          supplier: 'テスト建設株式会社',
-          amount: 2000,
+          id: 2,
+          payeeName: 'テスト建設株式会社',
+          expectedAmount: 2000,
+          actualAmount: 0,
           category: 'outsourcing',
-          expectedPaymentMonth: '2025-09',
+          dueDate: '2025-09',
           reason: '外注費の遅延',
         },
       ]
@@ -142,19 +163,21 @@ describe('useUnpaidValidation', () => {
     it('一部無効なアイテムがある場合はisValid: falseを返す', () => {
       const mixedItems: UnpaidItem[] = [
         {
-          id: '1',
-          supplier: 'テスト電気株式会社',
-          amount: 1000,
+          id: 1,
+          payeeName: 'テスト電気株式会社',
+          expectedAmount: 1000,
+          actualAmount: 0,
           category: 'material',
-          expectedPaymentMonth: '2025-08',
+          dueDate: '2025-08',
           reason: '材料費の遅延',
         },
         {
-          id: '2',
-          supplier: '',
-          amount: 0,
+          id: 2,
+          payeeName: '',
+          expectedAmount: 0,
+          actualAmount: 0,
           category: 'outsourcing',
-          expectedPaymentMonth: '',
+          dueDate: '',
           reason: '',
         },
       ]

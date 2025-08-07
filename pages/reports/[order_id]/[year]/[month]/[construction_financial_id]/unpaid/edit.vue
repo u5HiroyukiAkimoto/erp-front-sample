@@ -11,6 +11,9 @@ useYearMonthRedirect(
   month,
   `/reports/${orderId}/${year}/${month}/unpaid/edit`
 )
+const reportEditStore = useReportEditStore()
+const { pendingRecords } = storeToRefs(reportEditStore)
+const { fetchConstructionFinancial } = reportEditStore
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
@@ -27,13 +30,24 @@ onMounted(async () => {
       title: '未払処理編集',
     },
   ]
+
+  await fetchConstructionFinancialData()
 })
 
-const unpaidStore = useUnpaidStore()
-const { constructionFinancialDetail } = storeToRefs(unpaidStore)
+const loading = ref(true)
+const fetchConstructionFinancialData = async () => {
+  loading.value = true
+  try {
+    await fetchConstructionFinancial({ orderId, year, month })
+  } catch (error) {
+    console.error('データの取得に失敗:', error)
+    useSnackbarStore().showError('データの取得に失敗しました', 5000)
+  }
+  loading.value = false
+}
 
 const reportName = computed(
-  () => `オーダーID: ${constructionFinancialDetail.value?.orderId}`
+  () => `オーダーID: ${pendingRecords.value[0]?.orderId}`
 )
 </script>
 
@@ -46,27 +60,23 @@ const reportName = computed(
       </v-card-title>
 
       <!-- データテーブルセクション -->
-      <v-card class="m-2 mb-12 p-4" elevation="3">
-        <v-card-title>
+      <v-card class="m-2 mb-12" variant="text">
+        <v-card-title class="mb-4">
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細
         </v-card-title>
-        <v-card-text class="pa-4">
-          <ContainersReportsEditUnpaidTable />
-        </v-card-text>
+        <ContainersReportsEditUnpaidTable :loading />
       </v-card>
 
       <!-- 未払処理セクション -->
       <v-card class="mb-4" variant="text">
-        <v-card-title>
+        <v-card-title class="mb-4">
           <v-icon class="mr-2" color="primary-dark"
             >mdi-credit-card-outline</v-icon
           >
           未払処理
         </v-card-title>
-        <v-card-text class="pa-4">
-          <ContainersReportsEditUnpaidForm />
-        </v-card-text>
+        <ContainersReportsEditUnpaidForm :loading />
       </v-card>
     </v-card-item>
   </v-card>
