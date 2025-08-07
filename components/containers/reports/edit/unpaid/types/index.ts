@@ -1,27 +1,38 @@
-// 基本の未払い項目の型定義（新規追加用のベース）
-export type UnpaidItem = {
-  payeeId: number | null // 取引先ID
-  expectedAmount: number // 予定金額
-  categoryId: number // 区分ID
-  dueDate: string // 支払期日(YYYY-MM)
-  reason: string // 理由
-  isEditable?: boolean // 編集可能かどうか（デフォルト: true）
-}
+import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
 
-// 永続化された未払い項目の型定義（表示のみ）
-export type PersistedUnpaidItem = UnpaidItem & {
-  id: number // 一意のID
-  payeeName: string // 取引先名
-  actualAmount: number // 実清算計上金額（永続化データにのみ存在）
+// Store側の型定義を再エクスポート
+export type {
+  UnpaidDebit,
+  UnpaidDebits,
+  CreateUnpaidForm,
+  Order,
+  Payee,
+} from '@/stores/reports/edit/unpaid/types'
+
+// UI用の表示形式（永続化されたデータ） - UnpaidDebitを平坦化した構造
+export type PersistedUnpaidItem = {
+  id: number
+  payeeId: number
+  payeeName: string
+  expectedAmount: number
+  actualAmount: number
+  categoryId: number
+  dueDate: string
+  reason: string
   isEditable: false
-  orderId: number // 注文ID
-  orderCode: string // 注文コード
-  orderName: string // 注文名
-  createdAt: string // 作成日時
-  updatedAt: string // 更新日時
+  orderId: number
+  orderCode: string
+  orderName: string
+  createdAt: string
+  updatedAt: string
 }
 
-// 新規未払い項目の型定義（編集可能）
-export type NewUnpaidItem = UnpaidItem & {
+// 新規追加用の編集可能項目
+export type NewUnpaidItem = CreateUnpaidForm & {
   isEditable: true
+}
+
+// 基本項目（後方互換性のため）
+export type UnpaidItem = Omit<CreateUnpaidForm, 'isEditable'> & {
+  isEditable?: boolean
 }
