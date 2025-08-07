@@ -98,7 +98,6 @@ const convertNewToUnpaidItem = computed<NewUnpaidItem[]>(() => {
     id: unpaidDebit.id,
     payeeName: unpaidDebit.payee.name,
     expectedAmount: unpaidDebit.expectedAmount,
-    actualAmount: unpaidDebit.actualAmount,
     category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
@@ -119,7 +118,6 @@ const handleUpdateNewItem = (
   updateNewUnpaidItem(index, {
     payee: { id: 0, name: updates.payeeName || '', code: '' },
     expectedAmount: updates.expectedAmount || 0,
-    actualAmount: updates.actualAmount || 0,
     categoryId: updates.category === 'material' ? 1 : 2,
     dueDate: updates.dueDate || '',
     reason: updates.reason || '',

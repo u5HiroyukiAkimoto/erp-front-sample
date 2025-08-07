@@ -160,12 +160,11 @@ const monthOptions = generateMonthOptions()
       <div class="border rounded">
         <div class="mb-3 bg-gray-200 px-2 pt-1 rounded-t">
           <v-row dense>
-            <v-col cols="2"> 発注先 </v-col>
+            <v-col cols="3"> 発注先 </v-col>
             <v-col cols="2"> 予定金額（税抜） </v-col>
-            <v-col cols="2"> 実清算計上金額（税抜） </v-col>
             <v-col cols="2"> 区分 </v-col>
             <v-col cols="2"> 支払期日 </v-col>
-            <v-col cols="2"> 理由 </v-col>
+            <v-col cols="3"> 理由 </v-col>
           </v-row>
           <v-divider class="mt-2" />
         </div>
@@ -178,7 +177,7 @@ const monthOptions = generateMonthOptions()
         >
           <v-row align="center" dense>
             <!-- 発注先 -->
-            <v-col cols="2">
+            <v-col cols="3">
               <v-text-field
                 :model-value="item.payeeName"
                 variant="outlined"
@@ -210,27 +209,6 @@ const monthOptions = generateMonthOptions()
                 hide-details="auto"
                 @update:model-value="
                   updateNewItem(index, 'expectedAmount', Number($event))
-                "
-              />
-            </v-col>
-
-            <!-- 実清算計上金額（税抜） -->
-            <v-col cols="2">
-              <v-text-field
-                :model-value="item.actualAmount"
-                variant="outlined"
-                color="primaryDark"
-                density="compact"
-                type="number"
-                min="0"
-                step="1"
-                suffix="円"
-                placeholder="9,999,999"
-                :rules="[rules.actualAmount]"
-                :loading="isLoading"
-                hide-details="auto"
-                @update:model-value="
-                  updateNewItem(index, 'actualAmount', Number($event))
                 "
               />
             </v-col>
@@ -270,7 +248,7 @@ const monthOptions = generateMonthOptions()
             </v-col>
 
             <!-- 理由 -->
-            <v-col cols="2">
+            <v-col cols="3">
               <div class="flex items-center gap-1">
                 <v-text-field
                   :model-value="item.reason"
