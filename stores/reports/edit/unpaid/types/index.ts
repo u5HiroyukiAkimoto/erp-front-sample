@@ -57,23 +57,3 @@ export type UpdateUnpaidForm = {
   dueDate?: string
   reason?: string
 }
-
-// 引き去りフォームデータ
-export type PayUnpaidForm = {
-  actualAmount: number
-}
-
-// 一覧画面用フィルター
-export type UnpaidFilter = {
-  orderCode?: string
-  payeeName?: string
-  dueDateFrom?: string
-  dueDateTo?: string
-  categoryId?: number
-}
-
-// ソート条件
-export type UnpaidSort = {
-  field: 'dueDate' | 'expectedAmount' | 'createdAt' | 'updatedAt'
-  order: 'asc' | 'desc'
-}
