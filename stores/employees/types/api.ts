@@ -56,9 +56,3 @@ export type UpdateEmployeeRequest = {
 
 // 共通成功レスポンス型
 export type CommonSuccessResponse = {}
-
-// エラーレスポンス型
-export type ErrorResponse = {
-  code: string // エラーコード
-  message: string // エラーメッセージ
-}
