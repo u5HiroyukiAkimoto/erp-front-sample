@@ -27,7 +27,6 @@ withDefaults(defineProps<Props>(), {
       <v-divider class="mt-2" />
     </div>
 
-    <!-- 永続化された未払い項目（表示のみ） -->
     <div
       v-for="(item, index) in items"
       :key="`persisted-${item.id}`"
