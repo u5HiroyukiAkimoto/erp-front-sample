@@ -1,5 +1,3 @@
-// 未払処理フォーム関連の型定義
-
 // 基本の未払い項目の型定義（新規追加用のベース）
 export type UnpaidItem = {
   payeeId: number | null // 取引先ID
@@ -26,16 +24,4 @@ export type PersistedUnpaidItem = UnpaidItem & {
 // 新規未払い項目の型定義（編集可能）
 export type NewUnpaidItem = UnpaidItem & {
   isEditable: true
-}
-
-// 未払処理フォームデータの型定義
-export type UnpaidFormData = {
-  persistedItems: PersistedUnpaidItem[] // 永続化されたアイテム（表示のみ）
-  newItems: NewUnpaidItem[] // 新規アイテム（編集可能）
-}
-
-// 未払処理フォームプロパティの型定義
-export type UnpaidFormProps = {
-  currentMaterialCumulative: number
-  currentOutsourcingCumulative: number
 }
