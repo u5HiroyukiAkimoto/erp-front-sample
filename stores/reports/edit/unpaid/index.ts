@@ -35,17 +35,20 @@ export const useUnpaidStore = defineStore('unpaid', () => {
   }
 
   // 未払い一覧取得
-  const fetchUnpaidDebits = async (orderId?: number) => {
-    const params: Record<string, unknown> = {}
-
-    if (orderId) {
-      params['order-id'] = orderId
+  const fetchUnpaidDebits = async ({
+    orderId,
+    date,
+  }: {
+    orderId: number
+    date: string
+  }) => {
+    const params: Record<string, unknown> = {
+      'order-id': orderId,
+      date, // YYYY-MM-DD形式で渡す
     }
-
     const response = await get<UnpaidDebitsApi>('/v1/unpaid-debits', {
       params,
     })
-
     unpaidDebits.value = transformApiResponse(response)
   }
 

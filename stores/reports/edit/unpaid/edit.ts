@@ -3,7 +3,16 @@ import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
 import type { ApiSuccessResponse } from '@/stores/types/api'
 
 // 新規追加される未払いデータ（編集可能）
-const initialNewUnpaidDebit: CreateUnpaidForm[] = []
+const initialNewUnpaidDebit: CreateUnpaidForm[] = [
+  {
+    orderId: 0,
+    payeeId: 0,
+    expectedAmount: 0,
+    categoryId: 1, // デフォルトは材料費
+    dueDate: '',
+    reason: '',
+  },
+]
 
 export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   // eslint-disable-next-line no-unused-vars
@@ -29,31 +38,8 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   /**
    * 新規未払い項目を追加
    */
-  const addNewUnpaidItem = (item: Partial<CreateUnpaidForm>) => {
-    const newItem: CreateUnpaidForm = {
-      orderId: item.orderId || 0,
-      payeeId: item.payeeId || 0,
-      expectedAmount: item.expectedAmount || 0,
-      categoryId: item.categoryId || 1,
-      dueDate: item.dueDate || '',
-      reason: item.reason || '',
-    }
-    newUnpaidDebit.value.push(newItem)
-  }
-
-  /**
-   * 新規未払い項目を更新
-   */
-  const updateNewUnpaidItem = (
-    index: number,
-    updates: Partial<CreateUnpaidForm>
-  ) => {
-    if (index >= 0 && index < newUnpaidDebit.value.length) {
-      newUnpaidDebit.value[index] = {
-        ...newUnpaidDebit.value[index],
-        ...updates,
-      }
-    }
+  const addNewUnpaidItem = () => {
+    newUnpaidDebit.value = [...newUnpaidDebit.value, ...initialNewUnpaidDebit]
   }
 
   /**
@@ -128,7 +114,6 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
 
     // 新規データ管理用アクション
     addNewUnpaidItem,
-    updateNewUnpaidItem,
     removeNewUnpaidItem,
   }
 })
