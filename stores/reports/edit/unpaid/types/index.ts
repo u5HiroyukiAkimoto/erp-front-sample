@@ -39,9 +39,10 @@ export type UnpaidDebits = UnpaidDebit[]
 
 // 未払い作成フォームデータ
 export type CreateUnpaidForm = {
-  payeeId: number
+  payeeId: number | null
   expectedAmount: number
   categoryId: number
   dueDate: string
   reason: string
+  isEditable: true
 }

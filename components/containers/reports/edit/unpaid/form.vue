@@ -67,11 +67,11 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     payeeName: unpaidDebit.payee.name,
     expectedAmount: unpaidDebit.expectedAmount,
     actualAmount: unpaidDebit.actualAmount,
-    category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
+    payeeId: unpaidDebit.payee.id,
+    categoryId: unpaidDebit.categoryId,
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
-    isEditable: false,
-    payeeId: unpaidDebit.payee.id,
+    isEditable: false as const,
     orderId: unpaidDebit.order.id,
     orderCode: unpaidDebit.order.code,
     orderName: unpaidDebit.order.name,
@@ -106,19 +106,12 @@ const handleAddNewItem = () => {
 const handleRemoveNewItem = (index: number) => {
   removeNewUnpaidItem(index)
 }
-
-const unpaidItems = computed(() => {
-  return newUnpaidDebit.value.map((item) => ({
-    ...item,
-    isEditable: true, // 新規項目は常に編集可能
-  }))
-})
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
     :persisted-items="convertPersistedToUnpaidItem"
-    :new-items="unpaidItems"
+    :new-items="newUnpaidDebit"
     :is-loading="loading"
     :suppliers="suppliersOptions"
     @save="handleSave"

@@ -5,11 +5,12 @@ import type { ApiSuccessResponse } from '@/stores/types/api'
 // 新規追加される未払いデータ（編集可能）
 const initialNewUnpaidDebit: CreateUnpaidForm[] = [
   {
-    payeeId: 0,
+    payeeId: null,
     expectedAmount: 0,
     categoryId: 1,
     dueDate: '',
     reason: '',
+    isEditable: true,
   },
 ]
 
@@ -27,7 +28,7 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
     return {
       order_id: orderId,
       unpaid_debits: newUnpaidDebit.value.map((item) => ({
-        payee_id: item.payeeId,
+        payee_id: item.payeeId ?? 0,
         expected_amount: item.expectedAmount,
         category_id: item.categoryId,
         due_date: item.dueDate,
