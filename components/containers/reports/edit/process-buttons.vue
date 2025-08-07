@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+const reportEditStore = useReportEditStore()
+const { hasPendingRecords } = storeToRefs(reportEditStore)
 
 const route = useRoute()
 const orderId = route.params.order_id as string
@@ -16,6 +18,7 @@ const month = (route.params.month as string) || dayjs().month().toString()
       variant="elevated"
       prepend-icon="mdi-hammer-wrench"
       :to="`/reports/${orderId}/${year}/${month}/inspection/edit`"
+      :disabled="!hasPendingRecords"
     >
       仕掛処理をする
     </v-btn>
@@ -25,6 +28,7 @@ const month = (route.params.month as string) || dayjs().month().toString()
       variant="elevated"
       prepend-icon="mdi-credit-card-outline"
       :to="`/reports/${orderId}/${year}/${month}/unpaid/edit`"
+      :disabled="!hasPendingRecords"
     >
       未払処理をする
     </v-btn>

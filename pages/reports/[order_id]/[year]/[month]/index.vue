@@ -39,7 +39,6 @@ const { pendingRecords, hasPendingRecords, completedRecords } =
   storeToRefs(reportEditStore)
 const { fetchConstructionFinancial, resetStore } = reportEditStore
 
-// ページ読み込み時にデータを取得
 const loading = ref(true)
 onMounted(async () => {
   await fetchConstructionFinancialData()
@@ -114,18 +113,21 @@ const orderName = computed(() => {
         <ContainersReportsWorkInProgressDetails :loading />
       </div>
 
-      <div class="mb-6">
+      <div class="mb-8">
         <ContainersReportsEditUnpaidPersistedList :loading />
+        <div class="mt-4 flex items-center justify-end">
+          <ContainersReportsEditUnpaidWithdrawalButton />
+        </div>
       </div>
-
-      <ContainersReportsEditButtons />
     </v-card-item>
   </v-card>
 
-  <div>
-    <v-btn color="primaryDark" class="mt-4" @click="safeBack()">
+  <div class="mt-4 flex items-center justify-between">
+    <v-btn color="primaryDark" @click="safeBack()">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       戻る
     </v-btn>
+
+    <ContainersReportsEditButtons />
   </div>
 </template>
