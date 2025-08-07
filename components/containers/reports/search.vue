@@ -7,11 +7,46 @@ const searchConditions = ref<SearchConditions>({
   targetMonth,
   code: '',
   siteId: '',
-  type: 'all',
+  status: 'all',
 })
 
+const { setSearchConditionsFromQuery, buildQueryParams } =
+  useReportsSearchQuery()
+
+const reportStore = useReportStore()
+const { fetchReportsFromSearch } = reportStore
+
+const { handleApiError } = useApiErrorHandling()
+
+const fetching = defineModel<boolean>()
+
+onMounted(async () => {
+  setSearchConditionsFromQuery(
+    router.currentRoute.value.query,
+    searchConditions
+  )
+})
+
+const router = useRouter()
+
+const reFetchReports = async () => {
+  try {
+    fetching.value = true
+    await fetchReportsFromSearch(searchConditions.value)
+  } catch (error) {
+    handleApiError(error, 'オーダーの再取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
 const onSearch = async () => {
-  console.log('onSearch')
+  const queryParams = buildQueryParams(searchConditions.value)
+  const newUrl = queryParams
+    ? `${router.currentRoute.value.path}?${queryParams}`
+    : router.currentRoute.value.path
+  router.push(newUrl)
+  await reFetchReports()
 }
 </script>
 
