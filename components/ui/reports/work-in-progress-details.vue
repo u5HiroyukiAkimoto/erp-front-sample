@@ -99,13 +99,5 @@ withDefaults(defineProps<Props>(), {
         <p class="mt-2 text-gray-600">データを読み込み中...</p>
       </div>
     </div>
-
-    <!-- フッター情報 -->
-    <div
-      class="mt-3 text-sm text-gray-600 text-center flex items-center justify-center gap-1"
-    >
-      <v-icon icon="mdi-information" size="16" />
-      表示されている金額は税抜価格です
-    </div>
   </div>
 </template>
