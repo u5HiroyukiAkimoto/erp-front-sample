@@ -2,10 +2,9 @@
 
 // 基本の未払い項目の型定義（新規追加用のベース）
 export type UnpaidItem = {
-  id: number // 一意のID
-  payeeName: string // 発注先
+  payeeId: number // 取引先ID
   expectedAmount: number // 予定金額
-  category: 'material' | 'outsourcing' // 区分（材料費/外注費）
+  categoryId: number // 区分ID
   dueDate: string // 支払期日(YYYY-MM)
   reason: string // 理由
   isEditable?: boolean // 編集可能かどうか（デフォルト: true）
@@ -13,9 +12,9 @@ export type UnpaidItem = {
 
 // 永続化された未払い項目の型定義（表示のみ）
 export type PersistedUnpaidItem = UnpaidItem & {
+  id: number // 一意のID
   actualAmount: number // 実清算計上金額（永続化データにのみ存在）
   isEditable: false
-  payeeId: number // 取引先ID
   orderId: number // 注文ID
   orderCode: string // 注文コード
   orderName: string // 注文名

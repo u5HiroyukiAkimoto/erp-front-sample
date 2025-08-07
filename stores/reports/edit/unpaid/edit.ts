@@ -5,10 +5,9 @@ import type { ApiSuccessResponse } from '@/stores/types/api'
 // 新規追加される未払いデータ（編集可能）
 const initialNewUnpaidDebit: CreateUnpaidForm[] = [
   {
-    orderId: 0,
     payeeId: 0,
     expectedAmount: 0,
-    categoryId: 1, // デフォルトは材料費
+    categoryId: 1,
     dueDate: '',
     reason: '',
   },
@@ -23,16 +22,18 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
 
   // フロントエンド用データをAPI用データに変換（作成用）
   const transformToCreateRequest = (
-    data: CreateUnpaidForm[]
-  ): CreateUnpaidDebitRequest[] => {
-    return data.map((item) => ({
-      order_id: item.orderId,
-      payee_id: item.payeeId,
-      expected_amount: item.expectedAmount,
-      category_id: item.categoryId,
-      due_date: item.dueDate,
-      reason: item.reason,
-    }))
+    orderId: string
+  ): CreateUnpaidDebitRequest => {
+    return {
+      order_id: orderId,
+      unpaid_debits: newUnpaidDebit.value.map((item) => ({
+        payee_id: item.payeeId,
+        expected_amount: item.expectedAmount,
+        category_id: item.categoryId,
+        due_date: item.dueDate,
+        reason: item.reason,
+      })),
+    }
   }
 
   /**
@@ -54,13 +55,13 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   /**
    * 未払いを作成
    */
-  const createUnpaidDebit = async (): Promise<
-    ApiSuccessResponse<Record<string, unknown>>
-  > => {
+  const createUnpaidDebit = async (
+    orderId: string
+  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
     if (newUnpaidDebit.value.length === 0) {
       throw new Error('新規未払いデータが設定されていません')
     }
-    const requestData = transformToCreateRequest(newUnpaidDebit.value)
+    const requestData = transformToCreateRequest(orderId)
     return await post<ApiSuccessResponse<Record<string, unknown>>>(
       '/v1/unpaid-debits',
       requestData
@@ -73,10 +74,7 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   const updateUnpaidDebit = async (
     orderId: string
   ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
-    if (newUnpaidDebit.value.length === 0) {
-      throw new Error('新規未払いデータが設定されていません')
-    }
-    const requestData = transformToCreateRequest(newUnpaidDebit.value)
+    const requestData = transformToCreateRequest(orderId)
     return await put<ApiSuccessResponse<Record<string, unknown>>>(
       `/v1/unpaid-debits/${orderId}`,
       requestData

@@ -32,6 +32,7 @@ const emit = defineEmits<{
 const { validationRules } = useUnpaidValidation()
 const rules = validationRules
 
+// MEMO: 変換処理があるため、イベントベースでの項目追加や削除を行う
 // 新しい項目を追加
 const addUnpaidItem = () => {
   emit('addNewItem')

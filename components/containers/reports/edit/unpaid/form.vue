@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import type {
-  PersistedUnpaidItem,
-  NewUnpaidItem,
-} from '@/components/containers/reports/edit/unpaid/types'
+import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 const unpaidStore = useUnpaidStore()
 const { unpaidDebits } = storeToRefs(unpaidStore)
 const { fetchUnpaidDebits } = unpaidStore
@@ -100,22 +97,6 @@ const suppliersOptions = computed(() => {
   }))
 })
 
-// 新規データをUI表示用に変換
-const convertNewToUnpaidItem = computed<NewUnpaidItem[]>(() => {
-  return newUnpaidDebit.value.map((unpaidDebit, index) => ({
-    id: index, // インデックスを一時的なIDとして使用
-    payeeName:
-      suppliersOptions.value.find(
-        (supplier) => supplier.value === unpaidDebit.payeeId
-      )?.title || '未選択',
-    expectedAmount: unpaidDebit.expectedAmount || 0,
-    category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
-    dueDate: unpaidDebit.dueDate || '',
-    reason: unpaidDebit.reason || '',
-    isEditable: true,
-  }))
-})
-
 // 新規項目追加ハンドラー
 const handleAddNewItem = () => {
   addNewUnpaidItem()
@@ -125,12 +106,19 @@ const handleAddNewItem = () => {
 const handleRemoveNewItem = (index: number) => {
   removeNewUnpaidItem(index)
 }
+
+const unpaidItems = computed(() => {
+  return newUnpaidDebit.value.map((item) => ({
+    ...item,
+    isEditable: true, // 新規項目は常に編集可能
+  }))
+})
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
     :persisted-items="convertPersistedToUnpaidItem"
-    :new-items="convertNewToUnpaidItem"
+    :new-items="unpaidItems"
     :is-loading="loading"
     :suppliers="suppliersOptions"
     @save="handleSave"
