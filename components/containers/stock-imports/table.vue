@@ -1,54 +1,54 @@
 <script setup lang="ts">
-// const { handleApiError } = useApiErrorHandling()
+const { handleApiError } = useApiErrorHandling()
 const fetching = ref(false)
 
-const stocks = [
-  {
-    id: 1,
-    departmentName: '部署名（略称）が入ります',
-    orderId: 'R0001',
-    constructionName: '工事名AAA',
-    outboundAmount: 1000000,
-    category: '材料',
-    remarks: '備考テキスト',
-  },
-  {
-    id: 2,
-    departmentName: '部署名（略称）が入ります',
-    orderId: 'R0001',
-    constructionName: '工事名AAA',
-    outboundAmount: 1000000,
-    category: '材料',
-    remarks: '備考テキスト',
-  },
-  {
-    id: 3,
-    departmentName: '部署名（略称）が入ります',
-    orderId: 'R0001',
-    constructionName: '工事名AAA',
-    outboundAmount: 1000000,
-    category: '材料',
-    remarks: '備考テキスト',
-  },
-]
+// const stocks = [
+//   {
+//     id: 1,
+//     orderId: 'R0001',
+//     outboundAmount: 1000000,
+//     departmentName: '部署名（略称）が入ります',
+//     constructionName: '工事名AAA',
+//     category: '材料',
+//     remarks: '備考テキスト',
+//   },
+//   {
+//     id: 2,
+//     orderId: 'R0001',
+//     outboundAmount: 1000000,
+//     departmentName: '部署名（略称）が入ります',
+//     constructionName: '工事名AAA',
+//     category: '材料',
+//     remarks: '備考テキスト',
+//   },
+//   {
+//     id: 3,
+//     orderId: 'R0001',
+//     outboundAmount: 1000000,
+//     departmentName: '部署名（略称）が入ります',
+//     constructionName: '工事名AAA',
+//     category: '材料',
+//     remarks: '備考テキスト',
+//   },
+// ]
 
-// onMounted(async () => {
-//   fetching.value = true
-//   await fetchDepartmentList()
-//   fetching.value = false
-// })
+onMounted(async () => {
+  fetching.value = true
+  await fetchDepartmentList()
+  fetching.value = false
+})
 
-// const departmentStore = useDepartmentStore()
-// const { fetchDepartments } = departmentStore
-// const { departments } = storeToRefs(departmentStore)
+const stockStore = useStockStore()
+const { fetchStocks } = stockStore
+const { stocks } = storeToRefs(stockStore)
 
-// const fetchDepartmentList = async () => {
-//   try {
-//     await fetchDepartments()
-//   } catch (error) {
-//     handleApiError(error, '部門データの取得に失敗しました。')
-//   }
-// }
+const fetchDepartmentList = async () => {
+  try {
+    await fetchStocks()
+  } catch (error) {
+    handleApiError(error, '部門データの取得に失敗しました。')
+  }
+}
 </script>
 
 <template>

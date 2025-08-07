@@ -1,15 +1,27 @@
 <script setup lang="ts">
 import type { SearchConditions } from '@/components/containers/stock-imports/types/search'
+import { getInitialStocksSearchData } from '@/stores/stock-imports'
+import dayjs from 'dayjs'
+
+const emit = defineEmits(['update:modelValue', 'submit'])
 
 const searchConditions = defineModel<SearchConditions>({
-  default: {
-    createMonth: '',
-  },
+  default: getInitialStocksSearchData(),
 })
 
-const emit = defineEmits(['submit'])
+// recordingEnd を recordingStart から補完する
+const complementEndDate = () => {
+  if (searchConditions.value.recordingStart) {
+    const start = dayjs(searchConditions.value.recordingStart)
+    const end = start.endOf('month')
+    searchConditions.value.recordingEnd = end.format('YYYY-MM-DD')
+  } else {
+    searchConditions.value.recordingEnd = ''
+  }
+}
 
 const handleSubmit = () => {
+  complementEndDate()
   emit('submit')
 }
 </script>
@@ -20,10 +32,12 @@ const handleSubmit = () => {
       <!-- 月選択 -->
       <v-col cols="12" md="4">
         <UiFormMonthSelect
-          v-model="searchConditions.createMonth"
+          v-model:start="searchConditions!.recordingStart"
           label="検索月選択"
           tooltip="検索月を選択してください"
           placeholder="月を選択"
+          :emit-on-change="true"
+          @change="handleSubmit"
         />
       </v-col>
     </v-row>
