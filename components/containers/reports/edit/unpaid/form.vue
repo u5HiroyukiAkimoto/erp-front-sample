@@ -1,8 +1,17 @@
 <script setup lang="ts">
-import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type {
+  PersistedUnpaidItem,
+  NewUnpaidItem,
+} from '@/components/containers/reports/edit/unpaid/types'
 const unpaidEditStore = useUnpaidEditStore()
-const { unpaidDebit } = storeToRefs(unpaidEditStore)
-const { getUnpaidDebit, updateUnpaidDebit } = unpaidEditStore
+const { persistedUnpaidDebit, newUnpaidDebit } = storeToRefs(unpaidEditStore)
+const {
+  getUnpaidDebit,
+  updateUnpaidDebit,
+  addNewUnpaidItem,
+  updateNewUnpaidItem,
+  removeNewUnpaidItem,
+} = unpaidEditStore
 
 const { showError, showSuccess } = useSnackbarStore()
 
@@ -21,6 +30,7 @@ const loading = defineModel('loading', {
   type: Boolean,
   default: false,
 })
+
 const fetchUnpaidDetail = async () => {
   if (!constructionFinancialId) {
     showError('完成未成IDが取得できませんでした', 5000)
@@ -62,8 +72,9 @@ const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
 
-const convertToUnpaidItem = computed<UnpaidItem[]>(() => {
-  return unpaidDebit.value.map((unpaidDebit) => ({
+// 永続化データをUI表示用に変換
+const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
+  return persistedUnpaidDebit.value.map((unpaidDebit) => ({
     id: unpaidDebit.id,
     payeeName: unpaidDebit.payee.name,
     expectedAmount: unpaidDebit.expectedAmount,
@@ -71,15 +82,65 @@ const convertToUnpaidItem = computed<UnpaidItem[]>(() => {
     category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
+    isEditable: false,
+    payeeId: unpaidDebit.payee.id,
+    orderId: unpaidDebit.order.id,
+    orderCode: unpaidDebit.order.code,
+    orderName: unpaidDebit.order.name,
+    createdAt: unpaidDebit.createdAt,
+    updatedAt: unpaidDebit.updatedAt,
   }))
 })
+
+// 新規データをUI表示用に変換
+const convertNewToUnpaidItem = computed<NewUnpaidItem[]>(() => {
+  return newUnpaidDebit.value.map((unpaidDebit) => ({
+    id: unpaidDebit.id,
+    payeeName: unpaidDebit.payee.name,
+    expectedAmount: unpaidDebit.expectedAmount,
+    actualAmount: unpaidDebit.actualAmount,
+    category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
+    dueDate: unpaidDebit.dueDate,
+    reason: unpaidDebit.reason,
+    isEditable: true,
+  }))
+})
+
+// 新規項目追加ハンドラー
+const handleAddNewItem = () => {
+  addNewUnpaidItem({})
+}
+
+// 新規項目更新ハンドラー
+const handleUpdateNewItem = (
+  index: number,
+  updates: Partial<NewUnpaidItem>
+) => {
+  updateNewUnpaidItem(index, {
+    payee: { id: 0, name: updates.payeeName || '', code: '' },
+    expectedAmount: updates.expectedAmount || 0,
+    actualAmount: updates.actualAmount || 0,
+    categoryId: updates.category === 'material' ? 1 : 2,
+    dueDate: updates.dueDate || '',
+    reason: updates.reason || '',
+  })
+}
+
+// 新規項目削除ハンドラー
+const handleRemoveNewItem = (index: number) => {
+  removeNewUnpaidItem(index)
+}
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
-    v-model:items="convertToUnpaidItem"
+    v-model:persisted-items="convertPersistedToUnpaidItem"
+    v-model:new-items="convertNewToUnpaidItem"
     v-model:is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"
+    @add-new-item="handleAddNewItem"
+    @update-new-item="handleUpdateNewItem"
+    @remove-new-item="handleRemoveNewItem"
   />
 </template>

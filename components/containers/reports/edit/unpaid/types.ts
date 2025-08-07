@@ -9,11 +9,29 @@ export type UnpaidItem = {
   category: 'material' | 'outsourcing' // 区分（材料費/外注費）
   dueDate: string // 支払期日(YYYY-MM)
   reason: string // 理由
+  isEditable?: boolean // 編集可能かどうか（デフォルト: true）
+}
+
+// 永続化された未払い項目の型定義（表示のみ）
+export type PersistedUnpaidItem = UnpaidItem & {
+  isEditable: false
+  payeeId: number // 取引先ID
+  orderId: number // 注文ID
+  orderCode: string // 注文コード
+  orderName: string // 注文名
+  createdAt: string // 作成日時
+  updatedAt: string // 更新日時
+}
+
+// 新規未払い項目の型定義（編集可能）
+export type NewUnpaidItem = UnpaidItem & {
+  isEditable: true
 }
 
 // 未払処理フォームデータの型定義
 export type UnpaidFormData = {
-  items: UnpaidItem[]
+  persistedItems: PersistedUnpaidItem[] // 永続化されたアイテム（表示のみ）
+  newItems: NewUnpaidItem[] // 新規アイテム（編集可能）
 }
 
 // 未払処理フォームプロパティの型定義
