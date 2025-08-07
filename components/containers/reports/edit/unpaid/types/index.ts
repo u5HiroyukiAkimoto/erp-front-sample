@@ -39,9 +39,3 @@ export type UnpaidFormProps = {
   currentMaterialCumulative: number
   currentOutsourcingCumulative: number
 }
-
-// 区分のオプション
-export const UNPAID_CATEGORY_OPTIONS = [
-  { label: '材料費', value: 1 },
-  { label: '外注費', value: 2 },
-] as const

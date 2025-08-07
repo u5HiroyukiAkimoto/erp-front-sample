@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { NewUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
-import { UNPAID_CATEGORY_OPTIONS } from '@/components/containers/reports/edit/unpaid/types'
+import { CATEGORY_OPTIONS } from '@/constants/reports/edit'
 import { useUnpaidValidation } from '@/composables/reports/use-unpaid-validation'
+import type { NewUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 
 const isLoading = defineModel<boolean>('isLoading', {
   default: false,
@@ -156,7 +156,7 @@ const monthOptions = generateMonthOptions()
             <v-col cols="2">
               <v-select
                 :model-value="newItems[index].categoryId"
-                :items="UNPAID_CATEGORY_OPTIONS"
+                :items="CATEGORY_OPTIONS"
                 item-title="label"
                 item-value="value"
                 variant="outlined"
