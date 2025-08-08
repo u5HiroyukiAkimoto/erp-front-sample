@@ -23,7 +23,7 @@ const resetForm = () => {
     searchConditions.value.siteId = ''
     searchConditions.value.code = ''
     searchConditions.value.targetMonth = targetMonth
-    searchConditions.value.type = 'all'
+    searchConditions.value.status = 'all'
   }
 }
 </script>
@@ -33,8 +33,8 @@ const resetForm = () => {
     <v-row dense>
       <!-- 対象年月 -->
       <v-col cols="12" md="6">
-        <UiReportsMonthSelect
-          v-model="(searchConditions as SearchConditions).targetMonth"
+        <UiFormMonthSelect
+          v-model:start="(searchConditions as SearchConditions).targetMonth"
           label="対象年月"
           tooltip="対象の年月を選択してください"
           placeholder="開始月を選択"
@@ -64,7 +64,7 @@ const resetForm = () => {
       <!-- 完成/未成の種別 -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="(searchConditions as SearchConditions).type"
+          v-model="(searchConditions as SearchConditions).status"
           label="完成/未成の種別"
           tooltip="完成/未成の種別を選択してください"
           :items="typeList"

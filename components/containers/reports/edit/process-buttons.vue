@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+const reportEditStore = useReportEditStore()
+const { hasPendingRecords } = storeToRefs(reportEditStore)
 
 const route = useRoute()
 const orderId = route.params.order_id as string
@@ -7,13 +9,6 @@ const orderId = route.params.order_id as string
 // パスパラメータから年月を取得（必須パラメータとして扱う）
 const year = (route.params.year as string) || dayjs().year().toString()
 const month = (route.params.month as string) || dayjs().month().toString()
-
-const reportEditStore = useReportEditStore()
-const { pendingRecords } = storeToRefs(reportEditStore)
-
-const constructionFinancialId = computed(() =>
-  pendingRecords.value.length > 0 ? pendingRecords.value[0].id : ''
-)
 </script>
 
 <template>
@@ -22,7 +17,8 @@ const constructionFinancialId = computed(() =>
       color="primaryDark"
       variant="elevated"
       prepend-icon="mdi-hammer-wrench"
-      :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/inspection/edit`"
+      :to="`/reports/${orderId}/${year}/${month}/inspection/edit`"
+      :disabled="!hasPendingRecords"
     >
       仕掛処理をする
     </v-btn>
@@ -31,7 +27,8 @@ const constructionFinancialId = computed(() =>
       color="primaryDark"
       variant="elevated"
       prepend-icon="mdi-credit-card-outline"
-      :to="`/reports/${orderId}/${year}/${month}/${constructionFinancialId}/unpaid/edit`"
+      :to="`/reports/${orderId}/${year}/${month}/unpaid/edit`"
+      :disabled="!hasPendingRecords"
     >
       未払処理をする
     </v-btn>
