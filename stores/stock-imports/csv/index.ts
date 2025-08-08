@@ -10,7 +10,7 @@ export const useStockApiStore = defineStore('stockApi', () => {
   const getUploadUrl = async (fileName: string) => {
     const payload: GetCsvUrlRequest = { file_name: fileName }
     const res = await post<{ url: string; job_id: string }>(
-      '/inventory-withdrawals/csv/jobs/upload-url',
+      '/v1/inventory-withdrawals/csv/jobs/upload-url',
       payload
     )
     return res
@@ -19,7 +19,7 @@ export const useStockApiStore = defineStore('stockApi', () => {
   // ジョブ結果取得
   const getUploadResult = async (jobId: string) => {
     const res = await get<ResultResponse>(
-      `/inventory-withdrawals/csv/jobs/${jobId}/result`
+      `/v1/inventory-withdrawals/csv/jobs/${jobId}/result`
     )
     return res
   }
