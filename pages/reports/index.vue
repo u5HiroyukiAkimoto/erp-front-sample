@@ -21,14 +21,25 @@ onMounted(async () => {
   await fetchReportList()
 })
 
+// 完成未成データ数チェック
+const isReportsLength = computed(() => {
+  if (reports) {
+    return reports.value.length < 1
+  } else {
+    return true
+  }
+})
+
 const isCompletionReportOnly = computed(() => {
   return (
-    reports.value.filter((obj) => obj.isDone).length !== reports.value.length
+    reports.value.filter((obj) => obj.isDone).length !== reports.value.length ||
+    isReportsLength.value
   )
 })
 const isCancelCompletionReportOnly = computed(() => {
   return (
-    reports.value.filter((obj) => !obj.isDone).length !== reports.value.length
+    reports.value.filter((obj) => !obj.isDone).length !==
+      reports.value.length || isReportsLength.value
   )
 })
 

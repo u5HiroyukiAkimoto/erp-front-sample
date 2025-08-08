@@ -1,9 +1,9 @@
-import type { Status } from '@/components/containers/reports/types/search'
+import type { reportOrderData } from '@/components/containers/reports/types/index.ts'
 
 // ── 完成未成getAPIレスポンス ──
 export type GetReportsApiResponse = {
   id: number // 完成未成工事ID
-  order_id: number // オーダーID
+  order: reportOrderData // オーダー情報
   sales_amount: number // 売上金額
   outsourcing_cost: number // 外注費 当月発生
   outsourcing_cumulative: number // 外注費 累計
@@ -20,8 +20,9 @@ export type GetReportsApiResponse = {
 }
 
 export type GetReportsParams = {
-  'target-month': string | undefined
-  code: string
-  'site-id': string
-  status: Status
+  // 'target-month': string | undefined
+  'recording-date'?: string | undefined
+  'order-code'?: string
+  'site-id'?: string
+  'is-done'?: string | boolean
 }

@@ -62,9 +62,12 @@ const pageText = (page: number, itemsPerPage: number) => {
         {{ item.isDone ? '完成' : '未成' }}
       </v-chip>
     </template>
-
     <template #[`item.orderId`]="{ item }">
-      {{ item.orderId }}
+      {{ item.order.id }}
+    </template>
+
+    <template #[`item.orderName`]="{ item }">
+      {{ item.order.name }}
     </template>
   </v-data-table>
 </template>

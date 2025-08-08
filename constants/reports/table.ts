@@ -19,7 +19,6 @@ export const REPORTS_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },
   },
-  // Keyが一時的に入れた仮キーの為、注意
   {
     title: '売上金額(税別)',
     value: 'salesAmount',
@@ -90,8 +89,8 @@ export const REPORTS_TABLE_HEADERS = [
     ],
   },
   {
-    title: '更新日時',
-    value: 'updatedAt',
+    title: '差益',
+    value: 'profitMargin',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },

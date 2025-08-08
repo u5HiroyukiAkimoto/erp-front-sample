@@ -10,10 +10,10 @@ export const useReportsSearchQuery = () => {
   // APIクエリパラメータキーからSearchReportsキーへのマッピング
   const apiToSearchMap: Record<keyof GetReportsParams, keyof SearchConditions> =
     {
-      'target-month': 'targetMonth',
-      code: 'code',
+      'recording-date': 'targetMonth',
+      'order-code': 'code',
       'site-id': 'siteId',
-      status: 'status',
+      'is-done': 'status',
     }
 
   const setSearchConditionsFromQuery = (
@@ -57,21 +57,39 @@ export const useReportsSearchQuery = () => {
   const formatDateValue = (
     value: string | Date | undefined
   ): string | undefined => {
-    return value ? dayjs(value).format('YYYY-MM') : undefined
+    const adjustValue = Array.isArray(value) ? value[0] : value
+    const parsed = dayjs(adjustValue, 'YYYY-MM-DD', true)
+    if (!value || !parsed.isValid()) {
+      return dayjs().subtract(1, 'month').startOf('day').format('YYYY-MM')
+    } else {
+      return dayjs(adjustValue).format('YYYY-MM')
+    }
   }
 
   const buildQueryParams = (searchConditions: SearchConditions) => {
     const baseData: GetReportsParams = {
-      'target-month':
+      'recording-date':
         formatDateValue(searchConditions.targetMonth) || undefined,
-      code: searchConditions.code,
+      'order-code': searchConditions.code,
       'site-id': searchConditions.siteId,
-      status: searchConditions.status,
+      'is-done': searchConditions.status,
     }
 
     const filtered = Object.fromEntries(
-      Object.entries(baseData).filter(([, value]) => {
-        return value !== '' && value !== null && value !== undefined
+      Object.entries(baseData).filter(([key, value]) => {
+        if (key === 'order-code' || key === 'site-id') {
+          if (!Number.isNaN(value)) {
+            return value
+          } else {
+            if (key === 'order-code') {
+              delete baseData['order-code']
+            } else {
+              delete baseData['site-id']
+            }
+          }
+        } else {
+          return value !== '' && value !== null && value !== undefined
+        }
       })
     )
 

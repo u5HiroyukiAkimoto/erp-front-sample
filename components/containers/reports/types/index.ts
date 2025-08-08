@@ -1,6 +1,6 @@
 export type ReportsData = {
   id: number // 完成未成工事ID
-  orderId: number // オーダーID
+  order: reportOrderData // オーダー情報
   salesAmount: number // 売上金額
   outsourcingCost: number // 外注費 当月発生
   outsourcingCumulative: number // 外注費 累計
@@ -14,6 +14,17 @@ export type ReportsData = {
   remarks: string // 備考
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
+}
+
+export type reportOrderData = {
+  code: string
+  employee_id: number
+  id: number
+  is_sb_related: boolean
+  name: string
+  order_status_id: number
+  project_id: number
+  site_id: string
 }
 
 export type TableDisplayReport = {

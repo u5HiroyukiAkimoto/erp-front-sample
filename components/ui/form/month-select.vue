@@ -11,12 +11,14 @@ type Props = {
   label?: string
   tooltip?: string
   placeholder?: string
+  isClearable?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
   label: '月選択',
   tooltip: '',
   placeholder: 'YYYY/MM',
+  isClearable: true,
 })
 
 // v-modelのstart用
@@ -71,12 +73,25 @@ const DatePickerModel = computed({
       <!-- 開始月 -->
       <div class="flex-1">
         <VueDatePicker
+          v-if="isClearable"
           v-model="DatePickerModel"
           month-picker
           :placeholder="placeholder"
           auto-apply
           locale="ja"
           :clearable="true"
+          format="yyyy/MM"
+          :enable-time-picker="false"
+          hide-input-icon
+        />
+        <VueDatePicker
+          v-else
+          v-model="DatePickerModel"
+          month-picker
+          :placeholder="placeholder"
+          auto-apply
+          locale="ja"
+          :clearable="false"
           format="yyyy/MM"
           :enable-time-picker="false"
           hide-input-icon

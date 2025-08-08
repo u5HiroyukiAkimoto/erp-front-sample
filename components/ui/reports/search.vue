@@ -38,6 +38,7 @@ const resetForm = () => {
           label="対象年月"
           tooltip="対象の年月を選択してください"
           placeholder="開始月を選択"
+          :is-clearable="false"
         />
       </v-col>
 
