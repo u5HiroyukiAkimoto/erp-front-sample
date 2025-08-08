@@ -10,6 +10,20 @@ type Props = {
 withDefaults(defineProps<Props>(), {
   loading: false,
 })
+
+const emit = defineEmits<{
+  updateActualAmount: [index: number, actualAmount: number]
+}>()
+
+// 個別項目を更新
+const updateActualAmount = (index: number, actualAmount: string | number) => {
+  const numericAmount =
+    typeof actualAmount === 'string'
+      ? parseFloat(actualAmount) || 0
+      : actualAmount
+
+  emit('updateActualAmount', index, numericAmount)
+}
 </script>
 
 <template>
@@ -58,7 +72,19 @@ withDefaults(defineProps<Props>(), {
           <!-- 実清算計上金額（税抜） -->
           <v-col cols="2">
             <div class="p-2 bg-gray-50 rounded text-sm text-right">
-              {{ item.actualAmount.toLocaleString() }}円
+              <template v-if="item.isEditable">
+                <v-text-field
+                  :model-value="item.actualAmount"
+                  type="number"
+                  :min="0"
+                  hide-details
+                  suffix="円"
+                  @update:model-value="updateActualAmount(index, $event)"
+                />
+              </template>
+              <template v-else>
+                {{ item.actualAmount.toLocaleString() }}円
+              </template>
             </div>
           </v-col>
 

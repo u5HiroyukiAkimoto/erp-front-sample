@@ -19,7 +19,7 @@ export type PersistedUnpaidItem = {
   categoryId: number
   dueDate: string
   reason: string
-  isEditable: false
+  isEditable: boolean
   orderId: number
   orderCode: string
   orderName: string

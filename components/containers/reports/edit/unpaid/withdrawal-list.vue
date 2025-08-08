@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits, selectedItems } = storeToRefs(unpaidWithdrawalStore)
@@ -59,6 +60,17 @@ const handleExecuteWithdrawal = async () => {
   }
 }
 
+// 当月以前の未払金があるかどうかをチェック
+const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
+  const targetMonthStart = dayjs(`${year}-${month}-01`)
+  const d = dayjs(dueDate)
+  if (!d.isValid()) return false
+  return (
+    d.isSame(targetMonthStart.subtract(1, 'month'), 'month') ||
+    d.isBefore(targetMonthStart.subtract(1, 'month'), 'month')
+  )
+}
+
 // 永続化データをUI表示用に変換
 const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
   return unpaidDebits.value.map((unpaidDebit) => ({
@@ -70,7 +82,7 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     categoryId: unpaidDebit.categoryId,
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
-    isEditable: false as const,
+    isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.dueDate),
     orderId: unpaidDebit.order.id,
     orderCode: unpaidDebit.order.code,
     orderName: unpaidDebit.order.name,
@@ -84,9 +96,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
   <UiReportsEditUnpaidWithdrawalList
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
-    :selected-items="selectedItems"
-    @toggle-selection="toggleSelection"
-    @toggle-all-selection="toggleAllSelection"
-    @execute-withdrawal="handleExecuteWithdrawal"
+    @update-actual-amount="updateActualAmount"
   />
 </template>
