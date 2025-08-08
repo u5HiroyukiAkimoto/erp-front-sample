@@ -76,6 +76,9 @@ const reportName = computed(
           >
           未払処理
         </v-card-title>
+        <div class="mb-6">
+          <ContainersReportsEditUnpaidPersistedList :loading />
+        </div>
         <ContainersReportsEditUnpaidForm :loading />
       </v-card>
     </v-card-item>

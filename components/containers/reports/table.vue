@@ -14,11 +14,11 @@ const { reports } = storeToRefs(reportStore)
 
 const router = useRouter()
 const onClickRow = (item: ReportsData) => {
-  const [month, date]: string[] = dayjs(item.recordingDate)
+  const [year, month]: string[] = dayjs(item.recordingDate)
     .format('YYYY-MM')
     .split('-')
   const orderId: number = item.orderId
-  router.push(`/reports/${orderId}/${month}/${date}`)
+  router.push(`/reports/${orderId}/${year}/${month}`)
 }
 
 const BASE_PER_PAGE = 25

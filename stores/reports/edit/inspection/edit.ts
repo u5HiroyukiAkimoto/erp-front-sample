@@ -117,14 +117,12 @@ export const useInspectionEditStore = defineStore('inspectionEdit', () => {
    * 仕掛処理を更新
    */
   const updateInspection = async (
-    inspectionId: string
+    // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
+    { orderId, date }: { orderId: string; date: string }
   ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
-    if (!inspection.value) {
-      throw new Error('仕掛処理データが設定されていません')
-    }
     const requestData = transformToUpdateRequest(inspection.value)
     return await put<ApiSuccessResponse<Record<string, unknown>>>(
-      `/v1/inspections/${inspectionId}`,
+      `/v1/inspections/${orderId}`,
       requestData
     )
   }
