@@ -1,20 +1,20 @@
 export const REPORTS_TABLE_HEADERS = [
   {
     title: '完成/未成',
-    value: 'type',
+    value: 'isDone',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
   },
   {
     title: 'オーダーID/物件ID',
-    value: 'key_2',
+    value: 'orderId',
     sortable: true,
     headerProps: { class: '!bg-primary-ldark' },
     cellProps: { class: 'text-nowrap' },
   },
   {
     title: '工事名',
-    value: 'key_3',
+    value: 'orderName',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },
@@ -22,7 +22,7 @@ export const REPORTS_TABLE_HEADERS = [
   // Keyが一時的に入れた仮キーの為、注意
   {
     title: '売上金額(税別)',
-    value: 'key_4',
+    value: 'salesAmount',
     sortable: true,
     cellProps: { class: 'text-nowrap' },
     headerProps: { class: '!bg-primary-ldark' },
@@ -37,7 +37,7 @@ export const REPORTS_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'key_5',
+        value: 'outsourcingCost',
         sortable: true,
         headerProps: {
           class: '!bg-primary-light !border-l border-gray-300 !border-separate',
@@ -46,13 +46,13 @@ export const REPORTS_TABLE_HEADERS = [
       },
       {
         title: '累計',
-        value: 'key_6',
+        value: 'outsourcingCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-light' },
       },
       {
         title: '未払',
-        value: 'key_7',
+        value: 'outsourcingUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-light' },
       },
@@ -68,7 +68,7 @@ export const REPORTS_TABLE_HEADERS = [
     children: [
       {
         title: '当月発生',
-        value: 'key_8',
+        value: 'materialCost',
         sortable: true,
         headerProps: {
           class: '!bg-primary-ldark !border-l border-gray-300 !border-separate',
@@ -77,13 +77,13 @@ export const REPORTS_TABLE_HEADERS = [
       },
       {
         title: '累計',
-        value: 'key_9',
+        value: 'materialCumulative',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark' },
       },
       {
         title: '未払',
-        value: 'key_10',
+        value: 'materialUnpaid',
         sortable: true,
         headerProps: { class: '!bg-primary-ldark' },
       },
@@ -91,7 +91,7 @@ export const REPORTS_TABLE_HEADERS = [
   },
   {
     title: '更新日時',
-    value: 'key_11',
+    value: 'updatedAt',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },

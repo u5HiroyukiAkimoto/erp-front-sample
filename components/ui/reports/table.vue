@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { REPORTS_TABLE_HEADERS } from '~/constants/reports/table'
-import type { ReportsTableItem } from '~/components/containers/reports/types/table'
+import type { ReportsData } from '~/components/containers/reports/types/index'
 
 type Props = {
-  items: ReportsTableItem[]
+  items: ReportsData[]
   perPage: number
   loading: boolean
 }
@@ -13,7 +13,14 @@ const { items, perPage, loading } = defineProps<Props>()
 
 const headers = REPORTS_TABLE_HEADERS
 
-const selected = defineModel<ReportsTableItem['key_2'][]>()
+type Emit = {
+  click: [item: ReportsData]
+}
+const emit = defineEmits<Emit>()
+
+const onClickSelect = (e: Event, row: { item: ReportsData }) => {
+  emit('click', row.item)
+}
 
 const pageText = (page: number, itemsPerPage: number) => {
   return `全${items.length}件中 ${
@@ -24,15 +31,14 @@ const pageText = (page: number, itemsPerPage: number) => {
 
 <template>
   <v-data-table
-    v-model="selected"
     :items
-    :item-value="(item) => item.key_2"
     :loading
     :headers
     :items-per-page="perPage"
     class="max-h-[650px]"
     item-selectable
     show-select
+    @click:row="onClickSelect"
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
@@ -47,14 +53,18 @@ const pageText = (page: number, itemsPerPage: number) => {
       />
     </template>
 
-    <template #[`item.type`]="{ item }">
+    <template #[`item.isDone`]="{ item }">
       <v-chip
-        :color="item.type === '完成' ? 'success' : 'error'"
+        :color="item.isDone ? 'success' : 'error'"
         size="small"
         class="text-capitalize"
       >
-        {{ item.type }}
+        {{ item.isDone ? '完成' : '未成' }}
       </v-chip>
+    </template>
+
+    <template #[`item.orderId`]="{ item }">
+      {{ item.orderId }}
     </template>
   </v-data-table>
 </template>

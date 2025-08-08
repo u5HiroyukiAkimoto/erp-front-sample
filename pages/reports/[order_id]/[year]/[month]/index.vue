@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 
+const snackbarStore = useSnackbarStore()
+const { showError } = snackbarStore
+
 definePageMeta({
   breadcrumbs: [
     {
       title: '完成未成報告書一覧',
-      href: '/reports',
+      to: '/reports',
     },
     {
       title: '完成未成報告書詳細',
@@ -32,11 +35,10 @@ const safeBack = () => {
 }
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords, completedRecords, hasCompletedRecords } =
+const { pendingRecords, hasPendingRecords, completedRecords } =
   storeToRefs(reportEditStore)
 const { fetchConstructionFinancial, resetStore } = reportEditStore
 
-// ページ読み込み時にデータを取得
 const loading = ref(true)
 onMounted(async () => {
   await fetchConstructionFinancialData()
@@ -48,7 +50,7 @@ const fetchConstructionFinancialData = async () => {
     await fetchConstructionFinancial({ orderId, year, month })
   } catch (error) {
     console.error('データの取得に失敗:', error)
-    useSnackbarStore().showError('データの取得に失敗しました', 5000)
+    showError('データの取得に失敗しました', 5000)
   }
   loading.value = false
 }
@@ -74,8 +76,8 @@ const orderName = computed(() => {
       </v-card-title>
 
       <div class="mb-4">
-        <div class="mb-4">
-          <UiReportsEditProcessButtons />
+        <div v-if="hasPendingRecords" class="mb-4">
+          <ContainersReportsEditProcessButtons />
         </div>
 
         <div class="mb-8">
@@ -90,12 +92,10 @@ const orderName = computed(() => {
 
           <ContainersReportsEditTable :records="pendingRecords" :loading />
         </div>
-
-        <ContainersReportsEditButtons />
       </div>
     </v-card-item>
 
-    <v-card-item v-if="hasCompletedRecords">
+    <v-card-item>
       <div class="mb-8">
         <div class="mb-4">
           <h4
@@ -110,15 +110,24 @@ const orderName = computed(() => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsWorkInProgressDetails :loading="loading" />
+        <ContainersReportsWorkInProgressDetails :loading />
+      </div>
+
+      <div class="mb-8">
+        <ContainersReportsEditUnpaidPersistedList :loading />
+        <div class="mt-4 flex items-center justify-end">
+          <ContainersReportsEditUnpaidWithdrawalButton />
+        </div>
       </div>
     </v-card-item>
   </v-card>
 
-  <div>
-    <v-btn color="primaryDark" class="mt-4" @click="safeBack()">
+  <div class="mt-4 flex items-center justify-between">
+    <v-btn color="primaryDark" @click="safeBack()">
       <v-icon left class="mr-2">mdi-arrow-left</v-icon>
       戻る
     </v-btn>
+
+    <ContainersReportsEditButtons />
   </div>
 </template>
