@@ -63,7 +63,7 @@ withDefaults(defineProps<Props>(), {
 
           <!-- 金額（税抜） -->
           <v-col cols="4">
-            <div class="p-2 bg-gray-50 rounded text-sm text-right font-mono">
+            <div class="p-2 bg-gray-50 rounded text-sm text-right">
               {{ detail.formattedAmount }}円
             </div>
           </v-col>
