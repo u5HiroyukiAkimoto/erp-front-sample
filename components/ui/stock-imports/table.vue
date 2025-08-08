@@ -24,8 +24,8 @@ const { items, loading } = defineProps<Props>()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <!-- <template #[`item.remarks`]="{ item }">
+    <template #[`item.remarks`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.remarks }}</span>
-    </template> -->
+    </template>
   </v-data-table>
 </template>

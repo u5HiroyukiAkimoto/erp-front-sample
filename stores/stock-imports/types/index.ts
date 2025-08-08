@@ -1,18 +1,25 @@
 export type StockData = {
   id: number // 在庫ID
-  orderId: string // オーダーID
+  orderId: string // オーダー（注文）ID
+  orderCode: string // 注文コード
+  orderName: string // 工事名
+  siteId: string // サイトID
+  employeeId: string // 作成者ID
+  isSbRelated: boolean // SB関連フラグ
+  orderStatusId: string // オーダーステータスiD
+  projectId: string // プロジェクトID
+  projectName: string // プロジェクト名
+  projectCode: string // プロジェクトコード
+  departmentId: string // 部門ID
+  departmentName: string // 部門名（部署）
+  departmentCode: string // 部門コード
   amountPreTax: number // 出庫金額
   recordingDate: string // 計上日
-  employeeId: string // 作成者ID
+
+  category: string // 科目
+  remarks: string // 備考
   createdAt: string // 在庫出庫作成日時（ISO8601形式）
   updatedAt: string // 更新日時（ISO8601形式）
-
-  // departmentName: string // 部署名
-  // orderId: string // オーダーID
-  // constructionName: string // 工事名
-  // outboundAmount: number
-  // category: string // 科目
-  // remarks: string // 備考
 }
 
 export type StockFormData = {
