@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 
-const unpaidStore = useUnpaidStore()
-const { unpaidDebits } = storeToRefs(unpaidStore)
-const { fetchUnpaidDebits } = unpaidStore
+const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
+const { unpaidDebits, selectedItems } = storeToRefs(unpaidWithdrawalStore)
+const {
+  fetchUnpaidForWithdrawal,
+  executeWithdrawal,
+  toggleSelection,
+  toggleAllSelection,
+} = unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
+const snackbarStore = useSnackbarStore()
+const { showSuccess } = snackbarStore
 
 const route = useRoute()
 const year = route.params.year as string
@@ -29,9 +36,26 @@ const fetchUnpaidDetail = async () => {
       orderId: Number(orderId),
       date: `${year}-${month}-01`, // YYYY-MM-DD形式で渡す
     }
-    await fetchUnpaidDebits(params)
+    await fetchUnpaidForWithdrawal(params)
   } catch (error) {
     handleApiError(error, 'データの取得に失敗しました。')
+  }
+}
+
+// 引き去り処理の実行
+const handleExecuteWithdrawal = async () => {
+  try {
+    const params = {
+      orderId: Number(orderId),
+      withdrawalDate: `${year}-${month}-01`,
+    }
+    const result = await executeWithdrawal(params)
+    showSuccess(result.message)
+
+    // データを再取得
+    await fetchUnpaidDetail()
+  } catch (error) {
+    handleApiError(error, '引き去り処理に失敗しました。')
   }
 }
 
@@ -57,9 +81,12 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
 </script>
 
 <template>
-  <UiReportsEditUnpaidPersistedList
-    v-if="convertPersistedToUnpaidItem.length > 0"
+  <UiReportsEditUnpaidWithdrawalList
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
+    :selected-items="selectedItems"
+    @toggle-selection="toggleSelection"
+    @toggle-all-selection="toggleAllSelection"
+    @execute-withdrawal="handleExecuteWithdrawal"
   />
 </template>
