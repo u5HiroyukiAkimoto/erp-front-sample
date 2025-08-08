@@ -15,14 +15,13 @@ export type GetStocksParams = {
 
 // 在庫出庫のCSVアップロードURLのリクエスト型
 export type GetCsvUrlRequest = {
-  url: string // アップロードURL
-  jpb_id: string // ジョブID
+  file_name: string
 }
 
 // 在庫出庫のCSVアップロード結果のリクエスト型
-export type GetCsvUploadResultRequest = {
+export type ResultResponse = {
   job_id: string // ジョブID
-  status: string // ステータス
+  status: 'COMPLETED' | 'FAILED' | 'IN_PROGRESS' // ステータス
   error_detail: string | null // エラー詳細
   created_at: string // 在庫出庫作成日時（ISO8601形式）
   updated_at: string // 更新日時（ISO8601形式）
