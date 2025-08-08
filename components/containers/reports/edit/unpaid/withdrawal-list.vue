@@ -3,13 +3,9 @@ import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/u
 import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
-const { unpaidDebits, selectedItems } = storeToRefs(unpaidWithdrawalStore)
-const {
-  fetchUnpaidForWithdrawal,
-  executeWithdrawal,
-  toggleSelection,
-  toggleAllSelection,
-} = unpaidWithdrawalStore
+const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
+const { fetchUnpaidForWithdrawal, executeWithdrawal, updateActualAmount } =
+  unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
@@ -97,5 +93,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
     @update-actual-amount="updateActualAmount"
+    @execute-withdrawal="handleExecuteWithdrawal"
   />
 </template>

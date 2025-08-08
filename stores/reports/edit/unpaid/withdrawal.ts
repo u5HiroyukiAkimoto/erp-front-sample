@@ -13,7 +13,6 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   // State
   const unpaidDebits = ref<UnpaidDebits>([])
-  const selectedItems = ref<number[]>([]) // 引き去り対象として選択されたアイテムのID
 
   /**
    * APIレスポンスをフロントエンド用データに変換
@@ -147,29 +146,6 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
   }
 
   /**
-   * 引き去り対象の選択/選択解除
-   */
-  const toggleSelection = (itemId: number) => {
-    const index = selectedItems.value.indexOf(itemId)
-    if (index === -1) {
-      selectedItems.value.push(itemId)
-    } else {
-      selectedItems.value.splice(index, 1)
-    }
-  }
-
-  /**
-   * 全選択/全選択解除
-   */
-  const toggleAllSelection = () => {
-    if (selectedItems.value.length === unpaidDebits.value.length) {
-      selectedItems.value = []
-    } else {
-      selectedItems.value = unpaidDebits.value.map((item) => item.id)
-    }
-  }
-
-  /**
    * 引き去り処理を実行
    */
   const executeWithdrawal = async ({
@@ -185,11 +161,8 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     const dummyResponse: WithdrawalResponse = {
       success: true,
       message: '引き去り処理が正常に完了しました',
-      processed_count: selectedItems.value.length,
+      processed_count: 0,
     }
-
-    // 引き去り処理完了後、選択をクリア
-    selectedItems.value = []
 
     return dummyResponse
 
@@ -213,31 +186,25 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const resetStore = () => {
     unpaidDebits.value = []
-    selectedItems.value = []
   }
 
-  // Computed
-  const selectedItemsCount = computed(() => selectedItems.value.length)
-  const totalSelectedAmount = computed(() => {
-    return unpaidDebits.value
-      .filter((item) => selectedItems.value.includes(item.id))
-      .reduce((sum, item) => sum + item.actualAmount, 0)
-  })
+  /**
+   * 実際の金額を更新
+   */
+  const updateActualAmount = (index: number, actualAmount: number) => {
+    if (index >= 0 && index < unpaidDebits.value.length) {
+      unpaidDebits.value[index].actualAmount = actualAmount
+    }
+  }
 
   return {
     // State
     unpaidDebits,
-    selectedItems,
-
-    // Computed
-    selectedItemsCount,
-    totalSelectedAmount,
 
     // Actions
     fetchUnpaidForWithdrawal,
     executeWithdrawal,
-    toggleSelection,
-    toggleAllSelection,
+    updateActualAmount,
     resetStore,
   }
 })
