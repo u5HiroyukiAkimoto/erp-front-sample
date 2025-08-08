@@ -74,9 +74,6 @@ watch(
 
     if (!selectedOrder) return
     updateConstructionName(selectedOrder.name)
-
-    // 以前のorderベースの支払予定日計算は削除
-    // 今後はsupplierIdの変更時に計算する
   }
 )
 

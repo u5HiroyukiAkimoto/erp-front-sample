@@ -17,8 +17,7 @@ const BASE_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
   'invoiceNumber',
   'invoiceDate',
   'recordingDate',
-  'invoiceType',
-  'categoryId',
+  'invoiceTypeId',
   'paymentMethod',
   'acceptanceDate',
 ]
@@ -69,8 +68,7 @@ type RequiredLabelKeys =
   | 'invoiceDate'
   | 'recordingDate'
   | 'expectedCreditDate'
-  | 'invoiceType'
-  | 'categoryId'
+  | 'invoiceTypeId'
   | 'paymentMethod'
   | 'billRatio'
   | 'acceptanceDate'
@@ -101,8 +99,7 @@ const FIELD_LABELS: Record<
   invoiceDate: '請求日',
   recordingDate: '計上日',
   expectedCreditDate: '現金入金予定日',
-  invoiceType: '請求の種別',
-  categoryId: '科目名',
+  invoiceTypeId: '請求の種別',
   paymentMethod: '入金方法',
   billRatio: 'でんさい/手形比率',
   acceptanceDate: '検収日',
@@ -131,7 +128,7 @@ export const useValidateCreditForm = () => {
       selectedPaymentMethods.includes(NOTE_PAYMENT_NUM)
     const isSplitPayment =
       hasCash && hasERMCOrBill && selectedPaymentMethods.length === 2
-    const isInterimInvoice = formData.value.invoiceType === 'INTERIM'
+    const isInterimInvoice = formData.value.invoiceTypeId === 2
 
     // ====================================
     // 1. 基本必須項目のバリデーション

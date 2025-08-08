@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { ref } from 'vue'
 import { useValidateCreditForm } from '~/composables/transactions/use-validate-credit-form'
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
+import type {
+  TransactionCreditFormData,
+  InvoiceTypeId,
+} from '@/components/containers/transactions/types'
 
 describe('useValidateCreditForm', () => {
   const { validate } = useValidateCreditForm()
@@ -27,8 +30,7 @@ describe('useValidateCreditForm', () => {
     invoiceNumber: 'INV-001',
     invoiceDate: '2024-01-01',
     recordingDate: '2024-01-10',
-    invoiceType: 'INITIAL',
-    categoryId: 1,
+    invoiceTypeId: 1, // 初回請求
     paymentMethod: [1], // 現金振込
     cashAmountWithTax: null,
     cashAmountPreTax: null,
@@ -156,21 +158,11 @@ describe('useValidateCreditForm', () => {
     it('請求の種別が空の場合、エラーが発生する', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: '' as unknown as 'INITIAL',
+        invoiceTypeId: '' as unknown as 1,
       })
       const errors = validate(formData)
 
       expect(errors).toContain('請求の種別')
-    })
-
-    it('科目名が空の場合、エラーが発生する', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        categoryId: '' as unknown as number,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('科目名')
     })
 
     it('入金方法が空の場合、エラーが発生する', () => {
@@ -332,7 +324,7 @@ describe('useValidateCreditForm', () => {
     it('中間金の場合、中間金固有の項目が必須', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: 'INTERIM' as const,
+        invoiceTypeId: 2 as InvoiceTypeId, // 中間金
         interimWipReceivedWithTax: null,
         interimWipReceivedPreTax: null,
         interimCompletedWorkWithTax: null,
@@ -349,7 +341,7 @@ describe('useValidateCreditForm', () => {
     it('中間金で金額の整合性が取れていない場合、エラーが発生する（税込）', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: 'INTERIM' as const,
+        invoiceTypeId: 2 as InvoiceTypeId, // 中間金
         amountWithTax: 110000,
         amountPreTax: 100000,
         interimWipReceivedWithTax: 50000,
@@ -367,7 +359,7 @@ describe('useValidateCreditForm', () => {
     it('中間金で金額の整合性が取れていない場合、エラーが発生する（税別）', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: 'INTERIM' as const,
+        invoiceTypeId: 2 as InvoiceTypeId, // 中間金
         amountWithTax: 110000,
         amountPreTax: 100000,
         interimWipReceivedWithTax: 55000,
@@ -385,7 +377,7 @@ describe('useValidateCreditForm', () => {
     it('中間金で金額の整合性が取れている場合、エラーが発生しない', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: 'INTERIM' as const,
+        invoiceTypeId: 2 as InvoiceTypeId, // 中間金
         amountWithTax: 110000,
         amountPreTax: 100000,
         interimWipReceivedWithTax: 55000,
@@ -406,7 +398,7 @@ describe('useValidateCreditForm', () => {
     it('初回請求の場合、中間金固有の項目は不要', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: 'INITIAL' as const,
+        invoiceTypeId: 1 as InvoiceTypeId, // 初回請求
         interimWipReceivedWithTax: null,
         interimWipReceivedPreTax: null,
         interimCompletedWorkWithTax: null,
@@ -558,7 +550,7 @@ describe('useValidateCreditForm', () => {
     it('中間金と分割入金の両方でエラーがある場合', () => {
       const formData = ref({
         ...createValidFormData(),
-        invoiceType: 'INTERIM' as const,
+        invoiceTypeId: 2 as InvoiceTypeId, // 中間金
         paymentMethod: [1, 2], // 現金振込とでんさい
         // 中間金のエラー
         interimWipReceivedWithTax: null,
