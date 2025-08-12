@@ -1,58 +1,44 @@
 <script setup lang="ts">
-import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
-const unpaidEditStore = useUnpaidEditStore()
-const { unpaidDebit } = storeToRefs(unpaidEditStore)
-const { getUnpaidDebit, updateUnpaidDebit } = unpaidEditStore
+import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
 
-const { showError, showSuccess } = useSnackbarStore()
+const unpaidEditStore = useUnpaidEditStore()
+const { newUnpaidDebit } = storeToRefs(unpaidEditStore)
+const {
+  updateUnpaidDebit,
+  addNewUnpaidItem,
+  removeNewUnpaidItem,
+  updateNewUnpaidItem,
+} = unpaidEditStore
+
+const { handleApiError } = useApiErrorHandling()
+const { showSuccess } = useSnackbarStore()
 
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
 const orderId = route.params.order_id as string
-const constructionFinancialId = route.params.construction_financial_id as string
-
-// データを初期化
-onMounted(async () => {
-  await fetchUnpaidDetail()
-})
 
 const loading = defineModel('loading', {
   type: Boolean,
   default: false,
 })
-const fetchUnpaidDetail = async () => {
-  if (!constructionFinancialId) {
-    showError('完成未成IDが取得できませんでした', 5000)
-    return
-  }
+
+onMounted(async () => {
   loading.value = true
-  try {
-    await getUnpaidDebit(constructionFinancialId)
-  } catch (error) {
-    console.error('データの取得に失敗:', error)
-    showError('データの取得に失敗しました', 5000)
-  } finally {
-    loading.value = false
-  }
-}
+  await fetchSuppliersList()
+  loading.value = false
+})
 
 // 保存処理
 const handleSave = async () => {
-  if (!constructionFinancialId) {
-    showError('完成未成IDが取得できませんでした', 5000)
-    return
-  }
-
   loading.value = true
   try {
-    await updateUnpaidDebit(constructionFinancialId)
+    await updateUnpaidDebit(orderId)
     showSuccess('未払処理を保存しました', 3000)
     // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
-    console.error('保存に失敗しました:', error)
-    showError('保存に失敗しました。もう一度お試しください。', 5000)
+    handleApiError(error, '保存に失敗しました。もう一度お試しください。')
   }
   loading.value = false
 }
@@ -62,24 +48,51 @@ const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
 
-const convertToUnpaidItem = computed<UnpaidItem[]>(() => {
-  return unpaidDebit.value.map((unpaidDebit) => ({
-    id: unpaidDebit.id,
-    payeeName: unpaidDebit.payee.name,
-    expectedAmount: unpaidDebit.expectedAmount,
-    actualAmount: unpaidDebit.actualAmount,
-    category: unpaidDebit.categoryId === 1 ? 'material' : 'outsourcing',
-    dueDate: unpaidDebit.dueDate,
-    reason: unpaidDebit.reason,
+const supplierStore = useSupplierStore()
+const { fetchSuppliers } = supplierStore
+const { suppliers } = storeToRefs(supplierStore)
+const fetchSuppliersList = async () => {
+  try {
+    await fetchSuppliers()
+  } catch (error) {
+    handleApiError(error, '入出金データの再取得に失敗しました。')
+  }
+}
+const suppliersOptions = computed(() => {
+  return suppliers.value.map((supplier) => ({
+    value: supplier.id,
+    title: supplier.name,
   }))
 })
+
+// 新規項目追加ハンドラー
+const handleAddNewItem = () => {
+  addNewUnpaidItem()
+}
+
+// 新規項目削除ハンドラー
+const handleRemoveNewItem = (index: number) => {
+  removeNewUnpaidItem(index)
+}
+
+// 新規項目更新ハンドラー
+const handleUpdateNewItem = (
+  index: number,
+  updates: Partial<CreateUnpaidForm>
+) => {
+  updateNewUnpaidItem(index, updates)
+}
 </script>
 
 <template>
   <UiReportsEditUnpaidForm
-    v-model:items="convertToUnpaidItem"
-    v-model:is-loading="loading"
+    :new-items="newUnpaidDebit"
+    :is-loading="loading"
+    :suppliers="suppliersOptions"
     @save="handleSave"
     @cancel="handleCancel"
+    @add-new-item="handleAddNewItem"
+    @remove-new-item="handleRemoveNewItem"
+    @update-new-item="handleUpdateNewItem"
   />
 </template>

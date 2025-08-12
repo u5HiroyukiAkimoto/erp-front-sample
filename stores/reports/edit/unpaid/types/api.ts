@@ -37,31 +37,19 @@ export type UnpaidDebitApi = {
 // 未払い一覧のレスポンス型
 export type UnpaidDebitsApi = UnpaidDebitApi[]
 
+export type newUnpaidDebitData = {
+  payee_id: number
+  expected_amount: number
+  category_id: number
+  due_date: string
+  reason: string
+}
+
 // 未払い作成リクエスト型
 export type CreateUnpaidDebitRequest = {
-  order_id: number
-  payee_id: number
-  expected_amount?: number
-  category_id?: number
-  due_date?: string
-  reason?: string
+  order_id: string
+  unpaid_debits: newUnpaidDebitData[]
 }
 
 // 未払い更新リクエスト型
-export type UpdateUnpaidDebitRequest = {
-  id: number
-  order_id: number
-  payee_id: number
-  expected_amount?: number
-  category_id?: number
-  due_date?: string
-  reason?: string
-}
-
-// 削除リクエスト型
-export type DeleteUnpaidDebitRequest = Record<string, unknown>
-
-// 引き去りリクエスト型
-export type PayUnpaidDebitRequest = {
-  actual_amount: number
-}
+export type UpdateUnpaidDebitRequest = CreateUnpaidDebitRequest

@@ -39,41 +39,10 @@ export type UnpaidDebits = UnpaidDebit[]
 
 // 未払い作成フォームデータ
 export type CreateUnpaidForm = {
-  orderId: number
-  payeeId: number
-  expectedAmount?: number
-  categoryId?: number
-  dueDate?: string
-  reason?: string
-}
-
-// 未払い更新フォームデータ
-export type UpdateUnpaidForm = {
-  id: number
-  orderId: number
-  payeeId: number
-  expectedAmount?: number
-  categoryId?: number
-  dueDate?: string
-  reason?: string
-}
-
-// 引き去りフォームデータ
-export type PayUnpaidForm = {
-  actualAmount: number
-}
-
-// 一覧画面用フィルター
-export type UnpaidFilter = {
-  orderCode?: string
-  payeeName?: string
-  dueDateFrom?: string
-  dueDateTo?: string
-  categoryId?: number
-}
-
-// ソート条件
-export type UnpaidSort = {
-  field: 'dueDate' | 'expectedAmount' | 'createdAt' | 'updatedAt'
-  order: 'asc' | 'desc'
+  payeeId: number | null
+  expectedAmount: number
+  categoryId: number
+  dueDate: string
+  reason: string
+  isEditable: true
 }

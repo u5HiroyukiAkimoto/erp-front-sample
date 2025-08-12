@@ -2,85 +2,98 @@
 import { it, expect, describe } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import Table from '~/components/ui/transactions/table.vue'
+import type { TransactionsTableItem } from '@/components/containers/transactions/types/table'
 
-const items = [
-  {
-    id: '1',
-    code: 'dummy',
-    type: '入金' as const,
-    department: '部門名A一部...',
-    project: '************',
-    siteId: '999999999999999...',
-    orderId: 'dummy',
-    constructionName: 'dummy',
-    creditSupplierName: 'dummy',
-    creditOrderNumber: 'dummy',
-    creditInvoiceAmountPreTax: 'dummy',
-    creditInvoiceAmountWithTax: 'dummy',
-    creditTaxCategory: 'dummy',
-    creditTaxRate: 'dummy',
-    creditInvoiceNumber: 'dummy',
-    creditInvoiceDate: 'dummy',
-    creditAcceptanceDate: 'dummy',
-    creditRecordingDate: 'dummy',
-    creditExpectedPaymentDate: 'dummy',
-    creditCategoryName: 'dummy',
-    creditIsSbRelated: 'dummy',
-    creditElectronicBill: 'dummy',
-    creditNote: 'dummy',
-    creditUpdatedAt: 'dummy',
-    paymentSupplierName: 'dummy',
-    paymentQualifiedBusinessNumber: 'dummy',
-    paymentCategoryName: 'dummy',
-    paymentAmountPreTax: 'dummy',
-    paymentAmountWithTax: 'dummy',
-    paymentTaxCategory: 'dummy',
-    paymentTaxRate: 'dummy',
-    paymentRecordingDate: 'dummy',
-    paymentExpectedDate: 'dummy',
-    paymentElectronicBill: 'dummy',
-    paymentNote: 'dummy',
-    paymentUpdatedAt: 'dummy',
-  },
-  {
-    id: '1',
-    code: 'dummy',
-    type: '入金' as const,
-    department: '部門名A一部...',
-    project: '************',
-    siteId: '999999999999999...',
-    orderId: 'dummy',
-    constructionName: 'dummy',
-    creditSupplierName: 'dummy',
-    creditOrderNumber: 'dummy',
-    creditInvoiceAmountPreTax: 'dummy',
-    creditInvoiceAmountWithTax: 'dummy',
-    creditTaxCategory: 'dummy',
-    creditTaxRate: 'dummy',
-    creditInvoiceNumber: 'dummy',
-    creditInvoiceDate: 'dummy',
-    creditAcceptanceDate: 'dummy',
-    creditRecordingDate: 'dummy',
-    creditExpectedPaymentDate: 'dummy',
-    creditCategoryName: 'dummy',
-    creditIsSbRelated: 'dummy',
-    creditElectronicBill: 'dummy',
-    creditNote: 'dummy',
-    creditUpdatedAt: 'dummy',
-    paymentSupplierName: 'dummy',
-    paymentQualifiedBusinessNumber: 'dummy',
-    paymentCategoryName: 'dummy',
-    paymentAmountPreTax: 'dummy',
-    paymentAmountWithTax: 'dummy',
-    paymentTaxCategory: 'dummy',
-    paymentTaxRate: 'dummy',
-    paymentRecordingDate: 'dummy',
-    paymentExpectedDate: 'dummy',
-    paymentElectronicBill: 'dummy',
-    paymentNote: 'dummy',
-    paymentUpdatedAt: 'dummy',
-  },
-]
+const createMockItem = (
+  overrides: Partial<TransactionsTableItem> = {}
+): TransactionsTableItem => ({
+  id: '1',
+  type: '入金' as const,
+  departmentId: 1,
+  departmentCode: 'D001',
+  department: '部門名A一部...',
+  projectId: 1,
+  project: '************',
+  projectCode: 'P001',
+  orderId: 1,
+  code: 'dummy',
+  constructionName: 'dummy',
+  siteId: '999999999999999...',
+  creditOrderNumber: 'dummy',
+  creditSupplierId: 1,
+  creditSupplierName: 'dummy',
+  creditCategoryId: 1,
+  creditCategoryCode: 1,
+  creditCategoryName: 'dummy',
+  creditIsSbRelated: false,
+  creditQualifiedBusinessNumber: 'dummy',
+  creditInvoiceAmountPreTax: 100000,
+  creditInvoiceAmountWithTax: 110000,
+  creditInterimWipReceivedWithTax: null,
+  creditInterimWipReceivedPreTax: null,
+  creditInterimCompletedWorkWithTax: null,
+  creditInterimCompletedWorkPreTax: null,
+  creditCashAmountWithTax: null,
+  creditCashAmountPreTax: null,
+  creditBillAmountWithTax: null,
+  creditBillAmountPreTax: null,
+  creditTaxCategory: 'TAXABLE_11',
+  creditTaxRate: 'STANDARD_10',
+  creditRecordingDate: 'dummy',
+  creditInvoiceDate: 'dummy',
+  creditInvoiceNumber: 'dummy',
+  creditInvoiceTypeId: 1,
+  creditBranchCode: null,
+  creditAcceptanceDate: 'dummy',
+  creditExecutedPaymentDate: null,
+  creditExpectedPaymentDate: 'dummy',
+  creditElectronicBill: 'CASH',
+  creditBillIssueDate: null,
+  creditBillSiteDays: null,
+  creditBillDueDate: null,
+  creditBillRatio: null,
+  creditEmployeeId: null,
+  creditEmployeeNumber: null,
+  creditLastName: null,
+  creditFirstName: null,
+  creditEmail: null,
+  creditNote: 'dummy',
+  creditUpdatedAt: 'dummy',
+  paymentOrderNumber: null,
+  paymentSupplierName: 'dummy',
+  paymentSupplierId: 1,
+  paymentCategoryId: 1,
+  paymentCategoryCode: 1,
+  paymentCategoryName: 'dummy',
+  paymentIsSbRelated: false,
+  paymentQualifiedBusinessNumber: 'dummy',
+  paymentAmountPreTax: 50000,
+  paymentAmountWithTax: 55000,
+  paymentTaxCategory: 'TAXABLE_31',
+  paymentTaxRate: 'STANDARD_10',
+  paymentRecordingDate: 'dummy',
+  paymentInvoiceIssueDate: null,
+  paymentInvoiceNumber: null,
+  paymentExecutedDate: null,
+  paymentExpectedDate: 'dummy',
+  paymentElectronicBill: 'CASH',
+  paymentBillIssueDate: null,
+  paymentBillSiteDays: null,
+  paymentBillDueDate: null,
+  paymentBillRatio: null,
+  paymentEmployeeId: null,
+  paymentEmployeeNumber: null,
+  paymentLastName: null,
+  paymentFirstName: null,
+  paymentEmail: null,
+  paymentNote: 'dummy',
+  paymentUpdatedAt: 'dummy',
+  createdAt: '2023-10-01T00:00:00Z',
+  viewNumber: 1,
+  ...overrides,
+})
+
+const items = [createMockItem(), createMockItem({ id: '2', viewNumber: 2 })]
 
 // tests/components/transactions/Table.nuxt.spec.ts
 describe('UiTransactionsTable', () => {
@@ -133,35 +146,7 @@ describe('UiTransactionsTable', () => {
     expect(wrapper.text()).toContain('部門名A一部...')
     expect(wrapper.text()).toContain('************')
     expect(wrapper.text()).toContain('999999999999999...')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
-    expect(wrapper.text()).toContain('dummy')
+    // 各dummyデータが表示されていることを確認
     expect(wrapper.text()).toContain('dummy')
   })
 

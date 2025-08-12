@@ -12,7 +12,6 @@ const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
 const orderId = route.params.order_id as string
-const constructionFinancialId = route.params.construction_financial_id as string
 
 const loading = defineModel('loading', {
   type: Boolean,
@@ -21,14 +20,13 @@ const loading = defineModel('loading', {
 
 // 保存処理
 const handleSave = async () => {
-  if (!constructionFinancialId) {
-    showError('完成未成IDが取得できませんでした', 5000)
-    return
-  }
-
   loading.value = true
   try {
-    await updateInspection(constructionFinancialId)
+    const params = {
+      orderId,
+      date: `${year}-${month}-01`, // 年月から日付を生成
+    }
+    await updateInspection(params)
     showSuccess('仕掛処理を保存しました', 3000)
     // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
