@@ -1,19 +1,5 @@
 <script setup lang="ts">
-type ReceivedAmountsSummary = {
-  totalReceivedAmount: number // 総受領済み金額
-  advancePayment: number // 着手金
-  wipReceivedAmount: number // 未成受入相当額の合計
-  detailedBreakdown: Array<{
-    id: string
-    creditDate: string
-    supplierName: string
-    totalAmount: number
-    advanceAmount: number
-    wipReceivedWithTax: number
-    wipReceivedPreTax: number
-    isAdvancePayment: boolean
-  }>
-}
+import type { ReceivedAmountsSummary } from '@/components/containers/reports/edit/types/received-amounts'
 
 type Props = {
   summary: ReceivedAmountsSummary

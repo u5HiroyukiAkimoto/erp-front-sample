@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { GetCreditApiResponse } from '@/stores/transactions/types/api'
+import type {
+  ReceivedAmountsSummary,
+  ReceivedAmountsProps,
+} from '@/components/containers/reports/edit/types/received-amounts'
 
-type Props = {
-  loading?: boolean
-}
-
-withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<ReceivedAmountsProps>(), {
   loading: false,
 })
 
@@ -159,21 +159,12 @@ const fetchCreditsByOrderId = async (orderId: string) => {
 }
 
 // 未成受入金受領済み金額を計算（着手金+未成受入相当額）
-const receivedAmountsSummary = computed(() => {
-  const summary = {
+const receivedAmountsSummary = computed((): ReceivedAmountsSummary => {
+  const summary: ReceivedAmountsSummary = {
     totalReceivedAmount: 0, // 総受領済み金額（着手金+未成受入相当額）
     advancePayment: 0, // 着手金（初回入金として扱う）
     wipReceivedAmount: 0, // 未成受入相当額の合計
-    detailedBreakdown: [] as Array<{
-      id: string
-      creditDate: string
-      supplierName: string
-      totalAmount: number
-      advanceAmount: number // 着手金相当（初回入金の場合）
-      wipReceivedWithTax: number // 未成受入相当額（税込）
-      wipReceivedPreTax: number // 未成受入相当額（税別）
-      isAdvancePayment: boolean // 着手金かどうか
-    }>,
+    detailedBreakdown: [], // 詳細内訳
   }
 
   if (!creditTransactions.value.length) return summary
