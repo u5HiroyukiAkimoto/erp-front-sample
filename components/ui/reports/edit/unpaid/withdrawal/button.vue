@@ -15,7 +15,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="mt-4 flex justify-center gap-4">
+  <div class="flex justify-center gap-4">
     <v-btn
       color="grey"
       variant="outlined"
