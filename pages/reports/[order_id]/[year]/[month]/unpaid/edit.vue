@@ -11,6 +11,24 @@ useYearMonthRedirect(
   month,
   `/reports/${orderId}/${year}/${month}/unpaid/edit`
 )
+
+// MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
+onMounted(async () => {
+  route.meta.breadcrumbs = [
+    {
+      title: '完成未成報告書一覧',
+      to: '/reports',
+    },
+    {
+      title: '完成未成報告書詳細',
+      to: `/reports/${orderId}/${year}/${month}`,
+    },
+    {
+      title: '未払処理編集',
+    },
+  ]
+})
+
 const reportEditStore = useReportEditStore()
 const { pendingRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
@@ -60,7 +78,7 @@ const reportName = computed(
       </v-card-title>
 
       <!-- データテーブルセクション -->
-      <v-card class="m-2 mb-12" variant="text">
+      <v-card class="mb-12" variant="text">
         <v-card-title class="mb-4">
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細

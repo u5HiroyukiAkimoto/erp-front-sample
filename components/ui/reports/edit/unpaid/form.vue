@@ -235,7 +235,6 @@ const monthOptions = generateMonthOptions()
       <v-btn
         color="grey"
         variant="outlined"
-        size="large"
         min-width="120"
         :disabled="isLoading"
         @click="emit('cancel')"
@@ -245,7 +244,6 @@ const monthOptions = generateMonthOptions()
 
       <v-btn
         color="primaryDark"
-        size="large"
         min-width="160"
         :disabled="newItems.length === 0"
         :loading="isLoading"

@@ -62,7 +62,7 @@ export const useUnpaidStore = defineStore('unpaid', () => {
         actual_amount: 140000,
         profit: 10000,
         category_id: 1,
-        due_date: '2025-09',
+        due_date: '2025-05-01',
         reason: '材料費の支払い遅延',
         employee_id: 1,
         last_name: '山田',

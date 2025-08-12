@@ -50,14 +50,14 @@ withDefaults(defineProps<Props>(), {
 
           <!-- 予定金額（税抜） -->
           <v-col cols="2">
-            <div class="p-2 bg-gray-50 rounded text-sm text-right font-mono">
+            <div class="p-2 bg-gray-50 rounded text-sm text-right">
               {{ item.expectedAmount.toLocaleString() }}円
             </div>
           </v-col>
 
           <!-- 実清算計上金額（税抜） -->
           <v-col cols="2">
-            <div class="p-2 bg-gray-50 rounded text-sm text-right font-mono">
+            <div class="p-2 bg-gray-50 rounded text-sm text-right">
               {{ item.actualAmount.toLocaleString() }}円
             </div>
           </v-col>
