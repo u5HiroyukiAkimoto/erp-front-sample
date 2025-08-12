@@ -16,21 +16,14 @@ const emit = defineEmits<{
 
 <template>
   <div class="flex justify-center gap-4">
-    <v-btn
-      color="grey"
-      variant="outlined"
-      min-width="120"
-      :disabled="loading"
-      @click="emit('cancel')"
-    >
+    <v-btn variant="outlined" :disabled="loading" @click="emit('cancel')">
       キャンセル
     </v-btn>
 
     <v-btn
       color="primaryDark"
-      min-width="160"
       :disabled="!isEditable"
-      :loading="loading"
+      :loading
       type="submit"
       @click="emit('submit')"
     >

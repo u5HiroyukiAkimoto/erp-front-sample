@@ -232,19 +232,12 @@ const monthOptions = generateMonthOptions()
 
     <!-- アクションボタン -->
     <v-form class="mt-4 flex justify-center gap-4">
-      <v-btn
-        color="grey"
-        variant="outlined"
-        min-width="120"
-        :disabled="isLoading"
-        @click="emit('cancel')"
-      >
+      <v-btn variant="outlined" :disabled="isLoading" @click="emit('cancel')">
         キャンセル
       </v-btn>
 
       <v-btn
         color="primaryDark"
-        min-width="160"
         :disabled="newItems.length === 0"
         :loading="isLoading"
         type="submit"
