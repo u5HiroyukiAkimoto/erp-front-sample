@@ -1,4 +1,4 @@
-import type { reportOrderData } from '@/components/containers/reports/types/index.ts'
+import type { SearchConditions } from '@/components/containers/reports/types/search'
 
 // ── 完成未成getAPIレスポンス ──
 export type GetReportsApiResponse = {
@@ -19,10 +19,25 @@ export type GetReportsApiResponse = {
   updated_at: string // 更新日時
 }
 
+export type reportOrderData = {
+  code: string
+  employee_id: number
+  id: number
+  is_sb_related: boolean
+  name: string
+  order_status_id: number
+  project_id: number
+  site_id: string
+}
+
+export type FieldMappingType = Record<
+  keyof SearchConditions,
+  keyof GetReportsParams
+>
+
 export type GetReportsParams = {
-  // 'target-month': string | undefined
   'recording-date'?: string | undefined
   'order-code'?: string
   'site-id'?: string
-  'is-done'?: string | boolean
+  'is-done'?: boolean | null
 }

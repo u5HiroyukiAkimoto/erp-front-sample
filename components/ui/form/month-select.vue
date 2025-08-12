@@ -73,25 +73,12 @@ const DatePickerModel = computed({
       <!-- 開始月 -->
       <div class="flex-1">
         <VueDatePicker
-          v-if="isClearable"
           v-model="DatePickerModel"
           month-picker
           :placeholder="placeholder"
           auto-apply
           locale="ja"
-          :clearable="true"
-          format="yyyy/MM"
-          :enable-time-picker="false"
-          hide-input-icon
-        />
-        <VueDatePicker
-          v-else
-          v-model="DatePickerModel"
-          month-picker
-          :placeholder="placeholder"
-          auto-apply
-          locale="ja"
-          :clearable="false"
+          :clearable="isClearable"
           format="yyyy/MM"
           :enable-time-picker="false"
           hide-input-icon

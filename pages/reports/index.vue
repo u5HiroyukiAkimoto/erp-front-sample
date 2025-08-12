@@ -21,27 +21,13 @@ onMounted(async () => {
   await fetchReportList()
 })
 
-// 完成未成データ数チェック
-const isReportsLength = computed(() => {
-  if (reports) {
-    return reports.value.length < 1
-  } else {
-    return true
-  }
-})
+const hasIncompleteReports = computed(
+  () => reports.value.length === 0 || reports.value.some((obj) => !obj.isDone)
+)
 
-const isCompletionReportOnly = computed(() => {
-  return (
-    reports.value.filter((obj) => obj.isDone).length !== reports.value.length ||
-    isReportsLength.value
-  )
-})
-const isCancelCompletionReportOnly = computed(() => {
-  return (
-    reports.value.filter((obj) => !obj.isDone).length !==
-      reports.value.length || isReportsLength.value
-  )
-})
+const hasCompletedReports = computed(
+  () => reports.value.length === 0 || reports.value.some((obj) => obj.isDone)
+)
 
 const fetchReportList = async () => {
   fetching.value = true
@@ -66,23 +52,10 @@ const fetchReportList = async () => {
       <ContainersReportsTable :loading="fetching" />
     </div>
     <div class="mb-4 text-right">
-      <v-btn
-        color="success"
-        variant="flat"
-        prepend-icon="mdi-pencil"
-        class="mr-4"
-        :disabled="isCancelCompletionReportOnly"
-      >
-        完成報告する
-      </v-btn>
-      <v-btn
-        color="success"
-        variant="flat"
-        prepend-icon="mdi-pencil"
-        :disabled="isCompletionReportOnly"
-      >
-        完成報告を取り消す
-      </v-btn>
+      <UiReportsCompletionReportButtons
+        :save-disabled="hasCompletedReports"
+        :cansel-disabled="hasIncompleteReports"
+      />
     </div>
   </div>
 </template>

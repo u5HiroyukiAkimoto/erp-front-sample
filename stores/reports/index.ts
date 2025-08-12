@@ -1,14 +1,16 @@
 import type {
   GetReportsApiResponse,
   GetReportsParams,
+  FieldMappingType,
 } from '@/stores/reports/types/api'
 import type { LocationQuery } from 'vue-router'
 import type { ReportsData } from '@/components/containers/reports/types/index'
 import type { SearchConditions } from '@/components/containers/reports/types/search'
-import dayjs from 'dayjs'
 
 export const useReportStore = defineStore('report', () => {
   const { get } = useAuthenticatedFetch()
+
+  const { queryExtraction } = useReportsSearchQuery()
 
   const reports = ref<ReportsData[]>([])
 
@@ -16,59 +18,19 @@ export const useReportStore = defineStore('report', () => {
     searchConditions: SearchConditions | LocationQuery,
     params: GetReportsParams
   ) => {
-    const fieldMapping: Record<keyof SearchConditions, keyof GetReportsParams> =
-      {
-        targetMonth: 'recording-date',
-        code: 'order-code',
-        siteId: 'site-id',
-        status: 'is-done',
-      }
-
-    Object.entries(searchConditions).forEach(([key, value]) => {
-      if (value) {
-        const apiKey = fieldMapping[key as keyof SearchConditions]
-        if (apiKey === 'is-done') {
-          if (value !== 'all') {
-            params[apiKey] = value === 'finished'
-          }
-        } else if (apiKey === 'recording-date') {
-          const parsed = dayjs(value, 'YYYY-MM-DD', true)
-          if (!value || !parsed.isValid()) {
-            params[apiKey] = dayjs()
-              .subtract(1, 'month')
-              .startOf('day')
-              .format('YYYY-MM-DD')
-          } else {
-            params[apiKey] = dayjs(value).format('YYYY-MM-DD')
-          }
-        } else if (apiKey) {
-          params[apiKey] = value
-        }
-      }
-    })
+    const fieldMapping: FieldMappingType = {
+      recordingDate: 'recording-date',
+      orderCode: 'order-code',
+      siteId: 'site-id',
+      isDone: 'is-done',
+    }
+    queryExtraction(searchConditions, fieldMapping, params)
   }
 
   const fetchReport = async (query?: LocationQuery) => {
     const params: GetReportsParams = {}
     if (query) {
-      Object.entries(query).forEach(([key, value]) => {
-        if (key === 'recording-date') {
-          const adjustValue = Array.isArray(value) ? value[0] : value
-          if (!value || dayjs(adjustValue, 'YYYY-MM-DD', true).isValid()) {
-            params[key] = dayjs()
-              .subtract(1, 'month')
-              .startOf('day')
-              .format('YYYY-MM-DD')
-          } else {
-            params[key] = dayjs(adjustValue).format('YYYY-MM-DD')
-          }
-        } else if (key === 'is-done') {
-          if (value !== 'all') params[key] = value === 'finished'
-        } else if (key === 'order-code' || key === 'site-id') {
-          const adjustValue = Array.isArray(value) ? value[0] : value
-          params[key] = String(adjustValue)
-        }
-      })
+      setSearchCondition(query, params)
     }
 
     const response = await get<GetReportsApiResponse[]>('/v1/finances', {
@@ -77,7 +39,14 @@ export const useReportStore = defineStore('report', () => {
     reports.value = response.map((report) => {
       return {
         id: report.id,
-        order: report.order,
+        orderCode: report.order.code,
+        orderEmployeeId: report.order.employee_id,
+        orderId: report.order.id,
+        orderIsSbRelated: report.order.is_sb_related,
+        orderName: report.order.name,
+        orderStatusId: report.order.order_status_id,
+        orderprojectId: report.order.project_id,
+        ordersiteId: report.order.site_id,
         salesAmount: report.sales_amount,
         outsourcingCost: report.outsourcing_cost,
         outsourcingCumulative: report.outsourcing_cumulative,
@@ -106,7 +75,14 @@ export const useReportStore = defineStore('report', () => {
 
     reports.value = response.map((report) => ({
       id: report.id,
-      order: report.order,
+      orderCode: report.order.code,
+      orderEmployeeId: report.order.employee_id,
+      orderId: report.order.id,
+      orderIsSbRelated: report.order.is_sb_related,
+      orderName: report.order.name,
+      orderStatusId: report.order.order_status_id,
+      orderprojectId: report.order.project_id,
+      ordersiteId: report.order.site_id,
       salesAmount: report.sales_amount,
       outsourcingCost: report.outsourcing_cost,
       outsourcingCumulative: report.outsourcing_cumulative,

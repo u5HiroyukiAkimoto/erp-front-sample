@@ -7,7 +7,7 @@ export const REPORTS_TABLE_HEADERS = [
   },
   {
     title: 'オーダーID/物件ID',
-    value: 'orderId',
+    value: 'orderCode',
     sortable: true,
     headerProps: { class: '!bg-primary-ldark' },
     cellProps: { class: 'text-nowrap' },

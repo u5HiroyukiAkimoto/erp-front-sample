@@ -5,9 +5,9 @@ import dayjs from 'dayjs'
 const searchConditions = defineModel<SearchConditions>()
 
 const typeList = [
-  { label: '全て', value: 'all' },
-  { label: '未成', value: 'unfinished' },
-  { label: '完成', value: 'finished' },
+  { label: '全て', value: null },
+  { label: '未成', value: false },
+  { label: '完成', value: true },
 ]
 
 const emit = defineEmits(['submit'])
@@ -21,9 +21,9 @@ const resetForm = () => {
   if (searchConditions.value) {
     const targetMonth = dayjs().subtract(1, 'month').startOf('day').toDate()
     searchConditions.value.siteId = ''
-    searchConditions.value.code = ''
-    searchConditions.value.targetMonth = targetMonth
-    searchConditions.value.status = 'all'
+    searchConditions.value.orderCode = ''
+    searchConditions.value.recordingDate = targetMonth
+    searchConditions.value.isDone = null
   }
 }
 </script>
@@ -34,7 +34,7 @@ const resetForm = () => {
       <!-- 対象年月 -->
       <v-col cols="12" md="6">
         <UiFormMonthSelect
-          v-model:start="(searchConditions as SearchConditions).targetMonth"
+          v-model:start="(searchConditions as SearchConditions).recordingDate"
           label="対象年月"
           tooltip="対象の年月を選択してください"
           placeholder="開始月を選択"
@@ -45,7 +45,7 @@ const resetForm = () => {
       <!-- オーダーID/物件ID -->
       <v-col cols="12" md="6">
         <UiFormTextField
-          v-model="(searchConditions as SearchConditions).code"
+          v-model="(searchConditions as SearchConditions).orderCode"
           label="オーダーID/物件ID"
           tooltip="オーダーIDまたは物件IDを入力してください"
           placeholder="オーダーIDまたは物件IDを入力"
@@ -65,7 +65,7 @@ const resetForm = () => {
       <!-- 完成/未成の種別 -->
       <v-col cols="12" md="2">
         <UiFormSelect
-          v-model="(searchConditions as SearchConditions).status"
+          v-model="(searchConditions as SearchConditions).isDone"
           label="完成/未成の種別"
           tooltip="完成/未成の種別を選択してください"
           :items="typeList"

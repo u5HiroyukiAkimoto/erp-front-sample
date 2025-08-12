@@ -1,20 +1,48 @@
 import type { LocationQuery } from 'vue-router'
 import dayjs from 'dayjs'
-import type {
-  SearchConditions,
-  Status,
-} from '@/components/containers/reports/types/search'
+import type { SearchConditions } from '@/components/containers/reports/types/search'
 import type { GetReportsParams } from '@/stores/reports/types/api'
 
 export const useReportsSearchQuery = () => {
   // APIクエリパラメータキーからSearchReportsキーへのマッピング
   const apiToSearchMap: Record<keyof GetReportsParams, keyof SearchConditions> =
     {
-      'recording-date': 'targetMonth',
-      'order-code': 'code',
+      'recording-date': 'recordingDate',
+      'order-code': 'orderCode',
       'site-id': 'siteId',
-      'is-done': 'status',
+      'is-done': 'isDone',
     }
+
+  // クエリの抽出処理
+  const queryExtraction = (
+    searchConditions: SearchConditions | LocationQuery,
+    fieldMapping: FieldMappingType,
+    params: GetReportsParams
+  ) => {
+    Object.entries(searchConditions).forEach(([key, value]) => {
+      if (value) {
+        const normalKey = key.includes('-')
+          ? key.replace(/-([a-z])/g, (_, char) => char.toUpperCase())
+          : key
+        const apiKey = fieldMapping[normalKey as keyof SearchConditions]
+        if (apiKey === 'is-done') {
+          params[apiKey] = value
+        } else if (apiKey === 'recording-date') {
+          const parsed = dayjs(value, 'YYYY-MM-DD', true)
+          if (!value || !parsed.isValid()) {
+            params[apiKey] = dayjs()
+              .subtract(1, 'month')
+              .startOf('day')
+              .format('YYYY-MM-DD')
+          } else {
+            params[apiKey] = dayjs(value).format('YYYY-MM-DD')
+          }
+        } else if (apiKey) {
+          params[apiKey] = value
+        }
+      }
+    })
+  }
 
   const setSearchConditionsFromQuery = (
     query: LocationQuery,
@@ -35,17 +63,25 @@ export const useReportsSearchQuery = () => {
           )
         ) {
           const rawValue = query[queryApiKey]
-          if (rawValue === null || rawValue === undefined) {
+          const adjustValue = Array.isArray(rawValue) ? rawValue[0] : rawValue
+          if (adjustValue === null || adjustValue === undefined) {
             continue
           }
 
-          if (searchConditionKey === 'status') {
-            searchConditions.value[searchConditionKey] = rawValue as Status
-          } else if (searchConditionKey === 'targetMonth') {
+          if (
+            searchConditionKey === 'isDone' &&
+            (typeof adjustValue === 'boolean' ||
+              ['true', 'false'].includes(adjustValue))
+          ) {
+            searchConditions.value[searchConditionKey] = adjustValue === 'true'
+          } else if (searchConditionKey === 'recordingDate') {
             const adjustMonth = Array.isArray(rawValue) ? rawValue[0] : rawValue
             searchConditions.value[searchConditionKey] =
               dayjs(adjustMonth).toDate()
-          } else {
+          } else if (
+            searchConditionKey === 'orderCode' ||
+            searchConditionKey === 'siteId'
+          ) {
             searchConditions.value[searchConditionKey] = String(rawValue)
           }
         }
@@ -69,26 +105,28 @@ export const useReportsSearchQuery = () => {
   const buildQueryParams = (searchConditions: SearchConditions) => {
     const baseData: GetReportsParams = {
       'recording-date':
-        formatDateValue(searchConditions.targetMonth) || undefined,
-      'order-code': searchConditions.code,
+        formatDateValue(searchConditions.recordingDate) || undefined,
+      'order-code': searchConditions.orderCode,
       'site-id': searchConditions.siteId,
-      'is-done': searchConditions.status,
+      'is-done': searchConditions.isDone,
     }
 
     const filtered = Object.fromEntries(
       Object.entries(baseData).filter(([key, value]) => {
-        if (key === 'order-code' || key === 'site-id') {
-          if (!Number.isNaN(value)) {
-            return value
-          } else {
-            if (key === 'order-code') {
-              delete baseData['order-code']
+        if (value) {
+          if (key === 'order-code' || key === 'site-id') {
+            if (!Number.isNaN(value)) {
+              return value
             } else {
-              delete baseData['site-id']
+              if (key === 'order-code') {
+                delete baseData['order-code']
+              } else {
+                delete baseData['site-id']
+              }
             }
+          } else {
+            return value !== '' && value !== null && value !== undefined
           }
-        } else {
-          return value !== '' && value !== null && value !== undefined
         }
       })
     )
@@ -104,5 +142,6 @@ export const useReportsSearchQuery = () => {
   return {
     buildQueryParams,
     setSearchConditionsFromQuery,
+    queryExtraction,
   }
 }
