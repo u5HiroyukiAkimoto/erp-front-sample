@@ -1,4 +1,3 @@
-<!-- eslint-disable no-unused-vars -->
 <script setup lang="ts">
 import type { GetCreditApiResponse } from '@/stores/transactions/types/api'
 
@@ -16,7 +15,7 @@ const orderId = route.params.order_id as string
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
 const { get } = useAuthenticatedFetch()
 
 // 工事に関連する入金データ
