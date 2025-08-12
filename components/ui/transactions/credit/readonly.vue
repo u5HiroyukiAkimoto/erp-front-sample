@@ -35,10 +35,10 @@ const taxRateLabel = computed(() => {
 })
 
 const invoiceLabel = computed(() => {
-  const selectedInvoiceType = INVOICE_TYPE_OPTIONS.find(
-    (option) => option.value === formData.value.invoiceType
+  const selectedInvoiceTypeId = INVOICE_TYPE_OPTIONS.find(
+    (option) => option.value === formData.value.invoiceTypeId
   )
-  return selectedInvoiceType ? selectedInvoiceType.label : '-'
+  return selectedInvoiceTypeId ? selectedInvoiceTypeId.label : '-'
 })
 
 const paymentMethodLabels = computed(() => {
@@ -245,7 +245,7 @@ const formatAmount = (amount: number | null) => {
   </div>
 
   <!-- 中間金情報（中間金の場合のみ表示） -->
-  <div v-if="formData.invoiceType === 'INTERIM'" class="mb-8">
+  <div v-if="formData.invoiceTypeId === 2" class="mb-8">
     <h3
       class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
     >

@@ -33,7 +33,7 @@ export const initialCreditFormData: TransactionCreditFormData = {
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
-  invoiceType: 'INITIAL',
+  invoiceTypeId: 1,
   categoryId: 1,
   // 入金方法
   paymentMethod: [CASH_NUM],
@@ -240,7 +240,7 @@ export const useCreditStore = defineStore('credit', () => {
       invoiceNumber: apiData.invoice_number,
       invoiceDate: apiData.invoice_date,
       recordingDate: apiData.recording_date,
-      invoiceType: apiData.invoice_type,
+      invoiceTypeId: apiData.invoice_type_id,
       categoryId: apiData.category_id,
       paymentMethod,
       // 現金・でんさい/手形の金額情報
@@ -278,7 +278,6 @@ export const useCreditStore = defineStore('credit', () => {
       order_id: Number(data.orderId),
       branch_code: data.branchCode,
       supplier_id: Number(data.supplierId),
-      category_id: data.categoryId,
       order_number: data.orderNumber,
       credit_date: convertDate(data.creditDate),
       amount_pre_tax: Number(data.amountPreTax),
@@ -304,7 +303,7 @@ export const useCreditStore = defineStore('credit', () => {
       acceptance_date: convertDate(data.acceptanceDate),
       recording_date: convertDate(data.recordingDate),
       expected_credit_date: convertDate(data.expectedCreditDate),
-      invoice_type: data.invoiceType,
+      invoice_type_id: data.invoiceTypeId,
       credit_method: debitMethod,
       cash_amount_with_tax: data.cashAmountWithTax
         ? Number(data.cashAmountWithTax)
