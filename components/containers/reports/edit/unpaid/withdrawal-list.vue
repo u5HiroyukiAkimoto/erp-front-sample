@@ -91,7 +91,7 @@ const onCancel = () => {
   const year = route.params.year as string
   const month = route.params.month as string
   const orderId = route.params.order_id as string
-  navigateTo(`/reports/edit/unpaid/${orderId}/${year}/${month}`)
+  navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
 
 const onSubmit = async () => {

@@ -6,9 +6,6 @@ interface Props {
   usagePercentage?: number
   remainingAmount?: number
   progressColor?: 'error' | 'warning' | 'success'
-  showAlert?: boolean
-  alertMessage?: string
-  alertType?: 'error' | 'warning' | 'info'
 }
 
 withDefaults(defineProps<Props>(), {
@@ -18,17 +15,19 @@ withDefaults(defineProps<Props>(), {
   usagePercentage: 0,
   remainingAmount: 0,
   progressColor: 'success',
-  showAlert: false,
-  alertMessage: '',
-  alertType: 'info',
 })
 </script>
 
 <template>
-  <v-card class="mb-4" variant="text">
+  <v-card class="mb-4" variant="outlined">
     <v-card-item>
       <v-card-title class="mb-3 flex items-center gap-2">
-        <v-icon icon="mdi-cash-multiple" color="primary-dark" size="20" />
+        <v-icon
+          icon="mdi-cash-multiple"
+          color="primary-dark"
+          size="20"
+          class="mr-1"
+        />
         <span class="text-lg font-semibold">引き去り処理上限金額</span>
       </v-card-title>
 
@@ -37,7 +36,7 @@ withDefaults(defineProps<Props>(), {
         <span class="ml-2 text-gray-600">上限金額情報を読み込み中...</span>
       </div>
 
-      <div v-else>
+      <template v-else>
         <!-- 上限金額情報表示 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <!-- 上限金額 -->
@@ -91,35 +90,7 @@ withDefaults(defineProps<Props>(), {
             rounded
           />
         </div>
-
-        <!-- アラート表示 -->
-        <v-alert
-          v-if="showAlert && withdrawalLimit"
-          :type="alertType"
-          variant="tonal"
-          class="mb-0"
-        >
-          <template #prepend>
-            <v-icon
-              :icon="alertType === 'error' ? 'mdi-alert-circle' : 'mdi-alert'"
-            />
-          </template>
-          {{ alertMessage }}
-        </v-alert>
-
-        <!-- 上限金額未設定時の注意メッセージ -->
-        <v-alert
-          v-if="!withdrawalLimit"
-          type="info"
-          variant="tonal"
-          class="mb-0"
-        >
-          <template #prepend>
-            <v-icon icon="mdi-information" />
-          </template>
-          上限金額が設定されていません。管理者にお問い合わせください。
-        </v-alert>
-      </div>
+      </template>
     </v-card-item>
   </v-card>
 </template>
