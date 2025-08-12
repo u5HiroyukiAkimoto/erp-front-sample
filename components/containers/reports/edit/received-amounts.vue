@@ -13,12 +13,10 @@ const orderId = route.params.order_id as string
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 
-// Store
 const receivedAmountsStore = useReportReceivedAmountsStore()
 const { receivedAmountsSummary } = storeToRefs(receivedAmountsStore)
 const { fetchCreditsByOrderId, resetStore } = receivedAmountsStore
 
-// データ取得
 const fetchReceivedAmounts = async () => {
   try {
     await fetchCreditsByOrderId(orderId)
@@ -28,7 +26,6 @@ const fetchReceivedAmounts = async () => {
   }
 }
 
-// 初期化
 onMounted(async () => {
   await fetchReceivedAmounts()
 })
