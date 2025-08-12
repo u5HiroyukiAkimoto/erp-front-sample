@@ -114,6 +114,10 @@ const orderName = computed(() => {
       </div>
 
       <div class="mb-8">
+        <ContainersReportsEditStockAllocation :loading />
+      </div>
+
+      <div class="mb-8">
         <ContainersReportsEditReceivedAmounts :loading />
       </div>
 
