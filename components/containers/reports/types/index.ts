@@ -6,8 +6,8 @@ export type ReportsData = {
   orderIsSbRelated: boolean
   orderName: string
   orderStatusId: number
-  orderprojectId: number
-  ordersiteId: string
+  orderProjectId: number
+  orderSiteId: string
   salesAmount: number // 売上金額
   outsourcingCost: number // 外注費 当月発生
   outsourcingCumulative: number // 外注費 累計

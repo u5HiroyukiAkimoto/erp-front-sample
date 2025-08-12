@@ -19,29 +19,35 @@ export const useReportsSearchQuery = () => {
     fieldMapping: FieldMappingType,
     params: GetReportsParams
   ) => {
-    Object.entries(searchConditions).forEach(([key, value]) => {
-      if (value) {
-        const normalKey = key.includes('-')
-          ? key.replace(/-([a-z])/g, (_, char) => char.toUpperCase())
-          : key
-        const apiKey = fieldMapping[normalKey as keyof SearchConditions]
-        if (apiKey === 'is-done') {
-          params[apiKey] = value
-        } else if (apiKey === 'recording-date') {
-          const parsed = dayjs(value, 'YYYY-MM-DD', true)
-          if (!value || !parsed.isValid()) {
-            params[apiKey] = dayjs()
-              .subtract(1, 'month')
-              .startOf('day')
-              .format('YYYY-MM-DD')
-          } else {
-            params[apiKey] = dayjs(value).format('YYYY-MM-DD')
-          }
-        } else if (apiKey) {
-          params[apiKey] = value
-        }
+    for (const [key, value] of Object.entries(searchConditions)) {
+      if (!value) continue
+
+      const normalKey = key.includes('-')
+        ? key.replace(/-([a-z])/g, (_, char) => char.toUpperCase())
+        : key
+
+      const apiKey = fieldMapping[normalKey as keyof SearchConditions]
+      if (!apiKey) continue
+
+      if (apiKey === 'is-done') {
+        params[apiKey] = value
+        continue
       }
-    })
+
+      if (apiKey === 'recording-date') {
+        const parsed = dayjs(value, 'YYYY-MM-DD', true)
+        if (!parsed.isValid()) {
+          params[apiKey] = dayjs()
+            .subtract(1, 'month')
+            .startOf('day')
+            .format('YYYY-MM-DD')
+        } else {
+          params[apiKey] = dayjs(value).format('YYYY-MM-DD')
+        }
+        continue
+      }
+      params[apiKey] = value
+    }
   }
 
   const setSearchConditionsFromQuery = (
@@ -113,20 +119,20 @@ export const useReportsSearchQuery = () => {
 
     const filtered = Object.fromEntries(
       Object.entries(baseData).filter(([key, value]) => {
-        if (value) {
-          if (key === 'order-code' || key === 'site-id') {
-            if (!Number.isNaN(value)) {
-              return value
-            } else {
-              if (key === 'order-code') {
-                delete baseData['order-code']
-              } else {
-                delete baseData['site-id']
-              }
-            }
+        if (key === 'order-code' || key === 'site-id') {
+          if (!Number.isNaN(value)) {
+            return value
           } else {
-            return value !== '' && value !== null && value !== undefined
+            if (key === 'order-code') {
+              delete baseData['order-code']
+            } else {
+              delete baseData['site-id']
+            }
           }
+        } else if (key === 'is-done' && value !== null) {
+          return String(value)
+        } else {
+          return value !== '' && value !== null && value !== undefined
         }
       })
     )

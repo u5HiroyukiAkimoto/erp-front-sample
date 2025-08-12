@@ -11,7 +11,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <div class="flex justify-end items-center gap-2 mb-4">
+  <div class="flex justify-end items-center gap-2">
     <v-btn
       color="success"
       variant="flat"
