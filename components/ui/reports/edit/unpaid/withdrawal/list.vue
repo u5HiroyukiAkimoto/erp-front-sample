@@ -7,7 +7,7 @@ type Props = {
   loading?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   loading: false,
 })
 
@@ -26,8 +26,6 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
 
   emit('updateActualAmount', index, numericAmount)
 }
-
-const isDisabled = computed(() => props.items.every((item) => !item.isEditable))
 </script>
 
 <template>
@@ -150,29 +148,6 @@ const isDisabled = computed(() => props.items.every((item) => !item.isEditable))
         <v-progress-circular indeterminate color="primary" />
         <p class="mt-2 text-gray-600">データを読み込み中...</p>
       </div>
-    </div>
-
-    <div class="mt-4 flex justify-center gap-4">
-      <v-btn
-        color="grey"
-        variant="outlined"
-        min-width="120"
-        :disabled="loading"
-        @click="emit('cancel')"
-      >
-        キャンセル
-      </v-btn>
-
-      <v-btn
-        color="primaryDark"
-        min-width="160"
-        :disabled="isDisabled"
-        :loading="loading"
-        type="submit"
-        @click="emit('submit')"
-      >
-        未払いを登録する
-      </v-btn>
     </div>
   </div>
 </template>

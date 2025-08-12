@@ -85,18 +85,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     updatedAt: unpaidDebit.updatedAt,
   }))
 })
-
-const onCancel = () => {
-  const route = useRoute()
-  const year = route.params.year as string
-  const month = route.params.month as string
-  const orderId = route.params.order_id as string
-  navigateTo(`/reports/${orderId}/${year}/${month}`)
-}
-
-const onSubmit = async () => {
-  await handleExecuteWithdrawal()
-}
 </script>
 
 <template>
@@ -105,7 +93,5 @@ const onSubmit = async () => {
     :loading="loading"
     @update-actual-amount="updateActualAmount"
     @execute-withdrawal="handleExecuteWithdrawal"
-    @cancel="onCancel"
-    @submit="onSubmit"
   />
 </template>

@@ -81,6 +81,8 @@ const reportName = computed(
 
         <ContainersReportsEditUnpaidWithdrawalList :loading />
       </v-card>
+
+      <ContainersReportsEditUnpaidWithdrawalButton :loading />
     </v-card-item>
   </v-card>
 </template>
