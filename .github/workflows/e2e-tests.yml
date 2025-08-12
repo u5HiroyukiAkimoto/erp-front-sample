@@ -25,24 +25,17 @@ jobs:
       - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
 
+      - name: pnpm のセットアップ
+        uses: pnpm/action-setup@v4
+
       - name: Node.js をセットアップ
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.1'
-
-      - name: pnpm のセットアップ
-        uses: pnpm/action-setup@v4
-
-      - name: 依存パッケージのキャッシュ
-        uses: actions/cache@v3
-        with:
-          path: ~/.pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
+          cache: 'pnpm'
 
       - name: Playwrightブラウザのキャッシュ
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
