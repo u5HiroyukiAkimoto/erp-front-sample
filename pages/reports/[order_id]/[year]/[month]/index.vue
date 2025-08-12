@@ -116,7 +116,7 @@ const orderName = computed(() => {
       <div class="mb-8">
         <ContainersReportsEditUnpaidPersistedList :loading />
         <div class="mt-4 flex items-center justify-end">
-          <ContainersReportsEditUnpaidWithdrawalButton />
+          <ContainersReportsEditWithdrawalButton />
         </div>
       </div>
     </v-card-item>
