@@ -19,7 +19,7 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <v-card class="mb-4" variant="outlined">
+  <v-card variant="outlined">
     <v-card-item>
       <v-card-title class="mb-3 flex items-center gap-2">
         <v-icon

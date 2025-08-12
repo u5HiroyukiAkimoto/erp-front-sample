@@ -69,7 +69,7 @@ const reportName = computed(
       </v-card>
 
       <!-- 未払処理セクション -->
-      <v-card class="mb-4" variant="text">
+      <v-card class="mb-12" variant="text">
         <v-card-title class="mb-4">
           <v-icon class="mr-2" color="primary-dark"
             >mdi-credit-card-outline</v-icon
@@ -77,12 +77,14 @@ const reportName = computed(
           未払引き去り処理
         </v-card-title>
 
-        <ContainersReportsEditUnpaidWithdrawalLimit :loading />
+        <div class="mb-6">
+          <ContainersReportsEditUnpaidWithdrawalLimit :loading />
+        </div>
 
         <ContainersReportsEditUnpaidWithdrawalList :loading />
       </v-card>
 
-      <div class="mt-10">
+      <div>
         <ContainersReportsEditUnpaidWithdrawalButton :loading />
       </div>
     </v-card-item>
