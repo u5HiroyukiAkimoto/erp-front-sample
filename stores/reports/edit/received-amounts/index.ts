@@ -53,8 +53,8 @@ export const useReportReceivedAmountsStore = defineStore(
             tax_rate: 'STANDARD_10' as const,
             amount_pre_tax: 5000000,
             amount_with_tax: 5500000,
-            interim_wip_received_with_tax: 1100000, // 未成受入相当額（税込）
-            interim_wip_received_pre_tax: 1000000, // 未成受入相当額（税別）
+            interim_wip_received_with_tax: 0, // 未成受入相当額（税込）
+            interim_wip_received_pre_tax: 0, // 未成受入相当額（税別）
             interim_completed_work_with_tax: 0,
             interim_completed_work_pre_tax: 0,
             cash_amount_with_tax: 5500000,
