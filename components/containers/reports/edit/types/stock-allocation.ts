@@ -16,6 +16,7 @@ export type StockAllocationItem = {
 export type StockAllocationSummary = {
   totalAmount: number // 総額（税抜き）
   totalCount: number // 処理件数
+  processedMonth: string // 処理月（YYYY-MM形式）
   items: StockAllocationItem[] // 詳細一覧
 }
 

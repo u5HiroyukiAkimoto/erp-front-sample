@@ -89,10 +89,12 @@ const summary = computed<StockAllocationSummary>(() => {
   const items = stockAllocationItems.value
   const totalAmount = items.reduce((sum, item) => sum + item.amount, 0)
   const totalCount = items.length
+  const processedMonth = `${year}-${month.padStart(2, '0')}`
 
   return {
     totalAmount,
     totalCount,
+    processedMonth,
     items,
   }
 })
