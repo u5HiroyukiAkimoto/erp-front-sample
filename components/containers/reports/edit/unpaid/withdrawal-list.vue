@@ -46,9 +46,8 @@ const handleExecuteWithdrawal = async () => {
       orderId: Number(orderId),
       withdrawalDate: `${year}-${month}-01`,
     }
-    const result = await executeWithdrawal(params)
-    showSuccess(result.message)
-
+    await executeWithdrawal(params)
+    showSuccess('引き去り処理が完了しました。')
     // データを再取得
     await fetchUnpaidDetail()
   } catch (error) {
@@ -86,6 +85,18 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     updatedAt: unpaidDebit.updatedAt,
   }))
 })
+
+const onCancel = () => {
+  const route = useRoute()
+  const year = route.params.year as string
+  const month = route.params.month as string
+  const orderId = route.params.order_id as string
+  navigateTo(`/reports/edit/unpaid/${orderId}/${year}/${month}`)
+}
+
+const onSubmit = async () => {
+  await handleExecuteWithdrawal()
+}
 </script>
 
 <template>
@@ -94,5 +105,7 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     :loading="loading"
     @update-actual-amount="updateActualAmount"
     @execute-withdrawal="handleExecuteWithdrawal"
+    @cancel="onCancel"
+    @submit="onSubmit"
   />
 </template>

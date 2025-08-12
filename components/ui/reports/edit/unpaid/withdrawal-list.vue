@@ -7,12 +7,14 @@ type Props = {
   loading?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   loading: false,
 })
 
 const emit = defineEmits<{
   updateActualAmount: [index: number, actualAmount: number]
+  submit: []
+  cancel: []
 }>()
 
 // 個別項目を更新
@@ -24,6 +26,8 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
 
   emit('updateActualAmount', index, numericAmount)
 }
+
+const isDisabled = computed(() => props.items.every((item) => !item.isEditable))
 </script>
 
 <template>
@@ -71,9 +75,13 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
 
           <!-- 実清算計上金額（税抜） -->
           <v-col cols="2">
-            <div class="p-2 bg-gray-50 rounded text-sm text-right">
+            <div
+              class="p-2 rounded text-sm text-right"
+              :class="item.isEditable ? 'bg-white' : 'bg-gray-50'"
+            >
               <template v-if="item.isEditable">
                 <v-text-field
+                  color="primaryDark"
                   :model-value="item.actualAmount"
                   type="number"
                   :min="0"
@@ -142,6 +150,29 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
         <v-progress-circular indeterminate color="primary" />
         <p class="mt-2 text-gray-600">データを読み込み中...</p>
       </div>
+    </div>
+
+    <div class="mt-4 flex justify-center gap-4">
+      <v-btn
+        color="grey"
+        variant="outlined"
+        min-width="120"
+        :disabled="loading"
+        @click="emit('cancel')"
+      >
+        キャンセル
+      </v-btn>
+
+      <v-btn
+        color="primaryDark"
+        min-width="160"
+        :disabled="isDisabled"
+        :loading="loading"
+        type="submit"
+        @click="emit('submit')"
+      >
+        未払いを登録する
+      </v-btn>
     </div>
   </div>
 </template>
