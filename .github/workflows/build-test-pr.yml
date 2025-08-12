@@ -21,9 +21,7 @@ jobs:
           node-version: '22.13.1'
 
       - name: pnpm のセットアップ
-        uses: pnpm/action-setup@v2
-        with:
-          version: latest
+        uses: pnpm/action-setup@v4
 
       - name: 依存パッケージのキャッシュ
         uses: actions/cache@v3
@@ -64,9 +62,7 @@ jobs:
           node-version: '22.13.1'
 
       - name: pnpm のセットアップ
-        uses: pnpm/action-setup@v2
-        with:
-          version: latest
+        uses: pnpm/action-setup@v4
 
       - name: 依存パッケージのキャッシュ
         uses: actions/cache@v3
@@ -118,9 +114,7 @@ jobs:
           node-version: '22.13.1'
 
       - name: pnpm のセットアップ
-        uses: pnpm/action-setup@v2
-        with:
-          version: latest
+        uses: pnpm/action-setup@v4
 
       - name: 依存パッケージのキャッシュ
         uses: actions/cache@v3
@@ -184,9 +178,7 @@ jobs:
           node-version: '22.13.1'
 
       - name: pnpm のセットアップ
-        uses: pnpm/action-setup@v2
-        with:
-          version: latest
+        uses: pnpm/action-setup@v4
 
       - name: 依存パッケージのキャッシュ
         uses: actions/cache@v3
