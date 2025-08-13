@@ -2,7 +2,16 @@ import dayjs from 'dayjs'
 import HolidayJp from '@holiday-jp/holiday_jp'
 
 /**
- * 日付・営業日関連のユーティリティcomposable
+ * 日付・営業日関連ユーティリティ composable
+ *
+ * 提供機能:
+ *  - 営業日判定 (土日 + 日本の祝日除外)
+ *  - 前後営業日の検索 / 営業日加減算
+ *  - 支払予定日の算出 (休日調整)
+ *
+ * 注意:
+ *  - タイムゾーンは実行環境のローカル (JST 前提運用を想定) を使用
+ *  - 祝日判定は holiday_jp ライブラリに依存
  */
 export const useDateUtils = () => {
   /**
