@@ -93,158 +93,145 @@ const monthOptions = generateMonthOptions()
 <template>
   <v-form @submit.prevent="handleSave">
     <!-- 新規未払い項目セクション -->
-    <div>
-      <h3 class="text-lg font-semibold mb-3">新規未払い</h3>
-      <div class="border rounded">
-        <div class="mb-3 bg-gray-200 px-2 pt-1 rounded-t">
-          <v-row dense>
-            <v-col cols="3"> 発注先 </v-col>
-            <v-col cols="2"> 予定金額（税抜） </v-col>
-            <v-col cols="2"> 区分 </v-col>
-            <v-col cols="2"> 支払期日 </v-col>
-            <v-col cols="3"> 理由 </v-col>
-          </v-row>
-          <v-divider class="mt-2" />
-        </div>
+    <h3 class="text-lg font-semibold mb-3">新規未払い</h3>
+    <div class="border rounded">
+      <div class="mb-3 bg-gray-200 px-2 pt-1 rounded-t">
+        <v-row dense>
+          <v-col cols="3"> 発注先 </v-col>
+          <v-col cols="2"> 予定金額（税抜） </v-col>
+          <v-col cols="2"> 区分 </v-col>
+          <v-col cols="2"> 支払期日 </v-col>
+          <v-col cols="3"> 理由 </v-col>
+        </v-row>
+        <v-divider class="mt-2" />
+      </div>
 
-        <!-- 新規未払い項目（編集可能） -->
-        <div
-          v-for="(item, index) in newItems"
-          :key="`new-${index}`"
-          class="mb-3"
-        >
-          <v-row align="center" dense>
-            <!-- 発注先 -->
-            <v-col cols="3">
-              <v-autocomplete
-                :model-value="newItems[index].payeeId"
-                :items="suppliers"
-                placeholder="例: ※※※※※※電気株式会社"
-                item-value="value"
-                item-title="title"
-                color="primaryDark"
-                bg-color="white"
-                variant="outlined"
-                density="compact"
-                hide-details
-                @update:model-value="updateNewItem(index, 'payeeId', $event)"
-              />
-            </v-col>
+      <!-- 新規未払い項目（編集可能） -->
+      <div v-for="(item, index) in newItems" :key="`new-${index}`" class="mb-3">
+        <v-row align="center" dense>
+          <!-- 発注先 -->
+          <v-col cols="3">
+            <v-autocomplete
+              :model-value="newItems[index].payeeId"
+              :items="suppliers"
+              placeholder="例: ※※※※※※電気株式会社"
+              item-value="value"
+              item-title="title"
+              color="primaryDark"
+              bg-color="white"
+              variant="outlined"
+              density="compact"
+              hide-details
+              @update:model-value="updateNewItem(index, 'payeeId', $event)"
+            />
+          </v-col>
 
-            <!-- 予定金額（税抜） -->
-            <v-col cols="2">
+          <!-- 予定金額（税抜） -->
+          <v-col cols="2">
+            <v-text-field
+              :model-value="newItems[index].expectedAmount"
+              variant="outlined"
+              color="primaryDark"
+              density="compact"
+              type="number"
+              min="0"
+              step="1"
+              suffix="円"
+              placeholder="9,999,999"
+              :rules="[rules.expectedAmount]"
+              :loading="isLoading"
+              hide-details="auto"
+              @update:model-value="
+                updateNewItem(index, 'expectedAmount', Number($event))
+              "
+            />
+          </v-col>
+
+          <!-- 区分 -->
+          <v-col cols="2">
+            <v-select
+              :model-value="newItems[index].categoryId"
+              :items="CATEGORY_OPTIONS"
+              item-title="label"
+              item-value="value"
+              variant="outlined"
+              color="primaryDark"
+              density="compact"
+              :loading="isLoading"
+              hide-details="auto"
+              @update:model-value="updateNewItem(index, 'categoryId', $event)"
+            />
+          </v-col>
+
+          <!-- 入金予定月 -->
+          <v-col cols="2">
+            <v-select
+              :model-value="newItems[index].dueDate"
+              :items="monthOptions"
+              item-title="label"
+              item-value="value"
+              variant="outlined"
+              color="primaryDark"
+              density="compact"
+              placeholder="選択"
+              :rules="[rules.dueDate]"
+              :loading="isLoading"
+              hide-details="auto"
+              @update:model-value="updateNewItem(index, 'dueDate', $event)"
+            />
+          </v-col>
+
+          <!-- 理由 -->
+          <v-col cols="3">
+            <div class="flex items-center gap-1">
               <v-text-field
-                :model-value="newItems[index].expectedAmount"
+                :model-value="newItems[index].reason"
                 variant="outlined"
                 color="primaryDark"
                 density="compact"
-                type="number"
-                min="0"
-                step="1"
-                suffix="円"
-                placeholder="9,999,999"
-                :rules="[rules.expectedAmount]"
+                placeholder="自由記入欄 50文字ぐらい"
+                maxlength="50"
+                :rules="[rules.reason]"
                 :loading="isLoading"
                 hide-details="auto"
-                @update:model-value="
-                  updateNewItem(index, 'expectedAmount', Number($event))
-                "
+                @update:model-value="updateNewItem(index, 'reason', $event)"
               />
-            </v-col>
 
-            <!-- 区分 -->
-            <v-col cols="2">
-              <v-select
-                :model-value="newItems[index].categoryId"
-                :items="CATEGORY_OPTIONS"
-                item-title="label"
-                item-value="value"
-                variant="outlined"
-                color="primaryDark"
-                density="compact"
-                :loading="isLoading"
-                hide-details="auto"
-                @update:model-value="updateNewItem(index, 'categoryId', $event)"
+              <v-btn
+                icon="mdi-delete-outline"
+                color="error"
+                variant="text"
+                size="small"
+                @click="removeNewUnpaidItem(index)"
               />
-            </v-col>
+            </div>
+          </v-col>
+        </v-row>
+        <v-divider v-if="index < newItems.length - 1" class="my-3" />
+      </div>
 
-            <!-- 入金予定月 -->
-            <v-col cols="2">
-              <v-select
-                :model-value="newItems[index].dueDate"
-                :items="monthOptions"
-                item-title="label"
-                item-value="value"
-                variant="outlined"
-                color="primaryDark"
-                density="compact"
-                placeholder="選択"
-                :rules="[rules.dueDate]"
-                :loading="isLoading"
-                hide-details="auto"
-                @update:model-value="updateNewItem(index, 'dueDate', $event)"
-              />
-            </v-col>
-
-            <!-- 理由 -->
-            <v-col cols="3">
-              <div class="flex items-center gap-1">
-                <v-text-field
-                  :model-value="newItems[index].reason"
-                  variant="outlined"
-                  color="primaryDark"
-                  density="compact"
-                  placeholder="自由記入欄 50文字ぐらい"
-                  maxlength="50"
-                  :rules="[rules.reason]"
-                  :loading="isLoading"
-                  hide-details="auto"
-                  @update:model-value="updateNewItem(index, 'reason', $event)"
-                />
-
-                <v-btn
-                  icon="mdi-delete-outline"
-                  color="error"
-                  variant="text"
-                  size="small"
-                  @click="removeNewUnpaidItem(index)"
-                />
-              </div>
-            </v-col>
-          </v-row>
-          <v-divider v-if="index < newItems.length - 1" class="my-3" />
-        </div>
-
-        <!-- 追加ボタン -->
-        <div class="flex justify-center mb-3">
-          <v-btn
-            color="primaryDark"
-            variant="outlined"
-            prepend-icon="mdi-plus"
-            :disabled="isLoading"
-            @click="addUnpaidItem"
-          >
-            追加する
-          </v-btn>
-        </div>
+      <!-- 追加ボタン -->
+      <div class="flex justify-center mb-3">
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          prepend-icon="mdi-plus"
+          :disabled="isLoading"
+          @click="addUnpaidItem"
+        >
+          追加する
+        </v-btn>
       </div>
     </div>
 
     <!-- アクションボタン -->
     <v-form class="mt-4 flex justify-center gap-4">
-      <v-btn
-        color="grey"
-        variant="outlined"
-        min-width="120"
-        :disabled="isLoading"
-        @click="emit('cancel')"
-      >
+      <v-btn variant="outlined" :disabled="isLoading" @click="emit('cancel')">
         キャンセル
       </v-btn>
 
       <v-btn
         color="primaryDark"
-        min-width="160"
         :disabled="newItems.length === 0"
         :loading="isLoading"
         type="submit"

@@ -30,7 +30,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
 
 <template>
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
-    <v-icon icon="mdi-credit-card-clock" color="warning" size="20" />
+    <v-icon icon="mdi-credit-card-clock" color="error" size="20" />
     既存の未払い
   </h3>
 
