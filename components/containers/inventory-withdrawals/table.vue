@@ -2,6 +2,8 @@
 const { handleApiError } = useApiErrorHandling()
 const fetching = ref(false)
 
+const BASE_PER_PAGE = 25
+
 onMounted(async () => {
   fetching.value = true
   await fetchInventoryList()
@@ -22,5 +24,9 @@ const fetchInventoryList = async () => {
 </script>
 
 <template>
-  <UiInventoryWithdrawalsTable :items="inventories" :loading="fetching" />
+  <UiInventoryWithdrawalsTable
+    :items="inventories"
+    :per-page="BASE_PER_PAGE"
+    :loading="fetching"
+  />
 </template>
