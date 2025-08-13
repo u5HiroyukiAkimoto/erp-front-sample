@@ -1,0 +1,15 @@
+{
+  "Vitest basic describe/it": {
+    "prefix": "tblock",
+    "body": [
+      "// Purpose: $1",
+      "describe('$1', () => {",
+      "  it('should $2', async () => {",
+      "    // Arrange",
+      "    $0",
+      "  });",
+      "});"
+    ],
+    "description": "Basic vitest test block template to guide Copilot completions"
+  }
+}
