@@ -1,7 +1,33 @@
+/**
+ * API エラーハンドリング用 composable
+ *
+ * 目的:
+ *  - サーバー/クライアント両方のエラーオブジェクトからユーザ向け文言とコードを抽出し統一表示
+ *  - UI 通知 (snackbar) とログ出力を一箇所に集約
+ *
+ * 戻り値:
+ *  - handleApiError: (err, defaultMessage?, defaultCode?) => { errorMessage, errorCode }
+ *
+ * エラー解析優先順位:
+ *   1. err.status (HTTP ステータス) による汎用メッセージ上書き
+ *   2. err.data.message / err.data.meta / err.data.code
+ *   3. err.message / err.code
+ *
+ * 使用例:
+ * const { handleApiError } = useApiErrorHandling()
+ * try { await apiCall() } catch(e) { const { errorMessage } = handleApiError(e) }
+ */
 export const useApiErrorHandling = () => {
   const snackbarStore = useSnackbarStore()
   const { showError } = snackbarStore
 
+  /**
+   * 任意のエラーオブジェクトを解析しユーザ提示用のメッセージ/コードを返す
+   * @param err 捕捉したエラー (Fetch/NuxtError/独自Error など unknown を許容)
+   * @param defaultMessage Fallback メッセージ (解析不能時)
+   * @param defaultCode Fallback コード
+   * @returns { errorMessage: string; errorCode: string }
+   */
   const handleApiError = (
     err: unknown,
     defaultMessage: string = '不明なエラーが発生しました。',
