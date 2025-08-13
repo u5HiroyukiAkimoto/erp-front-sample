@@ -11,7 +11,7 @@ interface Props {
 }
 
 interface Emits {
-  expansionChange: [value: unknown]
+  expansionChange: [isOpen: boolean]
 }
 
 defineProps<Props>()
@@ -26,7 +26,12 @@ const headers = TRANSACTION_HISTORY_HEADERS
 
 // アコーディオンの開閉イベント
 const onExpansionChange = (value: unknown) => {
-  emit('expansionChange', value)
+  // アコーディオンが開かれているかどうかを判定
+  const isOpen = Array.isArray(value)
+    ? value.includes('transactions-history')
+    : value === 'transactions-history'
+
+  emit('expansionChange', isOpen)
 }
 </script>
 
@@ -94,7 +99,7 @@ const onExpansionChange = (value: unknown) => {
             </template>
 
             <template #[`item.amountPreTax`]="{ item }">
-              <span class="font-mono">
+              <span class="text-right block">
                 {{ item.amountPreTax.toLocaleString() }}円
               </span>
             </template>

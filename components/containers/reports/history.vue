@@ -95,19 +95,8 @@ const fetchTransactionHistory = async () => {
 }
 
 // アコーディオンが開かれた時にデータを取得
-const onExpansionChange = (value: unknown) => {
-  // 値を配列に正規化
-  let valueArray: string[] = []
-  if (typeof value === 'string') {
-    valueArray = [value]
-  } else if (Array.isArray(value)) {
-    valueArray = value as string[]
-  }
-
-  if (
-    valueArray.includes('transactions-history') &&
-    transactionHistory.value.length === 0
-  ) {
+const onExpansionChange = (isOpen: boolean) => {
+  if (isOpen && transactionHistory.value.length === 0) {
     fetchTransactionHistory()
   }
 }
