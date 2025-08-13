@@ -59,7 +59,7 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '計上日 (YYYY-MM-DD)', value: 'creditRecordingDate' },
       { title: '請求書発行日 (YYYY-MM-DD)', value: 'creditInvoiceDate' },
       { title: '請求書番号', value: 'creditInvoiceNumber' },
-      { title: '請求書種類', value: 'creditInvoiceType' },
+      { title: '請求書種類', value: 'creditInvoiceTypeId' },
       { title: '枝番', value: 'creditBranchCode' },
       { title: '検収日 (YYYY-MM-DD)', value: 'creditAcceptanceDate' },
       { title: '入金日 (YYYY-MM-DD)', value: 'creditExecutedPaymentDate' },

@@ -12,16 +12,17 @@ const props = withDefaults(
     label?: string
     tooltip?: string
     placeholder?: string
+    isClearable?: boolean
     emitOnChange?: boolean
   }>(),
   {
     label: '月選択',
     tooltip: '',
     placeholder: 'YYYY/MM',
+    isClearable: true,
     emitOnChange: false,
   }
 )
-
 const emit = defineEmits(['change'])
 
 // v-modelのstart用
@@ -90,7 +91,7 @@ const DatePickerModel = computed({
           :placeholder="placeholder"
           auto-apply
           locale="ja"
-          :clearable="true"
+          :clearable="isClearable"
           format="yyyy/MM"
           :enable-time-picker="false"
           hide-input-icon

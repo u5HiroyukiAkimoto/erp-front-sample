@@ -6,9 +6,9 @@ export const TAX_RATE_OPTIONS = [
 ] as const
 
 export const INVOICE_TYPE_OPTIONS = [
-  { label: '着手金', value: 'INITIAL' },
-  { label: '中間金', value: 'INTERIM' },
-  { label: '完了', value: 'FINAL' },
+  { label: '着手金', value: 1 },
+  { label: '中間金', value: 2 },
+  { label: '完了', value: 3 },
 ] as const
 
 export const CREDIT_CATEGORY_OPTIONS = [
