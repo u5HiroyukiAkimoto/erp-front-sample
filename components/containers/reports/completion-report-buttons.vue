@@ -22,21 +22,10 @@ const hasIncompleteReports = computed(
 
 <template>
   <div class="flex justify-end items-center gap-2">
-    <v-btn
-      color="success"
-      variant="flat"
-      prepend-icon="mdi-pencil"
-      class="mr-4"
-      :disabled="hasCompletedReports || loading"
-    >
+    <v-btn color="success" :disabled="hasCompletedReports || loading">
       完成報告する
     </v-btn>
-    <v-btn
-      color="success"
-      variant="flat"
-      prepend-icon="mdi-pencil"
-      :disabled="hasIncompleteReports || loading"
-    >
+    <v-btn color="error" :disabled="hasIncompleteReports || loading">
       完成報告を取り消す
     </v-btn>
   </div>

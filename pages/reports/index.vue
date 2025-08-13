@@ -34,16 +34,14 @@ const fetchReportList = async () => {
 </script>
 
 <template>
-  <div>
-    <div class="mb-4">
-      <ContainersReportsSearch v-model="fetching" />
-    </div>
+  <div class="mb-4">
+    <ContainersReportsSearch v-model="fetching" />
+  </div>
 
-    <div class="mb-4">
-      <ContainersReportsTable :loading="fetching" />
-    </div>
-    <div class="mb-4 text-right">
-      <ContainersReportsCompletionReportButtons :loading="fetching" />
-    </div>
+  <div class="mb-12">
+    <ContainersReportsTable :loading="fetching" />
+  </div>
+  <div class="mb-4 text-right">
+    <ContainersReportsCompletionReportButtons :loading="fetching" />
   </div>
 </template>
