@@ -1,0 +1,26 @@
+{
+  // Copilot 有効化する言語と無効化する言語の制御
+  "github.copilot.enable": {
+    "*": true,
+    "markdown": true,
+    "plaintext": true,
+    "javascript": true,
+    "typescript": true,
+    "vue": true,
+    "yaml": true,
+    // ノイズになりがちなファイル種別を無効化例
+    "json": false,
+    "scss": false,
+    "css": false
+  },
+  // インライン提案を有効化
+  "editor.inlineSuggest.enabled": true,
+  // Copilot のインライン提案数 (候補循環用)
+  "github.copilot.advanced": {
+    "inlineSuggestCount": 3
+  },
+  // 補完表示ポップアップの調整
+  "github.copilot.suggestion.hideEmoji": true,
+  // テスト時の自動保存を避ける
+  "files.autoSave": "off"
+}
