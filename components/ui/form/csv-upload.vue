@@ -12,6 +12,8 @@ const errorMessage = defineModel<string>('errorMessage', {
   default: '',
 })
 
+const emit = defineEmits(['upload'])
+
 // validation
 const handleFileChange = (files: File[]) => {
   const file = files[0]
@@ -26,6 +28,10 @@ const handleFileChange = (files: File[]) => {
   } else {
     errorMessage.value = ''
   }
+}
+
+const handleUpload = () => {
+  emit('upload')
 }
 </script>
 <template>
@@ -58,6 +64,7 @@ const handleFileChange = (files: File[]) => {
         color="primaryDark"
         text="アップロード"
         :disabled="!fileData.length || errorMessage.length > 1"
+        @click="handleUpload"
       >
         <template #prepend>
           <v-icon icon="mdi-upload" />
