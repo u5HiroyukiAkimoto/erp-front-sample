@@ -1,9 +1,9 @@
-import type { Status } from '@/components/containers/reports/types/search'
+import type { SearchConditions } from '@/components/containers/reports/types/search'
 
 // ── 完成未成getAPIレスポンス ──
 export type GetReportsApiResponse = {
   id: number // 完成未成工事ID
-  order_id: number // オーダーID
+  order: reportOrderData // オーダー情報
   sales_amount: number // 売上金額
   outsourcing_cost: number // 外注費 当月発生
   outsourcing_cumulative: number // 外注費 累計
@@ -19,9 +19,25 @@ export type GetReportsApiResponse = {
   updated_at: string // 更新日時
 }
 
-export type GetReportsParams = {
-  'target-month': string | undefined
+export type reportOrderData = {
   code: string
-  'site-id': string
-  status: Status
+  employee_id: number
+  id: number
+  is_sb_related: boolean
+  name: string
+  order_status_id: number
+  project_id: number
+  site_id: string
+}
+
+export type FieldMappingType = Record<
+  keyof SearchConditions,
+  keyof GetReportsParams
+>
+
+export type GetReportsParams = {
+  'recording-date'?: string | undefined
+  'order-code'?: string
+  'site-id'?: string
+  'is-done'?: boolean | null
 }

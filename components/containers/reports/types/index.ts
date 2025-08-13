@@ -1,6 +1,13 @@
 export type ReportsData = {
   id: number // 完成未成工事ID
-  orderId: number // オーダーID
+  orderCode: string
+  orderEmployeeId: number
+  orderId: number
+  orderIsSbRelated: boolean
+  orderName: string
+  orderStatusId: number
+  orderProjectId: number
+  orderSiteId: string
   salesAmount: number // 売上金額
   outsourcingCost: number // 外注費 当月発生
   outsourcingCumulative: number // 外注費 累計

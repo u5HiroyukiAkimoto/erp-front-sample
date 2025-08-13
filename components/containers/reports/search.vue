@@ -4,10 +4,10 @@ import dayjs from 'dayjs'
 
 const targetMonth = dayjs().subtract(1, 'month').startOf('day').toDate()
 const searchConditions = ref<SearchConditions>({
-  targetMonth,
-  code: '',
+  recordingDate: targetMonth,
+  orderCode: '',
   siteId: '',
-  status: 'all',
+  isDone: null,
 })
 
 const { setSearchConditionsFromQuery, buildQueryParams } =
