@@ -1,4 +1,4 @@
-export const STOCK_IMPORT_TABLE_HEADERS = [
+export const INVENTORY_IMPORT_TABLE_HEADERS = [
   {
     title: '部署名',
     value: 'departmentName',
@@ -30,7 +30,7 @@ export const STOCK_IMPORT_TABLE_HEADERS = [
   },
   {
     title: '科目',
-    value: 'category',
+    value: 'categoryId',
     sortable: true,
     color: 'primary',
     headerProps: { class: '!bg-primary-light text-nowrap' },

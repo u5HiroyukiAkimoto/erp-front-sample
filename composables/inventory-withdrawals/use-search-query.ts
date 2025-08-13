@@ -1,9 +1,9 @@
 import dayjs from 'dayjs'
 import type { LocationQuery } from 'vue-router'
-import type { SearchConditions } from '@/components/containers/stock-imports/types/search'
-import type { GetStocksParams } from '@/stores/stock-imports/types/api'
+import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
+import type { GetInventoriesParams } from '~/stores/inventory-withdrawals/types/api'
 
-export const useStockSearchQuery = () => {
+export const useInventorySearchQuery = () => {
   // APIクエリパラメータキーからSearchConditionsキーへのマッピング
   const apiToSearchMap: { [apiParam: string]: keyof SearchConditions } = {
     'recording-start': 'recordingStart',
@@ -106,7 +106,7 @@ export const useStockSearchQuery = () => {
     console.log(searchConditions.recordingStart)
     console.log(formatDateValue(searchConditions.recordingStart))
 
-    const baseData: GetStocksParams = {
+    const baseData: GetInventoriesParams = {
       'recording-start': formatDateValue(
         searchConditions.recordingStart
       ) as string,

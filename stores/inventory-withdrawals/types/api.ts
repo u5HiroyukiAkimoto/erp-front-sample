@@ -1,4 +1,14 @@
-export type StockApiResponse = {
+/**
+ * カテゴリーID（科目ID）
+ * 1: 未完成工事受入金
+ * 2: 完成工事高
+ * 3: 外注
+ * 4: 材料
+ * 5: 立替
+ */
+export type inventoryCategory = 1 | 2 | 3 | 4 | 5 // カテゴリーID（科目ID）
+
+export type InventoryApiResponse = {
   id: string // 在庫出庫ID
   order: {
     id: string // 注文ID
@@ -19,13 +29,17 @@ export type StockApiResponse = {
       }
     }
   }
+  category_id: inventoryCategory // カテゴリーID（科目ID）
+  last_name: string // 作成者姓
+  first_name: string // 作成者名
   amount_pre_tax: number // 金額(税別)
   recording_date: string // 計上日（ISO8601形式）
+  remarks: string // 備考
   created_at: string // 在庫出庫作成日時（ISO8601形式）
   updated_at: string // 更新日時（ISO8601形式）
 }
 
-export type GetStocksParams = {
+export type GetInventoriesParams = {
   'recording-start': string | Date // 計上日（開始日）
   'recording-end': string | Date // 計上日（終了日）
 }

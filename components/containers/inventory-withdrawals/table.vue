@@ -4,17 +4,17 @@ const fetching = ref(false)
 
 onMounted(async () => {
   fetching.value = true
-  await fetchStockList()
+  await fetchInventoryList()
   fetching.value = false
 })
 
-const stockStore = useStockStore()
-const { fetchStocks } = stockStore
-const { stocks } = storeToRefs(stockStore)
+const inventoryStore = useInventoryStore()
+const { fetchInventories } = inventoryStore
+const { inventories } = storeToRefs(inventoryStore)
 
-const fetchStockList = async () => {
+const fetchInventoryList = async () => {
   try {
-    await fetchStocks()
+    await fetchInventories()
   } catch (error) {
     handleApiError(error, '在庫データの取得に失敗しました。')
   }
@@ -22,5 +22,5 @@ const fetchStockList = async () => {
 </script>
 
 <template>
-  <UiStockImportsTable :items="stocks" :loading="fetching" />
+  <UiInventoryWithdrawalsTable :items="inventories" :loading="fetching" />
 </template>

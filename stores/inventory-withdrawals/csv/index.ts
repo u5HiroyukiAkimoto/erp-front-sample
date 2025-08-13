@@ -1,9 +1,9 @@
 import type {
   GetCsvUrlRequest,
   ResultResponse,
-} from '@/stores/stock-imports/types/api'
+} from '~/stores/inventory-withdrawals/types/api'
 
-export const useStockApiStore = defineStore('stockApi', () => {
+export const useInventoryApiStore = defineStore('inventoryApi', () => {
   const { get, post } = useAuthenticatedFetch()
 
   // アップロードURL取得

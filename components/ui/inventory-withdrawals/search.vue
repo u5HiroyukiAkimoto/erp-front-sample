@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { SearchConditions } from '@/components/containers/stock-imports/types/search'
-import { getInitialStocksSearchData } from '@/stores/stock-imports'
+import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
+import { getInitialInventoriesSearchData } from '~/stores/inventory-withdrawals'
 import dayjs from 'dayjs'
 
 const emit = defineEmits(['update:modelValue', 'submit'])
 
 const searchConditions = defineModel<SearchConditions>({
-  default: getInitialStocksSearchData(),
+  default: getInitialInventoriesSearchData(),
 })
 
 // recordingEnd を recordingStart から補完する

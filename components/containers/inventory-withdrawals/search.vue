@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { getInitialStocksSearchData } from '@/stores/stock-imports'
-import type { SearchConditions } from '@/components/containers/stock-imports/types/search'
-import { useStockSearchQuery } from '@/composables/stock-imports/use-search-query'
+import { getInitialInventoriesSearchData } from '~/stores/inventory-withdrawals'
+import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
+import { useInventorySearchQuery } from '~/composables/inventory-withdrawals/use-search-query'
 
 const searchConditions = ref<SearchConditions>({
   recordingStart: '',
@@ -9,7 +9,8 @@ const searchConditions = ref<SearchConditions>({
 })
 
 const router = useRouter()
-const { setSearchConditionsFromQuery, buildQueryParams } = useStockSearchQuery()
+const { setSearchConditionsFromQuery, buildQueryParams } =
+  useInventorySearchQuery()
 
 onMounted(async () => {
   setSearchConditionsFromQuery(
@@ -17,7 +18,7 @@ onMounted(async () => {
     searchConditions
   )
 
-  const initial = getInitialStocksSearchData()
+  const initial = getInitialInventoriesSearchData()
   if (!searchConditions.value.recordingStart) {
     searchConditions.value.recordingStart = initial.recordingStart
   }
@@ -26,17 +27,17 @@ onMounted(async () => {
   }
 })
 
-const stockStore = useStockStore()
-const { fetchStocksFromSearch } = stockStore
+const inventoryStore = useInventoryStore()
+const { fetchInventoriesFromSearch } = inventoryStore
 
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()
 
-const reFetchStocks = async () => {
+const reFetchInventories = async () => {
   try {
     fetching.value = true
-    await fetchStocksFromSearch(searchConditions.value)
+    await fetchInventoriesFromSearch(searchConditions.value)
   } catch (error) {
     handleApiError(error, '在庫データの再取得に失敗しました。')
   } finally {
@@ -50,12 +51,15 @@ const onSearch = async () => {
     ? `${router.currentRoute.value.path}?${queryParams}`
     : router.currentRoute.value.path
   router.push(newUrl)
-  await reFetchStocks()
+  await reFetchInventories()
 }
 </script>
 
 <template>
   <div class="p-4 bg-primary-light">
-    <UiStockImportsSearch v-model="searchConditions" @submit="onSearch" />
+    <UiInventoryWithdrawalsSearch
+      v-model="searchConditions"
+      @submit="onSearch"
+    />
   </div>
 </template>

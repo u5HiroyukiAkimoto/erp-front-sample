@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { STOCK_IMPORT_TABLE_HEADERS } from '~/constants/stock-imports/table'
-import type { StockData } from '@/stores/stock-imports/types'
+import { INVENTORY_IMPORT_TABLE_HEADERS } from '~/constants/inventory-withdrawals/table'
+import type { InventoryData } from '~/stores/inventory-withdrawals/types'
 type Props = {
-  items: StockData[]
+  items: InventoryData[]
   loading: boolean
 }
 const { items, loading } = defineProps<Props>()
@@ -12,7 +12,7 @@ const { items, loading } = defineProps<Props>()
   <v-data-table
     :items
     :loading
-    :headers="STOCK_IMPORT_TABLE_HEADERS"
+    :headers="INVENTORY_IMPORT_TABLE_HEADERS"
     :items-per-page="-1"
     class="max-h-[650px]"
     multi-sort

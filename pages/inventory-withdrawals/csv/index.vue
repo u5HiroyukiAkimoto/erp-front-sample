@@ -4,17 +4,17 @@ definePageMeta({
   breadcrumbs: [
     {
       title: '在庫データ管理',
-      to: '/stock-imports',
+      to: '/inventory-withdrawals',
     },
     {
       title: '在庫データ取り込み',
-      to: '/stock-imports/csv',
+      to: '/inventory-withdrawals/csv',
     },
   ],
 })
 </script>
 <template>
   <div class="mb-4">
-    <ContainersStockImportsCsvImport />
+    <ContainersInventoryWithdrawalsCsvImport />
   </div>
 </template>

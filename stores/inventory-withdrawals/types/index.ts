@@ -1,4 +1,6 @@
-export type StockData = {
+import type { inventoryCategory } from '~/stores/inventory-withdrawals/types/api'
+
+export type InventoryData = {
   id: number // 在庫ID
   orderId: string // オーダー（注文）ID
   orderCode: string // 注文コード
@@ -15,13 +17,14 @@ export type StockData = {
   departmentCode: string // 部門コード
   amountPreTax: number // 出庫金額
   recordingDate: string // 計上日
-
-  category: string // 科目
+  categoryId: inventoryCategory // カテゴリーID（科目ID）
+  lastName: string // 作成者姓
+  firstName: string // 作成者名
   remarks: string // 備考
   createdAt: string // 在庫出庫作成日時（ISO8601形式）
   updatedAt: string // 更新日時（ISO8601形式）
 }
 
-export type StockFormData = {
+export type InventoryFormData = {
   fileName: string
 }

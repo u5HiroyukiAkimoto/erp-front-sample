@@ -2,7 +2,7 @@
 const fileData = ref<File[]>([])
 const isUploading = ref(false)
 
-const stockApiStore = useStockApiStore()
+const inventoryApiStore = useInventoryApiStore()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const { handleApiError } = useApiErrorHandling()
@@ -18,7 +18,7 @@ const handleUpload = async () => {
   const file = fileData.value[0]
 
   try {
-    const { url, job_id } = await stockApiStore.getUploadUrl(file.name)
+    const { url, job_id } = await inventoryApiStore.getUploadUrl(file.name)
 
     await fetch(url, {
       method: 'PUT',
@@ -26,7 +26,7 @@ const handleUpload = async () => {
       headers: { 'Content-Type': 'text/csv' },
     })
 
-    const result = await stockApiStore.getUploadResult(job_id)
+    const result = await inventoryApiStore.getUploadResult(job_id)
     if (result.status === 'COMPLETED') {
       showSuccess('CSVファイルのアップロードが完了しました。')
     } else if (result.status === 'FAILED') {
@@ -52,7 +52,7 @@ const handleUpload = async () => {
       variant="tonal"
     />
   </div>
-  <UiStockImportsCsvUpload
+  <UiInventoryWithdrawalsCsvUpload
     v-model:file-data="fileData"
     @upload="handleUpload"
   />
