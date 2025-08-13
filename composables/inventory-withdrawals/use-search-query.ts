@@ -103,9 +103,6 @@ export const useInventorySearchQuery = () => {
   }
 
   const buildQueryParams = (searchConditions: SearchConditions) => {
-    console.log(searchConditions.recordingStart)
-    console.log(formatDateValue(searchConditions.recordingStart))
-
     const baseData: GetInventoriesParams = {
       'recording-start': formatDateValue(
         searchConditions.recordingStart
