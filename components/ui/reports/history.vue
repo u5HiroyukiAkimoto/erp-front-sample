@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TransactionHistoryItem } from '~/components/containers/reports/types/history'
+import { TRANSACTION_HISTORY_HEADERS } from '~/constants/reports/history'
 
 interface Props {
   loading: boolean
@@ -16,24 +17,12 @@ interface Emits {
 defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-// モデルを定義
-const expansionModel = defineModel<string[]>('expansionModel', {
+const expansionModel = defineModel<string | string[]>('expansionModel', {
   default: () => [],
 })
 
 // テーブルヘッダー
-const headers = [
-  { title: '種別', key: 'type', sortable: true, width: '100px' },
-  { title: '取引先名', key: 'supplierName', sortable: true },
-  {
-    title: '金額（税別）',
-    key: 'amountPreTax',
-    sortable: true,
-    width: '150px',
-  },
-  { title: '区分', key: 'categoryName', sortable: true },
-  { title: '該当月', key: 'month', sortable: true, width: '120px' },
-]
+const headers = TRANSACTION_HISTORY_HEADERS
 
 // アコーディオンの開閉イベント
 const onExpansionChange = (value: unknown) => {
@@ -92,8 +81,6 @@ const onExpansionChange = (value: unknown) => {
           <v-data-table
             :headers="headers"
             :items="transactionHistory"
-            :items-per-page="10"
-            class="elevation-1"
             density="comfortable"
           >
             <template #[`item.type`]="{ item }">

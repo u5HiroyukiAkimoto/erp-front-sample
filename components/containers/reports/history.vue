@@ -114,13 +114,13 @@ const onExpansionChange = (value: unknown) => {
 </script>
 
 <template>
-  <UiReportsTransactionsHistory
-    v-model:expansion-model="expansionModel"
-    :loading="loading"
-    :error="error"
-    :transaction-history="transactionHistory"
-    :credit-total="creditTotal"
-    :debit-total="debitTotal"
+  <UiReportsHistory
+    :loading
+    :error
+    :expansion-model
+    :transaction-history
+    :credit-total
+    :debit-total
     @expansion-change="onExpansionChange"
   />
 </template>
