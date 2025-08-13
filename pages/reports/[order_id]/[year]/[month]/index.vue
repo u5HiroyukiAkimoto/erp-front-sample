@@ -85,7 +85,11 @@ const orderName = computed(() => {
             <h4
               class="text-lg font-semibold text-gray-800 flex items-center gap-2"
             >
-              <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+              <v-icon
+                icon="mdi-clipboard-list"
+                color="primary-dark"
+                size="20"
+              />
               未成工事一覧
             </h4>
           </div>
@@ -101,7 +105,7 @@ const orderName = computed(() => {
           <h4
             class="text-lg font-semibold text-gray-800 flex items-center gap-2"
           >
-            <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+            <v-icon icon="mdi-clipboard-list" color="primary-dark" size="20" />
             未成工事一覧 仕掛り処理後
           </h4>
         </div>
@@ -111,6 +115,14 @@ const orderName = computed(() => {
 
       <div class="mb-8">
         <ContainersReportsWorkInProgressDetails :loading />
+      </div>
+
+      <div class="mb-8">
+        <ContainersReportsEditReceivedAmounts :loading />
+      </div>
+
+      <div class="mb-8">
+        <ContainersReportsEditStockAllocation :loading />
       </div>
 
       <div class="mb-8">
@@ -124,7 +136,7 @@ const orderName = computed(() => {
 
   <div class="mt-4 flex items-center justify-between">
     <v-btn color="primaryDark" @click="safeBack()">
-      <v-icon left class="mr-2">mdi-arrow-left</v-icon>
+      <v-icon left class="mr-2" color="white">mdi-arrow-left</v-icon>
       戻る
     </v-btn>
 
