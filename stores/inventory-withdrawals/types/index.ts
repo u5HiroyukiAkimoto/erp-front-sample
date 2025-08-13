@@ -1,6 +1,6 @@
 import type {
-  inventoryCategory,
-  uploadStatus,
+  InventoryCategory,
+  UploadStatus,
 } from '~/stores/inventory-withdrawals/types/api'
 
 export type InventoryData = {
@@ -20,7 +20,7 @@ export type InventoryData = {
   departmentCode: string // 部門コード
   amountPreTax: number // 出庫金額
   recordingDate: string // 計上日
-  categoryId: inventoryCategory // カテゴリーID（科目ID）
+  categoryId: InventoryCategory // カテゴリーID（科目ID）
   lastName: string // 作成者姓
   firstName: string // 作成者名
   remarks: string // 備考
@@ -39,7 +39,7 @@ export type GetUploadUrlResponse = {
 
 export type GetUploadStatus = {
   jobId: string // ジョブID
-  status: uploadStatus // ステータス
+  status: UploadStatus // ステータス
   errorDetail: string // エラー詳細
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
