@@ -88,7 +88,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '計上日',
+    title: '計上月',
     value: 'recordingDate',
     align: 'center',
     headerProps: { class: '!bg-primary-light text-nowrap' },
