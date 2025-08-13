@@ -7,14 +7,14 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
 
-  // 仕掛処理前のレコード（is_done: false）
+  // 仕掛処理前のレコード
   const pendingRecords = computed(() =>
-    constructionFinancial.value.filter((record) => !record.isDone)
+    constructionFinancial.value.filter((record) => record.salesAmount > 0)
   )
 
-  // 仕掛処理後のレコード（is_done: true）
+  // 仕掛処理後のレコード
   const completedRecords = computed(() =>
-    constructionFinancial.value.filter((record) => record.isDone)
+    constructionFinancial.value.filter((record) => record.salesAmount === 0)
   )
 
   // レコードが存在するかどうか
