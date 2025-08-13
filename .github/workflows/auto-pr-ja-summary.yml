@@ -2,7 +2,7 @@ name: Auto Japanese PR Summary
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+    types: [opened]
 
 permissions:
   contents: read
@@ -55,16 +55,7 @@ jobs:
           printf '{"body": %s}' "$body_json" > payload.json
           gh api repos/$REPO/pulls/$PR_NUMBER -X PATCH --input payload.json
 
-      - name: Always attach summary as comment (optional)
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.number }}
-        run: |
-          body_json=$(jq -Rs . < summary.md)
-          printf '{"body": %s}' "$body_json" > comment.json
-          gh api repos/$REPO/issues/$PR_NUMBER/comments --input comment.json
+      # コメント投稿はタイムライン汚染を避けるため削除（必要ならラベル条件などで再追加可能）
 
       - name: Set output
         id: out
