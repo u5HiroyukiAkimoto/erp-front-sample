@@ -158,7 +158,7 @@ const toggleDetails = () => {
                         :icon="
                           detail.isAdvancePayment
                             ? 'mdi-rocket-launch'
-                            : 'mdi-progress-helper'
+                            : 'mdi-progress-clock'
                         "
                         :color="detail.isAdvancePayment ? 'green' : 'blue'"
                         size="14"
