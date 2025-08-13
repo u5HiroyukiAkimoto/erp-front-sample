@@ -1,48 +1,8 @@
-// TODO: 実際のAPI実装時にコメントアウトを解除
-// import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
+import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
-  // TODO: 実際のAPI実装時にコメントアウトを解除
-  // const { get } = useAuthenticatedFetch()
-
-  // 暫定対応：ダミーデータ
-  const dummyData: ConstructionFinancialData[] = [
-    {
-      id: 1,
-      orderId: 12,
-      salesAmount: 1000000,
-      outsourcingCost: 200000,
-      outsourcingCumulative: 500000,
-      outsourcingUnpaid: 50000,
-      materialCost: 150000,
-      materialCumulative: 300000,
-      materialUnpaid: 30000,
-      recordingDate: '2025-06-27',
-      profitMargin: 350000,
-      isDone: false,
-      remarks: '仕掛処理前のダミーデータ',
-      createdAt: '2025-06-27T12:41:25',
-      updatedAt: '2025-06-27T12:41:25',
-    },
-    {
-      id: 3,
-      orderId: 12,
-      salesAmount: 1000000,
-      outsourcingCost: 250000,
-      outsourcingCumulative: 550000,
-      outsourcingUnpaid: 0,
-      materialCost: 200000,
-      materialCumulative: 350000,
-      materialUnpaid: 0,
-      recordingDate: '2025-06-27',
-      profitMargin: 300000,
-      isDone: true,
-      remarks: '仕掛処理後のダミーデータ',
-      createdAt: '2025-06-27T12:41:25',
-      updatedAt: '2025-06-27T13:15:30',
-    },
-  ]
+  const { get } = useAuthenticatedFetch()
 
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
@@ -66,16 +26,20 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 仕掛処理後のレコードが存在するかどうか
   const hasCompletedRecords = computed(() => completedRecords.value.length > 0)
 
-  // hasCompletedRecords = computed(() => completedRecords.value.length > 0)
-
-  /* TODO: 実際のAPI実装時にコメントアウトを解除
   // APIレスポンスを内部型に変換
   const transformApiResponse = (
     apiData: GetConstructionFinancialApiResponse
   ): ConstructionFinancialData[] => {
     return apiData.map((record) => ({
       id: record.id,
-      orderId: record.order_id,
+      orderCode: record.order.code,
+      orderEmployeeId: record.order.employee_id,
+      orderId: record.order.id,
+      orderIsSbRelated: record.order.is_sb_related,
+      orderName: record.order.name,
+      orderStatusId: record.order.order_status_id,
+      orderProjectId: record.order.project_id,
+      orderSiteId: record.order.site_id,
       salesAmount: record.sales_amount,
       outsourcingCost: record.outsourcing_cost,
       outsourcingCumulative: record.outsourcing_cumulative,
@@ -91,7 +55,6 @@ export const useReportEditStore = defineStore('reportEdit', () => {
       updatedAt: record.updated_at,
     }))
   }
-  */
 
   // 完成未成レポートデータを取得
   const fetchConstructionFinancial = async (params?: {
@@ -100,30 +63,22 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     month?: string
   }) => {
     try {
-      console.log('暫定対応：ダミーデータを使用しています', params)
-
-      // 暫定対応：ダミーデータを使用
-      await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
-      constructionFinancial.value = [...dummyData]
-
-      return constructionFinancial.value
-
-      /* TODO: 実際のAPI実装時にコメントアウトを解除
       // パラメータに応じてクエリパラメータを構築
-      const queryParams = new URLSearchParams()
-      if (params?.id) queryParams.append('construction_financial_id', params.id)
-      if (params?.year) queryParams.append('year', params.year)
-      if (params?.month) queryParams.append('month', params.month)
+      const queryParams: { financial_id?: string; recording_date?: string } = {}
+      if (params?.orderId) queryParams['financial_id'] = params.orderId
+      if (params?.year && params?.month)
+        queryParams['recording_date'] = params.year + '-' + params.month
 
-      const url = `/construction-financials${
-        queryParams.toString() ? `?${queryParams.toString()}` : ''
-      }`
-      const response = await get<GetConstructionFinancialApiResponse>(url)
+      const response = await get<GetConstructionFinancialApiResponse>(
+        '/v1/finances',
+        {
+          params: queryParams,
+        }
+      )
 
       constructionFinancial.value = transformApiResponse(response)
 
       return constructionFinancial.value
-      */
     } catch (error) {
       console.error('完成未成レポートの取得に失敗しました:', error)
       throw error

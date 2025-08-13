@@ -60,9 +60,9 @@ onUnmounted(() => {
 })
 
 // 工事名は最初のレコードから取得（全レコードで同じorder_idのため）
-const orderName = computed(() => {
+const orderCode = computed(() => {
   const firstRecord = pendingRecords.value[0] || completedRecords.value[0]
-  return firstRecord ? `工事ID: ${firstRecord.orderId}` : '工事情報なし'
+  return firstRecord ? `工事ID: ${firstRecord.orderCode}` : '工事情報なし'
 })
 </script>
 
@@ -71,7 +71,7 @@ const orderName = computed(() => {
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          {{ orderName }} の完成未成報告書詳細
+          {{ orderCode }} の完成未成報告書詳細
         </span>
       </v-card-title>
 

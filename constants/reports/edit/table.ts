@@ -8,7 +8,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
   },
   {
     title: '工事名',
-    value: 'constructionName',
+    value: 'orderName',
     align: 'center',
     headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },

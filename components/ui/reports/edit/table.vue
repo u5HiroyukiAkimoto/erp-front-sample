@@ -77,5 +77,11 @@ const { records, loading = false } = defineProps<Props>()
         item.profitMargin.toLocaleString()
       }}</span>
     </template>
+
+    <template #[`item.recordingDate`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        item.recordingDate.replaceAll('-', '/')
+      }}</span>
+    </template>
   </v-data-table>
 </template>
