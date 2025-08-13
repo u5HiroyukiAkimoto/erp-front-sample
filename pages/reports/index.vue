@@ -12,7 +12,6 @@ const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const reportStore = useReportStore()
-const { reports } = storeToRefs(reportStore)
 const { fetchReport } = reportStore
 
 const fetching = ref(false)
@@ -20,14 +19,6 @@ const fetching = ref(false)
 onMounted(async () => {
   await fetchReportList()
 })
-
-const hasIncompleteReports = computed(
-  () => reports.value.length === 0 || reports.value.some((obj) => !obj.isDone)
-)
-
-const hasCompletedReports = computed(
-  () => reports.value.length === 0 || reports.value.some((obj) => obj.isDone)
-)
 
 const fetchReportList = async () => {
   fetching.value = true
@@ -43,19 +34,14 @@ const fetchReportList = async () => {
 </script>
 
 <template>
-  <div>
-    <div class="mb-4">
-      <ContainersReportsSearch v-model="fetching" />
-    </div>
+  <div class="mb-4">
+    <ContainersReportsSearch v-model="fetching" />
+  </div>
 
-    <div class="mb-4">
-      <ContainersReportsTable :loading="fetching" />
-    </div>
-    <div class="mb-4 text-right">
-      <UiReportsCompletionReportButtons
-        :save-disabled="hasCompletedReports"
-        :cansel-disabled="hasIncompleteReports"
-      />
-    </div>
+  <div class="mb-12">
+    <ContainersReportsTable :loading="fetching" />
+  </div>
+  <div class="mb-4 text-right">
+    <ContainersReportsCompletionReportButtons :loading="fetching" />
   </div>
 </template>

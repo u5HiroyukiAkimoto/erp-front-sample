@@ -20,7 +20,5 @@
     "inlineSuggestCount": 3
   },
   // 補完表示ポップアップの調整
-  "github.copilot.suggestion.hideEmoji": true,
-  // テスト時の自動保存を避ける
-  "files.autoSave": "off"
+  "github.copilot.suggestion.hideEmoji": true
 }
