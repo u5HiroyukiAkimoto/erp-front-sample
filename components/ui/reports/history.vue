@@ -86,6 +86,7 @@ const onExpansionChange = (value: unknown) => {
           <v-data-table
             :headers="headers"
             :items="transactionHistory"
+            :items-per-page="-1"
             density="comfortable"
           >
             <template #[`item.type`]="{ item }">
