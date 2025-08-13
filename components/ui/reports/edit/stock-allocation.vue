@@ -27,7 +27,7 @@ const toggleDetails = () => {
 <template>
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
     <v-icon icon="mdi-package-variant" color="orange" size="20" />
-    在庫引き充て処理（材料費）- {{ formatYearMonth(summary.processedMonth) }}
+    当月分の在庫引き充て処理（材料費）- {{ formatYearMonth(summary.processedMonth) }}
   </h3>
 
   <div class="border rounded">
