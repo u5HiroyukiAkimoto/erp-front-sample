@@ -50,8 +50,8 @@ jobs:
             echo "Body already exists -> skip auto replace";
             exit 0;
           fi
-          newBody=$(cat summary.md)
-          gh api repos/$REPO/pulls/$PR_NUMBER -X PATCH -f body@summary.md
+          escaped=$(sed 's/"/\\"/g' summary.md | sed ':a;N;$!ba;s/\n/\\n/g')
+          gh api repos/$REPO/pulls/$PR_NUMBER -X PATCH -f body="$escaped"
 
       - name: Always attach summary as comment (optional)
         if: always()
@@ -60,7 +60,7 @@ jobs:
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.number }}
         run: |
-          gh api repos/$REPO/issues/$PR_NUMBER/comments -f body@summary.md
+          gh api repos/$REPO/issues/$PR_NUMBER/comments -f body="$(cat summary.md)"
 
       - name: Set output
         id: out
