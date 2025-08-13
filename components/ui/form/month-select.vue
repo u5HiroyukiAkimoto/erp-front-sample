@@ -7,19 +7,23 @@ import dayjs from 'dayjs'
  */
 import VueDatePicker from '@vuepic/vue-datepicker'
 
-type Props = {
-  label?: string
-  tooltip?: string
-  placeholder?: string
-  isClearable?: boolean
-}
-
-withDefaults(defineProps<Props>(), {
-  label: '月選択',
-  tooltip: '',
-  placeholder: 'YYYY/MM',
-  isClearable: true,
-})
+const props = withDefaults(
+  defineProps<{
+    label?: string
+    tooltip?: string
+    placeholder?: string
+    isClearable?: boolean
+    emitOnChange?: boolean
+  }>(),
+  {
+    label: '月選択',
+    tooltip: '',
+    placeholder: 'YYYY/MM',
+    isClearable: true,
+    emitOnChange: false,
+  }
+)
+const emit = defineEmits(['change'])
 
 // v-modelのstart用
 const modelValue = defineModel<string | Date | null>('start', {
@@ -44,14 +48,23 @@ const DatePickerModel = computed({
       typeof newValue.year === 'number'
     ) {
       // 選択された月の1日をセット
-      modelValue.value = dayjs()
+      const newDate = dayjs()
         .year(newValue.year)
         .month(newValue.month)
         .date(1)
         .startOf('month')
         .toDate()
+
+      modelValue.value = newDate
+
+      if (props.emitOnChange) {
+        emit('change', newDate)
+      }
     } else {
       modelValue.value = null
+      if (props.emitOnChange) {
+        emit('change', null)
+      }
     }
   },
 })
