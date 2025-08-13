@@ -80,22 +80,8 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.outsourcingUnpaid`]="{ item }">
-      <div class="text-right d-flex align-center justify-end">
-        <v-icon
-          v-if="item.outsourcingUnpaid > 0"
-          icon="mdi-alert-circle"
-          color="warning"
-          size="small"
-          class="mr-1"
-        />
-        <span
-          :class="{
-            'text-warning font-weight-bold': item.outsourcingUnpaid > 0,
-            'text-grey': item.outsourcingUnpaid === 0,
-          }"
-        >
-          {{ item.outsourcingUnpaid.toLocaleString() }}円
-        </span>
+      <div class="text-right">
+        {{ item.outsourcingUnpaid.toLocaleString() }}円
       </div>
     </template>
 
@@ -110,9 +96,13 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.materialUnpaid`]="{ item }">
-      <div class="text-right d-flex align-center justify-end">
+      <div class="text-right">{{ item.materialUnpaid.toLocaleString() }}円</div>
+    </template>
+
+    <template #[`item.orderCode`]="{ item }">
+      <div class="d-flex align-center">
         <v-icon
-          v-if="item.materialUnpaid > 0"
+          v-if="item.outsourcingUnpaid > 0 || item.materialUnpaid > 0"
           icon="mdi-alert-circle"
           color="warning"
           size="small"
@@ -120,11 +110,11 @@ const pageText = (page: number, itemsPerPage: number) => {
         />
         <span
           :class="{
-            'text-warning font-weight-bold': item.materialUnpaid > 0,
-            'text-grey': item.materialUnpaid === 0,
+            'text-warning font-weight-bold':
+              item.outsourcingUnpaid > 0 || item.materialUnpaid > 0,
           }"
         >
-          {{ item.materialUnpaid.toLocaleString() }}円
+          {{ item.orderCode }}
         </span>
       </div>
     </template>
