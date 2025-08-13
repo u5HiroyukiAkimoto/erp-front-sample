@@ -1,13 +1,23 @@
 <script setup lang="ts">
-type Props = {
-  saveDisabled?: boolean
-  canselDisabled?: boolean
-}
+withDefaults(
+  defineProps<{
+    loading: boolean
+  }>(),
+  {
+    loading: false,
+  }
+)
 
-withDefaults(defineProps<Props>(), {
-  saveDisabled: true,
-  canselDisabled: true,
-})
+const reportStore = useReportStore()
+const { reports } = storeToRefs(reportStore)
+
+const hasCompletedReports = computed(
+  () => reports.value.length === 0 || reports.value.some((obj) => obj.isDone)
+)
+
+const hasIncompleteReports = computed(
+  () => reports.value.length === 0 || reports.value.some((obj) => !obj.isDone)
+)
 </script>
 
 <template>
@@ -17,7 +27,7 @@ withDefaults(defineProps<Props>(), {
       variant="flat"
       prepend-icon="mdi-pencil"
       class="mr-4"
-      :disabled="saveDisabled"
+      :disabled="hasCompletedReports || loading"
     >
       完成報告する
     </v-btn>
@@ -25,7 +35,7 @@ withDefaults(defineProps<Props>(), {
       color="success"
       variant="flat"
       prepend-icon="mdi-pencil"
-      :disabled="canselDisabled"
+      :disabled="hasIncompleteReports || loading"
     >
       完成報告を取り消す
     </v-btn>
