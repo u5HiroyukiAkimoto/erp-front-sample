@@ -101,6 +101,30 @@ body.push(`**暫定タイトル候補:** ${mainTitle}`)
 body.push('\n')
 body.push('## 目的 / 背景\n(ここに背景を記述してください)\n')
 body.push('## 変更概要\n')
+// 集計サマリー: 種別ごとの件数
+const typeLabels = {
+  feat: '新機能',
+  fix: '修正',
+  perf: '性能',
+  refactor: 'リファクタ',
+  test: 'テスト',
+  docs: 'ドキュメント',
+  style: 'スタイル',
+  chore: '雑務',
+  ci: 'CI',
+  other: 'その他',
+}
+const countsLine = Object.entries(buckets)
+  .filter(([, arr]) => arr.length)
+  .map(([k, arr]) => `${typeLabels[k] ?? k}:${arr.length}`)
+  .join(', ')
+if (countsLine) {
+  body.push(`### サマリー\n${countsLine}\n\n`)
+}
+// コミット一覧（重複行は1回のみ表示）
+const uniqueMessages = [...new Set(messages)]
+body.push('### コミット一覧\n')
+body.push(uniqueMessages.map((m) => `- ${m}`).join('\n') + '\n\n')
 body.push(section('新機能 (feat)', buckets.feat))
 body.push(section('不具合修正 (fix)', buckets.fix))
 body.push(section('パフォーマンス (perf)', buckets.perf))
