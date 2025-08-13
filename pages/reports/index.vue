@@ -43,7 +43,7 @@ const fetchReportList = async () => {
       <ContainersReportsTable :loading="fetching" />
     </div>
     <div class="mb-4 text-right">
-      <UiReportsCompletionReportButtons :loading="fetching" />
+      <ContainersReportsCompletionReportButtons :loading="fetching" />
     </div>
   </div>
 </template>
