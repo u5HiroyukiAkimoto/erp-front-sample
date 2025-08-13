@@ -47,29 +47,10 @@ const toggleDetails = () => {
       <template v-else>
         <!-- サマリー表示 -->
         <div class="bg-blue-50 p-4 rounded-t border-b">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- 総受領済み金額 -->
-            <div class="text-center">
-              <div class="text-sm text-gray-600 mb-1">総受領済み金額</div>
-              <div class="text-2xl font-bold text-blue-800">
-                {{ summary.totalReceivedAmount.toLocaleString() }}円
-              </div>
-            </div>
-
-            <!-- 着手金 -->
-            <div class="text-center">
-              <div class="text-sm text-gray-600 mb-1">着手金</div>
-              <div class="text-xl font-semibold text-green-700">
-                {{ summary.advancePayment.toLocaleString() }}円
-              </div>
-            </div>
-
-            <!-- 未成受入相当額 -->
-            <div class="text-center">
-              <div class="text-sm text-gray-600 mb-1">未成受入相当額</div>
-              <div class="text-xl font-semibold text-orange-700">
-                {{ summary.wipReceivedAmount.toLocaleString() }}円
-              </div>
+          <div class="text-center">
+            <div class="text-sm text-gray-600 mb-1">総受領済み金額</div>
+            <div class="text-2xl font-bold text-blue-800">
+              {{ summary.totalReceivedAmount.toLocaleString() }}円
             </div>
           </div>
         </div>
@@ -102,9 +83,8 @@ const toggleDetails = () => {
                 <v-row dense>
                   <v-col cols="2">入金日</v-col>
                   <v-col cols="2">取引先</v-col>
-                  <v-col cols="2">総入金額</v-col>
-                  <v-col cols="2">着手金</v-col>
-                  <v-col cols="2">未成受入相当額</v-col>
+                  <v-col cols="3">着手金</v-col>
+                  <v-col cols="3">中間時未成受入相当額</v-col>
                   <v-col cols="2">区分</v-col>
                 </v-row>
                 <v-divider class="mt-2" />
@@ -136,15 +116,8 @@ const toggleDetails = () => {
                     </div>
                   </v-col>
 
-                  <!-- 総入金額 -->
-                  <v-col cols="2">
-                    <div class="p-2 bg-gray-50 rounded text-sm text-right">
-                      {{ detail.totalAmount.toLocaleString() }}円
-                    </div>
-                  </v-col>
-
                   <!-- 着手金 -->
-                  <v-col cols="2">
+                  <v-col cols="3">
                     <div
                       class="p-2 rounded text-sm text-right"
                       :class="
@@ -158,7 +131,7 @@ const toggleDetails = () => {
                   </v-col>
 
                   <!-- 未成受入相当額 -->
-                  <v-col cols="2">
+                  <v-col cols="3">
                     <div
                       class="p-2 rounded text-sm text-right"
                       :class="

@@ -161,50 +161,49 @@ const fetchCreditsByOrderId = async (orderId: string) => {
 // 未成受入金受領済み金額を計算（着手金+未成受入相当額）
 const receivedAmountsSummary = computed((): ReceivedAmountsSummary => {
   const summary: ReceivedAmountsSummary = {
-    totalReceivedAmount: 0, // 総受領済み金額（着手金+未成受入相当額）
-    advancePayment: 0, // 着手金（初回入金として扱う）
-    wipReceivedAmount: 0, // 未成受入相当額の合計
-    detailedBreakdown: [], // 詳細内訳
+    totalReceivedAmount: 0, // 総受領済み金額
+    detailedBreakdown: [],
   }
 
   if (!creditTransactions.value.length) return summary
 
-  // 入金日でソート（古い順）
   const sortedCredits = [...creditTransactions.value].sort(
     (a, b) =>
       new Date(a.credit_date).getTime() - new Date(b.credit_date).getTime()
   )
 
   sortedCredits.forEach((credit, index) => {
-    const isFirstPayment = index === 0 // 初回入金を着手金として扱う
+    const isFirstPayment = index === 0
     const wipReceivedWithTax = credit.interim_wip_received_with_tax || 0
     const wipReceivedPreTax = credit.interim_wip_received_pre_tax || 0
     const totalCreditAmount = credit.amount_with_tax || 0
 
-    // 着手金の計算：初回入金の場合は未成受入相当額を除いた金額
-    const advanceAmount = isFirstPayment
-      ? Math.max(0, totalCreditAmount - wipReceivedWithTax)
-      : 0
+    let advanceAmount = 0
+    let effectiveWipWithTax = wipReceivedWithTax
+    let effectiveWipPreTax = wipReceivedPreTax
 
-    // 詳細内訳に追加
+    if (isFirstPayment) {
+      if (wipReceivedWithTax > 0) {
+        advanceAmount = 0
+      } else {
+        advanceAmount = totalCreditAmount
+        effectiveWipWithTax = 0
+        effectiveWipPreTax = 0
+      }
+    }
+
     summary.detailedBreakdown.push({
       id: credit.id,
       creditDate: credit.credit_date,
       supplierName: credit.supplier_name,
-      totalAmount: totalCreditAmount,
       advanceAmount,
-      wipReceivedWithTax,
-      wipReceivedPreTax,
-      isAdvancePayment: isFirstPayment,
+      wipReceivedWithTax: effectiveWipWithTax,
+      wipReceivedPreTax: effectiveWipPreTax,
+      isAdvancePayment: advanceAmount > 0,
     })
 
-    // 合計値を更新
-    summary.advancePayment += advanceAmount
-    summary.wipReceivedAmount += wipReceivedWithTax
+    summary.totalReceivedAmount += advanceAmount + effectiveWipWithTax
   })
-
-  summary.totalReceivedAmount =
-    summary.advancePayment + summary.wipReceivedAmount
 
   return summary
 })
