@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { REPORTS_EDIT_TABLE_HEADERS } from '@/constants/reports/edit/table'
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
+import dayjs from 'dayjs'
 
 type Props = {
   records: ConstructionFinancialData[]
@@ -75,6 +76,12 @@ const { records, loading = false } = defineProps<Props>()
     <template #[`item.profitMargin`]="{ item }">
       <span class="text-nowrap text-right block">{{
         item.profitMargin.toLocaleString()
+      }}</span>
+    </template>
+
+    <template #[`item.recordingDate`]="{ item }">
+      <span class="text-nowrap text-right block">{{
+        dayjs(item.recordingDate).format('YYYY/MM')
       }}</span>
     </template>
   </v-data-table>
