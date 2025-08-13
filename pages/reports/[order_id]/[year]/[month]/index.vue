@@ -131,6 +131,10 @@ const orderName = computed(() => {
           <ContainersReportsEditWithdrawalButton />
         </div>
       </div>
+
+      <div class="mb-8">
+        <ContainersReportsHistory />
+      </div>
     </v-card-item>
   </v-card>
 

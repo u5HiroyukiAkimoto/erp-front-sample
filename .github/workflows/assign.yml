@@ -12,10 +12,10 @@ jobs:
     #  - already has an assignee
     #  - actor is Copilot / github-copilot[bot] / any Copilot generated identity (to avoid assignment failure)
     if: >-
-      ${ { endsWith(github.actor, '[bot]') == false
+      ${{ endsWith(github.actor, '[bot]') == false
       && github.event.pull_request.assignee == null
       && github.actor != 'Copilot'
-      && github.actor != 'github-copilot[bot]' } }
+      && github.actor != 'github-copilot[bot]' }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
