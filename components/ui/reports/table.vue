@@ -62,5 +62,65 @@ const pageText = (page: number, itemsPerPage: number) => {
         {{ item.isDone ? '完成' : '未成' }}
       </v-chip>
     </template>
+
+    <template #[`item.salesAmount`]="{ item }">
+      <div class="text-right">{{ item.salesAmount.toLocaleString() }}円</div>
+    </template>
+
+    <template #[`item.outsourcingCost`]="{ item }">
+      <div class="text-right">
+        {{ item.outsourcingCost.toLocaleString() }}円
+      </div>
+    </template>
+
+    <template #[`item.outsourcingCumulative`]="{ item }">
+      <div class="text-right">
+        {{ item.outsourcingCumulative.toLocaleString() }}円
+      </div>
+    </template>
+
+    <template #[`item.outsourcingUnpaid`]="{ item }">
+      <div class="text-right">
+        {{ item.outsourcingUnpaid.toLocaleString() }}円
+      </div>
+    </template>
+
+    <template #[`item.materialCost`]="{ item }">
+      <div class="text-right">{{ item.materialCost.toLocaleString() }}円</div>
+    </template>
+
+    <template #[`item.materialCumulative`]="{ item }">
+      <div class="text-right">
+        {{ item.materialCumulative.toLocaleString() }}円
+      </div>
+    </template>
+
+    <template #[`item.materialUnpaid`]="{ item }">
+      <div class="text-right">{{ item.materialUnpaid.toLocaleString() }}円</div>
+    </template>
+
+    <template #[`item.orderCode`]="{ item }">
+      <div class="d-flex align-center">
+        <v-icon
+          v-if="item.outsourcingUnpaid > 0 || item.materialUnpaid > 0"
+          icon="mdi-alert-circle"
+          color="warning"
+          size="small"
+          class="mr-1"
+        />
+        <span
+          :class="{
+            'text-warning font-weight-bold':
+              item.outsourcingUnpaid > 0 || item.materialUnpaid > 0,
+          }"
+        >
+          {{ item.orderCode }}
+        </span>
+      </div>
+    </template>
+
+    <template #[`item.profitMargin`]="{ item }">
+      <div class="text-right">{{ item.profitMargin.toLocaleString() }}円</div>
+    </template>
   </v-data-table>
 </template>
