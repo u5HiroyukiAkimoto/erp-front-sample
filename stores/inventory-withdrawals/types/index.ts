@@ -1,4 +1,7 @@
-import type { inventoryCategory } from '~/stores/inventory-withdrawals/types/api'
+import type {
+  inventoryCategory,
+  uploadStatus,
+} from '~/stores/inventory-withdrawals/types/api'
 
 export type InventoryData = {
   id: number // 在庫ID
@@ -36,7 +39,7 @@ export type GetUploadUrlResponse = {
 
 export type GetUploadStatus = {
   jobId: string // ジョブID
-  status: string // ステータス
+  status: uploadStatus // ステータス
   errorDetail: string // エラー詳細
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
