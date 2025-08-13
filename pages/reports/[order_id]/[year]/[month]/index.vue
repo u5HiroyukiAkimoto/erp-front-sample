@@ -133,7 +133,7 @@ const orderName = computed(() => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsTransactionsHistory />
+        <ContainersReportsHistory />
       </div>
     </v-card-item>
   </v-card>
