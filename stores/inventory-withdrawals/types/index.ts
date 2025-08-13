@@ -28,3 +28,16 @@ export type InventoryData = {
 export type InventoryFormData = {
   fileName: string
 }
+
+export type GetUploadUrlResponse = {
+  url: string
+  jobId: string
+}
+
+export type GetUploadStatus = {
+  jobId: string // ジョブID
+  status: string // ステータス
+  errorDetail: string // エラー詳細
+  createdAt: string // 作成日時
+  updatedAt: string // 更新日時
+}

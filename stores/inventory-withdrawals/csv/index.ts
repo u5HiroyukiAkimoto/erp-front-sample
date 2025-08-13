@@ -1,7 +1,8 @@
 import type {
   GetCsvUrlRequest,
-  ResultResponse,
+  GetUploadStatusResponse,
 } from '~/stores/inventory-withdrawals/types/api'
+import type {} from '~/stores/inventory-withdrawals/types/'
 
 export const useInventoryApiStore = defineStore('inventoryApi', () => {
   const { get, post } = useAuthenticatedFetch()
@@ -9,19 +10,28 @@ export const useInventoryApiStore = defineStore('inventoryApi', () => {
   // アップロードURL取得
   const getUploadUrl = async (fileName: string) => {
     const payload: GetCsvUrlRequest = { file_name: fileName }
-    const res = await post<{ url: string; job_id: string }>(
+    const response = await post<{ url: string; job_id: string }>(
       '/v1/inventory-withdrawals/csv/jobs/upload-url',
       payload
     )
-    return res
+    return {
+      url: response.url,
+      jobId: response.job_id,
+    }
   }
 
   // ジョブ結果取得
   const getUploadResult = async (jobId: string) => {
-    const res = await get<ResultResponse>(
+    const response = await get<GetUploadStatusResponse>(
       `/v1/inventory-withdrawals/csv/jobs/${jobId}/result`
     )
-    return res
+    return {
+      jobId: response.job_id,
+      status: response.status,
+      errorDetail: response.error_detail,
+      createdAt: response.created_at,
+      updatedAt: response.updated_at,
+    }
   }
 
   return {

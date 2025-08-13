@@ -50,9 +50,9 @@ export type GetCsvUrlRequest = {
 }
 
 // 在庫出庫のCSVアップロード結果のリクエスト型
-export type ResultResponse = {
+export type GetUploadStatusResponse = {
   job_id: string // ジョブID
-  status: 'COMPLETED' | 'FAILED' | 'IN_PROGRESS' // ステータス
+  status: string // ステータス
   error_detail: string | null // エラー詳細
   created_at: string // 在庫出庫作成日時（ISO8601形式）
   updated_at: string // 更新日時（ISO8601形式）
