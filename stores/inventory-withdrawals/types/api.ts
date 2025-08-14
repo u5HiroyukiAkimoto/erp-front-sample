@@ -35,6 +35,7 @@ export type InventoryApiResponse = {
         id: string // 部門ID
         name: string // 部門名
         code: string // 部門コード
+        abbreviation: string // 部門略称
       }
     }
   }
