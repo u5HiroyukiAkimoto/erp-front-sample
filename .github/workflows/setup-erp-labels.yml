@@ -1,0 +1,110 @@
+name: Setup ERP Labels
+
+on:
+  workflow_dispatch: # 手動実行用
+
+jobs:
+  setup-labels:
+    name: Create All ERP Labels
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create all ERP labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+
+            // 全ラベル定義
+            const labelDefinitions = {
+              // ドメイン別ラベル（青系 #0052CC）
+              'administrators': { color: '0052CC', description: 'Changes related to administrators functionality' },
+              'auth': { color: '0052CC', description: 'Changes related to authentication' },
+              'departments': { color: '0052CC', description: 'Changes related to departments functionality' },
+              'employees': { color: '0052CC', description: 'Changes related to employees functionality' },
+              'engineers': { color: '0052CC', description: 'Changes related to engineers functionality' },
+              'industries': { color: '0052CC', description: 'Changes related to industries functionality' },
+              'orders': { color: '0052CC', description: 'Changes related to orders functionality' },
+              'projects': { color: '0052CC', description: 'Changes related to projects functionality' },
+              'reports': { color: '0052CC', description: 'Changes related to reports functionality' },
+              'roles': { color: '0052CC', description: 'Changes related to roles functionality' },
+              'stock-imports': { color: '0052CC', description: 'Changes related to stock imports functionality' },
+              'suppliers': { color: '0052CC', description: 'Changes related to suppliers functionality' },
+              'transactions': { color: '0052CC', description: 'Changes related to transactions functionality' },
+              
+              // 技術的分類ラベル（緑系 #0E8A16）
+              'components': { color: '0E8A16', description: 'Changes to Vue components' },
+              'composables': { color: '0E8A16', description: 'Changes to composables' },
+              'stores': { color: '0E8A16', description: 'Changes to Pinia stores' },
+              'pages': { color: '0E8A16', description: 'Changes to pages' },
+              'middleware': { color: '0E8A16', description: 'Changes to middleware' },
+              'layouts': { color: '0E8A16', description: 'Changes to layouts' },
+              
+              // その他のラベル
+              'tests': { color: 'FBCA04', description: 'Changes to tests' },
+              'config': { color: 'FF8C00', description: 'Configuration changes' },
+              'documentation': { color: '6A737D', description: 'Documentation changes' },
+              'ci/cd': { color: '5319E7', description: 'CI/CD workflow changes' },
+              
+              // サイズ別ラベル
+              'size/small': { color: '0E8A16', description: 'Small changes (< 100 lines)' },
+              'size/medium': { color: 'FBCA04', description: 'Medium changes (100-500 lines)' },
+              'size/large': { color: 'D73A49', description: 'Large changes (> 500 lines)' }
+            };
+
+            // 既存のラベルを取得
+            let existingLabels = [];
+            try {
+              const existingLabelsResponse = await github.rest.issues.listLabelsForRepo({
+                owner,
+                repo,
+                per_page: 100
+              });
+              existingLabels = existingLabelsResponse.data.map(label => label.name);
+              console.log(`Found ${existingLabels.length} existing labels`);
+            } catch (error) {
+              console.log(`Error fetching existing labels: ${error.message}`);
+            }
+
+            // ラベル作成の統計
+            let created = 0;
+            let skipped = 0;
+            let failed = 0;
+
+            console.log('Starting label creation...');
+            console.log('='.repeat(50));
+
+            for (const [labelName, labelDef] of Object.entries(labelDefinitions)) {
+              if (existingLabels.includes(labelName)) {
+                console.log(`⏭️  Skipped "${labelName}" (already exists)`);
+                skipped++;
+                continue;
+              }
+              
+              try {
+                await github.rest.issues.createLabel({
+                  owner,
+                  repo,
+                  name: labelName,
+                  color: labelDef.color,
+                  description: labelDef.description
+                });
+                console.log(`✅ Created "${labelName}" - ${labelDef.description}`);
+                created++;
+              } catch (error) {
+                console.log(`❌ Failed to create "${labelName}": ${error.message}`);
+                failed++;
+              }
+            }
+
+            console.log('='.repeat(50));
+            console.log(`📊 Results:`);
+            console.log(`   ✅ Created: ${created}`);
+            console.log(`   ⏭️  Skipped: ${skipped}`);
+            console.log(`   ❌ Failed: ${failed}`);
+            console.log(`   📦 Total: ${Object.keys(labelDefinitions).length}`);
+
+            if (created > 0) {
+              console.log('🎉 ERP Auto Label system is now ready to use!');
+            }
