@@ -18,6 +18,7 @@ export type InventoryData = {
   departmentId: string // 部門ID
   departmentName: string // 部門名（部署）
   departmentCode: string // 部門コード
+  departmentAbbreviation: string // 部門略称
   amountPreTax: number // 出庫金額
   recordingDate: string // 計上日
   categoryId: InventoryCategory // カテゴリーID（科目ID）
