@@ -56,7 +56,7 @@ const onSelectChange = () => {
     item-selectable
     show-select
     @click:row="onClickSelect"
-    @input="onSelectChange"
+    @update:model-value="onSelectChange"
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
