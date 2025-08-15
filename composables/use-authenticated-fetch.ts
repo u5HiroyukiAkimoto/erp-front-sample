@@ -137,6 +137,25 @@ export const useAuthenticatedFetch = () => {
   }
 
   /**
+   * DELETE リクエスト パラメータ付
+   */
+  const deleteParam = <T = unknown>(
+    url: string,
+    data?: unknown,
+    options?: Parameters<typeof $fetch>[1]
+  ): Promise<T> => {
+    return authenticatedFetch<T>(url, {
+      ...options,
+      method: 'DELETE',
+      body: data as BodyInit,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options?.headers as Record<string, string>),
+      },
+    })
+  }
+
+  /**
    * トークンの有効期限をチェック
    */
   async function isTokenExpired(): Promise<boolean> {
@@ -163,5 +182,6 @@ export const useAuthenticatedFetch = () => {
     post,
     put,
     delete: del,
+    deleteParam,
   }
 }

@@ -7,14 +7,16 @@ type Props = {
   items: ReportsData[]
   perPage: number
   loading: boolean
+  selectedList: number[]
 }
 
-const { items, perPage, loading } = defineProps<Props>()
+const { items, perPage, loading, selectedList } = defineProps<Props>()
 
 const headers = REPORTS_TABLE_HEADERS
 
 type Emit = {
   click: [item: ReportsData]
+  'update:selected-list': [selectedList: number[]]
 }
 const emit = defineEmits<Emit>()
 
@@ -27,10 +29,25 @@ const pageText = (page: number, itemsPerPage: number) => {
     items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
+
+const selecteds = ref<number[]>(selectedList)
+
+watch(
+  () => selectedList,
+  (newVal) => {
+    selecteds.value = [...newVal]
+  }
+)
+
+const onSelectChange = () => {
+  emit('update:selected-list', selecteds.value)
+}
 </script>
 
 <template>
   <v-data-table
+    v-model="selecteds"
+    item-value="id"
     :items
     :loading
     :headers
@@ -39,6 +56,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     item-selectable
     show-select
     @click:row="onClickSelect"
+    @input="onSelectChange"
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
