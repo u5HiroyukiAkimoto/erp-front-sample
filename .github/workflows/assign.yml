@@ -7,14 +7,39 @@ on:
 jobs:
   assign:
     name: Assign
-    if: endsWith(github.actor, '[bot]') == false && github.event.pull_request.assignee == null
+    # Skip when:
+    #  - actor is a bot (ends with [bot])
+    #  - already has an assignee
+    #  - actor is Copilot / github-copilot[bot] / any Copilot generated identity (to avoid assignment failure)
+    if: >-
+      ${{ endsWith(github.actor, '[bot]') == false
+      && github.event.pull_request.assignee == null
+      && github.actor != 'Copilot'
+      && github.actor != 'github-copilot[bot]' }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
       repository-projects: read
     steps:
-      - name: Add event actor to assignees
+      - name: Add event actor to assignees (safe)
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh pr edit ${{ github.event.number }} --add-assignee ${{ github.actor }}
+          ACTOR: ${{ github.actor }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          set -u
+          echo "Attempting to assign PR #$PR_NUMBER to $ACTOR"
+          # Extra defensive guard for Copilot-like actors (in case condition misses future variants)
+          case "$ACTOR" in
+            Copilot|copilot|*Copilot*|*copilot*)
+              echo "Actor '$ACTOR' appears to be a Copilot-related identity; skipping assignment to avoid failure.";
+              exit 0;;
+          esac
+
+          # Try assignment; do not fail workflow if user isn't assignable (e.g., not a collaborator)
+            if gh pr edit "$PR_NUMBER" --add-assignee "$ACTOR"; then
+              echo "Successfully assigned PR to $ACTOR";
+            else
+              echo "Assignment to $ACTOR failed (likely not a collaborator or assignable). Continuing without failing.";
+            fi

@@ -32,7 +32,7 @@ export const useInspectionEditStore = defineStore('inspectionEdit', () => {
       id: apiData.id,
       materialCost: apiData.material_cost,
       outsourcingCost: apiData.outsourcing_cost,
-      constructionFinancialId: apiData.construction_financial_id,
+      constructionFinancialId: apiData.financial_id,
       employeeId: apiData.employee_id,
       lastName: apiData.last_name,
       firstName: apiData.first_name,
@@ -48,7 +48,7 @@ export const useInspectionEditStore = defineStore('inspectionEdit', () => {
     return {
       material_cost: data.materialCost,
       outsourcing_cost: data.outsourcingCost,
-      construction_financial_id: data.constructionFinancialId,
+      financial_id: data.constructionFinancialId,
     }
   }
 
@@ -60,7 +60,7 @@ export const useInspectionEditStore = defineStore('inspectionEdit', () => {
       id: data.id,
       material_cost: data.materialCost,
       outsourcing_cost: data.outsourcingCost,
-      construction_financial_id: data.constructionFinancialId,
+      financial_id: data.constructionFinancialId,
     }
   }
 

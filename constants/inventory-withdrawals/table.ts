@@ -3,7 +3,7 @@ export const PER_PAGE_OPTIONS = [5, 10, 25, 50, 100, 200] as const
 export const INVENTORY_IMPORT_TABLE_HEADERS = [
   {
     title: '部署名',
-    value: 'departmentName',
+    value: 'departmentAbbreviation',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },

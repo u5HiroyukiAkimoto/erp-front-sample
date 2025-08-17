@@ -77,7 +77,7 @@ const onSubmit = async () => {
 </script>
 
 <template>
-  <UiReportsEditUnpaidWithdrawalButton
+  <UiReportsEditUnpaidWithdrawalButtons
     :is-editable
     :loading="loading"
     @cancel="onCancel"

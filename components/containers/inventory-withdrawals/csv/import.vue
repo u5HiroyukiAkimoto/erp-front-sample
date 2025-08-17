@@ -2,7 +2,7 @@
 const fileData = ref<File[]>([])
 const isUploading = ref(false)
 
-const inventoryApiStore = useInventoryApiStore()
+const { getUploadUrl, getUploadResult } = useInventoryApiStore()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const { handleApiError } = useApiErrorHandling()
@@ -18,7 +18,7 @@ const handleUpload = async () => {
   const file = fileData.value[0]
 
   try {
-    const { url, job_id } = await inventoryApiStore.getUploadUrl(file.name)
+    const { url, jobId } = await getUploadUrl(file.name)
 
     await fetch(url, {
       method: 'PUT',
@@ -26,12 +26,12 @@ const handleUpload = async () => {
       headers: { 'Content-Type': 'text/csv' },
     })
 
-    const result = await inventoryApiStore.getUploadResult(job_id)
+    const result = await getUploadResult(jobId)
     if (result.status === 'COMPLETED') {
       showSuccess('CSVファイルのアップロードが完了しました。')
     } else if (result.status === 'FAILED') {
       showError(
-        `アップロードに失敗しました: ${result.error_detail ?? '詳細不明'}`
+        `アップロードに失敗しました: ${result.errorDetail ?? '詳細不明'}`
       )
     } else {
       showError('アップロードが完了していません。処理状況を確認してください。')

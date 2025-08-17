@@ -15,6 +15,10 @@ definePageMeta({
 </script>
 <template>
   <div class="mb-4">
+    <UiInventoryWithdrawalsCsvTemplateDownload />
+  </div>
+
+  <div class="mb-4">
     <ContainersInventoryWithdrawalsCsvImport />
   </div>
 </template>

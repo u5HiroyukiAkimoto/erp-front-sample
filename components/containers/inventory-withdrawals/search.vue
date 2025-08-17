@@ -56,10 +56,5 @@ const onSearch = async () => {
 </script>
 
 <template>
-  <div class="p-4 bg-primary-light">
-    <UiInventoryWithdrawalsSearch
-      v-model="searchConditions"
-      @submit="onSearch"
-    />
-  </div>
+  <UiInventoryWithdrawalsSearch v-model="searchConditions" @submit="onSearch" />
 </template>

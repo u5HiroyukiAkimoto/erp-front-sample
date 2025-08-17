@@ -60,9 +60,9 @@ onUnmounted(() => {
 })
 
 // 工事名は最初のレコードから取得（全レコードで同じorder_idのため）
-const orderName = computed(() => {
+const orderCode = computed(() => {
   const firstRecord = pendingRecords.value[0] || completedRecords.value[0]
-  return firstRecord ? `工事ID: ${firstRecord.orderId}` : '工事情報なし'
+  return firstRecord ? `工事ID: ${firstRecord.orderCode}` : '工事情報なし'
 })
 </script>
 
@@ -71,7 +71,7 @@ const orderName = computed(() => {
     <v-card-item>
       <v-card-title class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2">
-          {{ orderName }} の完成未成報告書詳細
+          {{ orderCode }} の完成未成報告書詳細
         </span>
       </v-card-title>
 
@@ -85,7 +85,11 @@ const orderName = computed(() => {
             <h4
               class="text-lg font-semibold text-gray-800 flex items-center gap-2"
             >
-              <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+              <v-icon
+                icon="mdi-clipboard-list"
+                color="primary-dark"
+                size="20"
+              />
               未成工事一覧
             </h4>
           </div>
@@ -101,7 +105,7 @@ const orderName = computed(() => {
           <h4
             class="text-lg font-semibold text-gray-800 flex items-center gap-2"
           >
-            <v-icon icon="mdi-clipboard-list" color="primary" size="20" />
+            <v-icon icon="mdi-clipboard-list" color="primary-dark" size="20" />
             未成工事一覧 仕掛り処理後
           </h4>
         </div>
@@ -114,17 +118,29 @@ const orderName = computed(() => {
       </div>
 
       <div class="mb-8">
+        <ContainersReportsEditReceivedAmounts :loading />
+      </div>
+
+      <div class="mb-8">
+        <ContainersReportsEditStockAllocation :loading />
+      </div>
+
+      <div class="mb-8">
         <ContainersReportsEditUnpaidPersistedList :loading />
         <div class="mt-4 flex items-center justify-end">
           <ContainersReportsEditWithdrawalButton />
         </div>
+      </div>
+
+      <div class="mb-8">
+        <ContainersReportsHistory />
       </div>
     </v-card-item>
   </v-card>
 
   <div class="mt-4 flex items-center justify-between">
     <v-btn color="primaryDark" @click="safeBack()">
-      <v-icon left class="mr-2">mdi-arrow-left</v-icon>
+      <v-icon left class="mr-2" color="white">mdi-arrow-left</v-icon>
       戻る
     </v-btn>
 

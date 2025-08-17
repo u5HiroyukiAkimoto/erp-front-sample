@@ -6,7 +6,16 @@
  * 4: 材料
  * 5: 立替
  */
-export type inventoryCategory = 1 | 2 | 3 | 4 | 5 // カテゴリーID（科目ID）
+export type InventoryCategory = 1 | 2 | 3 | 4 | 5 // カテゴリーID（科目ID）
+
+/**
+ * CSVアップロードステータス
+ * 'PENDING': ジョブの開始待ち
+ * 'PROCESSING': ジョブ処理中
+ * 'COMPLETED': ジョブ完了
+ * 'FAILED': ジョブ失敗
+ */
+export type UploadStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED' // CSVアップロードステータス
 
 export type InventoryApiResponse = {
   id: string // 在庫出庫ID
@@ -26,10 +35,11 @@ export type InventoryApiResponse = {
         id: string // 部門ID
         name: string // 部門名
         code: string // 部門コード
+        abbreviation: string // 部門略称
       }
     }
   }
-  category_id: inventoryCategory // カテゴリーID（科目ID）
+  category_id: InventoryCategory // カテゴリーID（科目ID）
   last_name: string // 作成者姓
   first_name: string // 作成者名
   amount_pre_tax: number // 金額(税別)
@@ -50,9 +60,9 @@ export type GetCsvUrlRequest = {
 }
 
 // 在庫出庫のCSVアップロード結果のリクエスト型
-export type ResultResponse = {
+export type GetUploadStatusResponse = {
   job_id: string // ジョブID
-  status: 'COMPLETED' | 'FAILED' | 'IN_PROGRESS' // ステータス
+  status: UploadStatus // ステータス
   error_detail: string | null // エラー詳細
   created_at: string // 在庫出庫作成日時（ISO8601形式）
   updated_at: string // 更新日時（ISO8601形式）
