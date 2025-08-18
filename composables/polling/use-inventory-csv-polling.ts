@@ -14,10 +14,6 @@ export const useInventoryCsvPolling = () => {
    */
   const startInventoryJobPolling = async (jobId: string) => {
     const pollFunction = async () => {
-      console.log('===============================')
-      console.log(`ポーリング実行中: ${jobId}`)
-      console.log('===============================')
-
       const apiResult = await getUploadResult(jobId)
       const result = {
         ...apiResult,

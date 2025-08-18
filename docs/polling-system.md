@@ -11,14 +11,13 @@ Container/Presentation パターンを採用し、シンプルで軽量なコン
 ```
 composables/
 ├── polling/
-│   ├── use-polling.ts                     # 汎用ポーリング機能
 │   └── use-inventory-csv-polling.ts       # 在庫CSV用ポーリング機能
 └── jobs/
     └── use-job-status-utils.ts            # ジョブステータスユーティリティ
 
 stores/
 └── jobs/
-    └── index.ts                           # ジョブ管理store
+    └── index.ts                           # ジョブ管理store（グローバルポーリング機能含む）
 
 components/
 ├── containers/
@@ -28,18 +27,21 @@ components/
     └── jobs/
         └── alert.vue                      # ジョブアラート表示（Presentation）
 
+plugins/
+└── job-cleanup.client.ts                 # ジョブ管理クリーンアップ
+
 types/
 └── jobs.ts                               # ジョブ関連の型定義
 ```
 
 ## 主な機能
 
-### 1. 汎用ポーリング機能 (`use-polling.ts`)
+### 1. グローバルポーリング機能 (`stores/jobs/index.ts`)
 
-- 指定した関数を定期実行
-- 停止条件の設定
-- 最大試行回数の制限
-- 自動タイマークリーンアップ
+- ページ遷移に影響されないポーリング管理
+- ジョブ ID ベースでのポーリング制御
+- 自動停止条件の設定
+- 適切なクリーンアップ処理
 
 ### 2. ジョブ管理 Store (`stores/jobs/index.ts`)
 
@@ -47,6 +49,7 @@ types/
 - ジョブステータスの管理
 - アクティブ/完了ジョブの分類
 - ジョブ数の統計情報
+- イベントベースの完了通知
 
 ### 3. UI コンポーネント
 
@@ -89,21 +92,32 @@ const handleUpload = async (file) => {
 
 ```typescript
 export const useMyFeaturePolling = () => {
-  const { startPolling } = usePolling()
+  const { getMyFeatureResult } = useMyFeatureApiStore()
+  const jobStore = useJobStore()
+  const { updateJobStatus, startGlobalPolling, stopGlobalPolling } = jobStore
 
-  const startMyFeatureJob = async (jobId: string) => {
-    const shouldStop = (result) => {
-      return result.status === 'COMPLETED' || result.status === 'FAILED'
+  const startMyFeatureJobPolling = async (jobId: string) => {
+    const pollFunction = async () => {
+      const apiResult = await getMyFeatureResult(jobId)
+      const result = {
+        ...apiResult,
+        errorDetail: apiResult.errorDetail || undefined,
+      } as JobResult
+
+      updateJobStatus(result)
     }
 
-    return await startPolling(
-      () => getMyFeatureJobResult(jobId),
-      shouldStop,
-      3000
-    )
+    startGlobalPolling(jobId, pollFunction, 3000)
   }
 
-  return { startMyFeatureJob }
+  const stopMyFeatureJobPolling = (jobId: string) => {
+    stopGlobalPolling(jobId)
+  }
+
+  return {
+    startMyFeatureJobPolling,
+    stopMyFeatureJobPolling,
+  }
 }
 ```
 
@@ -117,7 +131,6 @@ export const useMyFeaturePolling = () => {
 ## 設定可能オプション
 
 - `interval`: ポーリング間隔（デフォルト: 3000ms）
-- `maxAttempts`: 最大試行回数（デフォルト: 100 回）
 - `autoRemoveCompleted`: 完了ジョブの自動削除（デフォルト: true）
 - `autoRemoveDelay`: 自動削除までの遅延（デフォルト: 5000ms）
 - `maxVisible`: アラートで表示する最大ジョブ数（デフォルト: 3 件）
@@ -132,7 +145,9 @@ export const useMyFeaturePolling = () => {
 
 ## 注意点
 
-- ポーリング処理はコンポーネントのアンマウント時に自動停止
+- ポーリング処理はグローバルで管理され、ページ遷移しても継続する
+- ジョブ完了時またはエラー時に自動的にポーリングが停止される
 - 完了ジョブは設定時間後に自動削除（設定により無効化可能）
 - エラー発生時はスナックバーで通知
 - layout で管理するため、全ページで統一された表示
+- ブラウザ終了時にクリーンアップ処理が実行される
