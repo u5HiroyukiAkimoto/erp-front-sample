@@ -21,7 +21,6 @@ const { hideMessage } = snackbarStore
         </div>
 
         <div class="mt-20 p-4">
-          <!-- ジョブアラート表示 -->
           <ContainersJobsManager />
 
           <slot />

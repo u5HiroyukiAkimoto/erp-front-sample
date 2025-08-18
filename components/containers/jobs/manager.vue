@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<JobManagerProps>(), {
 })
 
 const jobStore = useJobStore()
+const { getAllJobs, removeJob } = jobStore
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -31,7 +32,7 @@ const handleJobCompleted = (job: JobCompletedEvent) => {
   // 自動削除の設定
   if (props.autoRemoveCompleted) {
     const timer = setTimeout(() => {
-      jobStore.removeJob(job.jobId)
+      removeJob(job.jobId)
       autoRemoveTimers.value.delete(job.jobId)
     }, props.autoRemoveDelay)
 
@@ -50,12 +51,12 @@ const handleDismissJob = (jobId: string) => {
     autoRemoveTimers.value.delete(jobId)
   }
 
-  jobStore.removeJob(jobId)
+  removeJob(jobId)
 }
 
 // ジョブ状態の変化を監視
 watch(
-  () => jobStore.getAllJobs,
+  () => getAllJobs,
   (newJobs, oldJobs) => {
     // 新しく完了したジョブを検出
     newJobs.forEach((newJob) => {
@@ -80,5 +81,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <UiJobsAlert :jobs="jobStore.getAllJobs" @dismiss="handleDismissJob" />
+  <div>test</div>
+  <UiJobsAlert :jobs="getAllJobs" @dismiss="handleDismissJob" />
 </template>
