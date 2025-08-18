@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<JobManagerProps>(), {
 })
 
 const jobStore = useJobStore()
-const { removeJob } = jobStore
+const { removeJob, onJobCompleted, offJobCompleted } = jobStore
 const { getAllJobs } = storeToRefs(jobStore)
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
@@ -41,6 +41,18 @@ const handleJobCompleted = (job: JobCompletedEvent) => {
   }
 }
 
+// ジョブ完了イベントをリッスン
+onMounted(() => {
+  onJobCompleted(handleJobCompleted)
+})
+
+// コンポーネントのアンマウント時にイベントリスナーとタイマーをクリア
+onUnmounted(() => {
+  offJobCompleted(handleJobCompleted)
+  autoRemoveTimers.value.forEach((timer) => clearTimeout(timer))
+  autoRemoveTimers.value.clear()
+})
+
 /**
  * ジョブを手動で削除
  */
@@ -54,31 +66,6 @@ const handleDismissJob = (jobId: string) => {
 
   removeJob(jobId)
 }
-
-// ジョブ状態の変化を監視
-watch(
-  () => getAllJobs.value,
-  (newJobs, oldJobs) => {
-    // 新しく完了したジョブを検出
-    newJobs.forEach((newJob) => {
-      const oldJob = oldJobs?.find((j) => j.jobId === newJob.jobId)
-      if (
-        oldJob &&
-        (oldJob.status === 'PENDING' || oldJob.status === 'PROCESSING') &&
-        (newJob.status === 'COMPLETED' || newJob.status === 'FAILED')
-      ) {
-        handleJobCompleted(newJob)
-      }
-    })
-  },
-  { deep: true }
-)
-
-// コンポーネントのアンマウント時にタイマーをクリア
-onUnmounted(() => {
-  autoRemoveTimers.value.forEach((timer) => clearTimeout(timer))
-  autoRemoveTimers.value.clear()
-})
 </script>
 
 <template>

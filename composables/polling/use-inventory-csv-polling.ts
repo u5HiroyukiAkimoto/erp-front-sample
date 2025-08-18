@@ -7,46 +7,39 @@ import type { JobResult } from '~/stores/jobs/types'
 export const useInventoryCsvPolling = () => {
   const { getUploadResult } = useInventoryApiStore()
   const jobStore = useJobStore()
-  const { updateJobStatus } = jobStore
-  const { startPolling, stopPolling, isPolling } = usePolling()
+  const { updateJobStatus, startGlobalPolling, stopGlobalPolling } = jobStore
 
   /**
-   * 在庫CSVジョブのポーリングを開始する
+   * 在庫CSVジョブのポーリングを開始する（グローバル）
    */
   const startInventoryJobPolling = async (jobId: string) => {
-    const shouldStop = (result: JobResult) => {
+    const pollFunction = async () => {
+      console.log('===============================')
+      console.log(`ポーリング実行中: ${jobId}`)
+      console.log('===============================')
+
+      const apiResult = await getUploadResult(jobId)
+      const result = {
+        ...apiResult,
+        errorDetail: apiResult.errorDetail || undefined,
+      } as JobResult
+
       updateJobStatus(result)
-      return result.status === 'COMPLETED' || result.status === 'FAILED'
     }
 
-    try {
-      const result = await startPolling(
-        async () => {
-          console.log('===============================')
-          console.log(jobId)
-          console.log('===============================')
+    // グローバルポーリングを開始
+    startGlobalPolling(jobId, pollFunction, 3000)
+  }
 
-          const apiResult = await getUploadResult(jobId)
-          return {
-            ...apiResult,
-            errorDetail: apiResult.errorDetail || undefined,
-          } as JobResult
-        },
-        shouldStop,
-        3000, // 3秒間隔
-        100 // 最大100回（5分間）
-      )
-
-      return result
-    } catch (error) {
-      console.error('在庫CSVポーリングエラー:', error)
-      throw error
-    }
+  /**
+   * 在庫CSVジョブのポーリングを停止する
+   */
+  const stopInventoryJobPolling = (jobId: string) => {
+    stopGlobalPolling(jobId)
   }
 
   return {
     startInventoryJobPolling,
-    stopPolling,
-    isPolling,
+    stopInventoryJobPolling,
   }
 }
