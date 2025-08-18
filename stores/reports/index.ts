@@ -14,6 +14,8 @@ export const useReportStore = defineStore('report', () => {
 
   const reports = ref<ReportsData[]>([])
 
+  const selected = ref<number[]>([])
+
   const setSearchCondition = (
     searchConditions: SearchConditions | LocationQuery,
     params: GetReportsParams
@@ -99,9 +101,15 @@ export const useReportStore = defineStore('report', () => {
     }))
   }
 
+  const changeSelectList = (newList: number[]) => {
+    selected.value = newList
+  }
+
   return {
     reports,
     fetchReport,
     fetchReportsFromSearch,
+    selected,
+    changeSelectList,
   }
 })

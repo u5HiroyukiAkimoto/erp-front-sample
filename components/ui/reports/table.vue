@@ -30,23 +30,23 @@ const pageText = (page: number, itemsPerPage: number) => {
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
 
-const selecteds = ref<number[]>(selectedList)
+const selected = ref<number[]>(selectedList)
 
 watch(
   () => selectedList,
   (newVal) => {
-    selecteds.value = [...newVal]
+    selected.value = [...newVal]
   }
 )
 
 const onSelectChange = () => {
-  emit('update:selected-list', selecteds.value)
+  emit('update:selected-list', selected.value)
 }
 </script>
 
 <template>
   <v-data-table
-    v-model="selecteds"
+    v-model="selected"
     item-value="id"
     :items
     :loading

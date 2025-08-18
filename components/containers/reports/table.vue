@@ -3,7 +3,6 @@ import type { ReportsData } from '~/components/containers/reports/types/index'
 import dayjs from 'dayjs'
 type Props = {
   loading?: boolean
-  selectedList: number[]
 }
 const props = withDefaults(defineProps<Props>(), {
   loading: false,
@@ -11,7 +10,8 @@ const props = withDefaults(defineProps<Props>(), {
 const { loading } = toRefs(props)
 
 const reportStore = useReportStore()
-const { reports } = storeToRefs(reportStore)
+const { reports, selected } = storeToRefs(reportStore)
+const { changeSelectList } = reportStore
 
 const router = useRouter()
 const onClickRow = (item: ReportsData) => {
@@ -22,14 +22,8 @@ const onClickRow = (item: ReportsData) => {
   router.push(`/reports/${orderId}/${year}/${month}`)
 }
 
-type Emit = {
-  'update:selected-list': [selectedList: number[]]
-}
-
-const emit = defineEmits<Emit>()
-
 const changeSelected = (newList: number[]) => {
-  emit('update:selected-list', newList)
+  changeSelectList(newList)
 }
 
 const BASE_PER_PAGE = 25
@@ -40,7 +34,7 @@ const BASE_PER_PAGE = 25
     :items="reports"
     :per-page="BASE_PER_PAGE"
     :loading
-    :selected-list="selectedList"
+    :selected-list="selected"
     @click="onClickRow"
     @update:selected-list="changeSelected"
   />
