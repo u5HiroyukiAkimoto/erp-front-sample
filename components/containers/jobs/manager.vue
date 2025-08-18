@@ -87,8 +87,5 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div>
-    <!-- ジョブアラート表示（スロットで提供） -->
-    <slot :jobs="jobStore.getAllJobs" :on-dismiss="handleDismissJob" />
-  </div>
+  <UiJobsAlert :jobs="jobStore.getAllJobs" @dismiss="handleDismissJob" />
 </template>

@@ -22,11 +22,7 @@ const { hideMessage } = snackbarStore
 
         <div class="mt-20 p-4">
           <!-- ジョブアラート表示 -->
-          <ContainersJobsManager>
-            <template #default="{ jobs, onDismiss }">
-              <UiJobsAlert :jobs="jobs" @dismiss="onDismiss" />
-            </template>
-          </ContainersJobsManager>
+          <ContainersJobsManager />
 
           <slot />
         </div>
