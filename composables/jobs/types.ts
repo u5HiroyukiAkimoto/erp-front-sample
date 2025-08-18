@@ -2,4 +2,5 @@
  * ジョブユーティリティ関連の型定義
  */
 
-export type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'
+// 共通型はstores/jobs/types.tsからimport
+export type { JobStatus } from '~/stores/jobs/types'
