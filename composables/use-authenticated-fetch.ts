@@ -131,16 +131,6 @@ export const useAuthenticatedFetch = () => {
    */
   const del = <T = unknown>(
     url: string,
-    options?: Parameters<typeof $fetch>[1]
-  ): Promise<T> => {
-    return authenticatedFetch<T>(url, { ...options, method: 'DELETE' })
-  }
-
-  /**
-   * DELETE リクエスト パラメータ付
-   */
-  const deleteParam = <T = unknown>(
-    url: string,
     data?: unknown,
     options?: Parameters<typeof $fetch>[1]
   ): Promise<T> => {
@@ -182,6 +172,5 @@ export const useAuthenticatedFetch = () => {
     post,
     put,
     delete: del,
-    deleteParam,
   }
 }

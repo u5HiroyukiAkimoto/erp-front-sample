@@ -42,9 +42,6 @@ const fetchReportList = async () => {
     <ContainersReportsTable :loading="fetching" />
   </div>
   <div class="mb-4 text-right">
-    <ContainersReportsCompletionReportButtons
-      :loading="fetching"
-      @report-change="fetchReportList"
-    />
+    <ContainersReportsButtons v-model:loading="fetching" />
   </div>
 </template>

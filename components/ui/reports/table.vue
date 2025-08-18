@@ -30,18 +30,10 @@ const pageText = (page: number, itemsPerPage: number) => {
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
 
-const selected = ref<number[]>(selectedList)
-
-watch(
-  () => selectedList,
-  (newVal) => {
-    selected.value = [...newVal]
-  }
-)
-
-const onSelectChange = () => {
-  emit('update:selected-list', selected.value)
-}
+const selected = computed({
+  get: () => selectedList,
+  set: (val) => emit('update:selected-list', val),
+})
 </script>
 
 <template>
@@ -56,7 +48,6 @@ const onSelectChange = () => {
     item-selectable
     show-select
     @click:row="onClickSelect"
-    @update:model-value="onSelectChange"
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
