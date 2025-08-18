@@ -115,13 +115,6 @@ const billRatioLabel = computed(() => {
   return `${formData.value.billRatio}%`
 })
 
-const formatCashCreditConfirmationDate = computed(() => {
-  if (formData.value.cashCreditConfirmationDate === '-') return '-'
-  return formData.value.cashCreditConfirmationDate
-    ? dayjs(formData.value.cashCreditConfirmationDate).format('YYYY/MM/DD')
-    : ''
-})
-
 const formatBillCreditConfirmationDate = computed(() => {
   if (formData.value.billCreditConfirmationDate === '-') return '-'
   return formData.value.billCreditConfirmationDate
@@ -299,12 +292,7 @@ const formatAmount = (amount: number | null) => {
         label="現金入金予定日"
       />
 
-      <UiFormRowDisplay v-model="formatCreditDate" label="入金日" />
-
-      <UiFormRowDisplay
-        v-model="formatCashCreditConfirmationDate"
-        label="現金入金確認日"
-      />
+      <UiFormRowDisplay v-model="formatCreditDate" label="現金入金確認日" />
 
       <UiFormRowDisplay v-model="billRatioLabel" label="でんさい/手形比率" />
     </div>
