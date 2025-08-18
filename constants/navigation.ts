@@ -79,7 +79,7 @@ export const MENU_ITEMS: NavigationItem[] = [
       },
       {
         title: '当月原価予測',
-        to: '',
+        to: '/monthly-cost-forecast',
         permission: 'reportAccess',
       },
     ],
