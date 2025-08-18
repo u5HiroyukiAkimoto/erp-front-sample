@@ -27,7 +27,6 @@ const createMockFormData = (
   paymentMethod: [1],
   expectedCreditDate: '2023-12-15',
   creditDate: '',
-  cashCreditConfirmationDate: '',
   billRatio: 0,
   billIssueDate: '',
   siteData: null,
