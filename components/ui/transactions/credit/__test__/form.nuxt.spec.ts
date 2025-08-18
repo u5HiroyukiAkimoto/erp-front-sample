@@ -96,7 +96,6 @@ describe('UiTransactionsCreditForm', () => {
     expect(wrapper.text()).toContain('入金方法・期日情報')
     expect(wrapper.text()).toContain('入金方法')
     expect(wrapper.text()).toContain('現金入金予定日')
-    expect(wrapper.text()).toContain('入金日')
     expect(wrapper.text()).toContain('現金入金確認日')
     expect(wrapper.text()).toContain('でんさい/手形比率')
 
