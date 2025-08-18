@@ -7,6 +7,7 @@ import type { JobResult } from '~/stores/jobs/types'
 export const useInventoryCsvPolling = () => {
   const { getUploadResult } = useInventoryApiStore()
   const jobStore = useJobStore()
+  const { updateJobStatus } = jobStore
   const { startPolling, stopPolling, isPolling } = usePolling()
 
   /**
@@ -14,13 +15,17 @@ export const useInventoryCsvPolling = () => {
    */
   const startInventoryJobPolling = async (jobId: string) => {
     const shouldStop = (result: JobResult) => {
-      jobStore.updateJobStatus(result)
+      updateJobStatus(result)
       return result.status === 'COMPLETED' || result.status === 'FAILED'
     }
 
     try {
       const result = await startPolling(
         async () => {
+          console.log('===============================')
+          console.log(jobId)
+          console.log('===============================')
+
           const apiResult = await getUploadResult(jobId)
           return {
             ...apiResult,

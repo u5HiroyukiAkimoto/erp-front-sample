@@ -10,6 +10,7 @@ const { handleApiError } = useApiErrorHandling()
 // layoutのジョブ管理機能を使用
 const { startInventoryJobPolling } = useInventoryCsvPolling()
 const jobStore = useJobStore()
+const { addJob } = jobStore
 
 const handleUpload = async () => {
   if (isUploading.value) return
@@ -31,7 +32,7 @@ const handleUpload = async () => {
     })
 
     // ジョブをstoreに追加
-    jobStore.addJob(jobId, `在庫CSV取込: ${file.name}`, 'PENDING')
+    addJob(jobId, `在庫CSV取込: ${file.name}`, 'PENDING')
 
     // ポーリング開始
     startInventoryJobPolling(jobId)

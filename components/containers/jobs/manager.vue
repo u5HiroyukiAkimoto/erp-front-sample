@@ -12,7 +12,8 @@ const props = withDefaults(defineProps<JobManagerProps>(), {
 })
 
 const jobStore = useJobStore()
-const { getAllJobs, removeJob } = jobStore
+const { removeJob } = jobStore
+const { getAllJobs } = storeToRefs(jobStore)
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
@@ -56,7 +57,7 @@ const handleDismissJob = (jobId: string) => {
 
 // ジョブ状態の変化を監視
 watch(
-  () => getAllJobs,
+  () => getAllJobs.value,
   (newJobs, oldJobs) => {
     // 新しく完了したジョブを検出
     newJobs.forEach((newJob) => {
@@ -81,6 +82,5 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div>test</div>
   <UiJobsAlert :jobs="getAllJobs" @dismiss="handleDismissJob" />
 </template>
