@@ -1,4 +1,4 @@
-import type { JobStatus } from '~/stores/jobs'
+import type { JobStatus } from './types'
 
 /**
  * ジョブステータスに関するユーティリティ

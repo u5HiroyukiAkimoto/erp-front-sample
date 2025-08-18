@@ -1,15 +1,12 @@
 <script setup lang="ts">
+import type { JobManagerProps, JobCompletedEvent } from './types'
+
 /**
  * ジョブ管理Containerコンポーネント
  * ジョブの状態管理とアラート表示を行う
  */
 
-interface Props {
-  autoRemoveCompleted?: boolean
-  autoRemoveDelay?: number
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<JobManagerProps>(), {
   autoRemoveCompleted: true,
   autoRemoveDelay: 5000, // 5秒後に自動削除
 })
@@ -24,11 +21,7 @@ const autoRemoveTimers = ref<Map<string, NodeJS.Timeout>>(new Map())
 /**
  * ジョブが完了した時の処理
  */
-const handleJobCompleted = (job: {
-  jobId: string
-  title: string
-  status: string
-}) => {
+const handleJobCompleted = (job: JobCompletedEvent) => {
   if (job.status === 'COMPLETED') {
     showSuccess(`${job.title}が完了しました`)
   } else if (job.status === 'FAILED') {

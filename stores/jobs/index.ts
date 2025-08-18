@@ -1,21 +1,5 @@
-export type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'
-
-export interface JobData {
-  jobId: string
-  status: JobStatus
-  title: string
-  errorDetail?: string
-  createdAt: string
-  updatedAt: string
-}
-
-export interface JobResult {
-  jobId: string
-  status: JobStatus
-  errorDetail?: string
-  createdAt: string
-  updatedAt: string
-}
+import type { JobData, JobResult, JobStatus, JobCountInfo } from './types'
+import dayjs from 'dayjs'
 
 /**
  * ジョブ管理store
@@ -32,7 +16,7 @@ export const useJobStore = defineStore('job', () => {
     title: string,
     status: JobStatus = 'PENDING'
   ) => {
-    const now = new Date().toISOString()
+    const now = dayjs().toISOString()
     jobs.value.set(jobId, {
       jobId,
       status,
@@ -97,11 +81,13 @@ export const useJobStore = defineStore('job', () => {
   /**
    * ジョブの数を取得する
    */
-  const getJobCount = computed(() => ({
-    total: getAllJobs.value.length,
-    active: getActiveJobs.value.length,
-    completed: getCompletedJobs.value.length,
-  }))
+  const getJobCount = computed(
+    (): JobCountInfo => ({
+      total: getAllJobs.value.length,
+      active: getActiveJobs.value.length,
+      completed: getCompletedJobs.value.length,
+    })
+  )
 
   /**
    * 完了したジョブを一括削除する

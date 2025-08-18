@@ -1,4 +1,4 @@
-import type { JobResult } from '~/stores/jobs'
+import type { JobResult } from './types'
 
 /**
  * 在庫CSV用ポーリングcomposable

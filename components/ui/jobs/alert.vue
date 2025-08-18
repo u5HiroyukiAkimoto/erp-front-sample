@@ -1,12 +1,7 @@
 <script setup lang="ts">
-import type { JobData } from '~/stores/jobs'
+import type { JobAlertProps } from './types'
 
-interface Props {
-  jobs: JobData[]
-  maxVisible?: number
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<JobAlertProps>(), {
   maxVisible: 3,
 })
 
