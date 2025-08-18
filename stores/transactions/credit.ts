@@ -43,7 +43,6 @@ export const initialCreditFormData: TransactionCreditFormData = {
   billAmountWithTax: null,
   billAmountPreTax: null,
   // 入金確認日
-  cashCreditConfirmationDate: '',
   billCreditConfirmationDate: '',
   expectedCreditDate: '',
   billIssueDate: '', // 発生日
@@ -249,7 +248,6 @@ export const useCreditStore = defineStore('credit', () => {
       billAmountWithTax: apiData.bill_amount_with_tax,
       billAmountPreTax: apiData.bill_amount_pre_tax,
       // 入金確認日（現在のAPIスキーマにはないため空文字で初期化）
-      cashCreditConfirmationDate: '',
       billCreditConfirmationDate: '',
       expectedCreditDate: apiData.expected_credit_date || '',
       billIssueDate: apiData.bill_issue_date || '', // 発生日
