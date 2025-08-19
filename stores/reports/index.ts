@@ -8,11 +8,13 @@ import type { ReportsData } from '@/components/containers/reports/types/index'
 import type { SearchConditions } from '@/components/containers/reports/types/search'
 
 export const useReportStore = defineStore('report', () => {
-  const { get } = useAuthenticatedFetch()
+  const { get, post, delete: del } = useAuthenticatedFetch()
 
   const { queryExtraction } = useReportsSearchQuery()
 
   const reports = ref<ReportsData[]>([])
+
+  const selected = ref<ReportsData['id'][]>([])
 
   const setSearchCondition = (
     searchConditions: SearchConditions | LocationQuery,
@@ -99,9 +101,29 @@ export const useReportStore = defineStore('report', () => {
     }))
   }
 
+  const resetSelectedList = () => {
+    selected.value = []
+  }
+
+  const postCompletionReport = async () => {
+    await post('/v1/finances/complete', {
+      finance_ids: selected.value,
+    })
+  }
+
+  const deleteCompletionReport = async () => {
+    await del('/v1/finances/complete', {
+      finance_ids: selected.value,
+    })
+  }
+
   return {
     reports,
     fetchReport,
     fetchReportsFromSearch,
+    selected,
+    resetSelectedList,
+    postCompletionReport,
+    deleteCompletionReport,
   }
 })
