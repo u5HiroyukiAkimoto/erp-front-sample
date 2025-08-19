@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const snackbarStore = useSnackbarStore()
 const { visible, color, timeout, message } = storeToRefs(snackbarStore)
-const { hideMessage } = snackbarStore
+const { hideMessage, showError } = snackbarStore
 
 // ジョブ復元処理
 const { initializeJobs } = useJobRestore()
@@ -9,7 +9,14 @@ const { initializeJobs } = useJobRestore()
 // マウント時にジョブを復元
 onMounted(() => {
   // 少し遅延させて確実に初期化を行う
-  setTimeout(initializeJobs, 500)
+  setTimeout(async () => {
+    try {
+      await initializeJobs()
+    } catch (error) {
+      console.error('ジョブ復元中にエラーが発生しました:', error)
+      showError('ジョブの復元に失敗しました。ページを再読み込みしてください。')
+    }
+  }, 500)
 })
 </script>
 
