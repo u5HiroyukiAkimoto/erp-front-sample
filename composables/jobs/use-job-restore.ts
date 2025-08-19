@@ -4,7 +4,8 @@
  */
 export const useJobRestore = () => {
   const jobStore = useJobStore()
-  const { restoreJobsFromCookie, getActiveJobs } = jobStore
+  const { restoreJobsFromCookie } = jobStore
+  const { getActiveJobs } = storeToRefs(jobStore)
   const { startPollingByJobType } = useJobPollingRegistry()
   const isInitialized = ref(false)
 
@@ -18,7 +19,7 @@ export const useJobRestore = () => {
     restoreJobsFromCookie()
 
     // アクティブなジョブのポーリングを再開
-    const activeJobs = getActiveJobs
+    const activeJobs = getActiveJobs.value
     if (activeJobs.length > 0) {
       // 各ジョブのポーリングを再開
       for (const job of activeJobs) {
