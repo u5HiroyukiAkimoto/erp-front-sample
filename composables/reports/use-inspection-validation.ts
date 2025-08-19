@@ -1,4 +1,4 @@
-import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
+import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 
 /**
  * 仕掛処理フォームのバリデーション用composable
@@ -8,11 +8,22 @@ export const useInspectionValidation = () => {
    * 個別項目のバリデーションルール
    */
   const validationRules = {
-    required: (value: number) => value >= 0 || '0以上の値を入力してください',
-    materialCost: (value: number) =>
-      value >= 0 || '0以上の値を入力してください',
-    outsourcingCost: (value: number) =>
-      value >= 0 || '0以上の値を入力してください',
+    materialCost: (value: number | '') =>
+      (typeof value === 'number' && value >= 0) ||
+      value !== '' ||
+      '0以上の値を入力してください',
+    outsourcingCost: (value: number | '') =>
+      (typeof value === 'number' && value >= 0) ||
+      value !== '' ||
+      '0以上の値を入力してください',
+    materialCumulative: (value: number | '') =>
+      (typeof value === 'number' && value >= 0) ||
+      value !== '' ||
+      '0以上の値を入力してください',
+    outsourcingCumulative: (value: number | '') =>
+      (typeof value === 'number' && value >= 0) ||
+      value !== '' ||
+      '0以上の値を入力してください',
   }
 
   /**

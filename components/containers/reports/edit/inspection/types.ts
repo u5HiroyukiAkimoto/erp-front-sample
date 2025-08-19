@@ -6,6 +6,8 @@ export type InspectionFormData = {
 }
 
 export type InspectionFormProps = {
+  currentMaterialCost: number
+  currentOutsourcingCost: number
   currentMaterialCumulative: number
   currentOutsourcingCumulative: number
 }

@@ -4,6 +4,8 @@ import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
 withDefaults(defineProps<InspectionFormProps>(), {
+  currentMaterialCost: 0,
+  currentOutsourcingCost: 0,
   currentMaterialCumulative: 0,
   currentOutsourcingCumulative: 0,
 })
@@ -12,11 +14,12 @@ const isLoading = defineModel<boolean>('isLoading', {
   default: false,
 })
 
-// defineModelを使用してv-modelを簡潔に定義
 const items = defineModel<InspectionFormData>('items', {
   default: {
     materialCost: 0,
+    materialCumulative: 0,
     outsourcingCost: 0,
+    outsourcingCumulative: 0,
   },
 })
 
@@ -50,14 +53,14 @@ const handleSave = () => {
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の外注費累計:
-              {{ formatCurrency(currentOutsourcingCumulative) }}円
+              現在の外注費当月:
+              {{ formatCurrency(currentOutsourcingCost) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の材料費累計:
-              {{ formatCurrency(currentMaterialCumulative) }}円
+              現在の材料費当月:
+              {{ formatCurrency(currentMaterialCost) }}円
             </div>
           </v-col>
         </v-row>
@@ -91,6 +94,57 @@ const handleSave = () => {
             step="1"
             suffix="円"
             :rules="[rules.materialCost]"
+            :loading="isLoading"
+            hide-details="auto"
+          />
+        </v-col>
+      </v-row>
+
+      <div>
+        <v-row>
+          <v-col cols="12" md="6">
+            <div class="text-body-2 text-grey-darken-1">
+              現在の外注費累計:
+              {{ formatCurrency(currentOutsourcingCumulative) }}円
+            </div>
+          </v-col>
+          <v-col cols="12" md="6">
+            <div class="text-body-2 text-grey-darken-1">
+              現在の材料費累計:
+              {{ formatCurrency(currentMaterialCumulative) }}円
+            </div>
+          </v-col>
+        </v-row>
+      </div>
+
+      <v-row class="mt-4 mb-4">
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.outsourcingCumulative"
+            label="外注費（税抜）"
+            variant="outlined"
+            color="primaryDark"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.outsourcingCumulative]"
+            :loading="isLoading"
+            hide-details="auto"
+          />
+        </v-col>
+
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.materialCumulative"
+            label="材料費（税抜）"
+            color="primaryDark"
+            variant="outlined"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.materialCumulative]"
             :loading="isLoading"
             hide-details="auto"
           />

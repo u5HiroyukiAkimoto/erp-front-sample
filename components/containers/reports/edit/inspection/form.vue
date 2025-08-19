@@ -18,17 +18,15 @@ const loading = defineModel('loading', {
   default: false,
 })
 
-// 保存処理
 const handleSave = async () => {
   loading.value = true
   try {
     const params = {
       orderId,
-      date: `${year}-${month}-01`, // 年月から日付を生成
+      date: `${year}-${month}-01`,
     }
     await updateInspection(params)
     showSuccess('仕掛処理を保存しました', 3000)
-    // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     console.error('保存に失敗しました:', error)
@@ -45,7 +43,9 @@ const handleCancel = () => {
 const currentValues = computed(() => {
   const firstRecord = pendingRecords.value[0]
   return {
+    materialCost: firstRecord?.materialCost || 0,
     materialCumulative: firstRecord?.materialCumulative || 0,
+    outsourcingCost: firstRecord?.outsourcingCost || 0,
     outsourcingCumulative: firstRecord?.outsourcingCumulative || 0,
   }
 })
@@ -54,7 +54,9 @@ const currentValues = computed(() => {
 <template>
   <UiReportsEditInspectionForm
     :items="inspectionForm"
+    :current-material-cost="currentValues.materialCost"
     :current-material-cumulative="currentValues.materialCumulative"
+    :current-outsourcing-cost="currentValues.outsourcingCost"
     :current-outsourcing-cumulative="currentValues.outsourcingCumulative"
     :is-loading="loading"
     @save="handleSave"

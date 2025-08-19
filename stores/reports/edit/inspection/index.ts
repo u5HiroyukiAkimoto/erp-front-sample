@@ -1,21 +1,24 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 const initInspectionFormData: InspectionFormData = {
   materialCost: 0,
+  materialCumulative: 0,
   outsourcingCost: 0,
+  outsourcingCumulative: 0,
 }
 
 export const useInspectionStore = defineStore('inspection', () => {
-  // TODO: 実際のAPI実装時にコメントアウトを解除
-  // const { get, put } = useAuthenticatedFetch()
+  const { post } = useAuthenticatedFetch()
 
   // 仕掛処理フォームデータ
   const inspectionForm = ref<InspectionFormData>({ ...initInspectionFormData })
 
-  // eslint-disable-next-line no-unused-vars
-  const _transformApiResponse = () => {
+  const _transformApiResponse = (orderId: string, date: string) => {
     return {
-      material_cost: inspectionForm.value.materialCost,
+      order_id: orderId,
+      recording_date: date,
       outsourcing_cost: inspectionForm.value.outsourcingCost,
+      outsourcing_cumulative: inspectionForm.value.outsourcingCumulative,
+      material_cost: inspectionForm.value.materialCost,
+      material_cumulative: inspectionForm.value.materialCumulative,
     }
   }
 
@@ -23,22 +26,16 @@ export const useInspectionStore = defineStore('inspection', () => {
    * 仕掛処理の保存
    */
   const updateInspection = async ({
-    // eslint-disable-next-line no-unused-vars
     orderId,
-    // eslint-disable-next-line no-unused-vars
     date,
   }: {
     orderId: string
     date: string
   }) => {
-    // TODO: 実際のAPI実装時にコメントアウトを解除
-    // 暫定対応：ダミーレスポンス
-    await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
-    // const response = await put<ApiSuccessResponse<InspectionFormData>>(
-    //   `/v1/construction-financials/${constructionFinancialId}/inspection`,
-    //   _transformApiResponse()
-    // )
-    // return response.data
+    await post<ApiSuccessResponse<InspectionFormData>>(
+      `/v1/finances/wip`,
+      _transformApiResponse(orderId, date)
+    )
   }
 
   /**
@@ -47,7 +44,9 @@ export const useInspectionStore = defineStore('inspection', () => {
   const resetForm = () => {
     inspectionForm.value = {
       materialCost: 0,
+      materialCumulative: 0,
       outsourcingCost: 0,
+      outsourcingCumulative: 0,
     }
   }
 
