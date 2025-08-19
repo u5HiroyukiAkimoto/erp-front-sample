@@ -21,7 +21,13 @@ const fetching = ref(false)
         </span>
       </v-card-title>
 
-      <ContainersOrdersEditForm v-model="fetching" />
+      <div class="mb-4">
+        <ContainersMonthlyCostForecastSearch v-model="fetching" />
+      </div>
+
+      <div class="flex justify-between gap-10">
+        <ContainersMonthlyCostForecastForm v-model="fetching" />
+      </div>
     </v-card-item>
   </v-card>
 </template>
