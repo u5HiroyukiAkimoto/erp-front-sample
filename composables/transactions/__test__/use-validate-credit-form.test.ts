@@ -36,7 +36,6 @@ describe('useValidateCreditForm', () => {
     cashAmountPreTax: null,
     billAmountWithTax: null,
     billAmountPreTax: null,
-    cashCreditConfirmationDate: '',
     billCreditConfirmationDate: '',
     expectedCreditDate: '2024-01-20',
     billIssueDate: '',
