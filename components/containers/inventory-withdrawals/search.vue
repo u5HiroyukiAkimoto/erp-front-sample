@@ -41,11 +41,11 @@ const reFetchInventories = async () => {
 }
 
 const onSearch = async () => {
+  const startDate = dayjs(recordingStart.value).format('YYYY-MM-DD')
   // URLクエリパラメータを更新
-  const startDate = dayjs(recordingStart.value)
   const queryParams = new URLSearchParams({
-    'recording-start': startDate.format('YYYY-MM-DD'),
-    'recording-end': startDate.endOf('month').format('YYYY-MM-DD'),
+    'recording-start': startDate,
+    'recording-end': dayjs(startDate).endOf('month').format('YYYY-MM-DD'),
   }).toString()
 
   const newUrl = `${router.currentRoute.value.path}?${queryParams}`
