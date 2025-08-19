@@ -9,8 +9,14 @@ export const useInventoryStore = defineStore('inventory', () => {
 
   const fetchInventories = async (query?: LocationQuery) => {
     const today = dayjs()
-    const currentMonthStart = today.startOf('month').format('YYYY-MM-DD')
-    const currentMonthEnd = today.endOf('month').format('YYYY-MM-DD')
+    const currentMonthStart = today
+      .subtract(1, 'month')
+      .startOf('month')
+      .format('YYYY-MM-DD')
+    const currentMonthEnd = today
+      .subtract(1, 'month')
+      .endOf('month')
+      .format('YYYY-MM-DD')
 
     const params = {
       ...query,
