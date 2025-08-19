@@ -14,13 +14,21 @@ export const useInventoryCsvPolling = () => {
    */
   const startInventoryJobPolling = async (jobId: string) => {
     const pollFunction = async () => {
-      const apiResult = await getUploadResult(jobId)
-      const result = {
-        ...apiResult,
-        errorDetail: apiResult.errorDetail || undefined,
-      } as JobResult
+      try {
+        const apiResult = await getUploadResult(jobId)
+        const result = {
+          ...apiResult,
+          errorDetail: apiResult.errorDetail || undefined,
+        } as JobResult
 
-      updateJobStatus(result)
+        updateJobStatus(result)
+      } catch (error) {
+        console.error(
+          `在庫CSVポーリング中にエラーが発生しました (JobID: ${jobId}):`,
+          error
+        )
+        throw error
+      }
     }
 
     // グローバルポーリングを開始

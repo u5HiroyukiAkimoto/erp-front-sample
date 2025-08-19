@@ -1,6 +1,7 @@
 /**
  * ジョブコンテナコンポーネント関連の型定義
  */
+import type { JobStatus } from '~/stores/jobs/types'
 
 export type JobManagerProps = {
   autoRemoveCompleted?: boolean
@@ -10,5 +11,6 @@ export type JobManagerProps = {
 export type JobCompletedEvent = {
   jobId: string
   title: string
-  status: string
+  status: JobStatus
+  errorDetail?: string
 }

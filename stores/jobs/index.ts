@@ -14,6 +14,20 @@ export const useJobStore = defineStore('job', () => {
   // グローバルポーリング管理
   const activePollings = ref<Map<string, NodeJS.Timeout>>(new Map())
 
+  // Cookie管理
+  const { saveJobsToCookie, removeJobFromCookie, getJobsFromCookie } =
+    useJobCookies()
+
+  /**
+   * cookieからジョブを復元する
+   */
+  const restoreJobsFromCookie = () => {
+    const savedJobs = getJobsFromCookie()
+    savedJobs.forEach((job) => {
+      jobs.value.set(job.jobId, job)
+    })
+  }
+
   /**
    * グローバルポーリングを開始する
    */
@@ -92,13 +106,17 @@ export const useJobStore = defineStore('job', () => {
     status: JobStatus = 'PENDING'
   ) => {
     const now = dayjs().toISOString()
-    jobs.value.set(jobId, {
+    const jobData = {
       jobId,
       status,
       title,
       createdAt: now,
       updatedAt: now,
-    })
+    }
+    jobs.value.set(jobId, jobData)
+
+    // cookieに保存
+    saveJobsToCookie(Array.from(jobs.value.values()))
   }
 
   /**
@@ -118,6 +136,9 @@ export const useJobStore = defineStore('job', () => {
 
       jobs.value.set(jobResult.jobId, updatedJob)
 
+      // cookieに保存
+      saveJobsToCookie(Array.from(jobs.value.values()))
+
       // 実行中から完了状態に変わった場合、コールバックを実行
       if (
         wasActive &&
@@ -133,6 +154,7 @@ export const useJobStore = defineStore('job', () => {
    */
   const removeJob = (jobId: string) => {
     jobs.value.delete(jobId)
+    removeJobFromCookie(jobId)
   }
 
   /**
@@ -201,5 +223,6 @@ export const useJobStore = defineStore('job', () => {
     startGlobalPolling,
     stopGlobalPolling,
     stopAllGlobalPolling,
+    restoreJobsFromCookie,
   }
 })

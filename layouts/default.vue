@@ -22,6 +22,7 @@ const { hideMessage } = snackbarStore
 
         <div class="mt-20 p-4">
           <ContainersJobsManager />
+          <ContainersJobsRestoreManager />
 
           <slot />
         </div>
