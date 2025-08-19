@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const emit = defineEmits(['submit'])
-const recordingStart = defineModel<string>('recordingStart', {
+const recordingStart = defineModel<string | Date>('recordingStart', {
   default: '',
 })
 

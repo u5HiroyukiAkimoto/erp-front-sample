@@ -14,7 +14,7 @@ const getDefaultRecordingStart = () => {
 }
 
 // クエリパラメータから値を取得、なければデフォルト値
-const recordingStart = ref<string>(
+const recordingStart = ref<string | Date>(
   (router.currentRoute.value.query['recording-start'] as string) ||
     getDefaultRecordingStart()
 )
@@ -23,8 +23,14 @@ const reFetchInventories = async () => {
   try {
     fetching.value = true
 
+    // recordingStartがDateオブジェクトの場合も考慮してフォーマット
+    const startDateString =
+      recordingStart.value instanceof Date
+        ? dayjs(recordingStart.value).format('YYYY-MM-DD')
+        : recordingStart.value
+
     // 選択された月の開始日と終了日を計算
-    const startDate = dayjs(recordingStart.value)
+    const startDate = dayjs(startDateString)
     const endDate = startDate.endOf('month')
 
     const query = {
@@ -41,11 +47,16 @@ const reFetchInventories = async () => {
 }
 
 const onSearch = async () => {
-  const startDate = dayjs(recordingStart.value).format('YYYY-MM-DD')
+  // recordingStartがDateオブジェクトの場合も考慮してフォーマット
+  const startDateString =
+    recordingStart.value instanceof Date
+      ? dayjs(recordingStart.value).format('YYYY-MM-DD')
+      : dayjs(recordingStart.value).format('YYYY-MM-DD')
+
   // URLクエリパラメータを更新
   const queryParams = new URLSearchParams({
-    'recording-start': startDate,
-    'recording-end': dayjs(startDate).endOf('month').format('YYYY-MM-DD'),
+    'recording-start': startDateString,
+    'recording-end': dayjs(startDateString).endOf('month').format('YYYY-MM-DD'),
   }).toString()
 
   const newUrl = `${router.currentRoute.value.path}?${queryParams}`
