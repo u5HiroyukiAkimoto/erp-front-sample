@@ -35,7 +35,6 @@ const handleSave = async () => {
   loading.value = false
 }
 
-// キャンセル処理
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }

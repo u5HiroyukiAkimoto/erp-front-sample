@@ -8,7 +8,6 @@ const initInspectionFormData: InspectionFormData = {
 export const useInspectionStore = defineStore('inspection', () => {
   const { post } = useAuthenticatedFetch()
 
-  // 仕掛処理フォームデータ
   const inspectionForm = ref<InspectionFormData>({ ...initInspectionFormData })
 
   const _transformApiResponse = (orderId: string, date: string) => {

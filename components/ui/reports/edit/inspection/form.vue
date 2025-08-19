@@ -31,10 +31,8 @@ const emit = defineEmits<{
 const { validationRules, formatCurrency } = useInspectionValidation()
 const rules = validationRules
 
-// フォームの妥当性
 const formValid = ref(false)
 
-// 保存処理
 const handleSave = () => {
   if (formValid.value) {
     emit('save')
@@ -45,7 +43,6 @@ const handleSave = () => {
 <template>
   <div>
     <v-form v-model="formValid" @submit.prevent="handleSave">
-      <!-- 現在値表示 -->
       <div
         v-if="currentMaterialCumulative > 0 || currentOutsourcingCumulative > 0"
         class="mt-4"
@@ -151,7 +148,6 @@ const handleSave = () => {
         </v-col>
       </v-row>
 
-      <!-- アクションボタン -->
       <div class="d-flex justify-end gap-3">
         <v-btn variant="outlined" @click="emit('cancel')"> キャンセル </v-btn>
 
