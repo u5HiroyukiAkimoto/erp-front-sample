@@ -23,7 +23,6 @@ onMounted(async () => {
 const fetchReportList = async () => {
   fetching.value = true
   try {
-    // クエリパラメータがあればそれを渡す
     await fetchReport(router.currentRoute.value.query)
   } catch (err) {
     handleApiError(err, '物件/オーダーデータの取得に失敗しました。')
@@ -42,6 +41,6 @@ const fetchReportList = async () => {
     <ContainersReportsTable :loading="fetching" />
   </div>
   <div class="mb-4 text-right">
-    <ContainersReportsCompletionReportButtons :loading="fetching" />
+    <ContainersReportsButtons v-model:loading="fetching" />
   </div>
 </template>

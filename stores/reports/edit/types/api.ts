@@ -1,3 +1,5 @@
+import type { reportOrderData } from '@/stores/reports/types/api'
+
 // ── 完成未成getAPIレスポンス ──
 export type ConstructionFinancialRecord = {
   id: number // レコードID
@@ -15,17 +17,6 @@ export type ConstructionFinancialRecord = {
   remarks: string // 備考
   created_at: string // 作成日時
   updated_at: string // 更新日時
-}
-
-export type reportOrderData = {
-  code: string
-  employee_id: number
-  id: number
-  is_sb_related: boolean
-  name: string
-  order_status_id: number
-  project_id: number
-  site_id: string
 }
 
 export type GetConstructionFinancialApiResponse = ConstructionFinancialRecord[]
