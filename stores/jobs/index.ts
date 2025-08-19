@@ -1,4 +1,10 @@
-import type { JobData, JobResult, JobStatus, JobCountInfo } from './types'
+import type {
+  JobData,
+  JobResult,
+  JobStatus,
+  JobCountInfo,
+  JobType,
+} from './types'
 import dayjs from 'dayjs'
 
 /**
@@ -83,12 +89,14 @@ export const useJobStore = defineStore('job', () => {
   const addJob = (
     jobId: string,
     title: string,
+    type: JobType,
     status: JobStatus = 'PENDING'
   ) => {
     const now = dayjs().toISOString()
     const jobData = {
       jobId,
       status,
+      type,
       title,
       createdAt: now,
       updatedAt: now,

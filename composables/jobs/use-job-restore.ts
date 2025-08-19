@@ -5,6 +5,7 @@
 export const useJobRestore = () => {
   const jobStore = useJobStore()
   const { restoreJobsFromCookie, getActiveJobs } = jobStore
+  const { startPollingByJobType } = useJobPollingRegistry()
   const isInitialized = ref(false)
 
   /**
@@ -21,13 +22,8 @@ export const useJobRestore = () => {
     if (activeJobs.length > 0) {
       // 各ジョブのポーリングを再開
       for (const job of activeJobs) {
-        // ジョブのタイトルから種類を判定してポーリングを開始
-        if (job.title.includes('在庫CSV')) {
-          const { startInventoryJobPolling } = useInventoryCsvPolling()
-          await nextTick() // DOM更新を待つ
-          startInventoryJobPolling(job.jobId)
-        }
-        // 他のジョブタイプが追加された場合はここに条件を追加
+        // ジョブタイプに基づいて安全にポーリングを開始
+        await startPollingByJobType(job.type, job.jobId)
       }
     }
 

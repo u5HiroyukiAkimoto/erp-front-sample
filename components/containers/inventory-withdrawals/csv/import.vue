@@ -32,7 +32,7 @@ const handleUpload = async () => {
     })
 
     // ジョブをstoreに追加
-    addJob(jobId, `在庫CSV取込: ${file.name}`, 'PENDING')
+    addJob(jobId, `在庫CSV取込: ${file.name}`, 'INVENTORY_CSV', 'PENDING')
 
     // ポーリング開始
     startInventoryJobPolling(jobId)

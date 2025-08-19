@@ -4,9 +4,12 @@
 
 export type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'
 
+export type JobType = 'INVENTORY_CSV' | 'OTHER'
+
 export type JobData = {
   jobId: string
   status: JobStatus
+  type: JobType
   title: string
   errorDetail?: string
   createdAt: string
