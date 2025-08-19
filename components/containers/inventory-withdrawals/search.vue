@@ -1,11 +1,20 @@
 <script setup lang="ts">
-import { getInitialInventoriesSearchData } from '~/stores/inventory-withdrawals'
 import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
 import { useInventorySearchQuery } from '~/composables/inventory-withdrawals/use-search-query'
+import dayjs from 'dayjs'
+
+const recordingStart = dayjs()
+  .subtract(1, 'month')
+  .startOf('month')
+  .format('YYYY-MM-DD')
+const recordingEnd = dayjs()
+  .subtract(1, 'month')
+  .endOf('month')
+  .format('YYYY-MM-DD')
 
 const searchConditions = ref<SearchConditions>({
-  recordingStart: '',
-  recordingEnd: '',
+  recordingStart: recordingStart,
+  recordingEnd: recordingEnd,
 })
 
 const router = useRouter()
@@ -60,5 +69,5 @@ const onSearch = async () => {
 </script>
 
 <template>
-  <UiInventoryWithdrawalsSearch v-model="searchConditions" @submit="onSearch" />
+  <UiInventoryWithdrawalsSearch v-model="recordingStart" @submit="onSearch" />
 </template>

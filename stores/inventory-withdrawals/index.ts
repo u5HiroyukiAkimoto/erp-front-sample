@@ -1,20 +1,7 @@
 import type { LocationQuery } from 'vue-router'
 import type { InventoryData } from '~/stores/inventory-withdrawals/types'
 import type { InventoryApiResponse } from '~/stores/inventory-withdrawals/types/api'
-import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
 import dayjs from 'dayjs'
-
-export const getInitialInventoriesSearchData = (): SearchConditions => {
-  const today = dayjs()
-  const startDate = today.subtract(1, 'month').startOf('month')
-  const endDate = today.subtract(1, 'month').endOf('month')
-  const formatDate = (date: dayjs.Dayjs): string => date.format('YYYY-MM-DD')
-
-  return {
-    recordingStart: formatDate(startDate),
-    recordingEnd: formatDate(endDate),
-  }
-}
 
 export const useInventoryStore = defineStore('inventory', () => {
   const { get } = useAuthenticatedFetch()
