@@ -2,6 +2,15 @@
 const snackbarStore = useSnackbarStore()
 const { visible, color, timeout, message } = storeToRefs(snackbarStore)
 const { hideMessage } = snackbarStore
+
+// ジョブ復元処理
+const { initializeJobs } = useJobRestore()
+
+// マウント時にジョブを復元
+onMounted(() => {
+  // 少し遅延させて確実に初期化を行う
+  setTimeout(initializeJobs, 500)
+})
 </script>
 
 <template>
@@ -22,7 +31,6 @@ const { hideMessage } = snackbarStore
 
         <div class="mt-20 p-4">
           <ContainersJobsManager />
-          <ContainersJobsRestoreManager />
 
           <slot />
         </div>
