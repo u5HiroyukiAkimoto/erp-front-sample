@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import dayjs from 'dayjs'
 import type { JobAlertProps } from './types'
 
 const props = withDefaults(defineProps<JobAlertProps>(), {
@@ -64,9 +63,6 @@ const handleDismiss = (jobId: string) => {
               </span>
             </div>
           </div>
-        </div>
-        <div class="text-xs opacity-60">
-          {{ dayjs(job.updatedAt).format('HH:mm:ss') }}
         </div>
       </div>
     </v-alert>
