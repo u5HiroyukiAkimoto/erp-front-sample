@@ -1,6 +1,6 @@
 # ジョブ管理システム（ポーリング機能）
 
-在庫 CSV アップロードなどの非同期処理をポーリングでステータス監視し、各ページ上部にアラート形式で状態を表示するためのシステムです。
+在庫 CSV アップロードなどの非同期処理をポーリングでステータス監視し、各ページ上部にアラート形式で状態を表示するためのシステムです。アクティブなジョブ（API フェッチ/ポーリング対象）がない場合は、アラート UI は表示されません。
 
 **🎯 主要機能**
 
@@ -65,8 +65,9 @@ plugins/
 
 - ページ遷移に影響されないポーリング管理
 - ジョブ ID ベースでのポーリング制御
-- 自動停止条件の設定
+- 自動停止条件の設定（COMPLETED/FAILED で停止）
 - 適切なクリーンアップ処理
+- 既定ポーリング間隔（startGlobalPolling のデフォルト）は 10000ms
 
 ### 4. ジョブ管理 Store (`stores/jobs/index.ts`)
 
@@ -88,7 +89,24 @@ plugins/
 
 ### 6. レイアウト統合
 
-`layouts/default.vue` で全ページ上部にアラート表示し、ジョブ復元機能を統合。
+`layouts/default.vue` で全ページ上部にアラート表示し、ジョブ復元機能を統合。アクティブなジョブがある時のみアラートを表示します。
+
+```vue
+<script setup lang="ts">
+const { initializeJobs } = useJobRestore()
+const jobStore = useJobStore()
+const { getJobCount } = storeToRefs(jobStore)
+
+onMounted(() => {
+  setTimeout(() => initializeJobs(), 500)
+})
+</script>
+
+<template>
+  <!-- アクティブジョブが1件以上のときのみ表示 -->
+  <ContainersJobsManager v-if="getJobCount.active > 0" />
+</template>
+```
 
 ## 使用方法
 
@@ -104,7 +122,8 @@ const handleUpload = async (file) => {
   const { jobId } = await uploadFile(file)
 
   // ジョブをstoreに追加（自動的にCookieに保存される）
-  addJob(jobId, `在庫CSV取込: ${file.name}`, 'PENDING')
+  // 第3引数は JobType。CSV 取込は 'INVENTORY_CSV'
+  addJob(jobId, `在庫CSV取込: ${file.name}`, 'INVENTORY_CSV')
 
   // ポーリング開始
   startInventoryJobPolling(jobId)
@@ -187,7 +206,7 @@ export const useMyFeaturePolling = () => {
       }
     }
 
-    startGlobalPolling(jobId, pollFunction, 3000)
+    startGlobalPolling(jobId, pollFunction, 10000)
   }
 
   const stopMyFeatureJobPolling = (jobId: string) => {
@@ -224,7 +243,9 @@ const COOKIE_OPTIONS = {
 
 ### ポーリング設定
 
-- `interval`: ポーリング間隔（デフォルト: 3000ms）
+- `interval`: ポーリング間隔
+  - グローバル既定値: 10000ms（`startGlobalPolling` のデフォルト引数）
+  - 機能ごとに上書き可能（在庫 CSV は 3000ms で指定）
 
 ### UI 設定
 
@@ -269,22 +290,11 @@ const COOKIE_OPTIONS = {
 - layout で管理するため、全ページで統一された表示
 - Cookie は 7 日間保持され、アクティブなジョブのみ保存される
 
-## 技術的改善点
+## 実装上の推奨
 
-### Before → After
-
-**コールバック方式** → **Watch 方式**
+### ジョブ状態の監視は watch を使用
 
 ```typescript
-// Before: コールバック登録が必要
-onMounted(() => {
-  onJobCompleted(handleJobCompleted)
-})
-onUnmounted(() => {
-  offJobCompleted(handleJobCompleted)
-})
-
-// After: watch で直接監視
 watch(
   () => getAllJobs.value,
   (newJobs, oldJobs) => {
@@ -294,12 +304,8 @@ watch(
 )
 ```
 
-**コンポーネント方式** → **Composable 方式**
+### 復元は Composable で統合
 
-```vue
-<!-- Before: 空のコンポーネント -->
-<template><div /></template>
-
-<!-- After: Composable で再利用可能 -->
+```ts
 const { initializeJobs } = useJobRestore()
 ```

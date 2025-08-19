@@ -31,7 +31,7 @@ export const useInventoryCsvPolling = () => {
       }
     }
 
-    // グローバルポーリングを開始
+    // グローバルポーリングを開始（在庫CSVは3秒間隔）
     startGlobalPolling(jobId, pollFunction, 3000)
   }
 

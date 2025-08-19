@@ -37,7 +37,7 @@ export const useJobStore = defineStore('job', () => {
   const startGlobalPolling = (
     jobId: string,
     pollFunction: () => Promise<void>,
-    interval: number = 3000
+    interval: number = 10000
   ) => {
     // 既に実行中の場合は停止
     stopGlobalPolling(jobId)
