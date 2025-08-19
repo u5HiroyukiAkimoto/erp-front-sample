@@ -17,8 +17,8 @@ const { getAllJobs } = storeToRefs(jobStore)
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
-// 自動削除のタイマー管理
-const autoRemoveTimers = ref<Map<string, NodeJS.Timeout>>(new Map())
+// 自動削除のタイマー管理（ブラウザでは setTimeout は number を返す）
+const autoRemoveTimers = ref<Map<string, number>>(new Map())
 
 // 以前に処理したジョブIDを記録（重複処理を防ぐため）
 const processedJobIds = ref<Set<string>>(new Set())
@@ -41,7 +41,7 @@ const handleJobCompleted = (jobId: string, status: string, title: string) => {
 
   // 自動削除の設定
   if (props.autoRemoveCompleted) {
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       removeJob(jobId)
       autoRemoveTimers.value.delete(jobId)
       processedJobIds.value.delete(jobId) // 削除時に処理済みマークも削除
@@ -75,7 +75,7 @@ watch(
 
 // コンポーネントのアンマウント時にタイマーをクリア
 onUnmounted(() => {
-  autoRemoveTimers.value.forEach((timer) => clearTimeout(timer))
+  autoRemoveTimers.value.forEach((timer) => window.clearTimeout(timer))
   autoRemoveTimers.value.clear()
   processedJobIds.value.clear()
 })
@@ -86,8 +86,8 @@ onUnmounted(() => {
 const handleDismissJob = (jobId: string) => {
   // 自動削除タイマーをクリア
   const timer = autoRemoveTimers.value.get(jobId)
-  if (timer) {
-    clearTimeout(timer)
+  if (timer !== undefined) {
+    window.clearTimeout(timer)
     autoRemoveTimers.value.delete(jobId)
   }
 
