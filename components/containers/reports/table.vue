@@ -11,7 +11,6 @@ const { loading } = toRefs(props)
 
 const reportStore = useReportStore()
 const { reports, selected } = storeToRefs(reportStore)
-const { changeSelectList } = reportStore
 
 const router = useRouter()
 const onClickRow = (item: ReportsData) => {
@@ -22,20 +21,15 @@ const onClickRow = (item: ReportsData) => {
   router.push(`/reports/${orderId}/${year}/${month}`)
 }
 
-const changeSelected = (newList: number[]) => {
-  changeSelectList(newList)
-}
-
 const BASE_PER_PAGE = 25
 </script>
 
 <template>
   <UiReportsTable
+    v-model="selected"
     :items="reports"
     :per-page="BASE_PER_PAGE"
     :loading
-    :selected-list="selected"
     @click="onClickRow"
-    @update:selected-list="changeSelected"
   />
 </template>

@@ -7,7 +7,7 @@ const reportStore = useReportStore()
 const { reports } = storeToRefs(reportStore)
 const {
   fetchReport,
-  changeSelectList,
+  resetSelectedList,
   postCompletionReport,
   deleteCompletionReport,
 } = reportStore
@@ -23,14 +23,11 @@ const hasIncompleteReports = computed(
 const fetching = defineModel<boolean>('loading', { default: false })
 
 const reportExecution = async () => {
-  // idを元に対象データを抽出する
   try {
-    // 成功時の処理
-    await postCompletionReport()
-    console.log('完成報告が完了しました。')
     fetching.value = true
+    await postCompletionReport()
     await fetchReport(router.currentRoute.value.query)
-    changeSelectList([])
+    resetSelectedList()
   } catch (error) {
     console.error('完成報告が失敗しました。:', error)
     showError('完成報告が失敗しました。', 5000)
@@ -40,14 +37,11 @@ const reportExecution = async () => {
 }
 
 const cancelReport = async () => {
-  // idを元に対象データを抽出する
   try {
-    // 成功時の処理
-    await deleteCompletionReport()
-    console.log('完成報告の取り消しが完了しました。')
     fetching.value = true
+    await deleteCompletionReport()
     await fetchReport(router.currentRoute.value.query)
-    changeSelectList([])
+    resetSelectedList()
   } catch (error) {
     console.error('完成報告の取り消しが失敗しました。:', error)
     showError('完成報告の取り消しが失敗しました。', 5000)

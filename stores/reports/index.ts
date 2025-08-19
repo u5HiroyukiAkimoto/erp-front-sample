@@ -101,30 +101,20 @@ export const useReportStore = defineStore('report', () => {
     }))
   }
 
-  const changeSelectList = (newList: ReportsData['id'][]) => {
-    selected.value = newList
+  const resetSelectedList = () => {
+    selected.value = []
   }
 
   const postCompletionReport = async () => {
-    try {
-      await post('/v1/finances/complete', {
-        finance_ids: selected.value,
-      })
-    } catch (error) {
-      console.error('完成報告の実行に失敗:', error)
-      throw error
-    }
+    await post('/v1/finances/complete', {
+      finance_ids: selected.value,
+    })
   }
 
   const deleteCompletionReport = async () => {
-    try {
-      await del('/v1/finances/complete', {
-        finance_ids: selected.value,
-      })
-    } catch (error) {
-      console.error('完成報告の取り消しに失敗:', error)
-      throw error
-    }
+    await del('/v1/finances/complete', {
+      finance_ids: selected.value,
+    })
   }
 
   return {
@@ -132,7 +122,7 @@ export const useReportStore = defineStore('report', () => {
     fetchReport,
     fetchReportsFromSearch,
     selected,
-    changeSelectList,
+    resetSelectedList,
     postCompletionReport,
     deleteCompletionReport,
   }

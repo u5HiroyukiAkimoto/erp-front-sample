@@ -7,16 +7,14 @@ type Props = {
   items: ReportsData[]
   perPage: number
   loading: boolean
-  selectedList: number[]
 }
 
-const { items, perPage, loading, selectedList } = defineProps<Props>()
+const { items, perPage, loading } = defineProps<Props>()
 
 const headers = REPORTS_TABLE_HEADERS
 
 type Emit = {
   click: [item: ReportsData]
-  'update:selected-list': [selectedList: number[]]
 }
 const emit = defineEmits<Emit>()
 
@@ -30,10 +28,7 @@ const pageText = (page: number, itemsPerPage: number) => {
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
 
-const selected = computed({
-  get: () => selectedList,
-  set: (val) => emit('update:selected-list', val),
-})
+const selected = defineModel<ReportsData['id'][]>()
 </script>
 
 <template>
