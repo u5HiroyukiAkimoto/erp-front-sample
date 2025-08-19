@@ -9,8 +9,11 @@ const searchConditions = ref<SearchConditions>({
 })
 
 const router = useRouter()
-const { setSearchConditionsFromQuery, buildQueryParams } =
-  useInventorySearchQuery()
+const {
+  setSearchConditionsFromQuery,
+  buildQueryParams,
+  searchConditionsToLocationQuery,
+} = useInventorySearchQuery()
 
 onMounted(async () => {
   setSearchConditionsFromQuery(
@@ -28,7 +31,7 @@ onMounted(async () => {
 })
 
 const inventoryStore = useInventoryStore()
-const { fetchInventoriesFromSearch } = inventoryStore
+const { fetchInventories } = inventoryStore
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -37,7 +40,8 @@ const fetching = defineModel<boolean>()
 const reFetchInventories = async () => {
   try {
     fetching.value = true
-    await fetchInventoriesFromSearch(searchConditions.value)
+    const query = searchConditionsToLocationQuery(searchConditions.value)
+    await fetchInventories(query)
   } catch (error) {
     handleApiError(error, '在庫データの再取得に失敗しました。')
   } finally {

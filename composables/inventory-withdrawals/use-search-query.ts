@@ -4,6 +4,25 @@ import type { SearchConditions } from '~/components/containers/inventory-withdra
 import type { GetInventoriesParams } from '~/stores/inventory-withdrawals/types/api'
 
 export const useInventorySearchQuery = () => {
+  // SearchConditionsをLocationQueryに変換する関数
+  const searchConditionsToLocationQuery = (
+    searchConditions: SearchConditions
+  ): LocationQuery => {
+    const query: LocationQuery = {}
+
+    if (searchConditions.recordingStart) {
+      query['recording-start'] = dayjs(searchConditions.recordingStart).format(
+        'YYYY-MM-DD'
+      )
+    }
+    if (searchConditions.recordingEnd) {
+      query['recording-end'] = dayjs(searchConditions.recordingEnd).format(
+        'YYYY-MM-DD'
+      )
+    }
+
+    return query
+  }
   // APIクエリパラメータキーからSearchConditionsキーへのマッピング
   const apiToSearchMap: { [apiParam: string]: keyof SearchConditions } = {
     'recording-start': 'recordingStart',
@@ -127,5 +146,6 @@ export const useInventorySearchQuery = () => {
   return {
     buildQueryParams,
     setSearchConditionsFromQuery,
+    searchConditionsToLocationQuery,
   }
 }

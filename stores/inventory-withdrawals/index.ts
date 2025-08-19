@@ -1,9 +1,6 @@
 import type { LocationQuery } from 'vue-router'
 import type { InventoryData } from '~/stores/inventory-withdrawals/types'
-import type {
-  GetInventoriesParams,
-  InventoryApiResponse,
-} from '~/stores/inventory-withdrawals/types/api'
+import type { InventoryApiResponse } from '~/stores/inventory-withdrawals/types/api'
 import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
 import dayjs from 'dayjs'
 
@@ -24,73 +21,21 @@ export const useInventoryStore = defineStore('inventory', () => {
   const inventories = ref<InventoryData[]>([])
 
   const fetchInventories = async (query?: LocationQuery) => {
+    const today = dayjs()
+    const currentMonthStart = today.startOf('month').format('YYYY-MM-DD')
+    const currentMonthEnd = today.endOf('month').format('YYYY-MM-DD')
+
     const params = {
       ...query,
     }
 
-    const response = await get<InventoryApiResponse[]>(
-      '/v1/inventory-withdrawals',
-      {
-        params,
-      }
-    )
-
-    inventories.value = response.map((inventory) => ({
-      id: Number(inventory.id),
-      orderId: inventory.order.id,
-      orderCode: inventory.order.code,
-      orderName: inventory.order.name,
-      siteId: inventory.order.site_id,
-      employeeId: inventory.order.employee_id,
-      isSbRelated: inventory.order.is_sb_related,
-      orderStatusId: inventory.order.order_status_id,
-      projectId: inventory.order.project.id,
-      projectName: inventory.order.project.name,
-      projectCode: inventory.order.project.code,
-      departmentId: inventory.order.project.department.id,
-      departmentName: inventory.order.project.department.name,
-      departmentCode: inventory.order.project.department.code,
-      departmentAbbreviation: inventory.order.project.department.abbreviation,
-      amountPreTax: inventory.amount_pre_tax,
-      recordingDate: inventory.recording_date,
-      lastName: inventory.last_name,
-      firstName: inventory.first_name,
-      categoryId: inventory.category_id,
-      remarks: inventory.remarks,
-      createdAt: inventory.created_at,
-      updatedAt: inventory.updated_at,
-    }))
-  }
-
-  const fetchInventoriesFromSearch = async (
-    searchConditions: SearchConditions
-  ) => {
-    const fieldMapping: Record<
-      keyof SearchConditions,
-      keyof GetInventoriesParams
-    > = {
-      recordingStart: 'recording-start',
-      recordingEnd: 'recording-end',
+    // クエリパラメータが空の場合、当月の開始日・終了日を設定
+    if (!params['recording-start']) {
+      params['recording-start'] = currentMonthStart
     }
-
-    const params: GetInventoriesParams = {
-      'recording-start': '',
-      'recording-end': '',
+    if (!params['recording-end']) {
+      params['recording-end'] = currentMonthEnd
     }
-
-    Object.entries(searchConditions).forEach(([key, value]) => {
-      if (value) {
-        const apiKey = fieldMapping[key as keyof SearchConditions]
-        if (apiKey) {
-          // valueを日付ならYYYY-MM-DD形式に変換する
-          if (key === 'recordingStart' || key === 'recordingEnd') {
-            params[apiKey] = dayjs(value).format('YYYY-MM-DD')
-          } else {
-            params[apiKey] = value
-          }
-        }
-      }
-    })
 
     const response = await get<InventoryApiResponse[]>(
       '/v1/inventory-withdrawals',
@@ -129,6 +74,5 @@ export const useInventoryStore = defineStore('inventory', () => {
   return {
     inventories,
     fetchInventories,
-    fetchInventoriesFromSearch,
   }
 })
