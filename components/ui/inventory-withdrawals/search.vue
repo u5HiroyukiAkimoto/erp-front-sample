@@ -1,8 +1,7 @@
 <script setup lang="ts">
 const emit = defineEmits(['submit'])
-
-const recordingStart = defineModel<string | null>('recordingStart', {
-  default: null,
+const recordingStart = defineModel<string>('recordingStart', {
+  default: '',
 })
 
 const handleSubmit = () => {
@@ -16,7 +15,7 @@ const handleSubmit = () => {
       <!-- 月選択 -->
       <v-col cols="12" md="4">
         <UiFormMonthSelect
-          v-model="recordingStart"
+          v-model:start="recordingStart"
           label="検索月選択"
           tooltip="検索月を選択してください"
           placeholder="月を選択"
