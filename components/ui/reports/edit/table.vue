@@ -9,6 +9,16 @@ type Props = {
 }
 
 const { records, loading = false } = defineProps<Props>()
+
+type Emits = {
+  editRemarks: [id: number]
+}
+const emit = defineEmits<Emits>()
+const editFlag = ref(false)
+const editRemarks = (id: number) => {
+  emit('editRemarks', id)
+  editFlag.value = false
+}
 </script>
 
 <template>
@@ -84,5 +94,39 @@ const { records, loading = false } = defineProps<Props>()
         dayjs(item.recordingDate).format('YYYY/MM')
       }}</span>
     </template>
+
+    <template #[`item.remarks`]="{ item }">
+      <template v-if="editFlag">
+        <div class="flex items-center py-2">
+          <v-textarea
+            v-model="item.remarks"
+            color="primaryDark"
+            variant="outlined"
+            auto-grow
+            class="flex-grow"
+          />
+          <font-awesome-icon
+            class="ml-1 text-primary-dark"
+            icon="fas fa-floppy-disk"
+            @click="editRemarks(item.id)"
+          />
+        </div>
+      </template>
+
+      <template v-else>
+        {{ item.remarks }}
+        <font-awesome-icon
+          class="ml-1 text-primary-dark"
+          icon="fas fa-pen-to-square"
+          @click="editFlag = true"
+        />
+      </template>
+    </template>
   </v-data-table>
 </template>
+
+<style scoped>
+:deep(.v-input__details) {
+  display: none;
+}
+</style>
