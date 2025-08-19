@@ -9,20 +9,16 @@ export const useInspectionValidation = () => {
    */
   const validationRules = {
     materialCost: (value: number | '') =>
-      (typeof value === 'number' && value >= 0) ||
-      value !== '' ||
+      (value !== '' && !isNaN(Number(value)) && Number(value) >= 0) ||
       '0以上の値を入力してください',
     outsourcingCost: (value: number | '') =>
-      (typeof value === 'number' && value >= 0) ||
-      value !== '' ||
+      (value !== '' && !isNaN(Number(value)) && Number(value) >= 0) ||
       '0以上の値を入力してください',
     materialCumulative: (value: number | '') =>
-      (typeof value === 'number' && value >= 0) ||
-      value !== '' ||
+      (value !== '' && !isNaN(Number(value)) && Number(value) >= 0) ||
       '0以上の値を入力してください',
     outsourcingCumulative: (value: number | '') =>
-      (typeof value === 'number' && value >= 0) ||
-      value !== '' ||
+      (value !== '' && !isNaN(Number(value)) && Number(value) >= 0) ||
       '0以上の値を入力してください',
   }
 
