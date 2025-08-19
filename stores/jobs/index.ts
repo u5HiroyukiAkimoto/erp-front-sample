@@ -8,9 +8,6 @@ import dayjs from 'dayjs'
 export const useJobStore = defineStore('job', () => {
   const jobs = ref<Map<string, JobData>>(new Map())
 
-  // ジョブ完了時のコールバック関数を管理
-  const completionCallbacks = ref<Array<(job: JobData) => void>>([])
-
   // グローバルポーリング管理
   const activePollings = ref<Map<string, NodeJS.Timeout>>(new Map())
 
@@ -81,23 +78,6 @@ export const useJobStore = defineStore('job', () => {
   }
 
   /**
-   * ジョブ完了コールバックを登録
-   */
-  const onJobCompleted = (callback: (job: JobData) => void) => {
-    completionCallbacks.value.push(callback)
-  }
-
-  /**
-   * ジョブ完了コールバックを削除
-   */
-  const offJobCompleted = (callback: (job: JobData) => void) => {
-    const index = completionCallbacks.value.indexOf(callback)
-    if (index > -1) {
-      completionCallbacks.value.splice(index, 1)
-    }
-  }
-
-  /**
    * ジョブを追加する
    */
   const addJob = (
@@ -125,8 +105,6 @@ export const useJobStore = defineStore('job', () => {
   const updateJobStatus = (jobResult: JobResult) => {
     const existingJob = jobs.value.get(jobResult.jobId)
     if (existingJob) {
-      const wasActive =
-        existingJob.status === 'PENDING' || existingJob.status === 'PROCESSING'
       const updatedJob = {
         ...existingJob,
         status: jobResult.status,
@@ -138,14 +116,6 @@ export const useJobStore = defineStore('job', () => {
 
       // cookieに保存
       saveJobsToCookie(Array.from(jobs.value.values()))
-
-      // 実行中から完了状態に変わった場合、コールバックを実行
-      if (
-        wasActive &&
-        (jobResult.status === 'COMPLETED' || jobResult.status === 'FAILED')
-      ) {
-        completionCallbacks.value.forEach((callback) => callback(updatedJob))
-      }
     }
   }
 
@@ -218,8 +188,6 @@ export const useJobStore = defineStore('job', () => {
     getJob,
     getJobCount,
     clearCompletedJobs,
-    onJobCompleted,
-    offJobCompleted,
     startGlobalPolling,
     stopGlobalPolling,
     stopAllGlobalPolling,

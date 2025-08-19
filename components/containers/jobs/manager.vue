@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { JobManagerProps, JobCompletedEvent } from './types'
+import type { JobManagerProps } from './types'
 
 /**
  * ジョブ管理Containerコンポーネント
@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<JobManagerProps>(), {
 })
 
 const jobStore = useJobStore()
-const { removeJob, onJobCompleted, offJobCompleted } = jobStore
+const { removeJob } = jobStore
 const { getAllJobs } = storeToRefs(jobStore)
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
@@ -20,37 +20,64 @@ const { showSuccess, showError } = snackbarStore
 // 自動削除のタイマー管理
 const autoRemoveTimers = ref<Map<string, NodeJS.Timeout>>(new Map())
 
+// 以前に処理したジョブIDを記録（重複処理を防ぐため）
+const processedJobIds = ref<Set<string>>(new Set())
+
 /**
  * ジョブが完了した時の処理
  */
-const handleJobCompleted = (job: JobCompletedEvent) => {
-  if (job.status === 'COMPLETED') {
-    showSuccess(`${job.title}が完了しました`)
-  } else if (job.status === 'FAILED') {
-    showError(`${job.title}が失敗しました`)
+const handleJobCompleted = (jobId: string, status: string, title: string) => {
+  // 既に処理済みの場合はスキップ
+  if (processedJobIds.value.has(jobId)) return
+
+  if (status === 'COMPLETED') {
+    showSuccess(`${title}が完了しました`)
+  } else if (status === 'FAILED') {
+    showError(`${title}が失敗しました`)
   }
+
+  // 処理済みとしてマーク
+  processedJobIds.value.add(jobId)
 
   // 自動削除の設定
   if (props.autoRemoveCompleted) {
     const timer = setTimeout(() => {
-      removeJob(job.jobId)
-      autoRemoveTimers.value.delete(job.jobId)
+      removeJob(jobId)
+      autoRemoveTimers.value.delete(jobId)
+      processedJobIds.value.delete(jobId) // 削除時に処理済みマークも削除
     }, props.autoRemoveDelay)
 
-    autoRemoveTimers.value.set(job.jobId, timer)
+    autoRemoveTimers.value.set(jobId, timer)
   }
 }
 
-// ジョブ完了イベントをリッスン
-onMounted(() => {
-  onJobCompleted(handleJobCompleted)
-})
+// ジョブの状態変化を監視
+watch(
+  () => getAllJobs.value,
+  (newJobs, oldJobs) => {
+    // 新しく完了したジョブを検出
+    newJobs.forEach((job) => {
+      if (job.status === 'COMPLETED' || job.status === 'FAILED') {
+        // 以前の状態と比較して、新しく完了したジョブかチェック
+        const oldJob = oldJobs?.find((old) => old.jobId === job.jobId)
+        const wasActive =
+          oldJob &&
+          (oldJob.status === 'PENDING' || oldJob.status === 'PROCESSING')
 
-// コンポーネントのアンマウント時にイベントリスナーとタイマーをクリア
+        if (wasActive) {
+          handleJobCompleted(job.jobId, job.status, job.title)
+        }
+      }
+    })
+  },
+  { deep: true }
+)
+
+// コンポーネントのアンマウント時にタイマーをクリア
 onUnmounted(() => {
-  offJobCompleted(handleJobCompleted)
   autoRemoveTimers.value.forEach((timer) => clearTimeout(timer))
   autoRemoveTimers.value.clear()
+  processedJobIds.value.clear()
 })
 
 /**
