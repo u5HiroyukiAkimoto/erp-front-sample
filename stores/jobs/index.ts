@@ -15,7 +15,7 @@ export const useJobStore = defineStore('job', () => {
   const jobs = ref<Map<string, JobData>>(new Map())
 
   // グローバルポーリング管理
-  const activePollings = ref<Map<string, NodeJS.Timeout>>(new Map())
+  const activePollings = ref<Map<string, number>>(new Map())
 
   // Cookie管理
   const { saveJobsToCookie, removeJobFromCookie, getJobsFromCookie } =
@@ -49,7 +49,10 @@ export const useJobStore = defineStore('job', () => {
         // ジョブがまだアクティブな場合は継続
         const job = getJob(jobId)
         if (job && (job.status === 'PENDING' || job.status === 'PROCESSING')) {
-          const timeoutId = setTimeout(poll, interval)
+          const timeoutId = window.setTimeout(
+            poll,
+            interval
+          ) as unknown as number
           activePollings.value.set(jobId, timeoutId)
         } else {
           // 完了または失敗の場合は停止
@@ -69,17 +72,16 @@ export const useJobStore = defineStore('job', () => {
    */
   const stopGlobalPolling = (jobId: string) => {
     const timeoutId = activePollings.value.get(jobId)
-    if (timeoutId) {
-      clearTimeout(timeoutId)
-      activePollings.value.delete(jobId)
-    }
+    if (timeoutId === undefined) return
+    window.clearTimeout(timeoutId)
+    activePollings.value.delete(jobId)
   }
 
   /**
    * 全てのグローバルポーリングを停止する
    */
   const stopAllGlobalPolling = () => {
-    activePollings.value.forEach((timeoutId) => clearTimeout(timeoutId))
+    activePollings.value.forEach((timeoutId) => window.clearTimeout(timeoutId))
     activePollings.value.clear()
   }
 
