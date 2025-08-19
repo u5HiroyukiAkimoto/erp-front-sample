@@ -86,16 +86,11 @@ export const useJobStore = defineStore('job', () => {
   /**
    * ジョブを追加する
    */
-  const addJob = (
-    jobId: string,
-    title: string,
-    type: JobType,
-    status: JobStatus = 'PENDING'
-  ) => {
+  const addJob = (jobId: string, title: string, type: JobType) => {
     const now = dayjs().toISOString()
     const jobData = {
       jobId,
-      status,
+      status: 'PENDING' as JobStatus,
       type,
       title,
       createdAt: now,
