@@ -11,6 +11,8 @@ withDefaults(defineProps<Props>(), {
   loading: false,
 })
 
+const { formatInventoryCategoryType } = useTableInventoryFormatters()
+
 // 詳細内訳の表示状態
 const showDetails = ref(false)
 
@@ -27,7 +29,8 @@ const toggleDetails = () => {
 <template>
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
     <v-icon icon="mdi-package-variant" color="orange" size="20" />
-    当月分の在庫引き充て処理（材料費）- {{ formatYearMonth(summary.processedMonth) }}
+    当月分の在庫引き充て処理（材料費）-
+    {{ formatYearMonth(summary.processedMonth) }}
   </h3>
 
   <div class="border rounded">
@@ -85,10 +88,9 @@ const toggleDetails = () => {
           <div v-if="showDetails" class="mt-3">
             <div class="mb-3 bg-gray-100 px-2 pt-1 rounded">
               <v-row dense>
-                <v-col cols="4">材料名</v-col>
-                <v-col cols="2">数量</v-col>
-                <v-col cols="2">単位</v-col>
+                <v-col cols="4">カテゴリー</v-col>
                 <v-col cols="4">金額（税抜き）</v-col>
+                <v-col cols="4">備考</v-col>
               </v-row>
               <v-divider class="mt-2" />
             </div>
@@ -109,24 +111,7 @@ const toggleDetails = () => {
                       color="orange"
                       size="14"
                     />
-                    {{ item.materialName }}
-                  </div>
-                </v-col>
-
-                <!-- 数量 -->
-                <v-col cols="2">
-                  <div class="p-2 bg-gray-50 rounded text-sm text-right">
-                    {{ item.quantity ? item.quantity.toLocaleString() : '-' }}
-                  </div>
-                </v-col>
-
-                <!-- 単位 -->
-                <v-col cols="2">
-                  <div
-                    class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
-                  >
-                    <v-icon icon="mdi-ruler" color="blue-grey" size="14" />
-                    {{ item.unit || '-' }}
+                    {{ formatInventoryCategoryType(item.categoryId) }}
                   </div>
                 </v-col>
 
@@ -136,6 +121,15 @@ const toggleDetails = () => {
                     class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
                   >
                     {{ item.amount.toLocaleString() }}円
+                  </div>
+                </v-col>
+
+                <!-- 備考 -->
+                <v-col cols="4">
+                  <div
+                    class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
+                  >
+                    {{ item.remarks }}
                   </div>
                 </v-col>
               </v-row>

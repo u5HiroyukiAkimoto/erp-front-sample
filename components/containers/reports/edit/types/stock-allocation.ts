@@ -1,13 +1,14 @@
+import type { InventoryCategory } from '~/stores/inventory-withdrawals/types/api'
+
 /**
  * 在庫引き充て処理（材料費）の項目
  */
 export type StockAllocationItem = {
   id: string
   processedDate: string // 処理月
-  materialName: string // 材料名
+  categoryId: InventoryCategory // カテゴリーID
   amount: number // 金額（税抜き）
-  quantity?: number // 数量
-  unit?: string // 単位
+  remarks: string // 備考
 }
 
 /**
