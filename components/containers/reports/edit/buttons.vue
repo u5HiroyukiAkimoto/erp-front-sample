@@ -12,6 +12,11 @@ const { completeConstruction, cancelCompletion, fetchConstructionFinancial } =
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
+const route = useRoute()
+const orderId = route.params.order_id as string
+const year = route.params.year as string
+const month = route.params.month as string
+
 // ローディング状態
 const isSubmitting = ref(false)
 const isCanceling = ref(false)
@@ -26,7 +31,7 @@ const reset = async () => {
     await cancelCompletion(completedRecords.value[0].id)
 
     // データを再取得して状態を更新
-    await fetchConstructionFinancial()
+    await fetchConstructionFinancial({ orderId, year, month })
 
     showSuccess('完成報告を取り消しました')
   } catch (error) {
@@ -47,7 +52,7 @@ const submit = async () => {
     await completeConstruction(pendingRecords.value[0].id)
 
     // データを再取得して状態を更新
-    await fetchConstructionFinancial()
+    await fetchConstructionFinancial({ orderId, year, month })
 
     showSuccess('完成報告をしました')
   } catch (error) {
