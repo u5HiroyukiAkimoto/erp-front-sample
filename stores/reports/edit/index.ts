@@ -2,7 +2,7 @@ import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
-  const { get } = useAuthenticatedFetch()
+  const { get, post } = useAuthenticatedFetch()
 
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
@@ -90,6 +90,13 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     constructionFinancial.value = []
   }
 
+  // 備考欄の更新
+  const updateRemarks = async (id: number, remarks: string) => {
+    await post(`/v1/finances/${id}/remarks`, {
+      remarks,
+    })
+  }
+
   return {
     constructionFinancial,
     pendingRecords,
@@ -99,5 +106,6 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     hasCompletedRecords,
     fetchConstructionFinancial,
     resetStore,
+    updateRemarks,
   }
 })
