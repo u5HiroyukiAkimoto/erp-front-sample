@@ -50,7 +50,7 @@ export const useInspectionStore = defineStore('inspection', () => {
   }
 
   /**
-   * フォームデータをリセット
+   * フォームデータをセット
    */
   const setForm = (targetRecord: InspectionFormData) => {
     inspectionForm.value = {
