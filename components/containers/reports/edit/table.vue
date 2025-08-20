@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 type Props = {
@@ -13,6 +14,14 @@ const route = useRoute()
 const orderId = route.params.order_id as string
 const year = route.params.year as string
 const month = route.params.month as string
+
+// 当月（ex. 入力日が8月だったら、7月）だったらremarks-editableをtrueにする
+const isRemarksEditable = computed(() => {
+  // 当月にするため1月ず前の月を比較
+  const currentDate = dayjs().subtract(1, 'month')
+  const inputDate = dayjs(`${year}-${month}-01`)
+  return currentDate.isSame(inputDate, 'month')
+})
 
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
@@ -52,7 +61,7 @@ const editRemarks = async (id: number) => {
   <UiReportsEditTable
     :records
     :loading
-    :remarks-editable="true"
+    :remarks-editable="isRemarksEditable"
     @edit-remarks="editRemarks"
   />
 </template>
