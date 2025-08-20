@@ -50,6 +50,18 @@ export const useInspectionStore = defineStore('inspection', () => {
   }
 
   /**
+   * フォームデータをリセット
+   */
+  const setForm = (targetRecord: InspectionFormData) => {
+    inspectionForm.value = {
+      materialCost: targetRecord?.materialCost || 0,
+      materialCumulative: targetRecord?.materialCumulative || 0,
+      outsourcingCost: targetRecord?.outsourcingCost || 0,
+      outsourcingCumulative: targetRecord?.outsourcingCumulative || 0,
+    }
+  }
+
+  /**
    * ストア全体をリセット
    */
   const resetStore = () => {
@@ -64,5 +76,6 @@ export const useInspectionStore = defineStore('inspection', () => {
     updateInspection,
     resetForm,
     resetStore,
+    setForm,
   }
 })

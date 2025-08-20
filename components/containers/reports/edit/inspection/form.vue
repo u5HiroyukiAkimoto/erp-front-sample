@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const inspectionStore = useInspectionStore()
 const { inspectionForm } = storeToRefs(inspectionStore)
-const { updateInspection } = inspectionStore
+const { updateInspection, setForm } = inspectionStore
 
 const reportEditStore = useReportEditStore()
 const { pendingRecords } = storeToRefs(reportEditStore)
@@ -41,6 +41,7 @@ const handleCancel = () => {
 
 const currentValues = computed(() => {
   const firstRecord = pendingRecords.value[0]
+  setForm(firstRecord)
   return {
     materialCost: firstRecord?.materialCost || 0,
     materialCumulative: firstRecord?.materialCumulative || 0,
