@@ -1,10 +1,9 @@
 <script setup lang="ts">
 const reportEditStore = useReportEditStore()
 const {
-  hasPendingRecords,
-  hasCompletedRecords,
   pendingRecords,
-  completedRecords,
+  hasCompletedPendingRecords,
+  hasIncompletePendingRecords,
 } = storeToRefs(reportEditStore)
 const { completeConstruction, cancelCompletion, fetchConstructionFinancial } =
   reportEditStore
@@ -22,13 +21,16 @@ const isSubmitting = ref(false)
 const isCanceling = ref(false)
 
 const reset = async () => {
-  if (!hasCompletedRecords.value) return
+  if (!hasCompletedPendingRecords.value) return
 
   try {
     isCanceling.value = true
 
-    // 完成済みレコードに対して完成取り消しを実行
-    await cancelCompletion(completedRecords.value[0].id)
+    // 完了済みのpendingレコードに対して完成取り消しを実行
+    const completedRecord = pendingRecords.value.find((record) => record.isDone)
+    if (completedRecord) {
+      await cancelCompletion(completedRecord.id)
+    }
 
     // データを再取得して状態を更新
     await fetchConstructionFinancial({ orderId, year, month })
@@ -43,13 +45,18 @@ const reset = async () => {
 }
 
 const submit = async () => {
-  if (!hasPendingRecords.value) return
+  if (!hasIncompletePendingRecords.value) return
 
   try {
     isSubmitting.value = true
 
-    // 未完成レコードに対して完成報告を実行
-    await completeConstruction(pendingRecords.value[0].id)
+    // 未完了のpendingレコードに対して完成報告を実行
+    const incompleteRecord = pendingRecords.value.find(
+      (record) => !record.isDone
+    )
+    if (incompleteRecord) {
+      await completeConstruction(incompleteRecord.id)
+    }
 
     // データを再取得して状態を更新
     await fetchConstructionFinancial({ orderId, year, month })
@@ -68,7 +75,7 @@ const submit = async () => {
   <div class="flex justify-end items-center gap-2">
     <v-btn
       color="error"
-      :disabled="!hasCompletedRecords || isCanceling"
+      :disabled="!hasCompletedPendingRecords || isCanceling"
       :loading="isCanceling"
       @click="reset"
     >
@@ -77,7 +84,7 @@ const submit = async () => {
 
     <v-btn
       color="success"
-      :disabled="!hasPendingRecords || isSubmitting"
+      :disabled="!hasIncompletePendingRecords || isSubmitting"
       :loading="isSubmitting"
       @click="submit"
     >

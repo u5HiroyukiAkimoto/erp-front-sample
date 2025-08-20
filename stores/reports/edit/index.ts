@@ -26,6 +26,16 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 仕掛処理後のレコードが存在するかどうか
   const hasCompletedRecords = computed(() => completedRecords.value.length > 0)
 
+  // 仕掛処理前のレコードの中で完了済みのレコードが存在するかどうか
+  const hasCompletedPendingRecords = computed(() =>
+    pendingRecords.value.some((record) => record.isDone)
+  )
+
+  // 仕掛処理前のレコードの中で未完了のレコードが存在するかどうか
+  const hasIncompletePendingRecords = computed(() =>
+    pendingRecords.value.some((record) => !record.isDone)
+  )
+
   // APIレスポンスを内部型に変換
   const transformApiResponse = (
     apiData: GetConstructionFinancialApiResponse
@@ -107,6 +117,8 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     hasRecords,
     hasPendingRecords,
     hasCompletedRecords,
+    hasCompletedPendingRecords,
+    hasIncompletePendingRecords,
     fetchConstructionFinancial,
     resetStore,
     completeConstruction,
