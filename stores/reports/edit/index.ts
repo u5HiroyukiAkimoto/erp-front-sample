@@ -64,10 +64,10 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }) => {
     try {
       // パラメータに応じてクエリパラメータを構築
-      const queryParams: { financial_id?: string; recording_date?: string } = {}
-      if (params?.orderId) queryParams['financial_id'] = params.orderId
+      const queryParams: { 'order-id'?: string; 'recording-date'?: string } = {}
+      if (params?.orderId) queryParams['order-id'] = params.orderId
       if (params?.year && params?.month)
-        queryParams['recording_date'] = params.year + '-' + params.month + '-01'
+        queryParams['recording-date'] = params.year + '-' + params.month + '-01'
 
       const response = await get<GetConstructionFinancialApiResponse>(
         '/v1/finances',
