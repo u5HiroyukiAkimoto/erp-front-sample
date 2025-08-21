@@ -4,7 +4,7 @@ const { inspectionForm } = storeToRefs(inspectionStore)
 const { updateInspection } = inspectionStore
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords } = storeToRefs(reportEditStore)
+const { sourceRecords } = storeToRefs(reportEditStore)
 
 const { showError, showSuccess } = useSnackbarStore()
 
@@ -18,17 +18,15 @@ const loading = defineModel('loading', {
   default: false,
 })
 
-// 保存処理
 const handleSave = async () => {
   loading.value = true
   try {
     const params = {
       orderId,
-      date: `${year}-${month}-01`, // 年月から日付を生成
+      date: `${year}-${month}-01`,
     }
     await updateInspection(params)
     showSuccess('仕掛処理を保存しました', 3000)
-    // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     console.error('保存に失敗しました:', error)
@@ -37,25 +35,15 @@ const handleSave = async () => {
   loading.value = false
 }
 
-// キャンセル処理
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
-
-const currentValues = computed(() => {
-  const firstRecord = pendingRecords.value[0]
-  return {
-    materialCumulative: firstRecord?.materialCumulative || 0,
-    outsourcingCumulative: firstRecord?.outsourcingCumulative || 0,
-  }
-})
 </script>
 
 <template>
   <UiReportsEditInspectionForm
     :items="inspectionForm"
-    :current-material-cumulative="currentValues.materialCumulative"
-    :current-outsourcing-cumulative="currentValues.outsourcingCumulative"
+    :current-values="sourceRecords[0]"
     :is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"

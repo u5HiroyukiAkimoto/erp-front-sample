@@ -16,7 +16,7 @@ useYearMonthRedirect(
 const { redirectIfNotCurrentMonth } = useCurrentMonthValidation()
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords } = storeToRefs(reportEditStore)
+const { sourceRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
@@ -55,7 +55,7 @@ const fetchConstructionFinancialData = async () => {
 }
 
 const reportName = computed(
-  () => `オーダーID: ${pendingRecords.value[0]?.orderId}`
+  () => `オーダーID: ${sourceRecords.value[0]?.orderId}`
 )
 </script>
 
