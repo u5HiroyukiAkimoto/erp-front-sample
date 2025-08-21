@@ -4,10 +4,12 @@ import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
 withDefaults(defineProps<InspectionFormProps>(), {
-  currentMaterialCost: 0,
-  currentOutsourcingCost: 0,
-  currentMaterialCumulative: 0,
-  currentOutsourcingCumulative: 0,
+  currentValues: () => ({
+    materialCost: 0,
+    materialCumulative: 0,
+    outsourcingCost: 0,
+    outsourcingCumulative: 0,
+  }),
 })
 
 const isLoading = defineModel<boolean>('isLoading', {
@@ -44,20 +46,23 @@ const handleSave = () => {
   <div>
     <v-form v-model="formValid" @submit.prevent="handleSave">
       <div
-        v-if="currentMaterialCumulative > 0 || currentOutsourcingCumulative > 0"
+        v-if="
+          currentValues.materialCost > 0 ||
+          currentValues.outsourcingCumulative > 0
+        "
         class="mt-4"
       >
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
               現在の外注費当月:
-              {{ formatCurrency(currentOutsourcingCost) }}円
+              {{ formatCurrency(currentValues.outsourcingCost) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
               現在の材料費当月:
-              {{ formatCurrency(currentMaterialCost) }}円
+              {{ formatCurrency(currentValues.materialCost) }}円
             </div>
           </v-col>
         </v-row>
@@ -102,13 +107,13 @@ const handleSave = () => {
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
               現在の外注費累計:
-              {{ formatCurrency(currentOutsourcingCumulative) }}円
+              {{ formatCurrency(currentValues.outsourcingCumulative) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
               現在の材料費累計:
-              {{ formatCurrency(currentMaterialCumulative) }}円
+              {{ formatCurrency(currentValues.materialCumulative) }}円
             </div>
           </v-col>
         </v-row>

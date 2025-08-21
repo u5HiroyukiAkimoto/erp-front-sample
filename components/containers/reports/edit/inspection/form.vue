@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const inspectionStore = useInspectionStore()
 const { inspectionForm } = storeToRefs(inspectionStore)
-const { updateInspection, setForm } = inspectionStore
+const { updateInspection } = inspectionStore
 
 const reportEditStore = useReportEditStore()
 const { pendingRecords } = storeToRefs(reportEditStore)
@@ -41,7 +41,6 @@ const handleCancel = () => {
 
 const currentValues = computed(() => {
   const firstRecord = pendingRecords.value[0]
-  setForm(firstRecord)
   return {
     materialCost: firstRecord?.materialCost || 0,
     materialCumulative: firstRecord?.materialCumulative || 0,
@@ -54,10 +53,7 @@ const currentValues = computed(() => {
 <template>
   <UiReportsEditInspectionForm
     :items="inspectionForm"
-    :current-material-cost="currentValues.materialCost"
-    :current-material-cumulative="currentValues.materialCumulative"
-    :current-outsourcing-cost="currentValues.outsourcingCost"
-    :current-outsourcing-cumulative="currentValues.outsourcingCumulative"
+    :current-values="currentValues"
     :is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"
