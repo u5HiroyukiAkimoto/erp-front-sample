@@ -24,7 +24,35 @@ export const useCurrentMonthValidation = () => {
     return targetMonth.isSame(currentMonth, 'month')
   }
 
+  /**
+   * 当月でない場合に詳細画面にリダイレクトする
+   * @param year 年（文字列）
+   * @param month 月（文字列）
+   * @param orderId オーダーID（文字列）
+   */
+  const redirectIfNotCurrentMonth = (
+    year: string,
+    month: string,
+    orderId: string
+  ) => {
+    if (!isCurrentMonth(year, month)) {
+      const snackbarStore = useSnackbarStore()
+      const currentMonth = dayjs().subtract(1, 'month')
+      const currentMonthText = currentMonth.format('YYYY年M月')
+
+      snackbarStore.showError(
+        `編集は当月（${currentMonthText}）のデータのみ可能です。`,
+        5000
+      )
+
+      navigateTo(`/reports/${orderId}/${year}/${month}`)
+      return true
+    }
+    return false
+  }
+
   return {
     isCurrentMonth,
+    redirectIfNotCurrentMonth,
   }
 }

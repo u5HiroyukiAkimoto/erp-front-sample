@@ -12,8 +12,15 @@ useYearMonthRedirect(
   `/reports/${orderId}/${year}/${month}/inspection/edit`
 )
 
-// MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
+// 当月チェックとリダイレクト
+const { redirectIfNotCurrentMonth } = useCurrentMonthValidation()
+
 onMounted(async () => {
+  // 当月でない場合はリダイレクト
+  const shouldRedirect = redirectIfNotCurrentMonth(year, month, orderId)
+  if (shouldRedirect) return
+
+  // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
   route.meta.breadcrumbs = [
     {
       title: '完成未成報告書一覧',
@@ -27,6 +34,7 @@ onMounted(async () => {
       title: '仕掛処理編集',
     },
   ]
+  await fetchConstructionFinancialData()
 })
 
 const reportEditStore = useReportEditStore()

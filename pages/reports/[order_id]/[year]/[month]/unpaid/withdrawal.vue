@@ -11,12 +11,20 @@ useYearMonthRedirect(
   month,
   `/reports/${orderId}/${year}/${month}/unpaid/withdrawal`
 )
+
+// 当月チェックとリダイレクト
+const { redirectIfNotCurrentMonth } = useCurrentMonthValidation()
+
 const reportEditStore = useReportEditStore()
 const { pendingRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
+  // 当月でない場合はリダイレクト
+  const shouldRedirect = redirectIfNotCurrentMonth(year, month, orderId)
+  if (shouldRedirect) return
+
   route.meta.breadcrumbs = [
     {
       title: '完成未成報告書一覧',
