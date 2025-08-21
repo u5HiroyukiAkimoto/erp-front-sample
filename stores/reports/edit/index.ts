@@ -2,7 +2,7 @@ import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
-  const { get, post } = useAuthenticatedFetch()
+  const { get, post, delete: del } = useAuthenticatedFetch()
 
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
@@ -25,6 +25,16 @@ export const useReportEditStore = defineStore('reportEdit', () => {
 
   // 仕掛処理後のレコードが存在するかどうか
   const hasCompletedRecords = computed(() => completedRecords.value.length > 0)
+
+  // 仕掛処理前のレコードの中で完了済みのレコードが存在するかどうか
+  const hasCompletedPendingRecords = computed(() =>
+    pendingRecords.value.some((record) => record.isDone)
+  )
+
+  // 仕掛処理前のレコードの中で未完了のレコードが存在するかどうか
+  const hasIncompletePendingRecords = computed(() =>
+    pendingRecords.value.some((record) => !record.isDone)
+  )
 
   // APIレスポンスを内部型に変換
   const transformApiResponse = (
@@ -64,10 +74,10 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }) => {
     try {
       // パラメータに応じてクエリパラメータを構築
-      const queryParams: { financial_id?: string; recording_date?: string } = {}
-      if (params?.orderId) queryParams['financial_id'] = params.orderId
+      const queryParams: { 'order-id'?: string; 'recording-date'?: string } = {}
+      if (params?.orderId) queryParams['order-id'] = params.orderId
       if (params?.year && params?.month)
-        queryParams['recording_date'] = params.year + '-' + params.month + '-01'
+        queryParams['recording-date'] = params.year + '-' + params.month + '-01'
 
       const response = await get<GetConstructionFinancialApiResponse>(
         '/v1/finances',
@@ -90,6 +100,16 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     constructionFinancial.value = []
   }
 
+  // 完成報告（未成工事の完成）
+  const completeConstruction = async (financeId: number) => {
+    await post(`/v1/finances/${financeId}/complete/`)
+  }
+
+  // 完成取り消し（完成工事の完成取り消し）
+  const cancelCompletion = async (financeId: number) => {
+    await del(`/v1/finances/${financeId}/complete/`)
+  }
+
   // 備考欄の更新
   const updateRemarks = async (id: number, remarks: string) => {
     await post(`/v1/finances/${id}/remarks`, {
@@ -104,8 +124,12 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     hasRecords,
     hasPendingRecords,
     hasCompletedRecords,
+    hasCompletedPendingRecords,
+    hasIncompletePendingRecords,
     fetchConstructionFinancial,
     resetStore,
+    completeConstruction,
+    cancelCompletion,
     updateRemarks,
   }
 })
