@@ -39,20 +39,20 @@ describe('useReportEditStore', () => {
       expect(store.hasRecords).toBe(false)
     })
 
-    it('hasPendingRecords が false である', () => {
-      expect(store.hasPendingRecords).toBe(false)
+    it('hasSourceRecords が false である', () => {
+      expect(store.hasSourceRecords).toBe(false)
     })
 
-    it('hasCompletedRecords が false である', () => {
-      expect(store.hasCompletedRecords).toBe(false)
+    it('hasProcessedRecords が false である', () => {
+      expect(store.hasProcessedRecords).toBe(false)
     })
 
-    it('hasCompletedPendingRecords が false である', () => {
-      expect(store.hasCompletedPendingRecords).toBe(false)
+    it('hasCompletedSourceRecords が false である', () => {
+      expect(store.hasCompletedSourceRecords).toBe(false)
     })
 
-    it('hasIncompletePendingRecords が false である', () => {
-      expect(store.hasIncompletePendingRecords).toBe(false)
+    it('hasIncompleteSourceRecords が false である', () => {
+      expect(store.hasIncompleteSourceRecords).toBe(false)
     })
   })
 
@@ -283,18 +283,18 @@ describe('useReportEditStore', () => {
       ]
     })
 
-    describe('pendingRecords', () => {
+    describe('sourceRecords', () => {
       it('仕掛処理前のレコード（salesAmount > 0）を正しく取得する', () => {
-        expect(store.pendingRecords).toHaveLength(2)
-        expect(store.pendingRecords[0].id).toBe(1)
-        expect(store.pendingRecords[1].id).toBe(3)
+        expect(store.sourceRecords).toHaveLength(2)
+        expect(store.sourceRecords[0].id).toBe(1)
+        expect(store.sourceRecords[1].id).toBe(3)
       })
     })
 
-    describe('completedRecords', () => {
+    describe('processedRecords', () => {
       it('仕掛処理後のレコード（salesAmount === 0）を正しく取得する', () => {
-        expect(store.completedRecords).toHaveLength(1)
-        expect(store.completedRecords[0].id).toBe(2)
+        expect(store.processedRecords).toHaveLength(1)
+        expect(store.processedRecords[0].id).toBe(2)
       })
     })
 
@@ -309,20 +309,20 @@ describe('useReportEditStore', () => {
       })
     })
 
-    describe('hasPendingRecords', () => {
+    describe('hasSourceRecords', () => {
       it('仕掛処理前のレコードが存在する場合、true を返す', () => {
-        expect(store.hasPendingRecords).toBe(true)
+        expect(store.hasSourceRecords).toBe(true)
       })
 
       it('仕掛処理前のレコードが存在しない場合、false を返す', () => {
         store.constructionFinancial = [store.constructionFinancial[1]] // salesAmount: 0 のみ
-        expect(store.hasPendingRecords).toBe(false)
+        expect(store.hasSourceRecords).toBe(false)
       })
     })
 
-    describe('hasCompletedRecords', () => {
+    describe('hasProcessedRecords', () => {
       it('仕掛処理後のレコードが存在する場合、true を返す', () => {
-        expect(store.hasCompletedRecords).toBe(true)
+        expect(store.hasProcessedRecords).toBe(true)
       })
 
       it('仕掛処理後のレコードが存在しない場合、false を返す', () => {
@@ -330,13 +330,13 @@ describe('useReportEditStore', () => {
           store.constructionFinancial[0],
           store.constructionFinancial[2],
         ] // salesAmount > 0 のみ
-        expect(store.hasCompletedRecords).toBe(false)
+        expect(store.hasProcessedRecords).toBe(false)
       })
     })
 
-    describe('hasCompletedPendingRecords', () => {
+    describe('hasCompletedSourceRecords', () => {
       it('仕掛処理前のレコードの中で完了済みのレコードが存在する場合、true を返す', () => {
-        expect(store.hasCompletedPendingRecords).toBe(true)
+        expect(store.hasCompletedSourceRecords).toBe(true)
       })
 
       it('仕掛処理前のレコードの中で完了済みのレコードが存在しない場合、false を返す', () => {
@@ -345,13 +345,13 @@ describe('useReportEditStore', () => {
           store.constructionFinancial[1],
           { ...store.constructionFinancial[2], isDone: false },
         ]
-        expect(store.hasCompletedPendingRecords).toBe(false)
+        expect(store.hasCompletedSourceRecords).toBe(false)
       })
     })
 
-    describe('hasIncompletePendingRecords', () => {
+    describe('hasIncompleteSourceRecords', () => {
       it('仕掛処理前のレコードの中で未完了のレコードが存在する場合、true を返す', () => {
-        expect(store.hasIncompletePendingRecords).toBe(true)
+        expect(store.hasIncompleteSourceRecords).toBe(true)
       })
 
       it('仕掛処理前のレコードの中で未完了のレコードが存在しない場合、false を返す', () => {
@@ -360,7 +360,7 @@ describe('useReportEditStore', () => {
           store.constructionFinancial[1],
           { ...store.constructionFinancial[2], isDone: true },
         ]
-        expect(store.hasIncompletePendingRecords).toBe(false)
+        expect(store.hasIncompleteSourceRecords).toBe(false)
       })
     })
   })
