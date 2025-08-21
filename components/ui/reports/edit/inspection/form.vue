@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
-withDefaults(defineProps<InspectionFormProps>(), {
-  currentValues: () => ({
-    materialCost: 0,
-    materialCumulative: 0,
+const currentValues = defineModel<ConstructionFinancialData>('currentValues', {
+  default: {
     outsourcingCost: 0,
     outsourcingCumulative: 0,
-  }),
+    materialCost: 0,
+    materialCumulative: 0,
+  },
 })
 
 const isLoading = defineModel<boolean>('isLoading', {

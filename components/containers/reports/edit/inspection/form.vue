@@ -38,22 +38,12 @@ const handleSave = async () => {
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
-
-const currentValues = computed(() => {
-  const firstRecord = pendingRecords.value[0]
-  return {
-    materialCost: firstRecord?.materialCost || 0,
-    materialCumulative: firstRecord?.materialCumulative || 0,
-    outsourcingCost: firstRecord?.outsourcingCost || 0,
-    outsourcingCumulative: firstRecord?.outsourcingCumulative || 0,
-  }
-})
 </script>
 
 <template>
   <UiReportsEditInspectionForm
     :items="inspectionForm"
-    :current-values="currentValues"
+    :current-values="pendingRecords[0]"
     :is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"
