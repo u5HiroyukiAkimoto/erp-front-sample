@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const snackbarStore = useSnackbarStore()
-const { showError } = snackbarStore
+const { showSuccess, showError } = snackbarStore
 
 const router = useRouter()
 const reportStore = useReportStore()
@@ -28,6 +28,7 @@ const reportExecution = async () => {
     await postCompletionReport()
     await fetchReport(router.currentRoute.value.query)
     resetSelectedList()
+    showSuccess('完成報告が成功しました。', 5000)
   } catch (error) {
     console.error('完成報告が失敗しました。:', error)
     showError('完成報告が失敗しました。', 5000)
@@ -42,6 +43,7 @@ const cancelReport = async () => {
     await deleteCompletionReport()
     await fetchReport(router.currentRoute.value.query)
     resetSelectedList()
+    showSuccess('完成報告の取り消しが成功しました。', 5000)
   } catch (error) {
     console.error('完成報告の取り消しが失敗しました。:', error)
     showError('完成報告の取り消しが失敗しました。', 5000)
