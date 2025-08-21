@@ -110,6 +110,13 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     await del(`/v1/finances/${financeId}/complete/`)
   }
 
+  // 備考欄の更新
+  const updateRemarks = async (id: number, remarks: string) => {
+    await post(`/v1/finances/${id}/remarks`, {
+      remarks,
+    })
+  }
+
   return {
     constructionFinancial,
     pendingRecords,
@@ -123,5 +130,6 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     resetStore,
     completeConstruction,
     cancelCompletion,
+    updateRemarks,
   }
 })

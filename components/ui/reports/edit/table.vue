@@ -6,17 +6,26 @@ import dayjs from 'dayjs'
 type Props = {
   records: ConstructionFinancialData[]
   loading?: boolean
+  remarksEditable?: boolean
 }
 
-const { records, loading = false } = defineProps<Props>()
+withDefaults(defineProps<Props>(), {
+  remarksEditable: false,
+})
+
+type Emits = {
+  editRemarks: [id: number]
+}
+const emit = defineEmits<Emits>()
+const editFlag = ref(false)
+const editRemarks = (id: number) => {
+  emit('editRemarks', id)
+  editFlag.value = false
+}
 </script>
 
 <template>
-  <v-data-table
-    :items="records"
-    :loading="loading"
-    :headers="REPORTS_EDIT_TABLE_HEADERS"
-  >
+  <v-data-table :items="records" :loading :headers="REPORTS_EDIT_TABLE_HEADERS">
     <template #loading>
       <v-skeleton-loader type="table-row@1" />
     </template>
@@ -84,5 +93,40 @@ const { records, loading = false } = defineProps<Props>()
         dayjs(item.recordingDate).format('YYYY/MM')
       }}</span>
     </template>
+
+    <template #[`item.remarks`]="{ item }">
+      <template v-if="remarksEditable && editFlag">
+        <div class="flex items-center py-2">
+          <v-textarea
+            v-model="item.remarks"
+            color="primaryDark"
+            variant="outlined"
+            auto-grow
+            class="flex-grow"
+          />
+          <font-awesome-icon
+            class="ml-1 text-primary-dark"
+            icon="fas fa-floppy-disk"
+            @click="editRemarks(item.id)"
+          />
+        </div>
+      </template>
+
+      <template v-else>
+        {{ item.remarks }}
+        <font-awesome-icon
+          v-if="remarksEditable"
+          class="ml-1 text-primary-dark"
+          icon="fas fa-pen-to-square"
+          @click="editFlag = true"
+        />
+      </template>
+    </template>
   </v-data-table>
 </template>
+
+<style scoped>
+:deep(.v-input__details) {
+  display: none;
+}
+</style>
