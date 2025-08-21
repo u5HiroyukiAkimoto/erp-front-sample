@@ -30,7 +30,7 @@ onMounted(async () => {
 })
 
 const reportEditStore = useReportEditStore()
-const { processedRecords } = storeToRefs(reportEditStore)
+const { sourceRecords, processedRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
 
 const snackbarStore = useSnackbarStore()
@@ -61,7 +61,7 @@ const fetchConstructionFinancialData = async () => {
 }
 
 const reportName = computed(
-  () => `オーダーID: ${processedRecords.value[0]?.orderId}`
+  () => `オーダーID: ${sourceRecords.value[0]?.orderId}`
 )
 </script>
 
