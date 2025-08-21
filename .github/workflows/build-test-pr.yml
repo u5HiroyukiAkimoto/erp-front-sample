@@ -32,22 +32,11 @@ jobs:
 
   unit-tests:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        include:
-          - branch: main
-            artifact: main
-          - branch: ${{ github.head_ref }}
-            artifact: pull-request
     permissions:
-      # Required to checkout the code
       contents: read
     steps:
       - name: リポジトリをチェックアウト
         uses: actions/checkout@v5
-        with:
-          ref: ${{ matrix.branch }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: pnpm のセットアップ
         uses: pnpm/action-setup@v4
@@ -66,9 +55,10 @@ jobs:
       - name: 'Upload Coverage'
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-${{ matrix.artifact }}
+          name: coverage
           path: coverage
 
+<<<<<<< HEAD
   #report-coverage:
   #  needs: unit-tests
   #  runs-on: ubuntu-latest
@@ -88,6 +78,8 @@ jobs:
   #      with:
   #        json-summary-compare-path: coverage-main/coverage-summary.json
 
+=======
+>>>>>>> main
   e2e-tests:
     runs-on: ubuntu-latest
     steps:
