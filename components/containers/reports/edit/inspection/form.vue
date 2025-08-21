@@ -4,7 +4,7 @@ const { inspectionForm } = storeToRefs(inspectionStore)
 const { updateInspection } = inspectionStore
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords } = storeToRefs(reportEditStore)
+const { sourceRecords } = storeToRefs(reportEditStore)
 
 const { showError, showSuccess } = useSnackbarStore()
 
@@ -43,7 +43,7 @@ const handleCancel = () => {
 <template>
   <UiReportsEditInspectionForm
     :items="inspectionForm"
-    :current-values="pendingRecords[0]"
+    :current-values="sourceRecords[0]"
     :is-loading="loading"
     @save="handleSave"
     @cancel="handleCancel"

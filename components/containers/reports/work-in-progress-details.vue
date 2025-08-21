@@ -11,11 +11,11 @@ withDefaults(defineProps<Props>(), {
 
 // Store
 const reportEditStore = useReportEditStore()
-const { completedRecords } = storeToRefs(reportEditStore)
+const { processedRecords } = storeToRefs(reportEditStore)
 
 // 仕掛り明細データの生成
 const workInProgressDetails = computed(() => {
-  if (!completedRecords.value?.length) return []
+  if (!processedRecords.value?.length) return []
 
   const details: Array<{
     amount: number
@@ -25,7 +25,7 @@ const workInProgressDetails = computed(() => {
     formattedAmount: string
   }> = []
 
-  completedRecords.value.forEach((record) => {
+  processedRecords.value.forEach((record) => {
     const targetMonth = dayjs(record.recordingDate).format('YYYY年M月')
 
     // 材料費の明細

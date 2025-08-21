@@ -1,10 +1,7 @@
 <script setup lang="ts">
 const reportEditStore = useReportEditStore()
-const {
-  pendingRecords,
-  hasCompletedPendingRecords,
-  hasIncompletePendingRecords,
-} = storeToRefs(reportEditStore)
+const { sourceRecords, hasCompletedSourceRecords, hasIncompleteSourceRecords } =
+  storeToRefs(reportEditStore)
 const { completeConstruction, cancelCompletion, fetchConstructionFinancial } =
   reportEditStore
 
@@ -21,13 +18,13 @@ const isSubmitting = ref(false)
 const isCanceling = ref(false)
 
 const reset = async () => {
-  if (!hasCompletedPendingRecords.value) return
+  if (!hasCompletedSourceRecords.value) return
 
   try {
     isCanceling.value = true
 
     // 完了済みのpendingレコードに対して完成取り消しを実行
-    const completedRecord = pendingRecords.value.find((record) => record.isDone)
+    const completedRecord = sourceRecords.value.find((record) => record.isDone)
     if (completedRecord) {
       await cancelCompletion(completedRecord.id)
     }
@@ -45,13 +42,13 @@ const reset = async () => {
 }
 
 const submit = async () => {
-  if (!hasIncompletePendingRecords.value) return
+  if (!hasIncompleteSourceRecords.value) return
 
   try {
     isSubmitting.value = true
 
     // 未完了のpendingレコードに対して完成報告を実行
-    const incompleteRecord = pendingRecords.value.find(
+    const incompleteRecord = sourceRecords.value.find(
       (record) => !record.isDone
     )
     if (incompleteRecord) {
@@ -75,7 +72,7 @@ const submit = async () => {
   <div class="flex justify-end items-center gap-2">
     <v-btn
       color="error"
-      :disabled="!hasCompletedPendingRecords || isCanceling"
+      :disabled="!hasCompletedSourceRecords || isCanceling"
       :loading="isCanceling"
       @click="reset"
     >
@@ -84,7 +81,7 @@ const submit = async () => {
 
     <v-btn
       color="success"
-      :disabled="!hasIncompletePendingRecords || isSubmitting"
+      :disabled="!hasIncompleteSourceRecords || isSubmitting"
       :loading="isSubmitting"
       @click="submit"
     >
