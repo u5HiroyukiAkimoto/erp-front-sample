@@ -7,33 +7,33 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
 
-  // 仕掛処理前のレコード
-  const pendingRecords = computed(() =>
+  // 完成未成のレコード
+  const sourceRecords = computed(() =>
     constructionFinancial.value.filter((record) => record.salesAmount > 0)
   )
 
-  // 仕掛処理後のレコード
-  const completedRecords = computed(() =>
+  // 仕掛処理後（仕掛後にできた）のレコード
+  const processedRecords = computed(() =>
     constructionFinancial.value.filter((record) => record.salesAmount === 0)
   )
 
   // レコードが存在するかどうか
   const hasRecords = computed(() => constructionFinancial.value.length > 0)
 
-  // 仕掛処理前のレコードが存在するかどうか
-  const hasPendingRecords = computed(() => pendingRecords.value.length > 0)
+  // 完成未成のレコードが存在するかどうか
+  const hasSourceRecords = computed(() => sourceRecords.value.length > 0)
 
-  // 仕掛処理後のレコードが存在するかどうか
-  const hasCompletedRecords = computed(() => completedRecords.value.length > 0)
+  // 仕掛処理後（仕掛後にできた）のレコードが存在するかどうか
+  const hasProcessedRecords = computed(() => processedRecords.value.length > 0)
 
-  // 仕掛処理前のレコードの中で完了済みのレコードが存在するかどうか
-  const hasCompletedPendingRecords = computed(() =>
-    pendingRecords.value.some((record) => record.isDone)
+  // 完成未成のレコードの中で完了済みのものが存在するかどうか
+  const hasCompletedSourceRecords = computed(() =>
+    sourceRecords.value.some((record) => record.isDone)
   )
 
-  // 仕掛処理前のレコードの中で未完了のレコードが存在するかどうか
-  const hasIncompletePendingRecords = computed(() =>
-    pendingRecords.value.some((record) => !record.isDone)
+  // 完成未成のレコードの中で未完了のものが存在するかどうか
+  const hasIncompleteSourceRecords = computed(() =>
+    sourceRecords.value.some((record) => !record.isDone)
   )
 
   // APIレスポンスを内部型に変換
@@ -119,13 +119,13 @@ export const useReportEditStore = defineStore('reportEdit', () => {
 
   return {
     constructionFinancial,
-    pendingRecords,
-    completedRecords,
+    sourceRecords,
+    processedRecords,
     hasRecords,
-    hasPendingRecords,
-    hasCompletedRecords,
-    hasCompletedPendingRecords,
-    hasIncompletePendingRecords,
+    hasSourceRecords,
+    hasProcessedRecords,
+    hasCompletedSourceRecords,
+    hasIncompleteSourceRecords,
     fetchConstructionFinancial,
     resetStore,
     completeConstruction,
