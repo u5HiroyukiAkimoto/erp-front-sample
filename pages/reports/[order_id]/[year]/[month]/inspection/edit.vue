@@ -44,10 +44,6 @@ const { fetchConstructionFinancial } = reportEditStore
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 
-onMounted(async () => {
-  await fetchConstructionFinancialData()
-})
-
 const loading = ref(false)
 const fetchConstructionFinancialData = async () => {
   loading.value = true
