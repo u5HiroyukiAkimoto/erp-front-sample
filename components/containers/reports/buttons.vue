@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const snackbarStore = useSnackbarStore()
-const { showSuccess, showError } = snackbarStore
+const { showSuccess } = snackbarStore
+const { handleApiError } = useApiErrorHandling()
 
 const router = useRouter()
 const reportStore = useReportStore()
@@ -30,8 +31,7 @@ const reportExecution = async () => {
     resetSelectedList()
     showSuccess('完成報告が成功しました。', 5000)
   } catch (error) {
-    console.error('完成報告が失敗しました。:', error)
-    showError('完成報告が失敗しました。', 5000)
+    handleApiError(error, '完成報告が失敗しました。')
   } finally {
     fetching.value = false
   }
@@ -45,8 +45,7 @@ const cancelReport = async () => {
     resetSelectedList()
     showSuccess('完成報告の取り消しが成功しました。', 5000)
   } catch (error) {
-    console.error('完成報告の取り消しが失敗しました。:', error)
-    showError('完成報告の取り消しが失敗しました。', 5000)
+    handleApiError(error, '完成報告の取り消しが失敗しました。')
   } finally {
     fetching.value = false
   }
