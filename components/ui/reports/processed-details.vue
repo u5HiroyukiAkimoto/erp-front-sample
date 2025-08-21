@@ -1,5 +1,5 @@
 <script setup lang="ts">
-type WorkInProgressDetail = {
+type ProcessedDetail = {
   amount: number
   category: string
   targetMonth: string
@@ -8,7 +8,7 @@ type WorkInProgressDetail = {
 }
 
 type Props = {
-  details: WorkInProgressDetail[]
+  details: ProcessedDetail[]
   loading?: boolean
 }
 
@@ -21,7 +21,7 @@ withDefaults(defineProps<Props>(), {
   <!-- ヘッダー -->
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
     <v-icon icon="mdi-cogs" color="primaryDark" size="20" />
-    仕掛り明細
+    処理後明細
   </h3>
 
   <div class="border rounded">
@@ -43,7 +43,7 @@ withDefaults(defineProps<Props>(), {
 
       <div
         v-for="(detail, index) in details"
-        :key="`work-progress-${index}`"
+        :key="`processed-detail-${index}`"
         class="mb-3"
       >
         <v-row align="center" dense>
@@ -96,7 +96,7 @@ withDefaults(defineProps<Props>(), {
           color="grey-lighten-1"
           class="mb-2"
         />
-        <p>仕掛り明細データがありません</p>
+        <p>処理後明細データがありません</p>
       </div>
     </template>
   </div>

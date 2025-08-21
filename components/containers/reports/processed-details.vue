@@ -13,8 +13,8 @@ withDefaults(defineProps<Props>(), {
 const reportEditStore = useReportEditStore()
 const { processedRecords } = storeToRefs(reportEditStore)
 
-// 仕掛り明細データの生成
-const workInProgressDetails = computed(() => {
+// 処理後明細データの生成
+const processedDetails = computed(() => {
   if (!processedRecords.value?.length) return []
 
   const details: Array<{
@@ -61,5 +61,5 @@ const workInProgressDetails = computed(() => {
 </script>
 
 <template>
-  <UiReportsWorkInProgressDetails :details="workInProgressDetails" :loading />
+  <UiReportsProcessedDetails :details="processedDetails" :loading />
 </template>

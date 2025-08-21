@@ -114,7 +114,7 @@ const orderCode = computed(() => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsWorkInProgressDetails :loading />
+        <ContainersReportsProcessedDetails :loading />
       </div>
 
       <div class="mb-8">

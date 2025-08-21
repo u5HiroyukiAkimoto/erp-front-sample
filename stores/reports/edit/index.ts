@@ -7,7 +7,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 完成未成レポートの全データ
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
 
-  // 仕掛処理前（仕掛元）のレコード
+  // 完成未成のレコード
   const sourceRecords = computed(() =>
     constructionFinancial.value.filter((record) => record.salesAmount > 0)
   )
@@ -20,18 +20,18 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // レコードが存在するかどうか
   const hasRecords = computed(() => constructionFinancial.value.length > 0)
 
-  // 仕掛処理前（仕掛元）のレコードが存在するかどうか
+  // 完成未成のレコードが存在するかどうか
   const hasSourceRecords = computed(() => sourceRecords.value.length > 0)
 
   // 仕掛処理後（仕掛後にできた）のレコードが存在するかどうか
   const hasProcessedRecords = computed(() => processedRecords.value.length > 0)
 
-  // 仕掛処理前（仕掛元）のレコードの中で完了済みのものが存在するかどうか
+  // 完成未成のレコードの中で完了済みのものが存在するかどうか
   const hasCompletedSourceRecords = computed(() =>
     sourceRecords.value.some((record) => record.isDone)
   )
 
-  // 仕掛処理前（仕掛元）のレコードの中で未完了のものが存在するかどうか
+  // 完成未成のレコードの中で未完了のものが存在するかどうか
   const hasIncompleteSourceRecords = computed(() =>
     sourceRecords.value.some((record) => !record.isDone)
   )
