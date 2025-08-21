@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type {
   StockAllocationSummary,
   StockAllocationProps,
   StockAllocationItem,
 } from '@/components/containers/reports/edit/types/stock-allocation'
+import type { InventoryApiResponse } from '~/stores/inventory-withdrawals/types/api'
 
 withDefaults(defineProps<StockAllocationProps>(), {
   loading: false,
@@ -17,7 +19,6 @@ const month = route.params.month as string
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
 const { get } = useAuthenticatedFetch()
 
 // 在庫引き充て処理のデータ
@@ -31,53 +32,25 @@ const fetchStockAllocationByOrderId = async (
   month: string
 ) => {
   try {
-    // TODO: 実際のAPI実装時にコメントアウトを解除
-    // stockAllocationItems.value = await get<StockAllocationItem[]>(
-    //   '/v1/stock-allocations',
-    //   {
-    //     params: {
-    //       'order-id': orderId,
-    //       year: year,
-    //       month: month,
-    //     },
-    //   }
-    // )
-
-    // 暫定対応：ダミーデータを使用
-    console.log('暫定対応：ダミーデータを使用しています', {
-      orderId,
-      year,
-      month,
+    const startDate = dayjs(`${year}-${month}-01`)
+    const endDate = startDate.endOf('month')
+    const params = {
+      'recording-start': startDate.format('YYYY-MM-DD'),
+      'recording-end': endDate.format('YYYY-MM-DD'),
+    }
+    const res = await get<InventoryApiResponse[]>('/v1/inventory-withdrawals', {
+      params,
     })
-    await new Promise((resolve) => setTimeout(resolve, 1000)) // 1秒の遅延でAPIコールを模擬
 
-    // ダミーデータ
-    stockAllocationItems.value = [
-      {
-        id: '1',
-        processedDate: `${year}-${month.padStart(2, '0')}-15`,
-        materialName: '鉄筋（D13）',
-        amount: 250000,
-        quantity: 1000,
-        unit: 'kg',
-      },
-      {
-        id: '2',
-        processedDate: `${year}-${month.padStart(2, '0')}-20`,
-        materialName: 'コンクリート（C24）',
-        amount: 180000,
-        quantity: 50,
-        unit: 'm³',
-      },
-      {
-        id: '3',
-        processedDate: `${year}-${month.padStart(2, '0')}-25`,
-        materialName: '型枠合板',
-        amount: 95000,
-        quantity: 200,
-        unit: '枚',
-      },
-    ]
+    // stockAllocationItems用にデータ変換
+    const formatStockAllocationItems = res.map((item) => ({
+      id: item.id,
+      processedDate: item.recording_date,
+      categoryId: item.category_id,
+      amount: item.amount_pre_tax,
+      remarks: item.remarks,
+    }))
+    stockAllocationItems.value = formatStockAllocationItems
   } catch (error) {
     console.error('在庫引き充て処理データの取得に失敗:', error)
     showError('在庫引き充て処理データの取得に失敗しました', 5000)
