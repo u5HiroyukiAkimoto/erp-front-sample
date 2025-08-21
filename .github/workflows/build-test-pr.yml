@@ -58,28 +58,6 @@ jobs:
           name: coverage
           path: coverage
 
-<<<<<<< HEAD
-  #report-coverage:
-  #  needs: unit-tests
-  #  runs-on: ubuntu-latest
-  #  steps:
-  #    - uses: actions/checkout@v5
-  #    - name: 'Download Coverage Artifacts'
-  #      uses: actions/download-artifact@v5
-  #      with:
-  #        name: coverage-pull-request
-  #        path: coverage
-  #    - uses: actions/download-artifact@v5
-  #      with:
-  #        name: coverage-main
-  #        path: coverage-main
-  #    - name: 'Report Coverage'
-  #      uses: davelosert/vitest-coverage-report-action@v2
-  #      with:
-  #        json-summary-compare-path: coverage-main/coverage-summary.json
-
-=======
->>>>>>> main
   e2e-tests:
     runs-on: ubuntu-latest
     steps:
