@@ -2,13 +2,38 @@
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
-const currentValues = defineModel<ConstructionFinancialData>('currentValues', {
-  default: {
-    outsourcingCost: 0,
-    outsourcingCumulative: 0,
+type Props = {
+  currentValues: ConstructionFinancialData
+}
+
+withDefaults(defineProps<Props>(), {
+  currentValues: () => ({
+    id: 0,
+    orderCode: '',
+    orderEmployeeId: 0,
+    orderId: 0,
+    orderIsSbRelated: false,
+    orderName: '',
+    orderStatusId: 0,
+    orderProjectId: 0,
+    orderSiteId: '',
+    salesAmount: 0,
     materialCost: 0,
     materialCumulative: 0,
-  },
+    outsourcingCost: 0,
+    outsourcingCumulative: 0,
+    isDone: false,
+    remarks: '',
+    createdAt: '',
+    updatedAt: '',
+    salesAmountCumulative: 0,
+    outsourcingCostCumulative: 0,
+    materialCostCumulative: 0,
+    outsourcingUnpaid: 0,
+    materialUnpaid: 0,
+    recordingDate: '',
+    profitMargin: 0,
+  }),
 })
 
 const isLoading = defineModel<boolean>('isLoading', {
