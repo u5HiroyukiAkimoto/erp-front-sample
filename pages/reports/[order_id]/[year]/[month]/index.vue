@@ -126,7 +126,7 @@ const orderCode = computed(() => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsEditUnpaidPersistedList :loading />
+        <ContainersReportsEditPersistedList :loading />
         <div class="mt-4 flex items-center justify-end">
           <ContainersReportsEditWithdrawalButton />
         </div>

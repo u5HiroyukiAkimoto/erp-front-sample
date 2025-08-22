@@ -225,7 +225,7 @@ const monthOptions = generateMonthOptions()
     </div>
 
     <!-- アクションボタン -->
-    <v-form class="mt-4 flex justify-center gap-4">
+    <div class="mt-4 flex justify-center gap-4">
       <v-btn variant="outlined" :disabled="isLoading" @click="emit('cancel')">
         キャンセル
       </v-btn>
@@ -238,6 +238,6 @@ const monthOptions = generateMonthOptions()
       >
         未払いを登録する
       </v-btn>
-    </v-form>
+    </div>
   </v-form>
 </template>

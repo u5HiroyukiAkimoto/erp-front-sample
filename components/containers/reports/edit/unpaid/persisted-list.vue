@@ -2,8 +2,12 @@
 import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 
 const unpaidStore = useUnpaidStore()
-const { unpaidDebits } = storeToRefs(unpaidStore)
+const { currentMonthUnpaidList, otherMonthUnpaidList } =
+  storeToRefs(unpaidStore)
 const { fetchUnpaidDebits } = unpaidStore
+
+const unpaidEditStore = useUnpaidEditStore()
+const { addRegisteredUnpaidItem } = unpaidEditStore
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -20,6 +24,19 @@ const loading = defineModel('loading', {
 onMounted(async () => {
   loading.value = true
   await fetchUnpaidDetail()
+  if (currentMonthUnpaidList.value.length > 0) {
+    const registItems = currentMonthUnpaidList.value.map((obj) => {
+      return {
+        payeeId: obj.payee.id,
+        expectedAmount: obj.expectedAmount,
+        categoryId: obj.categoryId,
+        dueDate: obj.dueDate,
+        reason: obj.reason,
+        isEditable: true as const,
+      }
+    })
+    addRegisteredUnpaidItem(registItems)
+  }
   loading.value = false
 })
 
@@ -37,7 +54,7 @@ const fetchUnpaidDetail = async () => {
 
 // 永続化データをUI表示用に変換
 const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
-  return unpaidDebits.value.map((unpaidDebit) => ({
+  return otherMonthUnpaidList.value.map((unpaidDebit) => ({
     id: unpaidDebit.id,
     payeeName: unpaidDebit.payee.name,
     expectedAmount: unpaidDebit.expectedAmount,
@@ -58,8 +75,8 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
 
 <template>
   <UiReportsEditUnpaidPersistedList
-    v-if="convertPersistedToUnpaidItem.length > 0"
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
+    page-headline="既存の未払い"
   />
 </template>

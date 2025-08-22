@@ -4,7 +4,7 @@ import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
 const unpaidEditStore = useUnpaidEditStore()
 const { newUnpaidDebit } = storeToRefs(unpaidEditStore)
 const {
-  updateUnpaidDebit,
+  createUnpaidDebit,
   addNewUnpaidItem,
   removeNewUnpaidItem,
   updateNewUnpaidItem,
@@ -33,9 +33,8 @@ onMounted(async () => {
 const handleSave = async () => {
   loading.value = true
   try {
-    await updateUnpaidDebit(orderId)
+    await createUnpaidDebit(orderId)
     showSuccess('未払処理を保存しました', 3000)
-    // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     handleApiError(error, '保存に失敗しました。もう一度お試しください。')

@@ -5,6 +5,7 @@ import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/u
 type Props = {
   items: PersistedUnpaidItem[]
   loading?: boolean
+  pageHeadline: string
 }
 
 withDefaults(defineProps<Props>(), {
@@ -15,7 +16,7 @@ withDefaults(defineProps<Props>(), {
 <template>
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
     <v-icon icon="mdi-credit-card-clock" color="error" size="20" />
-    既存の未払い
+    {{ pageHeadline }}
   </h3>
 
   <div class="border rounded">
@@ -57,7 +58,11 @@ withDefaults(defineProps<Props>(), {
         <!-- 実清算計上金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.actualAmount.toLocaleString() }}円
+            {{
+              item.actualAmount === null
+                ? '-'
+                : item.actualAmount.toLocaleString()
+            }}円
           </div>
         </v-col>
 
