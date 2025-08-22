@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Materials } from '@/components/containers/monthly-cost-forecast/form.vue'
+import type { Materials } from '~/components/containers/forecast/form.vue'
 
 const materials = defineModel<Materials>({
   default: {

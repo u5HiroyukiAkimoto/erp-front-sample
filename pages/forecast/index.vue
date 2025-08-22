@@ -22,11 +22,11 @@ const fetching = ref(false)
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersMonthlyCostForecastSearch v-model="fetching" />
+        <ContainersForecastSearch v-model="fetching" />
       </div>
 
       <div class="mb-4">
-        <ContainersMonthlyCostForecastForm v-model="fetching" />
+        <ContainersForecastForm v-model="fetching" />
       </div>
     </v-card-item>
   </v-card>

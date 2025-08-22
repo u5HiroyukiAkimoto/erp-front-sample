@@ -2,7 +2,7 @@
 import type {
   SearchConditions,
   DepartmentOption,
-} from '~/components/containers/monthly-cost-forecast/types/search'
+} from '~/components/containers/forecast/types/search'
 
 type Props = {
   departmentOptions: DepartmentOption[]

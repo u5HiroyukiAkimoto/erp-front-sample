@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { WorkInProgressCosts } from '@/components/containers/monthly-cost-forecast/form.vue'
+import type { WorkInProgressCosts } from '~/components/containers/forecast/form.vue'
 
 const costs = defineModel<WorkInProgressCosts>({
   default: {

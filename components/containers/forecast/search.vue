@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SearchConditions } from '~/components/containers/monthly-cost-forecast/types/search'
+import type { SearchConditions } from '~/components/containers/forecast/types/search'
 
 const searchConditions = ref<SearchConditions>({
   recordingMonth: '',
@@ -38,7 +38,7 @@ const departmentOptions = computed(() => {
 
 <template>
   <div class="p-4 bg-primary-light">
-    <UiMonthlyCostForecastSearch
+    <UiForecastSearch
       v-model="searchConditions"
       :department-options
       @submit="onSearch"

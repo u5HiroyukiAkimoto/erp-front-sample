@@ -94,16 +94,13 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
   <form @submit="onSubmit">
     <UiLoading :is-fetching="apiFetching" />
     <div class="mb-6">
-      <UiMonthlyCostForecastFormIntegration
-        v-model="costs"
-        :loading="apiFetching"
-      />
+      <UiForecastFormIntegration v-model="costs" :loading="apiFetching" />
     </div>
 
     <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-      <UiMonthlyCostForecastFormMaterials v-model="materials" />
+      <UiForecastFormMaterials v-model="materials" />
 
-      <UiMonthlyCostForecastFormCosts v-model="outsourcingCosts" />
+      <UiForecastFormCosts v-model="outsourcingCosts" />
     </div>
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

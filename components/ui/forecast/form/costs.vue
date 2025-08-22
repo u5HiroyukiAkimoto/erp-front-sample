@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OutsourcingCosts } from '@/components/containers/monthly-cost-forecast/form.vue'
+import type { OutsourcingCosts } from '~/components/containers/forecast/form.vue'
 
 const outsourcingCosts = defineModel<OutsourcingCosts>({
   default: {
