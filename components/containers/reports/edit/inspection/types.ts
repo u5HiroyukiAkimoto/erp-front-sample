@@ -1,4 +1,3 @@
-// 仕掛処理フォーム関連の型定義
 export type InspectionFormData = {
   materialCost: number
   outsourcingCost: number
@@ -6,6 +5,10 @@ export type InspectionFormData = {
 }
 
 export type InspectionFormProps = {
-  currentMaterialCumulative: number
-  currentOutsourcingCumulative: number
+  currentValues?: {
+    materialCost: number
+    materialCumulative: number
+    outsourcingCost: number
+    outsourcingCumulative: number
+  }
 }

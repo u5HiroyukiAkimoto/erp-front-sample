@@ -98,6 +98,7 @@ export const REPORTS_EDIT_TABLE_HEADERS = [
     title: '備考',
     value: 'remarks',
     align: 'center',
+    width: '250px',
     headerProps: { class: '!bg-primary-ldark text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },

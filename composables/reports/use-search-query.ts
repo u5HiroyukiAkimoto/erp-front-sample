@@ -20,8 +20,6 @@ export const useReportsSearchQuery = () => {
     params: GetReportsParams
   ) => {
     for (const [key, value] of Object.entries(searchConditions)) {
-      if (!value) continue
-
       const normalKey = key.includes('-')
         ? key.replace(/-([a-z])/g, (_, char) => char.toUpperCase())
         : key

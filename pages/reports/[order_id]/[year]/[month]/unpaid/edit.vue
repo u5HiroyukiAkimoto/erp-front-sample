@@ -12,29 +12,19 @@ useYearMonthRedirect(
   `/reports/${orderId}/${year}/${month}/unpaid/edit`
 )
 
-// MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
-onMounted(async () => {
-  route.meta.breadcrumbs = [
-    {
-      title: '完成未成報告書一覧',
-      to: '/reports',
-    },
-    {
-      title: '完成未成報告書詳細',
-      to: `/reports/${orderId}/${year}/${month}`,
-    },
-    {
-      title: '未払処理編集',
-    },
-  ]
-})
+// 当月チェックとリダイレクト
+const { redirectIfNotCurrentMonth } = useCurrentMonthValidation()
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords } = storeToRefs(reportEditStore)
+const { sourceRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
 
 // MEMO: definePageMetaだとuseRouteが使えないためonMountedで設定
 onMounted(async () => {
+  // 当月でない場合はリダイレクト
+  const shouldRedirect = redirectIfNotCurrentMonth(year, month, orderId)
+  if (shouldRedirect) return
+
   route.meta.breadcrumbs = [
     {
       title: '完成未成報告書一覧',
@@ -48,7 +38,6 @@ onMounted(async () => {
       title: '未払処理編集',
     },
   ]
-
   await fetchConstructionFinancialData()
 })
 
@@ -65,7 +54,7 @@ const fetchConstructionFinancialData = async () => {
 }
 
 const reportName = computed(
-  () => `オーダーID: ${pendingRecords.value[0]?.orderId}`
+  () => `オーダーID: ${sourceRecords.value[0]?.orderId}`
 )
 </script>
 

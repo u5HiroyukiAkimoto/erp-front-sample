@@ -163,6 +163,7 @@ export type GetCreditApiResponse = {
   cash_amount_pre_tax: number | null // 現金振込額（税別）
   bill_amount_with_tax: number | null // でんさい/手形 振込額（税込）
   bill_amount_pre_tax: number | null // でんさい/手形 振込額（税別）
+  bill_credit_date: string | null // 手形入金日 (YYYY-MM-DD)
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
@@ -205,6 +206,7 @@ export type PostCreditApiRequest = {
   bill_amount_with_tax: number | null // でんさい/手形 振込額（税込）
   bill_amount_pre_tax: number | null // でんさい/手形 振込額（税別）
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
+  bill_credit_date: string | null // 手形入金日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
   bill_ratio: number | null // でんさい/手形比率

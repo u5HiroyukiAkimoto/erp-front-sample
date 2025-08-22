@@ -418,16 +418,9 @@ const showSplitAmountFields = computed(
           placeholder="例: 2023/11/30"
         />
 
-        <UiFormRowDate
-          v-model="formData.creditDate"
-          label="入金日"
-          tooltip="入金日を入力"
-          placeholder="例: 2023/11/30"
-        />
-
         <!-- 入金確認日 -->
         <UiFormRowDate
-          v-model="formData.cashCreditConfirmationDate"
+          v-model="formData.creditDate"
           :disabled="!isCashSelected"
           label="現金入金確認日"
           tooltip="現金入金確認日を入力"

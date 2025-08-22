@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const reportEditStore = useReportEditStore()
-const { pendingRecords } = storeToRefs(reportEditStore)
+const { sourceRecords } = storeToRefs(reportEditStore)
 
 const loading = defineModel('loading', {
   type: Boolean,
@@ -8,7 +8,7 @@ const loading = defineModel('loading', {
 })
 
 const records = computed(() => {
-  return pendingRecords.value.length > 0 ? pendingRecords.value : []
+  return sourceRecords.value.length > 0 ? sourceRecords.value : []
 })
 </script>
 

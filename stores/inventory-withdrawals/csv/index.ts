@@ -2,7 +2,6 @@ import type {
   GetCsvUrlRequest,
   GetUploadStatusResponse,
 } from '~/stores/inventory-withdrawals/types/api'
-import type {} from '~/stores/inventory-withdrawals/types/'
 
 export const useInventoryApiStore = defineStore('inventoryApi', () => {
   const { get, post } = useAuthenticatedFetch()
