@@ -24,7 +24,7 @@ const handleFileChange = (files: File[]) => {
   }
 
   if (!file.name.endsWith('.csv')) {
-    errorMessage.value = 'SVファイルを選択してください。'
+    errorMessage.value = 'CSVファイルを選択してください。'
   } else {
     errorMessage.value = ''
   }
@@ -63,7 +63,7 @@ const handleUpload = () => {
       <v-btn
         color="primaryDark"
         text="アップロード"
-        :disabled="!fileData.length || errorMessage.length > 1"
+        :disabled="!fileData.length || !!errorMessage"
         @click="handleUpload"
       >
         <template #prepend>

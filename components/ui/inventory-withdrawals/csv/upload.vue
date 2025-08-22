@@ -1,6 +1,6 @@
 <script setup lang="ts">
-const fileData = ref<File[]>([])
-const errorMessage = ref('')
+const fileData = defineModel<File[]>('fileData', { default: () => [] })
+const errorMessage = defineModel<string>('errorMessage', { default: '' })
 
 const emit = defineEmits<{
   upload: []
