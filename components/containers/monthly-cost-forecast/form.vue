@@ -1,107 +1,116 @@
 <script setup lang="ts">
-const route = useRoute()
-const id = Number(route.params.id)
-const isNewPage = computed(() => route.name === 'masters-suppliers-new')
+const isNewPage = ref(false)
 const fetching = ref(false)
 
-const { handleApiError } = useApiErrorHandling()
-const { validateSupplierData } = useSupplierValidation()
-const snackbarStore = useSnackbarStore()
-const { showSuccess, showError } = snackbarStore
-
-onMounted(async () => {
-  resetSupplier()
-  if (isNewPage.value) return
-
-  fetching.value = true
-  await fetchSupplierById()
-  fetching.value = false
-})
-
-const fetchSupplierById = async () => {
-  try {
-    await getSupplierById(id)
-  } catch (err) {
-    handleApiError(err, '取引先データの取得に失敗しました。')
-  }
+type CostBreakdown = {
+  material: number // 材料費
+  outsourcing: number // 外注費
+  labor: number // 労務費
+  expense: number // 経費
+  total: number // 合計
 }
 
-const supplierEditStore = useSupplierEditStore()
-const {
-  getSupplierById,
-  createSupplier,
-  updateSupplier,
-  resetSupplier,
-  deleteSupplier,
-} = supplierEditStore
-const { supplier } = storeToRefs(supplierEditStore)
+// 連絡表
+export type WorkInProgressCosts = {
+  beginningWip: CostBreakdown // 月初仕掛工事高
+  monthlyIncurred: CostBreakdown // 当月発生額
+  endingWip: CostBreakdown // 月末仕掛工事高
+  monthlyCost: CostBreakdown // 当月原価
+}
+
+const costs: WorkInProgressCosts = {
+  beginningWip: {
+    material: 1000,
+    outsourcing: 1000,
+    labor: 1000,
+    expense: 1000,
+    total: 1000,
+  },
+  monthlyIncurred: {
+    material: 1000,
+    outsourcing: 1000,
+    labor: 1000,
+    expense: 1000,
+    total: 1000,
+  },
+  endingWip: {
+    material: 1000,
+    outsourcing: 1000,
+    labor: 1000,
+    expense: 1000,
+    total: 1000,
+  },
+  monthlyCost: {
+    material: 1000,
+    outsourcing: 1000,
+    labor: 1000,
+    expense: 1000,
+    total: 1000,
+  },
+}
+
+// 外注費
+export type OutsourcingCosts = {
+  paidThisMonth: number // 今月支払外注費
+  unpaid: number // 未払外注費
+  incurredThisMonth: number // 当月発生外注費
+}
+
+const outsourcingCosts: OutsourcingCosts = {
+  paidThisMonth: 10000,
+  unpaid: 10000,
+  incurredThisMonth: 10000,
+}
+
+// 原材料
+export type Materials = {
+  beginningInventory: number // 月初材料棚卸高
+  purchased: number // 材料仕入
+  unpaidOutsourcing: number // 未払外注費（もし原材料に紐付くならここに）
+  endingInventory: number // 月末材料棚卸高
+  incurredOutsourcingThisMonth: number // 当月発生外注費
+}
+
+const materials: Materials = {
+  beginningInventory: 10000,
+  purchased: 10000,
+  unpaidOutsourcing: 10000,
+  endingInventory: 10000,
+  incurredOutsourcingThisMonth: 10000,
+}
 
 const isSubmitting = ref(false)
 
 const onSubmit = async () => {
   if (isSubmitting.value) return
 
-  // バリデーション実行
-  const validationResult = validateSupplierData(supplier.value)
-  if (!validationResult.isValid) {
-    showError(
-      `必須項目が未入力です: ${validationResult.errors.join(', ')}`,
-      5000
-    )
-    return
-  }
-
-  try {
-    isSubmitting.value = true
-
-    if (isNewPage.value) {
-      await createSupplier()
-      showSuccess('取引先を新規登録しました')
-    } else {
-      await updateSupplier(id)
-      showSuccess('取引先を更新しました')
-    }
-    navigateTo('/masters/suppliers')
-  } catch (err) {
-    handleApiError(
-      err,
-      isNewPage.value
-        ? '取引先の登録に失敗しました。'
-        : '取引先の更新に失敗しました。'
-    )
-  } finally {
-    isSubmitting.value = false
-  }
-}
-
-const onClickCancel = () => {
-  navigateTo({ name: 'masters-suppliers' })
-}
-
-const onClickDelete = async () => {
-  if (!confirm('本当に削除しますか？')) return
-
-  try {
-    isSubmitting.value = true
-    await deleteSupplier(id)
-    showSuccess('取引先を削除しました')
-    navigateTo('/masters/suppliers')
-  } catch (err) {
-    handleApiError(err, '取引先の削除に失敗しました。')
-  } finally {
-    isSubmitting.value = false
-  }
+  console.log('submit!')
 }
 
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
-  <UiLoading :is-fetching="apiFetching" />
-  <UiMonthlyCostForecastForm
-    v-model="supplier"
-    @submit="onSubmit"
-    @cancel="onClickCancel"
-    @delete="onClickDelete"
-  />
+  <form @submit="onSubmit">
+    <UiLoading :is-fetching="apiFetching" />
+    <div class="mb-4">
+      <UiMonthlyCostForecastFormIntegration v-model="costs" />
+    </div>
+
+    <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
+      <UiMonthlyCostForecastFormMaterials v-model="materials" />
+
+      <UiMonthlyCostForecastFormCosts v-model="outsourcingCosts" />
+    </div>
+
+    <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+      <v-btn
+        :color="isNewPage ? 'success' : 'primaryDark'"
+        type="submit"
+        @click="onSubmit"
+      >
+        {{ isNewPage ? '連絡表を作成する' : '連絡表を修正する' }}
+      </v-btn>
+    </div>
+  </form>
 </template>
