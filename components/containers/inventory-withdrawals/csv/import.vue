@@ -45,6 +45,8 @@ const handleUpload = async () => {
     fileData.value = []
   } catch (err) {
     handleApiError(err, 'CSVアップロード中にエラーが発生しました。')
+    // 失敗時もクリアして同一ファイルの再選択を可能にする
+    fileData.value = []
   } finally {
     isUploading.value = false
   }
