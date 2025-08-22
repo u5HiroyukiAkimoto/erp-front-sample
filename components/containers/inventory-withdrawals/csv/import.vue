@@ -52,13 +52,6 @@ const handleUpload = async () => {
 </script>
 
 <template>
-  <div class="mb-4">
-    <v-alert
-      text="当月分の在庫データを取り込むことができます"
-      type="warning"
-      variant="tonal"
-    />
-  </div>
   <UiInventoryWithdrawalsCsvUpload
     v-model:file-data="fileData"
     @upload="handleUpload"
