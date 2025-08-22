@@ -1,43 +1,44 @@
 <script setup lang="ts">
-import { getInitialInventoriesSearchData } from '~/stores/inventory-withdrawals'
-import type { SearchConditions } from '~/components/containers/inventory-withdrawals/types/search'
-import { useInventorySearchQuery } from '~/composables/inventory-withdrawals/use-search-query'
-
-const searchConditions = ref<SearchConditions>({
-  recordingStart: '',
-  recordingEnd: '',
-})
+import dayjs from 'dayjs'
 
 const router = useRouter()
-const { setSearchConditionsFromQuery, buildQueryParams } =
-  useInventorySearchQuery()
-
-onMounted(async () => {
-  setSearchConditionsFromQuery(
-    router.currentRoute.value.query,
-    searchConditions
-  )
-
-  const initial = getInitialInventoriesSearchData()
-  if (!searchConditions.value.recordingStart) {
-    searchConditions.value.recordingStart = initial.recordingStart
-  }
-  if (!searchConditions.value.recordingEnd) {
-    searchConditions.value.recordingEnd = initial.recordingEnd
-  }
-})
-
 const inventoryStore = useInventoryStore()
-const { fetchInventoriesFromSearch } = inventoryStore
-
+const { fetchInventories } = inventoryStore
 const { handleApiError } = useApiErrorHandling()
 
 const fetching = defineModel<boolean>()
 
+// デフォルト値（前月の開始日）
+const getDefaultRecordingStart = () => {
+  return dayjs().subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+}
+
+// クエリパラメータから値を取得、なければデフォルト値
+const recordingStart = ref<string | Date>(
+  (router.currentRoute.value.query['recording-start'] as string) ||
+    getDefaultRecordingStart()
+)
+
 const reFetchInventories = async () => {
   try {
     fetching.value = true
-    await fetchInventoriesFromSearch(searchConditions.value)
+
+    // recordingStartがDateオブジェクトの場合も考慮してフォーマット
+    const startDateString =
+      recordingStart.value instanceof Date
+        ? dayjs(recordingStart.value).format('YYYY-MM-DD')
+        : recordingStart.value
+
+    // 選択された月の開始日と終了日を計算
+    const startDate = dayjs(startDateString)
+    const endDate = startDate.endOf('month')
+
+    const query = {
+      'recording-start': startDate.format('YYYY-MM-DD'),
+      'recording-end': endDate.format('YYYY-MM-DD'),
+    }
+
+    await fetchInventories(query)
   } catch (error) {
     handleApiError(error, '在庫データの再取得に失敗しました。')
   } finally {
@@ -46,15 +47,27 @@ const reFetchInventories = async () => {
 }
 
 const onSearch = async () => {
-  const queryParams = buildQueryParams(searchConditions.value)
-  const newUrl = queryParams
-    ? `${router.currentRoute.value.path}?${queryParams}`
-    : router.currentRoute.value.path
+  // recordingStartがDateオブジェクトの場合も考慮してフォーマット
+  const startDateString =
+    recordingStart.value instanceof Date
+      ? dayjs(recordingStart.value).format('YYYY-MM-DD')
+      : dayjs(recordingStart.value).format('YYYY-MM-DD')
+
+  // URLクエリパラメータを更新
+  const queryParams = new URLSearchParams({
+    'recording-start': startDateString,
+    'recording-end': dayjs(startDateString).endOf('month').format('YYYY-MM-DD'),
+  }).toString()
+
+  const newUrl = `${router.currentRoute.value.path}?${queryParams}`
   router.push(newUrl)
   await reFetchInventories()
 }
 </script>
 
 <template>
-  <UiInventoryWithdrawalsSearch v-model="searchConditions" @submit="onSearch" />
+  <UiInventoryWithdrawalsSearch
+    v-model:recording-start="recordingStart"
+    @submit="onSearch"
+  />
 </template>
