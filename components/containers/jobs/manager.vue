@@ -40,7 +40,8 @@ const handleJobCompleted = (jobId: string, status: string, title: string) => {
   processedJobIds.value.add(jobId)
 
   // 自動削除の設定
-  if (props.autoRemoveCompleted) {
+  // 失敗(Failed)は自動削除しない
+  if (props.autoRemoveCompleted && status === 'COMPLETED') {
     const timer = window.setTimeout(() => {
       removeJob(jobId)
       autoRemoveTimers.value.delete(jobId)
@@ -90,6 +91,9 @@ const handleDismissJob = (jobId: string) => {
     window.clearTimeout(timer)
     autoRemoveTimers.value.delete(jobId)
   }
+
+  // 手動削除時も処理済みマークをクリア
+  processedJobIds.value.delete(jobId)
 
   removeJob(jobId)
 }
