@@ -13,6 +13,10 @@ const orderId = route.params.order_id as string
 const year = route.params.year as string
 const month = route.params.month as string
 
+// 当月判定
+const { isCurrentMonth } = useCurrentMonthValidation()
+const isCurrentMonthData = computed(() => isCurrentMonth(year, month))
+
 // ローディング状態
 const isSubmitting = ref(false)
 const isCanceling = ref(false)
@@ -69,7 +73,7 @@ const submit = async () => {
 </script>
 
 <template>
-  <div class="flex justify-end items-center gap-2">
+  <div v-if="isCurrentMonthData" class="flex justify-end items-center gap-2">
     <v-btn
       color="error"
       :disabled="!hasCompletedSourceRecords || isCanceling"
