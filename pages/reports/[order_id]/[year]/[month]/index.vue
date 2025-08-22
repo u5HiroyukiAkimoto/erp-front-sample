@@ -35,7 +35,7 @@ const safeBack = () => {
 }
 
 const reportEditStore = useReportEditStore()
-const { pendingRecords, hasPendingRecords, completedRecords } =
+const { sourceRecords, hasSourceRecords, processedRecords } =
   storeToRefs(reportEditStore)
 const { fetchConstructionFinancial, resetStore } = reportEditStore
 
@@ -61,7 +61,7 @@ onUnmounted(() => {
 
 // 工事名は最初のレコードから取得（全レコードで同じorder_idのため）
 const orderCode = computed(() => {
-  const firstRecord = pendingRecords.value[0] || completedRecords.value[0]
+  const firstRecord = sourceRecords.value[0] || processedRecords.value[0]
   return firstRecord ? `工事ID: ${firstRecord.orderCode}` : '工事情報なし'
 })
 </script>
@@ -76,7 +76,7 @@ const orderCode = computed(() => {
       </v-card-title>
 
       <div class="mb-4">
-        <div v-if="hasPendingRecords" class="mb-4">
+        <div v-if="hasSourceRecords" class="mb-4">
           <ContainersReportsEditProcessButtons />
         </div>
 
@@ -94,7 +94,7 @@ const orderCode = computed(() => {
             </h4>
           </div>
 
-          <ContainersReportsEditTable :records="pendingRecords" :loading />
+          <ContainersReportsEditTable :records="sourceRecords" :loading />
         </div>
       </div>
     </v-card-item>
@@ -110,11 +110,11 @@ const orderCode = computed(() => {
           </h4>
         </div>
 
-        <ContainersReportsEditTable :records="completedRecords" :loading />
+        <ContainersReportsEditTable :records="processedRecords" :loading />
       </div>
 
       <div class="mb-8">
-        <ContainersReportsWorkInProgressDetails :loading />
+        <ContainersReportsProcessedDetails :loading />
       </div>
 
       <div class="mb-8">

@@ -1,22 +1,51 @@
 <script setup lang="ts">
-import type { InspectionFormProps } from '@/components/containers/reports/edit/inspection/types'
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
-withDefaults(defineProps<InspectionFormProps>(), {
-  currentMaterialCumulative: 0,
-  currentOutsourcingCumulative: 0,
+type Props = {
+  currentValues: ConstructionFinancialData
+}
+
+withDefaults(defineProps<Props>(), {
+  currentValues: () => ({
+    id: 0,
+    orderCode: '',
+    orderEmployeeId: 0,
+    orderId: 0,
+    orderIsSbRelated: false,
+    orderName: '',
+    orderStatusId: 0,
+    orderProjectId: 0,
+    orderSiteId: '',
+    salesAmount: 0,
+    materialCost: 0,
+    materialCumulative: 0,
+    outsourcingCost: 0,
+    outsourcingCumulative: 0,
+    isDone: false,
+    remarks: '',
+    createdAt: '',
+    updatedAt: '',
+    salesAmountCumulative: 0,
+    outsourcingCostCumulative: 0,
+    materialCostCumulative: 0,
+    outsourcingUnpaid: 0,
+    materialUnpaid: 0,
+    recordingDate: '',
+    profitMargin: 0,
+  }),
 })
 
 const isLoading = defineModel<boolean>('isLoading', {
   default: false,
 })
 
-// defineModelを使用してv-modelを簡潔に定義
 const items = defineModel<InspectionFormData>('items', {
   default: {
     materialCost: 0,
+    materialCumulative: 0,
     outsourcingCost: 0,
+    outsourcingCumulative: 0,
   },
 })
 
@@ -28,10 +57,8 @@ const emit = defineEmits<{
 const { validationRules, formatCurrency } = useInspectionValidation()
 const rules = validationRules
 
-// フォームの妥当性
 const formValid = ref(false)
 
-// 保存処理
 const handleSave = () => {
   if (formValid.value) {
     emit('save')
@@ -42,22 +69,24 @@ const handleSave = () => {
 <template>
   <div>
     <v-form v-model="formValid" @submit.prevent="handleSave">
-      <!-- 現在値表示 -->
       <div
-        v-if="currentMaterialCumulative > 0 || currentOutsourcingCumulative > 0"
+        v-if="
+          currentValues.materialCost > 0 ||
+          currentValues.outsourcingCumulative > 0
+        "
         class="mt-4"
       >
         <v-row>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の外注費累計:
-              {{ formatCurrency(currentOutsourcingCumulative) }}円
+              現在の外注費当月:
+              {{ formatCurrency(currentValues.outsourcingCost) }}円
             </div>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-body-2 text-grey-darken-1">
-              現在の材料費累計:
-              {{ formatCurrency(currentMaterialCumulative) }}円
+              現在の材料費当月:
+              {{ formatCurrency(currentValues.materialCost) }}円
             </div>
           </v-col>
         </v-row>
@@ -97,7 +126,57 @@ const handleSave = () => {
         </v-col>
       </v-row>
 
-      <!-- アクションボタン -->
+      <div>
+        <v-row>
+          <v-col cols="12" md="6">
+            <div class="text-body-2 text-grey-darken-1">
+              現在の外注費累計:
+              {{ formatCurrency(currentValues.outsourcingCumulative) }}円
+            </div>
+          </v-col>
+          <v-col cols="12" md="6">
+            <div class="text-body-2 text-grey-darken-1">
+              現在の材料費累計:
+              {{ formatCurrency(currentValues.materialCumulative) }}円
+            </div>
+          </v-col>
+        </v-row>
+      </div>
+
+      <v-row class="mt-4 mb-4">
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.outsourcingCumulative"
+            label="外注費（税抜）"
+            variant="outlined"
+            color="primaryDark"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.outsourcingCumulative]"
+            :loading="isLoading"
+            hide-details="auto"
+          />
+        </v-col>
+
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.materialCumulative"
+            label="材料費（税抜）"
+            color="primaryDark"
+            variant="outlined"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.materialCumulative]"
+            :loading="isLoading"
+            hide-details="auto"
+          />
+        </v-col>
+      </v-row>
+
       <div class="d-flex justify-end gap-3">
         <v-btn variant="outlined" @click="emit('cancel')"> キャンセル </v-btn>
 
