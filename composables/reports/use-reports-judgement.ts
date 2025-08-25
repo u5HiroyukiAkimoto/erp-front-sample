@@ -3,15 +3,17 @@
  * 詳細画面や一覧（選択可否）などで共通利用することを想定
  */
 
-// 判定に必要な最小限のフィールドのみを定義（構造的部分型）
-export type ReportsLikeForJudgement = {
-  salesAmount: number
-  outsourcingCost: number
-  materialCost: number
-  outsourcingCumulative: number
-  materialCumulative: number
-  profitMargin: number
-}
+// 判定に必要な最小限のフィールドのみを型からPick
+import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
+export type ReportsLikeForJudgement = Pick<
+  ConstructionFinancialData,
+  | 'salesAmount'
+  | 'outsourcingCost'
+  | 'materialCost'
+  | 'outsourcingCumulative'
+  | 'materialCumulative'
+  | 'profitMargin'
+>
 
 export const useReportsJudgement = () => {
   /**
