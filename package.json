@@ -33,7 +33,7 @@
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/vue-fontawesome": "^3.1.1",
     "@holiday-jp/holiday_jp": "^2.5.1",
-    "@nuxt/eslint": "1.0.1",
+    "@nuxt/eslint": "1.9.0",
     "@nuxtjs/tailwindcss": "6.13.1",
     "@pinia/nuxt": "^0.10.0",
     "@vuepic/vue-datepicker": "^11.0.2",
