@@ -47,12 +47,12 @@ describe('useReportEditStore', () => {
       expect(store.hasProcessedRecords).toBe(false)
     })
 
-    it('hasCompletedSourceRecords が false である', () => {
-      expect(store.hasCompletedSourceRecords).toBe(false)
+    it('hasCompletedRecords が false である', () => {
+      expect(store.hasCompletedRecords).toBe(false)
     })
 
-    it('hasIncompleteSourceRecords が false である', () => {
-      expect(store.hasIncompleteSourceRecords).toBe(false)
+    it('hasIncompleteRecords が false である', () => {
+      expect(store.hasIncompleteRecords).toBe(false)
     })
   })
 
@@ -334,33 +334,33 @@ describe('useReportEditStore', () => {
       })
     })
 
-    describe('hasCompletedSourceRecords', () => {
-      it('仕掛処理前のレコードの中で完了済みのレコードが存在する場合、true を返す', () => {
-        expect(store.hasCompletedSourceRecords).toBe(true)
+    describe('hasCompletedRecords', () => {
+      it('完了済みのレコードが存在する場合、true を返す', () => {
+        expect(store.hasCompletedRecords).toBe(true)
       })
 
-      it('仕掛処理前のレコードの中で完了済みのレコードが存在しない場合、false を返す', () => {
+      it('完了済みのレコードが存在しない場合、false を返す', () => {
         store.constructionFinancial = [
           { ...store.constructionFinancial[0], isDone: false },
-          store.constructionFinancial[1],
+          { ...store.constructionFinancial[1], isDone: false },
           { ...store.constructionFinancial[2], isDone: false },
         ]
-        expect(store.hasCompletedSourceRecords).toBe(false)
+        expect(store.hasCompletedRecords).toBe(false)
       })
     })
 
-    describe('hasIncompleteSourceRecords', () => {
-      it('仕掛処理前のレコードの中で未完了のレコードが存在する場合、true を返す', () => {
-        expect(store.hasIncompleteSourceRecords).toBe(true)
+    describe('hasIncompleteRecords', () => {
+      it('未完了のレコードが存在する場合、true を返す', () => {
+        expect(store.hasIncompleteRecords).toBe(true)
       })
 
-      it('仕掛処理前のレコードの中で未完了のレコードが存在しない場合、false を返す', () => {
+      it('未完了のレコードが存在しない場合、false を返す', () => {
         store.constructionFinancial = [
           { ...store.constructionFinancial[0], isDone: true },
-          store.constructionFinancial[1],
+          { ...store.constructionFinancial[1], isDone: true },
           { ...store.constructionFinancial[2], isDone: true },
         ]
-        expect(store.hasIncompleteSourceRecords).toBe(false)
+        expect(store.hasIncompleteRecords).toBe(false)
       })
     })
   })
@@ -404,16 +404,18 @@ describe('useReportEditStore', () => {
     it('完成報告ができる', async () => {
       mockPost.mockResolvedValue({})
 
-      await store.completeConstruction(1)
+      await store.completeConstruction()
 
-      expect(mockPost).toHaveBeenCalledWith('/v1/finances/1/complete/')
+      expect(mockPost).toHaveBeenCalledWith('/v1/finances/complete', {
+        finance_ids: [],
+      })
     })
 
     it('API エラーが発生した場合、エラーが再スローされる', async () => {
       const error = new Error('Complete API Error')
       mockPost.mockRejectedValue(error)
 
-      await expect(store.completeConstruction(1)).rejects.toThrow(
+      await expect(store.completeConstruction()).rejects.toThrow(
         'Complete API Error'
       )
     })
@@ -423,18 +425,18 @@ describe('useReportEditStore', () => {
     it('完成取り消しができる', async () => {
       mockDelete.mockResolvedValue({})
 
-      await store.cancelCompletion(1)
+      await store.cancelCompletion()
 
-      expect(mockDelete).toHaveBeenCalledWith('/v1/finances/1/complete/')
+      expect(mockDelete).toHaveBeenCalledWith('/v1/finances/complete', {
+        finance_ids: [],
+      })
     })
 
     it('API エラーが発生した場合、エラーが再スローされる', async () => {
       const error = new Error('Cancel API Error')
       mockDelete.mockRejectedValue(error)
 
-      await expect(store.cancelCompletion(1)).rejects.toThrow(
-        'Cancel API Error'
-      )
+      await expect(store.cancelCompletion()).rejects.toThrow('Cancel API Error')
     })
   })
 

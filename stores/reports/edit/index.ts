@@ -1,6 +1,7 @@
 import type {
   GetConstructionFinancialApiResponse,
   PostFinanceCompleteParams,
+  DeleteFinanceParams,
 } from '@/stores/reports/edit/types/api'
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
@@ -30,13 +31,13 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const hasProcessedRecords = computed(() => processedRecords.value.length > 0)
 
   // 完成未成のレコードの中で完了済みのものが存在するかどうか
-  const hasCompletedSourceRecords = computed(() =>
-    sourceRecords.value.some((record) => record.isDone)
+  const hasCompletedRecords = computed(() =>
+    constructionFinancial.value.some((record) => record.isDone)
   )
 
   // 完成未成のレコードの中で未完了のものが存在するかどうか
-  const hasIncompleteSourceRecords = computed(() =>
-    sourceRecords.value.some((record) => !record.isDone)
+  const hasIncompleteRecords = computed(() =>
+    constructionFinancial.value.some((record) => !record.isDone)
   )
 
   // APIレスポンスを内部型に変換
@@ -112,8 +113,11 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }
 
   // 完成取り消し（完成工事の完成取り消し）
-  const cancelCompletion = async (financeId: number) => {
-    await del(`/v1/finances/${financeId}/complete/`)
+  const cancelCompletion = async () => {
+    const params: DeleteFinanceParams = {
+      finance_ids: constructionFinancial.value.map((record) => record.id),
+    }
+    await del(`/v1/finances/complete`, params)
   }
 
   // 備考欄の更新
@@ -130,8 +134,8 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     hasRecords,
     hasSourceRecords,
     hasProcessedRecords,
-    hasCompletedSourceRecords,
-    hasIncompleteSourceRecords,
+    hasCompletedRecords,
+    hasIncompleteRecords,
     fetchConstructionFinancial,
     resetStore,
     completeConstruction,

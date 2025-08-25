@@ -25,3 +25,7 @@ export type ConstructionFinancialDetailApi = ConstructionFinancialRecord
 export type PostFinanceCompleteParams = {
   finance_ids: number[]
 }
+
+export type DeleteFinanceParams = {
+  finance_ids: number[]
+}
