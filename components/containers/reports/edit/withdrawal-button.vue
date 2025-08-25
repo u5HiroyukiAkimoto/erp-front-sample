@@ -8,6 +8,10 @@ const orderId = route.params.order_id as string
 const year = (route.params.year as string) || dayjs().year().toString()
 const month = (route.params.month as string) || dayjs().month().toString()
 
+// 当月判定
+const { isCurrentMonth } = useCurrentMonthValidation()
+const isCurrentMonthData = computed(() => isCurrentMonth(year, month))
+
 const unpaidStore = useUnpaidStore()
 const { unpaidDebits } = storeToRefs(unpaidStore)
 // 当月以前の未払金があるかどうかをチェック
@@ -21,31 +25,33 @@ const hasUnpaidDebits = computed(() => {
 </script>
 
 <template>
-  <v-tooltip
-    v-if="!hasUnpaidDebits"
-    text="当月以前の未払金がないため、引き去り処理は実行できません。"
-    location="top"
-  >
-    <template #activator="{ props }">
-      <div v-bind="props" style="display: inline-block">
-        <v-btn
-          color="primaryDark"
-          variant="elevated"
-          prepend-icon="mdi-hammer-wrench"
-          :disabled="!hasUnpaidDebits"
-        >
-          引き去り処理をする
-        </v-btn>
-      </div>
-    </template>
-  </v-tooltip>
-  <v-btn
-    v-else
-    color="primaryDark"
-    variant="elevated"
-    prepend-icon="mdi-hammer-wrench"
-    :to="`/reports/${orderId}/${year}/${month}/unpaid/withdrawal`"
-  >
-    引き去り処理をする
-  </v-btn>
+  <div v-if="isCurrentMonthData">
+    <v-tooltip
+      v-if="!hasUnpaidDebits"
+      text="当月以前の未払金がないため、引き去り処理は実行できません。"
+      location="top"
+    >
+      <template #activator="{ props }">
+        <div v-bind="props" style="display: inline-block">
+          <v-btn
+            color="primaryDark"
+            variant="elevated"
+            prepend-icon="mdi-hammer-wrench"
+            :disabled="!hasUnpaidDebits"
+          >
+            引き去り処理をする
+          </v-btn>
+        </div>
+      </template>
+    </v-tooltip>
+    <v-btn
+      v-else
+      color="primaryDark"
+      variant="elevated"
+      prepend-icon="mdi-hammer-wrench"
+      :to="`/reports/${orderId}/${year}/${month}/unpaid/withdrawal`"
+    >
+      引き去り処理をする
+    </v-btn>
+  </div>
 </template>

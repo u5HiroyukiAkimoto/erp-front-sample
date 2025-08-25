@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 
-const snackbarStore = useSnackbarStore()
-const { showError } = snackbarStore
+const { handleApiError } = useApiErrorHandling()
 
 definePageMeta({
   breadcrumbs: [
@@ -49,8 +48,7 @@ const fetchConstructionFinancialData = async () => {
   try {
     await fetchConstructionFinancial({ orderId, year, month })
   } catch (error) {
-    console.error('データの取得に失敗:', error)
-    showError('データの取得に失敗しました', 5000)
+    handleApiError(error, '工事データの取得に失敗しました。')
   }
   loading.value = false
 }
