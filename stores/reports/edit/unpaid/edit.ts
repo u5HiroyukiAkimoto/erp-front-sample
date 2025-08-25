@@ -16,8 +16,7 @@ const initialNewUnpaidDebit: CreateUnpaidForm[] = [
 ]
 
 export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
-  // eslint-disable-next-line no-unused-vars
-  const { get: _get, post } = useAuthenticatedFetch()
+  const { post } = useAuthenticatedFetch()
 
   // 新規追加の未払いデータ（編集・削除可能）
   const newUnpaidDebit = ref<CreateUnpaidForm[]>([...initialNewUnpaidDebit])
@@ -28,18 +27,28 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   ): CreateUnpaidDebitRequest => {
     return {
       order_id: orderId,
-      unpaid_debits: newUnpaidDebit.value.map((item) => ({
-        payee_id: item.payeeId ?? 0,
-        expected_amount: item.expectedAmount,
-        category_id: item.categoryId,
-        due_date:
-          dayjs(item.dueDate, 'YYYY-MM-DD', true).isValid() &&
-          dayjs(item.dueDate, 'YYYY-MM-DD', true).format('YYYY-MM-DD') ===
-            item.dueDate
-            ? item.dueDate
-            : item.dueDate + '-01',
-        reason: item.reason,
-      })),
+      unpaid_debits: newUnpaidDebit.value.map((item, index) => {
+        if (item.payeeId === null) {
+          throw new Error(`支払先が未選択の項目があります（${index + 1}行目）`)
+        }
+        return {
+          payee_id: item.payeeId,
+          expected_amount: item.expectedAmount,
+          category_id: item.categoryId,
+          due_date: (() => {
+            const parsedDate = dayjs(item.dueDate, 'YYYY-MM-DD', true)
+            if (
+              parsedDate.isValid() &&
+              parsedDate.format('YYYY-MM-DD') === item.dueDate
+            ) {
+              return item.dueDate
+            } else {
+              return item.dueDate + '-01'
+            }
+          })(),
+          reason: item.reason,
+        }
+      }),
     }
   }
 
@@ -84,7 +93,18 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
         payeeId: update.payeeId || null,
         expectedAmount: update.expectedAmount || 0,
         categoryId: update.categoryId || 1,
-        dueDate: update.dueDate || '',
+        dueDate: (() => {
+          const targetDate = update.dueDate
+          const parsedDate = dayjs(targetDate, 'YYYY-MM', true)
+          if (
+            parsedDate.isValid() &&
+            parsedDate.format('YYYY-MM') === targetDate
+          ) {
+            return targetDate
+          } else {
+            return dayjs(targetDate, 'YYYY-MM-DD').format('YYYY-MM')
+          }
+        })(),
         reason: update.reason || '',
         isEditable: update.isEditable || true,
       }))

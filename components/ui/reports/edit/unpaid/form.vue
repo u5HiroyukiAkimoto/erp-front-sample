@@ -67,9 +67,13 @@ onMounted(() => {
   }
 })
 
+const formValid = ref(false)
+
 // 保存処理
 const handleSave = () => {
-  emit('save')
+  if (formValid.value) {
+    emit('save')
+  }
 }
 
 // 月選択の年月オプションを生成（現在月から1年後まで）
@@ -91,7 +95,7 @@ const monthOptions = generateMonthOptions()
 </script>
 
 <template>
-  <v-form @submit.prevent="handleSave">
+  <v-form v-model="formValid" @submit.prevent="handleSave">
     <!-- 新規未払い項目セクション -->
     <h3 class="text-lg font-semibold mb-3">新規未払い</h3>
     <div class="border rounded">
@@ -115,13 +119,14 @@ const monthOptions = generateMonthOptions()
               :model-value="newItems[index].payeeId"
               :items="suppliers"
               placeholder="例: ※※※※※※電気株式会社"
+              :rules="[rules.payeeId]"
               item-value="value"
               item-title="title"
               color="primaryDark"
               bg-color="white"
               variant="outlined"
               density="compact"
-              hide-details
+              hide-details="auto"
               @update:model-value="updateNewItem(index, 'payeeId', $event)"
             />
           </v-col>
@@ -230,6 +235,7 @@ const monthOptions = generateMonthOptions()
         キャンセル
       </v-btn>
 
+      <!-- :disabled="newItems.length === 0 || !formValid" -->
       <v-btn
         color="primaryDark"
         :disabled="newItems.length === 0"

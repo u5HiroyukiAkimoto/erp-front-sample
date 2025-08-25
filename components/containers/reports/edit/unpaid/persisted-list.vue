@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { DisplayUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import dayjs from 'dayjs'
 
 const unpaidStore = useUnpaidStore()
-const { currentMonthUnpaidList, otherMonthUnpaidList } =
-  storeToRefs(unpaidStore)
+const { unpaidDebits } = storeToRefs(unpaidStore)
 const { fetchUnpaidDebits } = unpaidStore
 
 const unpaidEditStore = useUnpaidEditStore()
@@ -24,8 +24,11 @@ const loading = defineModel('loading', {
 onMounted(async () => {
   loading.value = true
   await fetchUnpaidDetail()
-  if (currentMonthUnpaidList.value.length > 0) {
-    const registItems = currentMonthUnpaidList.value.map((obj) => {
+  const currentUnpaidList = unpaidDebits.value.filter((item) =>
+    dayjs(item.createdAt).isSame(dayjs(), 'month')
+  )
+  if (currentUnpaidList.length > 0) {
+    const registItems = currentUnpaidList.map((obj) => {
       return {
         payeeId: obj.payee.id,
         expectedAmount: obj.expectedAmount,
@@ -53,8 +56,11 @@ const fetchUnpaidDetail = async () => {
 }
 
 // 永続化データをUI表示用に変換
-const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
-  return otherMonthUnpaidList.value.map((unpaidDebit) => ({
+const convertPersistedToUnpaidItem = computed<DisplayUnpaidItem[]>(() => {
+  const otherUnpaidList = unpaidDebits.value.filter(
+    (item) => !dayjs(item.createdAt).isSame(dayjs(), 'month')
+  )
+  return otherUnpaidList.map((unpaidDebit) => ({
     id: unpaidDebit.id,
     payeeName: unpaidDebit.payee.name,
     expectedAmount: unpaidDebit.expectedAmount,
@@ -63,12 +69,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     categoryId: unpaidDebit.categoryId,
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
-    isEditable: false as const,
-    orderId: unpaidDebit.order.id,
-    orderCode: unpaidDebit.order.code,
-    orderName: unpaidDebit.order.name,
-    createdAt: unpaidDebit.createdAt,
-    updatedAt: unpaidDebit.updatedAt,
   }))
 })
 </script>

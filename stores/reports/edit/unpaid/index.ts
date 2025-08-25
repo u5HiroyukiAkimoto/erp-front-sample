@@ -1,25 +1,10 @@
 // 一覧画面で使用するストア
 import type { UnpaidDebits } from '@/stores/reports/edit/unpaid/types'
 import type { UnpaidDebitsApi } from '@/stores/reports/edit/unpaid/types/api'
-import dayjs from 'dayjs'
 
 export const useUnpaidStore = defineStore('unpaid', () => {
   const { get } = useAuthenticatedFetch()
   const unpaidDebits = ref<UnpaidDebits>([])
-
-  // 未払いの当月データ
-  const currentMonthUnpaidList = computed(() => {
-    return unpaidDebits.value.filter((item) =>
-      dayjs(item.createdAt).isSame(dayjs(), 'month')
-    )
-  })
-
-  // 未払いの当月以外のデータ
-  const otherMonthUnpaidList = computed(() => {
-    return unpaidDebits.value.filter(
-      (item) => !dayjs(item.createdAt).isSame(dayjs(), 'month')
-    )
-  })
 
   // APIレスポンスをフロントエンド用データに変換
   const transformApiResponse = (apiData: UnpaidDebitsApi): UnpaidDebits => {
@@ -68,8 +53,6 @@ export const useUnpaidStore = defineStore('unpaid', () => {
   return {
     // State
     unpaidDebits,
-    currentMonthUnpaidList,
-    otherMonthUnpaidList,
 
     // Actions
     fetchUnpaidDebits,

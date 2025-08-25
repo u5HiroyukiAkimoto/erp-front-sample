@@ -8,7 +8,9 @@ export const useUnpaidValidation = () => {
    * 個別項目のバリデーションルール
    */
   const validationRules = {
-    payeeName: (value: string) => !!value.trim() || '発注先を入力してください',
+    payeeId: (value: number | null) =>
+      (value && typeof value === 'number' && !isNaN(value)) ||
+      '発注先を入力してください',
     expectedAmount: (value: number) =>
       value > 0 || '0より大きい金額を入力してください',
     actualAmount: (value: number) =>
@@ -24,9 +26,9 @@ export const useUnpaidValidation = () => {
     const errors: string[] = []
 
     // 発注先
-    const payeeNameResult = validationRules.payeeName(item.payeeName)
-    if (payeeNameResult !== true) {
-      errors.push(payeeNameResult)
+    const payeeIdResult = validationRules.payeeId(item.payeeId)
+    if (payeeIdResult !== true) {
+      errors.push(payeeIdResult)
     }
 
     // 金額
@@ -35,12 +37,6 @@ export const useUnpaidValidation = () => {
     )
     if (expectedAmountResult !== true) {
       errors.push(expectedAmountResult)
-    }
-
-    // 実清算計上金額
-    const actualAmountResult = validationRules.actualAmount(item.actualAmount)
-    if (actualAmountResult !== true) {
-      errors.push(actualAmountResult)
     }
 
     // 入金予定月
