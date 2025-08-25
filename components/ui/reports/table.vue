@@ -29,6 +29,18 @@ const pageText = (page: number, itemsPerPage: number) => {
 }
 
 const selected = defineModel<ReportsData['id'][]>()
+
+// 完了/未成の混在選択を検知
+const selectedReports = computed(() =>
+  (selected?.value ?? []).length === 0
+    ? []
+    : items.filter((i) => (selected?.value ?? []).includes(i.id))
+)
+const hasMixedSelected = computed(() => {
+  if (selectedReports.value.length === 0) return false
+  const first = selectedReports.value[0].isDone
+  return !selectedReports.value.every((r) => r.isDone === first)
+})
 </script>
 
 <template>
@@ -127,4 +139,15 @@ const selected = defineModel<ReportsData['id'][]>()
       <div class="text-right">{{ item.profitMargin.toLocaleString() }}円</div>
     </template>
   </v-data-table>
+
+  <template v-if="hasMixedSelected">
+    <v-alert
+      class="mt-3"
+      type="warning"
+      variant="tonal"
+      density="compact"
+      border="start"
+      text="選択中のレコードに完成と未成が混在しています。どちらか一方のみ選択してください。"
+    />
+  </template>
 </template>
