@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { OutsourcingCosts } from '@/stores/forecast/types'
-import { initialOutsourcingCostsFormData } from '@/stores/forecast/edit'
+import type { ForecastData } from '@/stores/forecast/types'
+import { initialForecastFormData } from '@/stores/forecast/edit'
 
-const outsourcingCosts = defineModel<OutsourcingCosts>({
+const formData = defineModel<ForecastData>({
   default: {
-    ...initialOutsourcingCostsFormData,
+    ...initialForecastFormData,
   },
 })
 
@@ -19,19 +19,19 @@ const outsourcingCosts = defineModel<OutsourcingCosts>({
       </v-card-title>
       <div class="flex-col lg:grid lg:grid-cols-1">
         <UiFormRowDisplay
-          v-model="outsourcingCosts.paidThisMonth"
+          v-model="formData.outsourcing.paidThisMonth"
           append-text="円"
           label="今月支払外注費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
-          v-model="outsourcingCosts.unpaid"
+          v-model="formData.outsourcing.unpaid"
           append-text="円"
           label="未払外注費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
-          v-model="outsourcingCosts.incurredThisMonth"
+          v-model="formData.outsourcing.incurredThisMonth"
           append-text="円"
           label="当月発生外注費"
           class="lg:border-l lg:border-r border-t border-b"

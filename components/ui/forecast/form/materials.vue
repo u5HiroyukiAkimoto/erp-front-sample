@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { Materials } from '@/stores/forecast/types'
-import { initialMaterialsFormData } from '@/stores/forecast/edit'
+import type { ForecastData } from '@/stores/forecast/types'
+import { initialForecastFormData } from '@/stores/forecast/edit'
 
-const materials = defineModel<Materials>({
+const formData = defineModel<ForecastData>({
   default: {
-    ...initialMaterialsFormData,
+    ...initialForecastFormData,
   },
 })
 </script>
@@ -17,19 +17,19 @@ const materials = defineModel<Materials>({
       </v-card-title>
       <div class="flex-col lg:grid lg:grid-cols-1">
         <UiFormRowDisplay
-          v-model="materials.beginningInventory"
+          v-model="formData.material.beginningInventory"
           append-text="円"
           label="月初材料棚卸高"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
-          v-model="materials.purchased"
+          v-model="formData.material.purchased"
           append-text="円"
           label="材料仕入"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowTextField
-          v-model="materials.purchasedForInventory"
+          v-model="formData.material.purchasedForInventory"
           :required="true"
           label="在庫分材料購入分"
           tooltip="在庫分材料購入分を入力"
@@ -39,13 +39,13 @@ const materials = defineModel<Materials>({
         />
 
         <UiFormRowDisplay
-          v-model="materials.unpaidOutsourcing"
+          v-model="formData.material.unpaidOutsourcing"
           append-text="円"
           label="未払外注費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowTextField
-          v-model="materials.endingInventory"
+          v-model="formData.material.endingInventory"
           :required="true"
           label="月末材料棚卸高"
           tooltip="月末材料棚卸高を入力"
@@ -54,7 +54,7 @@ const materials = defineModel<Materials>({
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
-          v-model="materials.incurredOutsourcingThisMonth"
+          v-model="formData.material.incurredOutsourcingThisMonth"
           append-text="円"
           label="当月発生外注費"
           class="lg:border-l lg:border-r border-t border-b"

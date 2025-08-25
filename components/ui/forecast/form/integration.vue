@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { IntegrationCosts } from '@/stores/forecast/types'
-import { initialIntegrationCostsFormData } from '@/stores/forecast/edit'
+import type { ForecastData } from '@/stores/forecast/types'
+import { initialForecastFormData } from '@/stores/forecast/edit'
 
-const costs = defineModel<IntegrationCosts>({
+const costs = defineModel<ForecastData>({
   default: {
-    ...initialIntegrationCostsFormData,
+    ...initialForecastFormData,
   },
 })
 </script>

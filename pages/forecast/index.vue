@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumbs: [
     {
       title: '当月原価予測',
-      to: '/monthly-cost-forecast',
+      to: '/forecast',
     },
   ],
 })
