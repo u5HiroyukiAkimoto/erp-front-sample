@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import type { Materials } from '~/components/containers/forecast/form.vue'
+import type { Materials } from '@/stores/forecast/types'
+import { initialMaterialsFormData } from '@/stores/forecast/edit'
 
 const materials = defineModel<Materials>({
   default: {
-    beginningInventory: 10000,
-    purchased: 10000,
-    unpaidOutsourcing: 10000,
-    endingInventory: 10000,
-    incurredOutsourcingThisMonth: 10000,
+    ...initialMaterialsFormData,
   },
 })
-
-// const emit = defineEmits(['submit', 'cancel', 'delete'])
 </script>
 
 <template>
@@ -33,6 +28,16 @@ const materials = defineModel<Materials>({
           label="材料仕入"
           class="lg:border-l lg:border-r border-t"
         />
+        <UiFormRowTextField
+          v-model="materials.purchasedForInventory"
+          :required="true"
+          label="在庫分材料購入分"
+          tooltip="在庫分材料購入分を入力"
+          append-text="円"
+          placeholder="例: 123"
+          class="lg:border-l lg:border-r border-t"
+        />
+
         <UiFormRowDisplay
           v-model="materials.unpaidOutsourcing"
           append-text="円"

@@ -1,24 +1,10 @@
 <script setup lang="ts">
+import type { ForecastData } from '@/stores/forecast/types'
 const isNewPage = ref(false)
 const fetching = ref(false)
 
-type CostBreakdown = {
-  material: number // 材料費
-  outsourcing: number // 外注費
-  labor: number // 労務費
-  expense: number // 経費
-  total: number // 合計
-}
-
-// 連絡表
-export type WorkInProgressCosts = {
-  beginningWip: CostBreakdown // 月初仕掛工事高
-  monthlyIncurred: CostBreakdown // 当月発生額
-  endingWip: CostBreakdown // 月末仕掛工事高
-  monthlyCost: CostBreakdown // 当月原価
-}
-
-const costs: WorkInProgressCosts = {
+// ダミーデータ
+const forecasts: ForecastData = {
   beginningWip: {
     material: 1000,
     outsourcing: 1000,
@@ -47,38 +33,20 @@ const costs: WorkInProgressCosts = {
     expense: 1000,
     total: 1000,
   },
+  outsourcing: {
+    paidThisMonth: 10000,
+    unpaid: 10000,
+    incurredThisMonth: 10000,
+  },
+  material: {
+    beginningInventory: 10000,
+    purchased: 10000,
+    purchasedForInventory: 10000,
+    unpaidOutsourcing: 10000,
+    endingInventory: 10000,
+    incurredOutsourcingThisMonth: 10000,
+  },
 }
-
-// 外注費
-export type OutsourcingCosts = {
-  paidThisMonth: number // 今月支払外注費
-  unpaid: number // 未払外注費
-  incurredThisMonth: number // 当月発生外注費
-}
-
-const outsourcingCosts: OutsourcingCosts = {
-  paidThisMonth: 10000,
-  unpaid: 10000,
-  incurredThisMonth: 10000,
-}
-
-// 原材料
-export type Materials = {
-  beginningInventory: number // 月初材料棚卸高
-  purchased: number // 材料仕入
-  unpaidOutsourcing: number // 未払外注費（もし原材料に紐付くならここに）
-  endingInventory: number // 月末材料棚卸高
-  incurredOutsourcingThisMonth: number // 当月発生外注費
-}
-
-const materials: Materials = {
-  beginningInventory: 10000,
-  purchased: 10000,
-  unpaidOutsourcing: 10000,
-  endingInventory: 10000,
-  incurredOutsourcingThisMonth: 10000,
-}
-
 const isSubmitting = ref(false)
 
 const onSubmit = async () => {
@@ -94,13 +62,13 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
   <form @submit="onSubmit">
     <UiLoading :is-fetching="apiFetching" />
     <div class="mb-6">
-      <UiForecastFormIntegration v-model="costs" :loading="apiFetching" />
+      <UiForecastFormIntegration v-model="forecasts" :loading="apiFetching" />
     </div>
 
     <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-      <UiForecastFormMaterials v-model="materials" />
+      <UiForecastFormMaterials v-model="forecasts" />
 
-      <UiForecastFormCosts v-model="outsourcingCosts" />
+      <UiForecastFormCosts v-model="forecasts" />
     </div>
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

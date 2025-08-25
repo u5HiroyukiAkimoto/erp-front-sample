@@ -1,36 +1,10 @@
 <script setup lang="ts">
-import type { WorkInProgressCosts } from '~/components/containers/forecast/form.vue'
+import type { IntegrationCosts } from '@/stores/forecast/types'
+import { initialIntegrationCostsFormData } from '@/stores/forecast/edit'
 
-const costs = defineModel<WorkInProgressCosts>({
+const costs = defineModel<IntegrationCosts>({
   default: {
-    beginningWip: {
-      material: 0,
-      outsourcing: 0,
-      labor: 0,
-      expense: 0,
-      total: 0,
-    },
-    monthlyIncurred: {
-      material: 0,
-      outsourcing: 0,
-      labor: 0,
-      expense: 0,
-      total: 0,
-    },
-    endingWip: {
-      material: 0,
-      outsourcing: 0,
-      labor: 0,
-      expense: 0,
-      total: 0,
-    },
-    monthlyCost: {
-      material: 0,
-      outsourcing: 0,
-      labor: 0,
-      expense: 0,
-      total: 0,
-    },
+    ...initialIntegrationCostsFormData,
   },
 })
 </script>

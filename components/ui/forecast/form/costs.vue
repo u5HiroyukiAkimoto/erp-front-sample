@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import type { OutsourcingCosts } from '~/components/containers/forecast/form.vue'
+import type { OutsourcingCosts } from '@/stores/forecast/types'
+import { initialOutsourcingCostsFormData } from '@/stores/forecast/edit'
 
 const outsourcingCosts = defineModel<OutsourcingCosts>({
   default: {
-    paidThisMonth: 0,
-    unpaid: 0,
-    incurredThisMonth: 0,
+    ...initialOutsourcingCostsFormData,
   },
 })
 
