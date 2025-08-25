@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
+import { useUnpaidValidation } from '@/composables/reports/use-unpaid-validation'
 
 const unpaidEditStore = useUnpaidEditStore()
 const { newUnpaidDebit } = storeToRefs(unpaidEditStore)
@@ -8,10 +9,11 @@ const {
   addNewUnpaidItem,
   removeNewUnpaidItem,
   updateNewUnpaidItem,
+  resetStore,
 } = unpaidEditStore
 
 const { handleApiError } = useApiErrorHandling()
-const { showSuccess } = useSnackbarStore()
+const { showSuccess, showError } = useSnackbarStore()
 
 const route = useRoute()
 const year = route.params.year as string
@@ -29,8 +31,18 @@ onMounted(async () => {
   loading.value = false
 })
 
+onBeforeUnmount(() => {
+  resetStore()
+})
+
+const { useValidateUnpaidForm } = useUnpaidValidation()
 // 保存処理
 const handleSave = async () => {
+  const errors = useValidateUnpaidForm(newUnpaidDebit)
+  if (errors.length > 0) {
+    showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
+    return
+  }
   loading.value = true
   try {
     await createUnpaidDebit(orderId)

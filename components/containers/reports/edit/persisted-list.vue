@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { DisplayUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 
 const unpaidStore = useUnpaidStore()
 const { unpaidDebits } = storeToRefs(unpaidStore)
@@ -36,7 +36,7 @@ const fetchUnpaidDetail = async () => {
 }
 
 // 永続化データをUI表示用に変換
-const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
+const convertPersistedToUnpaidItem = computed<DisplayUnpaidItem[]>(() => {
   return unpaidDebits.value.map((unpaidDebit) => ({
     id: unpaidDebit.id,
     payeeName: unpaidDebit.payee.name,
@@ -46,12 +46,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     categoryId: unpaidDebit.categoryId,
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
-    isEditable: false as const,
-    orderId: unpaidDebit.order.id,
-    orderCode: unpaidDebit.order.code,
-    orderName: unpaidDebit.order.name,
-    createdAt: unpaidDebit.createdAt,
-    updatedAt: unpaidDebit.updatedAt,
   }))
 })
 </script>
@@ -60,6 +54,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
   <UiReportsEditUnpaidPersistedList
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
-    page-headline="未払い情報"
+    :is-edit-page="false"
   />
 </template>

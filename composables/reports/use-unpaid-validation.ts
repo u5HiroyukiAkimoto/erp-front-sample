@@ -1,4 +1,29 @@
 import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
+
+// 必須項目の定義
+const REQUIRED_FIELDS: (keyof CreateUnpaidForm)[] = [
+  'payeeId',
+  'expectedAmount',
+  'categoryId',
+  'dueDate',
+  'reason',
+]
+
+// フィールドのラベル定義
+const FIELD_LABELS: Record<
+  keyof Pick<
+    CreateUnpaidForm,
+    'payeeId' | 'expectedAmount' | 'categoryId' | 'dueDate' | 'reason'
+  >,
+  string
+> = {
+  payeeId: '未払いID',
+  expectedAmount: '取引先名',
+  categoryId: '予定金額',
+  dueDate: '実際の金額',
+  reason: 'カテゴリID',
+}
 
 /**
  * 未払い項目のバリデーション用composable
@@ -87,9 +112,26 @@ export const useUnpaidValidation = () => {
     }
   }
 
+  const useValidateUnpaidForm = (formData: Ref<CreateUnpaidForm[]>) => {
+    const errors: string[] = []
+
+    formData.value.forEach((item) => {
+      for (const field of REQUIRED_FIELDS) {
+        if (field === 'isEditable') continue
+        const value = item[field]
+        if (value === '' || value === null || value === undefined) {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+        }
+      }
+    })
+
+    return errors
+  }
+
   return {
     validationRules,
     validateUnpaidItem,
     validateUnpaidItems,
+    useValidateUnpaidForm,
   }
 }

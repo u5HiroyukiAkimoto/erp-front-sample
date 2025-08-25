@@ -5,7 +5,7 @@ import type { DisplayUnpaidItem } from '@/components/containers/reports/edit/unp
 type Props = {
   items: DisplayUnpaidItem[]
   loading?: boolean
-  pageHeadline: string
+  isEditPage: boolean
 }
 
 withDefaults(defineProps<Props>(), {
@@ -16,7 +16,7 @@ withDefaults(defineProps<Props>(), {
 <template>
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
     <v-icon icon="mdi-credit-card-clock" color="error" size="20" />
-    {{ pageHeadline }}
+    {{ isEditPage ? '既存の未払い' : '未払い情報' }}
   </h3>
 
   <div class="border rounded">

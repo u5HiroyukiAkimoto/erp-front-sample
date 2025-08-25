@@ -77,6 +77,6 @@ const convertPersistedToUnpaidItem = computed<DisplayUnpaidItem[]>(() => {
   <UiReportsEditUnpaidPersistedList
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
-    page-headline="既存の未払い"
+    :is-edit-page="true"
   />
 </template>
