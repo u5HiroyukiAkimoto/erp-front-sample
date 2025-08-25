@@ -1,0 +1,57 @@
+name: E2E
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # 毎日03:00 JST（UTC 18:00）に実行。必要に応じて調整
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-nightly
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.3.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.1'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm run test:e2e:install
+
+      - name: Build
+        run: pnpm run generate
+
+      - name: Serve and run E2E
+        run: |
+          pnpm dlx serve ./dist -l 3000 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          pnpm run test:e2e
+
+      - name: Upload Playwright Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 3
