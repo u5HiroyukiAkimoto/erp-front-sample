@@ -5,17 +5,17 @@ const { handleApiError } = useApiErrorHandling()
 
 const router = useRouter()
 const reportStore = useReportStore()
-const { reports, selected } = storeToRefs(reportStore)
+const { reports, selectedRecords } = storeToRefs(reportStore)
 const {
   fetchReport,
-  resetSelectedList,
+  resetSelectedRecords,
   postCompletionReport,
   deleteCompletionReport,
 } = reportStore
 
 // selection 基準の活性条件
 const selectedReports = computed(() =>
-  reports.value.filter((r) => selected.value.includes(r.id))
+  reports.value.filter((r) => selectedRecords.value.includes(r.id))
 )
 const allSelectedDone = computed(
   () =>
@@ -35,7 +35,7 @@ const reportExecution = async () => {
     fetching.value = true
     await postCompletionReport()
     await fetchReport(router.currentRoute.value.query)
-    resetSelectedList()
+    resetSelectedRecords()
     showSuccess('完成報告が成功しました。', 5000)
   } catch (error) {
     handleApiError(error, '完成報告が失敗しました。')
@@ -49,7 +49,7 @@ const cancelReport = async () => {
     fetching.value = true
     await deleteCompletionReport()
     await fetchReport(router.currentRoute.value.query)
-    resetSelectedList()
+    resetSelectedRecords()
     showSuccess('完成報告の取り消しが成功しました。', 5000)
   } catch (error) {
     handleApiError(error, '完成報告の取り消しが失敗しました。')

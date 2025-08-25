@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<Props>(), {
 const { loading } = toRefs(props)
 
 const reportStore = useReportStore()
-const { reports, selected } = storeToRefs(reportStore)
+const { reports, selectedRecords } = storeToRefs(reportStore)
 
 const router = useRouter()
 const onClickRow = (item: ReportsData) => {
@@ -26,7 +26,7 @@ const BASE_PER_PAGE = 25
 
 <template>
   <UiReportsTable
-    v-model="selected"
+    v-model="selectedRecords"
     :items="reports"
     :per-page="BASE_PER_PAGE"
     :loading
