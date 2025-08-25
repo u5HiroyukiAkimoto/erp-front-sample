@@ -8,14 +8,16 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // MEMO: 最大2レコード（完成未成の元レコード、仕掛後にできたレコード）
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
 
+  const { isWipReport } = useReportsJudgement()
+
   // 完成未成のレコード
   const sourceRecords = computed(() =>
-    constructionFinancial.value.filter((record) => record.salesAmount > 0)
+    constructionFinancial.value.filter((record) => !isWipReport(record))
   )
 
   // 仕掛処理後（仕掛後にできた）のレコード
   const processedRecords = computed(() =>
-    constructionFinancial.value.filter((record) => record.salesAmount === 0)
+    constructionFinancial.value.filter((record) => isWipReport(record))
   )
 
   // レコードが存在するかどうか

@@ -2,7 +2,6 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { REPORTS_TABLE_HEADERS } from '~/constants/reports/table'
 import type { ReportsData } from '~/components/containers/reports/types/index'
-import { useReportsJudgement } from '~/composables/reports/use-reports-judgement'
 
 type Props = {
   items: ReportsData[]
