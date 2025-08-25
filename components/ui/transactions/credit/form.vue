@@ -67,6 +67,28 @@ const handleSubmit = () => {
   emit('submit')
 }
 
+const categoryLabel = computed(() => {
+  switch (formData.value.invoiceTypeId) {
+    case 1:
+      // 着手金の場合は「未成工事受入金」
+      return (
+        CREDIT_CATEGORY_OPTIONS.find((option) => option.value === 1)?.label ||
+        '-'
+      )
+    case 2:
+      // 中間金の場合は表示なし
+      return '-'
+    case 3:
+      // 完了の場合は「完成工事高」
+      return (
+        CREDIT_CATEGORY_OPTIONS.find((option) => option.value === 2)?.label ||
+        '-'
+      )
+    default:
+      return '-'
+  }
+})
+
 const TEXT_AREA_MAX_LENGTH = 512
 
 const paymentMethods = computed(() =>
@@ -90,7 +112,7 @@ const paymentMethods = computed(() =>
 )
 
 // 選択された支払い方法に関するcomputedプロパティ
-// 入金予定日が選択されているか
+// 現金入金予定日が選択されているか
 const isCashSelected = computed(() =>
   formData.value.paymentMethod.includes(CASH_NUM)
 )
@@ -152,7 +174,7 @@ const taxRateOptions = computed(() => {
 
 // 中間金フィールドの表示条件
 const isInterimInvoice = computed(
-  () => formData.value.invoiceType === 'INTERIM'
+  () => formData.value.invoiceTypeId === 2 // 中間金の場合
 )
 
 // 現金とでんさい/手形の組み合わせの時に分割金額フィールドを表示
@@ -275,20 +297,14 @@ const showSplitAmountFields = computed(
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowRadio
-          v-model="formData.invoiceType"
+          v-model="formData.invoiceTypeId"
           :required="true"
           label="請求の種別"
           tooltip="請求の種別を選択"
           :options="INVOICE_TYPE_OPTIONS"
         />
 
-        <UiFormRowRadio
-          v-model="formData.categoryId"
-          :required="true"
-          label="科目名"
-          tooltip="科目名を選択"
-          :options="CREDIT_CATEGORY_OPTIONS"
-        />
+        <UiFormRowDisplay :model-value="categoryLabel" label="科目名" />
 
         <UiFormRowTextField
           v-model="formData.invoiceNumber"
@@ -397,33 +413,28 @@ const showSplitAmountFields = computed(
           v-model="formData.expectedCreditDate"
           :required="isExpectedCreditDateApplicable"
           :disabled="!isExpectedCreditDateApplicable"
-          label="入金予定日"
-          tooltip="入金予定日を入力"
-          placeholder="例: 2023/11/30"
-        />
-
-        <UiFormRowDate
-          v-model="formData.creditDate"
-          label="入金日"
-          tooltip="入金日を入力"
+          label="現金入金予定日"
+          tooltip="現金入金予定日を入力"
           placeholder="例: 2023/11/30"
         />
 
         <!-- 入金確認日 -->
         <UiFormRowDate
-          v-model="formData.cashCreditConfirmationDate"
+          v-model="formData.creditDate"
           :disabled="!isCashSelected"
           label="現金入金確認日"
           tooltip="現金入金確認日を入力"
           placeholder="例: 2023/11/30"
         />
 
-        <UiFormRowDate
-          v-model="formData.billCreditConfirmationDate"
-          :disabled="!isErmcSelected && !isNotePaymentSelected"
-          label="でんさい/手形入金確認日"
-          tooltip="でんさい/手形入金確認日を入力"
-          placeholder="例: 2023/11/30"
+        <UiFormRowNumberField
+          v-model="formData.billRatio"
+          :required="areDetailedPaymentFieldsApplicable"
+          :max-count="100"
+          label="でんさい/手形比率"
+          tooltip="でんさい/手形比率を入力"
+          placeholder="例: 30"
+          append-text="%"
         />
       </div>
     </div>
@@ -519,14 +530,12 @@ const showSplitAmountFields = computed(
           placeholder="例: 2023/11/30"
         />
 
-        <UiFormRowNumberField
-          v-model="formData.billRatio"
-          :required="areDetailedPaymentFieldsApplicable"
-          :max-count="100"
-          label="比率"
-          tooltip="比率を入力"
-          placeholder="例: 30"
-          append-text="%"
+        <UiFormRowDate
+          v-model="formData.billCreditConfirmationDate"
+          :disabled="!isErmcSelected && !isNotePaymentSelected"
+          label="でんさい/手形入金確認日"
+          tooltip="でんさい/手形入金確認日を入力"
+          placeholder="例: 2023/11/30"
         />
       </div>
     </div>

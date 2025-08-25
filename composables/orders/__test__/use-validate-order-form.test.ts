@@ -9,7 +9,6 @@ describe('useValidateOrderForm', () => {
   const createValidFormData = (): OrdersEditData => ({
     id: null,
     code: 'ORDER001',
-    department: '部門名',
     name: '工事名',
     siteId: 'site-001',
     projectId: 1,
@@ -17,6 +16,7 @@ describe('useValidateOrderForm', () => {
     projectName: 'プロジェクト名',
     isSbRelated: true,
     constructionStatusId: 1,
+    employeeId: 1,
     managerName: '担当者名',
     createdAt: '2023-01-01T00:00:00Z',
     updatedAt: '2023-01-01T00:00:00Z',
@@ -53,7 +53,7 @@ describe('useValidateOrderForm', () => {
       expect(result).toContain('工事名')
     })
 
-    it('constructionStatusIdが0の場合はエラーにならない（0は有効な値）', () => {
+    it('constructionStatusIdが0の場合はエラーを返す（0は無効な値）', () => {
       const formData = ref({
         ...createValidFormData(),
         constructionStatusId: 0,
@@ -61,12 +61,46 @@ describe('useValidateOrderForm', () => {
 
       const result = validate(formData)
 
+      expect(result).toContain('工事の状態')
+    })
+
+    it('constructionStatusIdが1以上の場合はエラーにならない', () => {
+      const formData = ref({
+        ...createValidFormData(),
+        constructionStatusId: 1,
+      })
+
+      const result = validate(formData)
+
       expect(result).not.toContain('工事の状態')
+    })
+
+    it('constructionStatusIdがnullの場合はエラーを返す', () => {
+      const formData = ref({
+        ...createValidFormData(),
+        constructionStatusId: null as unknown as number,
+      })
+
+      const result = validate(formData)
+
+      expect(result).toContain('工事の状態')
+    })
+
+    it('constructionStatusIdがundefinedの場合はエラーを返す', () => {
+      const formData = ref({
+        ...createValidFormData(),
+        constructionStatusId: undefined as unknown as number,
+      })
+
+      const result = validate(formData)
+
+      expect(result).toContain('工事の状態')
     })
 
     it('managerNameが空の場合はエラーを返す', () => {
       const formData = ref({
         ...createValidFormData(),
+        employeeId: null,
         managerName: '',
       })
 
@@ -91,6 +125,8 @@ describe('useValidateOrderForm', () => {
         ...createValidFormData(),
         code: '',
         name: '',
+        constructionStatusId: 0,
+        employeeId: null,
         managerName: '',
         projectId: null,
       })
@@ -99,9 +135,10 @@ describe('useValidateOrderForm', () => {
 
       expect(result).toContain('オーダーID')
       expect(result).toContain('工事名')
+      expect(result).toContain('工事の状態')
       expect(result).toContain('担当者')
       expect(result).toContain('プロジェクト名')
-      expect(result).toHaveLength(4)
+      expect(result).toHaveLength(5)
     })
 
     it('isSbRelatedがfalseの場合はエラーにならない', () => {

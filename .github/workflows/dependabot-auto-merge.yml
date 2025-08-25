@@ -1,0 +1,98 @@
+name: Dependabot Auto-Merge
+
+# DependabotによるPRの自動マージワークフロー
+# パッチとマイナーバージョンの更新でテストが成功した場合のみ自動マージする
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  dependabot-auto-merge:
+    # Dependabotによって作成されたPRのみ処理
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: PR情報を取得
+        id: pr-metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+
+      # メジャーバージョン更新の場合はコメントのみ（手動マージが必要）
+      - name: メジャーバージョン更新の場合はコメントのみ
+        if: steps.pr-metadata.outputs.update-type == 'version-update:semver-major'
+        run: |
+          gh pr comment "$PR_URL" --body $'🚨 **メジャーバージョン更新です**\n\nこのPRには破壊的変更が含まれる可能性があります。\n手動でコードレビュー・検証を行い、必要に応じて修正してからマージしてください。\n\n- 変更内容の確認\n- 関連テストの実行\n- 必要に応じたコード更新'
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # npmエコシステム以外（例: github_actions, docker 等）の更新では重い処理をスキップ
+      - name: npm以外のエコシステム更新はスキップ
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem != 'npm'
+        run: |
+          echo "エコシステム: ${{ steps.pr-metadata.outputs.package-ecosystem }} の更新。ローカルテストはスキップします。"
+
+      # npm（=pnpm運用）更新のみ検証（lint/test/build）を実行
+      - name: リポジトリをチェックアウト
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: pnpmインストール
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        uses: pnpm/action-setup@v4
+
+      - name: Node.jsセットアップ
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.1'
+          cache: 'pnpm'
+
+      - name: 依存関係をインストール
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        run: pnpm install --frozen-lockfile
+
+      - name: リンターを実行
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        run: pnpm run lint
+
+      - name: ユニットテストを実行
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        run: pnpm run test
+
+      - name: ビルドテストを実行
+        if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        run: pnpm run build-dev
+
+      # パッチとマイナーバージョンの更新のみ自動マージ（npm）
+      - name: 'Dependabot PRの自動マージ (npm: パッチ・マイナー)'
+        if: (steps.pr-metadata.outputs.update-type == 'version-update:semver-patch' || steps.pr-metadata.outputs.update-type == 'version-update:semver-minor') && steps.pr-metadata.outputs.package-ecosystem == 'npm'
+        run: |
+          gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # パッチとマイナーバージョンの更新のみ自動マージ（GitHub Actions）
+      - name: 'Dependabot PRの自動マージ (github_actions: パッチ・マイナー)'
+        if: (steps.pr-metadata.outputs.update-type == 'version-update:semver-patch' || steps.pr-metadata.outputs.update-type == 'version-update:semver-minor') && steps.pr-metadata.outputs.package-ecosystem == 'github_actions'
+        run: |
+          gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

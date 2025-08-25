@@ -19,7 +19,7 @@ const formattedItems = computed<TableDisplayEmployee[]>(() =>
     firstName: employee.firstName,
     fullName: `${employee.lastName} ${employee.firstName}`,
     email: employee.email,
-    departmentName: employee.departments.map((dept) => dept.name),
+    departmentName: employee.departments.map((dept) => dept.abbreviation),
     remarks: employee.remarks,
     roleName: employee.role.name,
     status: employee.isActive ? '可' : '不可',

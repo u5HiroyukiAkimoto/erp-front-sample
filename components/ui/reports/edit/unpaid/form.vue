@@ -1,0 +1,243 @@
+<script setup lang="ts">
+import dayjs from 'dayjs'
+import { CATEGORY_OPTIONS } from '@/constants/reports/edit'
+import { useUnpaidValidation } from '@/composables/reports/use-unpaid-validation'
+import type { NewUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+
+const isLoading = defineModel<boolean>('isLoading', {
+  default: false,
+})
+
+type Props = {
+  suppliers: { value: number; title: string }[]
+}
+// suppliers
+withDefaults(defineProps<Props>(), {
+  suppliers: () => [],
+})
+
+// 新規未払い項目（編集可能）
+const newItems = defineModel<NewUnpaidItem[]>('newItems', {
+  default: [
+    {
+      payeeId: null,
+      expectedAmount: 0,
+      categoryId: 1,
+      dueDate: dayjs().format('YYYY-MM'),
+      reason: '',
+    },
+  ],
+})
+
+const emit = defineEmits<{
+  save: []
+  cancel: []
+  addNewItem: []
+  updateNewItem: [index: number, updates: Partial<NewUnpaidItem>]
+  removeNewItem: [index: number]
+}>()
+
+const { validationRules } = useUnpaidValidation()
+const rules = validationRules
+
+// MEMO: 変換処理があるため、イベントベースでの項目追加や削除を行う
+// 新しい項目を追加
+const addUnpaidItem = () => {
+  emit('addNewItem')
+}
+
+// 新規項目を削除
+const removeNewUnpaidItem = (index: number) => {
+  emit('removeNewItem', index)
+}
+
+// 個別項目を更新
+const updateNewItem = (
+  index: number,
+  field: keyof NewUnpaidItem,
+  value: string | number | null
+) => {
+  emit('updateNewItem', index, { [field]: value })
+}
+
+// 初期項目を追加（新規項目が空の状態の場合）
+onMounted(() => {
+  if (newItems.value.length === 0) {
+    addUnpaidItem()
+  }
+})
+
+// 保存処理
+const handleSave = () => {
+  emit('save')
+}
+
+// 月選択の年月オプションを生成（現在月から1年後まで）
+const generateMonthOptions = () => {
+  const options = []
+
+  for (let i = 0; i <= 12; i++) {
+    const date = dayjs().add(i, 'month')
+    const value = date.format('YYYY-MM')
+    const label = date.format('YYYY年MM月')
+
+    options.push({ label, value })
+  }
+
+  return options
+}
+
+const monthOptions = generateMonthOptions()
+</script>
+
+<template>
+  <v-form @submit.prevent="handleSave">
+    <!-- 新規未払い項目セクション -->
+    <h3 class="text-lg font-semibold mb-3">新規未払い</h3>
+    <div class="border rounded">
+      <div class="mb-3 bg-gray-200 px-2 pt-1 rounded-t">
+        <v-row dense>
+          <v-col cols="3"> 発注先 </v-col>
+          <v-col cols="2"> 予定金額（税抜） </v-col>
+          <v-col cols="2"> 区分 </v-col>
+          <v-col cols="2"> 支払期日 </v-col>
+          <v-col cols="3"> 理由 </v-col>
+        </v-row>
+        <v-divider class="mt-2" />
+      </div>
+
+      <!-- 新規未払い項目（編集可能） -->
+      <div v-for="(item, index) in newItems" :key="`new-${index}`" class="mb-3">
+        <v-row align="center" dense>
+          <!-- 発注先 -->
+          <v-col cols="3">
+            <v-autocomplete
+              :model-value="newItems[index].payeeId"
+              :items="suppliers"
+              placeholder="例: ※※※※※※電気株式会社"
+              item-value="value"
+              item-title="title"
+              color="primaryDark"
+              bg-color="white"
+              variant="outlined"
+              density="compact"
+              hide-details
+              @update:model-value="updateNewItem(index, 'payeeId', $event)"
+            />
+          </v-col>
+
+          <!-- 予定金額（税抜） -->
+          <v-col cols="2">
+            <v-text-field
+              :model-value="newItems[index].expectedAmount"
+              variant="outlined"
+              color="primaryDark"
+              density="compact"
+              type="number"
+              min="0"
+              step="1"
+              suffix="円"
+              placeholder="9,999,999"
+              :rules="[rules.expectedAmount]"
+              :loading="isLoading"
+              hide-details="auto"
+              @update:model-value="
+                updateNewItem(index, 'expectedAmount', Number($event))
+              "
+            />
+          </v-col>
+
+          <!-- 区分 -->
+          <v-col cols="2">
+            <v-select
+              :model-value="newItems[index].categoryId"
+              :items="CATEGORY_OPTIONS"
+              item-title="label"
+              item-value="value"
+              variant="outlined"
+              color="primaryDark"
+              density="compact"
+              :loading="isLoading"
+              hide-details="auto"
+              @update:model-value="updateNewItem(index, 'categoryId', $event)"
+            />
+          </v-col>
+
+          <!-- 入金予定月 -->
+          <v-col cols="2">
+            <v-select
+              :model-value="newItems[index].dueDate"
+              :items="monthOptions"
+              item-title="label"
+              item-value="value"
+              variant="outlined"
+              color="primaryDark"
+              density="compact"
+              placeholder="選択"
+              :rules="[rules.dueDate]"
+              :loading="isLoading"
+              hide-details="auto"
+              @update:model-value="updateNewItem(index, 'dueDate', $event)"
+            />
+          </v-col>
+
+          <!-- 理由 -->
+          <v-col cols="3">
+            <div class="flex items-center gap-1">
+              <v-text-field
+                :model-value="newItems[index].reason"
+                variant="outlined"
+                color="primaryDark"
+                density="compact"
+                placeholder="自由記入欄 50文字ぐらい"
+                maxlength="50"
+                :rules="[rules.reason]"
+                :loading="isLoading"
+                hide-details="auto"
+                @update:model-value="updateNewItem(index, 'reason', $event)"
+              />
+
+              <v-btn
+                icon="mdi-delete-outline"
+                color="error"
+                variant="text"
+                size="small"
+                @click="removeNewUnpaidItem(index)"
+              />
+            </div>
+          </v-col>
+        </v-row>
+        <v-divider v-if="index < newItems.length - 1" class="my-3" />
+      </div>
+
+      <!-- 追加ボタン -->
+      <div class="flex justify-center mb-3">
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          prepend-icon="mdi-plus"
+          :disabled="isLoading"
+          @click="addUnpaidItem"
+        >
+          追加する
+        </v-btn>
+      </div>
+    </div>
+
+    <!-- アクションボタン -->
+    <v-form class="mt-4 flex justify-center gap-4">
+      <v-btn variant="outlined" :disabled="isLoading" @click="emit('cancel')">
+        キャンセル
+      </v-btn>
+
+      <v-btn
+        color="primaryDark"
+        :disabled="newItems.length === 0"
+        :loading="isLoading"
+        type="submit"
+      >
+        未払いを登録する
+      </v-btn>
+    </v-form>
+  </v-form>
+</template>

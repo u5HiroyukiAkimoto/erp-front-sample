@@ -73,10 +73,7 @@ watch(
     const selectedOrder = orders.value.find((order) => order.id === newOrderId)
 
     if (!selectedOrder) return
-    updateConstructionName(selectedOrder.projectName)
-
-    // 以前のorderベースの支払予定日計算は削除
-    // 今後はsupplierIdの変更時に計算する
+    updateConstructionName(selectedOrder.name)
   }
 )
 
@@ -220,7 +217,6 @@ const handleSupplierChange = () => {
 
   if (!selectedSupplier) return
 
-  // FIXME: マスター対応でこちらも修正する
   // 支払予定日を計算（monthlyDebitDayがある場合のみ）
   if (selectedSupplier.monthlyDebitDay) {
     const dueDate = calculatePaymentDate(selectedSupplier.monthlyDebitDay)

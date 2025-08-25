@@ -1,36 +1,12 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/departments/csv'
 import { useTableFormatters } from '~/composables/use-common-formatting-data'
-import type { DepartmentsTableItem } from '@/components/containers/departments/types/table'
+import type { DepartmentData } from '@/stores/departments/types'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
-const items: DepartmentsTableItem[] = [
-  {
-    id: 1,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 2,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-  {
-    id: 3,
-    code: 11111,
-    name: '部門名1',
-    abbreviation: '略称1',
-    created_at: '2025-06-18T12:15:25',
-    updated_at: '2025-06-18T12:15:25',
-  },
-]
+const department = useDepartmentStore()
+const { departments } = storeToRefs(department)
 
 const { formatDateTime, formatTextOrDash } = useTableFormatters()
 
@@ -62,17 +38,17 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!items.length) {
+  if (!departments.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = items.map((item) =>
+  const rowData = departments.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof DepartmentsTableItem]
+      const value = item[k as keyof DepartmentData]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
@@ -94,7 +70,7 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primary" :disabled="!items.length" @click="download">
+  <v-btn color="primary" :disabled="!departments.length" @click="download">
     <template #append>
       <v-icon icon="mdi-download" color="primaryDark" />
     </template>

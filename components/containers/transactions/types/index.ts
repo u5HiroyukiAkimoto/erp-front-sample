@@ -12,7 +12,7 @@ export type OrderOption = BaseAutoCompleteOption
 export type SupplierOption = BaseAutoCompleteOption
 
 export type CategoryName = '外注' | '材料'
-export type InvoiceType = 'INITIAL' | 'INTERIM' | 'FINAL' // INITIAL: 着手金, INTERIM: 中間金, FINAL: 完成
+export type InvoiceTypeId = 1 | 2 | 3 // 1: 着手金, 2: 中間金, 3: 完了
 // 入金
 export type TransactionCreditFormData = {
   // 注文情報
@@ -41,8 +41,8 @@ export type TransactionCreditFormData = {
   invoiceDate: string // 請求日
   recordingDate: string // 計上日
   // 分類情報
-  invoiceType: InvoiceType // 請求種別
-  categoryId: number // 科目ID
+  invoiceTypeId: InvoiceTypeId // 請求種別
+  categoryId?: number // 科目ID
   paymentMethod: number[] // 複数選択可能
   // 現金・でんさい/手形の金額情報
   cashAmountWithTax: number | null // 現金振込額（税込）
@@ -50,13 +50,12 @@ export type TransactionCreditFormData = {
   billAmountWithTax: number | null // でんさい/手形 振込額（税込）
   billAmountPreTax: number | null // でんさい/手形 振込額（税別）
   // 入金確認日
-  cashCreditConfirmationDate: string // 現金入金確認日
   billCreditConfirmationDate: string // でんさい/手形入金確認日
-  expectedCreditDate: string // 入金予定日
+  expectedCreditDate: string // 現金入金予定日
   billIssueDate: string // 発生日
   siteData: number | null // サイト
   billDueDate: string // 支払期日
-  billRatio: number // 比率
+  billRatio: number // でんさい/手形比率
   acceptanceDate: string // 検収日
   // その他
   remarks: string
@@ -90,7 +89,7 @@ export type TransactionDebitFormData = {
   debitDate: string // 出金日
   siteData: number | null // サイト
   billDueDate: string // 支払期日
-  billRatio: number // 比率
+  billRatio: number // でんさい/手形比率
   // 備考
   remarks: string
 }

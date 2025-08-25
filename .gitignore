@@ -2,5 +2,13 @@ node_modules
 .nuxt
 .output
 coverage
+dist
 
 .env
+.env.deploy
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

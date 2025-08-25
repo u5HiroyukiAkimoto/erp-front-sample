@@ -1,0 +1,136 @@
+import { describe, it, expect } from 'vitest'
+import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
+import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
+
+describe('useInspectionValidation', () => {
+  const { validationRules, validateInspectionForm, formatCurrency } =
+    useInspectionValidation()
+
+  describe('validationRules', () => {
+    describe('materialCost', () => {
+      it('負の値の場合はエラーメッセージを返す', () => {
+        expect(validationRules.materialCost(-100)).toBe(
+          '0以上の値を入力してください'
+        )
+      })
+
+      it('0の場合はtrueを返す', () => {
+        expect(validationRules.materialCost(0)).toBe(true)
+      })
+
+      it('正の値の場合はtrueを返す', () => {
+        expect(validationRules.materialCost(1000)).toBe(true)
+      })
+    })
+
+    describe('outsourcingCost', () => {
+      it('負の値の場合はエラーメッセージを返す', () => {
+        expect(validationRules.outsourcingCost(-100)).toBe(
+          '0以上の値を入力してください'
+        )
+      })
+
+      it('0の場合はtrueを返す', () => {
+        expect(validationRules.outsourcingCost(0)).toBe(true)
+      })
+
+      it('正の値の場合はtrueを返す', () => {
+        expect(validationRules.outsourcingCost(1000)).toBe(true)
+      })
+    })
+  })
+
+  describe('validateInspectionForm', () => {
+    it('有効なフォームデータの場合はisValid: trueを返す', () => {
+      const validData: InspectionFormData = {
+        materialCost: 1000,
+        outsourcingCost: 2000,
+      }
+
+      const result = validateInspectionForm(validData)
+      expect(result.isValid).toBe(true)
+      expect(result.errors).toHaveLength(0)
+    })
+
+    it('材料費のみ有効な場合はisValid: trueを返す', () => {
+      const validData: InspectionFormData = {
+        materialCost: 1000,
+        outsourcingCost: 0,
+      }
+
+      const result = validateInspectionForm(validData)
+      expect(result.isValid).toBe(true)
+      expect(result.errors).toHaveLength(0)
+    })
+
+    it('外注費のみ有効な場合はisValid: trueを返す', () => {
+      const validData: InspectionFormData = {
+        materialCost: 0,
+        outsourcingCost: 2000,
+      }
+
+      const result = validateInspectionForm(validData)
+      expect(result.isValid).toBe(true)
+      expect(result.errors).toHaveLength(0)
+    })
+
+    it('両方が0の場合はisValid: falseを返す', () => {
+      const invalidData: InspectionFormData = {
+        materialCost: 0,
+        outsourcingCost: 0,
+      }
+
+      const result = validateInspectionForm(invalidData)
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain(
+        '材料費または外注費のいずれかは0より大きい値を入力してください'
+      )
+    })
+
+    it('材料費が負の値の場合はisValid: falseとエラーメッセージを返す', () => {
+      const invalidData: InspectionFormData = {
+        materialCost: -100,
+        outsourcingCost: 1000,
+      }
+
+      const result = validateInspectionForm(invalidData)
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('材料費: 0以上の値を入力してください')
+    })
+
+    it('外注費が負の値の場合はisValid: falseとエラーメッセージを返す', () => {
+      const invalidData: InspectionFormData = {
+        materialCost: 1000,
+        outsourcingCost: -100,
+      }
+
+      const result = validateInspectionForm(invalidData)
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('外注費: 0以上の値を入力してください')
+    })
+
+    it('両方が負の値の場合は複数のエラーメッセージを返す', () => {
+      const invalidData: InspectionFormData = {
+        materialCost: -100,
+        outsourcingCost: -200,
+      }
+
+      const result = validateInspectionForm(invalidData)
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('材料費: 0以上の値を入力してください')
+      expect(result.errors).toContain('外注費: 0以上の値を入力してください')
+    })
+  })
+
+  describe('formatCurrency', () => {
+    it('数値を3桁区切りでフォーマットする', () => {
+      expect(formatCurrency(1000)).toBe('1,000')
+      expect(formatCurrency(1000000)).toBe('1,000,000')
+      expect(formatCurrency(0)).toBe('0')
+    })
+
+    it('小数点以下は考慮しない（整数想定）', () => {
+      expect(formatCurrency(1000.5)).toBe('1,000.5')
+    })
+  })
+})

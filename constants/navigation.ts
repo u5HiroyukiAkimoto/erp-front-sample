@@ -56,9 +56,9 @@ export const MENU_ITEMS: NavigationItem[] = [
     ],
   },
   {
-    title: '在庫データ取り込み',
+    title: '在庫データ管理',
     icon: 'mdi-database-import',
-    to: '',
+    to: '/inventory-withdrawals',
     permission: 'inventoryAccess',
   },
   {
@@ -79,7 +79,7 @@ export const MENU_ITEMS: NavigationItem[] = [
       },
       {
         title: '当月原価予測',
-        to: '',
+        to: '/forecast',
         permission: 'reportAccess',
       },
     ],

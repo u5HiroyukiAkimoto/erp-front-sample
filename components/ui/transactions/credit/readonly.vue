@@ -35,10 +35,10 @@ const taxRateLabel = computed(() => {
 })
 
 const invoiceLabel = computed(() => {
-  const selectedInvoiceType = INVOICE_TYPE_OPTIONS.find(
-    (option) => option.value === formData.value.invoiceType
+  const selectedInvoiceTypeId = INVOICE_TYPE_OPTIONS.find(
+    (option) => option.value === formData.value.invoiceTypeId
   )
-  return selectedInvoiceType ? selectedInvoiceType.label : '-'
+  return selectedInvoiceTypeId ? selectedInvoiceTypeId.label : '-'
 })
 
 const paymentMethodLabels = computed(() => {
@@ -113,13 +113,6 @@ const formatBillDueDate = computed(() => {
 const billRatioLabel = computed(() => {
   if (!formData.value.billRatio) return '-'
   return `${formData.value.billRatio}%`
-})
-
-const formatCashCreditConfirmationDate = computed(() => {
-  if (formData.value.cashCreditConfirmationDate === '-') return '-'
-  return formData.value.cashCreditConfirmationDate
-    ? dayjs(formData.value.cashCreditConfirmationDate).format('YYYY/MM/DD')
-    : ''
 })
 
 const formatBillCreditConfirmationDate = computed(() => {
@@ -245,7 +238,7 @@ const formatAmount = (amount: number | null) => {
   </div>
 
   <!-- 中間金情報（中間金の場合のみ表示） -->
-  <div v-if="formData.invoiceType === 'INTERIM'" class="mb-8">
+  <div v-if="formData.invoiceTypeId === 2" class="mb-8">
     <h3
       class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
     >
@@ -294,19 +287,14 @@ const formatAmount = (amount: number | null) => {
     <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
       <UiFormRowDisplay :model-value="paymentMethodLabels" label="入金方法" />
 
-      <UiFormRowDisplay v-model="formatExpectedCreditDate" label="入金予定日" />
-
-      <UiFormRowDisplay v-model="formatCreditDate" label="入金日" />
-
       <UiFormRowDisplay
-        v-model="formatCashCreditConfirmationDate"
-        label="現金入金確認日"
+        v-model="formatExpectedCreditDate"
+        label="現金入金予定日"
       />
 
-      <UiFormRowDisplay
-        v-model="formatBillCreditConfirmationDate"
-        label="でんさい/手形入金確認日"
-      />
+      <UiFormRowDisplay v-model="formatCreditDate" label="現金入金確認日" />
+
+      <UiFormRowDisplay v-model="billRatioLabel" label="でんさい/手形比率" />
     </div>
   </div>
 
@@ -363,7 +351,10 @@ const formatAmount = (amount: number | null) => {
 
       <UiFormRowDisplay v-model="formatBillDueDate" label="支払期日" />
 
-      <UiFormRowDisplay v-model="billRatioLabel" label="比率" />
+      <UiFormRowDisplay
+        v-model="formatBillCreditConfirmationDate"
+        label="でんさい/手形入金確認日"
+      />
     </div>
   </div>
 

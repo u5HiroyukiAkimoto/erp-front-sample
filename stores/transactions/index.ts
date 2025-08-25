@@ -106,11 +106,11 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditRecordingDate: c.recording_date, // 計上日 (YYYY-MM-DD)
         creditInvoiceDate: c.invoice_date, // 請求書発行日 (YYYY-MM-DD)
         creditInvoiceNumber: c.invoice_number || null, // 請求書番号
-        creditInvoiceType: c.invoice_type, // 請求書種類
+        creditInvoiceTypeId: c.invoice_type_id, // 請求書種類
         creditBranchCode: c.branch_code, // 枝番
         creditAcceptanceDate: c.acceptance_date, // 検収日 (YYYY-MM-DD)
         creditExecutedPaymentDate: c.credit_date, // 入金日 (YYYY-MM-DD)
-        creditExpectedPaymentDate: c.expected_credit_date, // 入金予定日 (YYYY-MM-DD)
+        creditExpectedPaymentDate: c.expected_credit_date, // 現金入金予定日 (YYYY-MM-DD)
         creditElectronicBill: c.credit_method, // 入金方法
         creditBillIssueDate: c.bill_issue_date, // 手形発生日 (YYYY-MM-DD)
         creditBillSiteDays: c.bill_site_days, // サイト日数(手形の場合)
@@ -190,7 +190,7 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditRecordingDate: null,
         creditInvoiceDate: null,
         creditInvoiceNumber: null,
-        creditInvoiceType: null,
+        creditInvoiceTypeId: null,
         creditBranchCode: null,
         creditAcceptanceDate: null,
         creditExecutedPaymentDate: null,

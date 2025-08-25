@@ -7,14 +7,17 @@ import {
 import type {
   OrderData as OrdersEditData,
   ProjectOption,
+  EmployeeOption,
 } from '@/components/containers/orders/edit/types'
 
 type Props = {
   projects?: ProjectOption[]
+  employees?: EmployeeOption[]
 }
 
 const props = withDefaults(defineProps<Props>(), {
   projects: () => [],
+  employees: () => [],
 })
 
 const formData = defineModel<OrdersEditData>({
@@ -46,7 +49,6 @@ const handleSubmit = () => {
 
       <UiFormRowTextField
         v-model="formData.siteId"
-        :required="true"
         label="サイトID"
         tooltip="サイトIDを入力"
         placeholder="例: site123"
@@ -81,21 +83,23 @@ const handleSubmit = () => {
         class="lg:border-r border-t lg:border-l"
       />
 
-      <UiFormRowTextField
-        v-model="formData.managerName"
+
+      <UiFormRowAutocomplete
+        v-model="formData.employeeId"
         :required="true"
         label="担当者"
-        tooltip="担当者（社員）を入力"
+        tooltip="担当者を入力すると表示されます"
         placeholder="例: 田中太郎"
+        :items="props.employees"
         class="lg:border-r border-t lg:border-b"
       />
 
-      <UiFormRowSelect
+      <UiFormRowRadio
         v-model="formData.isSbRelated"
         :required="true"
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"
-        :items="SB_RELATED_WORK_OPTIONS"
+        :options="SB_RELATED_WORK_OPTIONS"
         class="lg:border-r border-t border-b lg:border-l"
       />
 

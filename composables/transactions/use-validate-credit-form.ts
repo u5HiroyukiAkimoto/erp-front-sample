@@ -17,14 +17,13 @@ const BASE_REQUIRED_FIELDS: (keyof TransactionCreditFormData)[] = [
   'invoiceNumber',
   'invoiceDate',
   'recordingDate',
-  'invoiceType',
-  'categoryId',
+  'invoiceTypeId',
   'paymentMethod',
   'acceptanceDate',
 ]
 
 const CONDITIONAL_REQUIRED_FIELDS_MAP = {
-  expectedCreditDate: [CASH_NUM] as const, // 入金予定日
+  expectedCreditDate: [CASH_NUM] as const, // 現金入金予定日
   billIssueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 発生日
   siteData: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // サイト
   billDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM] as const, // 支払期日
@@ -69,8 +68,7 @@ type RequiredLabelKeys =
   | 'invoiceDate'
   | 'recordingDate'
   | 'expectedCreditDate'
-  | 'invoiceType'
-  | 'categoryId'
+  | 'invoiceTypeId'
   | 'paymentMethod'
   | 'billRatio'
   | 'acceptanceDate'
@@ -100,11 +98,10 @@ const FIELD_LABELS: Record<
   invoiceNumber: '請求書番号',
   invoiceDate: '請求日',
   recordingDate: '計上日',
-  expectedCreditDate: '入金予定日',
-  invoiceType: '請求の種別',
-  categoryId: '科目名',
+  expectedCreditDate: '現金入金予定日',
+  invoiceTypeId: '請求の種別',
   paymentMethod: '入金方法',
-  billRatio: '比率',
+  billRatio: 'でんさい/手形比率',
   acceptanceDate: '検収日',
   siteData: 'サイト',
   billIssueDate: '発生日',
@@ -131,7 +128,7 @@ export const useValidateCreditForm = () => {
       selectedPaymentMethods.includes(NOTE_PAYMENT_NUM)
     const isSplitPayment =
       hasCash && hasERMCOrBill && selectedPaymentMethods.length === 2
-    const isInterimInvoice = formData.value.invoiceType === 'INTERIM'
+    const isInterimInvoice = formData.value.invoiceTypeId === 2
 
     // ====================================
     // 1. 基本必須項目のバリデーション

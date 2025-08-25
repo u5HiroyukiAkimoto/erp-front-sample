@@ -30,7 +30,7 @@ export const PROJECT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '営業利益率',
+    title: '経常利益率',
     value: 'targetOrdinaryProfitRate',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },

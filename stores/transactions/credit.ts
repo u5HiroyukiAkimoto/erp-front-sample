@@ -33,7 +33,7 @@ export const initialCreditFormData: TransactionCreditFormData = {
   invoiceNumber: '',
   invoiceDate: '',
   recordingDate: '',
-  invoiceType: 'INITIAL',
+  invoiceTypeId: 1,
   categoryId: 1,
   // 入金方法
   paymentMethod: [CASH_NUM],
@@ -42,8 +42,6 @@ export const initialCreditFormData: TransactionCreditFormData = {
   cashAmountPreTax: null,
   billAmountWithTax: null,
   billAmountPreTax: null,
-  // 入金確認日
-  cashCreditConfirmationDate: '',
   billCreditConfirmationDate: '',
   expectedCreditDate: '',
   billIssueDate: '', // 発生日
@@ -74,7 +72,7 @@ export const useCreditStore = defineStore('credit', () => {
     formData.value.taxRate = taxRate
   }
 
-  // 入金予定日を更新するアクション
+  // 現金入金予定日を更新するアクション
   const updateExpectedCreditDate = (expectedCreditDate: string) => {
     formData.value.expectedCreditDate = expectedCreditDate
   }
@@ -240,7 +238,7 @@ export const useCreditStore = defineStore('credit', () => {
       invoiceNumber: apiData.invoice_number,
       invoiceDate: apiData.invoice_date,
       recordingDate: apiData.recording_date,
-      invoiceType: apiData.invoice_type,
+      invoiceTypeId: apiData.invoice_type_id,
       categoryId: apiData.category_id,
       paymentMethod,
       // 現金・でんさい/手形の金額情報
@@ -248,9 +246,7 @@ export const useCreditStore = defineStore('credit', () => {
       cashAmountPreTax: apiData.cash_amount_pre_tax,
       billAmountWithTax: apiData.bill_amount_with_tax,
       billAmountPreTax: apiData.bill_amount_pre_tax,
-      // 入金確認日（現在のAPIスキーマにはないため空文字で初期化）
-      cashCreditConfirmationDate: '',
-      billCreditConfirmationDate: '',
+      billCreditConfirmationDate: apiData.bill_credit_date || '',
       expectedCreditDate: apiData.expected_credit_date || '',
       billIssueDate: apiData.bill_issue_date || '', // 発生日
       siteData: apiData.bill_site_days,
@@ -278,7 +274,6 @@ export const useCreditStore = defineStore('credit', () => {
       order_id: Number(data.orderId),
       branch_code: data.branchCode,
       supplier_id: Number(data.supplierId),
-      category_id: data.categoryId,
       order_number: data.orderNumber,
       credit_date: convertDate(data.creditDate),
       amount_pre_tax: Number(data.amountPreTax),
@@ -304,7 +299,7 @@ export const useCreditStore = defineStore('credit', () => {
       acceptance_date: convertDate(data.acceptanceDate),
       recording_date: convertDate(data.recordingDate),
       expected_credit_date: convertDate(data.expectedCreditDate),
-      invoice_type: data.invoiceType,
+      invoice_type_id: data.invoiceTypeId,
       credit_method: debitMethod,
       cash_amount_with_tax: data.cashAmountWithTax
         ? Number(data.cashAmountWithTax)
@@ -322,6 +317,7 @@ export const useCreditStore = defineStore('credit', () => {
       bill_site_days: data.siteData,
       bill_due_date: convertDate(data.billDueDate),
       bill_ratio: data.billRatio,
+      bill_credit_date: convertDate(data.billCreditConfirmationDate),
       remarks: data.remarks,
     }
 

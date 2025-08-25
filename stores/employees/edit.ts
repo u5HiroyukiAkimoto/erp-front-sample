@@ -93,7 +93,7 @@ export const useEmployeeEditStore = defineStore('employeeEdit', () => {
       last_name: employee.value.lastName,
       first_name: employee.value.firstName,
       email: employee.value.email,
-      is_active: employee.value.isActive ?? true, // FIXME: formからの値を使用
+      is_active: employee.value.isActive ?? true,
       department_ids: employee.value.departmentIds ?? [],
       role_id: employee.value.roleId,
       remarks: employee.value.remarks,

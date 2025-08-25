@@ -1,4 +1,4 @@
-import type { InvoiceType } from '@/components/containers/transactions/types'
+import type { InvoiceTypeId } from '@/components/containers/transactions/types'
 import type { Tabs } from '@/components/containers/transactions/types/search'
 
 /**
@@ -83,7 +83,7 @@ export type GetDebitApiResponse = {
   bill_issue_date: string // 発生日
   bill_site_days: number // サイト日数(手形の場合)
   bill_due_date: string // 手形期日
-  bill_ratio: number // 手形比率
+  bill_ratio: number // でんさい/手形比率
   remarks: string // 備考
   employee_id: number // 作成者 (社員 ID)
   employee_number: number // 社員番号
@@ -114,7 +114,7 @@ export type PostDebitApiRequest = {
   bill_issue_date: string | null // 発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // 手形比率
+  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
 }
 
@@ -157,16 +157,17 @@ export type GetCreditApiResponse = {
   acceptance_date: string // 検収日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_credit_date: string // 入金予定日 (YYYY-MM-DD)
-  invoice_type: InvoiceType // 請求書種類
+  invoice_type_id: InvoiceTypeId // 請求書種類
   credit_method: PaymentCategory // 入金方法
   cash_amount_with_tax: number | null // 現金振込額（税込）
   cash_amount_pre_tax: number | null // 現金振込額（税別）
   bill_amount_with_tax: number | null // でんさい/手形 振込額（税込）
   bill_amount_pre_tax: number | null // でんさい/手形 振込額（税別）
+  bill_credit_date: string | null // 手形入金日 (YYYY-MM-DD)
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // 手形比率
+  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
   employee_id: number // 作成者 (社員 ID)
   employee_number: number // 社員番号
@@ -181,7 +182,6 @@ export type GetCreditApiResponse = {
 export type PostCreditApiRequest = {
   order_id: number // オーダーID
   supplier_id: number // 取引先 ID
-  category_id: number // 科目 ID
   branch_code: string // 枝番
   order_number: string // 注文書番号
   credit_date: string // 入金日 (YYYY-MM-DD)
@@ -199,16 +199,17 @@ export type PostCreditApiRequest = {
   acceptance_date: string | null // 検収日 (YYYY-MM-DD)
   recording_date: string | null // 計上日 (YYYY-MM-DD)
   expected_credit_date: string | null // 入金予定日 (YYYY-MM-DD)
-  invoice_type: InvoiceType // 請求書種類
+  invoice_type_id: InvoiceTypeId // 請求書種類
   credit_method: PaymentCategory // 入金方法
   cash_amount_with_tax: number | null // 現金振込額（税込）
   cash_amount_pre_tax: number | null // 現金振込額（税別）
   bill_amount_with_tax: number | null // でんさい/手形 振込額（税込）
   bill_amount_pre_tax: number | null // でんさい/手形 振込額（税別）
   bill_issue_date: string | null // 手形発生日 (YYYY-MM-DD)
+  bill_credit_date: string | null // 手形入金日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // 手形比率
+  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
 }
 

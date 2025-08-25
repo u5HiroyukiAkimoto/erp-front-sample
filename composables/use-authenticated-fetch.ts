@@ -131,9 +131,18 @@ export const useAuthenticatedFetch = () => {
    */
   const del = <T = unknown>(
     url: string,
+    data?: unknown,
     options?: Parameters<typeof $fetch>[1]
   ): Promise<T> => {
-    return authenticatedFetch<T>(url, { ...options, method: 'DELETE' })
+    return authenticatedFetch<T>(url, {
+      ...options,
+      method: 'DELETE',
+      body: data as BodyInit,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options?.headers as Record<string, string>),
+      },
+    })
   }
 
   /**

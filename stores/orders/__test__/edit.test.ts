@@ -84,10 +84,10 @@ describe('useOrderEditStore', () => {
       expect(store.order).toEqual({
         id: 1,
         code: 'ORD001',
-        department: '', // APIの修正待ちのため空文字
         name: '東京本社ビル建設',
         siteId: 'SITE001',
         projectId: 1,
+        employeeId: 1,
         projectCode: 'PROJ001',
         projectName: 'プロジェクトA',
         isSbRelated: true,
@@ -128,8 +128,8 @@ describe('useOrderEditStore', () => {
       expect(store.order).toEqual({
         id: 2,
         code: 'ORD002',
-        department: '',
         name: 'テストオーダー',
+        employeeId: 1,
         siteId: '',
         projectId: 1,
         projectCode: 'PROJ001',
@@ -167,6 +167,7 @@ describe('useOrderEditStore', () => {
 
       expect(mockPost).toHaveBeenCalledWith('/v1/orders', {
         code: 'NEW001',
+        employee_id: 0,
         name: '新規オーダー',
         site_id: 'SITE001',
         project_id: 2,
@@ -188,8 +189,9 @@ describe('useOrderEditStore', () => {
         code: 'MINIMAL001',
         name: 'ミニマルオーダー',
         site_id: '',
+        employee_id: 0,
         project_id: 0,
-        order_status_id: 0,
+        order_status_id: 1,
         is_sb_related: false,
       })
     })
@@ -219,6 +221,7 @@ describe('useOrderEditStore', () => {
       expect(mockPut).toHaveBeenCalledWith('/v1/orders/1', {
         code: 'UPD001',
         name: '更新オーダー',
+        employee_id: 0,
         site_id: 'SITE001',
         project_id: 4,
         order_status_id: 2,
