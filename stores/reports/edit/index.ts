@@ -40,6 +40,11 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     constructionFinancial.value.some((record) => !record.isDone)
   )
 
+  // 完成未成の大元のレコードの中で完了済みのものが存在するかどうか
+  const hasCompletedSourceRecords = computed(() =>
+    sourceRecords.value.some((record) => record.isDone)
+  )
+
   // APIレスポンスを内部型に変換
   const transformApiResponse = (
     apiData: GetConstructionFinancialApiResponse
@@ -136,6 +141,7 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     hasProcessedRecords,
     hasCompletedRecords,
     hasIncompleteRecords,
+    hasCompletedSourceRecords,
     fetchConstructionFinancial,
     resetStore,
     completeConstruction,
