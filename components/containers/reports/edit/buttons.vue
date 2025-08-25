@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const reportEditStore = useReportEditStore()
-const { hasCompletedRecords, hasIncompleteRecords } =
-  storeToRefs(reportEditStore)
+const { hasCompletedSourceRecords } = storeToRefs(reportEditStore)
 const { completeConstruction, cancelCompletion, fetchConstructionFinancial } =
   reportEditStore
 
@@ -22,7 +21,7 @@ const isSubmitting = ref(false)
 const isCanceling = ref(false)
 
 const reset = async () => {
-  if (!hasCompletedRecords.value) return
+  if (!hasCompletedSourceRecords.value) return
 
   try {
     isCanceling.value = true
@@ -40,7 +39,6 @@ const reset = async () => {
 }
 
 const submit = async () => {
-  if (!hasIncompleteRecords.value) return
   try {
     isSubmitting.value = true
     await completeConstruction()
@@ -61,7 +59,7 @@ const submit = async () => {
   <div v-if="isCurrentMonthData" class="flex justify-end items-center gap-2">
     <v-btn
       color="error"
-      :disabled="!hasCompletedRecords || isCanceling"
+      :disabled="!hasCompletedSourceRecords || isCanceling"
       :loading="isCanceling"
       @click="reset"
     >
@@ -70,7 +68,7 @@ const submit = async () => {
 
     <v-btn
       color="success"
-      :disabled="!hasIncompleteRecords || isSubmitting"
+      :disabled="hasCompletedSourceRecords || isSubmitting"
       :loading="isSubmitting"
       @click="submit"
     >
