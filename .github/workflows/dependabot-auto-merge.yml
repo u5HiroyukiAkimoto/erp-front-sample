@@ -75,9 +75,9 @@ jobs:
         if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
         run: pnpm run test
 
-      - name: ビルドテストを実行
+      - name: 静的生成を実行
         if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
-        run: pnpm run build-dev
+        run: pnpm run generate
 
       # パッチとマイナーバージョンの更新のみ自動マージ（npm）
       - name: 'Dependabot PRの自動マージ (npm: パッチ・マイナー)'
