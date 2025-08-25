@@ -2,6 +2,7 @@
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
 import { REPORTS_TABLE_HEADERS } from '~/constants/reports/table'
 import type { ReportsData } from '~/components/containers/reports/types/index'
+import { useReportsJudgement } from '~/composables/reports/use-reports-judgement'
 
 type Props = {
   items: ReportsData[]
@@ -41,6 +42,9 @@ const hasMixedSelected = computed(() => {
   const first = selectedReports.value[0].isDone
   return !selectedReports.value.every((r) => r.isDone === first)
 })
+
+// 仕掛レコードは選択不可
+const { isReportSelectable } = useReportsJudgement()
 </script>
 
 <template>
@@ -52,7 +56,7 @@ const hasMixedSelected = computed(() => {
     :headers
     :items-per-page="perPage"
     class="max-h-[650px]"
-    item-selectable
+    :item-selectable="isReportSelectable"
     show-select
     @click:row="onClickSelect"
   >
@@ -128,6 +132,7 @@ const hasMixedSelected = computed(() => {
           :class="{
             'text-warning font-weight-bold':
               item.outsourcingUnpaid > 0 || item.materialUnpaid > 0,
+            'text-disabled': !isReportSelectable(item),
           }"
         >
           {{ item.orderCode }}
@@ -139,6 +144,16 @@ const hasMixedSelected = computed(() => {
       <div class="text-right">{{ item.profitMargin.toLocaleString() }}円</div>
     </template>
   </v-data-table>
+
+  <!-- 仕掛レコード選択不可の注意 -->
+  <v-alert
+    class="mt-3"
+    type="info"
+    variant="tonal"
+    density="compact"
+    border="start"
+    text="仕掛レコードは選択できません"
+  />
 
   <template v-if="hasMixedSelected">
     <v-alert
