@@ -5,7 +5,7 @@ const { handleApiError } = useApiErrorHandling()
 
 const router = useRouter()
 const reportStore = useReportStore()
-const { reports } = storeToRefs(reportStore)
+const { reports, selected } = storeToRefs(reportStore)
 const {
   fetchReport,
   resetSelectedList,
@@ -13,12 +13,19 @@ const {
   deleteCompletionReport,
 } = reportStore
 
-const hasCompletedReports = computed(
-  () => reports.value.length === 0 || reports.value.some((obj) => obj.isDone)
+// selection 基準の活性条件
+const selectedReports = computed(() =>
+  reports.value.filter((r) => selected.value.includes(r.id))
 )
-
-const hasIncompleteReports = computed(
-  () => reports.value.length === 0 || reports.value.some((obj) => !obj.isDone)
+const allSelectedDone = computed(
+  () =>
+    selectedReports.value.length > 0 &&
+    selectedReports.value.every((r) => r.isDone)
+)
+const allSelectedNotDone = computed(
+  () =>
+    selectedReports.value.length > 0 &&
+    selectedReports.value.every((r) => !r.isDone)
 )
 
 const fetching = defineModel<boolean>('loading', { default: false })
@@ -56,14 +63,14 @@ const cancelReport = async () => {
   <div class="flex justify-end items-center gap-2">
     <v-btn
       color="success"
-      :disabled="hasCompletedReports || loading"
+      :disabled="!allSelectedNotDone || loading"
       @click="reportExecution"
     >
       完成報告する
     </v-btn>
     <v-btn
       color="error"
-      :disabled="hasIncompleteReports || loading"
+      :disabled="!allSelectedDone || loading"
       @click="cancelReport"
     >
       完成報告を取り消す
