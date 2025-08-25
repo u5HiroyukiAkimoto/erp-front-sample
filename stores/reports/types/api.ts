@@ -41,3 +41,11 @@ export type GetReportsParams = {
   'site-id'?: string
   'is-done'?: boolean | null
 }
+
+export type PostFinanceCompletionParams = {
+  finance_ids: number[]
+}
+
+export type DeleteFinanceCompletionParams = {
+  finance_ids: number[]
+}

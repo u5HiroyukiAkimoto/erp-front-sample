@@ -2,6 +2,8 @@ import type {
   GetReportsApiResponse,
   GetReportsParams,
   FieldMappingType,
+  PostFinanceCompletionParams,
+  DeleteFinanceCompletionParams,
 } from '@/stores/reports/types/api'
 import type { LocationQuery } from 'vue-router'
 import type { ReportsData } from '@/components/containers/reports/types/index'
@@ -14,7 +16,7 @@ export const useReportStore = defineStore('report', () => {
 
   const reports = ref<ReportsData[]>([])
 
-  const selected = ref<ReportsData['id'][]>([])
+  const selectedRecords = ref<ReportsData['id'][]>([])
 
   const setSearchCondition = (
     searchConditions: SearchConditions | LocationQuery,
@@ -101,28 +103,30 @@ export const useReportStore = defineStore('report', () => {
     }))
   }
 
-  const resetSelectedList = () => {
-    selected.value = []
+  const resetSelectedRecords = () => {
+    selectedRecords.value = []
   }
 
   const postCompletionReport = async () => {
-    await post('/v1/finances/complete', {
-      finance_ids: selected.value,
-    })
+    const params: PostFinanceCompletionParams = {
+      finance_ids: selectedRecords.value,
+    }
+    await post('/v1/finances/complete', params)
   }
 
   const deleteCompletionReport = async () => {
-    await del('/v1/finances/complete', {
-      finance_ids: selected.value,
-    })
+    const params: DeleteFinanceCompletionParams = {
+      finance_ids: selectedRecords.value,
+    }
+    await del('/v1/finances/complete', params)
   }
 
   return {
     reports,
     fetchReport,
     fetchReportsFromSearch,
-    selected,
-    resetSelectedList,
+    selectedRecords,
+    resetSelectedRecords,
     postCompletionReport,
     deleteCompletionReport,
   }
