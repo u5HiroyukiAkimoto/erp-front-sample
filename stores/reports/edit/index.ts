@@ -1,4 +1,7 @@
-import type { GetConstructionFinancialApiResponse } from '@/stores/reports/edit/types/api'
+import type {
+  GetConstructionFinancialApiResponse,
+  PostFinanceCompleteParams,
+} from '@/stores/reports/edit/types/api'
 import type { ConstructionFinancialData } from '@/stores/reports/edit/types'
 
 export const useReportEditStore = defineStore('reportEdit', () => {
@@ -101,8 +104,11 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }
 
   // 完成報告（未成工事の完成）
-  const completeConstruction = async (financeId: number) => {
-    await post(`/v1/finances/${financeId}/complete/`)
+  const completeConstruction = async () => {
+    const params: PostFinanceCompleteParams = {
+      finance_ids: constructionFinancial.value.map((record) => record.id),
+    }
+    await post(`/v1/finances/complete`, params)
   }
 
   // 完成取り消し（完成工事の完成取り消し）

@@ -21,3 +21,7 @@ export type ConstructionFinancialRecord = {
 
 export type GetConstructionFinancialApiResponse = ConstructionFinancialRecord[]
 export type ConstructionFinancialDetailApi = ConstructionFinancialRecord
+
+export type PostFinanceCompleteParams = {
+  finance_ids: number[]
+}

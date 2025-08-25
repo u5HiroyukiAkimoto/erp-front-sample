@@ -47,18 +47,9 @@ const reset = async () => {
 
 const submit = async () => {
   if (!hasIncompleteSourceRecords.value) return
-
   try {
     isSubmitting.value = true
-
-    // 未完了のpendingレコードに対して完成報告を実行
-    const incompleteRecord = sourceRecords.value.find(
-      (record) => !record.isDone
-    )
-    if (incompleteRecord) {
-      await completeConstruction(incompleteRecord.id)
-    }
-
+    await completeConstruction()
     // データを再取得して状態を更新
     await fetchConstructionFinancial({ orderId, year, month })
 
