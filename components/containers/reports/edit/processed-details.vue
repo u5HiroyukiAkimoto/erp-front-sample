@@ -22,11 +22,11 @@ const processedDetails = computed(() => {
     category: string
     targetMonth: string
     type: 'material' | 'outsourcing'
-    formattedAmount: string
+    formattedAmount: number
   }> = []
 
   processedRecords.value.forEach((record) => {
-    const targetMonth = dayjs(record.recordingDate).format('YYYY年M月')
+    const targetMonth = dayjs(record.recordingDate).format('YYYY/MM')
 
     // 材料費の明細
     if (record.materialCost > 0) {
@@ -35,7 +35,7 @@ const processedDetails = computed(() => {
         category: '材料費',
         targetMonth,
         type: 'material',
-        formattedAmount: record.materialCost.toLocaleString(),
+        formattedAmount: record.materialCost,
       })
     }
 
@@ -46,7 +46,7 @@ const processedDetails = computed(() => {
         category: '外注費',
         targetMonth,
         type: 'outsourcing',
-        formattedAmount: record.outsourcingCost.toLocaleString(),
+        formattedAmount: record.outsourcingCost,
       })
     }
   })
