@@ -20,6 +20,22 @@ const tooltipTextUnpaid = computed(
     props.tooltipTextUnpaid ??
     '検収（仕掛処理）が完了していないため、未払処理はできません。先に「仕掛処理をする」を完了してください。'
 )
+
+// キーボード/クリックでの誤操作抑止
+const blockClickWhenDisabled = (e: MouseEvent) => {
+  if (disabledUnpaid.value) {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+}
+const blockKeyWhenDisabled = (e: KeyboardEvent) => {
+  if (!disabledUnpaid.value) return
+  const key = e.key
+  if (key === 'Enter' || key === ' ') {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+}
 </script>
 
 <template>
@@ -37,11 +53,19 @@ const tooltipTextUnpaid = computed(
     <v-tooltip
       :text="tooltipTextUnpaid"
       :disabled="!showTooltipUnpaid"
+      :open-on-focus="false"
       location="top"
     >
       <template #activator="{ props: tooltipProps }">
         <!-- disabled の v-btn はマウスイベントを受けないため、span をアクティベータにする -->
-        <span v-bind="tooltipProps">
+        <span
+          v-bind="tooltipProps"
+          :tabindex="disabledUnpaid ? -1 : tooltipProps.tabindex"
+          :role="disabledUnpaid ? 'presentation' : tooltipProps.role"
+          :aria-disabled="disabledUnpaid ? 'true' : undefined"
+          @keydown="blockKeyWhenDisabled"
+          @click="blockClickWhenDisabled"
+        >
           <v-btn
             color="primaryDark"
             variant="elevated"
