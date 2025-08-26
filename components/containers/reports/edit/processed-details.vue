@@ -61,5 +61,5 @@ const processedDetails = computed(() => {
 </script>
 
 <template>
-  <UiReportsProcessedDetails :details="processedDetails" :loading />
+  <UiReportsEditProcessedDetails :details="processedDetails" :loading />
 </template>
