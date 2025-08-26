@@ -101,7 +101,7 @@ const formatYearMonth = (dateString: string) =>
                     <div
                       class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
                     >
-                      {{ item.amount.toLocaleString() }}円
+                      {{ item.amount.toLocaleString() }}
                     </div>
                   </v-col>
 
