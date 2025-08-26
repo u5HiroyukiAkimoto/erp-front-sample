@@ -13,17 +13,9 @@ withDefaults(defineProps<Props>(), {
 
 const { formatInventoryCategoryType } = useTableInventoryFormatters()
 
-// 詳細内訳の表示状態
-const showDetails = ref(false)
-
 // 日付のフォーマット（年月のみ）
 const formatYearMonth = (dateString: string) =>
   dayjs(dateString).format('YYYY年MM月')
-
-// 詳細内訳の表示/非表示を切り替え
-const toggleDetails = () => {
-  showDetails.value = !showDetails.value
-}
 </script>
 
 <template>
@@ -64,79 +56,72 @@ const toggleDetails = () => {
 
       <!-- 詳細内訳 -->
       <div v-if="summary.items.length > 0" class="p-4">
-        <!-- 詳細内訳のヘッダー（クリック可能） -->
-        <div
-          class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
-          @click="toggleDetails"
-        >
-          <h4
-            class="text-md font-semibold text-gray-700 flex items-center gap-2"
-          >
-            <v-icon icon="mdi-table-large" color="blue-grey" size="16" />
-            内訳詳細 ({{ summary.items.length }}件)
-          </h4>
-          <v-icon
-            :icon="showDetails ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-            color="blue-grey"
-            size="20"
-            class="transition-transform"
-          />
-        </div>
+        <v-expansion-panels variant="accordion">
+          <v-expansion-panel elevation="0">
+            <v-expansion-panel-title class="hover:bg-gray-50 rounded">
+              <div
+                class="flex items-center gap-2 text-md font-semibold text-gray-700"
+              >
+                <v-icon icon="mdi-table-large" color="blue-grey" size="16" />
+                内訳詳細 ({{ summary.items.length }}件)
+              </div>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="mb-3 bg-gray-100 px-2 pt-1 rounded">
+                <v-row dense>
+                  <v-col cols="4">カテゴリー</v-col>
+                  <v-col cols="4">金額（税抜き）</v-col>
+                  <v-col cols="4">備考</v-col>
+                </v-row>
+                <v-divider class="mt-2" />
+              </div>
 
-        <!-- 詳細内訳テーブル（アコーディオン） -->
-        <v-expand-transition>
-          <div v-if="showDetails" class="mt-3">
-            <div class="mb-3 bg-gray-100 px-2 pt-1 rounded">
-              <v-row dense>
-                <v-col cols="4">カテゴリー</v-col>
-                <v-col cols="4">金額（税抜き）</v-col>
-                <v-col cols="4">備考</v-col>
-              </v-row>
-              <v-divider class="mt-2" />
-            </div>
+              <div
+                v-for="(item, index) in summary.items"
+                :key="`stock-${item.id}`"
+                class="mb-3"
+              >
+                <v-row align="center" dense>
+                  <!-- 材料名 -->
+                  <v-col cols="4">
+                    <div
+                      class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
+                    >
+                      <v-icon
+                        icon="mdi-package-variant"
+                        color="orange"
+                        size="14"
+                      />
+                      {{ formatInventoryCategoryType(item.categoryId) }}
+                    </div>
+                  </v-col>
 
-            <div
-              v-for="(item, index) in summary.items"
-              :key="`stock-${item.id}`"
-              class="mb-3"
-            >
-              <v-row align="center" dense>
-                <!-- 材料名 -->
-                <v-col cols="4">
-                  <div
-                    class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
-                  >
-                    <v-icon
-                      icon="mdi-package-variant"
-                      color="orange"
-                      size="14"
-                    />
-                    {{ formatInventoryCategoryType(item.categoryId) }}
-                  </div>
-                </v-col>
+                  <!-- 金額（税抜き） -->
+                  <v-col cols="4">
+                    <div
+                      class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
+                    >
+                      {{ item.amount.toLocaleString() }}円
+                    </div>
+                  </v-col>
 
-                <!-- 金額（税抜き） -->
-                <v-col cols="4">
-                  <div
-                    class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
-                  >
-                    {{ item.amount.toLocaleString() }}円
-                  </div>
-                </v-col>
-
-                <!-- 備考 -->
-                <v-col cols="4">
-                  <div
-                    class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
-                  >
-                    {{ item.remarks }}
-                  </div>
-                </v-col>
-              </v-row>
-              <v-divider v-if="index < summary.items.length - 1" class="my-3" />
-            </div>
-          </div>
-        </v-expand-transition>
+                  <!-- 備考 -->
+                  <v-col cols="4">
+                    <div
+                      class="p-2 bg-orange-50 rounded text-sm text-right font-semibold text-orange-800"
+                    >
+                      {{ item.remarks }}
+                    </div>
+                  </v-col>
+                </v-row>
+                <v-divider
+                  v-if="index < summary.items.length - 1"
+                  class="my-3"
+                />
+              </div>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
       </div>
 
       <!-- データがない場合の表示 -->

@@ -10,9 +10,6 @@ withDefaults(defineProps<Props>(), {
   loading: false,
 })
 
-// 詳細内訳の表示状態
-const showDetails = ref(false)
-
 // 日付のフォーマット
 const formatDate = (dateString: string) => {
   const date = new Date(dateString)
@@ -21,11 +18,6 @@ const formatDate = (dateString: string) => {
     month: 'numeric',
     day: 'numeric',
   })
-}
-
-// 詳細内訳の表示/非表示を切り替え
-const toggleDetails = () => {
-  showDetails.value = !showDetails.value
 }
 </script>
 
@@ -55,123 +47,113 @@ const toggleDetails = () => {
 
       <!-- 詳細内訳 -->
       <div v-if="summary.detailedBreakdown.length > 0" class="p-4">
-        <!-- 詳細内訳のヘッダー（クリック可能） -->
-        <div
-          class="flex items-center justify-between cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
-          @click="toggleDetails"
-        >
-          <h4
-            class="text-md font-semibold text-gray-700 flex items-center gap-2"
-          >
-            <v-icon icon="mdi-table-large" color="blue-grey" size="16" />
-            内訳詳細 ({{ summary.detailedBreakdown.length }}件)
-          </h4>
-          <v-icon
-            :icon="showDetails ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-            color="blue-grey"
-            size="20"
-            class="transition-transform"
-          />
-        </div>
+        <v-expansion-panels variant="accordion">
+          <v-expansion-panel elevation="0">
+            <v-expansion-panel-title class="hover:bg-gray-50 rounded">
+              <div
+                class="flex items-center gap-2 text-md font-semibold text-gray-700"
+              >
+                <v-icon icon="mdi-table-large" color="blue-grey" size="16" />
+                内訳詳細 ({{ summary.detailedBreakdown.length }}件)
+              </div>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <div class="mb-3 bg-gray-100 px-2 pt-1 rounded">
+                <v-row dense>
+                  <v-col cols="2">入金日</v-col>
+                  <v-col cols="2">取引先</v-col>
+                  <v-col cols="3">着手金</v-col>
+                  <v-col cols="3">中間時未成受入相当額</v-col>
+                  <v-col cols="2">区分</v-col>
+                </v-row>
+                <v-divider class="mt-2" />
+              </div>
 
-        <!-- 詳細内訳テーブル（アコーディオン） -->
-        <v-expand-transition>
-          <div v-if="showDetails" class="mt-3">
-            <div class="mb-3 bg-gray-100 px-2 pt-1 rounded">
-              <v-row dense>
-                <v-col cols="2">入金日</v-col>
-                <v-col cols="2">取引先</v-col>
-                <v-col cols="3">着手金</v-col>
-                <v-col cols="3">中間時未成受入相当額</v-col>
-                <v-col cols="2">区分</v-col>
-              </v-row>
-              <v-divider class="mt-2" />
-            </div>
+              <div
+                v-for="(detail, index) in summary.detailedBreakdown"
+                :key="`received-${detail.id}`"
+                class="mb-3"
+              >
+                <v-row align="center" dense>
+                  <!-- 入金日 -->
+                  <v-col cols="2">
+                    <div
+                      class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
+                    >
+                      <v-icon icon="mdi-calendar" color="blue-grey" size="14" />
+                      {{ formatDate(detail.creditDate) }}
+                    </div>
+                  </v-col>
 
-            <div
-              v-for="(detail, index) in summary.detailedBreakdown"
-              :key="`received-${detail.id}`"
-              class="mb-3"
-            >
-              <v-row align="center" dense>
-                <!-- 入金日 -->
-                <v-col cols="2">
-                  <div
-                    class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
-                  >
-                    <v-icon icon="mdi-calendar" color="blue-grey" size="14" />
-                    {{ formatDate(detail.creditDate) }}
-                  </div>
-                </v-col>
+                  <!-- 取引先 -->
+                  <v-col cols="2">
+                    <div
+                      class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
+                    >
+                      <v-icon icon="mdi-domain" color="blue" size="14" />
+                      {{ detail.supplierName }}
+                    </div>
+                  </v-col>
 
-                <!-- 取引先 -->
-                <v-col cols="2">
-                  <div
-                    class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1"
-                  >
-                    <v-icon icon="mdi-domain" color="blue" size="14" />
-                    {{ detail.supplierName }}
-                  </div>
-                </v-col>
-
-                <!-- 着手金 -->
-                <v-col cols="3">
-                  <div
-                    class="p-2 rounded text-sm text-right"
-                    :class="
-                      detail.advanceAmount > 0
-                        ? 'bg-green-50 text-green-800 font-semibold'
-                        : 'bg-gray-50'
-                    "
-                  >
-                    {{ detail.advanceAmount.toLocaleString() }}円
-                  </div>
-                </v-col>
-
-                <!-- 未成受入相当額 -->
-                <v-col cols="3">
-                  <div
-                    class="p-2 rounded text-sm text-right"
-                    :class="
-                      detail.wipReceivedWithTax > 0
-                        ? 'bg-orange-50 text-orange-800 font-semibold'
-                        : 'bg-gray-50'
-                    "
-                  >
-                    {{ detail.wipReceivedWithTax.toLocaleString() }}円
-                  </div>
-                </v-col>
-
-                <!-- 区分 -->
-                <v-col cols="2">
-                  <div
-                    class="p-2 rounded text-sm flex items-center gap-1"
-                    :class="
-                      detail.isAdvancePayment
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-blue-100 text-blue-800'
-                    "
-                  >
-                    <v-icon
-                      :icon="
-                        detail.isAdvancePayment
-                          ? 'mdi-rocket-launch'
-                          : 'mdi-progress-clock'
+                  <!-- 着手金 -->
+                  <v-col cols="3">
+                    <div
+                      class="p-2 rounded text-sm text-right"
+                      :class="
+                        detail.advanceAmount > 0
+                          ? 'bg-green-50 text-green-800 font-semibold'
+                          : 'bg-gray-50'
                       "
-                      :color="detail.isAdvancePayment ? 'green' : 'blue'"
-                      size="14"
-                    />
-                    {{ detail.isAdvancePayment ? '着手金' : '中間金' }}
-                  </div>
-                </v-col>
-              </v-row>
-              <v-divider
-                v-if="index < summary.detailedBreakdown.length - 1"
-                class="my-3"
-              />
-            </div>
-          </div>
-        </v-expand-transition>
+                    >
+                      {{ detail.advanceAmount.toLocaleString() }}円
+                    </div>
+                  </v-col>
+
+                  <!-- 未成受入相当額 -->
+                  <v-col cols="3">
+                    <div
+                      class="p-2 rounded text-sm text-right"
+                      :class="
+                        detail.wipReceivedWithTax > 0
+                          ? 'bg-orange-50 text-orange-800 font-semibold'
+                          : 'bg-gray-50'
+                      "
+                    >
+                      {{ detail.wipReceivedWithTax.toLocaleString() }}円
+                    </div>
+                  </v-col>
+
+                  <!-- 区分 -->
+                  <v-col cols="2">
+                    <div
+                      class="p-2 rounded text-sm flex items-center gap-1"
+                      :class="
+                        detail.isAdvancePayment
+                          ? 'bg-green-100 text-green-800'
+                          : 'bg-blue-100 text-blue-800'
+                      "
+                    >
+                      <v-icon
+                        :icon="
+                          detail.isAdvancePayment
+                            ? 'mdi-rocket-launch'
+                            : 'mdi-progress-clock'
+                        "
+                        :color="detail.isAdvancePayment ? 'green' : 'blue'"
+                        size="14"
+                      />
+                      {{ detail.isAdvancePayment ? '着手金' : '中間金' }}
+                    </div>
+                  </v-col>
+                </v-row>
+                <v-divider
+                  v-if="index < summary.detailedBreakdown.length - 1"
+                  class="my-3"
+                />
+              </div>
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
       </div>
 
       <!-- データがない場合の表示 -->
