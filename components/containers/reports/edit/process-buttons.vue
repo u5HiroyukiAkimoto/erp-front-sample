@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 const reportEditStore = useReportEditStore()
-const { hasSourceRecords, hasCompletedSourceRecords } =
+const { hasSourceRecords, hasCompletedSourceRecords, hasProcessedRecords } =
   storeToRefs(reportEditStore)
 
 const route = useRoute()
@@ -31,6 +31,7 @@ const unpaidTo = computed(
       :unpaid-to="unpaidTo"
       :has-source-records="hasSourceRecords"
       :has-completed-source-records="hasCompletedSourceRecords"
+      :has-processed-records="hasProcessedRecords"
     />
   </div>
 </template>

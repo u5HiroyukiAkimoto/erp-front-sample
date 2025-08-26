@@ -4,21 +4,36 @@ const props = defineProps<{
   unpaidTo: string
   hasSourceRecords: boolean
   hasCompletedSourceRecords: boolean
+  hasProcessedRecords: boolean
   tooltipTextUnpaid?: string
 }>()
 
 // UIロジック（表示可否/ツールチップ文言）
 const disabledInspection = computed(() => !props.hasSourceRecords)
+// 未払は以下のいずれかで不可
+// - 元レコードが無い
+// - 元レコードの検収が完了していない
+// - 仕掛でできた（仕掛後）レコードが存在する
 const disabledUnpaid = computed(
-  () => !props.hasSourceRecords || !props.hasCompletedSourceRecords
-)
-const showTooltipUnpaid = computed(
-  () => props.hasSourceRecords && !props.hasCompletedSourceRecords
-)
-const tooltipTextUnpaid = computed(
   () =>
-    props.tooltipTextUnpaid ??
-    '検収（仕掛処理）が完了していないため、未払処理はできません。先に「仕掛処理をする」を完了してください。'
+    !props.hasSourceRecords ||
+    !props.hasCompletedSourceRecords ||
+    props.hasProcessedRecords
+)
+// ツールチップは元レコードがある前提で、未完了 or 仕掛後レコード存在時に表示
+const showTooltipUnpaid = computed(() => {
+  if (!props.hasSourceRecords) return false
+  return !props.hasCompletedSourceRecords || props.hasProcessedRecords
+})
+const defaultTooltipTextUnpaid = computed(() => {
+  if (props.hasProcessedRecords)
+    return '仕掛でできたレコードが存在するため、未払処理はできません。'
+  if (!props.hasCompletedSourceRecords)
+    return '検収（仕掛処理）が完了していないため、未払処理はできません。先に「仕掛処理をする」を完了してください。'
+  return ''
+})
+const tooltipTextUnpaid = computed(
+  () => props.tooltipTextUnpaid ?? defaultTooltipTextUnpaid.value
 )
 
 // キーボード/クリックでの誤操作抑止
