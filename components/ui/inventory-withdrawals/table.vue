@@ -50,6 +50,12 @@ const { formatInventoryCategoryType } = useTableInventoryFormatters()
       {{ formatInventoryCategoryType(item.categoryId) }}
     </template>
 
+    <template #[`item.amountPreTax`]="{ item }">
+      <span class="text-nowrap text-right block">
+        {{ item.amountPreTax.toLocaleString() }}
+      </span>
+    </template>
+
     <template #[`item.remarks`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.remarks }}</span>
     </template>
