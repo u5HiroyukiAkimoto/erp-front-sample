@@ -2,7 +2,7 @@ name: PR Smoke
 
 on:
   pull_request:
-    types: [synchronize]
+    types: [opened, synchronize]
     paths:
       - 'components/**'
       - 'pages/**'
