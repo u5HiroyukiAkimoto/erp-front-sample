@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { ReceivedAmountsSummary } from '@/components/containers/reports/edit/types/received-amounts'
 
 type Props = {
@@ -12,12 +13,9 @@ withDefaults(defineProps<Props>(), {
 
 // 日付のフォーマット
 const formatDate = (dateString: string) => {
-  const date = new Date(dateString)
-  return date.toLocaleDateString('ja-JP', {
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-  })
+  if (!dateString) return '-'
+  const d = dayjs(dateString)
+  return d.isValid() ? d.format('YYYY/MM/DD') : '-'
 }
 </script>
 
@@ -105,7 +103,7 @@ const formatDate = (dateString: string) => {
                           : 'bg-gray-50'
                       "
                     >
-                      {{ detail.advanceAmount.toLocaleString() }}円
+                      {{ detail.advanceAmount.toLocaleString() }}
                     </div>
                   </v-col>
 
@@ -119,7 +117,7 @@ const formatDate = (dateString: string) => {
                           : 'bg-gray-50'
                       "
                     >
-                      {{ detail.wipReceivedWithTax.toLocaleString() }}円
+                      {{ detail.wipReceivedWithTax.toLocaleString() }}
                     </div>
                   </v-col>
 
