@@ -78,7 +78,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.outsourcingCost"
-            :readonly="!isEdit"
+            :disabled="!isEdit"
             label="外注費（税抜）"
             variant="outlined"
             color="primaryDark"
@@ -95,7 +95,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.materialCost"
-            :readonly="!isEdit"
+            :disabled="!isEdit"
             label="材料費（税抜）"
             color="primaryDark"
             variant="outlined"
@@ -131,7 +131,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.outsourcingCumulative"
-            :readonly="!isEdit"
+            :disabled="!isEdit"
             label="外注費（税抜）"
             variant="outlined"
             color="primaryDark"
@@ -148,7 +148,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.materialCumulative"
-            :readonly="!isEdit"
+            :disabled="!isEdit"
             label="材料費（税抜）"
             color="primaryDark"
             variant="outlined"
