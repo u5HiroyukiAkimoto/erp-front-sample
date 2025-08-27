@@ -23,12 +23,21 @@ const unpaidTo = computed(
   () => `/reports/${orderId}/${year}/${month}/unpaid/edit`
 )
 
-// UIに渡す判定ロジック（Presentationから移動）
-const disabledInspection = computed(() => !hasSourceRecords.value)
-// 未払は以下のいずれかで不可
-// - 元レコードが無い
-// - 元レコードの検収が完了していない
-// - 仕掛でできた（仕掛後）レコードが存在する
+/**
+ * 仕掛は以下のいずれかで不可
+ * 1. 元レコードが無い
+ * 2. 元レコードの検収が完了している
+ */
+const disabledInspection = computed(
+  () => !hasSourceRecords.value || hasCompletedSourceRecords.value
+)
+
+/**
+ * 未払は以下のいずれかで不可
+ * 1. 元レコードが無い
+ * 2. 元レコードの検収が完了していない
+ * 3. 仕掛でできた（仕掛後）レコードが存在する
+ */
 const disabledUnpaid = computed(
   () =>
     !hasSourceRecords.value ||
@@ -41,7 +50,6 @@ const showTooltipUnpaid = computed(() => {
   return !hasCompletedSourceRecords.value || hasProcessedRecords.value
 })
 
-// 文言（i18n化は別PRでも可）
 const tooltipTextUnpaid = computed(() => {
   if (hasProcessedRecords.value)
     return '仕掛でできたレコードが存在するため、未払処理はできません。'
