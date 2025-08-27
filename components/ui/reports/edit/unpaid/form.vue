@@ -171,7 +171,7 @@ const monthOptions = generateMonthOptions()
           <!-- 入金予定月 -->
           <v-col cols="2">
             <v-select
-              :model-value="newItems[index].dueDate"
+              :model-value="dayjs(newItems[index].dueDate).format('YYYY-MM')"
               :items="monthOptions"
               item-title="label"
               item-value="value"
@@ -235,10 +235,9 @@ const monthOptions = generateMonthOptions()
         キャンセル
       </v-btn>
 
-      <!-- :disabled="newItems.length === 0 || !formValid" -->
       <v-btn
         color="primaryDark"
-        :disabled="newItems.length === 0"
+        :disabled="newItems.length === 0 || !formValid"
         :loading="isLoading"
         type="submit"
       >

@@ -1,5 +1,11 @@
-import type { CreateUnpaidDebitRequest } from '@/stores/reports/edit/unpaid/types/api'
-import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
+import type {
+  CreateUnpaidDebitRequest,
+  UnpaidDebitsApi,
+} from '@/stores/reports/edit/unpaid/types/api'
+import type {
+  CreateUnpaidForm,
+  UnpaidDebits,
+} from '@/stores/reports/edit/unpaid/types'
 import type { ApiSuccessResponse } from '@/stores/types/api'
 import dayjs from 'dayjs'
 
@@ -16,7 +22,62 @@ const initialNewUnpaidDebit: CreateUnpaidForm[] = [
 ]
 
 export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
-  const { post } = useAuthenticatedFetch()
+  const { post, get } = useAuthenticatedFetch()
+
+  const unpaidDebits = ref<UnpaidDebits>([])
+
+  const transformApiResponse = (apiData: UnpaidDebitsApi): UnpaidDebits => {
+    return apiData.map((item) => ({
+      id: item.id,
+      order: {
+        id: item.order.id,
+        code: item.order.code,
+        name: item.order.name,
+      },
+      payee: {
+        id: item.payee.id,
+        name: item.payee.name,
+        code: item.payee.code,
+      },
+      expectedAmount: item.expected_amount,
+      actualAmount: item.actual_amount,
+      profit: item.profit,
+      categoryId: item.category_id,
+      dueDate: item.due_date,
+      reason: item.reason,
+      employeeId: item.employee_id,
+      lastName: item.last_name,
+      firstName: item.first_name,
+      createdAt: item.created_at,
+      updatedAt: item.updated_at,
+    }))
+  }
+
+  // 未払い一覧取得
+  const fetchUnpaidDebits = async ({ orderId }: { orderId: number }) => {
+    const params: Record<string, unknown> = {
+      'order-id': orderId,
+    }
+    const response = await get<UnpaidDebitsApi>('/v1/unpaid-debits', {
+      params,
+    })
+    unpaidDebits.value = transformApiResponse(response)
+    const targetUnpaidList = response.filter((item) =>
+      dayjs(item.created_at).isSame(dayjs(), 'month')
+    )
+    if (targetUnpaidList.length > 0) {
+      newUnpaidDebit.value = []
+      const validUpdates: CreateUnpaidForm[] = targetUnpaidList.map((res) => ({
+        payeeId: res.payee.id,
+        expectedAmount: res.expected_amount,
+        categoryId: res.category_id,
+        dueDate: res.due_date,
+        reason: res.reason,
+        isEditable: true,
+      }))
+      newUnpaidDebit.value = [...newUnpaidDebit.value, ...validUpdates]
+    }
+  }
 
   // 新規追加の未払いデータ（編集・削除可能）
   const newUnpaidDebit = ref<CreateUnpaidForm[]>([...initialNewUnpaidDebit])
@@ -84,35 +145,6 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   }
 
   /**
-   * 登録済未払いデータの項目を格納
-   */
-  const addRegisteredUnpaidItem = (updates: Partial<CreateUnpaidForm>[]) => {
-    if (updates.length > 0) {
-      newUnpaidDebit.value = []
-      const validUpdates = updates.map((update) => ({
-        payeeId: update.payeeId || null,
-        expectedAmount: update.expectedAmount || 0,
-        categoryId: update.categoryId || 1,
-        dueDate: (() => {
-          const targetDate = update.dueDate
-          const parsedDate = dayjs(targetDate, 'YYYY-MM', true)
-          if (
-            parsedDate.isValid() &&
-            parsedDate.format('YYYY-MM') === targetDate
-          ) {
-            return targetDate
-          } else {
-            return dayjs(targetDate, 'YYYY-MM-DD').format('YYYY-MM')
-          }
-        })(),
-        reason: update.reason || '',
-        isEditable: update.isEditable || true,
-      }))
-      newUnpaidDebit.value = [...newUnpaidDebit.value, ...validUpdates]
-    }
-  }
-
-  /**
    * 未払いを作成
    */
   const createUnpaidDebit = async (
@@ -138,11 +170,12 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   return {
     // データ
     newUnpaidDebit, // 新規追加データ（編集可能）
+    unpaidDebits,
 
     // アクション
+    fetchUnpaidDebits,
     createUnpaidDebit,
     resetStore,
-    addRegisteredUnpaidItem,
 
     // 新規データ管理用アクション
     addNewUnpaidItem,

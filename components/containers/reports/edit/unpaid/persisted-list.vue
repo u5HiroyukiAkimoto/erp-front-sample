@@ -2,12 +2,9 @@
 import type { DisplayUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
 import dayjs from 'dayjs'
 
-const unpaidStore = useUnpaidStore()
-const { unpaidDebits } = storeToRefs(unpaidStore)
-const { fetchUnpaidDebits } = unpaidStore
-
 const unpaidEditStore = useUnpaidEditStore()
-const { addRegisteredUnpaidItem } = unpaidEditStore
+const { unpaidDebits } = storeToRefs(unpaidEditStore)
+const { fetchUnpaidDebits } = unpaidEditStore
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -24,22 +21,6 @@ const loading = defineModel('loading', {
 onMounted(async () => {
   loading.value = true
   await fetchUnpaidDetail()
-  const currentUnpaidList = unpaidDebits.value.filter((item) =>
-    dayjs(item.createdAt).isSame(dayjs(), 'month')
-  )
-  if (currentUnpaidList.length > 0) {
-    const registItems = currentUnpaidList.map((obj) => {
-      return {
-        payeeId: obj.payee.id,
-        expectedAmount: obj.expectedAmount,
-        categoryId: obj.categoryId,
-        dueDate: obj.dueDate,
-        reason: obj.reason,
-        isEditable: true as const,
-      }
-    })
-    addRegisteredUnpaidItem(registItems)
-  }
   loading.value = false
 })
 
