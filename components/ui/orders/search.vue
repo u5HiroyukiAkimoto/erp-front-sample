@@ -99,14 +99,14 @@ const constructionStatusOptions = computed(() => [
         />
       </v-col>
 
-      <!-- 工事の状態 -->
+      <!-- オーダーステータス -->
       <v-col cols="12" md="2">
         <UiFormSelect
           v-model="searchConditions.constructionStatus"
-          label="工事の状態"
-          tooltip="工事の状態を選択してください"
+          label="オーダーステータス"
+          tooltip="オーダーステータスを選択してください"
           :items="constructionStatusOptions"
-          placeholder="工事の状態を選択"
+          placeholder="オーダーステータスを選択"
         />
       </v-col>
 
