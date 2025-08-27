@@ -43,6 +43,12 @@ const handleSave = async () => {
     showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
     return
   }
+  const payeeIdCheck = newUnpaidDebit.value.some(
+    (item) => item.payeeId === null
+  )
+  if (payeeIdCheck) {
+    showError('発注先が選択されていない未払いが存在します', 5000)
+  }
   loading.value = true
   try {
     await createUnpaidDebit(orderId)

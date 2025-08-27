@@ -4,7 +4,7 @@ import type {
 } from '@/stores/reports/edit/unpaid/types/api'
 import type {
   CreateUnpaidForm,
-  UnpaidDebits,
+  ExistingUnpaidData,
 } from '@/stores/reports/edit/unpaid/types'
 import type { ApiSuccessResponse } from '@/stores/types/api'
 import dayjs from 'dayjs'
@@ -15,7 +15,7 @@ const initialNewUnpaidDebit: CreateUnpaidForm[] = [
     payeeId: null,
     expectedAmount: 0,
     categoryId: 1,
-    dueDate: '',
+    dueDate: dayjs().format('YYYY-MM'),
     reason: '',
     isEditable: true,
   },
@@ -24,32 +24,22 @@ const initialNewUnpaidDebit: CreateUnpaidForm[] = [
 export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   const { post, get } = useAuthenticatedFetch()
 
-  const unpaidDebits = ref<UnpaidDebits>([])
+  const unpaidDebits = ref<ExistingUnpaidData[]>([])
 
-  const transformApiResponse = (apiData: UnpaidDebitsApi): UnpaidDebits => {
+  const transformApiResponse = (
+    apiData: UnpaidDebitsApi
+  ): ExistingUnpaidData[] => {
     return apiData.map((item) => ({
       id: item.id,
-      order: {
-        id: item.order.id,
-        code: item.order.code,
-        name: item.order.name,
-      },
-      payee: {
-        id: item.payee.id,
-        name: item.payee.name,
-        code: item.payee.code,
-      },
+      payeeId: item.payee.id,
+      payeeName: item.payee.name,
       expectedAmount: item.expected_amount,
       actualAmount: item.actual_amount,
-      profit: item.profit,
       categoryId: item.category_id,
       dueDate: item.due_date,
       reason: item.reason,
-      employeeId: item.employee_id,
-      lastName: item.last_name,
-      firstName: item.first_name,
       createdAt: item.created_at,
-      updatedAt: item.updated_at,
+      isEditable: true,
     }))
   }
 
@@ -88,12 +78,9 @@ export const useUnpaidEditStore = defineStore('unpaidEdit', () => {
   ): CreateUnpaidDebitRequest => {
     return {
       order_id: orderId,
-      unpaid_debits: newUnpaidDebit.value.map((item, index) => {
-        if (item.payeeId === null) {
-          throw new Error(`支払先が未選択の項目があります（${index + 1}行目）`)
-        }
+      unpaid_debits: newUnpaidDebit.value.map((item) => {
         return {
-          payee_id: item.payeeId,
+          payee_id: item.payeeId as number,
           expected_amount: item.expectedAmount,
           category_id: item.categoryId,
           due_date: (() => {

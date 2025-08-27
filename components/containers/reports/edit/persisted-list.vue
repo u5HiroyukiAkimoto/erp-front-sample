@@ -51,9 +51,8 @@ const convertPersistedToUnpaidItem = computed<DisplayUnpaidItem[]>(() => {
 </script>
 
 <template>
-  <UiReportsEditUnpaidPersistedList
+  <UiReportsEditPersistedList
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
-    :is-edit-page="false"
   />
 </template>

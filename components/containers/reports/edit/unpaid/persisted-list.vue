@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DisplayUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { ExistingUnpaidData } from '@/stores/reports/edit/unpaid/types'
 import dayjs from 'dayjs'
 
 const unpaidEditStore = useUnpaidEditStore()
@@ -37,19 +37,21 @@ const fetchUnpaidDetail = async () => {
 }
 
 // 永続化データをUI表示用に変換
-const convertPersistedToUnpaidItem = computed<DisplayUnpaidItem[]>(() => {
+const convertPersistedToUnpaidItem = computed<ExistingUnpaidData[]>(() => {
   const otherUnpaidList = unpaidDebits.value.filter(
     (item) => !dayjs(item.createdAt).isSame(dayjs(), 'month')
   )
-  return otherUnpaidList.map((unpaidDebit) => ({
-    id: unpaidDebit.id,
-    payeeName: unpaidDebit.payee.name,
-    expectedAmount: unpaidDebit.expectedAmount,
-    actualAmount: unpaidDebit.actualAmount,
-    payeeId: unpaidDebit.payee.id,
-    categoryId: unpaidDebit.categoryId,
-    dueDate: unpaidDebit.dueDate,
-    reason: unpaidDebit.reason,
+  return otherUnpaidList.map((list) => ({
+    id: list.id,
+    payeeName: list.payeeName,
+    expectedAmount: list.expectedAmount,
+    actualAmount: list.actualAmount,
+    payeeId: list.payeeId,
+    categoryId: list.categoryId,
+    dueDate: list.dueDate,
+    reason: list.reason,
+    createdAt: list.createdAt,
+    isEditable: true,
   }))
 })
 </script>
@@ -58,6 +60,5 @@ const convertPersistedToUnpaidItem = computed<DisplayUnpaidItem[]>(() => {
   <UiReportsEditUnpaidPersistedList
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
-    :is-edit-page="true"
   />
 </template>

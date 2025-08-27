@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { DisplayUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { ExistingUnpaidData } from '@/stores/reports/edit/unpaid/types'
 
 type Props = {
-  items: DisplayUnpaidItem[]
+  items: ExistingUnpaidData[]
   loading?: boolean
-  isEditPage: boolean
 }
 
 withDefaults(defineProps<Props>(), {
@@ -16,7 +15,7 @@ withDefaults(defineProps<Props>(), {
 <template>
   <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
     <v-icon icon="mdi-credit-card-clock" color="error" size="20" />
-    {{ isEditPage ? '既存の未払い' : '未払い情報' }}
+    既存の未払い
   </h3>
 
   <div class="border rounded">
