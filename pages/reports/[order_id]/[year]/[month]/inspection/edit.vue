@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { useYearMonthRedirect } from '~/composables/reports/use-date-validation'
 
+const inspectionEditStore = useInspectionEditStore()
+const { resetStore, setInspection } = inspectionEditStore
+
 const route = useRoute()
 const year = route.params.year as string
 const month = route.params.month as string
@@ -34,11 +37,15 @@ onMounted(async () => {
       title: '仕掛処理編集',
     },
   ]
+  resetStore()
   await fetchConstructionFinancialData()
+  if (processedRecords.value.length > 0) {
+    setInspection(processedRecords.value[0])
+  }
 })
 
 const reportEditStore = useReportEditStore()
-const { sourceRecords } = storeToRefs(reportEditStore)
+const { sourceRecords, processedRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
 
 const snackbarStore = useSnackbarStore()

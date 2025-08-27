@@ -1,16 +1,7 @@
 <script setup lang="ts">
-import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
-
-// ローカルフォーム状態
-const inspectionForm = ref<InspectionFormData>({
-  materialCost: 0,
-  materialCumulative: 0,
-  outsourcingCost: 0,
-  outsourcingCumulative: 0,
-})
-
 const inspectionEditStore = useInspectionEditStore()
-const { updateInspection } = inspectionEditStore
+const { createInspection, updateInspection } = inspectionEditStore
+const { inspection } = storeToRefs(inspectionEditStore)
 
 const reportEditStore = useReportEditStore()
 const { sourceRecords, processedRecords } = storeToRefs(reportEditStore)
@@ -27,42 +18,39 @@ const loading = defineModel('loading', {
   default: false,
 })
 
-// 既存の仕掛データがあればフォーム初期化
-watch(
-  () => processedRecords.value,
-  (records) => {
-    const r = records?.[0]
-    if (!r) return
-    inspectionForm.value = {
-      materialCost: r.materialCost ?? 0,
-      materialCumulative: r.materialCumulative ?? 0,
-      outsourcingCost: r.outsourcingCost ?? 0,
-      outsourcingCumulative: r.outsourcingCumulative ?? 0,
-    }
-  },
-  { immediate: true }
-)
-
-const handleSave = async () => {
-  loading.value = true
+const postInspectionData = async () => {
   try {
-    const params = {
-      orderId,
-      date: `${year}-${month}-01`,
-      materialCost: inspectionForm.value.materialCost,
-      materialCumulative: inspectionForm.value.materialCumulative,
-      outsourcingCost: inspectionForm.value.outsourcingCost,
-      outsourcingCumulative: inspectionForm.value.outsourcingCumulative,
-      finishedFinanceId: processedRecords.value?.[0]?.id,
-    }
-    await updateInspection(params)
-    showSuccess('仕掛処理を保存しました', 3000)
-    navigateTo(`/reports/${orderId}/${year}/${month}`)
+    const orderIdNum = Number(orderId)
+    await createInspection(orderIdNum)
+    showSuccess('仕掛処理を新規作成しました', 3000)
   } catch (error) {
     console.error('保存に失敗しました:', error)
     showError('保存に失敗しました。もう一度お試しください。', 5000)
   }
+}
+
+const putInspectionData = async () => {
+  try {
+    const unfinishedFinanceId = processedRecords.value[0].id
+    const finishedFinanceId = sourceRecords.value[0].id
+    await updateInspection(finishedFinanceId, unfinishedFinanceId)
+    showSuccess('仕掛処理を保存しました', 3000)
+  } catch (error) {
+    console.error('保存に失敗しました:', error)
+    showError('保存に失敗しました。もう一度お試しください。', 5000)
+  }
+}
+
+const handleSave = async () => {
+  loading.value = true
+  // MEMO: 仕掛レコードがない場合は新規作成
+  if (processedRecords.value.length === 0) {
+    await postInspectionData()
+  } else {
+    await putInspectionData()
+  }
   loading.value = false
+  navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
 
 const handleCancel = () => {
@@ -72,7 +60,7 @@ const handleCancel = () => {
 
 <template>
   <UiReportsEditInspectionForm
-    :items="inspectionForm"
+    :items="inspection"
     :current-values="sourceRecords[0]"
     :is-loading="loading"
     @save="handleSave"
