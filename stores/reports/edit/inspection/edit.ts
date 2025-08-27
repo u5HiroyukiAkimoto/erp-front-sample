@@ -1,7 +1,6 @@
 import type {
   InspectionApi,
   CreateInspectionRequest,
-  UpdateInspectionRequest,
 } from '@/stores/reports/edit/inspection/types/api'
 import type { Inspection } from '@/stores/reports/edit/inspection/types'
 import type { ApiSuccessResponse } from '@/stores/types/api'
@@ -21,6 +20,8 @@ const initialInspection: Inspection = {
 export const useInspectionEditStore = defineStore('inspectionEdit', () => {
   // eslint-disable-next-line no-unused-vars
   const { get: _get, post, put, delete: del } = useAuthenticatedFetch()
+
+  // 他ストアへの依存は排除（コンポーネントから必要値を受け取る）
 
   // 編集中の仕掛処理データ
   const inspection = ref<Inspection>({ ...initialInspection })
@@ -53,16 +54,7 @@ export const useInspectionEditStore = defineStore('inspectionEdit', () => {
   }
 
   // フロントエンド用データをAPI用データに変換（更新用）
-  const transformToUpdateRequest = (
-    data: Inspection
-  ): UpdateInspectionRequest => {
-    return {
-      id: data.id,
-      material_cost: data.materialCost,
-      outsourcing_cost: data.outsourcingCost,
-      financial_id: data.constructionFinancialId,
-    }
-  }
+  // 既存の /v1/finances/wip 系 API では使用しないため未定義
 
   /**
    * 指定された仕掛処理の詳細を取得
@@ -114,16 +106,45 @@ export const useInspectionEditStore = defineStore('inspectionEdit', () => {
   }
 
   /**
-   * 仕掛処理を更新
+   * 仕掛（WIP）の新規登録 or 編集
+   * processedRecords の有無で POST/PUT を切り替える
    */
-  const updateInspection = async (
-    // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
-    { orderId, date }: { orderId: string; date: string }
-  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
-    const requestData = transformToUpdateRequest(inspection.value)
-    return await put<ApiSuccessResponse<Record<string, unknown>>>(
-      `/v1/inspections/${orderId}`,
-      requestData
+  const updateInspection = async ({
+    orderId,
+    date,
+    materialCost,
+    materialCumulative,
+    outsourcingCost,
+    outsourcingCumulative,
+    finishedFinanceId,
+  }: {
+    orderId: string
+    date: string
+    materialCost: number
+    materialCumulative: number
+    outsourcingCost: number
+    outsourcingCumulative: number
+    finishedFinanceId?: number
+  }): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+    const payload = {
+      order_id: Number(orderId),
+      recording_date: date,
+      outsourcing_cost: outsourcingCost,
+      outsourcing_cumulative: outsourcingCumulative,
+      material_cost: materialCost,
+      material_cumulative: materialCumulative,
+    }
+
+    if (typeof finishedFinanceId === 'number') {
+      return await put<ApiSuccessResponse<Record<string, unknown>>>(
+        `/v1/finances/wip/${finishedFinanceId}`,
+        { finished_finance_id: finishedFinanceId, ...payload }
+      )
+    }
+
+    return await post<ApiSuccessResponse<Record<string, unknown>>>(
+      `/v1/finances/wip`,
+      payload
     )
   }
 

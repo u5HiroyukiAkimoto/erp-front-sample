@@ -38,19 +38,11 @@ onMounted(async () => {
 })
 
 const reportEditStore = useReportEditStore()
-const { sourceRecords, processedRecords } = storeToRefs(reportEditStore)
+const { sourceRecords } = storeToRefs(reportEditStore)
 const { fetchConstructionFinancial } = reportEditStore
 
 const snackbarStore = useSnackbarStore()
 const { showError } = snackbarStore
-
-const inspectionStore = useInspectionStore()
-const { setForm } = inspectionStore
-
-onMounted(async () => {
-  await fetchConstructionFinancialData()
-  setForm(processedRecords.value[0])
-})
 
 const loading = ref(false)
 const fetchConstructionFinancialData = async () => {
