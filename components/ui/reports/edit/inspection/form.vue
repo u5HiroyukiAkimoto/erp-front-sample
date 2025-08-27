@@ -3,37 +3,19 @@ import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
 
 type Props = {
-  currentValues: ConstructionFinancialData
+  currentValues?: ConstructionFinancialData
+  isEdit?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
-  currentValues: () => ({
-    id: 0,
-    orderCode: '',
-    orderEmployeeId: 0,
-    orderId: 0,
-    orderIsSbRelated: false,
-    orderName: '',
-    orderStatusId: 0,
-    orderProjectId: 0,
-    orderSiteId: '',
-    salesAmount: 0,
-    materialCost: 0,
-    materialCumulative: 0,
-    outsourcingCost: 0,
-    outsourcingCumulative: 0,
-    isDone: false,
-    remarks: '',
-    createdAt: '',
-    updatedAt: '',
-    salesAmountCumulative: 0,
-    outsourcingCostCumulative: 0,
-    materialCostCumulative: 0,
-    outsourcingUnpaid: 0,
-    materialUnpaid: 0,
-    recordingDate: '',
-    profitMargin: 0,
-  }),
+  isEdit: false,
+  currentValues: () =>
+    ({
+      materialCost: 0,
+      materialCumulative: 0,
+      outsourcingCost: 0,
+      outsourcingCumulative: 0,
+    } as unknown as ConstructionFinancialData),
 })
 
 const isLoading = defineModel<boolean>('isLoading', {
@@ -96,6 +78,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.outsourcingCost"
+            :readonly="!isEdit"
             label="外注費（税抜）"
             variant="outlined"
             color="primaryDark"
@@ -112,6 +95,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.materialCost"
+            :readonly="!isEdit"
             label="材料費（税抜）"
             color="primaryDark"
             variant="outlined"
@@ -147,6 +131,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.outsourcingCumulative"
+            :readonly="!isEdit"
             label="外注費（税抜）"
             variant="outlined"
             color="primaryDark"
@@ -163,6 +148,7 @@ const handleSave = () => {
         <v-col cols="12" md="6">
           <v-text-field
             v-model.number="items.materialCumulative"
+            :readonly="!isEdit"
             label="材料費（税抜）"
             color="primaryDark"
             variant="outlined"
@@ -182,7 +168,7 @@ const handleSave = () => {
 
         <v-btn
           color="primaryDark"
-          :disabled="!formValid"
+          :disabled="!formValid || !isEdit"
           :loading="isLoading"
           type="submit"
         >
