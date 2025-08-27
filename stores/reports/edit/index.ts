@@ -5,16 +5,19 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   const { get, post, delete: del } = useAuthenticatedFetch()
 
   // 完成未成レポートの全データ
+  // MEMO: 最大2レコード（完成未成の元レコード、仕掛後にできたレコード）
   const constructionFinancial = ref<ConstructionFinancialData[]>([])
+
+  const { isWipReport } = useReportsJudgement()
 
   // 完成未成のレコード
   const sourceRecords = computed(() =>
-    constructionFinancial.value.filter((record) => record.salesAmount > 0)
+    constructionFinancial.value.filter((record) => !isWipReport(record))
   )
 
   // 仕掛処理後（仕掛後にできた）のレコード
   const processedRecords = computed(() =>
-    constructionFinancial.value.filter((record) => record.salesAmount === 0)
+    constructionFinancial.value.filter((record) => isWipReport(record))
   )
 
   // レコードが存在するかどうか
@@ -29,11 +32,6 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   // 完成未成のレコードの中で完了済みのものが存在するかどうか
   const hasCompletedSourceRecords = computed(() =>
     sourceRecords.value.some((record) => record.isDone)
-  )
-
-  // 完成未成のレコードの中で未完了のものが存在するかどうか
-  const hasIncompleteSourceRecords = computed(() =>
-    sourceRecords.value.some((record) => !record.isDone)
   )
 
   // APIレスポンスを内部型に変換
@@ -101,13 +99,17 @@ export const useReportEditStore = defineStore('reportEdit', () => {
   }
 
   // 完成報告（未成工事の完成）
-  const completeConstruction = async (financeId: number) => {
-    await post(`/v1/finances/${financeId}/complete/`)
+  // MEMO: 元レコードのみ完成報告、仕掛後レコードは完成報告できない仕様
+  const completeConstruction = async () => {
+    const financeId = sourceRecords.value[0].id
+    await post(`/v1/finances/${financeId}/complete`)
   }
 
   // 完成取り消し（完成工事の完成取り消し）
-  const cancelCompletion = async (financeId: number) => {
-    await del(`/v1/finances/${financeId}/complete/`)
+  // MEMO: 元レコードのみ完成取り消し、仕掛後レコードは完成取り消しできない仕様
+  const cancelCompletion = async () => {
+    const financeId = sourceRecords.value[0].id
+    await del(`/v1/finances/${financeId}/complete`)
   }
 
   // 備考欄の更新
@@ -125,7 +127,6 @@ export const useReportEditStore = defineStore('reportEdit', () => {
     hasSourceRecords,
     hasProcessedRecords,
     hasCompletedSourceRecords,
-    hasIncompleteSourceRecords,
     fetchConstructionFinancial,
     resetStore,
     completeConstruction,

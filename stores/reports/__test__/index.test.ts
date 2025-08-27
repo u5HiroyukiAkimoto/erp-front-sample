@@ -241,28 +241,28 @@ describe('useReportStore', () => {
     })
   })
 
-  describe('selected', () => {
+  describe('selectedRecords', () => {
     it('初期状態では選択されたアイテムが空である', () => {
-      expect(store.selected).toEqual([])
+      expect(store.selectedRecords).toEqual([])
     })
 
     it('選択されたアイテムを設定できる', () => {
-      store.selected = [1, 2, 3]
-      expect(store.selected).toEqual([1, 2, 3])
+      store.selectedRecords = [1, 2, 3]
+      expect(store.selectedRecords).toEqual([1, 2, 3])
     })
   })
 
-  describe('resetSelectedList', () => {
+  describe('resetSelectedRecords', () => {
     it('選択されたアイテムをリセットできる', () => {
-      store.selected = [1, 2, 3]
-      store.resetSelectedList()
-      expect(store.selected).toEqual([])
+      store.selectedRecords = [1, 2, 3]
+      store.resetSelectedRecords()
+      expect(store.selectedRecords).toEqual([])
     })
   })
 
   describe('postCompletionReport', () => {
     it('完成報告を送信できる', async () => {
-      store.selected = [1, 2, 3]
+      store.selectedRecords = [1, 2, 3]
       mockPost.mockResolvedValue({})
 
       await store.postCompletionReport()
@@ -275,7 +275,7 @@ describe('useReportStore', () => {
     it('API エラーが発生した場合、エラーが再スローされる', async () => {
       const error = new Error('Post API Error')
       mockPost.mockRejectedValue(error)
-      store.selected = [1, 2, 3]
+      store.selectedRecords = [1, 2, 3]
 
       await expect(store.postCompletionReport()).rejects.toThrow(
         'Post API Error'
@@ -285,7 +285,7 @@ describe('useReportStore', () => {
 
   describe('deleteCompletionReport', () => {
     it('完成報告を削除できる', async () => {
-      store.selected = [1, 2, 3]
+      store.selectedRecords = [1, 2, 3]
       mockDelete.mockResolvedValue({})
 
       await store.deleteCompletionReport()
@@ -298,7 +298,7 @@ describe('useReportStore', () => {
     it('API エラーが発生した場合、エラーが再スローされる', async () => {
       const error = new Error('Delete API Error')
       mockDelete.mockRejectedValue(error)
-      store.selected = [1, 2, 3]
+      store.selectedRecords = [1, 2, 3]
 
       await expect(store.deleteCompletionReport()).rejects.toThrow(
         'Delete API Error'

@@ -50,10 +50,6 @@ describe('useReportEditStore', () => {
     it('hasCompletedSourceRecords が false である', () => {
       expect(store.hasCompletedSourceRecords).toBe(false)
     })
-
-    it('hasIncompleteSourceRecords が false である', () => {
-      expect(store.hasIncompleteSourceRecords).toBe(false)
-    })
   })
 
   describe('fetchConstructionFinancial', () => {
@@ -104,7 +100,7 @@ describe('useReportEditStore', () => {
         material_cumulative: 320000,
         material_unpaid: 120000,
         recording_date: '2024-02-01',
-        profit_margin: 45.0,
+        profit_margin: 0, // WIPになるように差益0
         is_done: true,
         remarks: 'テスト備考2',
         created_at: '2024-02-01T00:00:00Z',
@@ -250,7 +246,7 @@ describe('useReportEditStore', () => {
           materialCumulative: 320000,
           materialUnpaid: 120000,
           recordingDate: '2024-02-01',
-          profitMargin: 45.0,
+          profitMargin: 0, // WIPになるように差益0
           isDone: true, // 完了
           remarks: 'テスト備考2',
           createdAt: '2024-02-01T00:00:00Z',
@@ -284,7 +280,7 @@ describe('useReportEditStore', () => {
     })
 
     describe('sourceRecords', () => {
-      it('仕掛処理前のレコード（salesAmount > 0）を正しく取得する', () => {
+      it('WIPではないレコードを正しく取得する', () => {
         expect(store.sourceRecords).toHaveLength(2)
         expect(store.sourceRecords[0].id).toBe(1)
         expect(store.sourceRecords[1].id).toBe(3)
@@ -292,7 +288,7 @@ describe('useReportEditStore', () => {
     })
 
     describe('processedRecords', () => {
-      it('仕掛処理後のレコード（salesAmount === 0）を正しく取得する', () => {
+      it('WIPのレコードを正しく取得する', () => {
         expect(store.processedRecords).toHaveLength(1)
         expect(store.processedRecords[0].id).toBe(2)
       })
@@ -310,57 +306,78 @@ describe('useReportEditStore', () => {
     })
 
     describe('hasSourceRecords', () => {
-      it('仕掛処理前のレコードが存在する場合、true を返す', () => {
+      it('WIPではないレコードが存在する場合、true を返す', () => {
         expect(store.hasSourceRecords).toBe(true)
       })
 
-      it('仕掛処理前のレコードが存在しない場合、false を返す', () => {
-        store.constructionFinancial = [store.constructionFinancial[1]] // salesAmount: 0 のみ
+      it('WIPではないレコードが存在しない場合、false を返す', () => {
+        // WIPのみの状態にする
+        store.constructionFinancial = [store.constructionFinancial[1]]
         expect(store.hasSourceRecords).toBe(false)
       })
     })
 
     describe('hasProcessedRecords', () => {
-      it('仕掛処理後のレコードが存在する場合、true を返す', () => {
+      it('WIPのレコードが存在する場合、true を返す', () => {
         expect(store.hasProcessedRecords).toBe(true)
       })
 
-      it('仕掛処理後のレコードが存在しない場合、false を返す', () => {
+      it('WIPのレコードが存在しない場合、false を返す', () => {
         store.constructionFinancial = [
           store.constructionFinancial[0],
           store.constructionFinancial[2],
-        ] // salesAmount > 0 のみ
+        ] // 非WIPのみ
         expect(store.hasProcessedRecords).toBe(false)
       })
     })
 
     describe('hasCompletedSourceRecords', () => {
-      it('仕掛処理前のレコードの中で完了済みのレコードが存在する場合、true を返す', () => {
+      it('非WIPの中に完了済みが存在する場合、true を返す', () => {
         expect(store.hasCompletedSourceRecords).toBe(true)
       })
 
-      it('仕掛処理前のレコードの中で完了済みのレコードが存在しない場合、false を返す', () => {
+      it('非WIPの中に完了済みが存在しない場合、false を返す', () => {
         store.constructionFinancial = [
           { ...store.constructionFinancial[0], isDone: false },
-          store.constructionFinancial[1],
+          { ...store.constructionFinancial[1], isDone: true }, // WIP側
           { ...store.constructionFinancial[2], isDone: false },
         ]
         expect(store.hasCompletedSourceRecords).toBe(false)
       })
     })
 
-    describe('hasIncompleteSourceRecords', () => {
-      it('仕掛処理前のレコードの中で未完了のレコードが存在する場合、true を返す', () => {
-        expect(store.hasIncompleteSourceRecords).toBe(true)
-      })
-
-      it('仕掛処理前のレコードの中で未完了のレコードが存在しない場合、false を返す', () => {
+    // 拡張: 売上0でも差益が正でWIPでない場合はsourceRecordsに含まれる
+    describe('WIP判定の拡張チェック', () => {
+      it('売上0・差益>0・コスト有りはWIPではない', () => {
         store.constructionFinancial = [
-          { ...store.constructionFinancial[0], isDone: true },
-          store.constructionFinancial[1],
-          { ...store.constructionFinancial[2], isDone: true },
+          {
+            id: 10,
+            orderCode: 'ORD010',
+            orderEmployeeId: 111,
+            orderId: 10,
+            orderIsSbRelated: false,
+            orderName: 'テスト',
+            orderStatusId: 1,
+            orderProjectId: 10,
+            orderSiteId: 'SITE010',
+            salesAmount: 0,
+            outsourcingCost: 1000,
+            outsourcingCumulative: 1000,
+            outsourcingUnpaid: 0,
+            materialCost: 0,
+            materialCumulative: 0,
+            materialUnpaid: 0,
+            recordingDate: '2024-01-01',
+            profitMargin: 1, // 差益>0 なのでWIPではない
+            isDone: false,
+            remarks: '',
+            createdAt: '2024-01-01',
+            updatedAt: '2024-01-01',
+          },
         ]
-        expect(store.hasIncompleteSourceRecords).toBe(false)
+        expect(store.processedRecords).toHaveLength(0)
+        expect(store.sourceRecords).toHaveLength(1)
+        expect(store.sourceRecords[0].id).toBe(10)
       })
     })
   })
@@ -404,16 +421,71 @@ describe('useReportEditStore', () => {
     it('完成報告ができる', async () => {
       mockPost.mockResolvedValue({})
 
-      await store.completeConstruction(1)
+      // 元レコード（非WIP）を用意
+      store.constructionFinancial = [
+        {
+          id: 1,
+          orderCode: 'ORD001',
+          orderEmployeeId: 123,
+          orderId: 1,
+          orderIsSbRelated: false,
+          orderName: '東京本社ビル建設',
+          orderStatusId: 1,
+          orderProjectId: 100,
+          orderSiteId: 'SITE001',
+          salesAmount: 1000000,
+          outsourcingCost: 200000,
+          outsourcingCumulative: 300000,
+          outsourcingUnpaid: 100000,
+          materialCost: 150000,
+          materialCumulative: 250000,
+          materialUnpaid: 50000,
+          recordingDate: '2024-01-01',
+          profitMargin: 65.0,
+          isDone: false,
+          remarks: 'テスト備考',
+          createdAt: '2024-01-01T00:00:00Z',
+          updatedAt: '2024-01-02T00:00:00Z',
+        },
+      ]
 
-      expect(mockPost).toHaveBeenCalledWith('/v1/finances/1/complete/')
+      await store.completeConstruction()
+
+      expect(mockPost).toHaveBeenCalledWith('/v1/finances/1/complete')
     })
 
     it('API エラーが発生した場合、エラーが再スローされる', async () => {
       const error = new Error('Complete API Error')
       mockPost.mockRejectedValue(error)
+      // 元レコード（非WIP）を用意
+      store.constructionFinancial = [
+        {
+          id: 1,
+          orderCode: 'ORD001',
+          orderEmployeeId: 123,
+          orderId: 1,
+          orderIsSbRelated: false,
+          orderName: '東京本社ビル建設',
+          orderStatusId: 1,
+          orderProjectId: 100,
+          orderSiteId: 'SITE001',
+          salesAmount: 1000000,
+          outsourcingCost: 200000,
+          outsourcingCumulative: 300000,
+          outsourcingUnpaid: 100000,
+          materialCost: 150000,
+          materialCumulative: 250000,
+          materialUnpaid: 50000,
+          recordingDate: '2024-01-01',
+          profitMargin: 65.0,
+          isDone: false,
+          remarks: 'テスト備考',
+          createdAt: '2024-01-01T00:00:00Z',
+          updatedAt: '2024-01-02T00:00:00Z',
+        },
+      ]
 
-      await expect(store.completeConstruction(1)).rejects.toThrow(
+      await expect(store.completeConstruction()).rejects.toThrow(
         'Complete API Error'
       )
     })
@@ -423,18 +495,71 @@ describe('useReportEditStore', () => {
     it('完成取り消しができる', async () => {
       mockDelete.mockResolvedValue({})
 
-      await store.cancelCompletion(1)
+      // 元レコード（非WIP）を用意
+      store.constructionFinancial = [
+        {
+          id: 1,
+          orderCode: 'ORD001',
+          orderEmployeeId: 123,
+          orderId: 1,
+          orderIsSbRelated: false,
+          orderName: '東京本社ビル建設',
+          orderStatusId: 1,
+          orderProjectId: 100,
+          orderSiteId: 'SITE001',
+          salesAmount: 1000000,
+          outsourcingCost: 200000,
+          outsourcingCumulative: 300000,
+          outsourcingUnpaid: 100000,
+          materialCost: 150000,
+          materialCumulative: 250000,
+          materialUnpaid: 50000,
+          recordingDate: '2024-01-01',
+          profitMargin: 65.0,
+          isDone: false,
+          remarks: 'テスト備考',
+          createdAt: '2024-01-01T00:00:00Z',
+          updatedAt: '2024-01-02T00:00:00Z',
+        },
+      ]
 
-      expect(mockDelete).toHaveBeenCalledWith('/v1/finances/1/complete/')
+      await store.cancelCompletion()
+
+      expect(mockDelete).toHaveBeenCalledWith('/v1/finances/1/complete')
     })
 
     it('API エラーが発生した場合、エラーが再スローされる', async () => {
       const error = new Error('Cancel API Error')
       mockDelete.mockRejectedValue(error)
+      // 元レコード（非WIP）を用意
+      store.constructionFinancial = [
+        {
+          id: 1,
+          orderCode: 'ORD001',
+          orderEmployeeId: 123,
+          orderId: 1,
+          orderIsSbRelated: false,
+          orderName: '東京本社ビル建設',
+          orderStatusId: 1,
+          orderProjectId: 100,
+          orderSiteId: 'SITE001',
+          salesAmount: 1000000,
+          outsourcingCost: 200000,
+          outsourcingCumulative: 300000,
+          outsourcingUnpaid: 100000,
+          materialCost: 150000,
+          materialCumulative: 250000,
+          materialUnpaid: 50000,
+          recordingDate: '2024-01-01',
+          profitMargin: 65.0,
+          isDone: false,
+          remarks: 'テスト備考',
+          createdAt: '2024-01-01T00:00:00Z',
+          updatedAt: '2024-01-02T00:00:00Z',
+        },
+      ]
 
-      await expect(store.cancelCompletion(1)).rejects.toThrow(
-        'Cancel API Error'
-      )
+      await expect(store.cancelCompletion()).rejects.toThrow('Cancel API Error')
     })
   })
 

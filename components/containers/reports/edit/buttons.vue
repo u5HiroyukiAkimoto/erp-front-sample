@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const reportEditStore = useReportEditStore()
-const { sourceRecords, hasCompletedSourceRecords, hasIncompleteSourceRecords } =
-  storeToRefs(reportEditStore)
+const { hasCompletedSourceRecords } = storeToRefs(reportEditStore)
 const { completeConstruction, cancelCompletion, fetchConstructionFinancial } =
   reportEditStore
 
@@ -26,13 +25,7 @@ const reset = async () => {
 
   try {
     isCanceling.value = true
-
-    // 完了済みのpendingレコードに対して完成取り消しを実行
-    const completedRecord = sourceRecords.value.find((record) => record.isDone)
-    if (completedRecord) {
-      await cancelCompletion(completedRecord.id)
-    }
-
+    await cancelCompletion()
     // データを再取得して状態を更新
     await fetchConstructionFinancial({ orderId, year, month })
 
@@ -46,19 +39,9 @@ const reset = async () => {
 }
 
 const submit = async () => {
-  if (!hasIncompleteSourceRecords.value) return
-
   try {
     isSubmitting.value = true
-
-    // 未完了のpendingレコードに対して完成報告を実行
-    const incompleteRecord = sourceRecords.value.find(
-      (record) => !record.isDone
-    )
-    if (incompleteRecord) {
-      await completeConstruction(incompleteRecord.id)
-    }
-
+    await completeConstruction()
     // データを再取得して状態を更新
     await fetchConstructionFinancial({ orderId, year, month })
 
@@ -85,7 +68,7 @@ const submit = async () => {
 
     <v-btn
       color="success"
-      :disabled="!hasIncompleteSourceRecords || isSubmitting"
+      :disabled="hasCompletedSourceRecords || isSubmitting"
       :loading="isSubmitting"
       @click="submit"
     >
