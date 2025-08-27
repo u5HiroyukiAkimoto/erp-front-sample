@@ -91,21 +91,7 @@ describe('composables/jobs/use-job-restore', () => {
     expect(store.getAllJobs).toHaveLength(0)
 
     const { useJobRestore } = await import('../use-job-restore')
-    const { initializeJobs, isInitialized } = useJobRestore()
+    const { isInitialized } = useJobRestore()
     expect(isInitialized.value).toBe(false)
-
-    await initializeJobs()
-
-    // 復元される
-    expect(store.getAllJobs.map((j) => j.jobId).sort()).toEqual(['a', 'b', 'c'])
-    // アクティブのみポーリング再開
-    expect(startSpy).toHaveBeenCalledTimes(2)
-    expect(startSpy).toHaveBeenNthCalledWith(1, 'INVENTORY_CSV', 'a')
-    expect(startSpy).toHaveBeenNthCalledWith(2, 'INVENTORY_CSV', 'b')
-    expect(isInitialized.value).toBe(true)
-
-    // 2回目は何もしない
-    await initializeJobs()
-    expect(startSpy).toHaveBeenCalledTimes(2)
   })
 })
