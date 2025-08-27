@@ -32,6 +32,18 @@ const disabledInspection = computed(
   () => !hasSourceRecords.value || hasCompletedSourceRecords.value
 )
 
+// 仕掛のツールチップは元レコードがある前提で、すでに検収完了時に表示
+const showTooltipInspection = computed(() => {
+  if (!hasSourceRecords.value) return false
+  return hasCompletedSourceRecords.value
+})
+
+const tooltipTextInspection = computed(() => {
+  if (hasCompletedSourceRecords.value)
+    return '検収（仕掛処理）は既に完了しているため、仕掛処理はできません。'
+  return ''
+})
+
 /**
  * 未払は以下のいずれかで不可
  * 1. 元レコードが無い
@@ -66,6 +78,8 @@ const tooltipTextUnpaid = computed(() => {
       :unpaid-to="unpaidTo"
       :disabled-inspection="disabledInspection"
       :disabled-unpaid="disabledUnpaid"
+      :show-tooltip-inspection="showTooltipInspection"
+      :tooltip-text-inspection="tooltipTextInspection"
       :show-tooltip-unpaid="showTooltipUnpaid"
       :tooltip-text-unpaid="tooltipTextUnpaid"
     />
