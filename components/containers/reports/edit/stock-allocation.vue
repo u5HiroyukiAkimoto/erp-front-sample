@@ -35,6 +35,7 @@ const fetchStockAllocationByOrderId = async (
     const startDate = dayjs(`${year}-${month}-01`)
     const endDate = startDate.endOf('month')
     const params = {
+      'order-id': orderId,
       'recording-start': startDate.format('YYYY-MM-DD'),
       'recording-end': endDate.format('YYYY-MM-DD'),
     }

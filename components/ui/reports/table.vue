@@ -29,6 +29,21 @@ const pageText = (page: number, itemsPerPage: number) => {
 }
 
 const selected = defineModel<ReportsData['id'][]>()
+
+// 完了/未成の混在選択を検知
+const selectedReports = computed(() =>
+  (selected?.value ?? []).length === 0
+    ? []
+    : items.filter((i) => (selected?.value ?? []).includes(i.id))
+)
+const hasMixedSelected = computed(() => {
+  if (selectedReports.value.length === 0) return false
+  const first = selectedReports.value[0].isDone
+  return !selectedReports.value.every((r) => r.isDone === first)
+})
+
+// 仕掛レコードは選択不可
+const { isReportSelectable } = useReportsJudgement()
 </script>
 
 <template>
@@ -40,7 +55,7 @@ const selected = defineModel<ReportsData['id'][]>()
     :headers
     :items-per-page="perPage"
     class="max-h-[650px]"
-    item-selectable
+    :item-selectable="isReportSelectable"
     show-select
     @click:row="onClickSelect"
   >
@@ -116,6 +131,7 @@ const selected = defineModel<ReportsData['id'][]>()
           :class="{
             'text-warning font-weight-bold':
               item.outsourcingUnpaid > 0 || item.materialUnpaid > 0,
+            'text-disabled': !isReportSelectable(item),
           }"
         >
           {{ item.orderCode }}
@@ -127,4 +143,25 @@ const selected = defineModel<ReportsData['id'][]>()
       <div class="text-right">{{ item.profitMargin.toLocaleString() }}円</div>
     </template>
   </v-data-table>
+
+  <!-- 仕掛レコード選択不可の注意 -->
+  <v-alert
+    class="mt-3"
+    type="info"
+    variant="tonal"
+    density="compact"
+    border="start"
+    text="仕掛レコードは選択できません"
+  />
+
+  <template v-if="hasMixedSelected">
+    <v-alert
+      class="mt-3"
+      type="warning"
+      variant="tonal"
+      density="compact"
+      border="start"
+      text="選択中のレコードに完成と未成が混在しています。どちらか一方のみ選択してください。"
+    />
+  </template>
 </template>
