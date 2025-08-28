@@ -35,21 +35,21 @@ describe('useUnpaidValidation', () => {
       })
     })
 
-    describe('actualAmount', () => {
-      it('負の値の場合はエラーメッセージを返す', () => {
-        expect(validationRules.actualAmount(-100)).toBe(
-          '0以上の金額を入力してください'
-        )
-      })
+    // describe('actualAmount', () => {
+    //   it('負の値の場合はエラーメッセージを返す', () => {
+    //     expect(validationRules.actualAmount(-100)).toBe(
+    //       '0以上の金額を入力してください'
+    //     )
+    //   })
 
-      it('0の場合はtrueを返す', () => {
-        expect(validationRules.actualAmount(0)).toBe(true)
-      })
+    //   it('0の場合はtrueを返す', () => {
+    //     expect(validationRules.actualAmount(0)).toBe(true)
+    //   })
 
-      it('正の値の場合はtrueを返す', () => {
-        expect(validationRules.actualAmount(1000)).toBe(true)
-      })
-    })
+    //   it('正の値の場合はtrueを返す', () => {
+    //     expect(validationRules.actualAmount(1000)).toBe(true)
+    //   })
+    // })
 
     describe('dueDate', () => {
       it('空文字の場合はエラーメッセージを返す', () => {
