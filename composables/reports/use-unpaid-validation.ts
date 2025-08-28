@@ -38,8 +38,6 @@ export const useUnpaidValidation = () => {
       '発注先を入力してください',
     expectedAmount: (value: number) =>
       value > 0 || '0より大きい金額を入力してください',
-    actualAmount: (value: number) =>
-      value >= 0 || '0以上の金額を入力してください',
     dueDate: (value: string) => !!value || '入金予定月を選択してください',
     reason: (value: string) => !!value.trim() || '理由を入力してください',
   }
