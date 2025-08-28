@@ -101,7 +101,7 @@ const onExpansionChange = (value: unknown) => {
 
             <template #[`item.amountPreTax`]="{ item }">
               <span class="text-right block">
-                {{ item.amountPreTax.toLocaleString() }}円
+                {{ item.amountPreTax.toLocaleString() }}
               </span>
             </template>
 

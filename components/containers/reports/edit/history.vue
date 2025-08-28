@@ -103,7 +103,7 @@ const onExpansionChange = (isOpen: boolean) => {
 </script>
 
 <template>
-  <UiReportsHistory
+  <UiReportsEditHistory
     :loading
     :error
     :expansion-model

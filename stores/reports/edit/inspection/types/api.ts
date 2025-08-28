@@ -1,24 +1,17 @@
-export type InspectionApi = {
-  id: number
-  material_cost: number
-  outsourcing_cost: number
-  financial_id: string
-  employee_id: number
-  last_name: string
-  first_name: string
-  created_at: string
-  updated_at: string
-}
-
 export type CreateInspectionRequest = {
-  material_cost: number
+  order_id: number
+  recording_date: string
   outsourcing_cost: number
-  financial_id: string
+  outsourcing_cumulative: number
+  material_cost: number
+  material_cumulative: number
 }
 
 export type UpdateInspectionRequest = {
-  id: number
-  material_cost: number
+  finished_finance_id: number
+  recording_date: string
   outsourcing_cost: number
-  financial_id: string
+  outsourcing_cumulative: number
+  material_cost: number
+  material_cumulative: number
 }

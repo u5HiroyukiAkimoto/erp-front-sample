@@ -112,7 +112,7 @@ const orderCode = computed(() => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsProcessedDetails :loading />
+        <ContainersReportsEditProcessedDetails :loading />
       </div>
 
       <div class="mb-8">
@@ -131,7 +131,7 @@ const orderCode = computed(() => {
       </div>
 
       <div class="mb-8">
-        <ContainersReportsHistory />
+        <ContainersReportsEditHistory />
       </div>
     </v-card-item>
   </v-card>
