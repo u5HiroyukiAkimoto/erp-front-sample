@@ -7,19 +7,13 @@ describe('useUnpaidValidation', () => {
     useUnpaidValidation()
 
   describe('validationRules', () => {
-    describe('payeeName', () => {
+    describe('payeeId', () => {
       it('空文字の場合はエラーメッセージを返す', () => {
-        expect(validationRules.payeeName('')).toBe('発注先を入力してください')
-      })
-
-      it('空白のみの場合はエラーメッセージを返す', () => {
-        expect(validationRules.payeeName('   ')).toBe(
-          '発注先を入力してください'
-        )
+        expect(validationRules.payeeId(null)).toBe('発注先を入力してください')
       })
 
       it('有効な発注先の場合はtrueを返す', () => {
-        expect(validationRules.payeeName('テスト電気株式会社')).toBe(true)
+        expect(validationRules.payeeId(11)).toBe(true)
       })
     })
 
@@ -85,11 +79,9 @@ describe('useUnpaidValidation', () => {
   describe('validateUnpaidItem', () => {
     it('有効なアイテムの場合はisValid: trueを返す', () => {
       const validItem: UnpaidItem = {
-        id: 1,
-        payeeName: 'テスト電気株式会社',
+        payeeId: 1,
         expectedAmount: 1000,
-        actualAmount: 0,
-        category: 'material',
+        categoryId: 1,
         dueDate: '2025-08',
         reason: '材料費の遅延',
       }
@@ -101,21 +93,18 @@ describe('useUnpaidValidation', () => {
 
     it('無効なアイテムの場合はisValid: falseとエラーメッセージを返す', () => {
       const invalidItem: UnpaidItem = {
-        id: 1,
-        payeeName: '',
+        payeeId: null,
         expectedAmount: 0,
-        actualAmount: -100,
-        category: 'material',
+        categoryId: 2,
         dueDate: '',
         reason: '',
       }
 
       const result = validateUnpaidItem(invalidItem)
       expect(result.isValid).toBe(false)
-      expect(result.errors).toHaveLength(5)
+      expect(result.errors).toHaveLength(4)
       expect(result.errors).toContain('発注先を入力してください')
       expect(result.errors).toContain('0より大きい金額を入力してください')
-      expect(result.errors).toContain('0以上の金額を入力してください')
       expect(result.errors).toContain('入金予定月を選択してください')
       expect(result.errors).toContain('理由を入力してください')
     })
@@ -133,20 +122,16 @@ describe('useUnpaidValidation', () => {
     it('すべて有効なアイテムの場合はisValid: trueを返す', () => {
       const validItems: UnpaidItem[] = [
         {
-          id: 1,
-          payeeName: 'テスト電気株式会社',
+          payeeId: 1,
           expectedAmount: 1000,
-          actualAmount: 0,
-          category: 'material',
+          categoryId: 1,
           dueDate: '2025-08',
           reason: '材料費の遅延',
         },
         {
-          id: 2,
-          payeeName: 'テスト建設株式会社',
+          payeeId: 2,
           expectedAmount: 2000,
-          actualAmount: 0,
-          category: 'outsourcing',
+          categoryId: 2,
           dueDate: '2025-09',
           reason: '外注費の遅延',
         },
@@ -163,20 +148,16 @@ describe('useUnpaidValidation', () => {
     it('一部無効なアイテムがある場合はisValid: falseを返す', () => {
       const mixedItems: UnpaidItem[] = [
         {
-          id: 1,
-          payeeName: 'テスト電気株式会社',
+          payeeId: 1,
           expectedAmount: 1000,
-          actualAmount: 0,
-          category: 'material',
+          categoryId: 1,
           dueDate: '2025-08',
           reason: '材料費の遅延',
         },
         {
-          id: 2,
-          payeeName: '',
+          payeeId: null,
           expectedAmount: 0,
-          actualAmount: 0,
-          category: 'outsourcing',
+          categoryId: 2,
           dueDate: '',
           reason: '',
         },
