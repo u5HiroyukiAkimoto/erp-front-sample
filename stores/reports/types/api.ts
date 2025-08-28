@@ -41,6 +41,9 @@ export type GetReportsParams = {
   'order-code'?: string
   'site-id'?: string
   'is-done'?: boolean | null
+  // 検収予定日 範囲（YYYY-MM-DD形式）
+  'scheduled-inspection-start'?: string
+  'scheduled-inspection-end'?: string
 }
 
 export type PostFinanceCompletionParams = {

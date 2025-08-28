@@ -8,6 +8,8 @@ const searchConditions = ref<SearchConditions>({
   orderCode: '',
   siteId: '',
   isDone: null,
+  scheduledInspectionStart: '',
+  scheduledInspectionEnd: '',
 })
 
 const { setSearchConditionsFromQuery, buildQueryParams } =

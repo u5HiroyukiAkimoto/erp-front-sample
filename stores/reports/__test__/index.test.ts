@@ -66,6 +66,7 @@ describe('useReportStore', () => {
         profit_margin: 65.0,
         is_done: false,
         remarks: 'テスト備考',
+  scheduled_inspection_date: '2024-01-15',
         created_at: '2024-01-01T00:00:00Z',
         updated_at: '2024-01-02T00:00:00Z',
       },
@@ -92,6 +93,7 @@ describe('useReportStore', () => {
         profit_margin: 45.0,
         is_done: true,
         remarks: 'テスト備考2',
+  scheduled_inspection_date: '2024-02-20',
         created_at: '2024-02-01T00:00:00Z',
         updated_at: '2024-02-02T00:00:00Z',
       },
@@ -127,6 +129,7 @@ describe('useReportStore', () => {
         profitMargin: 65.0,
         isDone: false,
         remarks: 'テスト備考',
+  scheduledInspectionDate: '2024-01-15',
         createdAt: '2024-01-01T00:00:00Z',
         updatedAt: '2024-01-02T00:00:00Z',
       })
@@ -150,6 +153,8 @@ describe('useReportStore', () => {
           orderCode: 'order-code',
           siteId: 'site-id',
           isDone: 'is-done',
+          scheduledInspectionStart: 'scheduled-inspection-start',
+          scheduledInspectionEnd: 'scheduled-inspection-end',
         },
         {}
       )
@@ -192,6 +197,7 @@ describe('useReportStore', () => {
         profit_margin: 65.0,
         is_done: false,
         remarks: 'テスト備考',
+  scheduled_inspection_date: '2024-01-15',
         created_at: '2024-01-01T00:00:00Z',
         updated_at: '2024-01-02T00:00:00Z',
       },
@@ -215,6 +221,8 @@ describe('useReportStore', () => {
           orderCode: 'order-code',
           siteId: 'site-id',
           isDone: 'is-done',
+          scheduledInspectionStart: 'scheduled-inspection-start',
+          scheduledInspectionEnd: 'scheduled-inspection-end',
         },
         {}
       )

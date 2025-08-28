@@ -24,6 +24,8 @@ const resetForm = () => {
     searchConditions.value.orderCode = ''
     searchConditions.value.recordingDate = targetMonth
     searchConditions.value.isDone = null
+    searchConditions.value.scheduledInspectionStart = ''
+    searchConditions.value.scheduledInspectionEnd = ''
   }
 }
 </script>
@@ -78,6 +80,18 @@ const resetForm = () => {
             tooltip="完成/未成の種別を選択してください"
             :items="typeList"
             placeholder="完成/未成の種別を選択"
+          />
+        </v-col>
+
+        <!-- 検収予定月 範囲 -->
+        <v-col cols="12" md="6">
+          <UiFormMonthRange
+            v-model:start="(searchConditions as SearchConditions).scheduledInspectionStart"
+            v-model:end="(searchConditions as SearchConditions).scheduledInspectionEnd"
+            label="検収予定月（範囲）"
+            tooltip="検収予定月の範囲を選択してください"
+            start-placeholder="開始月を選択"
+            end-placeholder="終了月を選択"
           />
         </v-col>
       </v-row>

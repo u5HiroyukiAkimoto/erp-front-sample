@@ -27,6 +27,8 @@ export const useReportStore = defineStore('report', () => {
       orderCode: 'order-code',
       siteId: 'site-id',
       isDone: 'is-done',
+      scheduledInspectionStart: 'scheduled-inspection-start',
+      scheduledInspectionEnd: 'scheduled-inspection-end',
     }
     queryExtraction(searchConditions, fieldMapping, params)
   }
