@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
+import { useUnpaidValidation } from '@/composables/reports/use-unpaid-validation'
 
 const unpaidEditStore = useUnpaidEditStore()
 const { newUnpaidDebit } = storeToRefs(unpaidEditStore)
 const {
-  updateUnpaidDebit,
+  createUnpaidDebit,
   addNewUnpaidItem,
   removeNewUnpaidItem,
   updateNewUnpaidItem,
+  resetStore,
 } = unpaidEditStore
 
 const { handleApiError } = useApiErrorHandling()
-const { showSuccess } = useSnackbarStore()
+const { showSuccess, showError } = useSnackbarStore()
 
 const route = useRoute()
 const year = route.params.year as string
@@ -29,13 +31,28 @@ onMounted(async () => {
   loading.value = false
 })
 
+onBeforeUnmount(() => {
+  resetStore()
+})
+
+const { useValidateUnpaidForm } = useUnpaidValidation()
 // 保存処理
 const handleSave = async () => {
+  const errors = useValidateUnpaidForm(newUnpaidDebit)
+  if (errors.length > 0) {
+    showError(`必須項目が未入力です: ${errors.join(', ')}`, 5000)
+    return
+  }
+  const payeeIdCheck = newUnpaidDebit.value.some(
+    (item) => item.payeeId === null
+  )
+  if (payeeIdCheck) {
+    showError('発注先が選択されていない未払いが存在します', 5000)
+  }
   loading.value = true
   try {
-    await updateUnpaidDebit(orderId)
+    await createUnpaidDebit(orderId)
     showSuccess('未払処理を保存しました', 3000)
-    // 成功後にリダイレクト
     navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     handleApiError(error, '保存に失敗しました。もう一度お試しください。')

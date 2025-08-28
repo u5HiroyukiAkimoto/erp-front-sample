@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { ExistingUnpaidData } from '@/stores/reports/edit/unpaid/types'
+import dayjs from 'dayjs'
 
-const unpaidStore = useUnpaidStore()
-const { unpaidDebits } = storeToRefs(unpaidStore)
-const { fetchUnpaidDebits } = unpaidStore
+const unpaidEditStore = useUnpaidEditStore()
+const { unpaidDebits } = storeToRefs(unpaidEditStore)
+const { fetchUnpaidDebits } = unpaidEditStore
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -36,29 +37,27 @@ const fetchUnpaidDetail = async () => {
 }
 
 // 永続化データをUI表示用に変換
-const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
-  return unpaidDebits.value.map((unpaidDebit) => ({
-    id: unpaidDebit.id,
-    payeeName: unpaidDebit.payee.name,
-    expectedAmount: unpaidDebit.expectedAmount,
-    actualAmount: unpaidDebit.actualAmount,
-    payeeId: unpaidDebit.payee.id,
-    categoryId: unpaidDebit.categoryId,
-    dueDate: unpaidDebit.dueDate,
-    reason: unpaidDebit.reason,
-    isEditable: false as const,
-    orderId: unpaidDebit.order.id,
-    orderCode: unpaidDebit.order.code,
-    orderName: unpaidDebit.order.name,
-    createdAt: unpaidDebit.createdAt,
-    updatedAt: unpaidDebit.updatedAt,
+const convertPersistedToUnpaidItem = computed<ExistingUnpaidData[]>(() => {
+  const otherUnpaidList = unpaidDebits.value.filter(
+    (item) => !dayjs(item.createdAt).isSame(dayjs(), 'month')
+  )
+  return otherUnpaidList.map((list) => ({
+    id: list.id,
+    payeeName: list.payeeName,
+    expectedAmount: list.expectedAmount,
+    actualAmount: list.actualAmount,
+    payeeId: list.payeeId,
+    categoryId: list.categoryId,
+    dueDate: list.dueDate,
+    reason: list.reason,
+    createdAt: list.createdAt,
+    isEditable: true,
   }))
 })
 </script>
 
 <template>
   <UiReportsEditUnpaidPersistedList
-    v-if="convertPersistedToUnpaidItem.length > 0"
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
   />

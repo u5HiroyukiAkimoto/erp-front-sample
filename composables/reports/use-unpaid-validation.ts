@@ -1,4 +1,29 @@
 import type { UnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { CreateUnpaidForm } from '@/stores/reports/edit/unpaid/types'
+
+// 必須項目の定義
+const REQUIRED_FIELDS: (keyof CreateUnpaidForm)[] = [
+  'payeeId',
+  'expectedAmount',
+  'categoryId',
+  'dueDate',
+  'reason',
+]
+
+// フィールドのラベル定義
+const FIELD_LABELS: Record<
+  keyof Pick<
+    CreateUnpaidForm,
+    'payeeId' | 'expectedAmount' | 'categoryId' | 'dueDate' | 'reason'
+  >,
+  string
+> = {
+  payeeId: '未払いID',
+  expectedAmount: '取引先名',
+  categoryId: '予定金額',
+  dueDate: '実際の金額',
+  reason: 'カテゴリID',
+}
 
 /**
  * 未払い項目のバリデーション用composable
@@ -8,7 +33,9 @@ export const useUnpaidValidation = () => {
    * 個別項目のバリデーションルール
    */
   const validationRules = {
-    payeeName: (value: string) => !!value.trim() || '発注先を入力してください',
+    payeeId: (value: number | null) =>
+      (value && typeof value === 'number' && !isNaN(value)) ||
+      '発注先を入力してください',
     expectedAmount: (value: number) =>
       value > 0 || '0より大きい金額を入力してください',
     actualAmount: (value: number) =>
@@ -24,9 +51,9 @@ export const useUnpaidValidation = () => {
     const errors: string[] = []
 
     // 発注先
-    const payeeNameResult = validationRules.payeeName(item.payeeName)
-    if (payeeNameResult !== true) {
-      errors.push(payeeNameResult)
+    const payeeIdResult = validationRules.payeeId(item.payeeId)
+    if (payeeIdResult !== true) {
+      errors.push(payeeIdResult)
     }
 
     // 金額
@@ -35,12 +62,6 @@ export const useUnpaidValidation = () => {
     )
     if (expectedAmountResult !== true) {
       errors.push(expectedAmountResult)
-    }
-
-    // 実清算計上金額
-    const actualAmountResult = validationRules.actualAmount(item.actualAmount)
-    if (actualAmountResult !== true) {
-      errors.push(actualAmountResult)
     }
 
     // 入金予定月
@@ -91,9 +112,26 @@ export const useUnpaidValidation = () => {
     }
   }
 
+  const useValidateUnpaidForm = (formData: Ref<CreateUnpaidForm[]>) => {
+    const errors: string[] = []
+
+    formData.value.forEach((item) => {
+      for (const field of REQUIRED_FIELDS) {
+        if (field === 'isEditable') continue
+        const value = item[field]
+        if (value === '' || value === null || value === undefined) {
+          errors.push(FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field)
+        }
+      }
+    })
+
+    return errors
+  }
+
   return {
     validationRules,
     validateUnpaidItem,
     validateUnpaidItems,
+    useValidateUnpaidForm,
   }
 }
