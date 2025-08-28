@@ -51,16 +51,7 @@ const onSearch = async () => {
 </script>
 
 <template>
-  <div class="p-4 bg-primary-light">
-    <div class="flex justify-between items-center mb-4">
-      <div class="flex items-center">
-        <v-icon class="mr-2">mdi-magnify</v-icon>
-        <p class="text-sm font-bold">オーダーID検索</p>
-      </div>
-    </div>
-
-    <UiReportsSearch v-model="searchConditions" @submit="onSearch" />
-  </div>
+  <UiReportsSearch v-model="searchConditions" @submit="onSearch" />
 </template>
 
 <style scoped>
