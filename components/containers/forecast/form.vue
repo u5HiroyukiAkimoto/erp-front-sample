@@ -3,50 +3,6 @@ import type { ForecastData } from '@/stores/forecast/types'
 const isNewPage = ref(false)
 const fetching = ref(false)
 
-// ダミーデータ
-const forecasts: ForecastData = {
-  beginningWip: {
-    material: 1000,
-    outsourcing: 1000,
-    labor: 1000,
-    expense: 1000,
-    total: 1000,
-  },
-  monthlyIncurred: {
-    material: 1000,
-    outsourcing: 1000,
-    labor: 1000,
-    expense: 1000,
-    total: 1000,
-  },
-  endingWip: {
-    material: 1000,
-    outsourcing: 1000,
-    labor: 1000,
-    expense: 1000,
-    total: 1000,
-  },
-  monthlyCost: {
-    material: 1000,
-    outsourcing: 1000,
-    labor: 1000,
-    expense: 1000,
-    total: 1000,
-  },
-  outsourcing: {
-    paidThisMonth: 10000,
-    unpaid: 10000,
-    incurredThisMonth: 10000,
-  },
-  material: {
-    beginningInventory: 10000,
-    purchased: 10000,
-    purchasedForInventory: 10000,
-    unpaidOutsourcing: 10000,
-    endingInventory: 10000,
-    incurredOutsourcingThisMonth: 10000,
-  },
-}
 const isSubmitting = ref(false)
 
 const onSubmit = async () => {

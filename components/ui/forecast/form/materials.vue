@@ -25,14 +25,14 @@ const formData = defineModel<ForecastData>({
         <UiFormRowDisplay
           v-model="formData.material.purchased"
           append-text="円"
-          label="材料仕入"
+          label="材料仕入（現場）"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowTextField
           v-model="formData.material.purchasedForInventory"
           :required="true"
-          label="在庫分材料購入分"
-          tooltip="在庫分材料購入分を入力"
+          label="材料仕入（在庫/バルク）"
+          tooltip="材料仕入（在庫/バルク）を入力"
           append-text="円"
           placeholder="例: 123"
           class="lg:border-l lg:border-r border-t"
@@ -41,7 +41,7 @@ const formData = defineModel<ForecastData>({
         <UiFormRowDisplay
           v-model="formData.material.unpaidOutsourcing"
           append-text="円"
-          label="未払外注費"
+          label="未払 材料費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowTextField
@@ -56,7 +56,7 @@ const formData = defineModel<ForecastData>({
         <UiFormRowDisplay
           v-model="formData.material.incurredOutsourcingThisMonth"
           append-text="円"
-          label="当月発生外注費"
+          label="当月発生 材料費"
           class="lg:border-l lg:border-r border-t border-b"
         />
       </div>
