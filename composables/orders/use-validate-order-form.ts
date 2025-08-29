@@ -19,7 +19,7 @@ const FIELD_LABELS: Record<
 > = {
   code: 'オーダーID',
   name: '工事名',
-  constructionStatusId: '工事の状態',
+  constructionStatusId: 'オーダーステータス',
   employeeId: '担当者',
   isSbRelated: 'SB関連工事か否か',
 }
