@@ -17,8 +17,10 @@ const year = route.params.year as string
 const month = route.params.month as string
 const orderId = route.params.order_id as string
 
-// 親の v-model に依存せず、このコンポーネント内でローディングを完結管理
-const loading = ref<boolean>(false)
+const loading = defineModel('loading', {
+  type: Boolean,
+  default: false,
+})
 
 onMounted(async () => {
   await fetchUnpaidDetail()

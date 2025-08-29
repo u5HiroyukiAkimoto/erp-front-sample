@@ -73,7 +73,7 @@ const reportName = computed(
           <v-icon class="mr-2" color="primary-dark">mdi-table</v-icon>
           完成未成報告書詳細
         </v-card-title>
-        <ContainersReportsEditUnpaidTable />
+        <ContainersReportsEditUnpaidTable :loading />
       </v-card>
 
       <!-- 未払処理セクション -->
@@ -85,7 +85,7 @@ const reportName = computed(
           未払引き去り処理
         </v-card-title>
 
-        <ContainersReportsEditUnpaidWithdrawalList />
+        <ContainersReportsEditUnpaidWithdrawalList :loading />
       </v-card>
 
       <div>
