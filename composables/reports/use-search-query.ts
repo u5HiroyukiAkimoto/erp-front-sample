@@ -11,6 +11,8 @@ export const useReportsSearchQuery = () => {
       'order-code': 'orderCode',
       'site-id': 'siteId',
       'is-done': 'isDone',
+      'scheduled-inspection-start': 'scheduledInspectionStart',
+      'scheduled-inspection-end': 'scheduledInspectionEnd',
     }
 
   // クエリの抽出処理
@@ -44,6 +46,15 @@ export const useReportsSearchQuery = () => {
         }
         continue
       }
+      if (
+        apiKey === 'scheduled-inspection-start' ||
+        apiKey === 'scheduled-inspection-end'
+      ) {
+        if (value) {
+          params[apiKey] = dayjs(value).format('YYYY-MM-DD')
+        }
+        continue
+      }
       params[apiKey] = value
     }
   }
@@ -59,13 +70,7 @@ export const useReportsSearchQuery = () => {
         const searchConditionKey =
           apiToSearchMap[queryApiKey as keyof GetReportsParams]
 
-        if (
-          searchConditionKey &&
-          Object.prototype.hasOwnProperty.call(
-            searchConditions.value,
-            searchConditionKey
-          )
-        ) {
+  if (searchConditionKey) {
           const rawValue = query[queryApiKey]
           const adjustValue = Array.isArray(rawValue) ? rawValue[0] : rawValue
           if (adjustValue === null || adjustValue === undefined) {
@@ -83,6 +88,13 @@ export const useReportsSearchQuery = () => {
             searchConditions.value[searchConditionKey] =
               dayjs(adjustMonth).toDate()
           } else if (
+            searchConditionKey === 'scheduledInspectionStart' ||
+            searchConditionKey === 'scheduledInspectionEnd'
+          ) {
+            const v = Array.isArray(rawValue) ? rawValue[0] : rawValue
+            // URLからはYYYY-MMで来る想定なのでDateにして保持
+            searchConditions.value[searchConditionKey] = dayjs(v).toDate()
+          } else if (
             searchConditionKey === 'orderCode' ||
             searchConditionKey === 'siteId'
           ) {
@@ -95,24 +107,39 @@ export const useReportsSearchQuery = () => {
 
   // ヘルパー関数：日付値のフォーマット
   const formatDateValue = (
-    value: string | Date | undefined
+    value: string | Date | undefined,
+    defaultOnInvalid = true
   ): string | undefined => {
-    const adjustValue = Array.isArray(value) ? value[0] : value
-    const parsed = dayjs(adjustValue, 'YYYY-MM-DD', true)
-    if (!value || !parsed.isValid()) {
-      return dayjs().subtract(1, 'month').startOf('day').format('YYYY-MM')
-    } else {
-      return dayjs(adjustValue).format('YYYY-MM')
+    const v = Array.isArray(value) ? value[0] : value
+    if (!v) {
+      return defaultOnInvalid
+        ? dayjs().subtract(1, 'month').startOf('day').format('YYYY-MM')
+        : undefined
     }
+    const parsed = dayjs(v)
+    if (!parsed.isValid()) {
+      return defaultOnInvalid
+        ? dayjs().subtract(1, 'month').startOf('day').format('YYYY-MM')
+        : undefined
+    }
+    return parsed.format('YYYY-MM')
   }
 
   const buildQueryParams = (searchConditions: SearchConditions) => {
     const baseData: GetReportsParams = {
       'recording-date':
-        formatDateValue(searchConditions.recordingDate) || undefined,
+        formatDateValue(searchConditions.recordingDate, true) || undefined,
       'order-code': searchConditions.orderCode,
       'site-id': searchConditions.siteId,
       'is-done': searchConditions.isDone,
+      'scheduled-inspection-start': formatDateValue(
+        searchConditions.scheduledInspectionStart as string | Date | undefined,
+        false
+      ),
+      'scheduled-inspection-end': formatDateValue(
+        searchConditions.scheduledInspectionEnd as string | Date | undefined,
+        false
+      ),
     }
 
     const filtered = Object.fromEntries(

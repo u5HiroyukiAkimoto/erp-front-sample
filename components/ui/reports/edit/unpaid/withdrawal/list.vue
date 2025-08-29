@@ -66,7 +66,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
         <!-- 予定金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.expectedAmount.toLocaleString() }}円
+            {{ item.expectedAmount.toLocaleString() }}
           </div>
         </v-col>
 
@@ -83,12 +83,11 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
                 type="number"
                 :min="0"
                 hide-details
-                suffix="円"
                 @update:model-value="updateActualAmount(index, $event)"
               />
             </template>
             <template v-else>
-              {{ item.actualAmount.toLocaleString() }}円
+              {{ item.actualAmount.toLocaleString() }}
             </template>
           </div>
         </v-col>
@@ -113,7 +112,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1">
             <v-icon icon="mdi-calendar-clock" color="warning" size="14" />
-            {{ dayjs(item.dueDate).format('YYYY年MM月') }}
+            {{ dayjs(item.dueDate).format('YYYY/MM') }}
           </div>
         </v-col>
 

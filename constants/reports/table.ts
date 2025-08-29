@@ -49,12 +49,6 @@ export const REPORTS_TABLE_HEADERS = [
         sortable: true,
         headerProps: { class: '!bg-primary-light' },
       },
-      {
-        title: '未払',
-        value: 'outsourcingUnpaid',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light' },
-      },
     ],
   },
   {
@@ -80,17 +74,18 @@ export const REPORTS_TABLE_HEADERS = [
         sortable: true,
         headerProps: { class: '!bg-primary-ldark' },
       },
-      {
-        title: '未払',
-        value: 'materialUnpaid',
-        sortable: true,
-        headerProps: { class: '!bg-primary-ldark' },
-      },
     ],
   },
   {
     title: '差益',
     value: 'profitMargin',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '検収予定日',
+    value: 'scheduledInspectionDate',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },
