@@ -50,7 +50,7 @@ withDefaults(defineProps<Props>(), {
         <!-- 予定金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.expectedAmount.toLocaleString() }}円
+            {{ item.expectedAmount.toLocaleString() }}
           </div>
         </v-col>
 
@@ -61,7 +61,7 @@ withDefaults(defineProps<Props>(), {
               item.actualAmount === null
                 ? '-'
                 : item.actualAmount.toLocaleString()
-            }}円
+            }}
           </div>
         </v-col>
 
@@ -85,7 +85,7 @@ withDefaults(defineProps<Props>(), {
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1">
             <v-icon icon="mdi-calendar-clock" color="warning" size="14" />
-            {{ dayjs(item.dueDate).format('YYYY年MM月') }}
+            {{ dayjs(item.dueDate).format('YYYY/MM') }}
           </div>
         </v-col>
 
