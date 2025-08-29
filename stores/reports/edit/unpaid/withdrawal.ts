@@ -1,10 +1,10 @@
 import dayjs from 'dayjs'
-import type { UnpaidDebits } from '@/stores/reports/edit/unpaid/types'
 import type {
   UnpaidDebitsApi,
   PayUnpaidDebitRequest,
 } from '@/stores/reports/edit/unpaid/types/api'
 import type { ApiSuccessResponse } from '@/stores/types/api'
+import type { WithdrawalUnpaidDebits } from '@/stores/reports/edit/unpaid/types/withdrawal'
 
 /**
  * 未払い引き去り処理用のストア
@@ -13,12 +13,14 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
   const { get, post } = useAuthenticatedFetch()
 
   // State
-  const unpaidDebits = ref<UnpaidDebits>([])
+  const unpaidDebits = ref<WithdrawalUnpaidDebits>([])
 
   /**
    * APIレスポンスをフロントエンド用データに変換
    */
-  const transformApiResponse = (apiData: UnpaidDebitsApi): UnpaidDebits => {
+  const transformApiResponse = (
+    apiData: UnpaidDebitsApi
+  ): WithdrawalUnpaidDebits => {
     return apiData.map((item) => ({
       id: item.id,
       order: {
@@ -29,17 +31,12 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
       payee: {
         id: item.payee.id,
         name: item.payee.name,
-        code: item.payee.code,
       },
       expectedAmount: item.expected_amount,
       actualAmount: item.actual_amount,
-      profit: item.profit,
       categoryId: item.category_id,
       dueDate: item.due_date,
       reason: item.reason,
-      employeeId: item.employee_id,
-      lastName: item.last_name,
-      firstName: item.first_name,
       createdAt: item.created_at,
       updatedAt: item.updated_at,
     }))
@@ -48,16 +45,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
   /**
    * 引き去り処理用の未払いデータを取得
    */
-  const fetchUnpaidForWithdrawal = async ({
-    orderId,
-    // API仕様上は未使用。UI都合で受け取るが無視。
-    date: _date,
-  }: {
-    orderId: number
-    date: string
-  }) => {
-    // 引数を明示的に無視
-    void _date
+  const fetchUnpaidForWithdrawal = async ({ orderId }: { orderId: number }) => {
     const params: Record<string, unknown> = {
       'order-id': orderId,
     }

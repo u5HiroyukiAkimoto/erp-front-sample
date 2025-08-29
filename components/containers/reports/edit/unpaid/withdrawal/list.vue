@@ -28,7 +28,6 @@ const fetchUnpaidDetail = async () => {
   try {
     const params = {
       orderId: Number(orderId),
-      date: `${year}-${month}-01`, // YYYY-MM-DD形式で渡す
     }
     await fetchUnpaidForWithdrawal(params)
   } catch (error) {
