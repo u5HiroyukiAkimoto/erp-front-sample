@@ -66,39 +66,77 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     orderId: number
     withdrawalDate: string // YYYY-MM-01 など
   }): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
-    // 当月以前の支払期日データのみ対象（UIロジックと合わせる）
-    const targetMonthStart = dayjs(withdrawalDate)
-    const isEditableByMonth = (dueDate: string) => {
-      const d = dayjs(dueDate)
-      if (!d.isValid()) return false
-      return (
-        d.isSame(targetMonthStart.subtract(1, 'month'), 'month') ||
-        d.isBefore(targetMonthStart.subtract(1, 'month'), 'month')
-      )
-    }
-
-    const payload: PayUnpaidDebitRequest = {
-      order_id: orderId,
-      unpaid_debits: unpaidDebits.value
-        .filter((u) => isEditableByMonth(u.dueDate))
-        .map((u) => ({
-          unpaid_debit_id: u.id,
-          actual_amount: Number.isFinite(u.actualAmount)
-            ? Math.trunc(u.actualAmount)
-            : 0,
-        })),
-    }
+    // ペイロードを構築
+    const payload = buildWithdrawalPayload(orderId, withdrawalDate)
 
     // 空送信は避ける
-    if (payload.unpaid_debits.length === 0) {
+    if (isPayloadEmpty(payload)) {
       return {} as ApiSuccessResponse<Record<string, unknown>>
     }
 
-    const res = await post<ApiSuccessResponse<Record<string, unknown>>>(
+    // API送信
+    return await sendWithdrawalRequest(payload)
+  }
+
+  /**
+   * 編集可能判定関数を生成（対象月依存）
+   * 単一責務: dueDateが編集可能かのみを判定
+   */
+  const createIsEditableByMonth = (withdrawalDate: string) => {
+    const targetMonthStart = dayjs(withdrawalDate)
+    const prevMonth = targetMonthStart.subtract(1, 'month')
+    return (dueDate: string) => {
+      const d = dayjs(dueDate)
+      if (!d.isValid()) return false
+      return d.isSame(prevMonth, 'month') || d.isBefore(prevMonth, 'month')
+    }
+  }
+
+  /**
+   * 金額の正規化
+   * 単一責務: 数値をAPI仕様の整数へ丸め/補正
+   */
+  const normalizeActualAmount = (amount: number) =>
+    Number.isFinite(amount) ? Math.trunc(amount) : 0
+
+  /**
+   * ペイロード構築
+   * 単一責務: ストア状態と入力からAPI用リクエストを構築
+   */
+  const buildWithdrawalPayload = (
+    orderId: number,
+    withdrawalDate: string
+  ): PayUnpaidDebitRequest => {
+    const isEditable = createIsEditableByMonth(withdrawalDate)
+    return {
+      order_id: orderId,
+      unpaid_debits: unpaidDebits.value
+        .filter((u) => isEditable(u.dueDate))
+        .map((u) => ({
+          unpaid_debit_id: u.id,
+          actual_amount: normalizeActualAmount(u.actualAmount),
+        })),
+    }
+  }
+
+  /**
+   * ペイロード空チェック
+   * 単一責務: 未払い配列の空判定のみ
+   */
+  const isPayloadEmpty = (payload: PayUnpaidDebitRequest) =>
+    payload.unpaid_debits.length === 0
+
+  /**
+   * API送信
+   * 単一責務: リクエスト送信とレスポンス返却のみ
+   */
+  const sendWithdrawalRequest = async (
+    payload: PayUnpaidDebitRequest
+  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+    return await post<ApiSuccessResponse<Record<string, unknown>>>(
       '/v1/unpaid-debits/pay',
       payload
     )
-    return res
   }
 
   /**

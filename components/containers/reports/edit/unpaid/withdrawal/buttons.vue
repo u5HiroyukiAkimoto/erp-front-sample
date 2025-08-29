@@ -8,6 +8,7 @@ const { fetchUnpaidForWithdrawal, executeWithdrawal } = unpaidWithdrawalStore
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
+const { showError } = snackbarStore
 
 const route = useRoute()
 const year = route.params.year as string
@@ -71,13 +72,18 @@ const onCancel = () => {
 }
 
 const onSubmit = async () => {
+  // UI無効化に加え、コンテナ層でも二重ガードして呼び出しを抑止
+  if (!isEditable.value) {
+    showError('当月以前の未払いデータがありません。')
+    return
+  }
   await handleExecuteWithdrawal()
 }
 </script>
 
 <template>
   <UiReportsEditUnpaidWithdrawalButtons
-    :is-editable
+    :is-editable="isEditable"
     :loading="loading"
     @cancel="onCancel"
     @submit="onSubmit"

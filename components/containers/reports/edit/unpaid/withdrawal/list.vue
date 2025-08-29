@@ -10,6 +10,7 @@ const { fetchUnpaidForWithdrawal, executeWithdrawal, updateActualAmount } =
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
+const { showError } = snackbarStore
 
 const route = useRoute()
 const year = route.params.year as string
@@ -43,6 +44,14 @@ const handleExecuteWithdrawal = async () => {
     const params = {
       orderId: Number(orderId),
       withdrawalDate: `${year}-${month}-01`,
+    }
+    // 当月以前の編集対象が1件もない場合は実行しない
+    const hasEditable = unpaidDebits.value.some((u) =>
+      hasUnpaidUpToSelectedMonth(u.dueDate)
+    )
+    if (!hasEditable) {
+      showError('当月以前の未払いデータがありません。')
+      return
     }
     await executeWithdrawal(params)
     showSuccess('引き去り処理が完了しました。')
