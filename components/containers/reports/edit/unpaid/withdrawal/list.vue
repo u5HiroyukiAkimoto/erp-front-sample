@@ -16,18 +16,15 @@ const year = route.params.year as string
 const month = route.params.month as string
 const orderId = route.params.order_id as string
 
-const loading = defineModel('loading', {
-  type: Boolean,
-  default: false,
-})
+// 親の v-model に依存せず、このコンポーネント内でローディングを完結管理
+const loading = ref<boolean>(false)
 
 onMounted(async () => {
-  loading.value = true
   await fetchUnpaidDetail()
-  loading.value = false
 })
 
 const fetchUnpaidDetail = async () => {
+  loading.value = true
   try {
     const params = {
       orderId: Number(orderId),
@@ -36,6 +33,8 @@ const fetchUnpaidDetail = async () => {
     await fetchUnpaidForWithdrawal(params)
   } catch (error) {
     handleApiError(error, 'データの取得に失敗しました。')
+  } finally {
+    loading.value = false
   }
 }
 
@@ -92,6 +91,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
     @update-actual-amount="updateActualAmount"
-    @execute-withdrawal="handleExecuteWithdrawal"
+    @submit="handleExecuteWithdrawal"
   />
 </template>

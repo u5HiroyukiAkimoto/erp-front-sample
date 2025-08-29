@@ -66,7 +66,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
         <!-- 予定金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.expectedAmount.toLocaleString() }}
+            {{ (item.expectedAmount ?? 0).toLocaleString() }}
           </div>
         </v-col>
 
@@ -79,7 +79,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
             <template v-if="item.isEditable">
               <v-text-field
                 color="primaryDark"
-                :model-value="item.actualAmount"
+                :model-value="item.actualAmount ?? ''"
                 type="number"
                 :min="0"
                 hide-details
@@ -87,7 +87,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
               />
             </template>
             <template v-else>
-              {{ item.actualAmount.toLocaleString() }}
+              {{ (item.actualAmount ?? 0).toLocaleString() }}
             </template>
           </div>
         </v-col>
