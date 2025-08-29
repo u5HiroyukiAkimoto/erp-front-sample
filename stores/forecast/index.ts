@@ -21,20 +21,20 @@ export const useForecastStore = defineStore('inventory', () => {
     if (!query) return
 
     const responseCost = await get<CostApiResponse[]>('/v1/cost-predictions', {
-      ...query,
+      params: query,
     })
 
     const responseMaterial = await get<MaterialApiResponse[]>(
       '/v1/material-predictions',
       {
-        ...query,
+        params: query,
       }
     )
 
     const responseOutsourcing = await get<OutsourcingApiResponse[]>(
       '/v1/outsourcing-predictions',
       {
-        ...query,
+        params: query,
       }
     )
 

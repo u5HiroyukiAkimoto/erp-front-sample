@@ -44,8 +44,6 @@ const departmentOptions = computed(() => {
 })
 
 const onSearch = async () => {
-  console.log(searchConditions.value)
-
   try {
     const router = useRouter()
     const queryString = buildQueryParams(searchConditions.value)
@@ -57,7 +55,7 @@ const onSearch = async () => {
     router.push({
       query,
     })
-    await fetchForecasts(searchConditions.value)
+    await fetchForecasts(query)
   } catch (err) {
     handleApiError(err, '原価予測の検索に失敗しました。')
   }
