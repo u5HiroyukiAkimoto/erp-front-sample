@@ -1,48 +1,231 @@
 <script setup lang="ts">
-import type { ForecastData } from '@/stores/forecast/types'
-import { initialForecastFormData } from '@/stores/forecast/edit'
+import type { CostData } from '@/stores/forecast/types'
+import { initialCostFormData } from '@/stores/forecast/'
 
-const formData = defineModel<ForecastData>({
+const costs = defineModel<CostData>({
   default: {
-    ...initialForecastFormData,
+    ...initialCostFormData,
   },
 })
-
-// const emit = defineEmits(['submit', 'cancel', 'delete'])
 </script>
 
 <template>
-  <v-card flat tile>
-    <v-card-item>
-      <v-card-title class="mb-2">
-        <span class="border-l-4 border-primary-dark pl-2 mr-2"> 外注費 </span>
-      </v-card-title>
-      <div class="flex-col lg:grid lg:grid-cols-1">
-        <UiFormRowDisplay
-          v-model="formData.outsourcing.paidThisMonth"
-          append-text="円"
-          label="今月支払外注費"
-          class="lg:border-l lg:border-r border-t"
-        />
-        <UiFormRowDisplay
-          v-model="formData.outsourcing.unpaid"
-          append-text="円"
-          label="未払外注費"
-          class="lg:border-l lg:border-r border-t"
-        />
-        <UiFormRowDisplay
-          v-model="formData.outsourcing.incurredThisMonth"
-          append-text="円"
-          label="当月発生外注費"
-          class="lg:border-l lg:border-r border-t border-b"
-        />
-      </div>
-    </v-card-item>
-  </v-card>
+  <div class="border !border-gray">
+    <div class="bg-gray-200 px-4 pt-4">
+      <v-row dense>
+        <v-col cols="2" />
+        <v-col cols="2" align="center"> 材料費 </v-col>
+        <v-col cols="2" align="center"> 外注費 </v-col>
+        <v-col cols="2" align="center"> 労務費</v-col>
+        <v-col cols="2" align="center"> 経費 </v-col>
+        <v-col cols="2" align="center"> 合計 </v-col>
+      </v-row>
+      <v-divider class="mt-2" />
+    </div>
+    <div class="overflow-hidden">
+      <!-- 月初仕掛工事高 -->
+      <v-row align="center">
+        <v-col cols="2">
+          <div class="text-sm text-right">月初仕掛工事高</div>
+        </v-col>
+
+        <!-- 材料費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 外注費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 労務費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 経費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 合計 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+      </v-row>
+
+      <!-- 当月発生額 -->
+      <v-row align="center">
+        <v-col cols="2">
+          <div class="text-sm text-right">当月発生額</div>
+        </v-col>
+
+        <!-- 材料費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 外注費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 労務費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right bg-white">
+            <v-text-field
+              color="primaryDark"
+              :model-value="costs.materialStartWip"
+              type="number"
+              :min="0"
+              hide-details
+              suffix="円"
+            />
+          </div>
+        </v-col>
+
+        <!-- 経費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right bg-white">
+            <v-text-field
+              color="primaryDark"
+              :model-value="costs.materialStartWip"
+              type="number"
+              :min="0"
+              hide-details
+              suffix="円"
+            />
+          </div>
+        </v-col>
+
+        <!-- 合計 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+      </v-row>
+
+      <!-- 月末仕掛工事高 -->
+      <v-row align="center">
+        <v-col cols="2">
+          <div class="text-sm text-right">月末仕掛工事高</div>
+        </v-col>
+
+        <!-- 材料費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 外注費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 労務費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right bg-white">
+            <v-text-field
+              color="primaryDark"
+              :model-value="costs.materialStartWip"
+              type="number"
+              :min="0"
+              hide-details
+              suffix="円"
+            />
+          </div>
+        </v-col>
+
+        <!-- 経費 -->
+        <v-col cols="2">
+          <div class="text-sm text-right bg-white">
+            <v-text-field
+              color="primaryDark"
+              :model-value="costs.materialStartWip"
+              type="number"
+              :min="0"
+              hide-details
+              suffix="円"
+            />
+          </div>
+        </v-col>
+
+        <!-- 合計 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+      </v-row>
+
+      <v-divider class="my-1 border-gray opacity-100" />
+
+      <!-- 当月原価 -->
+      <v-row align="center">
+        <v-col cols="2">
+          <div class="text-sm text-right">当月原価</div>
+        </v-col>
+
+        <!-- 材料費 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 外注費 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 労務費 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 経費 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+
+        <!-- 合計 -->
+        <v-col cols="2">
+          <div class="text-right font-bold">
+            {{ costs.materialStartWip.toLocaleString() }}円
+          </div>
+        </v-col>
+      </v-row>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-:deep(.v-card-item) {
-  @apply !p-0;
+:deep(.v-row) {
+  @apply !m-0;
 }
 </style>

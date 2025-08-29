@@ -1,14 +1,28 @@
 <script setup lang="ts">
-import type { ForecastData } from '@/stores/forecast/types'
-const isNewPage = ref(false)
-const fetching = ref(false)
+// import type { ForecastData } from '@/stores/forecast/types'
 
+const { handleApiError } = useApiErrorHandling()
+const snackbarStore = useSnackbarStore()
+const { showSuccess, showError } = snackbarStore
+const fetching = ref(false)
 const isSubmitting = ref(false)
+
+const forecastStore = useForecastStore()
+const { costs, materials, outsourcings, updateForecasts } = forecastStore
 
 const onSubmit = async () => {
   if (isSubmitting.value) return
 
-  console.log('submit!')
+  try {
+    isSubmitting.value = true
+
+    await updateForecasts(costs!.id, materials!.id)
+    showSuccess('原価予測を更新しました')
+  } catch (err) {
+    handleApiError(err, '原価予測の更新に失敗しました。')
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
@@ -18,22 +32,18 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
   <form @submit="onSubmit">
     <UiLoading :is-fetching="apiFetching" />
     <div class="mb-6">
-      <UiForecastFormIntegration v-model="forecasts" :loading="apiFetching" />
+      <UiForecastFormCosts v-model="costs" :loading="apiFetching" />
     </div>
 
     <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-      <UiForecastFormMaterials v-model="forecasts" />
+      <UiForecastFormMaterials v-model="materials" />
 
-      <UiForecastFormCosts v-model="forecasts" />
+      <UiForecastFormOutsourcings v-model="outsourcings" />
     </div>
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-      <v-btn
-        :color="isNewPage ? 'success' : 'primaryDark'"
-        type="submit"
-        @click="onSubmit"
-      >
-        {{ isNewPage ? '連絡表を作成する' : '連絡表を修正する' }}
+      <v-btn color="primaryDark" type="submit" @click="onSubmit">
+        連絡表を更新する
       </v-btn>
     </div>
   </form>
