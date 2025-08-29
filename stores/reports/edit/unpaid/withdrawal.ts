@@ -13,7 +13,6 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   // State
   const unpaidDebits = ref<UnpaidDebits>([])
-  const withdrawalLimit = ref<number | null>(null) // 引き去り処理の上限金額
 
   /**
    * APIレスポンスをフロントエンド用データに変換
@@ -135,9 +134,6 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     // ダミーデータを設定
     unpaidDebits.value = transformApiResponse(dummyData)
 
-    // TODO: ダミーの上限金額を設定（実際のAPIでは取得する）
-    withdrawalLimit.value = 500000 // 50万円の上限
-
     // 実際のAPI呼び出し（現在はコメントアウト）
     // const params: Record<string, unknown> = {
     //   'order-id': orderId,
@@ -196,7 +192,6 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const resetStore = () => {
     unpaidDebits.value = []
-    withdrawalLimit.value = null
   }
 
   /**
@@ -208,23 +203,9 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     }
   }
 
-  /**
-   * 現在の引き去り予定金額の合計を計算
-   */
-  const totalWithdrawalAmount = computed(() => {
-    return unpaidDebits.value.reduce(
-      (total, item) => total + item.actualAmount,
-      0
-    )
-  })
-
   return {
     // State
     unpaidDebits,
-    withdrawalLimit,
-
-    // Computed
-    totalWithdrawalAmount,
 
     // Actions
     fetchUnpaidForWithdrawal,

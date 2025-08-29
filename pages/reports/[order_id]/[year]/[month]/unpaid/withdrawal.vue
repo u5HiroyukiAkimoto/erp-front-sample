@@ -85,10 +85,6 @@ const reportName = computed(
           未払引き去り処理
         </v-card-title>
 
-        <div class="mb-6">
-          <ContainersReportsEditUnpaidWithdrawalLimit :loading />
-        </div>
-
         <ContainersReportsEditUnpaidWithdrawalList :loading />
       </v-card>
 
