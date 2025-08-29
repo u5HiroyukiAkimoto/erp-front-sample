@@ -33,7 +33,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
         name: item.payee.name,
       },
       expectedAmount: item.expected_amount,
-      actualAmount: item.actual_amount,
+      actualAmount: item.actual_amount ?? 0,
       categoryId: item.category_id,
       dueDate: item.due_date,
       reason: item.reason,
