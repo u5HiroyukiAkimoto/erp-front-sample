@@ -56,6 +56,12 @@ const handleSave = async () => {
 const handleCancel = () => {
   navigateTo(`/reports/${orderId}/${year}/${month}`)
 }
+
+// 安全に boolean を返す（レコード未取得時は false）
+const isEdit = computed(() => {
+  const first = sourceRecords.value[0]
+  return !!(first && first.isDone === false)
+})
 </script>
 
 <template>
@@ -63,6 +69,7 @@ const handleCancel = () => {
     :items="inspection"
     :current-values="sourceRecords[0]"
     :is-loading="loading"
+    :is-edit="isEdit"
     @save="handleSave"
     @cancel="handleCancel"
   />
