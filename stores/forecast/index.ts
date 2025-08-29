@@ -1,61 +1,101 @@
-import type { ForecastData } from '@/stores/forecast/types'
-import type { ForecastApiResponse } from '@/stores/forecast/types/api'
+import type { LocationQuery } from 'vue-router'
+import type {
+  CostData,
+  MaterialData,
+  OutsourcingData,
+} from '@/stores/forecast/types'
+import type {
+  CostApiResponse,
+  MaterialApiResponse,
+  OutsourcingApiResponse,
+} from '@/stores/forecast/types/api'
 
-export const useForecastStore = defineStore('forecast', () => {
+export const useForecastStore = defineStore('inventory', () => {
   const { get } = useAuthenticatedFetch()
-  const forecasts = ref<ForecastData[]>([])
+  const costs = ref<CostData[]>([])
+  const materials = ref<MaterialData[]>([])
+  const outsourcings = ref<OutsourcingData[]>([])
 
-  const fetchForecast = async () => {
-    const response = await get<ForecastApiResponse[]>('/v1/forecast')
+  const fetchForecasts = async (query?: LocationQuery) => {
+    // クエリパラメータが空の場合、スキップ
+    if (!query) return
 
-    forecasts.value = response.map((forecasts) => ({
-      beginningWip: {
-        material: forecasts.beginning_wip.material,
-        outsourcing: forecasts.beginning_wip.outsourcing,
-        labor: forecasts.beginning_wip.labor,
-        expense: forecasts.beginning_wip.expense,
-        total: forecasts.beginning_wip.total,
-      },
-      monthlyIncurred: {
-        material: forecasts.monthly_incurred.material,
-        outsourcing: forecasts.monthly_incurred.outsourcing,
-        labor: forecasts.monthly_incurred.labor,
-        expense: forecasts.monthly_incurred.expense,
-        total: forecasts.monthly_incurred.total,
-      },
-      endingWip: {
-        material: forecasts.ending_wip.material,
-        outsourcing: forecasts.ending_wip.outsourcing,
-        labor: forecasts.ending_wip.labor,
-        expense: forecasts.ending_wip.expense,
-        total: forecasts.ending_wip.total,
-      },
-      monthlyCost: {
-        material: forecasts.monthly_cost.material,
-        outsourcing: forecasts.monthly_cost.outsourcing,
-        labor: forecasts.monthly_cost.labor,
-        expense: forecasts.monthly_cost.expense,
-        total: forecasts.monthly_cost.total,
-      },
-      outsourcing: {
-        paidThisMonth: forecasts.outsourcing.paidThis_month,
-        unpaid: forecasts.outsourcing.unpaid,
-        incurredThisMonth: forecasts.outsourcing.incurredThis_month,
-      },
-      material: {
-        beginningInventory: forecasts.material.beginning_inventory,
-        purchased: forecasts.material.purchased,
-        purchasedForInventory: forecasts.material.purchasedFor_inventory,
-        unpaidOutsourcing: forecasts.material.unpaid_outsourcing,
-        endingInventory: forecasts.material.ending_inventory,
-        incurredOutsourcingThisMonth:
-          forecasts.material.incurred_outsourcing_this_month,
-      },
+    const responseCost = await get<CostApiResponse[]>('/v1/cost-predictions', {
+      ...query,
+    })
+
+    const responseMaterial = await get<MaterialApiResponse[]>(
+      '/v1/material-predictions',
+      {
+        ...query,
+      }
+    )
+
+    const responseOutsourcing = await get<OutsourcingApiResponse[]>(
+      '/v1/outsourcing-predictions',
+      {
+        ...query,
+      }
+    )
+
+    costs.value = responseCost.map((cost) => ({
+      id: Number(cost.id),
+      departmentId: Number(cost.department_id),
+      recordingDate: cost.recording_date,
+      materialStartWip: Number(cost.material_start_wip),
+      materialCost: Number(cost.material_cost),
+      materialEndWip: Number(cost.material_end_wip),
+      materialCostSummary: Number(cost.material_cost_summary),
+      outsourcingStartWip: Number(cost.outsourcing_start_wip),
+      outsourcingCost: Number(cost.outsourcing_cost),
+      outsourcingEndWip: Number(cost.outsourcing_end_wip),
+      outsourcingCostSummary: Number(cost.outsourcing_cost_summary),
+      laborStartWip: Number(cost.labor_start_wip),
+      laborCost: Number(cost.labor_cost),
+      laborEndWip: Number(cost.labor_end_wip),
+      laborCostSummary: Number(cost.labor_cost_summary),
+      expensesStartWip: Number(cost.expenses_start_wip),
+      expensesCost: Number(cost.expenses_cost),
+      expensesEndWip: Number(cost.expenses_end_wip),
+      expensesCostSummary: Number(cost.expenses_cost_summary),
+      totalStartWip: Number(cost.total_start_wip),
+      totalCost: Number(cost.total_cost),
+      totalEndWip: Number(cost.total_end_wip),
+      totalCostSummary: Number(cost.total_cost_summary),
+      createdAt: cost.created_at,
+      updatedAt: cost.updated_at,
+    }))
+
+    materials.value = responseMaterial.map((material) => ({
+      id: Number(material.id),
+      departmentId: Number(material.department_id),
+      recordingDate: material.recording_date,
+      startAmount: Number(material.start_amount),
+      debitsAmount: Number(material.debits_amount),
+      stockAmount: Number(material.stock_amount),
+      unpaidAmount: Number(material.unpaid_amount),
+      endAmount: Number(material.end_amount),
+      summaryAmount: Number(material.summary_amount),
+      createdAt: material.created_at,
+      updatedAt: material.updated_at,
+    }))
+
+    outsourcings.value = responseOutsourcing.map((outsourcing) => ({
+      id: Number(outsourcing.id),
+      departmentId: Number(outsourcing.department_id),
+      recordingDate: outsourcing.recording_date,
+      debitsAmount: Number(outsourcing.debits_amount),
+      unpaidAmount: Number(outsourcing.unpaid_amount),
+      summaryAmount: Number(outsourcing.summary_amount),
+      createdAt: outsourcing.created_at,
+      updatedAt: outsourcing.updated_at,
     }))
   }
 
   return {
-    forecasts,
-    fetchForecast,
+    costs,
+    materials,
+    outsourcings,
+    fetchForecasts,
   }
 })

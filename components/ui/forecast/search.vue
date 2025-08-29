@@ -11,7 +11,7 @@ const props = defineProps<Props>()
 
 const searchConditions = defineModel<SearchConditions>({
   default: {
-    recordingMonth: '',
+    recordingDate: '',
     departmentId: null,
   },
 })
@@ -29,7 +29,7 @@ const handleSubmit = () => {
       <!-- 対象年月選択 -->
       <v-col cols="12" md="4">
         <UiFormMonthSelect
-          v-model:start="searchConditions!.recordingMonth"
+          v-model:start="searchConditions.recordingDate"
           label="対象年月"
           tooltip="対象年月を選択してください"
           placeholder="対象年月を選択"

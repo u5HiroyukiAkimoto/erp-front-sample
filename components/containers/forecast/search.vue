@@ -1,20 +1,28 @@
 <script setup lang="ts">
 import type { SearchConditions } from '~/components/containers/forecast/types/search'
 
+const { handleApiError } = useApiErrorHandling()
+const { buildQueryParams, setSearchConditionsFromQuery } =
+  useForecastSearchQuery()
+
+const route = useRoute()
+// const router = useRouter()
+const fetching = defineModel<boolean>({ default: false })
+
+const forecastStore = useForecastStore()
+const { fetchForecasts } = forecastStore
+
 const searchConditions = ref<SearchConditions>({
-  recordingMonth: '',
+  recordingDate: '',
   departmentId: null,
 })
 
-const { handleApiError } = useApiErrorHandling()
-
 onMounted(async () => {
+  setSearchConditionsFromQuery(route.query, searchConditions)
+  fetching.value = true
   await fetchDepartmentList()
+  fetching.value = false
 })
-
-const onSearch = async () => {
-  console.log(searchConditions.value)
-}
 
 const departmentStore = useDepartmentStore()
 const { fetchDepartments } = departmentStore
@@ -34,6 +42,26 @@ const departmentOptions = computed(() => {
     title: dept.name,
   }))
 })
+
+const onSearch = async () => {
+  console.log(searchConditions.value)
+
+  try {
+    const router = useRouter()
+    const queryString = buildQueryParams(searchConditions.value)
+
+    const query = queryString
+      ? Object.fromEntries(new URLSearchParams(queryString))
+      : {}
+
+    router.push({
+      query,
+    })
+    await fetchForecasts(searchConditions.value)
+  } catch (err) {
+    handleApiError(err, '原価予測の検索に失敗しました。')
+  }
+}
 </script>
 
 <template>

@@ -8,7 +8,30 @@ definePageMeta({
     },
   ],
 })
+
+const { handleApiError } = useApiErrorHandling()
+const router = useRouter()
+
+const forecastStore = useForecastStore()
+const { fetchForecasts } = forecastStore
+
 const fetching = ref(false)
+
+onMounted(async () => {
+  await fetchForecastList()
+})
+
+const fetchForecastList = async () => {
+  fetching.value = true
+  try {
+    // クエリパラメータがあればそれを渡す
+    await fetchForecasts(router.currentRoute.value.query)
+  } catch (err) {
+    handleApiError(err, '原価予測の取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
 </script>
 
 <template>
