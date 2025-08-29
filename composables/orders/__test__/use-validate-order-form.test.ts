@@ -61,7 +61,7 @@ describe('useValidateOrderForm', () => {
 
       const result = validate(formData)
 
-      expect(result).toContain('工事の状態')
+      expect(result).toContain('オーダーステータス')
     })
 
     it('constructionStatusIdが1以上の場合はエラーにならない', () => {
@@ -72,7 +72,7 @@ describe('useValidateOrderForm', () => {
 
       const result = validate(formData)
 
-      expect(result).not.toContain('工事の状態')
+      expect(result).not.toContain('オーダーステータス')
     })
 
     it('constructionStatusIdがnullの場合はエラーを返す', () => {
@@ -83,7 +83,7 @@ describe('useValidateOrderForm', () => {
 
       const result = validate(formData)
 
-      expect(result).toContain('工事の状態')
+      expect(result).toContain('オーダーステータス')
     })
 
     it('constructionStatusIdがundefinedの場合はエラーを返す', () => {
@@ -94,7 +94,7 @@ describe('useValidateOrderForm', () => {
 
       const result = validate(formData)
 
-      expect(result).toContain('工事の状態')
+      expect(result).toContain('オーダーステータス')
     })
 
     it('managerNameが空の場合はエラーを返す', () => {
@@ -135,7 +135,7 @@ describe('useValidateOrderForm', () => {
 
       expect(result).toContain('オーダーID')
       expect(result).toContain('工事名')
-      expect(result).toContain('工事の状態')
+      expect(result).toContain('オーダーステータス')
       expect(result).toContain('担当者')
       expect(result).toContain('プロジェクト名')
       expect(result).toHaveLength(5)
