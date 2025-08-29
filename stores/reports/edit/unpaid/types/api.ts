@@ -54,16 +54,11 @@ export type CreateUnpaidDebitRequest = {
 // 未払い更新リクエスト型
 export type UpdateUnpaidDebitRequest = CreateUnpaidDebitRequest
 
-// 引き去り処理リクエスト型
-export type WithdrawalRequest = {
+// 引き去り処理リクエスト型 (POST /unpaid-debits/pay)
+export type PayUnpaidDebitRequest = {
   order_id: number
-  withdrawal_date: string
-  unpaid_debit_ids: number[]
-}
-
-// 引き去り処理レスポンス型
-export type WithdrawalResponse = {
-  success: boolean
-  message: string
-  processed_count: number
+  unpaid_debits: Array<{
+    unpaid_debit_id: number
+    actual_amount: number
+  }>
 }
