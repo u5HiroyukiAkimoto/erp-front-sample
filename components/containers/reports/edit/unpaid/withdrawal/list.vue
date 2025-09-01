@@ -36,8 +36,6 @@ const fetchUnpaidDetail = async () => {
   }
 }
 
-// 引き去り処理の実行は親や別UIでトリガーしうるため、ここでは削除
-
 // 当月以前に作成された未払金があるかどうかをチェック
 const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
   const targetMonthStart = dayjs(`${year}-${month}-01`)
@@ -62,8 +60,8 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidWithdrawalItem[]>(
 
 <template>
   <UiReportsEditUnpaidWithdrawalList
+    :loading
     :items="convertPersistedToUnpaidItem"
-    :loading="loading"
     @update-actual-amount="updateActualAmount"
   />
 </template>

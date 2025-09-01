@@ -34,10 +34,10 @@ const handleExecuteWithdrawal = async () => {
   }
 }
 
-// 当月以前の未払金があるかどうかをチェック
-const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
+// 当月以前に作成された未払金があるかどうかをチェック
+const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
   const targetMonthStart = dayjs(`${year}-${month}-01`)
-  const d = dayjs(dueDate)
+  const d = dayjs(createdAt)
   if (!d.isValid()) return false
   return (
     d.isSame(targetMonthStart.subtract(1, 'month'), 'month') ||
@@ -47,7 +47,7 @@ const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
 
 const isEditable = computed(() => {
   return unpaidDebits.value.some((unpaidDebit) =>
-    hasUnpaidUpToSelectedMonth(unpaidDebit.dueDate)
+    hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt)
   )
 })
 
