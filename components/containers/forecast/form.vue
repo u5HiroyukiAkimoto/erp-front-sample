@@ -3,20 +3,23 @@
 
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
-const { showSuccess, showError } = snackbarStore
+const { showSuccess } = snackbarStore
 const fetching = ref(false)
 const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
-const { costs, materials, outsourcings, updateForecasts } = forecastStore
+const { updateForecastsCost, updateForecastsMaterial } = forecastStore
+const { costs, materials, outsourcings } = storeToRefs(forecastStore)
 
 const onSubmit = async () => {
   if (isSubmitting.value) return
 
   try {
     isSubmitting.value = true
-
-    await updateForecasts(costs!.id, materials!.id)
+    await Promise.all([
+      updateForecastsCost(costs.value.id),
+      updateForecastsMaterial(materials.value.id),
+    ])
     showSuccess('原価予測を更新しました')
   } catch (err) {
     handleApiError(err, '原価予測の更新に失敗しました。')
@@ -34,7 +37,7 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
     <div class="mb-6">
       <UiForecastFormCosts v-model="costs" :loading="apiFetching" />
     </div>
-
+    {{ costs.id }}
     <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
       <UiForecastFormMaterials v-model="materials" />
 

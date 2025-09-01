@@ -24,22 +24,21 @@ console.log(formData)
           label="月初材料棚卸高"
           class="lg:border-l lg:border-r border-t"
         />
-        <!-- <UiFormRowDisplay
-          v-model="formData.material.purchased"
+        <UiFormRowDisplay
+          v-model="formData.debitsAmount"
           append-text="円"
           label="材料仕入（現場）"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowTextField
-          v-model="formData.material.purchasedForInventory"
+          v-model="formData.stockAmount"
           :required="true"
           label="材料仕入（在庫/バルク）"
           tooltip="材料仕入（在庫/バルク）を入力"
           append-text="円"
           placeholder="例: 123"
           class="lg:border-l lg:border-r border-t"
-        /> -->
-
+        />
         <UiFormRowDisplay
           v-model="formData.unpaidAmount"
           append-text="円"

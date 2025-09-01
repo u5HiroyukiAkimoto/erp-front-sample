@@ -14,7 +14,7 @@ const router = useRouter()
 
 const forecastStore = useForecastStore()
 const {
-  fetchForecastCosts,
+  fetchForecastsCost,
   fetchForecastsMaterial,
   fetchForecastsOutsourcing,
 } = forecastStore
@@ -30,7 +30,7 @@ const fetchForecastList = async () => {
   try {
     const query = router.currentRoute.value.query
     await Promise.all([
-      fetchForecastCosts(query),
+      fetchForecastsCost(query),
       fetchForecastsMaterial(query),
       fetchForecastsOutsourcing(query),
     ])

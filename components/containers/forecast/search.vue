@@ -11,7 +11,7 @@ const fetching = defineModel<boolean>({ default: false })
 
 const forecastStore = useForecastStore()
 const {
-  fetchForecastCosts,
+  fetchForecastsCost,
   fetchForecastsMaterial,
   fetchForecastsOutsourcing,
 } = forecastStore
@@ -61,7 +61,7 @@ const onSearch = async () => {
     })
 
     await Promise.all([
-      fetchForecastCosts(query),
+      fetchForecastsCost(query),
       fetchForecastsMaterial(query),
       fetchForecastsOutsourcing(query),
     ])

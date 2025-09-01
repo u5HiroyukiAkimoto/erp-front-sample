@@ -69,95 +69,94 @@ export const initialOutsourcingFormData: OutsourcingData = {
 
 export const useForecastStore = defineStore('forecast', () => {
   const { get, put } = useAuthenticatedFetch()
-  const costs = ref<CostData>()
-  const materials = ref<MaterialData>()
-  const outsourcings = ref<OutsourcingData>()
+  const costs = ref<CostData>({ ...initialCostFormData })
+  const materials = ref<MaterialData>({ ...initialMaterialFormData })
+  const outsourcings = ref<OutsourcingData>({ ...initialOutsourcingFormData })
 
-  const fetchForecastCosts = async (query?: LocationQuery) => {
+  const fetchForecastsCost = async (query?: LocationQuery) => {
     if (!query) return
 
-    const responseCost = await get<CostApiResponse>('/v1/cost-predictions', {
+    const responseCost = await get<CostApiResponse[]>('/v1/cost-predictions', {
       params: query,
     })
 
     costs.value = {
-      id: Number(responseCost.id),
-      departmentId: Number(responseCost.department.id),
-      departmentName: responseCost.department.name,
-      recordingDate: responseCost.recording_date,
-      materialStartWip: responseCost.material_start_wip,
-      materialCost: responseCost.material_cost,
-      materialEndWip: responseCost.material_end_wip,
-      materialCostSummary: responseCost.material_cost_summary,
-      outsourcingStartWip: responseCost.outsourcing_start_wip,
-      outsourcingCost: responseCost.outsourcing_cost,
-      outsourcingEndWip: responseCost.outsourcing_end_wip,
-      outsourcingCostSummary: responseCost.outsourcing_cost_summary,
-      laborStartWip: responseCost.labor_start_wip,
-      laborCost: responseCost.labor_cost,
-      laborEndWip: responseCost.labor_end_wip,
-      laborCostSummary: responseCost.labor_cost_summary,
-      expensesStartWip: responseCost.expenses_start_wip,
-      expensesCost: responseCost.expenses_cost,
-      expensesEndWip: responseCost.expenses_end_wip,
-      expensesCostSummary: responseCost.expenses_cost_summary,
-      totalStartWip: responseCost.total_start_wip,
-      totalCost: responseCost.total_cost,
-      totalEndWip: responseCost.total_end_wip,
-      totalCostSummary: responseCost.total_cost_summary,
-      createdAt: responseCost.created_at,
-      updatedAt: responseCost.updated_at,
+      id: Number(responseCost[0].id),
+      departmentId: Number(responseCost[0].department.id),
+      departmentName: responseCost[0].department.name,
+      recordingDate: responseCost[0].recording_date,
+      materialStartWip: responseCost[0].material_start_wip,
+      materialCost: responseCost[0].material_cost,
+      materialEndWip: responseCost[0].material_end_wip,
+      materialCostSummary: responseCost[0].material_cost_summary,
+      outsourcingStartWip: responseCost[0].outsourcing_start_wip,
+      outsourcingCost: responseCost[0].outsourcing_cost,
+      outsourcingEndWip: responseCost[0].outsourcing_end_wip,
+      outsourcingCostSummary: responseCost[0].outsourcing_cost_summary,
+      laborStartWip: responseCost[0].labor_start_wip,
+      laborCost: responseCost[0].labor_cost,
+      laborEndWip: responseCost[0].labor_end_wip,
+      laborCostSummary: responseCost[0].labor_cost_summary,
+      expensesStartWip: responseCost[0].expenses_start_wip,
+      expensesCost: responseCost[0].expenses_cost,
+      expensesEndWip: responseCost[0].expenses_end_wip,
+      expensesCostSummary: responseCost[0].expenses_cost_summary,
+      totalStartWip: responseCost[0].total_start_wip,
+      totalCost: responseCost[0].total_cost,
+      totalEndWip: responseCost[0].total_end_wip,
+      totalCostSummary: responseCost[0].total_cost_summary,
+      createdAt: responseCost[0].created_at,
+      updatedAt: responseCost[0].updated_at,
     }
   }
 
   const fetchForecastsMaterial = async (query?: LocationQuery) => {
     if (!query) return
 
-    const responseMaterial = await get<MaterialApiResponse>(
+    const responseMaterial = await get<MaterialApiResponse[]>(
       '/v1/material-predictions',
       { params: query }
     )
 
     materials.value = {
-      id: Number(responseMaterial.id),
-      departmentId: Number(responseMaterial.department.id),
-      departmentName: responseMaterial.department.name,
-      recordingDate: responseMaterial.recording_date,
-      startAmount: responseMaterial.start_amount,
-      debitsAmount: responseMaterial.debits_amount,
-      stockAmount: responseMaterial.stock_amount,
-      unpaidAmount: responseMaterial.unpaid_amount,
-      endAmount: responseMaterial.end_amount,
-      summaryAmount: responseMaterial.summary_amount,
-      createdAt: responseMaterial.created_at,
-      updatedAt: responseMaterial.updated_at,
+      id: Number(responseMaterial[0].id),
+      departmentId: Number(responseMaterial[0].department.id),
+      departmentName: responseMaterial[0].department.name,
+      recordingDate: responseMaterial[0].recording_date,
+      startAmount: responseMaterial[0].start_amount,
+      debitsAmount: responseMaterial[0].debits_amount,
+      stockAmount: responseMaterial[0].stock_amount,
+      unpaidAmount: responseMaterial[0].unpaid_amount,
+      endAmount: responseMaterial[0].end_amount,
+      summaryAmount: responseMaterial[0].summary_amount,
+      createdAt: responseMaterial[0].created_at,
+      updatedAt: responseMaterial[0].updated_at,
     }
   }
 
   const fetchForecastsOutsourcing = async (query?: LocationQuery) => {
     if (!query) return
 
-    const responseOutsourcing = await get<OutsourcingApiResponse>(
+    const responseOutsourcing = await get<OutsourcingApiResponse[]>(
       '/v1/outsourcing-predictions',
       { params: query }
     )
 
     outsourcings.value = {
-      id: Number(responseOutsourcing.id),
-      departmentId: Number(responseOutsourcing.department.id),
-      departmentName: responseOutsourcing.department.name,
-      recordingDate: responseOutsourcing.recording_date,
-      debitsAmount: responseOutsourcing.debits_amount,
-      unpaidAmount: responseOutsourcing.unpaid_amount,
-      summaryAmount: responseOutsourcing.summary_amount,
-      createdAt: responseOutsourcing.created_at,
-      updatedAt: responseOutsourcing.updated_at,
+      id: Number(responseOutsourcing[0].id),
+      departmentId: Number(responseOutsourcing[0].department.id),
+      departmentName: responseOutsourcing[0].department.name,
+      recordingDate: responseOutsourcing[0].recording_date,
+      debitsAmount: responseOutsourcing[0].debits_amount,
+      unpaidAmount: responseOutsourcing[0].unpaid_amount,
+      summaryAmount: responseOutsourcing[0].summary_amount,
+      createdAt: responseOutsourcing[0].created_at,
+      updatedAt: responseOutsourcing[0].updated_at,
     }
   }
 
-  const updateForecasts = async (costId: number, materialId: number) => {
+  const updateForecastsCost = async (costId: number) => {
     if (!costs.value) return
-    if (!materials.value) return
 
     // 原価予測
     const costData: UpdateCostRequest = {
@@ -167,6 +166,10 @@ export const useForecastStore = defineStore('forecast', () => {
       expenses_end_wip: costs.value.expensesEndWip,
     }
     await put(`/v1/cost-predictions/${costId}`, costData)
+  }
+
+  const updateForecastsMaterial = async (materialId: number) => {
+    if (!materials.value) return
 
     // 原材料
     const materialData: UpdateMaterialRequest = {
@@ -180,9 +183,10 @@ export const useForecastStore = defineStore('forecast', () => {
     costs,
     materials,
     outsourcings,
-    fetchForecastCosts,
+    fetchForecastsCost,
     fetchForecastsMaterial,
     fetchForecastsOutsourcing,
-    updateForecasts,
+    updateForecastsCost,
+    updateForecastsMaterial,
   }
 })
