@@ -64,7 +64,9 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     const payload = buildWithdrawalPayload(orderId, withdrawalDate)
 
     if (isPayloadEmpty(payload)) {
-      throw new Error('送信する未払いデータがありません。')
+      // 対象が無い場合はPOSTせず空の成功レスポンスを返す
+      const empty: ApiSuccessResponse<Record<string, unknown>> = {}
+      return empty
     }
 
     // API送信
