@@ -139,12 +139,11 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
   }
 
   /**
-   * 実際の金額を更新
+   * 実際の金額を更新（idベースで更新）
    */
-  const updateActualAmount = (index: number, actualAmount: number) => {
-    if (index >= 0 && index < unpaidDebits.value.length) {
-      unpaidDebits.value[index].actualAmount = actualAmount
-    }
+  const updateActualAmount = (id: number, actualAmount: number) => {
+    const target = unpaidDebits.value.find((u) => u.id === id)
+    if (target) target.actualAmount = actualAmount
   }
 
   return {

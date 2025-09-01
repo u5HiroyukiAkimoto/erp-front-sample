@@ -4,13 +4,10 @@ import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
-const { fetchUnpaidForWithdrawal, executeWithdrawal, updateActualAmount } =
-  unpaidWithdrawalStore
+const { fetchUnpaidForWithdrawal, updateActualAmount } = unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
-const snackbarStore = useSnackbarStore()
-const { showSuccess } = snackbarStore
-const { showError } = snackbarStore
+// 成功/エラーのトーストは本画面では未使用
 
 const route = useRoute()
 const year = route.params.year as string
@@ -39,29 +36,7 @@ const fetchUnpaidDetail = async () => {
   }
 }
 
-// 引き去り処理の実行
-const handleExecuteWithdrawal = async () => {
-  try {
-    const params = {
-      orderId: Number(orderId),
-      withdrawalDate: `${year}-${month}-01`,
-    }
-    // 当月以前の編集対象が1件もない場合は実行しない
-    const hasEditable = unpaidDebits.value.some((u) =>
-      hasUnpaidUpToSelectedMonth(u.createdAt)
-    )
-    if (!hasEditable) {
-      showError('当月以前の未払いデータがありません。')
-      return
-    }
-    await executeWithdrawal(params)
-    showSuccess('引き去り処理が完了しました。')
-    // データを再取得
-    await fetchUnpaidDetail()
-  } catch (error) {
-    handleApiError(error, '引き去り処理に失敗しました。')
-  }
-}
+// 引き去り処理の実行は親や別UIでトリガーしうるため、ここでは削除
 
 // 当月以前に作成された未払金があるかどうかをチェック
 const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
@@ -90,6 +65,5 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidWithdrawalItem[]>(
     :items="convertPersistedToUnpaidItem"
     :loading="loading"
     @update-actual-amount="updateActualAmount"
-    @submit="handleExecuteWithdrawal"
   />
 </template>

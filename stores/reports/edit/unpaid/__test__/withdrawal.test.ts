@@ -73,27 +73,23 @@ describe('useUnpaidWithdrawalStore', () => {
       expect(store.unpaidDebits).toEqual([
         {
           id: 1,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 100, name: '株式会社テスト' },
+          payeeName: '株式会社テスト',
           expectedAmount: 120000,
           actualAmount: 0,
           categoryId: 5,
           dueDate: '2024-01-15',
           reason: '請求書No.123',
           createdAt: '2024-01-01T00:00:00Z',
-          updatedAt: '2024-01-02T00:00:00Z',
         },
         {
           id: 2,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 101, name: '有限会社テスト' },
+          payeeName: '有限会社テスト',
           expectedAmount: 50000,
           actualAmount: 1000,
           categoryId: 6,
           dueDate: '2024-02-10',
           reason: '請求書No.124',
           createdAt: '2024-02-01T00:00:00Z',
-          updatedAt: '2024-02-02T00:00:00Z',
         },
       ])
     })
@@ -104,39 +100,33 @@ describe('useUnpaidWithdrawalStore', () => {
       store.unpaidDebits = [
         {
           id: 1,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 100, name: '株式会社テスト' },
+          payeeName: '株式会社テスト',
           expectedAmount: 120000,
           actualAmount: 123.9, // 小数点は切り捨て
           categoryId: 5,
           dueDate: '2024-01-15', // 対象（2024-03-01 の1ヶ月前以前）
           reason: '請求書No.123',
           createdAt: '2024-01-01T00:00:00Z',
-          updatedAt: '2024-01-02T00:00:00Z',
         },
         {
           id: 2,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 101, name: '有限会社テスト' },
+          payeeName: '有限会社テスト',
           expectedAmount: 50000,
           actualAmount: Number.POSITIVE_INFINITY, // 非有限 -> 0
           categoryId: 6,
           dueDate: '2024-02-10', // 対象
           reason: '請求書No.124',
           createdAt: '2024-02-01T00:00:00Z',
-          updatedAt: '2024-02-02T00:00:00Z',
         },
         {
           id: 3,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 102, name: 'テスト商事' },
+          payeeName: 'テスト商事',
           expectedAmount: 70000,
           actualAmount: 1111,
           categoryId: 7,
           dueDate: '2024-03-05', // 対象外
           reason: '請求書No.125',
           createdAt: '2024-03-01T00:00:00Z',
-          updatedAt: '2024-03-02T00:00:00Z',
         },
       ]
       mockPost.mockResolvedValue({ ok: true })
@@ -162,15 +152,13 @@ describe('useUnpaidWithdrawalStore', () => {
       store.unpaidDebits = [
         {
           id: 99,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 199, name: 'その他' },
+          payeeName: 'その他',
           expectedAmount: 1000,
           actualAmount: 500,
           categoryId: 1,
           dueDate: '2024-03-15', // 2024-03 は対象外
           reason: '',
           createdAt: '2024-03-01',
-          updatedAt: '2024-03-01',
         },
       ]
 
@@ -185,25 +173,23 @@ describe('useUnpaidWithdrawalStore', () => {
   })
 
   describe('updateActualAmount', () => {
-    it('指定indexの actualAmount を更新する（範囲チェック込み）', () => {
+    it('指定idの actualAmount を更新する（存在チェック込み）', () => {
       store.unpaidDebits = [
         {
           id: 1,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 100, name: '株式会社テスト' },
+          payeeName: '株式会社テスト',
           expectedAmount: 120000,
           actualAmount: 0,
           categoryId: 5,
           dueDate: '2024-01-15',
           reason: '',
           createdAt: '2024-01-01',
-          updatedAt: '2024-01-01',
         },
       ]
-      store.updateActualAmount(0, 5000)
+      store.updateActualAmount(1, 5000)
       expect(store.unpaidDebits[0].actualAmount).toBe(5000)
 
-      // 範囲外は何もしない
+      // 存在しないidは何もしない
       store.updateActualAmount(2, 9999)
       expect(store.unpaidDebits[0].actualAmount).toBe(5000)
     })
@@ -214,15 +200,13 @@ describe('useUnpaidWithdrawalStore', () => {
       store.unpaidDebits = [
         {
           id: 1,
-          order: { id: 10, code: 'O-001', name: '案件A' },
-          payee: { id: 100, name: '株式会社テスト' },
+          payeeName: '株式会社テスト',
           expectedAmount: 120000,
           actualAmount: 0,
           categoryId: 5,
           dueDate: '2024-01-15',
           reason: '',
           createdAt: '2024-01-01',
-          updatedAt: '2024-01-01',
         },
       ]
 

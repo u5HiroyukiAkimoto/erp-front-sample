@@ -12,19 +12,17 @@ withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
-  updateActualAmount: [index: number, actualAmount: number]
-  submit: []
-  cancel: []
+  updateActualAmount: [id: number, actualAmount: number]
 }>()
 
-// 個別項目を更新
-const updateActualAmount = (index: number, actualAmount: string | number) => {
+// 個別項目を更新（idベースで通知）
+const updateActualAmount = (id: number, actualAmount: string | number) => {
   const numericAmount =
     typeof actualAmount === 'string'
       ? parseFloat(actualAmount) || 0
       : actualAmount
 
-  emit('updateActualAmount', index, numericAmount)
+  emit('updateActualAmount', id, numericAmount)
 }
 </script>
 
@@ -83,7 +81,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
                 type="number"
                 :min="0"
                 hide-details
-                @update:model-value="updateActualAmount(index, $event)"
+                @update:model-value="updateActualAmount(item.id, $event)"
               />
             </template>
             <template v-else>
