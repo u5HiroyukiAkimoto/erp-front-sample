@@ -6,7 +6,7 @@ import type { SearchConditions } from '~/components/containers/forecast/types/se
 const formatDateValue = (
   value: string | Date | undefined
 ): string | undefined => {
-  return value ? dayjs(value).format('YYYY-MM') : undefined
+  return value ? dayjs(value).format('YYYY-MM-DD') : undefined
 }
 
 export const useForecastSearchQuery = () => {
@@ -22,7 +22,7 @@ export const useForecastSearchQuery = () => {
       query['recording-date'] &&
       typeof query['recording-date'] === 'string'
     ) {
-      const date = dayjs(query['recording-date'], 'YYYY-MM')
+      const date = dayjs(query['recording-date'], 'YYYY-MM-DD')
       if (date.isValid()) {
         searchConditions.value.recordingDate = date.toDate()
       }

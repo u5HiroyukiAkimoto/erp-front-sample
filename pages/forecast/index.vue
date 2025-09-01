@@ -13,7 +13,11 @@ const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const forecastStore = useForecastStore()
-const { fetchForecasts } = forecastStore
+const {
+  fetchForecastCosts,
+  fetchForecastsMaterial,
+  fetchForecastsOutsourcing,
+} = forecastStore
 
 const fetching = ref(false)
 
@@ -24,8 +28,12 @@ onMounted(async () => {
 const fetchForecastList = async () => {
   fetching.value = true
   try {
-    // クエリパラメータがあればそれを渡す
-    await fetchForecasts(router.currentRoute.value.query)
+    const query = router.currentRoute.value.query
+    await Promise.all([
+      fetchForecastCosts(query),
+      fetchForecastsMaterial(query),
+      fetchForecastsOutsourcing(query),
+    ])
   } catch (err) {
     handleApiError(err, '原価予測の取得に失敗しました。')
   } finally {

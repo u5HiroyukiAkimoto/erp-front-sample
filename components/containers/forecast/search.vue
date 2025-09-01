@@ -10,7 +10,11 @@ const route = useRoute()
 const fetching = defineModel<boolean>({ default: false })
 
 const forecastStore = useForecastStore()
-const { fetchForecasts } = forecastStore
+const {
+  fetchForecastCosts,
+  fetchForecastsMaterial,
+  fetchForecastsOutsourcing,
+} = forecastStore
 
 const searchConditions = ref<SearchConditions>({
   recordingDate: '',
@@ -55,7 +59,12 @@ const onSearch = async () => {
     router.push({
       query,
     })
-    await fetchForecasts(query)
+
+    await Promise.all([
+      fetchForecastCosts(query),
+      fetchForecastsMaterial(query),
+      fetchForecastsOutsourcing(query),
+    ])
   } catch (err) {
     handleApiError(err, '原価予測の検索に失敗しました。')
   }
