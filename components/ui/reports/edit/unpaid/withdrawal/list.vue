@@ -90,7 +90,7 @@ const updateReason = (id: number, reason: string) => {
               />
             </template>
             <template v-else>
-              {{ (item.actualAmount ?? 0).toLocaleString() }}
+              {{ item.actualAmount ? item.actualAmount.toLocaleString() : '-' }}
             </template>
           </div>
         </v-col>
