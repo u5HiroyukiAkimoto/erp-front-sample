@@ -14,6 +14,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   // State
   const unpaidDebits = ref<WithdrawalUnpaidDebit[]>([])
+  const editableUnpaidDebits = ref<WithdrawalUnpaidDebit[]>([])
 
   /**
    * APIレスポンスをフロントエンド用データに変換
