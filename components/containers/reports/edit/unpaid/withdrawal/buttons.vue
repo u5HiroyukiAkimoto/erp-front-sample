@@ -3,7 +3,7 @@ import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
-const { fetchUnpaidForWithdrawal, executeWithdrawal } = unpaidWithdrawalStore
+const { executeWithdrawal } = unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
@@ -20,17 +20,6 @@ const loading = defineModel('loading', {
   default: false,
 })
 
-const fetchUnpaidDetail = async () => {
-  try {
-    const params = {
-      orderId: Number(orderId),
-    }
-    await fetchUnpaidForWithdrawal(params)
-  } catch (error) {
-    handleApiError(error, 'データの取得に失敗しました。')
-  }
-}
-
 const handleExecuteWithdrawal = async () => {
   try {
     const params = {
@@ -39,8 +28,7 @@ const handleExecuteWithdrawal = async () => {
     }
     await executeWithdrawal(params)
     showSuccess('引き去り処理が完了しました。')
-    // データを再取得
-    await fetchUnpaidDetail()
+    navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     handleApiError(error, '引き去り処理に失敗しました。')
   }

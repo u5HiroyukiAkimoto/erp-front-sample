@@ -78,14 +78,7 @@ const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
 const convertPersistedToUnpaidItem = computed<PersistedUnpaidWithdrawalItem[]>(
   () => {
     return unpaidDebits.value.map((unpaidDebit) => ({
-      id: unpaidDebit.id,
-      payeeName: unpaidDebit.payee.name,
-      expectedAmount: unpaidDebit.expectedAmount,
-      actualAmount: unpaidDebit.actualAmount,
-      categoryId: unpaidDebit.categoryId,
-      dueDate: unpaidDebit.dueDate,
-      reason: unpaidDebit.reason,
-      createdAt: unpaidDebit.createdAt,
+      ...unpaidDebit,
       isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt),
     }))
   }

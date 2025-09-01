@@ -4,7 +4,7 @@ import type {
   PayUnpaidDebitRequest,
 } from '@/stores/reports/edit/unpaid/types/api'
 import type { ApiSuccessResponse } from '@/stores/types/api'
-import type { WithdrawalUnpaidDebits } from '@/stores/reports/edit/unpaid/types/withdrawal'
+import type { WithdrawalUnpaidDebit } from '@/stores/reports/edit/unpaid/types/withdrawal'
 
 /**
  * 未払い引き去り処理用のストア
@@ -13,32 +13,23 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
   const { get, post } = useAuthenticatedFetch()
 
   // State
-  const unpaidDebits = ref<WithdrawalUnpaidDebits>([])
+  const unpaidDebits = ref<WithdrawalUnpaidDebit[]>([])
 
   /**
    * APIレスポンスをフロントエンド用データに変換
    */
   const transformApiResponse = (
     apiData: UnpaidDebitsApi
-  ): WithdrawalUnpaidDebits => {
+  ): WithdrawalUnpaidDebit[] => {
     return apiData.map((item) => ({
       id: item.id,
-      order: {
-        id: item.order.id,
-        code: item.order.code,
-        name: item.order.name,
-      },
-      payee: {
-        id: item.payee.id,
-        name: item.payee.name,
-      },
+      payeeName: item.payee.name,
       expectedAmount: item.expected_amount,
       actualAmount: item.actual_amount ?? 0,
       categoryId: item.category_id,
       dueDate: item.due_date,
       reason: item.reason,
       createdAt: item.created_at,
-      updatedAt: item.updated_at,
     }))
   }
 
