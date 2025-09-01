@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { PersistedUnpaidWithdrawalItem } from '@/components/containers/reports/edit/unpaid/withdrawal/types'
 
 type Props = {
-  items: PersistedUnpaidItem[]
+  items: PersistedUnpaidWithdrawalItem[]
   loading?: boolean
 }
 

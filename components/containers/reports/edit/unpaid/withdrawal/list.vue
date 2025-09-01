@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { PersistedUnpaidWithdrawalItem } from '@/components/containers/reports/edit/unpaid/withdrawal/types'
 import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
@@ -23,11 +23,12 @@ const loading = defineModel('loading', {
 })
 
 onMounted(async () => {
+  loading.value = true
   await fetchUnpaidDetail()
+  loading.value = false
 })
 
 const fetchUnpaidDetail = async () => {
-  loading.value = true
   try {
     const params = {
       orderId: Number(orderId),
@@ -35,8 +36,6 @@ const fetchUnpaidDetail = async () => {
     await fetchUnpaidForWithdrawal(params)
   } catch (error) {
     handleApiError(error, 'データの取得に失敗しました。')
-  } finally {
-    loading.value = false
   }
 }
 
@@ -76,24 +75,21 @@ const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
 }
 
 // 永続化データをUI表示用に変換
-const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
-  return unpaidDebits.value.map((unpaidDebit) => ({
-    id: unpaidDebit.id,
-    payeeName: unpaidDebit.payee.name,
-    expectedAmount: unpaidDebit.expectedAmount,
-    actualAmount: unpaidDebit.actualAmount,
-    payeeId: unpaidDebit.payee.id,
-    categoryId: unpaidDebit.categoryId,
-    dueDate: unpaidDebit.dueDate,
-    reason: unpaidDebit.reason,
-    isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt),
-    orderId: unpaidDebit.order.id,
-    orderCode: unpaidDebit.order.code,
-    orderName: unpaidDebit.order.name,
-    createdAt: unpaidDebit.createdAt,
-    updatedAt: unpaidDebit.updatedAt,
-  }))
-})
+const convertPersistedToUnpaidItem = computed<PersistedUnpaidWithdrawalItem[]>(
+  () => {
+    return unpaidDebits.value.map((unpaidDebit) => ({
+      id: unpaidDebit.id,
+      payeeName: unpaidDebit.payee.name,
+      expectedAmount: unpaidDebit.expectedAmount,
+      actualAmount: unpaidDebit.actualAmount,
+      categoryId: unpaidDebit.categoryId,
+      dueDate: unpaidDebit.dueDate,
+      reason: unpaidDebit.reason,
+      createdAt: unpaidDebit.createdAt,
+      isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt),
+    }))
+  }
+)
 </script>
 
 <template>
