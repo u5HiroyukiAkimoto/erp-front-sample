@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import { useUnpaidWithdrawalValidation } from '@/composables/reports/use-unpaid-withdrawal-validation'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
 const { executeWithdrawal } = unpaidWithdrawalStore
+const { validateUnpaidWithdrawalSubmit } = useUnpaidWithdrawalValidation()
 
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
@@ -63,6 +65,12 @@ const onSubmit = async () => {
   // UI無効化に加え、コンテナ層でも二重ガードして呼び出しを抑止
   if (!isEditable.value) {
     showError('当月以前の未払いデータがありません。')
+    return
+  }
+  // composableで送信前バリデーション
+  const result = validateUnpaidWithdrawalSubmit()
+  if (!result.ok) {
+    showError(result.message)
     return
   }
   await handleExecuteWithdrawal()

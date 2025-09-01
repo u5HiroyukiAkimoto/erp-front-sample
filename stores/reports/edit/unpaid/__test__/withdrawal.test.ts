@@ -133,6 +133,10 @@ describe('useUnpaidWithdrawalStore', () => {
     })
 
     it('当月以前（1ヶ月前以前）のみを対象に payload を組み立ててPOSTする', async () => {
+      // ユーザー操作を想定して対象レコードに変更フラグを付与
+      store.updateActualAmount(1, 123.9)
+      store.updateActualAmount(2, Number.POSITIVE_INFINITY)
+
       await store.executeWithdrawal({
         orderId: 10,
         withdrawalDate: '2024-03-01',
@@ -141,8 +145,8 @@ describe('useUnpaidWithdrawalStore', () => {
       expect(mockPost).toHaveBeenCalledWith('/v1/unpaid-debits/pay', {
         order_id: 10,
         unpaid_debits: [
-          { unpaid_debit_id: 1, actual_amount: 123 }, // 切り捨て
-          { unpaid_debit_id: 2, actual_amount: 0 }, // 非有限 -> 0
+          { unpaid_debit_id: 1, actual_amount: 123, reason: '請求書No.123' }, // 切り捨て
+          { unpaid_debit_id: 2, actual_amount: 0, reason: '請求書No.124' }, // 非有限 -> 0
         ],
       })
     })

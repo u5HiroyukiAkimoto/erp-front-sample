@@ -14,6 +14,9 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   // State
   const unpaidDebits = ref<WithdrawalUnpaidDebit[]>([])
+  // ユーザーが操作（金額 or 理由変更）したレコードIDを保持
+  // Set を使って重複追加を避ける（リアクティブ性は不要なため通常の変数でOK）
+  const modifiedIds = new Set<number>()
 
   /**
    * APIレスポンスをフロントエンド用データに変換
@@ -102,8 +105,8 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     return {
       order_id: orderId,
       unpaid_debits: unpaidDebits.value
-        // 編集可能判定は createdAt ベースで行う（UI と統一）
-        .filter((u) => isEditable(u.createdAt))
+        // 編集可能かつユーザーが操作したものだけ送信
+        .filter((u) => isEditable(u.createdAt) && modifiedIds.has(u.id))
         .map((u) => ({
           unpaid_debit_id: u.id,
           actual_amount: normalizeActualAmount(u.actualAmount),
@@ -137,6 +140,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const resetStore = () => {
     unpaidDebits.value = []
+    modifiedIds.clear()
   }
 
   /**
@@ -144,7 +148,10 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const updateActualAmount = (id: number, actualAmount: number) => {
     const target = unpaidDebits.value.find((u) => u.id === id)
-    if (target) target.actualAmount = actualAmount
+    if (target) {
+      target.actualAmount = actualAmount
+      modifiedIds.add(id)
+    }
   }
 
   /**
@@ -152,8 +159,17 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const updateReason = (id: number, reason: string) => {
     const target = unpaidDebits.value.find((u) => u.id === id)
-    if (target) target.reason = reason
+    if (target) {
+      target.reason = reason
+      modifiedIds.add(id)
+    }
   }
+
+  /**
+   * ユーザー操作済みの未払い一覧を取得
+   */
+  const getModifiedUnpaidDebits = () =>
+    unpaidDebits.value.filter((u) => modifiedIds.has(u.id))
 
   return {
     // State
@@ -165,5 +181,6 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     updateActualAmount,
     updateReason,
     resetStore,
+    getModifiedUnpaidDebits,
   }
 })
