@@ -7,7 +7,6 @@ const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
 const { fetchUnpaidForWithdrawal, updateActualAmount, updateReason } = unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
-// 成功/エラーのトーストは本画面では未使用
 
 const route = useRoute()
 const year = route.params.year as string

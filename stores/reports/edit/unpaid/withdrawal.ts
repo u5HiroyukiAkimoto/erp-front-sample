@@ -73,7 +73,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   /**
    * 編集可能判定関数を生成（対象月依存）
-   * 単一責務: createdAt が編集可能かのみを判定
+   * createdAt が編集可能かのみを判定
    */
   const createIsEditableByMonth = (withdrawalDate: string) => {
     const targetMonthStart = dayjs(withdrawalDate)
@@ -87,14 +87,14 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   /**
    * 金額の正規化
-   * 単一責務: 数値をAPI仕様の整数へ丸め/補正
+   * 数値をAPI仕様の整数へ丸め/補正
    */
   const normalizeActualAmount = (amount: number) =>
     Number.isFinite(amount) ? Math.trunc(amount) : 0
 
   /**
    * ペイロード構築
-   * 単一責務: ストア状態と入力からAPI用リクエストを構築
+   * ストア状態と入力からAPI用リクエストを構築
    */
   const buildWithdrawalPayload = (
     orderId: number,
@@ -116,14 +116,14 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   /**
    * ペイロード空チェック
-   * 単一責務: 未払い配列の空判定のみ
+   * 未払い配列の空判定のみ
    */
   const isPayloadEmpty = (payload: PayUnpaidDebitRequest) =>
     payload.unpaid_debits.length === 0
 
   /**
    * API送信
-   * 単一責務: リクエスト送信とレスポンス返却のみ
+   * リクエスト送信とレスポンス返却のみ
    */
   const sendWithdrawalRequest = async (
     payload: PayUnpaidDebitRequest
@@ -147,10 +147,9 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const updateActualAmount = (id: number, actualAmount: number) => {
     const target = unpaidDebits.value.find((u) => u.id === id)
-    if (target) {
-      target.actualAmount = actualAmount
-      modifiedIds.add(id)
-    }
+    if (!target) return
+    target.actualAmount = actualAmount
+    modifiedIds.add(id)
   }
 
   /**
@@ -158,10 +157,9 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const updateReason = (id: number, reason: string) => {
     const target = unpaidDebits.value.find((u) => u.id === id)
-    if (target) {
-      target.reason = reason
-      modifiedIds.add(id)
-    }
+    if (!target) return
+    target.reason = reason
+    modifiedIds.add(id)
   }
 
   /**
