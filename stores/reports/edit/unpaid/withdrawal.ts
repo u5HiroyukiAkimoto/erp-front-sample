@@ -71,13 +71,13 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
 
   /**
    * 編集可能判定関数を生成（対象月依存）
-   * 単一責務: dueDateが編集可能かのみを判定
+   * 単一責務: createdAt が編集可能かのみを判定
    */
   const createIsEditableByMonth = (withdrawalDate: string) => {
     const targetMonthStart = dayjs(withdrawalDate)
     const prevMonth = targetMonthStart.subtract(1, 'month')
-    return (dueDate: string) => {
-      const d = dayjs(dueDate)
+    return (createdAt: string) => {
+      const d = dayjs(createdAt)
       if (!d.isValid()) return false
       return d.isSame(prevMonth, 'month') || d.isBefore(prevMonth, 'month')
     }
@@ -102,7 +102,8 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     return {
       order_id: orderId,
       unpaid_debits: unpaidDebits.value
-        .filter((u) => isEditable(u.dueDate))
+        // 編集可能判定は createdAt ベースで行う（UI と統一）
+        .filter((u) => isEditable(u.createdAt))
         .map((u) => ({
           unpaid_debit_id: u.id,
           actual_amount: normalizeActualAmount(u.actualAmount),
