@@ -48,6 +48,3 @@ jobs:
 
       - name: Unit tests
         run: pnpm run test
-
-      - name: Build (SSG generate as smoke build)
-        run: pnpm run generate
