@@ -147,6 +147,14 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     if (target) target.actualAmount = actualAmount
   }
 
+  /**
+   * 理由を更新（idベースで更新）
+   */
+  const updateReason = (id: number, reason: string) => {
+    const target = unpaidDebits.value.find((u) => u.id === id)
+    if (target) target.reason = reason
+  }
+
   return {
     // State
     unpaidDebits,
@@ -155,6 +163,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
     fetchUnpaidForWithdrawal,
     executeWithdrawal,
     updateActualAmount,
+    updateReason,
     resetStore,
   }
 })

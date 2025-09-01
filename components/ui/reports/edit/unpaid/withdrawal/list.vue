@@ -13,6 +13,7 @@ withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{
   updateActualAmount: [id: number, actualAmount: number]
+  updateReason: [id: number, reason: string]
 }>()
 
 // 個別項目を更新（idベースで通知）
@@ -23,6 +24,10 @@ const updateActualAmount = (id: number, actualAmount: string | number) => {
       : actualAmount
 
   emit('updateActualAmount', id, numericAmount)
+}
+
+const updateReason = (id: number, reason: string) => {
+  emit('updateReason', id, reason)
 }
 </script>
 
@@ -117,8 +122,18 @@ const updateActualAmount = (id: number, actualAmount: string | number) => {
         <!-- 理由 -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1">
-            <v-icon icon="mdi-comment-text" color="grey" size="14" />
-            {{ item.reason }}
+            <template v-if="item.isEditable">
+              <v-text-field
+                color="primaryDark"
+                :model-value="item.reason"
+                hide-details
+                @update:model-value="updateReason(item.id, $event)"
+              />
+            </template>
+            <template v-else>
+              <v-icon icon="mdi-comment-text" color="grey" size="14" />
+              {{ item.reason }}
+            </template>
           </div>
         </v-col>
       </v-row>

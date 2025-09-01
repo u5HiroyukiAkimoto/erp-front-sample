@@ -4,7 +4,7 @@ import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
-const { fetchUnpaidForWithdrawal, updateActualAmount } = unpaidWithdrawalStore
+const { fetchUnpaidForWithdrawal, updateActualAmount, updateReason } = unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
 // 成功/エラーのトーストは本画面では未使用
@@ -63,5 +63,6 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidWithdrawalItem[]>(
     :loading
     :items="convertPersistedToUnpaidItem"
     @update-actual-amount="updateActualAmount"
+    @update-reason="updateReason"
   />
 </template>
