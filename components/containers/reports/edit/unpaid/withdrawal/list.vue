@@ -49,7 +49,7 @@ const handleExecuteWithdrawal = async () => {
     }
     // 当月以前の編集対象が1件もない場合は実行しない
     const hasEditable = unpaidDebits.value.some((u) =>
-      hasUnpaidUpToSelectedMonth(u.dueDate)
+      hasUnpaidUpToSelectedMonth(u.createdAt)
     )
     if (!hasEditable) {
       showError('当月以前の未払いデータがありません。')
@@ -64,10 +64,10 @@ const handleExecuteWithdrawal = async () => {
   }
 }
 
-// 当月以前の未払金があるかどうかをチェック
-const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
+// 当月以前に作成された未払金があるかどうかをチェック
+const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
   const targetMonthStart = dayjs(`${year}-${month}-01`)
-  const d = dayjs(dueDate)
+  const d = dayjs(createdAt)
   if (!d.isValid()) return false
   return (
     d.isSame(targetMonthStart.subtract(1, 'month'), 'month') ||
@@ -86,7 +86,7 @@ const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
     categoryId: unpaidDebit.categoryId,
     dueDate: unpaidDebit.dueDate,
     reason: unpaidDebit.reason,
-    isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.dueDate),
+    isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt),
     orderId: unpaidDebit.order.id,
     orderCode: unpaidDebit.order.code,
     orderName: unpaidDebit.order.name,
