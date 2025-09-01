@@ -107,6 +107,7 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
         .map((u) => ({
           unpaid_debit_id: u.id,
           actual_amount: normalizeActualAmount(u.actualAmount),
+          reason: u.reason,
         })),
     }
   }

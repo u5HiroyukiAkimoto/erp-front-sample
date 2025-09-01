@@ -57,6 +57,7 @@ export type UpdateUnpaidDebitRequest = CreateUnpaidDebitRequest
 type UnpaidDebit = {
   unpaid_debit_id: number
   actual_amount: number
+  reason: string
 }
 
 // 引き去り処理リクエスト型 (POST /unpaid-debits/pay)
