@@ -74,7 +74,7 @@ const constructionStatusLabel = computed(() => {
       :model-value="sbRelatedLabel"
       label="SB関連"
       tooltip="SB関連の有無を選択"
-      class="lg:border-r border-t lg:border-b"
+      class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
@@ -82,6 +82,13 @@ const constructionStatusLabel = computed(() => {
       label="担当者"
       tooltip="担当者（社員）を入力"
       class="lg:border-r border-t border-b lg:border-l"
+    />
+
+    <UiFormRowDisplay
+      :model-value="items.acceptancePlannedMonth"
+      label="検収予定月"
+      tooltip="検収予定月を入力"
+      class="lg:border-r border-t border-b"
     />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
