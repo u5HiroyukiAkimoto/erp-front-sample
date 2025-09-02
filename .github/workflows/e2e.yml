@@ -32,8 +32,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Playwright browsers
-        run: pnpm run test:e2e:install
+      - name: Install Playwright browsers and Linux deps
+        run: pnpm exec playwright install --with-deps
 
       - name: Build
         run: pnpm run generate
