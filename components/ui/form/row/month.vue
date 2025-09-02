@@ -41,7 +41,6 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
     const newDate = dayjs()
       .year(val.year)
       .month(val.month)
-      .date(1)
       .startOf('month')
       .toDate()
     modelValue.value = newDate
@@ -50,7 +49,7 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center !border-gray">
+  <div class="text-sm grid grid-cols-3 items-center border !border-gray-400">
     <!-- ラベル列 -->
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
@@ -75,7 +74,7 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
     </div>
 
     <!-- 入力列（2カラム分） -->
-    <div class="px-2 mt-4 col-span-2">
+    <div class="px-2 col-span-2">
       <VueDatePicker
         v-model="datePickerModel"
         month-picker
