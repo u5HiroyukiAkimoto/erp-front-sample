@@ -46,6 +46,7 @@ export type GetOrderResponseById = {
   order_status_id: number // 工事ステータスID
   created_at: string // 作成日時
   updated_at: string // 更新日時
+  acceptancePlannedMonth: string // 検収予定月
 }
 
 export type UpdateOrderRequestBody = {
