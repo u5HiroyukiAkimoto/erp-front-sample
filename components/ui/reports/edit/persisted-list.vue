@@ -58,9 +58,9 @@ withDefaults(defineProps<Props>(), {
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
             {{
-              item.actualAmount === null
-                ? '-'
-                : item.actualAmount.toLocaleString()
+              item.actualAmount
+                ? item.actualAmount.toLocaleString()
+                : '-'
             }}
           </div>
         </v-col>

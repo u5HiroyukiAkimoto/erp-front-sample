@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { PersistedUnpaidWithdrawalItem } from '@/components/containers/reports/edit/unpaid/withdrawal/types'
 import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
-const { fetchUnpaidForWithdrawal, executeWithdrawal, updateActualAmount } =
-  unpaidWithdrawalStore
+const { fetchUnpaidForWithdrawal, updateActualAmount, updateReason } = unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
-const snackbarStore = useSnackbarStore()
-const { showSuccess } = snackbarStore
 
 const route = useRoute()
 const year = route.params.year as string
@@ -31,7 +28,6 @@ const fetchUnpaidDetail = async () => {
   try {
     const params = {
       orderId: Number(orderId),
-      date: `${year}-${month}-01`, // YYYY-MM-DD形式で渡す
     }
     await fetchUnpaidForWithdrawal(params)
   } catch (error) {
@@ -39,26 +35,10 @@ const fetchUnpaidDetail = async () => {
   }
 }
 
-// 引き去り処理の実行
-const handleExecuteWithdrawal = async () => {
-  try {
-    const params = {
-      orderId: Number(orderId),
-      withdrawalDate: `${year}-${month}-01`,
-    }
-    await executeWithdrawal(params)
-    showSuccess('引き去り処理が完了しました。')
-    // データを再取得
-    await fetchUnpaidDetail()
-  } catch (error) {
-    handleApiError(error, '引き去り処理に失敗しました。')
-  }
-}
-
-// 当月以前の未払金があるかどうかをチェック
-const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
+// 当月以前に作成された未払金があるかどうかをチェック
+const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
   const targetMonthStart = dayjs(`${year}-${month}-01`)
-  const d = dayjs(dueDate)
+  const d = dayjs(createdAt)
   if (!d.isValid()) return false
   return (
     d.isSame(targetMonthStart.subtract(1, 'month'), 'month') ||
@@ -67,31 +47,21 @@ const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
 }
 
 // 永続化データをUI表示用に変換
-const convertPersistedToUnpaidItem = computed<PersistedUnpaidItem[]>(() => {
-  return unpaidDebits.value.map((unpaidDebit) => ({
-    id: unpaidDebit.id,
-    payeeName: unpaidDebit.payee.name,
-    expectedAmount: unpaidDebit.expectedAmount,
-    actualAmount: unpaidDebit.actualAmount,
-    payeeId: unpaidDebit.payee.id,
-    categoryId: unpaidDebit.categoryId,
-    dueDate: unpaidDebit.dueDate,
-    reason: unpaidDebit.reason,
-    isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.dueDate),
-    orderId: unpaidDebit.order.id,
-    orderCode: unpaidDebit.order.code,
-    orderName: unpaidDebit.order.name,
-    createdAt: unpaidDebit.createdAt,
-    updatedAt: unpaidDebit.updatedAt,
-  }))
-})
+const convertPersistedToUnpaidItem = computed<PersistedUnpaidWithdrawalItem[]>(
+  () => {
+    return unpaidDebits.value.map((unpaidDebit) => ({
+      ...unpaidDebit,
+      isEditable: hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt),
+    }))
+  }
+)
 </script>
 
 <template>
   <UiReportsEditUnpaidWithdrawalList
+    :loading
     :items="convertPersistedToUnpaidItem"
-    :loading="loading"
     @update-actual-amount="updateActualAmount"
-    @execute-withdrawal="handleExecuteWithdrawal"
+    @update-reason="updateReason"
   />
 </template>
