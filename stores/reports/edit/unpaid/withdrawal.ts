@@ -1,194 +1,139 @@
-import type { UnpaidDebits } from '@/stores/reports/edit/unpaid/types'
+import dayjs from 'dayjs'
 import type {
   UnpaidDebitsApi,
-  WithdrawalResponse,
+  PayUnpaidDebitRequest,
 } from '@/stores/reports/edit/unpaid/types/api'
+import type { ApiSuccessResponse } from '@/stores/types/api'
+import type { WithdrawalUnpaidDebit } from '@/stores/reports/edit/unpaid/types/withdrawal'
 
 /**
  * 未払い引き去り処理用のストア
  */
 export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
-  // eslint-disable-next-line no-unused-vars
-  const { get: _get, put: _put } = useAuthenticatedFetch()
+  const { get, post } = useAuthenticatedFetch()
 
   // State
-  const unpaidDebits = ref<UnpaidDebits>([])
-  const withdrawalLimit = ref<number | null>(null) // 引き去り処理の上限金額
+  const unpaidDebits = ref<WithdrawalUnpaidDebit[]>([])
+  // ユーザーが操作（金額 or 理由変更）したレコードIDを保持
+  // Set を使って重複追加を避ける（リアクティブ性は不要なため通常の変数でOK）
+  const modifiedIds = new Set<number>()
 
   /**
    * APIレスポンスをフロントエンド用データに変換
    */
-  const transformApiResponse = (apiData: UnpaidDebitsApi): UnpaidDebits => {
+  const transformApiResponse = (
+    apiData: UnpaidDebitsApi
+  ): WithdrawalUnpaidDebit[] => {
     return apiData.map((item) => ({
       id: item.id,
-      order: {
-        id: item.order.id,
-        code: item.order.code,
-        name: item.order.name,
-      },
-      payee: {
-        id: item.payee.id,
-        name: item.payee.name,
-        code: item.payee.code,
-      },
+      payeeName: item.payee.name,
       expectedAmount: item.expected_amount,
-      actualAmount: item.actual_amount,
-      profit: item.profit,
+      actualAmount: item.actual_amount ?? 0,
       categoryId: item.category_id,
       dueDate: item.due_date,
       reason: item.reason,
-      employeeId: item.employee_id,
-      lastName: item.last_name,
-      firstName: item.first_name,
       createdAt: item.created_at,
-      updatedAt: item.updated_at,
     }))
   }
 
   /**
    * 引き去り処理用の未払いデータを取得
    */
-  const fetchUnpaidForWithdrawal = async ({
-    orderId,
-    // eslint-disable-next-line no-unused-vars
-    date: _date,
-  }: {
-    orderId: number
-    date: string
-  }) => {
-    // TODO: 一時的なダミーデータ（API実装後に削除）
-    const dummyData: UnpaidDebitsApi = [
-      {
-        id: 1,
-        order: {
-          id: orderId,
-          code: 'ORD-001',
-          name: '◯◯ビル新築工事',
-        },
-        payee: {
-          id: 1,
-          name: '◯◯電気株式会社',
-          code: 'SUP-001',
-        },
-        expected_amount: 150000,
-        actual_amount: 140000,
-        profit: 10000,
-        category_id: 1,
-        due_date: '2025-05-01',
-        reason: '材料費の支払い遅延',
-        employee_id: 1,
-        last_name: '山田',
-        first_name: '太郎',
-        created_at: '2025-08-01T10:00:00',
-        updated_at: '2025-08-01T10:00:00',
-      },
-      {
-        id: 2,
-        order: {
-          id: orderId,
-          code: 'ORD-001',
-          name: '◯◯ビル新築工事',
-        },
-        payee: {
-          id: 2,
-          name: '◯◯建設株式会社',
-          code: 'SUP-002',
-        },
-        expected_amount: 250000,
-        actual_amount: 230000,
-        profit: 20000,
-        category_id: 2,
-        due_date: '2025-10',
-        reason: '外注費の支払い遅延',
-        employee_id: 1,
-        last_name: '山田',
-        first_name: '太郎',
-        created_at: '2025-08-01T11:00:00',
-        updated_at: '2025-08-01T11:00:00',
-      },
-      {
-        id: 3,
-        order: {
-          id: orderId,
-          code: 'ORD-001',
-          name: '◯◯ビル新築工事',
-        },
-        payee: {
-          id: 3,
-          name: '◯◯資材株式会社',
-          code: 'SUP-003',
-        },
-        expected_amount: 80000,
-        actual_amount: 75000,
-        profit: 5000,
-        category_id: 1,
-        due_date: '2025-11',
-        reason: '資材費の支払い遅延',
-        employee_id: 2,
-        last_name: '佐藤',
-        first_name: '花子',
-        created_at: '2025-08-01T12:00:00',
-        updated_at: '2025-08-01T12:00:00',
-      },
-    ]
-
-    // ダミーデータを設定
-    unpaidDebits.value = transformApiResponse(dummyData)
-
-    // TODO: ダミーの上限金額を設定（実際のAPIでは取得する）
-    withdrawalLimit.value = 500000 // 50万円の上限
-
-    // 実際のAPI呼び出し（現在はコメントアウト）
-    // const params: Record<string, unknown> = {
-    //   'order-id': orderId,
-    //   date: date, // YYYY-MM-DD形式で渡す
-    // }
-    // const response = await get<UnpaidDebitsApi>('/v1/unpaid-debits/withdrawal', {
-    //   params,
-    // })
-    // unpaidDebits.value = transformApiResponse(response)
-
-    // 上限金額も取得
-    // const limitResponse = await get<{limit: number}>('/v1/unpaid-debits/withdrawal-limit', {
-    //   params: { 'order-id': orderId }
-    // })
-    // withdrawalLimit.value = limitResponse.limit
+  const fetchUnpaidForWithdrawal = async ({ orderId }: { orderId: number }) => {
+    const params: Record<string, unknown> = {
+      'order-id': orderId,
+    }
+    const response = await get<UnpaidDebitsApi>('/v1/unpaid-debits', {
+      params,
+    })
+    unpaidDebits.value = transformApiResponse(response)
   }
 
   /**
    * 引き去り処理を実行
    */
   const executeWithdrawal = async ({
-    // eslint-disable-next-line no-unused-vars
-    orderId: _orderId,
-    // eslint-disable-next-line no-unused-vars
-    withdrawalDate: _withdrawalDate,
+    orderId,
+    // UIから渡される対象年月（編集許可判定にのみ使用）
+    withdrawalDate,
   }: {
     orderId: number
-    withdrawalDate: string
-  }): Promise<WithdrawalResponse> => {
-    // TODO: 実際のAPI呼び出し（現在はダミーレスポンス）
-    const dummyResponse: WithdrawalResponse = {
-      success: true,
-      message: '引き去り処理が正常に完了しました',
-      processed_count: 0,
+    withdrawalDate: string // YYYY-MM-01 など
+  }): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+    // ペイロードを構築
+    const payload = buildWithdrawalPayload(orderId, withdrawalDate)
+
+    if (isPayloadEmpty(payload)) {
+      // 対象が無い場合はPOSTせず空の成功レスポンスを返す
+      const empty: ApiSuccessResponse<Record<string, unknown>> = {}
+      return empty
     }
 
-    return dummyResponse
+    // API送信
+    return await sendWithdrawalRequest(payload)
+  }
 
-    // 実際のAPI呼び出し（現在はコメントアウト）
-    // const requestData: WithdrawalRequest = {
-    //   order_id: orderId,
-    //   withdrawal_date: withdrawalDate,
-    //   unpaid_debit_ids: selectedItems.value,
-    // }
-    // const response = await put<WithdrawalResponse>('/v1/unpaid-debits/withdrawal', requestData)
-    //
-    // // 引き去り処理完了後、選択をクリアしてデータを再取得
-    // selectedItems.value = []
-    // await fetchUnpaidForWithdrawal({ orderId, date: withdrawalDate })
-    //
-    // return response
+  /**
+   * 編集可能判定関数を生成（対象月依存）
+   * createdAt が編集可能かのみを判定
+   */
+  const createIsEditableByMonth = (withdrawalDate: string) => {
+    const targetMonthStart = dayjs(withdrawalDate)
+    const prevMonth = targetMonthStart.subtract(1, 'month')
+    return (createdAt: string) => {
+      const d = dayjs(createdAt)
+      if (!d.isValid()) return false
+      return d.isSame(prevMonth, 'month') || d.isBefore(prevMonth, 'month')
+    }
+  }
+
+  /**
+   * 金額の正規化
+   * 数値をAPI仕様の整数へ丸め/補正
+   */
+  const normalizeActualAmount = (amount: number) =>
+    Number.isFinite(amount) ? Math.trunc(amount) : 0
+
+  /**
+   * ペイロード構築
+   * ストア状態と入力からAPI用リクエストを構築
+   */
+  const buildWithdrawalPayload = (
+    orderId: number,
+    withdrawalDate: string
+  ): PayUnpaidDebitRequest => {
+    const isEditable = createIsEditableByMonth(withdrawalDate)
+    return {
+      order_id: orderId,
+      unpaid_debits: unpaidDebits.value
+        // 編集可能かつユーザーが操作したものだけ送信
+        .filter((u) => isEditable(u.createdAt) && modifiedIds.has(u.id))
+        .map((u) => ({
+          unpaid_debit_id: u.id,
+          actual_amount: normalizeActualAmount(u.actualAmount),
+          reason: u.reason,
+        })),
+    }
+  }
+
+  /**
+   * ペイロード空チェック
+   * 未払い配列の空判定のみ
+   */
+  const isPayloadEmpty = (payload: PayUnpaidDebitRequest) =>
+    payload.unpaid_debits.length === 0
+
+  /**
+   * API送信
+   * リクエスト送信とレスポンス返却のみ
+   */
+  const sendWithdrawalRequest = async (
+    payload: PayUnpaidDebitRequest
+  ): Promise<ApiSuccessResponse<Record<string, unknown>>> => {
+    return await post<ApiSuccessResponse<Record<string, unknown>>>(
+      '/v1/unpaid-debits/pay',
+      payload
+    )
   }
 
   /**
@@ -196,40 +141,45 @@ export const useUnpaidWithdrawalStore = defineStore('unpaidWithdrawal', () => {
    */
   const resetStore = () => {
     unpaidDebits.value = []
-    withdrawalLimit.value = null
+    modifiedIds.clear()
   }
 
   /**
-   * 実際の金額を更新
+   * 実際の金額を更新（idベースで更新）
    */
-  const updateActualAmount = (index: number, actualAmount: number) => {
-    if (index >= 0 && index < unpaidDebits.value.length) {
-      unpaidDebits.value[index].actualAmount = actualAmount
-    }
+  const updateActualAmount = (id: number, actualAmount: number) => {
+    const target = unpaidDebits.value.find((u) => u.id === id)
+    if (!target) return
+    target.actualAmount = actualAmount
+    modifiedIds.add(id)
   }
 
   /**
-   * 現在の引き去り予定金額の合計を計算
+   * 理由を更新（idベースで更新）
    */
-  const totalWithdrawalAmount = computed(() => {
-    return unpaidDebits.value.reduce(
-      (total, item) => total + item.actualAmount,
-      0
-    )
-  })
+  const updateReason = (id: number, reason: string) => {
+    const target = unpaidDebits.value.find((u) => u.id === id)
+    if (!target) return
+    target.reason = reason
+    modifiedIds.add(id)
+  }
+
+  /**
+   * ユーザー操作済みの未払い一覧を取得
+   */
+  const getModifiedUnpaidDebits = () =>
+    unpaidDebits.value.filter((u) => modifiedIds.has(u.id))
 
   return {
     // State
     unpaidDebits,
-    withdrawalLimit,
-
-    // Computed
-    totalWithdrawalAmount,
 
     // Actions
     fetchUnpaidForWithdrawal,
     executeWithdrawal,
     updateActualAmount,
+    updateReason,
     resetStore,
+    getModifiedUnpaidDebits,
   }
 })

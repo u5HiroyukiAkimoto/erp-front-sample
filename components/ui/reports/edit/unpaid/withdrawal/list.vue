@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { PersistedUnpaidWithdrawalItem } from '@/components/containers/reports/edit/unpaid/withdrawal/types'
 
 type Props = {
-  items: PersistedUnpaidItem[]
+  items: PersistedUnpaidWithdrawalItem[]
   loading?: boolean
 }
 
@@ -12,19 +12,22 @@ withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
-  updateActualAmount: [index: number, actualAmount: number]
-  submit: []
-  cancel: []
+  updateActualAmount: [id: number, actualAmount: number]
+  updateReason: [id: number, reason: string]
 }>()
 
-// 個別項目を更新
-const updateActualAmount = (index: number, actualAmount: string | number) => {
+// 個別項目を更新（idベースで通知）
+const updateActualAmount = (id: number, actualAmount: string | number) => {
   const numericAmount =
     typeof actualAmount === 'string'
       ? parseFloat(actualAmount) || 0
       : actualAmount
 
-  emit('updateActualAmount', index, numericAmount)
+  emit('updateActualAmount', id, numericAmount)
+}
+
+const updateReason = (id: number, reason: string) => {
+  emit('updateReason', id, reason)
 }
 </script>
 
@@ -66,7 +69,7 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
         <!-- 予定金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.expectedAmount.toLocaleString() }}円
+            {{ (item.expectedAmount ?? 0).toLocaleString() }}
           </div>
         </v-col>
 
@@ -79,16 +82,15 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
             <template v-if="item.isEditable">
               <v-text-field
                 color="primaryDark"
-                :model-value="item.actualAmount"
+                :model-value="item.actualAmount ?? ''"
                 type="number"
                 :min="0"
                 hide-details
-                suffix="円"
-                @update:model-value="updateActualAmount(index, $event)"
+                @update:model-value="updateActualAmount(item.id, $event)"
               />
             </template>
             <template v-else>
-              {{ item.actualAmount.toLocaleString() }}円
+              {{ item.actualAmount ? item.actualAmount.toLocaleString() : '-' }}
             </template>
           </div>
         </v-col>
@@ -113,15 +115,25 @@ const updateActualAmount = (index: number, actualAmount: string | number) => {
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1">
             <v-icon icon="mdi-calendar-clock" color="warning" size="14" />
-            {{ dayjs(item.dueDate).format('YYYY年MM月') }}
+            {{ dayjs(item.dueDate).format('YYYY/MM') }}
           </div>
         </v-col>
 
         <!-- 理由 -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1">
-            <v-icon icon="mdi-comment-text" color="grey" size="14" />
-            {{ item.reason }}
+            <template v-if="item.isEditable">
+              <v-text-field
+                color="primaryDark"
+                :model-value="item.reason"
+                hide-details
+                @update:model-value="updateReason(item.id, $event)"
+              />
+            </template>
+            <template v-else>
+              <v-icon icon="mdi-comment-text" color="grey" size="14" />
+              {{ item.reason }}
+            </template>
           </div>
         </v-col>
       </v-row>

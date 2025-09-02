@@ -15,6 +15,7 @@ export type GetReportsApiResponse = {
   profit_margin: number // 利益率
   is_done: boolean // 完了フラグ
   remarks: string // 備考
+  scheduled_inspection_date: string // 検収予定日
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }
@@ -40,6 +41,9 @@ export type GetReportsParams = {
   'order-code'?: string
   'site-id'?: string
   'is-done'?: boolean | null
+  // 検収予定日 範囲（YYYY-MM-DD形式）
+  'scheduled-inspection-start'?: string
+  'scheduled-inspection-end'?: string
 }
 
 export type PostFinanceCompletionParams = {

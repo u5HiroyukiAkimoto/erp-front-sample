@@ -65,8 +65,8 @@ const constructionStatusLabel = computed(() => {
 
     <UiFormRowDisplay
       :model-value="constructionStatusLabel"
-      label="工事の状態"
-      tooltip="工事の状態を選択"
+      label="オーダーステータス"
+      tooltip="オーダーステータスを選択"
       class="lg:border-l lg:border-r border-t"
     />
 

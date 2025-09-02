@@ -27,7 +27,7 @@ const emit = defineEmits<{
       type="submit"
       @click="emit('submit')"
     >
-      未払いを登録する
+      引き去りを登録する
     </v-btn>
   </div>
 </template>

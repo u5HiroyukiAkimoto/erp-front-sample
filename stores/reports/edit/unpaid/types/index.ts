@@ -46,3 +46,17 @@ export type CreateUnpaidForm = {
   reason: string
   isEditable: true
 }
+
+// 既存の未払いデータ
+export type ExistingUnpaidData = {
+  id: number
+  payeeId: number | null
+  payeeName: string
+  expectedAmount: number
+  actualAmount: number
+  categoryId: number
+  dueDate: string
+  reason: string
+  createdAt: string
+  isEditable: true
+}

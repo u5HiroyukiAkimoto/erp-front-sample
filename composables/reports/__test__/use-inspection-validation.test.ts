@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
-import type { InspectionFormData } from '@/stores/reports/edit/types/inspection'
+import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 
 describe('useInspectionValidation', () => {
   const { validationRules, validateInspectionForm, formatCurrency } =
@@ -38,6 +38,38 @@ describe('useInspectionValidation', () => {
         expect(validationRules.outsourcingCost(1000)).toBe(true)
       })
     })
+
+    describe('materialCumulative', () => {
+      it('負の値の場合はエラーメッセージを返す', () => {
+        expect(validationRules.materialCumulative(-100)).toBe(
+          '0以上の値を入力してください'
+        )
+      })
+
+      it('0の場合はtrueを返す', () => {
+        expect(validationRules.materialCumulative(0)).toBe(true)
+      })
+
+      it('正の値の場合はtrueを返す', () => {
+        expect(validationRules.materialCumulative(1000)).toBe(true)
+      })
+    })
+
+    describe('outsourcingCumulative', () => {
+      it('負の値の場合はエラーメッセージを返す', () => {
+        expect(validationRules.outsourcingCumulative(-100)).toBe(
+          '0以上の値を入力してください'
+        )
+      })
+
+      it('0の場合はtrueを返す', () => {
+        expect(validationRules.outsourcingCumulative(0)).toBe(true)
+      })
+
+      it('正の値の場合はtrueを返す', () => {
+        expect(validationRules.outsourcingCumulative(1000)).toBe(true)
+      })
+    })
   })
 
   describe('validateInspectionForm', () => {
@@ -45,6 +77,8 @@ describe('useInspectionValidation', () => {
       const validData: InspectionFormData = {
         materialCost: 1000,
         outsourcingCost: 2000,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(validData)
@@ -56,6 +90,8 @@ describe('useInspectionValidation', () => {
       const validData: InspectionFormData = {
         materialCost: 1000,
         outsourcingCost: 0,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(validData)
@@ -67,6 +103,8 @@ describe('useInspectionValidation', () => {
       const validData: InspectionFormData = {
         materialCost: 0,
         outsourcingCost: 2000,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(validData)
@@ -78,6 +116,8 @@ describe('useInspectionValidation', () => {
       const invalidData: InspectionFormData = {
         materialCost: 0,
         outsourcingCost: 0,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(invalidData)
@@ -91,6 +131,8 @@ describe('useInspectionValidation', () => {
       const invalidData: InspectionFormData = {
         materialCost: -100,
         outsourcingCost: 1000,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(invalidData)
@@ -102,6 +144,8 @@ describe('useInspectionValidation', () => {
       const invalidData: InspectionFormData = {
         materialCost: 1000,
         outsourcingCost: -100,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(invalidData)
@@ -113,6 +157,8 @@ describe('useInspectionValidation', () => {
       const invalidData: InspectionFormData = {
         materialCost: -100,
         outsourcingCost: -200,
+        materialCumulative: 0,
+        outsourcingCumulative: 0,
       }
 
       const result = validateInspectionForm(invalidData)

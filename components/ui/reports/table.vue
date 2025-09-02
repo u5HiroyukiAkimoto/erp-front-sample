@@ -142,6 +142,16 @@ const { isReportSelectable } = useReportsJudgement()
     <template #[`item.profitMargin`]="{ item }">
       <div class="text-right">{{ item.profitMargin.toLocaleString() }}</div>
     </template>
+
+    <template #[`item.scheduledInspectionDate`]="{ item }">
+      <div class="text-right">
+        {{
+          item.scheduledInspectionDate
+            ? $dayjs(item.scheduledInspectionDate).format('YYYY/MM')
+            : '-'
+        }}
+      </div>
+    </template>
   </v-data-table>
 
   <!-- 仕掛レコード選択不可の注意 -->

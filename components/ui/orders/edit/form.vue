@@ -77,8 +77,8 @@ const handleSubmit = () => {
       <UiFormRowRadio
         v-model="formData.constructionStatusId"
         :required="true"
-        label="工事の状態"
-        tooltip="工事の状態を選択"
+        label="オーダーステータス"
+        tooltip="オーダーステータスを選択"
         :options="CONSTRUCTION_STATUS_OPTIONS"
         class="lg:border-r border-t lg:border-l"
       />
