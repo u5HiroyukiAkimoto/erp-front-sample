@@ -16,11 +16,7 @@ type Props = {
   departmentOptions: Items[]
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  orders: () => [],
-  suppliers: () => [],
-  departmentOptions: () => [],
-})
+const props = defineProps<Props>()
 
 const searchConditions = defineModel<SearchConditions>({
   default: {
