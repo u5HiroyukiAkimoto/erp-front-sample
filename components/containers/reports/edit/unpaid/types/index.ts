@@ -27,6 +27,16 @@ export type PersistedUnpaidItem = {
   updatedAt: string
 }
 
+export type DisplayUnpaidItem = {
+  id: number
+  payeeName: string
+  expectedAmount: number
+  actualAmount: number
+  categoryId: number
+  dueDate: string
+  reason: string
+}
+
 // 新規追加用の編集可能項目
 export type NewUnpaidItem = CreateUnpaidForm & {
   isEditable: true

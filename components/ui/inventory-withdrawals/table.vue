@@ -17,7 +17,7 @@ const pageText = (page: number, itemsPerPage: number) => {
   }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
 }
 
-const { formatInventoryCategoryType } = useTableInventoryFormatters()
+const { getInventoryCategoryChip } = useTableInventoryFormatters()
 </script>
 
 <template>
@@ -47,7 +47,20 @@ const { formatInventoryCategoryType } = useTableInventoryFormatters()
     </template>
 
     <template #[`item.categoryId`]="{ item }">
-      {{ formatInventoryCategoryType(item.categoryId) }}
+      <v-chip
+        :color="getInventoryCategoryChip(item.categoryId).color"
+        size="small"
+        variant="tonal"
+        class="text-nowrap"
+      >
+        {{ getInventoryCategoryChip(item.categoryId).label }}
+      </v-chip>
+    </template>
+
+    <template #[`item.amountPreTax`]="{ item }">
+      <span class="text-nowrap text-right block">
+        {{ item.amountPreTax.toLocaleString() }}
+      </span>
     </template>
 
     <template #[`item.remarks`]="{ item }">

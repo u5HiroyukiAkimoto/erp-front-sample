@@ -77,12 +77,11 @@ const handleSubmit = () => {
       <UiFormRowRadio
         v-model="formData.constructionStatusId"
         :required="true"
-        label="工事の状態"
-        tooltip="工事の状態を選択"
+        label="オーダーステータス"
+        tooltip="オーダーステータスを選択"
         :options="CONSTRUCTION_STATUS_OPTIONS"
         class="lg:border-r border-t lg:border-l"
       />
-
 
       <UiFormRowAutocomplete
         v-model="formData.employeeId"
@@ -91,7 +90,7 @@ const handleSubmit = () => {
         tooltip="担当者を入力すると表示されます"
         placeholder="例: 田中太郎"
         :items="props.employees"
-        class="lg:border-r border-t lg:border-b"
+        class="lg:border-r border-t"
       />
 
       <UiFormRowRadio
@@ -101,6 +100,15 @@ const handleSubmit = () => {
         tooltip="SB関連工事か否かを選択してください"
         :options="SB_RELATED_WORK_OPTIONS"
         class="lg:border-r border-t border-b lg:border-l"
+      />
+
+      <UiFormRowMonth
+        v-model="formData.acceptancePlannedMonth"
+        :required="true"
+        label="検収予定月"
+        tooltip="検収予定月を入力"
+        placeholder="例: 2023/11"
+        class="lg:border-r border-t border-b"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

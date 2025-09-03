@@ -27,57 +27,16 @@ export const useReportStore = defineStore('report', () => {
       orderCode: 'order-code',
       siteId: 'site-id',
       isDone: 'is-done',
+      scheduledInspectionStart: 'scheduled-inspection-start',
+      scheduledInspectionEnd: 'scheduled-inspection-end',
     }
     queryExtraction(searchConditions, fieldMapping, params)
   }
 
-  const fetchReport = async (query?: LocationQuery) => {
-    const params: GetReportsParams = {}
-    if (query) {
-      setSearchCondition(query, params)
-    }
-
-    const response = await get<GetReportsApiResponse[]>('/v1/finances', {
-      params,
-    })
-    reports.value = response.map((report) => {
-      return {
-        id: report.id,
-        orderCode: report.order.code,
-        orderEmployeeId: report.order.employee_id,
-        orderId: report.order.id,
-        orderIsSbRelated: report.order.is_sb_related,
-        orderName: report.order.name,
-        orderStatusId: report.order.order_status_id,
-        orderProjectId: report.order.project_id,
-        orderSiteId: report.order.site_id,
-        salesAmount: report.sales_amount,
-        outsourcingCost: report.outsourcing_cost,
-        outsourcingCumulative: report.outsourcing_cumulative,
-        outsourcingUnpaid: report.outsourcing_unpaid,
-        materialCost: report.material_cost,
-        materialCumulative: report.material_cumulative,
-        materialUnpaid: report.material_unpaid,
-        recordingDate: report.recording_date,
-        profitMargin: report.profit_margin,
-        isDone: report.is_done,
-        remarks: report.remarks,
-        createdAt: report.created_at,
-        updatedAt: report.updated_at,
-      }
-    })
-  }
-
-  const fetchReportsFromSearch = async (searchConditions: SearchConditions) => {
-    const params: GetReportsParams = {}
-
-    setSearchCondition(searchConditions, params)
-
-    const response = await get<GetReportsApiResponse[]>('/v1/finances', {
-      params,
-    })
-
-    reports.value = response.map((report) => ({
+  const convertReportsList = (
+    reports: GetReportsApiResponse[]
+  ): ReportsData[] => {
+    return reports.map((report) => ({
       id: report.id,
       orderCode: report.order.code,
       orderEmployeeId: report.order.employee_id,
@@ -98,9 +57,30 @@ export const useReportStore = defineStore('report', () => {
       profitMargin: report.profit_margin,
       isDone: report.is_done,
       remarks: report.remarks,
+      scheduledInspectionDate: report.scheduled_inspection_date,
       createdAt: report.created_at,
       updatedAt: report.updated_at,
     }))
+  }
+
+  const fetchReport = async (query?: LocationQuery) => {
+    const params: GetReportsParams = {}
+    if (query) {
+      setSearchCondition(query, params)
+    }
+    const response = await get<GetReportsApiResponse[]>('/v1/finances', {
+      params,
+    })
+    reports.value = convertReportsList(response)
+  }
+
+  const fetchReportsFromSearch = async (searchConditions: SearchConditions) => {
+    const params: GetReportsParams = {}
+    setSearchCondition(searchConditions, params)
+    const response = await get<GetReportsApiResponse[]>('/v1/finances', {
+      params,
+    })
+    reports.value = convertReportsList(response)
   }
 
   const resetSelectedRecords = () => {

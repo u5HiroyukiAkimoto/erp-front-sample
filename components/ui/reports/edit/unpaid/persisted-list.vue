@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { PersistedUnpaidItem } from '@/components/containers/reports/edit/unpaid/types'
+import type { ExistingUnpaidData } from '@/stores/reports/edit/unpaid/types'
 
 type Props = {
-  items: PersistedUnpaidItem[]
+  items: ExistingUnpaidData[]
   loading?: boolean
 }
 
@@ -50,14 +50,18 @@ withDefaults(defineProps<Props>(), {
         <!-- 予定金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.expectedAmount.toLocaleString() }}円
+            {{ item.expectedAmount.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 実清算計上金額（税抜） -->
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm text-right">
-            {{ item.actualAmount.toLocaleString() }}円
+            {{
+              item.actualAmount === null
+                ? '-'
+                : item.actualAmount.toLocaleString()
+            }}
           </div>
         </v-col>
 
@@ -81,7 +85,7 @@ withDefaults(defineProps<Props>(), {
         <v-col cols="2">
           <div class="p-2 bg-gray-50 rounded text-sm flex items-center gap-1">
             <v-icon icon="mdi-calendar-clock" color="warning" size="14" />
-            {{ dayjs(item.dueDate).format('YYYY年MM月') }}
+            {{ dayjs(item.dueDate).format('YYYY/MM') }}
           </div>
         </v-col>
 

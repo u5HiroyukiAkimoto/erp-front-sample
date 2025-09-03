@@ -18,6 +18,7 @@ export const initialOrdersFormData: OrdersEditData = {
   managerName: '',
   createdAt: '',
   updatedAt: '',
+  acceptancePlannedMonth: '',
 }
 
 export const useOrderEditStore = defineStore('orderEdit', () => {
@@ -45,6 +46,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       employeeId: response.employee.id,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
+      acceptancePlannedMonth: response.acceptancePlannedMonth,
     }
   }
 

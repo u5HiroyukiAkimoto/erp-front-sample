@@ -39,7 +39,7 @@ const fetchCreditsByOrderId = async (orderId: string) => {
 }
 
 // 未成受入金受領済み金額を計算（着手金+未成受入相当額）
-const receivedAmountsSummary = computed((): ReceivedAmountsSummary => {
+const receivedAmountsSummary = computed<ReceivedAmountsSummary>(() => {
   const summary: ReceivedAmountsSummary = {
     totalReceivedAmount: 0, // 総受領済み金額
     detailedBreakdown: [],

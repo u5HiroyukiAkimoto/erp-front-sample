@@ -7,12 +7,9 @@ export type InspectionFormData = {
 
 export type Inspection = {
   id: number
-  materialCost: number
+  recordingDate: string
   outsourcingCost: number
-  constructionFinancialId: string
-  employeeId: number
-  lastName: string
-  firstName: string
-  createdAt: string
-  updatedAt: string
+  outsourcingCumulative: number
+  materialCost: number
+  materialCumulative: number
 }

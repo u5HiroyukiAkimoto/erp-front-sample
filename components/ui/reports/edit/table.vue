@@ -36,7 +36,7 @@ const editRemarks = (id: number) => {
         size="small"
         class="text-capitalize"
       >
-        {{ item.isDone ? '完了' : '未完了' }}
+        {{ item.isDone ? '完成' : '未成' }}
       </v-chip>
     </template>
 

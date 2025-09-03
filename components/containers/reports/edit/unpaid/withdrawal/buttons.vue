@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
+import { useUnpaidWithdrawalValidation } from '@/composables/reports/use-unpaid-withdrawal-validation'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
-const { fetchUnpaidForWithdrawal, executeWithdrawal } = unpaidWithdrawalStore
+const { executeWithdrawal } = unpaidWithdrawalStore
+const { validateUnpaidWithdrawalSubmit } = useUnpaidWithdrawalValidation()
 
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
+const { showError } = snackbarStore
 
 const route = useRoute()
 const year = route.params.year as string
@@ -19,18 +22,6 @@ const loading = defineModel('loading', {
   default: false,
 })
 
-const fetchUnpaidDetail = async () => {
-  try {
-    const params = {
-      orderId: Number(orderId),
-      date: `${year}-${month}-01`, // YYYY-MM-DD形式で渡す
-    }
-    await fetchUnpaidForWithdrawal(params)
-  } catch (error) {
-    handleApiError(error, 'データの取得に失敗しました。')
-  }
-}
-
 const handleExecuteWithdrawal = async () => {
   try {
     const params = {
@@ -39,17 +30,16 @@ const handleExecuteWithdrawal = async () => {
     }
     await executeWithdrawal(params)
     showSuccess('引き去り処理が完了しました。')
-    // データを再取得
-    await fetchUnpaidDetail()
+    navigateTo(`/reports/${orderId}/${year}/${month}`)
   } catch (error) {
     handleApiError(error, '引き去り処理に失敗しました。')
   }
 }
 
-// 当月以前の未払金があるかどうかをチェック
-const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
+// 当月以前に作成された未払金があるかどうかをチェック
+const hasUnpaidUpToSelectedMonth = (createdAt: string): boolean => {
   const targetMonthStart = dayjs(`${year}-${month}-01`)
-  const d = dayjs(dueDate)
+  const d = dayjs(createdAt)
   if (!d.isValid()) return false
   return (
     d.isSame(targetMonthStart.subtract(1, 'month'), 'month') ||
@@ -59,7 +49,7 @@ const hasUnpaidUpToSelectedMonth = (dueDate: string): boolean => {
 
 const isEditable = computed(() => {
   return unpaidDebits.value.some((unpaidDebit) =>
-    hasUnpaidUpToSelectedMonth(unpaidDebit.dueDate)
+    hasUnpaidUpToSelectedMonth(unpaidDebit.createdAt)
   )
 })
 
@@ -72,13 +62,24 @@ const onCancel = () => {
 }
 
 const onSubmit = async () => {
+  // UI無効化に加え、コンテナ層でも二重ガードして呼び出しを抑止
+  if (!isEditable.value) {
+    showError('当月以前の未払いデータがありません。')
+    return
+  }
+  // composableで送信前バリデーション
+  const result = validateUnpaidWithdrawalSubmit()
+  if (!result.ok) {
+    showError(result.message)
+    return
+  }
   await handleExecuteWithdrawal()
 }
 </script>
 
 <template>
   <UiReportsEditUnpaidWithdrawalButtons
-    :is-editable
+    :is-editable="isEditable"
     :loading="loading"
     @cancel="onCancel"
     @submit="onSubmit"
