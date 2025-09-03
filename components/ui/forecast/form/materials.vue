@@ -7,8 +7,6 @@ const formData = defineModel<MaterialData>({
     ...initialMaterialFormData,
   },
 })
-
-console.log(formData)
 </script>
 
 <template>

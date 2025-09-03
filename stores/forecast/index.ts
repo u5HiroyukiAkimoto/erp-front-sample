@@ -76,84 +76,114 @@ export const useForecastStore = defineStore('forecast', () => {
   const outsourcings = ref<OutsourcingData>({ ...initialOutsourcingFormData })
 
   const fetchForecastsCost = async (query?: LocationQuery) => {
-    if (!query) return
+    if (!query || Object.keys(query).length === 0) {
+      costs.value = { ...initialCostFormData }
+      return
+    }
 
     const responseCost = await get<CostApiResponse[]>('/v1/cost-predictions', {
       params: query,
     })
 
+    if (!responseCost.length) {
+      costs.value = { ...initialCostFormData }
+      throw new Error('原価予測データが存在しません')
+    }
+
+    const cost = responseCost[0]
+
     costs.value = {
-      id: Number(responseCost[0].id),
-      departmentId: Number(responseCost[0].department.id),
-      departmentName: responseCost[0].department.name,
-      recordingDate: responseCost[0].recording_date,
-      materialStartWip: responseCost[0].material_start_wip,
-      materialCost: responseCost[0].material_cost,
-      materialEndWip: responseCost[0].material_end_wip,
-      materialCostSummary: responseCost[0].material_cost_summary,
-      outsourcingStartWip: responseCost[0].outsourcing_start_wip,
-      outsourcingCost: responseCost[0].outsourcing_cost,
-      outsourcingEndWip: responseCost[0].outsourcing_end_wip,
-      outsourcingCostSummary: responseCost[0].outsourcing_cost_summary,
-      laborStartWip: responseCost[0].labor_start_wip,
-      laborCost: responseCost[0].labor_cost,
-      laborEndWip: responseCost[0].labor_end_wip,
-      laborCostSummary: responseCost[0].labor_cost_summary,
-      expensesStartWip: responseCost[0].expenses_start_wip,
-      expensesCost: responseCost[0].expenses_cost,
-      expensesEndWip: responseCost[0].expenses_end_wip,
-      expensesCostSummary: responseCost[0].expenses_cost_summary,
-      totalStartWip: responseCost[0].total_start_wip,
-      totalCost: responseCost[0].total_cost,
-      totalEndWip: responseCost[0].total_end_wip,
-      totalCostSummary: responseCost[0].total_cost_summary,
-      createdAt: responseCost[0].created_at,
-      updatedAt: responseCost[0].updated_at,
+      id: Number(cost.id),
+      departmentId: Number(cost.department.id),
+      departmentName: cost.department.name,
+      recordingDate: cost.recording_date,
+      materialStartWip: cost.material_start_wip,
+      materialCost: cost.material_cost,
+      materialEndWip: cost.material_end_wip,
+      materialCostSummary: cost.material_cost_summary,
+      outsourcingStartWip: cost.outsourcing_start_wip,
+      outsourcingCost: cost.outsourcing_cost,
+      outsourcingEndWip: cost.outsourcing_end_wip,
+      outsourcingCostSummary: cost.outsourcing_cost_summary,
+      laborStartWip: cost.labor_start_wip,
+      laborCost: cost.labor_cost,
+      laborEndWip: cost.labor_end_wip,
+      laborCostSummary: cost.labor_cost_summary,
+      expensesStartWip: cost.expenses_start_wip,
+      expensesCost: cost.expenses_cost,
+      expensesEndWip: cost.expenses_end_wip,
+      expensesCostSummary: cost.expenses_cost_summary,
+      totalStartWip: cost.total_start_wip,
+      totalCost: cost.total_cost,
+      totalEndWip: cost.total_end_wip,
+      totalCostSummary: cost.total_cost_summary,
+      createdAt: cost.created_at,
+      updatedAt: cost.updated_at,
     }
   }
 
   const fetchForecastsMaterial = async (query?: LocationQuery) => {
-    if (!query) return
+    if (!query || Object.keys(query).length === 0) {
+      materials.value = { ...initialMaterialFormData }
+      return
+    }
 
     const responseMaterial = await get<MaterialApiResponse[]>(
       '/v1/material-predictions',
       { params: query }
     )
 
+    if (!responseMaterial.length) {
+      materials.value = { ...initialMaterialFormData }
+      throw new Error('原価予測データが存在しません')
+    }
+
+    const material = responseMaterial[0]
+
     materials.value = {
-      id: Number(responseMaterial[0].id),
-      departmentId: Number(responseMaterial[0].department.id),
-      departmentName: responseMaterial[0].department.name,
-      recordingDate: responseMaterial[0].recording_date,
-      startAmount: responseMaterial[0].start_amount,
-      debitsAmount: responseMaterial[0].debits_amount,
-      stockAmount: responseMaterial[0].stock_amount,
-      unpaidAmount: responseMaterial[0].unpaid_amount,
-      endAmount: responseMaterial[0].end_amount,
-      summaryAmount: responseMaterial[0].summary_amount,
-      createdAt: responseMaterial[0].created_at,
-      updatedAt: responseMaterial[0].updated_at,
+      id: Number(material.id),
+      departmentId: Number(material.department.id),
+      departmentName: material.department.name,
+      recordingDate: material.recording_date,
+      startAmount: material.start_amount,
+      debitsAmount: material.debits_amount,
+      stockAmount: material.stock_amount,
+      unpaidAmount: material.unpaid_amount,
+      endAmount: material.end_amount,
+      summaryAmount: material.summary_amount,
+      createdAt: material.created_at,
+      updatedAt: material.updated_at,
     }
   }
 
   const fetchForecastsOutsourcing = async (query?: LocationQuery) => {
-    if (!query) return
+    if (!query || Object.keys(query).length === 0) {
+      outsourcings.value = { ...initialOutsourcingFormData }
+      return
+    }
 
     const responseOutsourcing = await get<OutsourcingApiResponse[]>(
       '/v1/outsourcing-predictions',
       { params: query }
     )
 
+    if (!responseOutsourcing.length) {
+      outsourcings.value = { ...initialOutsourcingFormData }
+      throw new Error('原価予測データが存在しません')
+    }
+
+    const outsourcing = responseOutsourcing[0]
+
     outsourcings.value = {
-      id: Number(responseOutsourcing[0].id),
-      departmentId: Number(responseOutsourcing[0].department.id),
-      departmentName: responseOutsourcing[0].department.name,
-      recordingDate: responseOutsourcing[0].recording_date,
-      debitsAmount: responseOutsourcing[0].debits_amount,
-      unpaidAmount: responseOutsourcing[0].unpaid_amount,
-      summaryAmount: responseOutsourcing[0].summary_amount,
-      createdAt: responseOutsourcing[0].created_at,
-      updatedAt: responseOutsourcing[0].updated_at,
+      id: Number(outsourcing.id),
+      departmentId: Number(outsourcing.department.id),
+      departmentName: outsourcing.department.name,
+      recordingDate: outsourcing.recording_date,
+      debitsAmount: outsourcing.debits_amount,
+      unpaidAmount: outsourcing.unpaid_amount,
+      summaryAmount: outsourcing.summary_amount,
+      createdAt: outsourcing.created_at,
+      updatedAt: outsourcing.updated_at,
     }
   }
 
