@@ -78,7 +78,7 @@ const resetForm = () => {
         <UiFormTextField
           v-model="searchConditions.branchCode"
           label="支社名/支店名"
-          tooltip="支社名または支店名を入力してください"
+          tooltip="拠点名を入力してください。"
           placeholder="支社名または支店名を入力"
         />
       </v-col>
@@ -88,7 +88,7 @@ const resetForm = () => {
         <UiFormAutocomplete
           v-model="searchConditions.departmentId"
           label="所属部署"
-          tooltip="所属部署を選択してください"
+          tooltip="部門名を入力、選択してください。"
           :items="props.departmentOptions"
           placeholder="所属部署を選択"
         />
@@ -99,7 +99,7 @@ const resetForm = () => {
         <UiFormTextField
           v-model="searchConditions.projectName"
           label="プロジェクト名"
-          tooltip="プロジェクト名を入力してください"
+          tooltip="プロジェクト名を入力してください。"
           placeholder="プロジェクト名を入力"
         />
       </v-col>
@@ -112,7 +112,7 @@ const resetForm = () => {
           :chips="true"
           :multiple="true"
           label="オーダーID/物件ID"
-          tooltip="オーダーIDまたは物件IDを選択してください"
+          tooltip="工事、保守を問わず、入出金管理を行う1つ1つの案件管理用のコードを入力してください。部分一致で検索可、複数検索可。"
           placeholder="オーダーを選択してください"
         />
       </v-col>
@@ -125,8 +125,8 @@ const resetForm = () => {
           :label="searchConditions.tab === 'credits' ? '顧客' : '取引先'"
           :tooltip="
             searchConditions.tab === 'credits'
-              ? '顧客を選択してください'
-              : '取引先を選択してください'
+              ? '顧客名を入力してください。'
+              : '取引先名を入力してください。'
           "
           :placeholder="
             searchConditions.tab === 'credits'
@@ -141,7 +141,7 @@ const resetForm = () => {
         <UiFormTextField
           v-model="searchConditions.orderName"
           label="工事名"
-          tooltip="工事名を入力してください"
+          tooltip="工事や業務の名称を入力してください。部分一致で検索が可能で、登録済みの工事名の候補が表示されます。文字数は50文字程度まで入力可能です。"
           placeholder="工事名を入力"
         />
       </v-col>
@@ -151,7 +151,11 @@ const resetForm = () => {
         <UiFormTextField
           v-model="searchConditions.categoryName"
           label="科目名"
-          tooltip="科目名を入力してください"
+          :tooltip="
+            searchConditions.tab === 'debits'
+              ? '外注・材料・立替金のいずれかを入力してください。'
+              : '科目名を入力してください。'
+          "
           placeholder="科目名を入力"
         />
       </v-col>
@@ -162,7 +166,7 @@ const resetForm = () => {
           v-model:start="searchConditions.createdStart"
           v-model:end="searchConditions.createdEnd"
           label="作成日"
-          tooltip="作成日を選択してください"
+          tooltip="システムに登録した日を入力して下い。"
         />
       </v-col>
 
@@ -172,7 +176,7 @@ const resetForm = () => {
           v-model:start="searchConditions.recordingStart"
           v-model:end="searchConditions.recordingEnd"
           label="計上期間"
-          tooltip="計上期間を選択してください"
+          tooltip="売上、支払情報の計上月を入力してください。"
           start-placeholder="開始月を選択"
           end-placeholder="終了月を選択"
         />
@@ -183,7 +187,7 @@ const resetForm = () => {
         <UiFormSelect
           v-model="searchConditions.isSbRelated"
           label="SB関連工事か否か"
-          tooltip="SB関連工事か否かを選択してください"
+          tooltip="SB関連の工事であるかを選択してください。"
           :items="IS_SB_RELATED_TYPE_OPTIONS"
           placeholder="SB関連工事か否かを選択"
         />
@@ -195,7 +199,13 @@ const resetForm = () => {
           v-model:min-value="searchConditions.amountMin"
           v-model:max-value="searchConditions.amountMax"
           label="金額範囲"
-          tooltip="金額範囲を入力してください"
+          :tooltip="
+            searchConditions.tab === 'credits'
+              ? '売上額について範囲検索ができます。'
+              : searchConditions.tab === 'debits'
+              ? '支払額について範囲検索ができます。'
+              : '支払額や売上額について範囲検索ができます。'
+          "
         />
       </v-col>
 
@@ -205,7 +215,7 @@ const resetForm = () => {
           <UiFormTextField
             v-model="searchConditions.branchCode"
             label="枝番号"
-            tooltip="枝番号を入力してください"
+            tooltip="同一のオーダーIDに対して複数の入金がある際に入力してください。"
             placeholder="枝番号を入力"
           />
         </v-col>
@@ -218,7 +228,7 @@ const resetForm = () => {
           <UiFormDate
             v-model="searchConditions.debitsDate"
             label="支払予定日"
-            tooltip="支払予定日を選択してください"
+            tooltip="支払予定日を入力してください。"
             placeholder="支払予定日を選択"
           />
         </v-col>
@@ -228,7 +238,7 @@ const resetForm = () => {
           <UiFormSelect
             v-model="searchConditions.paymentMethod"
             label="支払方法"
-            tooltip="支払方法を選択してください"
+            tooltip="支払方法を選択してください。"
             :items="PAYMENT_METHOD_OPTIONS"
             placeholder="支払方法を選択"
           />
@@ -240,7 +250,7 @@ const resetForm = () => {
         <UiFormTextField
           v-model="searchConditions.remarks"
           label="備考"
-          tooltip="備考を入力してください"
+          tooltip="備考に該当する検索文字列が存在する場合のみ表示されます。"
           rows="2"
           placeholder="備考を入力"
         />
