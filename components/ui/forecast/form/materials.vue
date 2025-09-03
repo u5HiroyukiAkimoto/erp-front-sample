@@ -30,7 +30,7 @@ console.log(formData)
           label="材料仕入（現場）"
           class="lg:border-l lg:border-r border-t"
         />
-        <UiFormRowTextField
+        <UiFormRowNumberField
           v-model="formData.stockAmount"
           :required="true"
           label="材料仕入（在庫/バルク）"
@@ -45,7 +45,7 @@ console.log(formData)
           label="未払 材料費"
           class="lg:border-l lg:border-r border-t"
         />
-        <UiFormRowTextField
+        <UiFormRowNumberField
           v-model="formData.endAmount"
           :required="true"
           label="月末材料棚卸高"

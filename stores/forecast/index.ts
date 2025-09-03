@@ -8,6 +8,8 @@ import type {
   CostApiResponse,
   MaterialApiResponse,
   OutsourcingApiResponse,
+  UpdateCostRequest,
+  UpdateMaterialRequest,
 } from '@/stores/forecast/types/api'
 
 // 連絡表の初期データ
