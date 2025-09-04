@@ -38,12 +38,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
       typeof error === 'object' && error !== null
         ? (error as MaybeHttpError)
         : {}
-    const msg =
-      typeof errObj.message === 'string'
-        ? errObj.message
-        : errObj.message
-        ? String(errObj.message)
-        : ''
+    const msg = errObj.message != null ? String(errObj.message) : ''
     const status = errObj.status ?? errObj.statusCode
     const isAuthError =
       status === 401 ||
