@@ -66,7 +66,7 @@ export type OutsourcingData = {
   summaryAmount: number // 当月発生外注費
 
   createdAt: string // 作成日時（ISO8601形式）
-  updatedAt: string // 更新日時（ISO8601形式
+  updatedAt: string // 更新日時（ISO8601形式）
 }
 
 export type ForecastFormData = Omit<CostData, 'id' | 'createdAt' | 'updatedAt'>
