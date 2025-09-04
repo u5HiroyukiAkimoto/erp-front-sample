@@ -44,7 +44,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
       status === 401 ||
       /401/.test(msg) ||
       msg.includes('認証') ||
-      msg.includes('Failed to fetch')
+      msg.includes('Failed to fetch') ||
+      /unauthorized/i.test(msg)
 
     if (isAuthError) {
       // クッキー削除 & ログイン画面へ（logout 内で navigateTo('/login') 実行）
