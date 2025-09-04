@@ -40,6 +40,16 @@ const fetchForecastList = async () => {
     fetching.value = false
   }
 }
+
+const isSearch = computed(() => {
+  const { costs, materials, outsourcings } = forecastStore
+  // costs の id が 0 のままなら初期値
+  return (
+    costs.id !== initialCostFormData.id ||
+    materials.id !== initialMaterialFormData.id ||
+    outsourcings.id !== initialOutsourcingFormData.id
+  )
+})
 </script>
 
 <template>
@@ -57,7 +67,16 @@ const fetchForecastList = async () => {
       </div>
 
       <div class="mb-4">
-        <ContainersForecastForm v-model="fetching" />
+        <v-alert
+          v-if="!isSearch"
+          text="該当する対象年月と部署名で検索してください。"
+          type="warning"
+          variant="tonal"
+        />
+      </div>
+
+      <div class="mb-4">
+        <ContainersForecastForm v-if="isSearch" v-model="fetching" />
       </div>
     </v-card-item>
   </v-card>
