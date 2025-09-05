@@ -3,18 +3,6 @@ name: PR Smoke
 on:
   pull_request:
     types: [opened, synchronize]
-    paths:
-      - 'components/**'
-      - 'pages/**'
-      - 'composables/**'
-      - 'middleware/**'
-      - 'stores/**'
-      - 'layouts/**'
-      - 'assets/**'
-      - 'public/**'
-      - 'plugins/**'
-      - 'app.vue'
-      - 'nuxt.config.ts'
   workflow_dispatch: {}
 
 concurrency:
