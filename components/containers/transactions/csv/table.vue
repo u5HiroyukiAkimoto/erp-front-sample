@@ -14,7 +14,6 @@ const isModalOpen = ref(false)
 const isCredit = ref(true)
 const creditData = ref<TransactionCreditFormData | null>(null)
 
-// ✅ CsvItem → TransactionsTableItem に変換
 const tableItems = computed<TransactionsTableItem[]>(() =>
   items.value.map((row, idx) => ({
     id: String(idx + 1),
@@ -104,7 +103,6 @@ const tableItems = computed<TransactionsTableItem[]>(() =>
   }))
 )
 
-// ✅ 行クリックでモーダルにデータを渡す
 const onClickRow = (item: TransactionsTableItem) => {
   console.log('クリックされた行:', item)
 
