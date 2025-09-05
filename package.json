@@ -3,10 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build-dev": "nuxt generate --dotenv .env.development",
-    "build-stg": "nuxt generate --dotenv .env.staging",
-    "build-prod": "nuxt generate --dotenv .env.production",
     "dev": "nuxt dev --dotenv .env.development",
+    "generate:stg": "nuxt generate --dotenv .env.staging",
     "generate": "nuxt generate --dotenv .env.production",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",

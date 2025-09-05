@@ -41,7 +41,12 @@ jobs:
         run: pnpm run test
 
       - name: Nuxt SSG（静的サイト生成）
+        if: ${{ github.event.inputs.environment == 'production' }}
         run: pnpm run generate
+
+      - name: Nuxt SSG（静的サイト生成・staging）
+        if: ${{ github.event.inputs.environment == 'staging' }}
+        run: pnpm run generate:stg
 
       #====================
       # AWS 認証
