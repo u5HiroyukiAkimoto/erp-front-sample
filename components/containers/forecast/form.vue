@@ -17,18 +17,6 @@ const { costs, materials, outsourcings } = storeToRefs(forecastStore)
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
-// 初期データとの差分チェック
-const isFormChanged = computed(() => {
-  return (
-    costs.value.laborCost !== initialCostFormData.laborCost ||
-    costs.value.expensesCost !== initialCostFormData.expensesCost ||
-    costs.value.laborEndWip !== initialCostFormData.laborEndWip ||
-    costs.value.expensesEndWip !== initialCostFormData.expensesEndWip ||
-    materials.value.stockAmount !== initialMaterialFormData.stockAmount ||
-    materials.value.endAmount !== initialMaterialFormData.endAmount
-  )
-})
-
 const onSubmit = async () => {
   const validationCostResult = validateCostData(costs.value)
   const validationMaterialResult = validateMaterialData(materials.value)
@@ -71,9 +59,7 @@ const onSubmit = async () => {
     </div>
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-      <v-btn :disabled="isFormChanged" color="primaryDark" type="submit">
-        連絡表を更新する
-      </v-btn>
+      <v-btn color="primaryDark" type="submit"> 連絡表を更新する </v-btn>
     </div>
   </form>
 </template>
