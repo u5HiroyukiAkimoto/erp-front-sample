@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import {
-  initialCostFormData,
-  initialMaterialFormData,
-} from '@/stores/forecast/'
-
 const { handleApiError } = useApiErrorHandling()
 const { validateCostData, validateMaterialData } = useForecastValidation()
 const snackbarStore = useSnackbarStore()
