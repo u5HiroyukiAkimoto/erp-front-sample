@@ -46,6 +46,18 @@ export default defineNuxtConfig({
   },
   telemetry: false,
   sourcemap: { client: 'hidden' },
+  vite: {
+    server: {
+      proxy: {
+        '/api': {
+          target:
+            'https://ripsrxqhz3.execute-api.ap-northeast-1.amazonaws.com/prod',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, ''),
+        },
+      },
+    },
+  },
   hooks: {
     ready: () => {
       // envの値を確認するために追加

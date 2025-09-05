@@ -12,12 +12,7 @@ type Props = {
 }
 
 type Emit = {
-  click: [
-    params: {
-      type: TransactionsTableItem['type']
-      id: TransactionsTableItem['id']
-    }
-  ]
+  'click:row': [TransactionsTableItem]
 }
 
 const { items, perPage, loading } = defineProps<Props>()
@@ -35,11 +30,7 @@ const {
 const headers = TRANSACTION_TABLE_HEADERS
 
 const onClickSelect = (e: Event, row: { item: TransactionsTableItem }) => {
-  const params: {
-    type: TransactionsTableItem['type']
-    id: TransactionsTableItem['id']
-  } = { type: row.item.type, id: `${row.item.id}` }
-  emit('click', params)
+  emit('click:row', row.item)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {
@@ -111,11 +102,15 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.creditInvoiceAmountPreTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.creditInvoiceAmountPreTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.creditInvoiceAmountPreTax)
+      }}</span>
     </template>
 
     <template #[`item.creditInvoiceAmountWithTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.creditInvoiceAmountWithTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.creditInvoiceAmountWithTax)
+      }}</span>
     </template>
 
     <template #[`item.creditTaxCategory`]="{ item }"
@@ -179,11 +174,15 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.paymentAmountPreTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.paymentAmountPreTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.paymentAmountPreTax)
+      }}</span>
     </template>
 
     <template #[`item.paymentAmountWithTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.paymentAmountWithTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.paymentAmountWithTax)
+      }}</span>
     </template>
 
     <template #[`item.paymentTaxCategory`]="{ item }"

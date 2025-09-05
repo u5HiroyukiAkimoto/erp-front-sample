@@ -1,13 +1,23 @@
 <script lang="ts" setup>
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
+import type {
+  OrderOption,
+  SupplierOption,
+  TransactionCreditFormData,
+} from '@/components/containers/transactions/types'
 
 type Props = {
   openData: TransactionCreditFormData | null
+  orders: OrderOption[]
+  suppliers: SupplierOption[]
 }
 
 const props = defineProps<Props>()
 const { openData } = toRefs(props)
 const isOpen = defineModel<boolean>('isOpen')
+
+const handleCancel = () => {
+  isOpen.value = false
+}
 </script>
 
 <template>
@@ -23,7 +33,10 @@ const isOpen = defineModel<boolean>('isOpen')
             <template v-if="openData">
               <UiTransactionsCreditForm
                 v-model="openData"
-                :is-editable="false"
+                :orders="props.orders"
+                :suppliers="props.suppliers"
+                :is-editable="true"
+                @cancel="handleCancel"
               />
             </template>
             <template v-else>
