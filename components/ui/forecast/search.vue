@@ -6,6 +6,7 @@ import type {
 
 type Props = {
   departmentOptions: DepartmentOption[]
+  disabled?: boolean
 }
 const props = defineProps<Props>()
 
@@ -47,7 +48,13 @@ const handleSubmit = () => {
         />
       </v-col>
       <v-col cols="12" md="2">
-        <v-btn color="primaryDark" width="120" class="mb-1" type="submit">
+        <v-btn
+          :disabled="props.disabled"
+          color="primaryDark"
+          width="120"
+          class="mb-1"
+          type="submit"
+        >
           検索
         </v-btn>
       </v-col>

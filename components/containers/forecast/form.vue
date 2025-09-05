@@ -1,20 +1,35 @@
 <script setup lang="ts">
-// import type { ForecastData } from '@/stores/forecast/types'
+import {
+  initialCostFormData,
+  initialMaterialFormData,
+} from '@/stores/forecast/'
 
 const { handleApiError } = useApiErrorHandling()
 const { validateCostData, validateMaterialData } = useForecastValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
-const fetching = ref(false)
 const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
 const { updateForecastsCost, updateForecastsMaterial } = forecastStore
 const { costs, materials, outsourcings } = storeToRefs(forecastStore)
 
-const onSubmit = async () => {
-  if (isSubmitting.value) return
+const fetching = defineModel<boolean>()
+const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
+// 初期データとの差分チェック
+const isFormChanged = computed(() => {
+  return (
+    costs.value.laborCost !== initialCostFormData.laborCost ||
+    costs.value.expensesCost !== initialCostFormData.expensesCost ||
+    costs.value.laborEndWip !== initialCostFormData.laborEndWip ||
+    costs.value.expensesEndWip !== initialCostFormData.expensesEndWip ||
+    materials.value.stockAmount !== initialMaterialFormData.stockAmount ||
+    materials.value.endAmount !== initialMaterialFormData.endAmount
+  )
+})
+
+const onSubmit = async () => {
   const validationCostResult = validateCostData(costs.value)
   const validationMaterialResult = validateMaterialData(materials.value)
   if (!validationCostResult.isValid || !validationMaterialResult.isValid) {
@@ -40,8 +55,6 @@ const onSubmit = async () => {
     isSubmitting.value = false
   }
 }
-
-const apiFetching = computed(() => fetching.value || isSubmitting.value)
 </script>
 
 <template>
@@ -58,7 +71,7 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
     </div>
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-      <v-btn color="primaryDark" type="submit" @click="onSubmit">
+      <v-btn :disabled="isFormChanged" color="primaryDark" type="submit">
         連絡表を更新する
       </v-btn>
     </div>

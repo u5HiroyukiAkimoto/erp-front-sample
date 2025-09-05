@@ -48,6 +48,8 @@ const departmentOptions = computed(() => {
 })
 
 const onSearch = async () => {
+  fetching.value = true
+
   try {
     const router = useRouter()
     const queryString = buildQueryParams(searchConditions.value)
@@ -67,8 +69,16 @@ const onSearch = async () => {
     ])
   } catch (err) {
     handleApiError(err, '原価予測の検索に失敗しました。')
+  } finally {
+    fetching.value = false
   }
 }
+
+const canSearch = computed(() => {
+  return !!(
+    searchConditions.value.recordingDate && searchConditions.value.departmentId
+  )
+})
 </script>
 
 <template>
@@ -76,6 +86,7 @@ const onSearch = async () => {
     <UiForecastSearch
       v-model="searchConditions"
       :department-options
+      :disabled="!canSearch"
       @submit="onSearch"
     />
   </div>

@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import {
+  initialCostFormData,
+  initialMaterialFormData,
+  initialOutsourcingFormData,
+} from '@/stores/forecast/'
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
   breadcrumbs: [
@@ -19,7 +24,7 @@ const {
   fetchForecastsOutsourcing,
 } = forecastStore
 
-const fetching = ref(false)
+const fetching = ref(true)
 
 onMounted(async () => {
   await fetchForecastList()
