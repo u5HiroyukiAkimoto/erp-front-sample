@@ -32,35 +32,35 @@ const costs = defineModel<CostData>({
         <!-- 材料費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.materialStartWip.toLocaleString() }}円
+            {{ costs.materialStartWip.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 外注費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.outsourcingStartWip.toLocaleString() }}円
+            {{ costs.outsourcingStartWip.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 労務費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.laborStartWip.toLocaleString() }}円
+            {{ costs.laborStartWip.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 経費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.expensesStartWip.toLocaleString() }}円
+            {{ costs.expensesStartWip.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 合計 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.totalStartWip.toLocaleString() }}円
+            {{ costs.totalStartWip.toLocaleString() }}
           </div>
         </v-col>
       </v-row>
@@ -74,14 +74,14 @@ const costs = defineModel<CostData>({
         <!-- 材料費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.materialCost.toLocaleString() }}円
+            {{ costs.materialCost.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 外注費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.outsourcingCost.toLocaleString() }}円
+            {{ costs.outsourcingCost.toLocaleString() }}
           </div>
         </v-col>
 
@@ -94,7 +94,6 @@ const costs = defineModel<CostData>({
               type="number"
               :min="0"
               hide-details
-              suffix="円"
             />
           </div>
         </v-col>
@@ -108,7 +107,6 @@ const costs = defineModel<CostData>({
               type="number"
               :min="0"
               hide-details
-              suffix="円"
             />
           </div>
         </v-col>
@@ -116,7 +114,7 @@ const costs = defineModel<CostData>({
         <!-- 合計 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.totalCost.toLocaleString() }}円
+            {{ costs.totalCost.toLocaleString() }}
           </div>
         </v-col>
       </v-row>
@@ -130,14 +128,14 @@ const costs = defineModel<CostData>({
         <!-- 材料費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.materialEndWip.toLocaleString() }}円
+            {{ costs.materialEndWip.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 外注費 -->
         <v-col cols="2">
           <div class="text-sm text-right">
-            {{ costs.outsourcingEndWip.toLocaleString() }}円
+            {{ costs.outsourcingEndWip.toLocaleString() }}
           </div>
         </v-col>
 
@@ -145,12 +143,11 @@ const costs = defineModel<CostData>({
         <v-col cols="2">
           <div class="text-sm text-right bg-white">
             <v-text-field
-              color="primaryDark"
               v-model="costs.laborEndWip"
+              color="primaryDark"
               type="number"
               :min="0"
               hide-details
-              suffix="円"
             />
           </div>
         </v-col>
@@ -159,12 +156,11 @@ const costs = defineModel<CostData>({
         <v-col cols="2">
           <div class="text-sm text-right bg-white">
             <v-text-field
-              color="primaryDark"
               v-model="costs.expensesEndWip"
+              color="primaryDark"
               type="number"
               :min="0"
               hide-details
-              suffix="円"
             />
           </div>
         </v-col>
@@ -172,7 +168,7 @@ const costs = defineModel<CostData>({
         <!-- 合計 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.totalEndWip.toLocaleString() }}円
+            {{ costs.totalEndWip.toLocaleString() }}
           </div>
         </v-col>
       </v-row>
@@ -188,35 +184,35 @@ const costs = defineModel<CostData>({
         <!-- 材料費 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.materialCostSummary.toLocaleString() }}円
+            {{ costs.materialCostSummary.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 外注費 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.outsourcingCostSummary.toLocaleString() }}円
+            {{ costs.outsourcingCostSummary.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 労務費 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.laborCostSummary.toLocaleString() }}円
+            {{ costs.laborCostSummary.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 経費 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.expensesCostSummary.toLocaleString() }}円
+            {{ costs.expensesCostSummary.toLocaleString() }}
           </div>
         </v-col>
 
         <!-- 合計 -->
         <v-col cols="2">
           <div class="text-right font-bold">
-            {{ costs.totalCostSummary.toLocaleString() }}円
+            {{ costs.totalCostSummary.toLocaleString() }}
           </div>
         </v-col>
       </v-row>

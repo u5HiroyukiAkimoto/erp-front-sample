@@ -18,19 +18,16 @@ const formData = defineModel<OutsourcingData>({
       <div class="flex-col lg:grid lg:grid-cols-1">
         <UiFormRowDisplay
           v-model="formData.debitsAmount"
-          append-text="円"
           label="今月支払外注費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
           v-model="formData.unpaidAmount"
-          append-text="円"
           label="未払外注費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
           v-model="formData.summaryAmount"
-          append-text="円"
           label="当月発生外注費"
           class="lg:border-l lg:border-r border-t border-b"
         />

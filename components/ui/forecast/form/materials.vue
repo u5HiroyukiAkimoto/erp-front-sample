@@ -18,13 +18,11 @@ const formData = defineModel<MaterialData>({
       <div class="flex-col lg:grid lg:grid-cols-1">
         <UiFormRowDisplay
           v-model="formData.startAmount"
-          append-text="円"
           label="月初材料棚卸高"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
           v-model="formData.debitsAmount"
-          append-text="円"
           label="材料仕入（現場）"
           class="lg:border-l lg:border-r border-t"
         />
@@ -33,13 +31,11 @@ const formData = defineModel<MaterialData>({
           :required="true"
           label="材料仕入（在庫/バルク）"
           tooltip="材料仕入（在庫/バルク）を入力"
-          append-text="円"
           placeholder="例: 123"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
           v-model="formData.unpaidAmount"
-          append-text="円"
           label="未払 材料費"
           class="lg:border-l lg:border-r border-t"
         />
@@ -48,13 +44,11 @@ const formData = defineModel<MaterialData>({
           :required="true"
           label="月末材料棚卸高"
           tooltip="月末材料棚卸高を入力"
-          append-text="円"
           placeholder="例: 123"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
           v-model="formData.summaryAmount"
-          append-text="円"
           label="当月発生 材料費"
           class="lg:border-l lg:border-r border-t border-b"
         />
