@@ -234,7 +234,6 @@ const handleUpload = async () => {
           v-model:error-message="errorMessage"
           is-simple
           :loading="isLoading"
-          @upload="handleUpload"
         />
       </v-tabs-window-item>
     </v-tabs-window>
