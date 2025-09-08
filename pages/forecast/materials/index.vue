@@ -8,7 +8,7 @@ definePageMeta({
       to: '/forecast',
     },
     {
-      title: '原価予測データ管理',
+      title: '原材料情報登録',
       to: '/forecast/materials',
     },
   ],
@@ -50,7 +50,9 @@ const isSearch = computed(() => {
   <v-card class="mb-4">
     <v-card-item>
       <v-card-title class="mb-2">
-        <span class="border-l-4 border-primary-dark pl-2 mr-2"> 原材料 </span>
+        <span class="border-l-4 border-primary-dark pl-2 mr-2">
+          原材料情報登録
+        </span>
       </v-card-title>
 
       <div class="mb-4">
