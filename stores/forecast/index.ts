@@ -192,7 +192,7 @@ export const useForecastStore = defineStore('forecast', () => {
   }
 
   const updateForecastsCost = async (costId: number) => {
-    if (!costs.value) return
+    if (costId > 0) return
 
     // 原価予測
     const costData: UpdateCostRequest = {
@@ -205,7 +205,7 @@ export const useForecastStore = defineStore('forecast', () => {
   }
 
   const updateForecastsMaterial = async (materialId: number) => {
-    if (!materials.value) return
+    if (materialId > 0) return
 
     // 原材料
     const materialData: UpdateMaterialRequest = {

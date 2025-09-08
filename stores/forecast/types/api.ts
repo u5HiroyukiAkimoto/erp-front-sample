@@ -60,7 +60,7 @@ export type OutsourcingApiResponse = {
   unpaid_amount: number // 未払外注費
   summary_amount: number // 当月発生外注費
   created_at: string // 作成日時（ISO8601形式）
-  updated_at: string // 更新日時（ISO8601形式
+  updated_at: string // 更新日時（ISO8601形式）
 }
 
 // 作成・更新のリクエスト型のベース
