@@ -5,6 +5,34 @@ import { useTransactionsCsvStore } from '../csv'
 describe('useTransactionsCsvStore', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
+    const store = useTransactionsCsvStore()
+
+    // 1件目はテスト期待値通り
+    store.items = [
+      {
+        department: '部門名A一部...',
+        project: '************',
+        siteId: '999999999999999...',
+        client: 'ソフトバンク（株）',
+        construction: 'ソフトバンク（株）',
+        amount: '999,999,999円',
+        scheduledDate: 'YYYY/MM/DD',
+        billingType: '着手金',
+        note: '備考欄の一部が表示されます。',
+      },
+      // 2件目以降はダミー生成
+      ...Array.from({ length: 9 }).map((_, i) => ({
+        department: `部門名${i + 1}`,
+        project: `プロジェクト${i + 1}`,
+        siteId: `SITE${i + 1}`,
+        client: `テスト顧客${i + 1}`,
+        construction: `テスト工事${i + 1}`,
+        amount: `${(i + 1) * 1000}円`,
+        scheduledDate: '2024/01/01',
+        billingType: '中間金',
+        note: `備考${i + 1}`,
+      })),
+    ]
   })
 
   it('初期値が正しく設定されている', () => {

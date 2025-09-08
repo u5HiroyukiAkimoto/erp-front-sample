@@ -156,15 +156,15 @@ export const useCreditStore = defineStore('credit', () => {
 
   const convertCreditCategoryToNumbers = (creditCategory: string): number[] => {
     switch (creditCategory) {
-      case '現金':
+      case 'CASH':
         return [CASH_NUM]
-      case '手形':
+      case 'BILL':
         return [NOTE_PAYMENT_NUM]
-      case 'でんさい':
+      case 'ELECTRONIC_BILL':
         return [ERMC_NUM]
-      case '現金手形':
+      case 'CASH_AND_BILL':
         return [CASH_NUM, NOTE_PAYMENT_NUM]
-      case '現金でんさい':
+      case 'CASH_AND_ELECTRONIC_BILL':
         return [CASH_NUM, ERMC_NUM]
       default:
         return []
