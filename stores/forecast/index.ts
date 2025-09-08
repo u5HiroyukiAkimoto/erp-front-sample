@@ -77,7 +77,6 @@ export const useForecastStore = defineStore('forecast', () => {
 
   const fetchForecastsCost = async (query?: LocationQuery) => {
     if (!query || Object.keys(query).length === 0) {
-      costs.value = { ...initialCostFormData }
       return
     }
 
@@ -86,7 +85,6 @@ export const useForecastStore = defineStore('forecast', () => {
     })
 
     if (!responseCost.length) {
-      costs.value = { ...initialCostFormData }
       throw new Error('原価予測データが存在しません')
     }
 
@@ -122,9 +120,18 @@ export const useForecastStore = defineStore('forecast', () => {
     }
   }
 
+  const validationCosts = computed(() => {
+    const c = costs.value
+    return (
+      Number(c.laborCost) === 0 ||
+      Number(c.expensesCost) === 0 ||
+      Number(c.laborEndWip) === 0 ||
+      Number(c.expensesEndWip) === 0
+    )
+  })
+
   const fetchForecastsMaterial = async (query?: LocationQuery) => {
     if (!query || Object.keys(query).length === 0) {
-      materials.value = { ...initialMaterialFormData }
       return
     }
 
@@ -134,7 +141,6 @@ export const useForecastStore = defineStore('forecast', () => {
     )
 
     if (!responseMaterial.length) {
-      materials.value = { ...initialMaterialFormData }
       throw new Error('原価予測データが存在しません')
     }
 
@@ -158,7 +164,6 @@ export const useForecastStore = defineStore('forecast', () => {
 
   const fetchForecastsOutsourcing = async (query?: LocationQuery) => {
     if (!query || Object.keys(query).length === 0) {
-      outsourcings.value = { ...initialOutsourcingFormData }
       return
     }
 
@@ -168,7 +173,6 @@ export const useForecastStore = defineStore('forecast', () => {
     )
 
     if (!responseOutsourcing.length) {
-      outsourcings.value = { ...initialOutsourcingFormData }
       throw new Error('原価予測データが存在しません')
     }
 
@@ -215,6 +219,7 @@ export const useForecastStore = defineStore('forecast', () => {
     costs,
     materials,
     outsourcings,
+    validationCosts,
     fetchForecastsCost,
     fetchForecastsMaterial,
     fetchForecastsOutsourcing,

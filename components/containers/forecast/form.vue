@@ -7,7 +7,8 @@ const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
 const { updateForecastsCost, updateForecastsMaterial } = forecastStore
-const { costs, materials, outsourcings } = storeToRefs(forecastStore)
+const { costs, materials, outsourcings, validationCosts } =
+  storeToRefs(forecastStore)
 
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
@@ -52,9 +53,15 @@ const onSubmit = async () => {
 
       <UiForecastFormOutsourcings v-model="outsourcings" />
     </div>
-
+    {{ validationCosts }}
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-      <v-btn color="primaryDark" type="submit"> 連絡表を更新する </v-btn>
+      <v-btn
+        :disabled="validationCosts || apiFetching"
+        color="primaryDark"
+        type="submit"
+      >
+        連絡表を更新する
+      </v-btn>
     </div>
   </form>
 </template>
