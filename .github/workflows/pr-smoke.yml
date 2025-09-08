@@ -3,7 +3,6 @@ name: PR Smoke
 on:
   pull_request:
     types: [opened, synchronize]
-  workflow_dispatch: {}
 
 concurrency:
   group: pr-${{ github.event.pull_request.number }}
@@ -24,7 +23,7 @@ jobs:
         uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22.13.1'
           cache: 'pnpm'

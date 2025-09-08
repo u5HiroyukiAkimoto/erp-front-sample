@@ -59,7 +59,7 @@ jobs:
 
       - name: Node.jsセットアップ
         if: steps.pr-metadata.outputs.update-type != 'version-update:semver-major' && steps.pr-metadata.outputs.package-ecosystem == 'npm'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22.13.1'
           cache: 'pnpm'
