@@ -39,7 +39,7 @@
     "@vuepic/vue-datepicker": "^11.0.2",
     "business-days": "^0.0.0",
     "dayjs": "^1.11.18",
-    "eslint": "^9.34.0",
+    "eslint": "^9.35.0",
     "import-in-the-middle": "^1.13.1",
     "jwt-decode": "^4.0.0",
     "nuxt": "3.18.1",
