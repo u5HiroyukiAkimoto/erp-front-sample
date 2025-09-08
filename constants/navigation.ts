@@ -62,6 +62,12 @@ export const MENU_ITEMS: NavigationItem[] = [
     permission: 'inventoryAccess',
   },
   {
+    title: '原価予測データ管理',
+    icon: 'mdi-database-import',
+    to: '/forecast/materials',
+    permission: 'reportAccess',
+  },
+  {
     title: '報告書管理',
     icon: 'mdi-note-text',
     to: '',

@@ -53,7 +53,7 @@ const onSubmit = async () => {
 
       <UiForecastFormOutsourcings v-model="outsourcings" />
     </div>
-    {{ validationCosts }}
+
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
       <v-btn
         :disabled="validationCosts || apiFetching"
