@@ -57,7 +57,7 @@ const onSearch = async () => {
       query,
     })
 
-    await Promise.all([fetchForecastsMaterial(query)])
+    await fetchForecastsMaterial(query)
   } catch (err) {
     handleApiError(err, '原価予測の原材料検索に失敗しました。')
   } finally {

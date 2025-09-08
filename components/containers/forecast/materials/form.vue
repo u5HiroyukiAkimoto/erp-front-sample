@@ -23,7 +23,7 @@ const onSubmit = async () => {
   try {
     isSubmitting.value = true
 
-    await Promise.all([updateForecastsMaterial(materials.value.id)])
+    await updateForecastsMaterial(materials.value.id)
     showSuccess('原価予測を更新しました')
   } catch (err) {
     handleApiError(err, '原価予測の更新に失敗しました。')
