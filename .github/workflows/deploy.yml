@@ -28,10 +28,10 @@ jobs:
         with:
           node-version: '22.13.1'
 
-      - name: pnpm を有効化（Corepack 経由）
-        run: |
-          corepack enable
-          corepack prepare pnpm@8 --activate
+      - name: pnpm をセットアップ
+        uses: pnpm/action-setup@v2
+        with:
+          version: '8'
 
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
