@@ -198,7 +198,7 @@ const showSplitAmountFields = computed(
           v-model="formData.orderNumber"
           :required="true"
           label="注文書番号"
-          tooltip="受注書番号を入力"
+          tooltip="受注の際の注文書番号を入力してください。"
           placeholder="例: 123456"
         />
 
@@ -206,7 +206,7 @@ const showSplitAmountFields = computed(
           v-model="formData.orderId"
           :required="true"
           label="オーダーID/物件ID"
-          tooltip="オーダー名を選択または入力"
+          tooltip="工事、保守を問わず、入出金管理を行う1つ1つの案件管理用のコードを入力してください。部分一致で検索可。"
           placeholder="例: order123"
           :items="props.orders"
         />
@@ -215,7 +215,7 @@ const showSplitAmountFields = computed(
           v-model="formData.supplierId"
           :required="true"
           label="顧客名"
-          tooltip="顧客名を選択"
+          tooltip="顧客名を入力してください。文字を入力すると候補が表示されますので、一覧から選択してください。システムに登録のない会社の場合、法人格（株式会社など）も含めて正確に入力してください。"
           placeholder="例: 株式会社ABC"
           :items="props.suppliers"
           @update:model-value="handleSupplierChange"
@@ -225,14 +225,13 @@ const showSplitAmountFields = computed(
         <UiFormRowDisplay
           v-model="formData.constructionName"
           label="工事名"
-          tooltip="工事名を入力"
         />
 
         <UiFormRowTextField
           v-model="formData.branchCode"
           :required="false"
           label="枝番号"
-          tooltip="枝番号を入力"
+          tooltip="同一のオーダーIDに対して複数の入金がある際に入力してください。"
           placeholder="例: 001-支店"
         />
       </div>
@@ -250,7 +249,7 @@ const showSplitAmountFields = computed(
         <UiFormRowTextField
           v-model="formData.qualifiedBusinessNumber"
           label="適格事業者番号"
-          tooltip="適格事業者番号を入力"
+          tooltip="システムに登録済みの会社の場合、自動で表示されます。適格請求書発行事業者（インボイス制度）の登録番号は「T」から始まる半角数字13桁です。適格事業者でない場合は空欄にしてください。"
           placeholder="例: 1234567890"
           @blur="handleQualifiedBusinessNumberChange"
         />
@@ -259,7 +258,7 @@ const showSplitAmountFields = computed(
           v-model="formData.taxRate"
           :required="true"
           label="税率"
-          tooltip="税率を選択"
+          tooltip="税率を選択してください。"
           :options="taxRateOptions"
           @update:model-value="handleTaxRateChange"
         />
@@ -268,7 +267,7 @@ const showSplitAmountFields = computed(
           v-model="formData.amountWithTax"
           :required="true"
           label="請求金額（税込）"
-          tooltip="請求金額（税込）を入力"
+          tooltip="請求金額（税込）を半角数字で入力してください（例：999999999）。カンマや記号（¥）は入力せず、純粋な数値のみを入力してください。"
           type="number"
           placeholder="例: 1000000"
           append-text="円"
@@ -280,7 +279,7 @@ const showSplitAmountFields = computed(
           :required="true"
           type="number"
           label="請求金額（税別）"
-          tooltip="請求金額（税別）を入力"
+          tooltip="請求金額（税別）を半角数字で入力してください（例：999999999）。税込金額と税率、適格事業者であるかどうかから自動計算されます。小数点以下が発生した場合は必要に応じて修正してください。"
           placeholder="例: 1000000"
           append-text="円"
         />
@@ -300,7 +299,7 @@ const showSplitAmountFields = computed(
           v-model="formData.invoiceTypeId"
           :required="true"
           label="請求の種別"
-          tooltip="請求の種別を選択"
+          tooltip="請求内容に応じて「着手金」「中間金」「完成」のいずれかを選択してください。工事や契約の進捗に応じた請求種別を区別するために使用します。"
           :options="INVOICE_TYPE_OPTIONS"
         />
 
@@ -310,7 +309,7 @@ const showSplitAmountFields = computed(
           v-model="formData.invoiceNumber"
           :required="true"
           label="請求書番号"
-          tooltip="請求書番号を入力"
+          tooltip="発行した請求書に記載している番号を入力してください。"
           placeholder="例: INV-2023-001"
         />
 
@@ -318,7 +317,7 @@ const showSplitAmountFields = computed(
           v-model="formData.invoiceDate"
           :required="true"
           label="請求日"
-          tooltip="請求日を入力"
+          tooltip="請求書を発行した日を入力してください。"
           placeholder="例: 2023/10/01"
         />
 
@@ -326,7 +325,7 @@ const showSplitAmountFields = computed(
           v-model="formData.recordingDate"
           :required="true"
           label="計上日"
-          tooltip="計上日を入力"
+          tooltip="売上を計上する月の最終日を入力してください。※システムで自動生成される場合があります。"
           placeholder="例: 2023/10/31"
         />
 
@@ -334,7 +333,7 @@ const showSplitAmountFields = computed(
           v-model="formData.acceptanceDate"
           :required="true"
           label="検収日"
-          tooltip="検収日を入力"
+          tooltip="工事の検収を行った日を入力してください。"
           placeholder="例: 2023/11/30"
         />
       </div>
@@ -354,7 +353,7 @@ const showSplitAmountFields = computed(
           :required="isInterimInvoice"
           type="number"
           label="未成受入相当額（税込）"
-          tooltip="中間金内 未成受入相当額（税込）を入力"
+          tooltip="中間金請求の際の未成受入相当額（税込）を入力してください。"
           placeholder="例: 500000"
           append-text="円"
         />
@@ -364,7 +363,7 @@ const showSplitAmountFields = computed(
           :required="isInterimInvoice"
           type="number"
           label="完成出来高相当額（税込）"
-          tooltip="中間金内 完成出来高相当額（税込）を入力"
+          tooltip="中間金請求の際の完成出来高相当額（税込）を入力してください。"
           placeholder="例: 500000"
           append-text="円"
         />
@@ -374,7 +373,7 @@ const showSplitAmountFields = computed(
           :required="isInterimInvoice"
           type="number"
           label="未成受入相当額（税別）"
-          tooltip="中間金内 未成受入相当額（税別）を入力"
+          tooltip="中間金請求の際の未成受入相当額（税別）を入力してください。"
           placeholder="例: 500000"
           append-text="円"
         />
@@ -384,7 +383,7 @@ const showSplitAmountFields = computed(
           :required="isInterimInvoice"
           type="number"
           label="完成出来高相当額（税別）"
-          tooltip="中間金内 完成出来高相当額（税別）を入力"
+          tooltip="中間金請求の際の完成出来高相当額（税別）を入力してください。"
           placeholder="例: 500000"
           append-text="円"
         />
@@ -405,7 +404,7 @@ const showSplitAmountFields = computed(
           :required="true"
           :options="paymentMethods"
           label="入金方法"
-          tooltip="入金方法を選択"
+          tooltip="現金振込・でんさい・手形の該当するものにチェックを入れてください"
           @update:model-value="handlePaymentMethodChange"
         />
 
@@ -414,7 +413,7 @@ const showSplitAmountFields = computed(
           :required="isExpectedCreditDateApplicable"
           :disabled="!isExpectedCreditDateApplicable"
           label="現金入金予定日"
-          tooltip="現金入金予定日を入力"
+          tooltip="現金で入金される予定の日付を入力してください（YYYY/MM/DD）。取引先との契約や支払条件に基づいて設定します。"
           placeholder="例: 2023/11/30"
         />
 
@@ -423,7 +422,7 @@ const showSplitAmountFields = computed(
           v-model="formData.creditDate"
           :disabled="!isCashSelected"
           label="現金入金確認日"
-          tooltip="現金入金確認日を入力"
+          tooltip="実際に現金入金があった日を入力してください。"
           placeholder="例: 2023/11/30"
         />
 
@@ -432,7 +431,7 @@ const showSplitAmountFields = computed(
           :required="areDetailedPaymentFieldsApplicable"
           :max-count="100"
           label="でんさい/手形比率"
-          tooltip="でんさい/手形比率を入力"
+          tooltip="でんさいや手形での受領がある場合に必須です。請求金額のうち、でんさい・手形で受け取る金額の割合（％）を入力してください。"
           placeholder="例: 30"
           append-text="%"
         />
@@ -453,7 +452,7 @@ const showSplitAmountFields = computed(
           :required="showSplitAmountFields"
           type="number"
           label="現金振込額（税込）"
-          tooltip="現金振込額（税込）を入力"
+          tooltip="現金とでんさい/手形の入金のうち現金振込額（税込）を入力してください。"
           placeholder="例: 500000"
           append-text="円"
         />
@@ -463,7 +462,7 @@ const showSplitAmountFields = computed(
           :required="showSplitAmountFields"
           type="number"
           label="でんさい/手形 振込額（税込）"
-          tooltip="でんさい/手形 振込額（税込）を入力"
+          tooltip="現金とでんさい/手形の入金のうちでんさい/手形振込額（税込）を入力してください。"
           placeholder="例: 500000"
           append-text="円"
         />
@@ -473,7 +472,7 @@ const showSplitAmountFields = computed(
           :required="showSplitAmountFields"
           type="number"
           label="現金振込額（税別）"
-          tooltip="現金振込額（税別）を入力"
+          tooltip="現金とでんさい/手形の入金のうち現金振込額（税別）を入力してください。"
           placeholder="例: 454545"
           append-text="円"
         />
@@ -483,7 +482,7 @@ const showSplitAmountFields = computed(
           :required="showSplitAmountFields"
           type="number"
           label="でんさい/手形 振込額（税別）"
-          tooltip="でんさい/手形 振込額（税別）を入力"
+          tooltip="現金とでんさい/手形の入金のうちでんさい/手形振込額（税別）を入力してください。"
           placeholder="例: 454545"
           append-text="円"
         />
@@ -507,7 +506,7 @@ const showSplitAmountFields = computed(
           v-model="formData.billIssueDate"
           :required="areDetailedPaymentFieldsApplicable"
           label="発生日"
-          tooltip="発生日を入力"
+          tooltip="でんさい、手形の発生日を入力してください。"
           placeholder="例: 2023/11/30"
         />
 
@@ -517,7 +516,7 @@ const showSplitAmountFields = computed(
           :is-editable="areDetailedPaymentFieldsApplicable"
           :options="SITE_OPTIONS"
           label="サイト"
-          tooltip="サイトを30, 60, 90, 120日から選択または入力"
+          tooltip="でんさい、手形の日数を入力してください。"
           placeholder="例: 30"
           append-text="日"
         />
@@ -526,7 +525,7 @@ const showSplitAmountFields = computed(
           v-model="formData.billDueDate"
           :required="areDetailedPaymentFieldsApplicable"
           label="支払期日"
-          tooltip="支払期日を入力"
+          tooltip="でんさい、手形に記載の支払期日を入力してください。"
           placeholder="例: 2023/11/30"
         />
 
@@ -534,7 +533,7 @@ const showSplitAmountFields = computed(
           v-model="formData.billCreditConfirmationDate"
           :disabled="!isErmcSelected && !isNotePaymentSelected"
           label="でんさい/手形入金確認日"
-          tooltip="でんさい/手形入金確認日を入力"
+          tooltip="でんさい、手形の入金確認日を入力してください。"
           placeholder="例: 2023/11/30"
         />
       </div>
@@ -554,7 +553,7 @@ const showSplitAmountFields = computed(
           :rows="4"
           :maxlength="TEXT_AREA_MAX_LENGTH"
           label="備考"
-          tooltip="備考を入力"
+          tooltip="必要に応じて備考を入力してください（512文字まで）"
           class="w-full"
         />
       </div>

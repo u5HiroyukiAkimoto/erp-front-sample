@@ -137,35 +137,18 @@ const formatAmount = (amount: number | null) => {
       基本情報
     </h3>
     <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
-      <UiFormRowDisplay
-        v-model="formData.orderNumber"
-        label="注文書番号"
-        tooltip="受注書番号を入力"
-      />
+      <UiFormRowDisplay v-model="formData.orderNumber" label="注文書番号" />
 
       <UiFormRowDisplay
         v-model="formData.orderCode"
         label="オーダーID/物件ID"
-        tooltip="オーダー名を選択または入力"
       />
 
-      <UiFormRowDisplay
-        v-model="formData.supplierName"
-        label="顧客名"
-        tooltip="顧客名を入力または検索"
-      />
+      <UiFormRowDisplay v-model="formData.supplierName" label="顧客名" />
 
-      <UiFormRowDisplay
-        v-model="formData.constructionName"
-        label="工事名"
-        tooltip="工事名を入力"
-      />
+      <UiFormRowDisplay v-model="formData.constructionName" label="工事名" />
 
-      <UiFormRowDisplay
-        v-model="formData.branchCode"
-        label="枝番号"
-        tooltip="枝番号を入力"
-      />
+      <UiFormRowDisplay v-model="formData.branchCode" label="枝番号" />
     </div>
   </div>
 
@@ -181,26 +164,19 @@ const formatAmount = (amount: number | null) => {
       <UiFormRowDisplay
         v-model="formData.qualifiedBusinessNumber"
         label="適格事業者番号"
-        tooltip="適格事業者番号を入力"
       />
 
-      <UiFormRowDisplay
-        :model-value="taxRateLabel"
-        label="税率"
-        tooltip="税率を選択"
-      />
+      <UiFormRowDisplay :model-value="taxRateLabel" label="税率" />
 
       <UiFormRowDisplay
         :model-value="formatAmount(formData.amountWithTax)"
         label="請求金額（税込）"
-        tooltip="請求金額（税込）を入力"
         append-text="円"
       />
 
       <UiFormRowDisplay
         :model-value="formatAmount(formData.amountPreTax)"
         label="請求金額（税別）"
-        tooltip="請求金額（税別）を入力"
         append-text="円"
       />
     </div>
@@ -219,17 +195,9 @@ const formatAmount = (amount: number | null) => {
 
       <UiFormRowDisplay :model-value="subjectLabel" label="科目名" />
 
-      <UiFormRowDisplay
-        v-model="formData.invoiceNumber"
-        label="請求書番号"
-        tooltip="請求書番号を入力"
-      />
+      <UiFormRowDisplay v-model="formData.invoiceNumber" label="請求書番号" />
 
-      <UiFormRowDisplay
-        v-model="formatInvoiceDate"
-        label="請求日"
-        tooltip="請求日を入力"
-      />
+      <UiFormRowDisplay v-model="formatInvoiceDate" label="請求日" />
 
       <UiFormRowDisplay :model-value="formatRecordingDate" label="計上日" />
 
@@ -249,28 +217,24 @@ const formatAmount = (amount: number | null) => {
       <UiFormRowDisplay
         :model-value="formatAmount(formData.interimWipReceivedWithTax)"
         label="未成受入相当額（税込）"
-        tooltip="中間金内 未成受入相当額（税込）"
         append-text="円"
       />
 
       <UiFormRowDisplay
         :model-value="formatAmount(formData.interimCompletedWorkWithTax)"
         label="完成出来高相当額（税込）"
-        tooltip="中間金内 完成出来高相当額（税込）"
         append-text="円"
       />
 
       <UiFormRowDisplay
         :model-value="formatAmount(formData.interimWipReceivedPreTax)"
         label="未成受入相当額（税別）"
-        tooltip="中間金内 未成受入相当額（税別）"
         append-text="円"
       />
 
       <UiFormRowDisplay
         :model-value="formatAmount(formData.interimCompletedWorkPreTax)"
         label="完成出来高相当額（税別）"
-        tooltip="中間金内 完成出来高相当額（税別）"
         append-text="円"
       />
     </div>
