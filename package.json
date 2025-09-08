@@ -27,7 +27,7 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@aws-sdk/client-cognito-identity-provider": "^3.879.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.883.0",
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
