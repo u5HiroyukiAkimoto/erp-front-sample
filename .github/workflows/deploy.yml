@@ -29,6 +29,7 @@ jobs:
           node-version: '22.13.1'
 
       - name: pnpm のセットアップ
+        # setup-node v5 では pnpm が自動で提供されないため、pnpm/action-setup を利用してセットアップする
         uses: pnpm/action-setup@v4
 
       - name: 依存パッケージのインストール
