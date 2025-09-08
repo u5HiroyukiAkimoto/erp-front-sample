@@ -15,8 +15,10 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
 const onSubmit = async () => {
   const validationMaterialResult = validateMaterialData(materials.value)
   if (!validationMaterialResult.isValid) {
-    const errorItem = [...validationMaterialResult.errors].join(', ')
-    showError(`金額を入力してください: ${errorItem}`, 5000)
+    showError(
+      `金額を入力してください: ${validationMaterialResult.errors.join(', ')}`,
+      5000
+    )
     return
   }
 

@@ -30,7 +30,7 @@ const fetchForecastList = async () => {
   fetching.value = true
   try {
     const query = router.currentRoute.value.query
-    await Promise.all([fetchForecastsMaterial(query)])
+    await fetchForecastsMaterial(query)
   } catch (err) {
     handleApiError(err, '原価予測の原材料データ取得に失敗しました。')
   } finally {
