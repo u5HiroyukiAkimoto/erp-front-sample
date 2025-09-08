@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const { handleApiError } = useApiErrorHandling()
-const { validateCostData, validateMaterialData } = useForecastValidation()
+const { validateCostData } = useForecastValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
-const { updateForecastsCost, updateForecastsMaterial } = forecastStore
+const { updateForecastsCost } = forecastStore
 const { costs, materials, outsourcings, validationCosts } =
   storeToRefs(forecastStore)
 
@@ -15,23 +15,18 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
   const validationCostResult = validateCostData(costs.value)
-  const validationMaterialResult = validateMaterialData(materials.value)
-  if (!validationCostResult.isValid || !validationMaterialResult.isValid) {
-    const errorItem = [
-      ...validationCostResult.errors,
-      ...validationMaterialResult.errors,
-    ].join(', ')
-    showError(`金額を入力してください: ${errorItem}`, 5000)
+  if (!validationCostResult.isValid) {
+    showError(
+      `金額を入力してください: ${validationCostResult.errors.join(', ')}`,
+      5000
+    )
     return
   }
 
   try {
     isSubmitting.value = true
 
-    await Promise.all([
-      updateForecastsCost(costs.value.id),
-      updateForecastsMaterial(materials.value.id),
-    ])
+    await updateForecastsCost(costs.value.id)
     showSuccess('原価予測を更新しました')
   } catch (err) {
     handleApiError(err, '原価予測の更新に失敗しました。')
