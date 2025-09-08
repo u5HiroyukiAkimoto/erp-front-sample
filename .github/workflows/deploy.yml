@@ -29,6 +29,13 @@ jobs:
           node-version: '22.13.1'
           cache: 'pnpm'
 
+      - name: pnpm を有効化 / インストール
+        # setup-node v5 では pnpm が自動で提供されないため、corepack 経由で有効化し
+        # 万一 corepack が利用できない環境では npm 経由でグローバルインストールするフォールバックを入れる
+        run: |
+          corepack enable || true
+          corepack prepare pnpm@latest --activate || npm install -g pnpm
+
       - name: 依存パッケージのインストール
         run: pnpm install --frozen-lockfile
 
