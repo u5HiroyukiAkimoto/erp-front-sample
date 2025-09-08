@@ -25,16 +25,6 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: 'auto-merge ラベルを用意（なければ作成）'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -e
-          # Create 'auto-merge' label if it doesn't exist to satisfy dependabot label settings
-          if ! gh label list --limit 200 --json name -q '.[].name' | grep -x 'auto-merge' >/dev/null; then
-            gh label create 'auto-merge' --color '2ea44f' --description 'Enable Dependabot auto-merge'
-          fi
       - name: PR情報を取得
         id: pr-metadata
         uses: dependabot/fetch-metadata@v2
