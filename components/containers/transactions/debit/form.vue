@@ -12,12 +12,9 @@ const { showError } = snackbarStore
 const route = useRoute()
 
 type Props = {
-  isEditable?: boolean
+  isEditable: boolean
 }
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
+const props = defineProps<Props>()
 const { isEditable } = props
 
 type Emit = {
