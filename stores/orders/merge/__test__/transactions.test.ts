@@ -53,7 +53,7 @@ describe('useOrderMergeTransactionStore', () => {
   })
 
   describe('fetchSourceTransactionsData', () => {
-    const mockCreditsResponse: GetCreditApiResponse[] = [
+    const mockCreditsResponse: Partial<GetCreditApiResponse>[] = [
       {
         id: '1',
         department_id: 1,
@@ -85,7 +85,7 @@ describe('useOrderMergeTransactionStore', () => {
         acceptance_date: '2024-01-01',
         recording_date: '2024-01-01',
         expected_credit_date: '2024-01-15',
-        invoice_type: 'INITIAL' as const,
+        invoice_type_id: 1,
         credit_method: 'CASH' as const,
         bill_issue_date: null,
         bill_site_days: null,
@@ -103,7 +103,7 @@ describe('useOrderMergeTransactionStore', () => {
       },
     ]
 
-    const mockDebitsResponse: GetDebitApiResponse[] = [
+    const mockDebitsResponse: Partial<GetDebitApiResponse>[] = [
       {
         id: '1',
         department_id: 1,
@@ -452,7 +452,7 @@ describe('useOrderMergeTransactionStore', () => {
   })
 
   describe('データ変換とフォーマット', () => {
-    const mockCreditResponse: GetCreditApiResponse = {
+    const mockCreditResponse: Partial<GetCreditApiResponse> = {
       id: '1',
       department_id: 1,
       department_code: 'DEPT001',
@@ -483,7 +483,7 @@ describe('useOrderMergeTransactionStore', () => {
       acceptance_date: '2024-01-01',
       recording_date: '2024-01-01',
       expected_credit_date: '2024-01-15',
-      invoice_type: 'INITIAL' as const,
+      invoice_type_id: 1,
       credit_method: 'CASH' as const,
       bill_issue_date: null,
       bill_site_days: null,
