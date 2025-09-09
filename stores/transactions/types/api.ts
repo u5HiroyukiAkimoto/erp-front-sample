@@ -79,7 +79,6 @@ export type GetDebitApiResponse = {
   invoice_number: string // 請求書番号
   recording_date: string // 計上日
   expected_debit_date: string // 出金予定日
-  debit_method?: PaymentCategory // 出金方法 (optional: フロントでは送信しない)
   bill_issue_date: string // 発生日
   bill_site_days: number // サイト日数(手形の場合)
   bill_due_date: string // 手形期日
@@ -110,7 +109,6 @@ export type PostDebitApiRequest = {
   invoice_issue_date: string // 請求書発行日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_debit_date: string // 出金予定日 (YYYY-MM-DD)
-  debit_method?: PaymentCategory // 出金方法 (optional: フロントでは送信しない)
   bill_issue_date: string | null // 発生日 (YYYY-MM-DD)
   bill_site_days: number | null // サイト日数(手形の場合)
   bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
@@ -232,5 +230,4 @@ export type TransactionApiRequest = {
   remarks?: string // 備考
   'branch-code'?: string // 枝番
   'expected-debit-date'?: string // YYYY-MM-DD 支払予定日
-  'debit-method'?: PaymentCategory // 出金方法
 }

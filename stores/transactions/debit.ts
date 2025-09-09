@@ -1,10 +1,4 @@
 import dayjs from 'dayjs'
-// 支払方法関連の定数は廃止されたため不要
-// import {
-//   CASH_NUM,
-//   ERMC_NUM,
-//   NOTE_PAYMENT_NUM,
-// } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type {
   GetDebitApiResponse,
@@ -110,8 +104,6 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = { ...data }
   }
 
-  // 支払方法は廃止されたため、APIマッピングは不要
-
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
     const apiData = await get<GetDebitApiResponse>(`/v1/debits/${id}`)
@@ -148,8 +140,6 @@ export const useDebitStore = defineStore('debit', () => {
   const convertDebitSaveParams = (
     data: TransactionDebitFormData
   ): PostDebitApiRequest => {
-    // 支払方法は廃止のため、debit_method の送信は行わない
-
     const convertDate = (date: string): string => {
       if (!date) return ''
       return dayjs(date).format('YYYY-MM-DD')

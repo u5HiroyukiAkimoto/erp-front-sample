@@ -110,7 +110,6 @@ describe('useTransactionStore', () => {
       invoice_issue_date: '2024-01-01',
       invoice_number: 'INV001',
       expected_debit_date: '2024-01-15',
-      debit_method: 'CASH',
       bill_issue_date: '2024-01-01',
       bill_site_days: 30,
       bill_due_date: '2024-01-31',

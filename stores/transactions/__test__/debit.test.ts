@@ -124,7 +124,7 @@ describe('useDebitStore', () => {
         invoice_issue_date: '2024-01-01',
         recording_date: '2024-01-01',
         category_id: 1,
-        debit_method: 'CASH' as const,
+
         expected_debit_date: '2024-01-15',
         bill_issue_date: '2024-01-01',
         bill_site_days: 30,
@@ -161,7 +161,7 @@ describe('useDebitStore', () => {
         invoice_issue_date: '',
         recording_date: '2024-01-01',
         category_id: 1,
-        debit_method: 'ELECTRONIC_BILL' as const,
+
         expected_debit_date: null,
         bill_issue_date: null,
         bill_site_days: 0,
@@ -200,7 +200,7 @@ describe('useDebitStore', () => {
         invoice_issue_date: '',
         recording_date: '2024-01-01',
         category_id: 1,
-        debit_method: 'CASH_AND_BILL' as const,
+
         expected_debit_date: null,
         bill_issue_date: null,
         bill_site_days: 0,
