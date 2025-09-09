@@ -154,21 +154,30 @@ export const useCreditStore = defineStore('credit', () => {
     formData.value = { ...initialCreditFormData }
   }
 
-  const convertCreditCategoryToNumbers = (creditCategory: string): number[] => {
-    switch (creditCategory) {
-      case 'CASH':
-        return [CASH_NUM]
-      case 'BILL':
-        return [NOTE_PAYMENT_NUM]
-      case 'ELECTRONIC_BILL':
-        return [ERMC_NUM]
-      case 'CASH_AND_BILL':
-        return [CASH_NUM, NOTE_PAYMENT_NUM]
-      case 'CASH_AND_ELECTRONIC_BILL':
-        return [CASH_NUM, ERMC_NUM]
-      default:
-        return []
+  // フォームデータをセット (編集時などに使用)
+  const setFormData = (data: TransactionCreditFormData) => {
+    formData.value = { ...data }
+  }
+
+  // credit_category を number の配列に変換する
+  const convertCreditCategoryToNumbers = (
+    creditCategory: GetCreditApiResponse['credit_method']
+  ): number[] => {
+    const paymentMethod: number[] = []
+
+    if (creditCategory === 'CASH') {
+      paymentMethod.push(CASH_NUM)
+    } else if (creditCategory === 'ELECTRONIC_BILL') {
+      paymentMethod.push(ERMC_NUM)
+    } else if (creditCategory === 'BILL') {
+      paymentMethod.push(NOTE_PAYMENT_NUM)
+    } else if (creditCategory === 'CASH_AND_BILL') {
+      paymentMethod.push(CASH_NUM, NOTE_PAYMENT_NUM)
+    } else if (creditCategory === 'CASH_AND_ELECTRONIC_BILL') {
+      paymentMethod.push(CASH_NUM, ERMC_NUM)
     }
+
+    return paymentMethod
   }
 
   // // credit_category を文字列に変換する
@@ -248,14 +257,6 @@ export const useCreditStore = defineStore('credit', () => {
     }
   }
 
-  const setFormData = (data: Partial<TransactionCreditFormData>) => {
-    formData.value = {
-      ...initialCreditFormData,
-      ...data,
-      paymentMethod: data.paymentMethod ?? initialCreditFormData.paymentMethod,
-    }
-  }
-
   const convertCreditSaveParams = (
     data: TransactionCreditFormData
   ): PostCreditApiRequest => {
@@ -326,16 +327,6 @@ export const useCreditStore = defineStore('credit', () => {
   // 入金情報を登録 (POST)
   const postCreditData = async (): Promise<void> => {
     const params = convertCreditSaveParams(formData.value)
-    console.log(params)
-    await post('/v1/credits', params)
-  }
-
-  const postCreditDataWithRow = async (
-    row: Partial<TransactionCreditFormData>
-  ) => {
-    // 既存の setFormData を利用して formData にマージ
-    setFormData(row)
-    const params = convertCreditSaveParams(formData.value)
     await post('/v1/credits', params)
   }
 
@@ -352,7 +343,6 @@ export const useCreditStore = defineStore('credit', () => {
 
   return {
     formData,
-    setFormData,
     updateConstructionName,
     updateTaxCategory,
     updateTaxRate,
@@ -370,7 +360,7 @@ export const useCreditStore = defineStore('credit', () => {
     updateBillAmountPreTax,
     updateBillFields,
     resetForm,
-    postCreditDataWithRow,
+    setFormData,
     getCreditData,
     postCreditData,
     putCreditData,

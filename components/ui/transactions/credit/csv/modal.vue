@@ -14,10 +14,6 @@ type Props = {
 const props = defineProps<Props>()
 const { openData } = toRefs(props)
 const isOpen = defineModel<boolean>('isOpen')
-
-const handleCancel = () => {
-  isOpen.value = false
-}
 </script>
 
 <template>
@@ -31,12 +27,11 @@ const handleCancel = () => {
         <v-card title="取引のCSVデータ詳細">
           <div class="p-4">
             <template v-if="openData">
-              <UiTransactionsCreditForm
+              <UiTransactionsCreditReadonly
                 v-model="openData"
                 :orders="props.orders"
                 :suppliers="props.suppliers"
-                :is-editable="true"
-                @cancel="handleCancel"
+                :is-editable="false"
               />
             </template>
             <template v-else>
