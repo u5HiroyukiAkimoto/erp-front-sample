@@ -20,13 +20,9 @@ export const initialDebitFormData: TransactionDebitFormData = {
   taxRate: null,
   qualifiedBusinessNumber: '',
   expectedDebitDate: '',
-  billIssueDate: '',
-  billDueDate: '',
   invoiceIssueDate: '',
   invoiceNumber: '',
   recordingDate: '',
-  billRatio: 0,
-  siteData: 0,
   remarks: '',
 }
 
@@ -72,27 +68,6 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value.amountPreTax = amountPreTax
   }
 
-  // 手形関連フィールドを更新するアクション
-  const updateBillFields = (fields: {
-    billIssueDate?: string
-    siteData?: number
-    billDueDate?: string
-    billRatio?: number
-  }) => {
-    if (fields.billIssueDate !== undefined) {
-      formData.value.billIssueDate = fields.billIssueDate
-    }
-    if (fields.siteData !== undefined) {
-      formData.value.siteData = fields.siteData
-    }
-    if (fields.billDueDate !== undefined) {
-      formData.value.billDueDate = fields.billDueDate
-    }
-    if (fields.billRatio !== undefined) {
-      formData.value.billRatio = fields.billRatio
-    }
-  }
-
   // フォームデータを初期値にリセット
   const resetForm = () => {
     formData.value = { ...initialDebitFormData }
@@ -127,10 +102,6 @@ export const useDebitStore = defineStore('debit', () => {
       invoiceIssueDate: apiData.invoice_issue_date,
       invoiceNumber: apiData.invoice_number,
       recordingDate: apiData.recording_date,
-      billIssueDate: apiData.bill_issue_date,
-      billDueDate: apiData.bill_due_date,
-      billRatio: apiData.bill_ratio,
-      siteData: apiData.bill_site_days,
       remarks: apiData.remarks,
     }
   }
@@ -155,10 +126,6 @@ export const useDebitStore = defineStore('debit', () => {
         data.taxCategory === 'NON_TAXABLE_0' ? '' : (data.taxRate as TaxRate),
       qualified_business_number: data.qualifiedBusinessNumber,
       expected_debit_date: convertDate(data.expectedDebitDate),
-      bill_issue_date: convertDate(data.billIssueDate),
-      bill_due_date: convertDate(data.billDueDate),
-      bill_ratio: data.billRatio,
-      bill_site_days: data.siteData,
       invoice_number: data.invoiceNumber,
       invoice_issue_date: convertDate(data.invoiceIssueDate),
       recording_date: convertDate(data.recordingDate),
@@ -193,7 +160,6 @@ export const useDebitStore = defineStore('debit', () => {
     updateTaxCategory,
     updateTaxRate,
     updateExpectedDebitDate,
-    updateBillFields,
     updateQualifiedBusinessNumber,
     updateAmountWithTax,
     updateAmountPreTax,

@@ -70,20 +70,6 @@ describe('useDebitStore', () => {
     expect(store.formData.amountPreTax).toBe(90000)
   })
 
-  it('updateBillFields - 手形関連フィールドを更新できる', () => {
-    const store = useDebitStore()
-    store.updateBillFields({
-      billIssueDate: '2024-01-01',
-      siteData: 30,
-      billDueDate: '2024-01-31',
-      billRatio: 50,
-    })
-    expect(store.formData.billIssueDate).toBe('2024-01-01')
-    expect(store.formData.siteData).toBe(30)
-    expect(store.formData.billDueDate).toBe('2024-01-31')
-    expect(store.formData.billRatio).toBe(50)
-  })
-
   it('resetForm - フォームを初期値にリセットできる', () => {
     const store = useDebitStore()
     // 値を変更
@@ -180,41 +166,6 @@ describe('useDebitStore', () => {
           store.formData.expectedDebitDate === '' ||
           typeof store.formData.expectedDebitDate === 'string'
       )
-    })
-
-    it('現金と手形の場合、正しい支払方法が設定される', async () => {
-      const mockApiResponse = {
-        order_number: 'ORD-001',
-        order_id: '1',
-        order_code: 'CODE-001',
-        supplier_id: '100',
-        supplier_name: 'テスト業者',
-        order_name: 'テスト工事',
-        debit_date: '2024-01-01',
-        tax_category: 'TAXABLE_31' as const,
-        tax_rate: 'STANDARD_10' as const,
-        amount_pre_tax: 90000,
-        amount_with_tax: 99000,
-        qualified_business_number: '',
-        invoice_number: '',
-        invoice_issue_date: '',
-        recording_date: '2024-01-01',
-        category_id: 1,
-
-        expected_debit_date: null,
-        bill_issue_date: null,
-        bill_site_days: 0,
-        bill_due_date: null,
-        bill_ratio: null,
-        remarks: null,
-      }
-      mockGet.mockResolvedValue(mockApiResponse)
-
-      const store = useDebitStore()
-      await store.getDebitData('1')
-
-      // paymentMethod removed from debit form; ensure billRatio is present (may be 0)
-      expect(typeof store.formData.billRatio === 'number')
     })
 
     it('APIエラーが発生した場合、エラーがスローされる', async () => {

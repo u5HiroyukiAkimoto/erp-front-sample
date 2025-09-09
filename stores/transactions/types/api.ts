@@ -107,10 +107,6 @@ export type PostDebitApiRequest = {
   invoice_issue_date: string // 請求書発行日 (YYYY-MM-DD)
   recording_date: string // 計上日 (YYYY-MM-DD)
   expected_debit_date: string // 出金予定日 (YYYY-MM-DD)
-  bill_issue_date: string | null // 発生日 (YYYY-MM-DD)
-  bill_site_days: number | null // サイト日数(手形の場合)
-  bill_due_date: string | null // 手形期日 (YYYY-MM-DD)
-  bill_ratio: number | null // でんさい/手形比率
   remarks: string | null // 備考
 }
 

@@ -206,18 +206,7 @@ const taxRateOptions = computed(() => {
           tooltip="売上を計上する月の最終日。※システムで自動生成される場合があります。"
           placeholder="例: 2023/11/30"
         />
-      </div>
-    </div>
 
-    <!-- 支払方法・期日 -->
-    <div class="mb-8">
-      <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
-      >
-        <v-icon icon="mdi-credit-card" size="20" color="primaryDark" />
-        支払方法・期日情報
-      </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
         <UiFormRowDate
           v-model="formData.expectedDebitDate"
           :required="true"
@@ -227,8 +216,6 @@ const taxRateOptions = computed(() => {
         />
       </div>
     </div>
-
-    <!-- でんさい/手形詳細は廃止されたため表示しません -->
 
     <!-- 備考 -->
     <div class="mb-8">

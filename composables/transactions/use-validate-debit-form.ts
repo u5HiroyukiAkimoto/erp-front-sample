@@ -72,28 +72,6 @@ export const useValidateDebitForm = () => {
       errors.push(FIELD_LABELS.expectedDebitDate)
     }
 
-    // でんさい/手形関連フィールドは任意とする（入力があれば基本的な非空チェックを行う）
-    const optionalBillFields: (keyof TransactionDebitFormData)[] = [
-      'billIssueDate',
-      'siteData',
-      'billDueDate',
-      'billRatio',
-    ]
-
-    for (const field of optionalBillFields) {
-      const value = formData.value[field]
-      if (
-        value !== '' &&
-        value !== null &&
-        !(Array.isArray(value) && value.length === 0)
-      ) {
-        // 入力がある場合、ゼロでないことを確認（サイトや比率を0で許容する場合は緩和する）
-        if (typeof value === 'number' && value === 0) {
-          // 0 を許容しない場合はエラー扱いにする必要があるが、現状は許容とするためスキップ
-        }
-      }
-    }
-
     return errors
   }
 

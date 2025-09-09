@@ -3,7 +3,6 @@ import dayjs from 'dayjs'
 import { initialDebitFormData } from '@/stores/transactions/debit'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import {
-  SITE_OPTIONS,
   DEBIT_CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
 } from '~/constants/transactions/form'
@@ -32,15 +31,6 @@ const taxRateLabel = computed(() => {
   return selectedTaxRate ? selectedTaxRate.label : '-'
 })
 
-// 支払方法は廃止されたため、表示しません
-
-const siteLabel = computed(() => {
-  const selectedSite = SITE_OPTIONS.find(
-    (option) => option.value === formData.value.siteData
-  )
-  return selectedSite ? selectedSite.label : '-'
-})
-
 const formatInvoiceIssueDate = computed(() => {
   return formData.value.invoiceIssueDate
     ? dayjs(formData.value.invoiceIssueDate).format('YYYY/MM/DD')
@@ -57,23 +47,6 @@ const formatExpectedDebitDate = computed(() => {
   return formData.value.expectedDebitDate
     ? dayjs(formData.value.expectedDebitDate).format('YYYY/MM/DD')
     : '-'
-})
-
-const formatBillIssueDate = computed(() => {
-  return formData.value.billIssueDate
-    ? dayjs(formData.value.billIssueDate).format('YYYY/MM/DD')
-    : '-'
-})
-
-const formatBillDueDate = computed(() => {
-  return formData.value.billDueDate
-    ? dayjs(formData.value.billDueDate).format('YYYY/MM/DD')
-    : '-'
-})
-
-const billRatioLabel = computed(() => {
-  if (!formData.value.billRatio) return '-'
-  return formData.value.billRatio
 })
 
 const formatAmount = (amount: number | null) => {
@@ -150,41 +123,11 @@ const formatAmount = (amount: number | null) => {
       <UiFormRowDisplay :model-value="formatInvoiceIssueDate" label="請求日" />
 
       <UiFormRowDisplay :model-value="formatRecordingDate" label="計上日" />
-    </div>
-  </div>
 
-  <!-- 支払方法・期日 -->
-  <div class="mb-8">
-    <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
-    >
-      <v-icon icon="mdi-credit-card" size="20" color="primaryDark" />
-      支払方法・期日情報
-    </h3>
-    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
       <UiFormRowDisplay
         :model-value="formatExpectedDebitDate"
         label="支払予定日"
       />
-    </div>
-  </div>
-
-  <!-- でんさい/手形詳細（該当する場合のみ表示） -->
-  <div v-if="formData.billIssueDate || formData.billDueDate" class="mb-8">
-    <h3
-      class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
-    >
-      <v-icon icon="mdi-file-document-outline" size="20" color="primaryDark" />
-      でんさい/手形詳細
-    </h3>
-    <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
-      <UiFormRowDisplay :model-value="formatBillIssueDate" label="発生日" />
-
-      <UiFormRowDisplay :model-value="siteLabel" label="サイト" />
-
-      <UiFormRowDisplay :model-value="formatBillDueDate" label="支払期日" />
-
-      <UiFormRowDisplay v-model="billRatioLabel" label="比率" append-text="%" />
     </div>
   </div>
 

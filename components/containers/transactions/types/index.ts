@@ -84,11 +84,6 @@ export type TransactionDebitFormData = {
   // 分類情報
   qualifiedBusinessNumber: string // 適格事業者番号
   expectedDebitDate: string // 支払予定日
-  billIssueDate: string // 発生日
-
-  siteData: number | null // サイト
-  billDueDate: string // 支払期日
-  billRatio: number // でんさい/手形比率
   // 備考
   remarks: string
 }
