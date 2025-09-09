@@ -21,6 +21,20 @@ describe('useInspectionValidation', () => {
       it('正の値の場合はtrueを返す', () => {
         expect(validationRules.materialCost(1000)).toBe(true)
       })
+
+      it('空文字の場合はエラーメッセージを返す', () => {
+        // 実運用ではフォーム未入力時に 空文字が渡る想定
+        // 型チェックの都合上 unknown を介して必要な型にキャストして渡す
+        expect(validationRules.materialCost('' as unknown as number | '')).toBe(
+          '0以上の値を入力してください'
+        )
+      })
+
+      it('NaNの場合はエラーメッセージを返す', () => {
+        expect(validationRules.materialCost(Number.NaN)).toBe(
+          '0以上の値を入力してください'
+        )
+      })
     })
 
     describe('outsourcingCost', () => {
@@ -125,6 +139,36 @@ describe('useInspectionValidation', () => {
       expect(result.errors).toContain(
         '材料費または外注費のいずれかは0より大きい値を入力してください'
       )
+    })
+
+    it('当月の両方が0だが累計のどちらかが正の場合はisValid: falseを返す（現状の挙動）', () => {
+      const invalidData: InspectionFormData = {
+        materialCost: 0,
+        outsourcingCost: 0,
+        materialCumulative: 100,
+        outsourcingCumulative: 0,
+      }
+
+      const result = validateInspectionForm(invalidData)
+      expect(result.isValid).toBe(false)
+      // 当月が両方0であることを指摘するメッセージが含まれる
+      expect(result.errors).toContain(
+        '材料費または外注費のいずれかは0より大きい値を入力してください'
+      )
+    })
+
+    it('累計が負の値でもvalidateInspectionFormはエラーにならない（現状の挙動: 累計は個別にチェックされていない）', () => {
+      const data: InspectionFormData = {
+        materialCost: 1000,
+        outsourcingCost: 0,
+        materialCumulative: -100,
+        outsourcingCumulative: 0,
+      }
+
+      const result = validateInspectionForm(data)
+      // validateInspectionForm は現状 material/outsourcing の当月のみ個別バリデーションを行う
+      expect(result.isValid).toBe(true)
+      expect(result.errors).toHaveLength(0)
     })
 
     it('材料費が負の値の場合はisValid: falseとエラーメッセージを返す', () => {
