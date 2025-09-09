@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useDebitStore, initialDebitFormData } from '../debit'
-import { CASH_NUM } from '~/constants/transactions/form'
 
 // useAuthenticatedFetchをモック化
 const mockGet = vi.fn()
@@ -257,7 +256,6 @@ describe('useDebitStore', () => {
           amount_with_tax: 99000,
           tax_category: 'TAXABLE_31',
           tax_rate: 'STANDARD_10',
-          debit_method: 'CASH',
         })
       )
       expect(result).toBe(mockResponse)
@@ -276,7 +274,6 @@ describe('useDebitStore', () => {
         ...initialDebitFormData,
         orderId: '1',
         supplierId: '100',
-        paymentMethod: [CASH_NUM],
       })
 
       const result = await store.putDebitData('1')

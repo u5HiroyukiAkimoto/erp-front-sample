@@ -156,8 +156,6 @@ export const useDebitStore = defineStore('debit', () => {
     }
 
     const params: PostDebitApiRequest = {
-      // 当面の互換性のため既定値 'CASH' を送信します。APIが更新されたら空文字または省略へ変更してください。
-      debit_method: 'CASH',
       order_number: data.orderNumber,
       order_id: Number(data.orderId),
       supplier_id: Number(data.supplierId),

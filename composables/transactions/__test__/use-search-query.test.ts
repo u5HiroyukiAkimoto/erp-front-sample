@@ -337,7 +337,8 @@ describe('useTransactionSearchQuery', () => {
       expect(params.get('type')).toBe('debits')
       // debitsDateはDate型のためtoString()された値になる
       expect(params.get('expected-debit-date')).toContain('2024')
-      expect(params.get('debit-method')).toBe('CASH')
+      // 出金の支払方法はフロントで廃止されたため、クエリに含めない
+      expect(params.get('debit-method')).toBe(null)
     })
 
     it('空の値や null の値は除外される', () => {
