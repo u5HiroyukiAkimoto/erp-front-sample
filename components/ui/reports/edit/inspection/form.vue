@@ -39,18 +39,23 @@ const emit = defineEmits<{
 const { validationRules, formatCurrency } = useInspectionValidation()
 const rules = validationRules
 
-const formValid = ref(false)
+const isDisabled = computed(() => {
+  return (
+    items.value.materialCost === 0 &&
+    items.value.outsourcingCost === 0 &&
+    items.value.materialCumulative === 0 &&
+    items.value.outsourcingCumulative === 0
+  )
+})
 
 const handleSave = () => {
-  if (formValid.value) {
-    emit('save')
-  }
+  emit('save')
 }
 </script>
 
 <template>
   <div>
-    <v-form v-model="formValid" @submit.prevent="handleSave">
+    <v-form @submit.prevent="handleSave">
       <div
         v-if="
           currentValues.materialCost > 0 ||
@@ -168,7 +173,7 @@ const handleSave = () => {
 
         <v-btn
           color="primaryDark"
-          :disabled="!formValid || !isEdit"
+          :disabled="isDisabled || !isEdit || isLoading"
           :loading="isLoading"
           type="submit"
         >

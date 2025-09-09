@@ -49,6 +49,16 @@ export const useInspectionValidation = () => {
       )
     }
 
+    // 追加: 当月/累計を含む4項目全てが0の場合は登録不可
+    if (
+      (data.materialCost ?? 0) === 0 &&
+      (data.materialCumulative ?? 0) === 0 &&
+      (data.outsourcingCost ?? 0) === 0 &&
+      (data.outsourcingCumulative ?? 0) === 0
+    ) {
+      errors.push('当月/累計の材料費・外注費が全て0のため、登録できません')
+    }
+
     return {
       isValid: errors.length === 0,
       errors,
