@@ -98,7 +98,7 @@ const orderCode = computed(() => {
     </v-card-item>
 
     <v-card-item>
-      <div class="mb-8">
+      <div v-if="processedRecords.length" class="mb-8">
         <div class="mb-4">
           <h4
             class="text-lg font-semibold text-gray-800 flex items-center gap-2"
