@@ -225,13 +225,6 @@ const taxRateOptions = computed(() => {
           tooltip="この支払が実行される予定の日付を入力してください（YYYY/MM/DD）。取引先との契約条件や締日に基づいて設定します。"
           placeholder="例: 2023/11/30"
         />
-
-        <UiFormRowDate
-          v-model="formData.debitDate"
-          label="支払日"
-          tooltip="実際に支払を行った日を入力してください。"
-          placeholder="例: 2023/11/30"
-        />
       </div>
     </div>
 

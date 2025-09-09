@@ -106,7 +106,6 @@ describe('useTransactionStore', () => {
       tax_rate: 'STANDARD_10',
       recording_date: '2024-01-01',
       order_number: 'ON001',
-      debit_date: '2024-01-01',
       invoice_issue_date: '2024-01-01',
       invoice_number: 'INV001',
       expected_debit_date: '2024-01-15',

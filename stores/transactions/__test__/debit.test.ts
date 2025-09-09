@@ -236,7 +236,6 @@ describe('useDebitStore', () => {
         orderId: '1',
         supplierId: '100',
         orderNumber: 'ORD-001',
-        debitDate: '2024-01-01',
         amountPreTax: 90000,
         amountWithTax: 99000,
         taxCategory: 'TAXABLE_31',

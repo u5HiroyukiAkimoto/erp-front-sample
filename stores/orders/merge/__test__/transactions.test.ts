@@ -123,7 +123,6 @@ describe('useOrderMergeTransactionStore', () => {
         category_code: 201,
         category_name: 'カテゴリ1',
         order_number: 'ORDER001',
-        debit_date: '2024-01-01',
         amount_pre_tax: 50000,
         amount_with_tax: 55000,
         tax_category: 'TAXABLE_31' as const,

@@ -76,12 +76,6 @@ const billRatioLabel = computed(() => {
   return formData.value.billRatio
 })
 
-const formatDebitDate = computed(() => {
-  return formData.value.debitDate
-    ? dayjs(formData.value.debitDate).format('YYYY/MM/DD')
-    : '-'
-})
-
 const formatAmount = (amount: number | null) => {
   return amount ? amount.toLocaleString() : '-'
 }
@@ -172,8 +166,6 @@ const formatAmount = (amount: number | null) => {
         :model-value="formatExpectedDebitDate"
         label="支払予定日"
       />
-
-      <UiFormRowDisplay :model-value="formatDebitDate" label="支払日" />
     </div>
   </div>
 

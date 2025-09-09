@@ -221,7 +221,6 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentRecordingDate: d.recording_date, // 計上日
         paymentInvoiceIssueDate: d.invoice_issue_date, // 請求書発行日
         paymentInvoiceNumber: d.invoice_number, // 請求書番号
-        paymentExecutedDate: d.debit_date, // 出金日
         paymentExpectedDate: d.expected_debit_date, // 出金予定日
         paymentBillIssueDate: d.bill_issue_date, // 発生日
         paymentBillSiteDays: d.bill_site_days, // サイト日数(手形の場合)

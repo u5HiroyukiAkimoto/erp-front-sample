@@ -69,7 +69,6 @@ export type GetDebitApiResponse = {
   category_code: number // 科目コード
   category_name: string // 科目名
   order_number: string // 注文書番号
-  debit_date: string // 出金日
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
   tax_category: DebitTaxCategory // 課税区分 TAXABLE_31:課税 NON_TAXABLE_0:非課税
@@ -99,7 +98,6 @@ export type PostDebitApiRequest = {
   supplier_id: number // 取引先 ID
   category_id: number // 科目 ID
   order_number: string // 注文書番号
-  debit_date: string // 出金日 (YYYY-MM-DD)
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
   tax_category: DebitTaxCategory // 課税区分
