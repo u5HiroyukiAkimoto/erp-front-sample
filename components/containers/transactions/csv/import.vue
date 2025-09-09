@@ -39,17 +39,19 @@ const handleUpload = async () => {
     Papa.parse(file, {
       header: true,
       complete: (results) => {
-        const parsedItems = results.data.map((row: any) => ({
-          department: row.department ?? '',
-          project: row.project ?? '',
-          siteId: row.site_id ?? '',
-          client: row.supplier_id ?? '',
-          construction: row.order_code ?? '',
-          amount: row.amount_with_tax ?? '',
-          scheduledDate: row.expected_credit_date ?? '',
-          billingType: row.invoice_type_id ?? '',
-          note: row.remarks ?? '',
-        }))
+        const parsedItems = (results.data as Record<string, unknown>[]).map(
+          (row) => ({
+            department: String(row.department ?? ''),
+            project: String(row.project ?? ''),
+            siteId: String(row.site_id ?? ''),
+            client: String(row.supplier_id ?? ''),
+            construction: String(row.order_code ?? ''),
+            amount: String(row.amount_with_tax ?? ''),
+            scheduledDate: String(row.expected_credit_date ?? ''),
+            billingType: String(row.invoice_type_id ?? ''),
+            note: String(row.remarks ?? ''),
+          })
+        )
         csvStore.setItems(parsedItems)
       },
     })
