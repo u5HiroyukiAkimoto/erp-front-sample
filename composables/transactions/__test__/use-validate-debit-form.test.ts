@@ -18,10 +18,8 @@ describe('useValidateDebitForm', () => {
     taxRate: 'STANDARD_10',
     amountPreTax: 100000,
     amountWithTax: 110000,
-    // paymentMethod removed from debit form
     expectedDebitDate: '2024-01-20',
     billIssueDate: '',
-    debitDate: '2024-01-15',
     siteData: null,
     billDueDate: '',
     billRatio: 0,
