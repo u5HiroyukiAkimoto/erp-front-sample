@@ -1,11 +1,25 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { mount } from '@vue/test-utils'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import Component from '@/components/ui/transactions/csv/upload.vue'
+import type { ParseLocalConfig, ParseResult } from 'papaparse'
 
+// 型安全なモック実装
 const mockPapa = {
-  parse: vi.fn((_file: File, opts?: unknown) => {
-    ;(opts as any)?.complete?.({ data: [{ department: '営業1課' }] })
+  parse: vi.fn((file: File, opts?: ParseLocalConfig) => {
+    if (opts?.complete) {
+      const result: ParseResult<Record<string, unknown>> = {
+        data: [{ department: '営業1課' }],
+        errors: [],
+        meta: {
+          delimiter: ',',
+          linebreak: '\n',
+          aborted: false,
+          truncated: false,
+          cursor: 0,
+        },
+      }
+      opts.complete(result, undefined)
+    }
   }),
 }
 vi.mock('papaparse', () => ({ default: mockPapa }))
@@ -52,11 +66,10 @@ beforeEach(() => {
 })
 
 describe('Upload.vue', () => {
-  it('アップロードマウント', () => {
+  it('コンポーネントが正しくマウントされること', () => {
     const wrapper = mount(Component, {
       global: {
         stubs: {
-          UiTransactionsCsvUpload: true,
           'ui-transactions-csv-upload': true,
           VDialog: true,
           VCard: true,
