@@ -1,39 +1,7 @@
 // @noErrors
-import { it, expect, describe, beforeAll, afterAll, vi } from 'vitest'
+import { it, expect, describe } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import LoadingComponent from '~/components/ui/loading.vue'
-
-// JSDOM で存在しない API をモック
-beforeAll(() => {
-  if (!window.visualViewport) {
-    // @ts-ignore
-    window.visualViewport = {
-      width: 1024,
-      height: 768,
-      scale: 1,
-      offsetLeft: 0,
-      offsetTop: 0,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }
-  }
-
-  if (!window.ResizeObserver) {
-    // @ts-ignore
-    window.ResizeObserver = class {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-    }
-  }
-})
-
-afterAll(() => {
-  // クリーンアップ（任意）
-  // @ts-ignore
-  window.visualViewport = undefined // @ts-ignore
-  window.ResizeObserver = undefined
-})
 
 describe('UiLoading', () => {
   // 基本的なレンダリングのテスト
