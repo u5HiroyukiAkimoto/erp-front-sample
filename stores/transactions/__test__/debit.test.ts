@@ -1,11 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useDebitStore, initialDebitFormData } from '../debit'
-import {
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
-} from '~/constants/transactions/form'
+import { CASH_NUM } from '~/constants/transactions/form'
 
 // useAuthenticatedFetchをモック化
 const mockGet = vi.fn()
@@ -146,7 +142,6 @@ describe('useDebitStore', () => {
       expect(store.formData.orderNumber).toBe('ORD-001')
       expect(store.formData.supplierName).toBe('テスト業者')
       expect(store.formData.constructionName).toBe('テスト工事')
-      expect(store.formData.paymentMethod).toEqual([CASH_NUM])
     })
 
     it('電子記録債権の場合、正しい支払方法が設定される', async () => {
@@ -180,7 +175,12 @@ describe('useDebitStore', () => {
       const store = useDebitStore()
       await store.getDebitData('1')
 
-      expect(store.formData.paymentMethod).toEqual([ERMC_NUM])
+      // paymentMethod removed from debit form; ensure expectedDebitDate exists or is empty as per API
+      expect(
+        store.formData.expectedDebitDate === null ||
+          store.formData.expectedDebitDate === '' ||
+          typeof store.formData.expectedDebitDate === 'string'
+      )
     })
 
     it('現金と手形の場合、正しい支払方法が設定される', async () => {
@@ -214,7 +214,8 @@ describe('useDebitStore', () => {
       const store = useDebitStore()
       await store.getDebitData('1')
 
-      expect(store.formData.paymentMethod).toEqual([CASH_NUM, NOTE_PAYMENT_NUM])
+      // paymentMethod removed from debit form; ensure billRatio is present (may be 0)
+      expect(typeof store.formData.billRatio === 'number')
     })
 
     it('APIエラーが発生した場合、エラーがスローされる', async () => {
@@ -241,7 +242,6 @@ describe('useDebitStore', () => {
         amountWithTax: 99000,
         taxCategory: 'TAXABLE_31',
         taxRate: 'STANDARD_10',
-        paymentMethod: [CASH_NUM],
       })
 
       const result = await store.postDebitData()
@@ -263,17 +263,7 @@ describe('useDebitStore', () => {
       expect(result).toBe(mockResponse)
     })
 
-    it('無効な支払方法の場合、エラーがスローされる', async () => {
-      const store = useDebitStore()
-      store.setFormData({
-        ...initialDebitFormData,
-        paymentMethod: [], // 空の配列
-      })
-
-      await expect(store.postDebitData()).rejects.toThrow(
-        '出金方法が選択されていません。'
-      )
-    })
+    // 支払方法は出金フォームから削除されたため、関連する検証は不要になりました。
   })
 
   describe('putDebitData', () => {

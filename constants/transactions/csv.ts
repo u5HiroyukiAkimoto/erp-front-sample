@@ -101,7 +101,7 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '請求書番号', value: 'paymentInvoiceNumber' },
       { title: '出金日', value: 'paymentExecutedDate' },
       { title: '出金予定日', value: 'paymentExpectedDate' },
-      { title: '出金方法', value: 'paymentElectronicBill' },
+      // 出金の支払方法は不要になったため CSV ヘッダから削除
       { title: '発生日', value: 'paymentBillIssueDate' },
       { title: 'サイト日数(手形の場合)', value: 'paymentBillSiteDays' },
       { title: '手形期日', value: 'paymentBillDueDate' },

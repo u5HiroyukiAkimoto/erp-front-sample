@@ -76,7 +76,6 @@ export type TransactionsTableItem = {
   paymentInvoiceNumber: string | null
   paymentExecutedDate: string | null
   paymentExpectedDate: string | null
-  paymentElectronicBill: PaymentCategory | null
   paymentBillIssueDate: string | null
   paymentBillSiteDays: number | null
   paymentBillDueDate: string | null

@@ -1,9 +1,10 @@
 import dayjs from 'dayjs'
-import {
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
-} from '~/constants/transactions/form'
+// 支払方法関連の定数は廃止されたため不要
+// import {
+//   CASH_NUM,
+//   ERMC_NUM,
+//   NOTE_PAYMENT_NUM,
+// } from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 import type {
   GetDebitApiResponse,
@@ -31,7 +32,6 @@ export const initialDebitFormData: TransactionDebitFormData = {
   invoiceNumber: '',
   recordingDate: '',
   debitDate: '',
-  paymentMethod: [CASH_NUM],
   billRatio: 0,
   siteData: 0,
   remarks: '',
@@ -110,59 +110,11 @@ export const useDebitStore = defineStore('debit', () => {
     formData.value = { ...data }
   }
 
-  // debit_category を number の配列に変換する
-  const convertDebitCategoryToNumbers = (
-    debitCategory: GetDebitApiResponse['debit_method']
-  ): number[] => {
-    const paymentMethod: number[] = []
-
-    if (debitCategory === 'CASH') {
-      paymentMethod.push(CASH_NUM)
-    } else if (debitCategory === 'ELECTRONIC_BILL') {
-      paymentMethod.push(ERMC_NUM)
-    } else if (debitCategory === 'BILL') {
-      paymentMethod.push(NOTE_PAYMENT_NUM)
-    } else if (debitCategory === 'CASH_AND_BILL') {
-      paymentMethod.push(CASH_NUM, NOTE_PAYMENT_NUM)
-    } else if (debitCategory === 'CASH_AND_ELECTRONIC_BILL') {
-      paymentMethod.push(CASH_NUM, ERMC_NUM)
-    }
-
-    return paymentMethod
-  }
-
-  // // debit_category を文字列に変換する
-  const convertDebitCategoryToString = (
-    paymentMethod: number[]
-  ): GetDebitApiResponse['debit_method'] | '' => {
-    const hasCash = paymentMethod.includes(CASH_NUM)
-    const hasERMC = paymentMethod.includes(ERMC_NUM)
-    const hasNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
-
-    if (hasCash && hasNotePayment && !hasERMC) {
-      return 'CASH_AND_BILL'
-    }
-    if (hasCash && hasERMC && !hasNotePayment) {
-      return 'CASH_AND_ELECTRONIC_BILL'
-    }
-    if (hasCash && !hasERMC && !hasNotePayment) {
-      return 'CASH'
-    }
-    if (!hasCash && hasERMC && !hasNotePayment) {
-      return 'ELECTRONIC_BILL'
-    }
-    if (!hasCash && !hasERMC && hasNotePayment) {
-      return 'BILL'
-    }
-    return ''
-  }
+  // 支払方法は廃止されたため、APIマッピングは不要
 
   // 出金情報を取得 (GET)
   const getDebitData = async (id: string): Promise<void> => {
     const apiData = await get<GetDebitApiResponse>(`/v1/debits/${id}`)
-
-    // apiData.debit_categoryをnumberの配列に変換する
-    const paymentMethod = convertDebitCategoryToNumbers(apiData.debit_method)
 
     formData.value = {
       orderNumber: apiData.order_number,
@@ -185,7 +137,6 @@ export const useDebitStore = defineStore('debit', () => {
       invoiceIssueDate: apiData.invoice_issue_date,
       invoiceNumber: apiData.invoice_number,
       recordingDate: apiData.recording_date,
-      paymentMethod,
       billIssueDate: apiData.bill_issue_date,
       billDueDate: apiData.bill_due_date,
       billRatio: apiData.bill_ratio,
@@ -197,10 +148,7 @@ export const useDebitStore = defineStore('debit', () => {
   const convertDebitSaveParams = (
     data: TransactionDebitFormData
   ): PostDebitApiRequest => {
-    const debitMethod = convertDebitCategoryToString(data.paymentMethod)
-    if (!debitMethod) {
-      throw new Error('出金方法が選択されていません。')
-    }
+    // 支払方法は廃止のため、debit_method の送信は行わない
 
     const convertDate = (date: string): string => {
       if (!date) return ''
@@ -208,6 +156,8 @@ export const useDebitStore = defineStore('debit', () => {
     }
 
     const params: PostDebitApiRequest = {
+      // 当面の互換性のため既定値 'CASH' を送信します。APIが更新されたら空文字または省略へ変更してください。
+      debit_method: 'CASH',
       order_number: data.orderNumber,
       order_id: Number(data.orderId),
       supplier_id: Number(data.supplierId),
@@ -220,7 +170,6 @@ export const useDebitStore = defineStore('debit', () => {
       qualified_business_number: data.qualifiedBusinessNumber,
       expected_debit_date: convertDate(data.expectedDebitDate),
       debit_date: convertDate(data.debitDate),
-      debit_method: debitMethod,
       bill_issue_date: convertDate(data.billIssueDate),
       bill_due_date: convertDate(data.billDueDate),
       bill_ratio: data.billRatio,

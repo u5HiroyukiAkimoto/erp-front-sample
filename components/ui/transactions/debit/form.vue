@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import { initialDebitFormData } from '@/stores/transactions/debit'
 import {
-  SITE_OPTIONS,
   DEBIT_CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
-  PAYMENT_METHOD_OPTIONS,
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
 } from '~/constants/transactions/form'
 import type {
   TransactionDebitFormData,
@@ -35,7 +30,6 @@ const emit = defineEmits([
   'tax-rate-changed',
   'qualified-business-number-changed',
   'supplier-changed',
-  'payment-method-changed',
 ])
 
 const route = useRoute()
@@ -61,11 +55,6 @@ const handleSupplierChange = () => {
   emit('supplier-changed')
 }
 
-// 支払方法変更時のハンドラー
-const handlePaymentMethodChange = () => {
-  emit('payment-method-changed')
-}
-
 // フォーム送信
 const handleSubmit = () => {
   emit('submit')
@@ -73,76 +62,7 @@ const handleSubmit = () => {
 
 const TEXT_AREA_MAX_LENGTH = 512
 
-// 追加: 支払方法の制御ロジック
-const paymentMethods = computed(() =>
-  PAYMENT_METHOD_OPTIONS.map((option) => {
-    if (
-      option.value === ERMC_NUM &&
-      formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
-    ) {
-      return { ...option, active: false }
-    }
-    if (
-      option.value === NOTE_PAYMENT_NUM &&
-      formData.value.paymentMethod.includes(ERMC_NUM)
-    ) {
-      return { ...option, active: false }
-    }
-    return option
-  })
-)
-
-// でんさいが選択されているか
-const isErmcSelected = computed(() =>
-  formData.value.paymentMethod.includes(ERMC_NUM)
-)
-// 手形が選択されているか
-const isNotePaymentSelected = computed(() =>
-  formData.value.paymentMethod.includes(NOTE_PAYMENT_NUM)
-)
-// 現金が選択されているか
-const isCashSelected = computed(() =>
-  formData.value.paymentMethod.includes(CASH_NUM)
-)
-// 支払方法の数をカウント
-const paymentMethodCount = computed(() => formData.value.paymentMethod.length)
-// 現金のみ選択されているか
-const isCashOnly = computed(
-  () => isCashSelected.value && paymentMethodCount.value === 1
-)
-// でんさいのみ選択されているか
-const isErmcOnly = computed(
-  () => isErmcSelected.value && paymentMethodCount.value === 1
-)
-// 手形のみ選択されているか
-const isNotePaymentOnly = computed(
-  () => isNotePaymentSelected.value && paymentMethodCount.value === 1
-)
-// 現金とでんさいが選択されているか
-const isCashAndErmc = computed(
-  () =>
-    isCashSelected.value &&
-    isErmcSelected.value &&
-    paymentMethodCount.value === 2
-)
-// 現金と手形が選択されているか
-const isCashAndNotePayment = computed(
-  () =>
-    isCashSelected.value &&
-    isNotePaymentSelected.value &&
-    paymentMethodCount.value === 2
-)
-
-const isExpectedDebitDateApplicable = computed(
-  () => isCashOnly.value || isCashAndErmc.value || isCashAndNotePayment.value
-)
-const areDetailedPaymentFieldsApplicable = computed(
-  () =>
-    isErmcOnly.value ||
-    isNotePaymentOnly.value ||
-    isCashAndErmc.value ||
-    isCashAndNotePayment.value
-)
+// 支払方法は廃止されたため、関連の表示/制御はコンポーネントから削除しました。
 const taxRateOptions = computed(() => {
   if (formData.value.qualifiedBusinessNumber) return TAX_RATE_OPTIONS
   return TAX_RATE_OPTIONS.map((option) =>
@@ -192,7 +112,7 @@ const taxRateOptions = computed(() => {
           label="支払先"
           tooltip="支払先の名称を入力してください。文字を入力すると候補が表示されますので、一覧から選択してください。システムに登録のない会社の場合、法人格（株式会社など）も含めて正確に入力してください。"
           placeholder="例: 株式会社サンプル"
-          :items="suppliers"
+          :items="props.suppliers"
           @update:model-value="handleSupplierChange"
         />
       </div>
@@ -298,19 +218,9 @@ const taxRateOptions = computed(() => {
         支払方法・期日情報
       </h3>
       <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
-        <UiFormRowCheckbox
-          v-model="formData.paymentMethod"
-          :required="true"
-          :options="paymentMethods"
-          label="支払方法"
-          tooltip="現金振込・でんさい・手形の該当するものにチェックを入れてください"
-          @update:model-value="handlePaymentMethodChange"
-        />
-
         <UiFormRowDate
           v-model="formData.expectedDebitDate"
-          :required="isExpectedDebitDateApplicable"
-          :disabled="!isExpectedDebitDateApplicable"
+          :required="true"
           label="支払予定日"
           tooltip="この支払が実行される予定の日付を入力してください（YYYY/MM/DD）。取引先との契約条件や締日に基づいて設定します。"
           placeholder="例: 2023/11/30"
@@ -325,61 +235,7 @@ const taxRateOptions = computed(() => {
       </div>
     </div>
 
-    <!-- でんさい/手形詳細（でんさい/手形が選択された場合のみ表示） -->
-    <div v-if="areDetailedPaymentFieldsApplicable" class="mb-8">
-      <h3
-        class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-600 pb-2 flex items-center gap-2"
-      >
-        <v-icon
-          icon="mdi-file-document-outline"
-          size="20"
-          color="primaryDark"
-        />
-        でんさい/手形詳細
-      </h3>
-      <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
-        <UiFormRowDate
-          v-model="formData.billIssueDate"
-          :required="areDetailedPaymentFieldsApplicable"
-          :disabled="!areDetailedPaymentFieldsApplicable"
-          label="発生日"
-          tooltip="手形、でんさいの発生日を入力してください。"
-          placeholder="例: 2023/11/30"
-        />
-
-        <UiFormRowRadio
-          v-model="formData.siteData"
-          :required="areDetailedPaymentFieldsApplicable"
-          :is-editable="areDetailedPaymentFieldsApplicable"
-          :disabled="!areDetailedPaymentFieldsApplicable"
-          :options="SITE_OPTIONS"
-          label="サイト"
-          tooltip="手形、でんさいの日数を入力してください。"
-          placeholder="例: 30"
-          append-text="日"
-        />
-
-        <UiFormRowDate
-          v-model="formData.billDueDate"
-          :required="areDetailedPaymentFieldsApplicable"
-          :disabled="!areDetailedPaymentFieldsApplicable"
-          label="支払期日"
-          tooltip="手形、でんさいに記載の支払期日を入力してください。"
-          placeholder="例: 2023/11/30"
-        />
-
-        <UiFormRowNumberField
-          v-model="formData.billRatio"
-          :required="areDetailedPaymentFieldsApplicable"
-          :disabled="!areDetailedPaymentFieldsApplicable"
-          :max-count="100"
-          label="比率"
-          tooltip="でんさいや手形での発行がある場合に必須です。請求金額のうち、でんさい・手形で受け取る金額の割合（％）を入力してください。"
-          placeholder="例: 30"
-          append-text="%"
-        />
-      </div>
-    </div>
+    <!-- でんさい/手形詳細は廃止されたため表示しません -->
 
     <!-- 備考 -->
     <div class="mb-8">

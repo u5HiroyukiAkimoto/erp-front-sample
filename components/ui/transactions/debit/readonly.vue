@@ -6,7 +6,6 @@ import {
   SITE_OPTIONS,
   DEBIT_CATEGORY_OPTIONS,
   TAX_RATE_OPTIONS,
-  PAYMENT_METHOD_OPTIONS,
 } from '~/constants/transactions/form'
 
 const formData = defineModel<TransactionDebitFormData>({
@@ -33,17 +32,7 @@ const taxRateLabel = computed(() => {
   return selectedTaxRate ? selectedTaxRate.label : '-'
 })
 
-const paymentMethodLabels = computed(() => {
-  return formData.value.paymentMethod
-    .map((value) => {
-      const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
-        (option) => option.value === value
-      )
-      return selectedMethod ? selectedMethod.label : '-'
-    })
-    .filter((label) => label)
-    .join(', ')
-})
+// 支払方法は廃止されたため、表示しません
 
 const siteLabel = computed(() => {
   const selectedSite = SITE_OPTIONS.find(
@@ -179,8 +168,6 @@ const formatAmount = (amount: number | null) => {
       支払方法・期日情報
     </h3>
     <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
-      <UiFormRowDisplay :model-value="paymentMethodLabels" label="支払方法" />
-
       <UiFormRowDisplay
         :model-value="formatExpectedDebitDate"
         label="支払予定日"

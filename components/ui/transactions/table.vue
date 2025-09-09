@@ -111,11 +111,15 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.creditInvoiceAmountPreTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.creditInvoiceAmountPreTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.creditInvoiceAmountPreTax)
+      }}</span>
     </template>
 
     <template #[`item.creditInvoiceAmountWithTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.creditInvoiceAmountWithTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.creditInvoiceAmountWithTax)
+      }}</span>
     </template>
 
     <template #[`item.creditTaxCategory`]="{ item }"
@@ -179,11 +183,15 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
 
     <template #[`item.paymentAmountPreTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.paymentAmountPreTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.paymentAmountPreTax)
+      }}</span>
     </template>
 
     <template #[`item.paymentAmountWithTax`]="{ item }"
-      ><span class="text-right block">{{ formatAmount(item.paymentAmountWithTax) }}</span>
+      ><span class="text-right block">{{
+        formatAmount(item.paymentAmountWithTax)
+      }}</span>
     </template>
 
     <template #[`item.paymentTaxCategory`]="{ item }"
@@ -202,9 +210,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       >{{ formatDate(item.paymentExpectedDate) }}
     </template>
 
-    <template #[`item.paymentElectronicBill`]="{ item }"
-      >{{ formatPaymentMethod(item.paymentElectronicBill) }}
-    </template>
+    <!-- 出金の支払方法は表示しない -->
 
     <template #[`item.paymentNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.paymentNote }}</span>
