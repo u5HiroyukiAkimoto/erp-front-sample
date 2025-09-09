@@ -4,7 +4,8 @@ import dayjs from 'dayjs'
 
 const unpaidWithdrawalStore = useUnpaidWithdrawalStore()
 const { unpaidDebits } = storeToRefs(unpaidWithdrawalStore)
-const { fetchUnpaidForWithdrawal, updateActualAmount, updateReason } = unpaidWithdrawalStore
+const { fetchUnpaidForWithdrawal, updateActualAmount, updateReason } =
+  unpaidWithdrawalStore
 
 const { handleApiError } = useApiErrorHandling()
 
