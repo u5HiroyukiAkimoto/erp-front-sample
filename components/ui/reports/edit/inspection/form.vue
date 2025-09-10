@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 type Props = {
   currentValues?: ConstructionFinancialData
@@ -40,9 +40,10 @@ const emit = defineEmits<{
 }>()
 
 const { makeValidationRules, formatCurrency } = useInspectionValidation()
-const rules = computed(() =>
-  makeValidationRules(props.currentValues!, items)
-)
+const rules = computed(() => makeValidationRules(props.currentValues!, items))
+
+// v-form のバリデーション状態
+const formValid = ref(false)
 
 const isDisabled = computed(() => {
   return (
@@ -54,13 +55,14 @@ const isDisabled = computed(() => {
 })
 
 const handleSave = () => {
+  if (!formValid.value) return
   emit('save')
 }
 </script>
 
 <template>
   <div>
-    <v-form @submit.prevent="handleSave">
+    <v-form v-model="formValid" @submit.prevent="handleSave">
       <div
         v-if="
           currentValues.materialCost > 0 ||
@@ -178,7 +180,7 @@ const handleSave = () => {
 
         <v-btn
           color="primaryDark"
-          :disabled="isDisabled || !isEdit || isLoading"
+          :disabled="isDisabled || !isEdit || isLoading || !formValid"
           :loading="isLoading"
           type="submit"
         >
