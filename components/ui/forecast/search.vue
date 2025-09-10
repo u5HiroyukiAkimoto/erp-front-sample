@@ -6,7 +6,6 @@ import type {
 
 type Props = {
   departmentOptions: DepartmentOption[]
-  disabled?: boolean
 }
 const props = defineProps<Props>()
 
@@ -22,6 +21,12 @@ const emit = defineEmits(['submit'])
 const handleSubmit = () => {
   emit('submit')
 }
+
+const canSearch = computed(() => {
+  return !!(
+    searchConditions.value.recordingDate && searchConditions.value.departmentId
+  )
+})
 </script>
 
 <template>
@@ -50,7 +55,7 @@ const handleSubmit = () => {
         </v-col>
         <v-col cols="12" md="2">
           <v-btn
-            :disabled="props.disabled"
+            :disabled="!canSearch"
             color="primaryDark"
             width="120"
             class="mb-1"

@@ -6,15 +6,12 @@ const { buildQueryParams, setSearchConditionsFromQuery } =
   useForecastSearchQuery()
 
 const route = useRoute()
-// const router = useRouter()
 const fetching = defineModel<boolean>({ default: false })
 
 const forecastStore = useForecastStore()
-const {
-  fetchForecastsCost,
-  fetchForecastsMaterial,
-  fetchForecastsOutsourcing,
-} = forecastStore
+const forecastMaterialStore = useForecastMaterialStore()
+const { fetchForecastsCost, fetchForecastsOutsourcing } = forecastStore
+const { fetchForecastsMaterial } = forecastMaterialStore
 
 const searchConditions = ref<SearchConditions>({
   recordingDate: '',
@@ -73,19 +70,12 @@ const onSearch = async () => {
     fetching.value = false
   }
 }
-
-const canSearch = computed(() => {
-  return !!(
-    searchConditions.value.recordingDate && searchConditions.value.departmentId
-  )
-})
 </script>
 
 <template>
   <UiForecastSearch
     v-model="searchConditions"
     :department-options
-    :disabled="!canSearch"
     @submit="onSearch"
   />
 </template>

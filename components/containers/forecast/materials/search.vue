@@ -64,19 +64,12 @@ const onSearch = async () => {
     fetching.value = false
   }
 }
-
-const canSearch = computed(() => {
-  return !!(
-    searchConditions.value.recordingDate && searchConditions.value.departmentId
-  )
-})
 </script>
 
 <template>
   <UiForecastSearch
     v-model="searchConditions"
-    :department-options
-    :disabled="!canSearch"
+    :department-options="departmentOptions"
     @submit="onSearch"
   />
 </template>
