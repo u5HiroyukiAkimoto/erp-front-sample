@@ -3,8 +3,9 @@ import { useInspectionValidation } from '@/composables/reports/use-inspection-va
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 
 describe('useInspectionValidation', () => {
-  const { validationRules, validateInspectionForm, formatCurrency } =
+  const { makeValidationRules, validateInspectionForm, formatCurrency } =
     useInspectionValidation()
+  const validationRules = makeValidationRules()
 
   describe('validationRules', () => {
     describe('materialCost', () => {
@@ -91,8 +92,8 @@ describe('useInspectionValidation', () => {
       const validData: InspectionFormData = {
         materialCost: 1000,
         outsourcingCost: 2000,
-        materialCumulative: 0,
-        outsourcingCumulative: 0,
+        materialCumulative: 1000,
+        outsourcingCumulative: 2000,
       }
 
       const result = validateInspectionForm(validData)
@@ -104,7 +105,7 @@ describe('useInspectionValidation', () => {
       const validData: InspectionFormData = {
         materialCost: 1000,
         outsourcingCost: 0,
-        materialCumulative: 0,
+        materialCumulative: 1000,
         outsourcingCumulative: 0,
       }
 
@@ -118,7 +119,7 @@ describe('useInspectionValidation', () => {
         materialCost: 0,
         outsourcingCost: 2000,
         materialCumulative: 0,
-        outsourcingCumulative: 0,
+        outsourcingCumulative: 2000,
       }
 
       const result = validateInspectionForm(validData)
@@ -157,7 +158,7 @@ describe('useInspectionValidation', () => {
       )
     })
 
-    it('累計が負の値でもvalidateInspectionFormはエラーにならない（現状の挙動: 累計は個別にチェックされていない）', () => {
+    it('累計が負の値の場合はisValid: falseを返す（累計も個別にチェックする）', () => {
       const data: InspectionFormData = {
         materialCost: 1000,
         outsourcingCost: 0,
@@ -166,9 +167,27 @@ describe('useInspectionValidation', () => {
       }
 
       const result = validateInspectionForm(data)
-      // validateInspectionForm は現状 material/outsourcing の当月のみ個別バリデーションを行う
-      expect(result.isValid).toBe(true)
-      expect(result.errors).toHaveLength(0)
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('材料費累計: 0以上の値を入力してください')
+    })
+
+    it('当月の金額が累計を超えている場合はエラーになる', () => {
+      const data: InspectionFormData = {
+        materialCost: 2000,
+        outsourcingCost: 0,
+        materialCumulative: 1000,
+        outsourcingCumulative: 0,
+      }
+
+      const result = validateInspectionForm(data)
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toEqual(
+        expect.arrayContaining([
+          expect.stringContaining(
+            '材料費: 当月の材料費は累計を超えることはできません'
+          ),
+        ])
+      )
     })
 
     it('材料費が負の値の場合はisValid: falseとエラーメッセージを返す', () => {

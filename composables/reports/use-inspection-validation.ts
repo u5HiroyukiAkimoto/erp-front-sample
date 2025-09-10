@@ -121,23 +121,40 @@ export const useInspectionValidation = () => {
   /**
    * 仕掛処理フォームデータのバリデーション
    */
+
   const validateInspectionForm = (data: InspectionFormData) => {
     const errors: string[] = []
-    // make validationRules with no currentValues/items (bulk validation)
-    const validationRules = makeValidationRules()
+    // make validationRules with itemsObj = data so validators can compare
+    // 当月 and 累計 関係のチェックができるようにする
+    const validationRules = makeValidationRules(null, data)
 
-    // 材料費のバリデーション
+    // 材料費のバリデーション (当月)
     const materialCostResult = validationRules.materialCost(data.materialCost)
     if (materialCostResult !== true) {
       errors.push(`材料費: ${materialCostResult}`)
     }
 
-    // 外注費のバリデーション
+    // 外注費のバリデーション (当月)
     const outsourcingCostResult = validationRules.outsourcingCost(
       data.outsourcingCost
     )
     if (outsourcingCostResult !== true) {
       errors.push(`外注費: ${outsourcingCostResult}`)
+    }
+
+    // 累計のバリデーション（個別チェックを追加）
+    const materialCumulativeResult = validationRules.materialCumulative(
+      data.materialCumulative
+    )
+    if (materialCumulativeResult !== true) {
+      errors.push(`材料費累計: ${materialCumulativeResult}`)
+    }
+
+    const outsourcingCumulativeResult = validationRules.outsourcingCumulative(
+      data.outsourcingCumulative
+    )
+    if (outsourcingCumulativeResult !== true) {
+      errors.push(`外注費累計: ${outsourcingCumulativeResult}`)
     }
 
     // 両方が0の場合の警告
