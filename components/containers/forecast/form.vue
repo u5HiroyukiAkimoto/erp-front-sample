@@ -7,8 +7,10 @@ const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
 const { updateForecastsCost } = forecastStore
-const { costs, materials, outsourcings, validationCosts } =
-  storeToRefs(forecastStore)
+const { costs, outsourcings, validationCosts } = storeToRefs(forecastStore)
+
+const forecastMaterialStore = useForecastMaterialStore()
+const { materials } = storeToRefs(forecastMaterialStore)
 
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
@@ -44,7 +46,7 @@ const onSubmit = async () => {
     </div>
 
     <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-      <UiForecastFormMaterials v-model="materials" />
+      <UiForecastFormMaterials v-model="materials" :is-show-only="true" />
 
       <UiForecastFormOutsourcings v-model="outsourcings" />
     </div>

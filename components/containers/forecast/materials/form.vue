@@ -5,9 +5,9 @@ const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
 
-const forecastStore = useForecastStore()
-const { updateForecastsMaterial } = forecastStore
-const { materials } = storeToRefs(forecastStore)
+const forecastMaterialStore = useForecastMaterialStore()
+const { updateForecastsMaterial } = forecastMaterialStore
+const { materials, validationMaterials } = storeToRefs(forecastMaterialStore)
 
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
@@ -38,11 +38,10 @@ const onSubmit = async () => {
 <template>
   <form @submit.prevent="onSubmit">
     <UiLoading :is-fetching="apiFetching" />
-    <UiForecastFormMaterials v-model="materials" />
-    <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-      <v-btn :disabled="apiFetching" color="primaryDark" type="submit">
-        連絡表を更新する
-      </v-btn>
-    </div>
+    <UiForecastFormMaterials
+      v-model="materials"
+      :disabled="validationMaterials"
+      :is-show-only="false"
+    />
   </form>
 </template>

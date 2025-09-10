@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { initialMaterialFormData } from '@/stores/forecast/'
+import { initialMaterialFormData } from '@/stores/forecast/material'
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
   breadcrumbs: [
@@ -17,8 +17,8 @@ definePageMeta({
 const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
-const forecastStore = useForecastStore()
-const { fetchForecastsMaterial } = forecastStore
+const forecastMaterialStore = useForecastMaterialStore()
+const { fetchForecastsMaterial } = forecastMaterialStore
 
 const fetching = ref(true)
 
@@ -39,8 +39,8 @@ const fetchForecastList = async () => {
 }
 
 const isSearch = computed(() => {
-  const { materials } = forecastStore
-  // costs の id が 0 のままなら初期値
+  const { materials } = forecastMaterialStore
+  // materials の id が 0 のままなら初期値
   return materials.id !== initialMaterialFormData.id
 })
 </script>

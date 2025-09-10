@@ -82,14 +82,12 @@ const canSearch = computed(() => {
 </script>
 
 <template>
-  <div class="p-4 bg-primary-light">
-    <UiForecastSearch
-      v-model="searchConditions"
-      :department-options
-      :disabled="!canSearch"
-      @submit="onSearch"
-    />
-  </div>
+  <UiForecastSearch
+    v-model="searchConditions"
+    :department-options
+    :disabled="!canSearch"
+    @submit="onSearch"
+  />
 </template>
 
 <style scoped>

@@ -1,18 +1,23 @@
 <script setup lang="ts">
 import type { MaterialData } from '@/stores/forecast/types'
-import { initialMaterialFormData } from '@/stores/forecast/'
+import { initialMaterialFormData } from '@/stores/forecast/material'
 
 const formData = defineModel<MaterialData>({
   default: {
     ...initialMaterialFormData,
   },
 })
+
+type Props = {
+  isShowOnly: boolean
+}
+const props = defineProps<Props>()
 </script>
 
 <template>
   <v-card flat tile>
     <v-card-item>
-      <v-card-title class="mb-2">
+      <v-card-title v-if="props.isShowOnly" class="mb-2">
         <span class="border-l-4 border-primary-dark pl-2 mr-2"> 原材料 </span>
       </v-card-title>
       <div class="flex-col lg:grid lg:grid-cols-1">
@@ -55,6 +60,13 @@ const formData = defineModel<MaterialData>({
       </div>
     </v-card-item>
   </v-card>
+
+  <div
+    v-if="!props.isShowOnly"
+    class="lg:col-span-2 flex gap-10 my-10 justify-center"
+  >
+    <v-btn color="primaryDark" type="submit"> 更新する </v-btn>
+  </div>
 </template>
 
 <style scoped>

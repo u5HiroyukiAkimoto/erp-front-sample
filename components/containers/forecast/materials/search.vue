@@ -8,8 +8,8 @@ const { buildQueryParams, setSearchConditionsFromQuery } =
 const route = useRoute()
 const fetching = defineModel<boolean>({ default: false })
 
-const forecastStore = useForecastStore()
-const { fetchForecastsMaterial } = forecastStore
+const forecastMaterialStore = useForecastMaterialStore()
+const { fetchForecastsMaterial } = forecastMaterialStore
 
 const searchConditions = ref<SearchConditions>({
   recordingDate: '',
@@ -73,14 +73,12 @@ const canSearch = computed(() => {
 </script>
 
 <template>
-  <div class="p-4 bg-primary-light">
-    <UiForecastSearch
-      v-model="searchConditions"
-      :department-options
-      :disabled="!canSearch"
-      @submit="onSearch"
-    />
-  </div>
+  <UiForecastSearch
+    v-model="searchConditions"
+    :department-options
+    :disabled="!canSearch"
+    @submit="onSearch"
+  />
 </template>
 
 <style scoped>

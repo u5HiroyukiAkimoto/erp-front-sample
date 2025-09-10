@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import {
   initialCostFormData,
-  initialMaterialFormData,
   initialOutsourcingFormData,
 } from '@/stores/forecast/'
+import { initialMaterialFormData } from '@/stores/forecast/material'
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
   breadcrumbs: [
@@ -18,11 +18,9 @@ const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const forecastStore = useForecastStore()
-const {
-  fetchForecastsCost,
-  fetchForecastsMaterial,
-  fetchForecastsOutsourcing,
-} = forecastStore
+const forecastMaterialStore = useForecastMaterialStore()
+const { fetchForecastsCost, fetchForecastsOutsourcing } = forecastStore
+const { fetchForecastsMaterial } = forecastMaterialStore
 
 const fetching = ref(true)
 
@@ -47,7 +45,8 @@ const fetchForecastList = async () => {
 }
 
 const isSearch = computed(() => {
-  const { costs, materials, outsourcings } = forecastStore
+  const { costs, outsourcings } = forecastStore
+  const { materials } = forecastMaterialStore
   // costs の id が 0 のままなら初期値
   return (
     costs.id !== initialCostFormData.id ||
