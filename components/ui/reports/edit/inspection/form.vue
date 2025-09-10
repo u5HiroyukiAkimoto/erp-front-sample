@@ -40,7 +40,9 @@ const emit = defineEmits<{
 }>()
 
 const { makeValidationRules, formatCurrency } = useInspectionValidation()
-const rules = computed(() => makeValidationRules(props.currentValues!, items))
+const rules = computed(() =>
+  makeValidationRules(props.currentValues!, items.value)
+)
 
 // v-form のバリデーション状態
 const formValid = ref(false)

@@ -1,5 +1,4 @@
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
-import { unref, type MaybeRef } from 'vue'
 
 /**
  * 仕掛処理フォームのバリデーション用composable
@@ -9,11 +8,10 @@ export const useInspectionValidation = () => {
    * factory: currentValues と itemsRef を与えて validationRules を作る
    */
   const makeValidationRules = (
-    currentValues?: Partial<InspectionFormData> | InspectionFormData | null,
-    itemsRef?: MaybeRef<InspectionFormData | null> | null
+    currentValues?: InspectionFormData | null,
+    itemsObj?: InspectionFormData | null
   ) => {
-    const cur = (unref(currentValues) as Partial<InspectionFormData>) || {}
-    const items = (unref(itemsRef) as InspectionFormData) || {}
+    const items = (itemsObj as InspectionFormData) || {}
 
     const validationRules = {
       materialCost: (value: number | '') => {
@@ -21,9 +19,13 @@ export const useInspectionValidation = () => {
           typeof value === 'number' && !Number.isNaN(value) && value >= 0
         if (!baseCheck) return '0以上の値を入力してください'
 
-        if (typeof cur.materialCost === 'number' && value > cur.materialCost) {
+        if (
+          currentValues &&
+          typeof currentValues.materialCost === 'number' &&
+          value > currentValues.materialCost
+        ) {
           return `現在の材料費を超えることはできません（最大 ${formatCurrency(
-            cur.materialCost
+            currentValues.materialCost
           )}円）`
         }
 
@@ -43,11 +45,12 @@ export const useInspectionValidation = () => {
         if (!baseCheck) return '0以上の値を入力してください'
 
         if (
-          typeof cur.outsourcingCost === 'number' &&
-          value > cur.outsourcingCost
+          currentValues &&
+          typeof currentValues.outsourcingCost === 'number' &&
+          value > currentValues.outsourcingCost
         ) {
           return `現在の外注費を超えることはできません（最大 ${formatCurrency(
-            cur.outsourcingCost
+            currentValues.outsourcingCost
           )}円）`
         }
 
@@ -74,11 +77,12 @@ export const useInspectionValidation = () => {
         }
 
         if (
-          typeof cur.materialCumulative === 'number' &&
-          value > cur.materialCumulative
+          currentValues &&
+          typeof currentValues.materialCumulative === 'number' &&
+          value > currentValues.materialCumulative
         ) {
           return `現在の材料費累計を超えることはできません（最大 ${formatCurrency(
-            cur.materialCumulative
+            currentValues.materialCumulative
           )}円）`
         }
 
@@ -98,11 +102,12 @@ export const useInspectionValidation = () => {
         }
 
         if (
-          typeof cur.outsourcingCumulative === 'number' &&
-          value > cur.outsourcingCumulative
+          currentValues &&
+          typeof currentValues.outsourcingCumulative === 'number' &&
+          value > currentValues.outsourcingCumulative
         ) {
           return `現在の外注費累計を超えることはできません（最大 ${formatCurrency(
-            cur.outsourcingCumulative
+            currentValues.outsourcingCumulative
           )}円）`
         }
 
