@@ -63,7 +63,7 @@ export const useForecastMaterialStore = defineStore('forecast', () => {
   })
 
   const updateForecastsMaterial = async (materialId: number) => {
-    if (materialId > 0) return
+    if (materialId <= 0) return
 
     // 原材料
     const materialData: UpdateMaterialRequest = {

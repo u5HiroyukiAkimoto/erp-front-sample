@@ -34,8 +34,8 @@ const fetchForecastList = async () => {
     const query = router.currentRoute.value.query
     await Promise.all([
       fetchForecastsCost(query),
-      fetchForecastsMaterial(query),
       fetchForecastsOutsourcing(query),
+      fetchForecastsMaterial(query),
     ])
   } catch (err) {
     handleApiError(err, '原価予測の取得に失敗しました。')
@@ -50,8 +50,8 @@ const isSearch = computed(() => {
   // costs の id が 0 のままなら初期値
   return (
     costs.id !== initialCostFormData.id ||
-    materials.id !== initialMaterialFormData.id ||
-    outsourcings.id !== initialOutsourcingFormData.id
+    outsourcings.id !== initialOutsourcingFormData.id ||
+    materials.id !== initialMaterialFormData.id
   )
 })
 </script>

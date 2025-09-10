@@ -36,12 +36,11 @@ const onSubmit = async () => {
 </script>
 
 <template>
-  <form @submit.prevent="onSubmit">
-    <UiLoading :is-fetching="apiFetching" />
-    <UiForecastFormMaterials
-      v-model="materials"
-      :disabled="validationMaterials"
-      :is-show-only="false"
-    />
-  </form>
+  <UiLoading :is-fetching="apiFetching" />
+  <UiForecastFormMaterials
+    v-model="materials"
+    :disabled="validationMaterials"
+    :is-show-only="false"
+    @submit="onSubmit"
+  />
 </template>
