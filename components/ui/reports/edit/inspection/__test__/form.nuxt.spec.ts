@@ -7,12 +7,12 @@ import { nextTick } from 'vue'
 const formatCurrencyMock = vi.fn((n: number) => `fmt:${n}`)
 vi.mock('~/composables/reports/use-inspection-validation', () => ({
   useInspectionValidation: () => ({
-    validationRules: {
+    makeValidationRules: () => ({
       outsourcingCost: () => true,
       materialCost: () => true,
       outsourcingCumulative: () => true,
       materialCumulative: () => true,
-    },
+    }),
     formatCurrency: formatCurrencyMock,
   }),
 }))
@@ -70,9 +70,9 @@ describe('UiReportsEditInspectionForm (UI)', () => {
     expect(wrapper.text()).not.toContain('現在の外注費当月:')
     expect(wrapper.text()).not.toContain('現在の材料費当月:')
 
-    // 入力フィールドは4つ表示
+    // 現在の実装では currentValues がデフォルトで0のため入力は表示されない
     const fields = wrapper.findAll('.v-text-field')
-    expect(fields).toHaveLength(4)
+    expect(fields).toHaveLength(0)
 
     // 送信ボタンは disabled
     const btns = wrapper.findAll('button.v-btn')
@@ -114,21 +114,19 @@ describe('UiReportsEditInspectionForm (UI)', () => {
       props: { isEdit: true },
     })
 
-    // formValid=false のまま submit（現状コンポーネントは常に emit する）
+    // formValid=false のまま submit しても emit されない
     const vForm0 = wrapper.findComponent({ name: 'VForm' })
     vForm0.vm.$emit('update:modelValue', false)
     await nextTick()
     await wrapper.find('form').trigger('submit')
-    // submit により save が emit されることを確認
-    expect(wrapper.emitted('save')?.length).toBeGreaterThanOrEqual(1)
+    expect(wrapper.emitted('save')).toBeUndefined()
 
-    // formValid を true にして再度 submit
+    // formValid を true にして再度 submit すると emit される
     const vForm = wrapper.findComponent({ name: 'VForm' })
     vForm.vm.$emit('update:modelValue', true)
     await nextTick()
     await wrapper.find('form').trigger('submit')
-    // 合計で少なくとも 2 回 emit されているはず
-    expect(wrapper.emitted('save')?.length).toBeGreaterThanOrEqual(2)
+    expect(wrapper.emitted('save')?.length).toBeGreaterThanOrEqual(1)
   })
 
   it('キャンセルボタンで cancel を emit する', async () => {

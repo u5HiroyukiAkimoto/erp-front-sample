@@ -19,8 +19,6 @@ const props = withDefaults(defineProps<Props>(), {
     } as unknown as ConstructionFinancialData),
 })
 
-const isEdit = computed(() => props.isEdit)
-
 const isLoading = defineModel<boolean>('isLoading', {
   default: false,
 })
