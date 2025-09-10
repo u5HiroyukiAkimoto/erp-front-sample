@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
 import { useInspectionValidation } from '@/composables/reports/use-inspection-validation'
+import { computed } from 'vue'
 
 type Props = {
   currentValues?: ConstructionFinancialData
   isEdit?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   isEdit: false,
   currentValues: () =>
     ({
@@ -17,6 +18,8 @@ withDefaults(defineProps<Props>(), {
       outsourcingCumulative: 0,
     } as unknown as ConstructionFinancialData),
 })
+
+const isEdit = computed(() => props.isEdit)
 
 const isLoading = defineModel<boolean>('isLoading', {
   default: false,
@@ -36,8 +39,10 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-const { validationRules, formatCurrency } = useInspectionValidation()
-const rules = validationRules
+const { makeValidationRules, formatCurrency } = useInspectionValidation()
+const rules = computed(() =>
+  makeValidationRules(props.currentValues!, items)
+)
 
 const isDisabled = computed(() => {
   return (
@@ -84,7 +89,7 @@ const handleSave = () => {
           <v-text-field
             v-model.number="items.outsourcingCost"
             :disabled="!isEdit"
-            label="外注費（税抜）"
+            label="当月の外注費（税抜）"
             variant="outlined"
             color="primaryDark"
             type="number"
@@ -101,7 +106,7 @@ const handleSave = () => {
           <v-text-field
             v-model.number="items.materialCost"
             :disabled="!isEdit"
-            label="材料費（税抜）"
+            label="当月の材料費（税抜）"
             color="primaryDark"
             variant="outlined"
             type="number"
@@ -137,7 +142,7 @@ const handleSave = () => {
           <v-text-field
             v-model.number="items.outsourcingCumulative"
             :disabled="!isEdit"
-            label="外注費（税抜）"
+            label="累計の外注費（税抜）"
             variant="outlined"
             color="primaryDark"
             type="number"
@@ -154,7 +159,7 @@ const handleSave = () => {
           <v-text-field
             v-model.number="items.materialCumulative"
             :disabled="!isEdit"
-            label="材料費（税抜）"
+            label="累計の材料費（税抜）"
             color="primaryDark"
             variant="outlined"
             type="number"

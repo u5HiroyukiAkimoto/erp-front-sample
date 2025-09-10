@@ -1,25 +1,116 @@
 import type { InspectionFormData } from '@/stores/reports/edit/inspection/types'
+import { unref, type MaybeRef } from 'vue'
 
 /**
  * 仕掛処理フォームのバリデーション用composable
  */
 export const useInspectionValidation = () => {
   /**
-   * 個別項目のバリデーションルール
+   * factory: currentValues と itemsRef を与えて validationRules を作る
    */
-  const validationRules = {
-    materialCost: (value: number | '') =>
-      (typeof value === 'number' && !Number.isNaN(value) && value >= 0) ||
-      '0以上の値を入力してください',
-    outsourcingCost: (value: number | '') =>
-      (typeof value === 'number' && !Number.isNaN(value) && value >= 0) ||
-      '0以上の値を入力してください',
-    materialCumulative: (value: number | '') =>
-      (typeof value === 'number' && !Number.isNaN(value) && value >= 0) ||
-      '0以上の値を入力してください',
-    outsourcingCumulative: (value: number | '') =>
-      (typeof value === 'number' && !Number.isNaN(value) && value >= 0) ||
-      '0以上の値を入力してください',
+  const makeValidationRules = (
+    currentValues?: Partial<InspectionFormData> | InspectionFormData | null,
+    itemsRef?: MaybeRef<InspectionFormData | null> | null
+  ) => {
+    const cur = (unref(currentValues) as Partial<InspectionFormData>) || {}
+    const items = (unref(itemsRef) as InspectionFormData) || {}
+
+    const validationRules = {
+      materialCost: (value: number | '') => {
+        const baseCheck =
+          typeof value === 'number' && !Number.isNaN(value) && value >= 0
+        if (!baseCheck) return '0以上の値を入力してください'
+
+        if (typeof cur.materialCost === 'number' && value > cur.materialCost) {
+          return `現在の材料費を超えることはできません（最大 ${formatCurrency(
+            cur.materialCost
+          )}円）`
+        }
+
+        if (
+          typeof items.materialCumulative === 'number' &&
+          value > items.materialCumulative
+        ) {
+          return '当月の材料費は累計を超えることはできません'
+        }
+
+        return true
+      },
+
+      outsourcingCost: (value: number | '') => {
+        const baseCheck =
+          typeof value === 'number' && !Number.isNaN(value) && value >= 0
+        if (!baseCheck) return '0以上の値を入力してください'
+
+        if (
+          typeof cur.outsourcingCost === 'number' &&
+          value > cur.outsourcingCost
+        ) {
+          return `現在の外注費を超えることはできません（最大 ${formatCurrency(
+            cur.outsourcingCost
+          )}円）`
+        }
+
+        if (
+          typeof items.outsourcingCumulative === 'number' &&
+          value > items.outsourcingCumulative
+        ) {
+          return '当月の外注費は累計を超えることはできません'
+        }
+
+        return true
+      },
+
+      materialCumulative: (value: number | '') => {
+        const baseCheck =
+          typeof value === 'number' && !Number.isNaN(value) && value >= 0
+        if (!baseCheck) return '0以上の値を入力してください'
+
+        if (
+          typeof items.materialCost === 'number' &&
+          value < items.materialCost
+        ) {
+          return '累計は当月を含むため、当月の金額を下回ることはできません'
+        }
+
+        if (
+          typeof cur.materialCumulative === 'number' &&
+          value > cur.materialCumulative
+        ) {
+          return `現在の材料費累計を超えることはできません（最大 ${formatCurrency(
+            cur.materialCumulative
+          )}円）`
+        }
+
+        return true
+      },
+
+      outsourcingCumulative: (value: number | '') => {
+        const baseCheck =
+          typeof value === 'number' && !Number.isNaN(value) && value >= 0
+        if (!baseCheck) return '0以上の値を入力してください'
+
+        if (
+          typeof items.outsourcingCost === 'number' &&
+          value < items.outsourcingCost
+        ) {
+          return '累計は当月を含むため、当月の金額を下回ることはできません'
+        }
+
+        if (
+          typeof cur.outsourcingCumulative === 'number' &&
+          value > cur.outsourcingCumulative
+        ) {
+          return `現在の外注費累計を超えることはできません（最大 ${formatCurrency(
+            cur.outsourcingCumulative
+          )}円）`
+        }
+
+        return true
+      },
+    }
+
+    return validationRules
   }
 
   /**
@@ -27,6 +118,8 @@ export const useInspectionValidation = () => {
    */
   const validateInspectionForm = (data: InspectionFormData) => {
     const errors: string[] = []
+    // make validationRules with no currentValues/items (bulk validation)
+    const validationRules = makeValidationRules()
 
     // 材料費のバリデーション
     const materialCostResult = validationRules.materialCost(data.materialCost)
@@ -73,7 +166,7 @@ export const useInspectionValidation = () => {
   }
 
   return {
-    validationRules,
+    makeValidationRules,
     validateInspectionForm,
     formatCurrency,
   }
