@@ -64,114 +64,122 @@ const handleSave = () => {
 
 <template>
   <v-form v-model="formValid" @submit.prevent="handleSave">
+    <!-- 外注費セクション -->
     <div
       v-if="
         currentValues &&
-        (currentValues.materialCost > 0 ||
+        (currentValues.outsourcingCost > 0 ||
           currentValues.outsourcingCumulative > 0)
       "
       class="mt-4"
     >
-      <div class="text-subtitle-2 mb-2">当月の費用</div>
+      <div class="text-subtitle-2 mb-2">外注費</div>
       <div class="text-caption text-grey-darken-1 mb-4">
-        現在の当月費用（既に登録されている値）を参考に入力してください。
+        現在の値を参考に、当月と累計の入力を行ってください。
       </div>
+
+      <v-row class="mt-2 mb-4">
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.outsourcingCost"
+            :disabled="!isEdit"
+            label="当月の外注費（税抜）"
+            variant="outlined"
+            color="primaryDark"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.outsourcingCost]"
+            :loading="isLoading"
+            hide-details="auto"
+            :hint="`現在の外注費当月: ${formatCurrency(
+              currentValues.outsourcingCost
+            )}円`"
+            persistent-hint
+          />
+        </v-col>
+
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.outsourcingCumulative"
+            :disabled="!isEdit"
+            label="累計の外注費（税抜）"
+            variant="outlined"
+            color="primaryDark"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.outsourcingCumulative]"
+            :loading="isLoading"
+            hide-details="auto"
+            :hint="`現在の外注費累計: ${formatCurrency(
+              currentValues.outsourcingCumulative
+            )}円`"
+            persistent-hint
+          />
+        </v-col>
+      </v-row>
     </div>
 
-    <v-row class="mt-4 mb-4">
-      <v-col cols="12" md="6">
-        <v-text-field
-          v-model.number="items.outsourcingCost"
-          :disabled="!isEdit"
-          label="当月の外注費（税抜）"
-          variant="outlined"
-          color="primaryDark"
-          type="number"
-          min="0"
-          step="1"
-          suffix="円"
-          :rules="[rules.outsourcingCost]"
-          :loading="isLoading"
-          hide-details="auto"
-          :hint="`現在の外注費当月: ${formatCurrency(
-            currentValues.outsourcingCost
-          )}円`"
-          persistent-hint
-        />
-      </v-col>
-
-      <v-col cols="12" md="6">
-        <v-text-field
-          v-model.number="items.materialCost"
-          :disabled="!isEdit"
-          label="当月の材料費（税抜）"
-          color="primaryDark"
-          variant="outlined"
-          type="number"
-          min="0"
-          step="1"
-          suffix="円"
-          :rules="[rules.materialCost]"
-          :loading="isLoading"
-          hide-details="auto"
-          :hint="`現在の材料費当月: ${formatCurrency(
-            currentValues.materialCost
-          )}円`"
-          persistent-hint
-        />
-      </v-col>
-    </v-row>
-
-    <div class="mt-6">
-      <div class="text-subtitle-2 mb-2">累計の費用</div>
+    <!-- 材料費セクション -->
+    <div
+      v-if="
+        currentValues &&
+        (currentValues.materialCost > 0 || currentValues.materialCumulative > 0)
+      "
+      class="mt-6"
+    >
+      <div class="text-subtitle-2 mb-2">材料費</div>
       <div class="text-caption text-grey-darken-1 mb-4">
-        累計はこれまでの積算値です。今回の入力は累計に上乗せされる想定で入力してください。
+        現在の値を参考に、当月と累計の入力を行ってください。
       </div>
+
+      <v-row class="mt-2 mb-4">
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.materialCost"
+            :disabled="!isEdit"
+            label="当月の材料費（税抜）"
+            color="primaryDark"
+            variant="outlined"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.materialCost]"
+            :loading="isLoading"
+            hide-details="auto"
+            :hint="`現在の材料費当月: ${formatCurrency(
+              currentValues.materialCost
+            )}円`"
+            persistent-hint
+          />
+        </v-col>
+
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model.number="items.materialCumulative"
+            :disabled="!isEdit"
+            label="累計の材料費（税抜）"
+            color="primaryDark"
+            variant="outlined"
+            type="number"
+            min="0"
+            step="1"
+            suffix="円"
+            :rules="[rules.materialCumulative]"
+            :loading="isLoading"
+            hide-details="auto"
+            :hint="`現在の材料費累計: ${formatCurrency(
+              currentValues.materialCumulative
+            )}円`"
+            persistent-hint
+          />
+        </v-col>
+      </v-row>
     </div>
-
-    <v-row class="mt-4 mb-4">
-      <v-col cols="12" md="6">
-        <v-text-field
-          v-model.number="items.outsourcingCumulative"
-          :disabled="!isEdit"
-          label="累計の外注費（税抜）"
-          variant="outlined"
-          color="primaryDark"
-          type="number"
-          min="0"
-          step="1"
-          suffix="円"
-          :rules="[rules.outsourcingCumulative]"
-          :loading="isLoading"
-          hide-details="auto"
-          :hint="`現在の外注費累計: ${formatCurrency(
-            currentValues.outsourcingCumulative
-          )}円`"
-          persistent-hint
-        />
-      </v-col>
-
-      <v-col cols="12" md="6">
-        <v-text-field
-          v-model.number="items.materialCumulative"
-          :disabled="!isEdit"
-          label="累計の材料費（税抜）"
-          color="primaryDark"
-          variant="outlined"
-          type="number"
-          min="0"
-          step="1"
-          suffix="円"
-          :rules="[rules.materialCumulative]"
-          :loading="isLoading"
-          hide-details="auto"
-          :hint="`現在の材料費累計: ${formatCurrency(
-            currentValues.materialCumulative
-          )}円`"
-          persistent-hint
-        />
-      </v-col>
-    </v-row>
 
     <div class="d-flex justify-end gap-3">
       <v-btn variant="outlined" @click="emit('cancel')">キャンセル</v-btn>
