@@ -39,8 +39,8 @@ const tab = ref<'credits' | 'debits'>('credits')
     <v-tab value="debits">出金</v-tab>
   </v-tabs>
 
-  <v-tabs-window v-model="tab">
-    <v-tabs-window-item value="credits">
+  <v-tabs-window v-model="tab" class="border border-gray-light rounded-b-md">
+    <v-tabs-window-item value="credits" class="m-2 p-2">
       <div class="mb-4">
         <ContainersTransactionsCsvCreditImport />
       </div>
