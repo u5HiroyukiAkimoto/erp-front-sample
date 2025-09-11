@@ -42,7 +42,7 @@ export const useAuthenticatedFetch = () => {
     }
 
     if (idTokenCookie.value) {
-      headers.Authorization = `Bearer ${idTokenCookie.value}`
+      headers.Authorization = idTokenCookie.value
     }
 
     try {

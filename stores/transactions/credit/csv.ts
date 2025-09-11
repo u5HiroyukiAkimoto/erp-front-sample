@@ -61,7 +61,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
   const getUploadUrl = async (fileName: string) => {
     const payload: GetCsvUrlRequest = { file_name: fileName }
     const response = await post<{ url: string; job_id: string }>(
-      '/v1/credit/csv/jobs/upload-url',
+      '/v1/credits/csv/jobs/upload-url',
       payload
     )
     return {
@@ -73,7 +73,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
   // completeItems 更新
   const getUploadTargetRecords = async (jobId: string) => {
     const response = await get<GetCreditCsvJobResultResponse>(
-      `/v1/credit/csv/jobs/${jobId}/result`
+      `/v1/credits/csv/jobs/${jobId}/result`
     )
 
     // target_records を camelCase に変換して completeItems にセット
@@ -90,7 +90,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
   // ジョブ結果取得
   const getUploadResult = async (jobId: string) => {
     const response = await get<GetCreditCsvJobResultResponse>(
-      `/v1/credit/csv/jobs/${jobId}/result`
+      `/v1/credits/csv/jobs/${jobId}/result`
     )
     return {
       jobId: response.job_id,
