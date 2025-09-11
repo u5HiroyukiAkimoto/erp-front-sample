@@ -10,6 +10,13 @@ const { startCreditJobPolling } = useCreditCsvPolling()
 const jobStore = useJobStore()
 const { addJob } = jobStore
 
+// CSVページ遷移時に最新の入金CSVジョブを復元できるよう、
+// jobId を専用の Cookie に保存する（job ストアの Cookie とは別管理）
+const latestCreditJobCookie = useCookie<{
+  jobId: string
+  createdAt: string
+} | null>('erp-credit-csv-latest', { maxAge: 60 * 60 * 24 * 7 })
+
 const handleUpload = async () => {
   if (isUploading.value) return
   if (!fileData.value.length) {
@@ -31,6 +38,12 @@ const handleUpload = async () => {
 
     addJob(jobId, `入金CSV取込: ${file.name}`, 'CREDIT_CSV')
     startCreditJobPolling(jobId)
+
+    // 最新jobIdをCookieに保存（ページ遷移後の復元用）
+    latestCreditJobCookie.value = {
+      jobId,
+      createdAt: new Date().toISOString(),
+    }
 
     showSuccess(
       'CSVファイルのアップロードを開始しました。処理状況は上部のアラートでご確認ください。'

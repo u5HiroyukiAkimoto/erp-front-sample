@@ -25,8 +25,12 @@ const selectedCredit = computed(() => {
 // 実行中でなければ結果を取得してテーブルを更新する
 onMounted(async () => {
   const jobStore = useJobStore()
-  const { getJobsFromCookie } = useJobCookies()
   const { getUploadTargetRecords } = useCreditCsvStore()
+  // import.vue で保存する専用 Cookie から最新 jobId を取得する
+  const latestCreditJobCookie = useCookie<{
+    jobId: string
+    createdAt: string
+  } | null>('erp-credit-csv-latest', { default: () => null })
 
   // 実行中の同種ジョブがあるか確認
   const activeCreditJobs = jobStore.getActiveJobs.filter(
@@ -37,15 +41,11 @@ onMounted(async () => {
     return
   }
 
-  const jobsInCookie = getJobsFromCookie()
-  const creditJobs = jobsInCookie.filter((j) => j.type === 'CREDIT_CSV')
-  if (creditJobs.length === 0) return
-
-  creditJobs.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-  const latest = creditJobs[0]
+  const cookie = latestCreditJobCookie.value
+  if (!cookie || !cookie.jobId) return
 
   try {
-    await getUploadTargetRecords(latest.jobId)
+    await getUploadTargetRecords(cookie.jobId)
   } catch (err) {
     console.error('getUploadTargetRecords error', err)
   }
@@ -69,7 +69,5 @@ onMounted(async () => {
   <UiTransactionsCsvCreditModal
     v-model:is-open="isModalOpen"
     :open-data="selectedCredit"
-    :orders="[]"
-    :suppliers="[]"
   />
 </template>
