@@ -5,7 +5,7 @@ import type { JobResult } from '~/stores/jobs/types'
  */
 export const useCreditCsvPolling = () => {
   // 修正ポイント: ストア名を合わせる
-  const { getUploadResult } = useCreditCsvApiStore()
+  const { getUploadResult } = useCreditCsvStore()
   const jobStore = useJobStore()
   const { updateJobStatus, startGlobalPolling, stopGlobalPolling } = jobStore
 
