@@ -24,6 +24,9 @@ export const useCreditCsvPolling = () => {
       if (apiResult.status === 'COMPLETED') {
         try {
           await getUploadTargetRecords(jobId)
+          // ユーザーに通知
+          const { showSuccess } = useSnackbarStore()
+          showSuccess('CSVインポートが完了しました。一覧を確認してください。')
         } catch (err) {
           // 失敗してもポーリング中止は startGlobalPolling 側で制御されるためログのみ
           console.error('getUploadTargetRecords error', err)
