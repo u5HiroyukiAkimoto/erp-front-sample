@@ -6,13 +6,6 @@ export const CREDIT_CSV_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light' },
   },
   {
-    title: '部門',
-    value: 'branchCode',
-    sortable: true,
-    cellProps: { class: 'text-nowrap' },
-    headerProps: { class: '!bg-primary-light' },
-  },
-  {
     title: '工事名',
     value: 'orderName',
     sortable: true,
