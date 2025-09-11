@@ -1,7 +1,6 @@
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
 export const useCreditCsvStore = defineStore('creditCsv', () => {
-  const completeItems = ref<TransactionCreditFormData[]>([])
+  const completeItems = ref<CreditCsvCompletedData[]>([])
 
   const {
     mapInvoiceTypeId,
@@ -12,7 +11,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
 
   const convertApiRecordToFormData = (
     r: CreditCsvTargetRecord
-  ): TransactionCreditFormData => {
+  ): CreditCsvCompletedData => {
     return {
       orderNumber: String(r.order_number),
       orderId: r.order_id,
