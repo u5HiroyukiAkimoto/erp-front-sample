@@ -5,7 +5,7 @@ import type { JobResult } from '~/stores/jobs/types'
  */
 export const useCreditCsvPolling = () => {
   // 修正ポイント: ストア名を合わせる
-  const { getUploadResult } = useCreditCsvStore()
+  const { getUploadResult, getUploadTargetRecords } = useCreditCsvStore()
   const jobStore = useJobStore()
   const { updateJobStatus, startGlobalPolling, stopGlobalPolling } = jobStore
 
@@ -20,6 +20,15 @@ export const useCreditCsvPolling = () => {
         updatedAt: apiResult.updatedAt,
       }
       updateJobStatus(result)
+      // ジョブが完了したら該当の登録データを取得してテーブルを更新する
+      if (apiResult.status === 'COMPLETED') {
+        try {
+          await getUploadTargetRecords(jobId)
+        } catch (err) {
+          // 失敗してもポーリング中止は startGlobalPolling 側で制御されるためログのみ
+          console.error('getUploadTargetRecords error', err)
+        }
+      }
     }
     // 在庫と同じく 3s 間隔（必要なら調整可）
     startGlobalPolling(jobId, tick, 3000)
