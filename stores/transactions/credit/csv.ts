@@ -12,7 +12,7 @@ type UploadResultResponse = {
   target_records?: unknown[]
 }
 
-export const useCreditCsvApiStore = defineStore('creditCsvApi', () => {
+export const useCreditCsvApiStore = defineStore('creditCsv', () => {
   const apiBase =
     'https://ripsrxqhz3.execute-api.ap-northeast-1.amazonaws.com/prod'
   const idToken = useCookie<string | null>('id_token')
