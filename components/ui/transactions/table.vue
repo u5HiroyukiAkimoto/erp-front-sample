@@ -47,7 +47,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     :loading
     :headers
     :items-per-page="perPage"
-    class="max-h-[650px]"
+    class="max-h-[650px] whitespace-nowrap"
     item-selectable
     @click:row="onClickSelect"
   >

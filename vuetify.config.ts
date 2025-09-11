@@ -48,6 +48,7 @@ export default defineVuetifyConfiguration({
       hideDefaultFooter: true,
       noDataText: 'データがありません',
       align: 'center',
+      class: 'whitespace-nowrap',
       headerProps: { class: 'text-nowrap' },
     },
   },
