@@ -2,7 +2,7 @@
 const creditStore = useCreditCsvStore()
 const { completeItems } = storeToRefs(creditStore)
 
-const perPage = 5
+const perPage = 50
 const loading = ref(false)
 const isModalOpen = ref(false)
 const hasActiveCreditJob = ref(false)

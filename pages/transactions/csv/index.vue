@@ -44,9 +44,7 @@ const tab = ref<'credits' | 'debits'>('credits')
       <div class="mb-4">
         <ContainersTransactionsCsvCreditImport />
       </div>
-      <div class="mb-4">
-        <ContainersTransactionsCsvCreditTable />
-      </div>
+      <ContainersTransactionsCsvCreditTable />
     </v-tabs-window-item>
   </v-tabs-window>
 </template>
