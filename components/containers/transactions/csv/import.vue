@@ -2,7 +2,7 @@
 const fileData = ref<File[]>([])
 const isUploading = ref(false)
 
-const { getUploadUrl } = useCreditCsvApiStore()
+const { getUploadUrl } = useCreditCsvStore()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const { handleApiError } = useApiErrorHandling()

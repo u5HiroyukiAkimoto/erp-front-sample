@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { useTransactionsCsvStore } from '@/stores/transactions/csv'
 import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 import type { TransactionsTableItem } from '@/components/containers/transactions/types/table'
 import { initialCreditFormData } from '@/stores/transactions/credit'
 
-const transactionsCsvStore = useTransactionsCsvStore()
+const transactionsCsvStore = useCreditCsvStore()
 const { items } = storeToRefs(transactionsCsvStore)
 
 const perPage = 5

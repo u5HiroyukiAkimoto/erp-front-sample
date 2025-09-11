@@ -1,58 +1,40 @@
-// stores/transactions/credit-csv-api.ts
-import { defineStore } from 'pinia'
+import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
 
-type UploadUrlResponse = { url: string; job_id: string }
-type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'
-type UploadResultResponse = {
-  job_id: string
-  status: JobStatus
-  error_detail?: string | null
-  created_at: string
-  updated_at: string
-  target_records?: unknown[]
-}
+export const useCreditCsvStore = defineStore('creditCsv', () => {
+  const completeItems = ref<TransactionCreditFormData[]>([])
 
-export const useCreditCsvApiStore = defineStore('creditCsv', () => {
-  const apiBase =
-    'https://ripsrxqhz3.execute-api.ap-northeast-1.amazonaws.com/prod'
-  const idToken = useCookie<string | null>('id_token')
+  const { get, post } = useAuthenticatedFetch()
 
-  const authHeader = () => {
-    if (!idToken.value) throw new Error('ID token is missing')
-    return { Authorization: `Bearer ${idToken.value}` } // Bearer なし
-  }
-
+  // アップロードURL取得
   const getUploadUrl = async (fileName: string) => {
-    const res = await $fetch<UploadUrlResponse>(
-      `${apiBase}/v1/credits/csv/jobs/upload-url`,
-      {
-        method: 'POST',
-        headers: {
-          ...authHeader(),
-          'Content-Type': 'application/json',
-        },
-        body: { file_name: fileName },
-      }
-    )
-    return { url: res.url, jobId: res.job_id }
-  }
-
-  const getUploadResult = async (jobId: string) => {
-    const r = await $fetch<UploadResultResponse>(
-      `${apiBase}/v1/credits/csv/jobs/${encodeURIComponent(jobId)}/result`,
-      {
-        headers: authHeader(),
-      }
+    const payload: GetCsvUrlRequest = { file_name: fileName }
+    const response = await post<{ url: string; job_id: string }>(
+      '/v1/credit/csv/jobs/upload-url',
+      payload
     )
     return {
-      jobId: r.job_id,
-      status: r.status,
-      errorDetail: r.error_detail ?? null,
-      createdAt: r.created_at,
-      updatedAt: r.updated_at,
-      targetRecords: r.target_records ?? [],
+      url: response.url,
+      jobId: response.job_id,
     }
   }
 
-  return { getUploadUrl, getUploadResult }
+  // ジョブ結果取得
+  const getUploadResult = async (jobId: string) => {
+    const response = await get<GetUploadStatusResponse>(
+      `/v1/credit/csv/jobs/${jobId}/result`
+    )
+    return {
+      jobId: response.job_id,
+      status: response.status,
+      errorDetail: response.error_detail,
+      createdAt: response.created_at,
+      updatedAt: response.updated_at,
+    }
+  }
+
+  return {
+    completeItems,
+    getUploadUrl,
+    getUploadResult,
+  }
 })

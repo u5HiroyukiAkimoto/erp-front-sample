@@ -8,15 +8,6 @@
  */
 export type InventoryCategory = 1 | 2 | 3 | 4 | 5 // カテゴリーID（科目ID）
 
-/**
- * CSVアップロードステータス
- * 'PENDING': ジョブの開始待ち
- * 'PROCESSING': ジョブ処理中
- * 'COMPLETED': ジョブ完了
- * 'FAILED': ジョブ失敗
- */
-export type UploadStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED' // CSVアップロードステータス
-
 export type InventoryApiResponse = {
   id: string // 在庫出庫ID
   order: {
@@ -52,18 +43,4 @@ export type InventoryApiResponse = {
 export type GetInventoriesParams = {
   'recording-start': string | Date // 計上日（開始日）
   'recording-end': string | Date // 計上日（終了日）
-}
-
-// 在庫出庫のCSVアップロードURLのリクエスト型
-export type GetCsvUrlRequest = {
-  file_name: string
-}
-
-// 在庫出庫のCSVアップロード結果のリクエスト型
-export type GetUploadStatusResponse = {
-  job_id: string // ジョブID
-  status: UploadStatus // ステータス
-  error_detail: string | null // エラー詳細
-  created_at: string // 在庫出庫作成日時（ISO8601形式）
-  updated_at: string // 更新日時（ISO8601形式）
 }
