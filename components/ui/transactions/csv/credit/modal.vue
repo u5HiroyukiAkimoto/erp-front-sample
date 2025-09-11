@@ -19,8 +19,8 @@ const isOpen = defineModel<boolean>('isOpen')
         <v-card title="取引のCSVデータ詳細">
           <div class="p-4">
             <template v-if="openData">
-              <UiTransactionsCreditReadonly
-                v-model="openData"
+              <UiTransactionsCsvCreditReadonly
+                :credit-data="openData"
                 :is-editable="false"
               />
             </template>
