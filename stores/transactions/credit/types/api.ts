@@ -19,7 +19,7 @@ export type CreditCsvTargetRecord = {
   interim_completed_work_with_tax: number | null
   interim_completed_work_pre_tax: number | null
   tax_category: number
-  tax_rate: number | null
+  tax_rate: TaxRate | null
   tax_code: number
   qualified_business_number: string
   invoice_date: string

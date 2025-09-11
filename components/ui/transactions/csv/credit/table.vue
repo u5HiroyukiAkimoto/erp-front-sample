@@ -17,6 +17,8 @@ const emit = defineEmits<Emit>()
 
 const headers = CREDIT_CSV_TABLE_HEADERS
 
+const { formatTaxRate } = useTableTransactionFormatters()
+
 const onClickSelect = (e: Event, row: { item: CreditCsvCompletedData }) => {
   emit('click:row', row.item.id)
 }
@@ -50,6 +52,9 @@ const pageText = (page: number, itemsPerPage: number) => {
         :items-per-page="itemsPerPage"
         :items-length="items.length"
       />
+    </template>
+    <template #[`item.taxRate`]="{ item }"
+      >{{ formatTaxRate(item.taxRate) }}
     </template>
   </v-data-table>
 </template>
