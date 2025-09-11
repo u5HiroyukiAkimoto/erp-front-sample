@@ -42,14 +42,15 @@ const siteLabel = computed(() => {
 })
 
 const paymentMethodLabels = computed(() => {
-  const methods = creditData.value.creditMethod
-  if (methods === null || methods === undefined) return '-'
-  if (typeof methods === 'string' && methods === '') return '-'
-
-  const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
-    (option) => String(option.value) === String(methods)
-  )
-  return selectedMethod ? selectedMethod.label : '-'
+  return creditData.value.creditMethod
+    .map((value) => {
+      const selectedMethod = PAYMENT_METHOD_OPTIONS.find(
+        (option) => option.value === value
+      )
+      return selectedMethod ? selectedMethod.label : '-'
+    })
+    .filter((label) => label)
+    .join(', ')
 })
 
 const formatDate = (dateStr: string | null) => {

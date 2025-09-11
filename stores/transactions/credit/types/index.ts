@@ -36,7 +36,7 @@ export type CreditCsvCompletedData = {
   creditDate: string | null
   expectedCreditDate: string | null
   invoiceType: number
-  creditMethod: number
+  creditMethod: number[]
 
   // 分割/入金関連
   cashAmountWithTax: number | null

@@ -29,7 +29,7 @@ export type CreditCsvTargetRecord = {
   credit_date: string | null
   expected_credit_date: string | null
   invoice_type: number
-  credit_method: number
+  credit_method: PaymentCategory
   cash_amount_with_tax: number | null
   cash_amount_pre_tax: number | null
   bill_amount_with_tax: number | null

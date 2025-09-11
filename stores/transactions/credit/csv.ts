@@ -1,9 +1,37 @@
+import {
+  CASH_NUM,
+  ERMC_NUM,
+  NOTE_PAYMENT_NUM,
+} from '~/constants/transactions/form'
+
 export const useCreditCsvStore = defineStore('creditCsv', () => {
   const completeItems = ref<CreditCsvCompletedData[]>([])
+
+  // credit_category を number の配列に変換する
+  const convertCreditCategoryToNumbers = (
+    creditCategory: GetCreditApiResponse['credit_method']
+  ): number[] => {
+    const paymentMethod: number[] = []
+
+    if (creditCategory === 'CASH') {
+      paymentMethod.push(CASH_NUM)
+    } else if (creditCategory === 'ELECTRONIC_BILL') {
+      paymentMethod.push(ERMC_NUM)
+    } else if (creditCategory === 'BILL') {
+      paymentMethod.push(NOTE_PAYMENT_NUM)
+    } else if (creditCategory === 'CASH_AND_BILL') {
+      paymentMethod.push(CASH_NUM, NOTE_PAYMENT_NUM)
+    } else if (creditCategory === 'CASH_AND_ELECTRONIC_BILL') {
+      paymentMethod.push(CASH_NUM, ERMC_NUM)
+    }
+
+    return paymentMethod
+  }
 
   const convertApiRecordToFormData = (
     r: CreditCsvTargetRecord
   ): Omit<CreditCsvCompletedData, 'id'> => {
+    const creditMethod = convertCreditCategoryToNumbers(r.credit_method)
     return {
       supplierId: r.supplier_id,
       supplierName: r.supplier_name,
@@ -32,7 +60,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
       creditDate: r.credit_date,
       expectedCreditDate: r.expected_credit_date,
       invoiceType: r.invoice_type,
-      creditMethod: r.credit_method,
+      creditMethod,
       cashAmountWithTax: r.cash_amount_with_tax,
       cashAmountPreTax: r.cash_amount_pre_tax,
       billAmountWithTax: r.bill_amount_with_tax,
