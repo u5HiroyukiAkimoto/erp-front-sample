@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
+
 const fileData = ref<File[]>([])
 const isUploading = ref(false)
 
@@ -42,7 +44,7 @@ const handleUpload = async () => {
     // 最新jobIdをCookieに保存（ページ遷移後の復元用）
     latestCreditJobCookie.value = {
       jobId,
-      createdAt: new Date().toISOString(),
+      createdAt: dayjs().toISOString(),
     }
 
     showSuccess(

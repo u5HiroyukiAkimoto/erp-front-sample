@@ -45,7 +45,9 @@ onMounted(async () => {
   if (!cookie || !cookie.jobId) return
 
   try {
+    loading.value = true
     await getUploadTargetRecords(cookie.jobId)
+    loading.value = false
   } catch (err) {
     console.error('getUploadTargetRecords error', err)
   }
