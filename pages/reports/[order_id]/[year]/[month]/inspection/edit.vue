@@ -69,7 +69,7 @@ const fetchConstructionFinancialData = async () => {
 }
 
 const reportName = computed(
-  () => `オーダーID: ${sourceRecords.value[0]?.orderId}`
+  () => `オーダーID: ${sourceRecords.value[0]?.orderCode || ''}`
 )
 </script>
 
