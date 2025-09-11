@@ -12,6 +12,10 @@ const onClickRow = (itemId: CreditCsvCompletedData['id']) => {
   selectedCreditId.value = itemId
   isModalOpen.value = true
 }
+
+const selectedCredit = computed(() => {
+  return completeItems.value.find((item) => item.id === selectedCreditId.value) || null
+})
 </script>
 
 <template>
@@ -22,9 +26,9 @@ const onClickRow = (itemId: CreditCsvCompletedData['id']) => {
     @click:row="onClickRow"
   />
 
-  <UiTransactionsCreditCsvModal
+  <UiTransactionsCsvCreditModal
     v-model:is-open="isModalOpen"
-    :open-data="creditData"
+    :open-data="selectedCredit"
     :orders="[]"
     :suppliers="[]"
   />

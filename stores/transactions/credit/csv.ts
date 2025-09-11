@@ -1,53 +1,59 @@
-
 export const useCreditCsvStore = defineStore('creditCsv', () => {
   const completeItems = ref<CreditCsvCompletedData[]>([])
 
-  const {
-    mapInvoiceTypeId,
-    mapTaxCategoryFromNumber,
-    mapTaxRateFromNumber,
-    mapCsvCreditMethodToNumbers,
-  } = useTransactionMappers()
+  const { mapInvoiceTypeId, mapTaxCategoryFromNumber, mapTaxRateFromNumber } =
+    useTransactionMappers()
 
   const convertApiRecordToFormData = (
     r: CreditCsvTargetRecord
   ): CreditCsvCompletedData => {
     return {
-      orderNumber: String(r.order_number),
-      orderId: r.order_id,
-      orderCode: r.order_code,
-      branchCode: r.branch_code,
-      supplierId: r.supplier_id,
-      supplierName: r.supplier_name,
-      constructionName: r.order_name,
-      taxCategory: mapTaxCategoryFromNumber(r.tax_category),
-      taxRate: mapTaxRateFromNumber(r.tax_rate),
-      amountPreTax: r.amount_pre_tax,
-      amountWithTax: r.amount_with_tax,
-      interimWipReceivedWithTax: r.interim_wip_received_with_tax,
-      interimWipReceivedPreTax: r.interim_wip_received_pre_tax,
-      interimCompletedWorkWithTax: r.interim_completed_work_with_tax,
-      interimCompletedWorkPreTax: r.interim_completed_work_pre_tax,
-      creditDate: r.credit_date ?? '',
-      qualifiedBusinessNumber: r.qualified_business_number,
-      invoiceNumber: String(r.invoice_number),
-      invoiceDate: r.invoice_date,
-      recordingDate: r.recording_date,
-      invoiceTypeId: mapInvoiceTypeId(r.invoice_type),
-      categoryId: r.category_id,
-      paymentMethod: mapCsvCreditMethodToNumbers(r.credit_method),
-      cashAmountWithTax: r.cash_amount_with_tax,
-      cashAmountPreTax: r.cash_amount_pre_tax,
-      billAmountWithTax: r.bill_amount_with_tax,
-      billAmountPreTax: r.bill_amount_pre_tax,
-      billIssueDate: r.bill_issue_date ?? '',
-      siteData: r.bill_site_days,
-      billDueDate: r.bill_due_date ?? '',
-      billRatio: r.bill_ratio ?? 0,
-      billCreditConfirmationDate: r.bill_credit_date ?? '',
-      acceptanceDate: r.acceptance_date,
-      expectedCreditDate: r.expected_credit_date ?? '',
-      remarks: r.remarks ?? '',
+      id: r.order_id || 0,
+      orderId: r.order_id ?? null,
+      orderCode: r.order_code ?? null,
+      constructionName: r.order_name ?? null,
+      siteId: r.bill_site_days ? String(r.bill_site_days) : null,
+
+      creditOrderNumber: r.order_number ?? null,
+      creditSupplierId: r.supplier_id ?? null,
+      creditSupplierName: r.supplier_name ?? null,
+      creditCategoryId: r.category_id ?? null,
+      creditCategoryName: r.category_name ?? null,
+      creditIsSbRelated: null,
+      creditQualifiedBusinessNumber: r.qualified_business_number ?? null,
+      creditInvoiceAmountPreTax: r.amount_pre_tax ?? null,
+      creditInvoiceAmountWithTax: r.amount_with_tax ?? null,
+      creditInterimWipReceivedWithTax: r.interim_wip_received_with_tax ?? null,
+      creditInterimWipReceivedPreTax: r.interim_wip_received_pre_tax ?? null,
+      creditInterimCompletedWorkWithTax:
+        r.interim_completed_work_with_tax ?? null,
+      creditInterimCompletedWorkPreTax:
+        r.interim_completed_work_pre_tax ?? null,
+      creditCashAmountWithTax: r.cash_amount_with_tax ?? null,
+      creditCashAmountPreTax: r.cash_amount_pre_tax ?? null,
+      creditBillAmountWithTax: r.bill_amount_with_tax ?? null,
+      creditBillAmountPreTax: r.bill_amount_pre_tax ?? null,
+      creditTaxCategory: mapTaxCategoryFromNumber(r.tax_category),
+      creditTaxRate: mapTaxRateFromNumber(r.tax_rate),
+      creditRecordingDate: r.recording_date ?? null,
+      creditInvoiceDate: r.invoice_date ?? null,
+      creditInvoiceNumber: String(r.invoice_number ?? '') || null,
+      creditAcceptanceDate: r.acceptance_date ?? null,
+      creditExpectedPaymentDate: r.expected_credit_date ?? null,
+      creditInvoiceTypeId: mapInvoiceTypeId(r.invoice_type) ?? null,
+      creditBranchCode: r.branch_code ?? null,
+      creditElectronicBill: null,
+      creditBillIssueDate: r.bill_issue_date ?? null,
+      creditBillSiteDays: r.bill_site_days ?? null,
+      creditBillDueDate: r.bill_due_date ?? null,
+      creditBillRatio: r.bill_ratio ?? null,
+      creditEmployeeId: r.employee_id ?? null,
+      creditEmployeeNumber: r.employee_number ?? null,
+      creditLastName: r.employee_last_name ?? r.employee_last_name ?? null,
+      creditFirstName: r.employee_first_name ?? null,
+      creditEmail: r.email ?? null,
+      creditNote: r.remarks ?? null,
+      creditUpdatedAt: null,
     }
   }
 

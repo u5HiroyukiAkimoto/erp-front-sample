@@ -1,14 +1,6 @@
 <script lang="ts" setup>
-import type {
-  OrderOption,
-  SupplierOption,
-  TransactionCreditFormData,
-} from '@/components/containers/transactions/types'
-
 type Props = {
-  openData: TransactionCreditFormData | null
-  orders: OrderOption[]
-  suppliers: SupplierOption[]
+  openData: CreditCsvCompletedData | null
 }
 
 const props = defineProps<Props>()
@@ -29,8 +21,6 @@ const isOpen = defineModel<boolean>('isOpen')
             <template v-if="openData">
               <UiTransactionsCreditReadonly
                 v-model="openData"
-                :orders="props.orders"
-                :suppliers="props.suppliers"
                 :is-editable="false"
               />
             </template>
