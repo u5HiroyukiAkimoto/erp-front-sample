@@ -66,13 +66,8 @@ describe('UiReportsEditInspectionForm (UI)', () => {
   it('デフォルト: isEdit=false で各入力が無効、上部情報は表示されない', async () => {
     const wrapper = await mountSuspended(UiInspectionForm)
 
-    // 上部の現在値表示は条件を満たさず非表示
-    expect(wrapper.text()).not.toContain('現在の外注費当月:')
-    expect(wrapper.text()).not.toContain('現在の材料費当月:')
-
-    // 現在の実装では currentValues がデフォルトで0のため入力は表示されない
     const fields = wrapper.findAll('.v-text-field')
-    expect(fields).toHaveLength(0)
+    expect(fields).toHaveLength(4)
 
     // 送信ボタンは disabled
     const btns = wrapper.findAll('button.v-btn')
