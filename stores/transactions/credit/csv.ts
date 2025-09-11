@@ -3,7 +3,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
 
   const convertApiRecordToFormData = (
     r: CreditCsvTargetRecord
-  ): CreditCsvCompletedData => {
+  ): Omit<CreditCsvCompletedData, 'id'> => {
     return {
       supplierId: r.supplier_id,
       supplierName: r.supplier_name,
@@ -75,7 +75,11 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
     // target_records を camelCase に変換して completeItems にセット
     if (response.target_records && Array.isArray(response.target_records)) {
       const converted = response.target_records.map(convertApiRecordToFormData)
-      completeItems.value = converted
+      // フロント側で連番の id を付与 (index + 1) — spread の後に id を上書きして警告回避
+      completeItems.value = converted.map((item, idx) => ({
+        ...item,
+        id: idx + 1,
+      }))
     }
   }
 
