@@ -61,9 +61,9 @@ onMounted(async () => {
   />
 
   <div v-if="hasActiveCreditJob" class="mt-4">
-    <UiAlert type="info">
+    <v-alert type="info" variant="tonal">
       現在別の入金CSV取込ジョブが実行中です。完了次第、一覧に表示されます。
-    </UiAlert>
+    </v-alert>
   </div>
 
   <UiTransactionsCsvCreditModal
