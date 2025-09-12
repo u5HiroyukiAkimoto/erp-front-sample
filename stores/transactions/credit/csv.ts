@@ -82,11 +82,57 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
     // target_records を camelCase に変換して completeItems にセット
     if (response.target_records && Array.isArray(response.target_records)) {
       const converted = response.target_records.map(convertApiRecordToFormData)
-      // フロント側で連番の id を付与 (index + 1) — spread の後に id を上書きして警告回避
-      completeItems.value = converted.map((item, idx) => ({
-        ...item,
-        id: idx + 1,
-      }))
+      // フロント側で連番の id を明示的に割り当てる
+      // 変換後のオブジェクトを直接構築して id を必ず含めることで警告を回避
+      completeItems.value = converted.map((item, idx) => {
+        const withId: CreditCsvCompletedData = {
+          id: idx + 1,
+          supplierId: item.supplierId,
+          supplierName: item.supplierName,
+          orderId: item.orderId,
+          orderCode: item.orderCode,
+          orderName: item.orderName,
+          categoryId: item.categoryId,
+          categoryCode: item.categoryCode,
+          categoryName: item.categoryName,
+          orderNumber: item.orderNumber,
+          branchCode: item.branchCode,
+          amountPreTax: item.amountPreTax,
+          amountWithTax: item.amountWithTax,
+          interimWipReceivedWithTax: item.interimWipReceivedWithTax,
+          interimWipReceivedPreTax: item.interimWipReceivedPreTax,
+          interimCompletedWorkWithTax: item.interimCompletedWorkWithTax,
+          interimCompletedWorkPreTax: item.interimCompletedWorkPreTax,
+          taxCategory: item.taxCategory,
+          taxRate: item.taxRate,
+          taxCode: item.taxCode,
+          qualifiedBusinessNumber: item.qualifiedBusinessNumber,
+          invoiceDate: item.invoiceDate,
+          invoiceNumber: item.invoiceNumber,
+          acceptanceDate: item.acceptanceDate,
+          recordingDate: item.recordingDate,
+          creditDate: item.creditDate,
+          expectedCreditDate: item.expectedCreditDate,
+          invoiceType: item.invoiceType,
+          creditMethod: item.creditMethod,
+          cashAmountWithTax: item.cashAmountWithTax,
+          cashAmountPreTax: item.cashAmountPreTax,
+          billAmountWithTax: item.billAmountWithTax,
+          billAmountPreTax: item.billAmountPreTax,
+          billIssueDate: item.billIssueDate,
+          billSiteDays: item.billSiteDays,
+          billDueDate: item.billDueDate,
+          billRatio: item.billRatio,
+          billCreditDate: item.billCreditDate,
+          employeeId: item.employeeId,
+          employeeNumber: item.employeeNumber,
+          employeeLastName: item.employeeLastName,
+          employeeFirstName: item.employeeFirstName,
+          email: item.email,
+          remarks: item.remarks,
+        }
+        return withId
+      })
     }
   }
 

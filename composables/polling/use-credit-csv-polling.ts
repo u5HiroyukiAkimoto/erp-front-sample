@@ -4,7 +4,6 @@ import type { JobResult } from '~/stores/jobs/types'
  * 入金CSV用ポーリング
  */
 export const useCreditCsvPolling = () => {
-  // 修正ポイント: ストア名を合わせる
   const { getUploadResult, getUploadTargetRecords } = useCreditCsvStore()
   const jobStore = useJobStore()
   const { updateJobStatus, startGlobalPolling, stopGlobalPolling } = jobStore

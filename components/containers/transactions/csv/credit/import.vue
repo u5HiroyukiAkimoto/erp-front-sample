@@ -14,10 +14,11 @@ const { addJob } = jobStore
 
 // CSVページ遷移時に最新の入金CSVジョブを復元できるよう、
 // jobId を専用の Cookie に保存する（job ストアの Cookie とは別管理）
+const WEEK_IN_SECONDS = 60 * 60 * 24 * 7
 const latestCreditJobCookie = useCookie<{
   jobId: string
   createdAt: string
-} | null>('erp-credit-csv-latest', { maxAge: 60 * 60 * 24 * 7 })
+} | null>('erp-credit-csv-latest', { maxAge: WEEK_IN_SECONDS })
 
 const handleUpload = async () => {
   if (isUploading.value) return
