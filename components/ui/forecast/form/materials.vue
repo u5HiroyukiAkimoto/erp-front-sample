@@ -40,6 +40,7 @@ const handleSubmit = () => {
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
+            v-if="!isShowOnly"
             v-model="formData.stockAmount"
             :required="true"
             label="材料仕入（在庫/バルク）"
@@ -48,16 +49,29 @@ const handleSubmit = () => {
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowDisplay
+            v-if="isShowOnly"
+            v-model="formData.stockAmount"
+            label="材料仕入（在庫/バルク）"
+            class="lg:border-l lg:border-r border-t"
+          />
+          <UiFormRowDisplay
             v-model="formData.unpaidAmount"
             label="未払 材料費"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
+            v-if="!isShowOnly"
             v-model="formData.endAmount"
             :required="true"
             label="月末材料棚卸高"
             tooltip="月末材料棚卸高を入力"
             placeholder="例: 123"
+            class="lg:border-l lg:border-r border-t"
+          />
+          <UiFormRowDisplay
+            v-if="isShowOnly"
+            v-model="formData.endAmount"
+            label="月末材料棚卸高"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowDisplay

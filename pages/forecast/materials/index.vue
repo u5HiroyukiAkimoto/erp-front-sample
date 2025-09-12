@@ -40,7 +40,7 @@ const fetchForecastList = async () => {
 
 const isSearch = computed(() => {
   const { materials } = forecastMaterialStore
-  // materials の id が 0 のままなら初期値
+
   return materials.id !== initialMaterialFormData.id
 })
 </script>

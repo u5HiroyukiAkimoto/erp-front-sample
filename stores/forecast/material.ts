@@ -21,7 +21,7 @@ export const initialMaterialFormData: MaterialData = {
   updatedAt: '',
 }
 
-export const useForecastMaterialStore = defineStore('forecast', () => {
+export const useForecastMaterialStore = defineStore('forecastMaterial', () => {
   const { get, put } = useAuthenticatedFetch()
   const materials = ref<MaterialData>({ ...initialMaterialFormData })
 

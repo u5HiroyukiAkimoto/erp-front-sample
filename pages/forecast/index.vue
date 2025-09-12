@@ -47,7 +47,7 @@ const fetchForecastList = async () => {
 const isSearch = computed(() => {
   const { costs, outsourcings } = forecastStore
   const { materials } = forecastMaterialStore
-  // costs の id が 0 のままなら初期値
+
   return (
     costs.id !== initialCostFormData.id ||
     outsourcings.id !== initialOutsourcingFormData.id ||

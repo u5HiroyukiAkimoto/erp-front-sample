@@ -39,26 +39,27 @@ const onSubmit = async () => {
 </script>
 
 <template>
+  <UiLoading :is-fetching="apiFetching" />
   <form @submit.prevent="onSubmit">
-    <UiLoading :is-fetching="apiFetching" />
     <div class="mb-6">
       <UiForecastFormCosts v-model="costs" :loading="apiFetching" />
     </div>
-
-    <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-      <UiForecastFormMaterials v-model="materials" :is-show-only="true" />
-
-      <UiForecastFormOutsourcings v-model="outsourcings" />
-    </div>
-
-    <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
-      <v-btn
-        :disabled="validationCosts || apiFetching"
-        color="primaryDark"
-        type="submit"
-      >
-        連絡表を更新する
-      </v-btn>
-    </div>
   </form>
+
+  <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
+    <UiForecastFormMaterials v-model="materials" :is-show-only="true" />
+
+    <UiForecastFormOutsourcings v-model="outsourcings" />
+  </div>
+
+  <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+    <v-btn
+      :disabled="validationCosts || apiFetching"
+      color="primaryDark"
+      type="submit"
+      @click="onSubmit"
+    >
+      連絡表を更新する
+    </v-btn>
+  </div>
 </template>

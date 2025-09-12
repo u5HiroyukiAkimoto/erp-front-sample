@@ -139,7 +139,7 @@ export const useForecastStore = defineStore('forecast', () => {
   }
 
   const updateForecastsCost = async (costId: number) => {
-    if (costId > 0) return
+    if (costId <= 0) return
 
     // 原価予測
     const costData: UpdateCostRequest = {
