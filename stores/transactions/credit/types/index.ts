@@ -23,7 +23,7 @@ export type CreditCsvCompletedData = {
   interimWipReceivedPreTax: number | null
   interimCompletedWorkWithTax: number | null
   interimCompletedWorkPreTax: number | null
-  taxCategory: number
+  taxCategory: CreditTaxCategory
   taxRate: TaxRate | null
   taxCode: number
 

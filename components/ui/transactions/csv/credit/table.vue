@@ -18,7 +18,7 @@ const emit = defineEmits<Emit>()
 
 const headers = CREDIT_CSV_TABLE_HEADERS
 
-const { formatTaxRate } = useTableTransactionFormatters()
+const { formatTaxRate, formatTaxCategory } = useTableTransactionFormatters()
 
 // 日付を YYYY/MM/DD で表示 (dayjs)
 const formatDateYmd = (value: string | null | undefined) => {
@@ -74,6 +74,10 @@ const pageText = (page: number, itemsPerPage: number) => {
     </template>
     <template #[`item.taxRate`]="{ item }">
       {{ formatTaxRate(item.taxRate) }}
+    </template>
+
+    <template #[`item.taxCategory`]="{ item }">
+      {{ formatTaxCategory(item.taxCategory) }}
     </template>
 
     <!-- 日付表示: YYYY/MM/DD -->
