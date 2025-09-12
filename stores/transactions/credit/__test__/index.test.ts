@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { useCreditStore, initialCreditFormData } from '../credit'
+import { useCreditStore, initialCreditFormData } from '../'
 import {
   CASH_NUM,
   ERMC_NUM,
