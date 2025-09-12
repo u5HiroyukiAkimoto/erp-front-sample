@@ -63,14 +63,7 @@ const handleSave = () => {
 <template>
   <v-form v-model="formValid" @submit.prevent="handleSave">
     <!-- 外注費セクション -->
-    <div
-      v-if="
-        currentValues &&
-        (currentValues.outsourcingCost > 0 ||
-          currentValues.outsourcingCumulative > 0)
-      "
-      class="mt-4"
-    >
+    <div class="mt-4">
       <div class="text-subtitle-2 mb-2">外注費</div>
       <div class="text-caption text-grey-darken-1 mb-4">
         現在の値を参考に、当月と累計の入力を行ってください。
@@ -122,13 +115,7 @@ const handleSave = () => {
     </div>
 
     <!-- 材料費セクション -->
-    <div
-      v-if="
-        currentValues &&
-        (currentValues.materialCost > 0 || currentValues.materialCumulative > 0)
-      "
-      class="mt-6"
-    >
+    <div class="mt-6">
       <div class="text-subtitle-2 mb-2">材料費</div>
       <div class="text-caption text-grey-darken-1 mb-4">
         現在の値を参考に、当月と累計の入力を行ってください。
