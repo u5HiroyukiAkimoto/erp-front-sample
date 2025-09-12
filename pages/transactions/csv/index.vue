@@ -55,7 +55,7 @@ const hasActiveDebitJob = computed(() =>
       </div>
 
       <div class="mt-4">
-        <v-alert type="info" variant="tonal">
+        <v-alert type="info" variant="tonal" class="mb-4">
           直近の一括登録された入金データが表示されます。
         </v-alert>
         <v-alert v-if="hasActiveCreditJob" type="warning" variant="tonal">
@@ -72,7 +72,7 @@ const hasActiveDebitJob = computed(() =>
       </div>
 
       <div class="mt-4">
-        <v-alert type="info" variant="tonal">
+        <v-alert type="info" variant="tonal" class="mb-4">
           直近の一括登録された出金データが表示されます。
         </v-alert>
         <v-alert v-if="hasActiveDebitJob" type="warning" variant="tonal">

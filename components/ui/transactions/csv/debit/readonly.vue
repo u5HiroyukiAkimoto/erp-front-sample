@@ -125,7 +125,7 @@ const formatAmount = (amount: number | null) => {
       class="text-lg font-semibold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2 flex items-center gap-2"
     >
       <v-icon icon="mdi-file-document" size="20" color="primaryDark" />
-      支払情報
+      出金情報
     </h3>
     <div class="flex-col lg:grid lg:grid-cols-2 bg-gray-50 p-4 rounded-lg">
       <UiFormRowDisplay :model-value="subjectLabel" label="科目名" />
