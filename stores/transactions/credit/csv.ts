@@ -2,6 +2,9 @@ import { useCreditCategory } from '~/composables/transactions/use-credit-categor
 
 export const useCreditCsvStore = defineStore('creditCsv', () => {
   const completeItems = ref<CreditCsvCompletedData[]>([])
+  const resetState = () => {
+    completeItems.value = []
+  }
   const { convertCreditCategoryToNumbers } = useCreditCategory()
 
   const convertApiRecordToFormData = (
@@ -103,6 +106,7 @@ export const useCreditCsvStore = defineStore('creditCsv', () => {
 
   return {
     completeItems,
+    resetState,
     getUploadUrl,
     getUploadTargetRecords,
     getUploadResult,

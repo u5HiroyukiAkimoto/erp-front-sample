@@ -18,7 +18,7 @@ export type CreditCsvTargetRecord = {
   interim_wip_received_pre_tax: number | null
   interim_completed_work_with_tax: number | null
   interim_completed_work_pre_tax: number | null
-  tax_category: number
+  tax_category: CreditTaxCategory
   tax_rate: TaxRate | null
   tax_code: number
   qualified_business_number: string
