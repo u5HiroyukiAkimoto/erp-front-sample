@@ -20,6 +20,9 @@ const { getActiveJobs } = storeToRefs(jobStore)
 const hasActiveCreditJob = computed(() =>
   getActiveJobs.value.some((j) => j.type === 'CREDIT_CSV')
 )
+const hasActiveDebitJob = computed(() =>
+  getActiveJobs.value.some((j) => j.type === 'DEBIT_CSV')
+)
 </script>
 
 <template>
@@ -61,6 +64,23 @@ const hasActiveCreditJob = computed(() =>
       </div>
 
       <ContainersTransactionsCsvCreditTable />
+    </v-tabs-window-item>
+
+    <v-tabs-window-item value="debits" class="m-2 p-2">
+      <div class="mb-4">
+        <ContainersTransactionsCsvDebitImport />
+      </div>
+
+      <div class="mt-4">
+        <v-alert type="info" variant="tonal">
+          直近の一括登録された出金データが表示されます。
+        </v-alert>
+        <v-alert v-if="hasActiveDebitJob" type="warning" variant="tonal">
+          現在別の出金CSV取込ジョブが実行中です。完了次第、一覧に表示されます。
+        </v-alert>
+      </div>
+
+      <ContainersTransactionsCsvDebitTable />
     </v-tabs-window-item>
   </v-tabs-window>
 </template>
