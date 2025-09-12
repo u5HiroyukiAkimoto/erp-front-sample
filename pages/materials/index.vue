@@ -5,7 +5,7 @@ definePageMeta({
   breadcrumbs: [
     {
       title: '原材料情報登録',
-      to: '/forecast/materials',
+      to: '/materials',
     },
   ],
 })
