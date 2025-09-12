@@ -12,5 +12,6 @@ export const MUTUAl_AID_CATEGORY_OPTIONS = [
 
 export const SUPPLIER_TYPE_OPTIONS = [
   { label: '売上', value: 1 },
-  { label: '支払', value: 2 },
+  { label: '外注', value: 2 },
+  { label: '材料', value: 3 },
 ] as const

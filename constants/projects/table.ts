@@ -37,6 +37,13 @@ export const PROJECT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
+    title: 'SB工事',
+    value: 'sbFlag',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
     title: '',
     value: 'edit',
     sortable: false,
