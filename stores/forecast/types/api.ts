@@ -1,76 +1,54 @@
-// 統合情報用 型
-export type CostBreakdownItems = {
-  material: number // 材料費
-  outsourcing: number // 外注費
-  labor: number // 労務費
-  expense: number // 経費
-  total: number // 合計
+// 原価予測
+export type CostApiResponse = {
+  id: string // 原価予測ID
+  department: {
+    id: string // 部門ID
+    name: string // 部門名
+  }
+  recording_date: string // 対象年月
+  material_start_wip: number // 材料費：月初仕掛工事高
+  material_cost: number // 材料費：当月発生額
+  material_end_wip: number // 材料費：月末仕掛工事高
+  material_cost_summary: number // 材料費：当月発生工事原価
+  outsourcing_start_wip: number // 外注費：月初仕掛工事高
+  outsourcing_cost: number // 外注費：当月発生額
+  outsourcing_end_wip: number // 外注費：月末仕掛工事高
+  outsourcing_cost_summary: number // 外注費：当月発生工事原価
+  labor_start_wip: number // 労務費：月初仕掛工事高
+  labor_cost: number // 労務費：当月発生額
+  labor_end_wip: number // 労務費：月末仕掛工事高
+  labor_cost_summary: number // 労務費：当月発生工事原価
+  expenses_start_wip: number // 経費費：月初仕掛工事高
+  expenses_cost: number // 経費費：当月発生額
+  expenses_end_wip: number // 経費費：月末仕掛工事高
+  expenses_cost_summary: number // 経費費：当月発生工事原価
+  total_start_wip: number // 合計：月初仕掛工事高
+  total_cost: number // 合計：当月発生額
+  total_end_wip: number // 合計：月末仕掛工事高
+  total_cost_summary: number // 合計：当月発生工事原価
+  created_at: string // 作成日時（ISO8601形式）
+  updated_at: string // 更新日時（ISO8601形式）
 }
 
-// 統合情報
-export type ForecastApiResponse = {
-  beginning_wip: CostBreakdownItems // 月初仕掛工事高
-  monthly_incurred: CostBreakdownItems // 当月発生額
-  ending_wip: CostBreakdownItems // 月末仕掛工事高
-  monthly_cost: CostBreakdownItems // 当月原価
-  outsourcing: {
-    // 外注費
-    paidThis_month: number // 今月支払外注費
-    unpaid: number // 未払外注費
-    incurredThis_month: number // 当月発生外注費
+// 外注費
+export type OutsourcingApiResponse = {
+  id: string // 外注費ID
+  department: {
+    id: string // 部門ID
+    name: string // 部門名
   }
-  material: {
-    // 原材料
-    beginning_inventory: number // 月初材料棚卸高
-    purchased: number // 材料仕入
-    purchasedFor_inventory: number // 在庫分材料購入分
-    unpaid_outsourcing: number // 未払外注費（もし原材料に紐付くならここに）
-    ending_inventory: number // 月末材料棚卸高
-    incurred_outsourcing_this_month: number // 当月発生外注費
-  }
+  recording_date: string // 対象年月
+  debits_amount: number // 今月支払外注費
+  unpaid_amount: number // 未払外注費
+  summary_amount: number // 当月発生外注費
+  created_at: string // 作成日時（ISO8601形式）
+  updated_at: string // 更新日時（ISO8601形式）
 }
 
-// 作成・更新のリクエスト型 完全にdummyですapiに合わせてください
-export type CreateForecastRequest = {
-  beginning_wip: CostBreakdownItems // 月初仕掛工事高
-  monthly_incurred: CostBreakdownItems // 当月発生額
-  ending_wip: CostBreakdownItems // 月末仕掛工事高
-  monthly_cost: CostBreakdownItems // 当月原価
-  outsourcing: {
-    // 外注費
-    paidThis_month: number // 今月支払外注費
-    unpaid: number // 未払外注費
-    incurredThis_month: number // 当月発生外注費
-  }
-  material: {
-    // 原材料
-    beginning_inventory: number // 月初材料棚卸高
-    purchased: number // 材料仕入
-    purchasedFor_inventory: number // 在庫分材料購入分
-    unpaid_outsourcing: number // 未払外注費（もし原材料に紐付くならここに）
-    ending_inventory: number // 月末材料棚卸高
-    incurred_outsourcing_this_month: number // 当月発生外注費
-  }
-}
-
-export type UpdateForecastRequest = {
-  beginning_wip: CostBreakdownItems // 月初仕掛工事高
-  monthly_incurred: CostBreakdownItems // 当月発生額
-  ending_wip: CostBreakdownItems // 月末仕掛工事高
-  monthly_cost: CostBreakdownItems // 当月原価
-  outsourcing: {
-    // 外注費
-    paidThis_month: number // 今月支払外注費
-    unpaid: number // 未払外注費
-    incurredThis_month: number // 当月発生外注費
-  }
-  material: {
-    // 原材料
-    beginning_inventory: number // 月初材料棚卸高
-    purchased: number // 材料仕入
-    purchasedFor_inventory: number // 在庫分材料購入分
-    unpaid_outsourcing: number // 未払外注費（もし原材料に紐付くならここに）
-    ending_inventory: number // 月末材料棚卸高
-    incurred_outsourcing_this_month: number // 当月発生外注費
-  }
+// 作成・更新のリクエスト型
+export type UpdateCostRequest = {
+  labor_cost: number // 労務費：当月発生額
+  labor_end_wip: number // 労務費：月末仕掛工事高
+  expenses_cost: number // 経費費：当月発生額
+  expenses_end_wip: number // 経費費：月末仕掛工事高
 }

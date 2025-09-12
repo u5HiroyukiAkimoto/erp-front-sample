@@ -95,6 +95,7 @@ const DatePickerModel = computed({
           format="yyyy/MM"
           :enable-time-picker="false"
           hide-input-icon
+          teleport="body"
         />
       </div>
     </label>
