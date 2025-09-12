@@ -1,4 +1,4 @@
-import type { CostData, MaterialData } from '@/stores/forecast/types'
+import type { CostData } from '@/stores/forecast/types'
 
 export interface forecastValidationResult {
   isValid: boolean
@@ -6,7 +6,7 @@ export interface forecastValidationResult {
 }
 
 export const useForecastValidation = () => {
-  const validateCostData = (cost: CostData): forecastValidationResult => {
+  const validateForecastData = (cost: CostData): forecastValidationResult => {
     const errors: string[] = []
 
     // 労務費：当月発生額（必須）
@@ -47,37 +47,7 @@ export const useForecastValidation = () => {
     }
   }
 
-  const validateMaterialData = (
-    material: MaterialData
-  ): forecastValidationResult => {
-    const errors: string[] = []
-
-    // 材料仕入（材料仕入（在庫/バルク））（必須）
-    if (
-      !material.stockAmount ||
-      material.stockAmount < 0 ||
-      material.stockAmount === null
-    ) {
-      errors.push('材料仕入（在庫/バルク）')
-    }
-
-    // 月末材料棚卸高（必須）
-    if (
-      !material.endAmount ||
-      material.endAmount < 0 ||
-      material.endAmount === null
-    ) {
-      errors.push('月末材料棚卸高')
-    }
-
-    return {
-      isValid: errors.length === 0,
-      errors,
-    }
-  }
-
   return {
-    validateCostData,
-    validateMaterialData,
+    validateForecastData,
   }
 }

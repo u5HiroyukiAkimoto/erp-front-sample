@@ -1,13 +1,13 @@
 <script setup lang="ts">
 const { handleApiError } = useApiErrorHandling()
-const { validateMaterialData } = useForecastValidation()
+const { validateMaterialData } = useMaterialValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
 
-const forecastMaterialStore = useForecastMaterialStore()
-const { updateForecastsMaterial } = forecastMaterialStore
-const { materials, validationMaterials } = storeToRefs(forecastMaterialStore)
+const materialStore = useMaterialStore()
+const { updateMaterials } = materialStore
+const { materials, validationMaterials } = storeToRefs(materialStore)
 
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
@@ -25,10 +25,10 @@ const onSubmit = async () => {
   try {
     isSubmitting.value = true
 
-    await updateForecastsMaterial(materials.value.id)
-    showSuccess('原価予測を更新しました')
+    await updateMaterials(materials.value.id)
+    showSuccess('原材料情報を更新しました')
   } catch (err) {
-    handleApiError(err, '原価予測の更新に失敗しました。')
+    handleApiError(err, '原材料情報の更新に失敗しました。')
   } finally {
     isSubmitting.value = false
   }
@@ -37,10 +37,9 @@ const onSubmit = async () => {
 
 <template>
   <UiLoading :is-fetching="apiFetching" />
-  <UiForecastFormMaterials
+  <UiMaterialsForm
     v-model="materials"
     :disabled="validationMaterials"
-    :is-show-only="false"
     @submit="onSubmit"
   />
 </template>

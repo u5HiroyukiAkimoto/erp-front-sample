@@ -1,9 +1,9 @@
 import type { LocationQuery } from 'vue-router'
-import type { MaterialData } from '@/stores/forecast/types'
+import type { MaterialData } from '@/stores/materials/types'
 import type {
   MaterialApiResponse,
   UpdateMaterialRequest,
-} from '@/stores/forecast/types/api'
+} from '@/stores/materials/types/api'
 
 // 原材料の初期データ
 export const initialMaterialFormData: MaterialData = {
@@ -21,11 +21,11 @@ export const initialMaterialFormData: MaterialData = {
   updatedAt: '',
 }
 
-export const useForecastMaterialStore = defineStore('forecastMaterial', () => {
+export const useMaterialStore = defineStore('material', () => {
   const { get, put } = useAuthenticatedFetch()
   const materials = ref<MaterialData>({ ...initialMaterialFormData })
 
-  const fetchForecastsMaterial = async (query?: LocationQuery) => {
+  const fetchMaterials = async (query?: LocationQuery) => {
     if (!query || Object.keys(query).length === 0) {
       return
     }
@@ -62,7 +62,7 @@ export const useForecastMaterialStore = defineStore('forecastMaterial', () => {
     return Number(m.stockAmount) === 0 || Number(m.endAmount) === 0
   })
 
-  const updateForecastsMaterial = async (materialId: number) => {
+  const updateMaterials = async (materialId: number) => {
     if (materialId <= 0) return
 
     // 原材料
@@ -76,7 +76,7 @@ export const useForecastMaterialStore = defineStore('forecastMaterial', () => {
   return {
     materials,
     validationMaterials,
-    fetchForecastsMaterial,
-    updateForecastsMaterial,
+    fetchMaterials,
+    updateMaterials,
   }
 })

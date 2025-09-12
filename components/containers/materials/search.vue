@@ -8,8 +8,8 @@ const { buildQueryParams, setSearchConditionsFromQuery } =
 const route = useRoute()
 const fetching = defineModel<boolean>({ default: false })
 
-const forecastMaterialStore = useForecastMaterialStore()
-const { fetchForecastsMaterial } = forecastMaterialStore
+const forecastMaterialStore = useMaterialStore()
+const { fetchMaterials } = forecastMaterialStore
 
 const searchConditions = ref<SearchConditions>({
   recordingDate: '',
@@ -57,7 +57,7 @@ const onSearch = async () => {
       query,
     })
 
-    await fetchForecastsMaterial(query)
+    await fetchMaterials(query)
   } catch (err) {
     handleApiError(err, '原価予測の原材料検索に失敗しました。')
   } finally {
@@ -67,7 +67,7 @@ const onSearch = async () => {
 </script>
 
 <template>
-  <UiForecastSearch
+  <UiMaterialsSearch
     v-model="searchConditions"
     :department-options="departmentOptions"
     @submit="onSearch"

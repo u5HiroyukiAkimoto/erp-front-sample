@@ -68,7 +68,7 @@ export const MENU_ITEMS: NavigationItem[] = [
       },
       {
         title: '原材料情報登録',
-        to: '/forecast/materials',
+        to: '/materials',
         permission: 'reportAccess',
       },
     ],

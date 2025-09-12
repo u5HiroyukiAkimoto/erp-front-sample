@@ -3,7 +3,7 @@ import {
   initialCostFormData,
   initialOutsourcingFormData,
 } from '@/stores/forecast/'
-import { initialMaterialFormData } from '@/stores/forecast/material'
+import { initialMaterialFormData } from '~/stores/materials'
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
   breadcrumbs: [
@@ -18,9 +18,9 @@ const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const forecastStore = useForecastStore()
-const forecastMaterialStore = useForecastMaterialStore()
+const materialStore = useMaterialStore()
 const { fetchForecastsCost, fetchForecastsOutsourcing } = forecastStore
-const { fetchForecastsMaterial } = forecastMaterialStore
+const { fetchMaterials } = materialStore
 
 const fetching = ref(true)
 
@@ -35,7 +35,7 @@ const fetchForecastList = async () => {
     await Promise.all([
       fetchForecastsCost(query),
       fetchForecastsOutsourcing(query),
-      fetchForecastsMaterial(query),
+      fetchMaterials(query),
     ])
   } catch (err) {
     handleApiError(err, '原価予測の取得に失敗しました。')
@@ -46,11 +46,11 @@ const fetchForecastList = async () => {
 
 const isSearch = computed(() => {
   const { costs, outsourcings } = forecastStore
-  const { materials } = forecastMaterialStore
+  const { materials } = materialStore
 
   return (
-    costs.id !== initialCostFormData.id ||
-    outsourcings.id !== initialOutsourcingFormData.id ||
+    costs.id !== initialCostFormData.id &&
+    outsourcings.id !== initialOutsourcingFormData.id &&
     materials.id !== initialMaterialFormData.id
   )
 })

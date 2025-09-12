@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { handleApiError } = useApiErrorHandling()
-const { validateCostData } = useForecastValidation()
+const { validateForecastData } = useForecastValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
@@ -9,14 +9,14 @@ const forecastStore = useForecastStore()
 const { updateForecastsCost } = forecastStore
 const { costs, outsourcings, validationCosts } = storeToRefs(forecastStore)
 
-const forecastMaterialStore = useForecastMaterialStore()
-const { materials } = storeToRefs(forecastMaterialStore)
+const materialStore = useMaterialStore()
+const { materials } = storeToRefs(materialStore)
 
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
-  const validationCostResult = validateCostData(costs.value)
+  const validationCostResult = validateForecastData(costs.value)
   if (!validationCostResult.isValid) {
     showError(
       `金額を入力してください: ${validationCostResult.errors.join(', ')}`,
@@ -47,7 +47,7 @@ const onSubmit = async () => {
   </form>
 
   <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-    <UiForecastFormMaterials v-model="materials" :is-show-only="true" />
+    <UiForecastFormMaterials v-model="materials" />
 
     <UiForecastFormOutsourcings v-model="outsourcings" />
   </div>

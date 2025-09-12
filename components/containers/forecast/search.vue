@@ -9,9 +9,9 @@ const route = useRoute()
 const fetching = defineModel<boolean>({ default: false })
 
 const forecastStore = useForecastStore()
-const forecastMaterialStore = useForecastMaterialStore()
+const materialStore = useMaterialStore()
 const { fetchForecastsCost, fetchForecastsOutsourcing } = forecastStore
-const { fetchForecastsMaterial } = forecastMaterialStore
+const { fetchMaterials } = materialStore
 
 const searchConditions = ref<SearchConditions>({
   recordingDate: '',
@@ -61,7 +61,7 @@ const onSearch = async () => {
 
     await Promise.all([
       fetchForecastsCost(query),
-      fetchForecastsMaterial(query),
+      fetchMaterials(query),
       fetchForecastsOutsourcing(query),
     ])
   } catch (err) {

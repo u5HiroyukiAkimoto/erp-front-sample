@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import { initialMaterialFormData } from '@/stores/forecast/material'
+import { initialMaterialFormData } from '~/stores/materials'
 definePageMeta({
-  pageIcon: 'mdi-order-bool-descending-variant',
+  pageIcon: 'mdi-database-import',
   breadcrumbs: [
-    {
-      title: '当月原価予測',
-      to: '/forecast',
-    },
     {
       title: '原材料情報登録',
       to: '/forecast/materials',
@@ -17,8 +13,8 @@ definePageMeta({
 const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
-const forecastMaterialStore = useForecastMaterialStore()
-const { fetchForecastsMaterial } = forecastMaterialStore
+const materialStore = useMaterialStore()
+const { fetchMaterials } = materialStore
 
 const fetching = ref(true)
 
@@ -30,16 +26,16 @@ const fetchForecastList = async () => {
   fetching.value = true
   try {
     const query = router.currentRoute.value.query
-    await fetchForecastsMaterial(query)
+    await fetchMaterials(query)
   } catch (err) {
-    handleApiError(err, '原価予測の原材料データ取得に失敗しました。')
+    handleApiError(err, '原材料情報取得に失敗しました。')
   } finally {
     fetching.value = false
   }
 }
 
 const isSearch = computed(() => {
-  const { materials } = forecastMaterialStore
+  const { materials } = materialStore
 
   return materials.id !== initialMaterialFormData.id
 })
@@ -56,7 +52,7 @@ const isSearch = computed(() => {
       </v-card-title>
 
       <div class="mb-4">
-        <ContainersForecastMaterialsSearch v-model="fetching" />
+        <ContainersMaterialsSearch v-model="fetching" />
       </div>
 
       <div class="mb-4">
@@ -69,7 +65,7 @@ const isSearch = computed(() => {
       </div>
 
       <div class="mb-4">
-        <ContainersForecastMaterialsForm v-if="isSearch" v-model="fetching" />
+        <ContainersMaterialsForm v-if="isSearch" v-model="fetching" />
       </div>
     </v-card-item>
   </v-card>
