@@ -11,10 +11,7 @@ const isLoading = defineModel<boolean>('isLoading', {
 type Props = {
   suppliers: { value: number; title: string }[]
 }
-// suppliers
-withDefaults(defineProps<Props>(), {
-  suppliers: () => [],
-})
+defineProps<Props>()
 
 // 新規未払い項目（編集可能）
 const newItems = defineModel<NewUnpaidItem[]>('newItems', {
@@ -23,7 +20,7 @@ const newItems = defineModel<NewUnpaidItem[]>('newItems', {
       payeeId: null,
       expectedAmount: 0,
       categoryId: 1,
-      dueDate: dayjs().format('YYYY-MM'),
+      dueDate: dayjs().add(1, 'month').format('YYYY-MM'),
       reason: '',
     },
   ],
@@ -81,7 +78,7 @@ const generateMonthOptions = () => {
   const options = []
 
   for (let i = 0; i <= 12; i++) {
-    const date = dayjs().add(i, 'month')
+    const date = dayjs().add(i + 1, 'month')
     const value = date.format('YYYY-MM')
     const label = date.format('YYYY年MM月')
 
