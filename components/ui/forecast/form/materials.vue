@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { ForecastData } from '@/stores/forecast/types'
-import { initialForecastFormData } from '@/stores/forecast/edit'
+import type { MaterialData } from '@/stores/materials/types'
+import { initialMaterialFormData } from '~/stores/materials'
 
-const formData = defineModel<ForecastData>({
+const formData = defineModel<MaterialData>({
   default: {
-    ...initialForecastFormData,
+    ...initialMaterialFormData,
   },
 })
 </script>
@@ -17,46 +17,33 @@ const formData = defineModel<ForecastData>({
       </v-card-title>
       <div class="flex-col lg:grid lg:grid-cols-1">
         <UiFormRowDisplay
-          v-model="formData.material.beginningInventory"
-          append-text="円"
+          v-model="formData.startAmount"
           label="月初材料棚卸高"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
-          v-model="formData.material.purchased"
-          append-text="円"
-          label="材料仕入"
+          v-model="formData.debitsAmount"
+          label="材料仕入（現場）"
           class="lg:border-l lg:border-r border-t"
         />
-        <UiFormRowTextField
-          v-model="formData.material.purchasedForInventory"
-          :required="true"
-          label="在庫分材料購入分"
-          tooltip="在庫分材料購入分を入力"
-          append-text="円"
-          placeholder="例: 123"
-          class="lg:border-l lg:border-r border-t"
-        />
-
         <UiFormRowDisplay
-          v-model="formData.material.unpaidOutsourcing"
-          append-text="円"
-          label="未払外注費"
+          v-model="formData.stockAmount"
+          label="材料仕入（在庫/バルク）"
           class="lg:border-l lg:border-r border-t"
         />
-        <UiFormRowTextField
-          v-model="formData.material.endingInventory"
-          :required="true"
+        <UiFormRowDisplay
+          v-model="formData.unpaidAmount"
+          label="未払 材料費"
+          class="lg:border-l lg:border-r border-t"
+        />
+        <UiFormRowDisplay
+          v-model="formData.endAmount"
           label="月末材料棚卸高"
-          tooltip="月末材料棚卸高を入力"
-          append-text="円"
-          placeholder="例: 123"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
-          v-model="formData.material.incurredOutsourcingThisMonth"
-          append-text="円"
-          label="当月発生外注費"
+          v-model="formData.summaryAmount"
+          label="当月発生 材料費"
           class="lg:border-l lg:border-r border-t border-b"
         />
       </div>

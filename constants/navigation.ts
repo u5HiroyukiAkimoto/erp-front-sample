@@ -60,6 +60,18 @@ export const MENU_ITEMS: NavigationItem[] = [
     icon: 'mdi-database-import',
     to: '/inventory-withdrawals',
     permission: 'inventoryAccess',
+    subLinks: [
+      {
+        title: '出庫データ登録',
+        to: '/inventory-withdrawals',
+        permission: 'reportAccess',
+      },
+      {
+        title: '原材料情報登録',
+        to: '/materials',
+        permission: 'reportAccess',
+      },
+    ],
   },
   {
     title: '報告書管理',

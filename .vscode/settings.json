@@ -20,5 +20,6 @@
     "inlineSuggestCount": 3
   },
   // 補完表示ポップアップの調整
-  "github.copilot.suggestion.hideEmoji": true
+  "github.copilot.suggestion.hideEmoji": true,
+  "cSpell.words": ["outsourcings"]
 }

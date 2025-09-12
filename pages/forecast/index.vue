@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import {
+  initialCostFormData,
+  initialOutsourcingFormData,
+} from '@/stores/forecast/'
+import { initialMaterialFormData } from '~/stores/materials'
 definePageMeta({
   pageIcon: 'mdi-order-bool-descending-variant',
   breadcrumbs: [
@@ -8,7 +13,47 @@ definePageMeta({
     },
   ],
 })
-const fetching = ref(false)
+
+const { handleApiError } = useApiErrorHandling()
+const router = useRouter()
+
+const forecastStore = useForecastStore()
+const materialStore = useMaterialStore()
+const { fetchForecastsCost, fetchForecastsOutsourcing } = forecastStore
+const { fetchMaterials } = materialStore
+
+const fetching = ref(true)
+
+onMounted(async () => {
+  await fetchForecastList()
+})
+
+const fetchForecastList = async () => {
+  fetching.value = true
+  try {
+    const query = router.currentRoute.value.query
+    await Promise.all([
+      fetchForecastsCost(query),
+      fetchForecastsOutsourcing(query),
+      fetchMaterials(query),
+    ])
+  } catch (err) {
+    handleApiError(err, '原価予測の取得に失敗しました。')
+  } finally {
+    fetching.value = false
+  }
+}
+
+const isSearch = computed(() => {
+  const { costs, outsourcings } = forecastStore
+  const { materials } = materialStore
+
+  return (
+    costs.id !== initialCostFormData.id &&
+    outsourcings.id !== initialOutsourcingFormData.id &&
+    materials.id !== initialMaterialFormData.id
+  )
+})
 </script>
 
 <template>
@@ -26,7 +71,16 @@ const fetching = ref(false)
       </div>
 
       <div class="mb-4">
-        <ContainersForecastForm v-model="fetching" />
+        <v-alert
+          v-if="!isSearch"
+          text="該当する対象年月と部署名で検索してください。"
+          type="warning"
+          variant="tonal"
+        />
+      </div>
+
+      <div class="mb-4">
+        <ContainersForecastForm v-if="isSearch" v-model="fetching" />
       </div>
     </v-card-item>
   </v-card>
