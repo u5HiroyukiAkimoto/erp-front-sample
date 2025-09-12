@@ -1,8 +1,6 @@
 <script lang="ts" setup>
-import type { TransactionCreditFormData } from '@/components/containers/transactions/types'
-
 type Props = {
-  openData: TransactionCreditFormData | null
+  openData: CreditCsvCompletedData | null
 }
 
 const props = defineProps<Props>()
@@ -21,10 +19,7 @@ const isOpen = defineModel<boolean>('isOpen')
         <v-card title="取引のCSVデータ詳細">
           <div class="p-4">
             <template v-if="openData">
-              <UiTransactionsCreditForm
-                v-model="openData"
-                :is-editable="false"
-              />
+              <UiTransactionsCsvCreditReadonly :credit-data="openData" />
             </template>
             <template v-else>
               <p>データが取得できませんでした。</p>

@@ -9,7 +9,7 @@ on:
         type: choice
         options:
           - production
-          # - stg  # stg環境追加時にコメントアウトを外してください
+          - staging
 
 run-name: ${{ github.event.inputs.environment }} Deploy to S3
 
@@ -42,8 +42,16 @@ jobs:
         run: pnpm run test
 
       - name: Nuxt SSG（静的サイト生成）
+        if: ${{ github.event.inputs.environment == 'production' }}
         run: pnpm run generate
 
+      - name: Nuxt SSG（静的サイト生成・staging）
+        if: ${{ github.event.inputs.environment == 'staging' }}
+        run: pnpm run generate:stg
+
+      #====================
+      # AWS 認証
+      #====================
       - name: AWS 認証情報の設定
         uses: aws-actions/configure-aws-credentials@v5
         with:
@@ -51,8 +59,24 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      - name: S3 へアップロード
-        run: aws s3 sync ./dist s3://${{ secrets.AWS_S3_BUCKET }} --delete
+      #====================
+      # デプロイ (production)
+      #====================
+      - name: S3 へアップロード (production)
+        if: ${{ github.event.inputs.environment == 'production' }}
+        run: aws s3 sync ./.output/public s3://${{ secrets.AWS_S3_BUCKET }} --delete
 
-      - name: CloudFront キャッシュの削除
+      - name: CloudFront キャッシュの削除 (production)
+        if: ${{ github.event.inputs.environment == 'production' }}
         run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+
+      #====================
+      # デプロイ (staging)
+      #====================
+      - name: S3 へアップロード (staging)
+        if: ${{ github.event.inputs.environment == 'staging' }}
+        run: aws s3 sync ./.output/public s3://${{ secrets.AWS_S3_BUCKET_STAGING }} --delete
+
+      - name: CloudFront キャッシュの削除 (staging)
+        if: ${{ github.event.inputs.environment == 'staging' }}
+        run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID_STAGING }} --paths "/*"
