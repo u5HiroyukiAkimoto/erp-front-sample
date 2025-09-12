@@ -30,6 +30,6 @@ const onClickRow = (item: {
     :items="processedTransactions"
     :per-page="BASE_PER_PAGE"
     :loading
-    @click="onClickRow"
+    @click:row="onClickRow"
   />
 </template>

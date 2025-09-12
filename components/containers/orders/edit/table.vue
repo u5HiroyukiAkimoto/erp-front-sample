@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Item as UiTransactionsTableItem } from '@/components/ui/transactions/table.vue'
+import type { TransactionsTableItem } from '~/components/containers/transactions/types/table'
 
 const { handleApiError } = useApiErrorHandling()
 
@@ -28,8 +28,8 @@ onMounted(async () => {
 const BASE_PER_PAGE = 25
 
 const onClickRow = (item: {
-  type: UiTransactionsTableItem['type']
-  id: UiTransactionsTableItem['id']
+  type: TransactionsTableItem['type']
+  id: TransactionsTableItem['id']
 }) => {
   const typeEn = item.type === '入金' ? 'credit' : 'debit'
   // navigateToを使って別タブで開く
@@ -45,6 +45,6 @@ const onClickRow = (item: {
     :items="processedTransactions"
     :per-page="BASE_PER_PAGE"
     :loading
-    @click="onClickRow"
+    @click:row="onClickRow"
   />
 </template>

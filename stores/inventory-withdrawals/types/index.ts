@@ -1,8 +1,3 @@
-import type {
-  InventoryCategory,
-  UploadStatus,
-} from '~/stores/inventory-withdrawals/types/api'
-
 export type InventoryData = {
   id: number // 在庫ID
   orderId: string // オーダー（注文）ID
