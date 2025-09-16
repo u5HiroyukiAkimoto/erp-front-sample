@@ -194,5 +194,3 @@ const formatAmount = (amount: number | null) => {
     </div>
   </div>
 </template>
-
-```
