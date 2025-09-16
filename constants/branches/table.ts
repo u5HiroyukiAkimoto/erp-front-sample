@@ -1,0 +1,17 @@
+export const BRANCH_TABLE_HEADERS = [
+  {
+    title: '拠点コード',
+    value: 'code',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '拠点名',
+    value: 'name',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+] as const

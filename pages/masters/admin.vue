@@ -63,6 +63,13 @@ definePageMeta({
           text="建設業種マスター"
           to="/masters/industries"
         />
+        <v-btn
+          color="primaryDark"
+          variant="outlined"
+          size="large"
+          text="拠点マスター"
+          to="/masters/branches"
+        />
       </div>
     </v-card-item>
   </v-card>
