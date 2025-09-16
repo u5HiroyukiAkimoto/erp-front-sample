@@ -58,6 +58,6 @@
     "playwright-core": "^1.55.0",
     "typescript": "^5.9.2",
     "vitest": "^3.0.5",
-    "wait-on": "^8.0.4"
+    "wait-on": "^8.0.5"
   }
 }
