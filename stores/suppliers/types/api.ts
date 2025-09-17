@@ -1,10 +1,9 @@
 /**
  * 取引先種別
  * 1: 売上
- * 2: 外注
- * 3: 材料
+ * 2: 支払
  */
-export type supplierCategory = 1 | 2 | 3 // 取引先種別
+export type supplierCategory = 1 | 2 // 取引先種別
 
 /**
  * 口座種別
