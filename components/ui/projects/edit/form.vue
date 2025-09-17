@@ -76,6 +76,17 @@ const handleSubmit = () => {
         class="lg:border-r border-t border-b"
         append-text="%"
       />
+      <UiFormRowDisplayChips
+        v-model="formData.sbFlag"
+        :required="true"
+        label="SB関連工事か否か"
+        tooltip="SB関連工事か否かを入力"
+        class="lg:border-r border-t border-b"
+        :chips="[
+          { id: 1, name: 'はい' },
+          { id: 0, name: 'いいえ' },
+        ]"
+      />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
           >キャンセル</v-btn

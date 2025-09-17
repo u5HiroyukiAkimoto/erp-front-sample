@@ -38,7 +38,9 @@ export const useProjectValidation = () => {
     ) {
       errors.push('経常利益率')
     }
-
+    if (!project.sbFlag) {
+      errors.push('SB関連工事か否か')
+    }
     return {
       isValid: errors.length === 0,
       errors,
