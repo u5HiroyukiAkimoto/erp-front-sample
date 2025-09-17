@@ -14,4 +14,11 @@ export const BRANCH_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },
   },
+  {
+    title: '',
+    value: 'edit',
+    sortable: false,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-center' },
+  },
 ] as const
