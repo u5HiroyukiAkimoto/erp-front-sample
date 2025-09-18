@@ -22,6 +22,13 @@ export const DEPARTMENT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
+    title: '拠点名',
+    value: 'branchCode',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
     title: '',
     value: 'edit',
     sortable: false,

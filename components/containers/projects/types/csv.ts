@@ -6,6 +6,7 @@ export type ProjectCsvRow = {
   departmentName: string | null
   targetGrossProfitRate: number
   targetOrdinaryProfitRate: number
+  sbFlag: boolean
   createdAt: string
   updatedAt: string
 }

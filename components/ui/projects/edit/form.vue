@@ -2,6 +2,7 @@
 import { initialProjectFormData } from '@/stores/projects/edit'
 import type { ProjectFormData } from '@/stores/projects/types'
 import type { departmentOption } from '@/components/containers/projects/edit/types'
+import { SB_RELATED_WORK_OPTIONS } from '@/components/containers/projects/edit/types'
 
 type Props = {
   departments?: departmentOption[]
@@ -75,6 +76,14 @@ const handleSubmit = () => {
         :precision="2"
         class="lg:border-r border-t border-b"
         append-text="%"
+      />
+      <UiFormRowRadio
+        v-model="formData.sbFlag"
+        :required="true"
+        label="SB関連工事か否か"
+        tooltip="SB関連工事か否かを選択してください"
+        :options="SB_RELATED_WORK_OPTIONS"
+        class="lg:border-r border-t border-b lg:border-l"
       />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"

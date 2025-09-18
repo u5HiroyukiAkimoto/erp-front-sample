@@ -17,6 +17,7 @@ export const initialProjectFormData: ProjectData = {
   },
   targetGrossProfitRate: 0,
   targetOrdinaryProfitRate: 0,
+  sbFlag: false,
   createdAt: '',
   updatedAt: '',
 }
@@ -40,6 +41,7 @@ export const useProjectEditStore = defineStore('projectEdit', () => {
       },
       targetGrossProfitRate: response.target_gross_profit_rate,
       targetOrdinaryProfitRate: response.target_ordinary_profit_rate,
+      sbFlag: response.sbFlag,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }
@@ -53,6 +55,7 @@ export const useProjectEditStore = defineStore('projectEdit', () => {
       department_id: Number(project.value.department.id),
       target_gross_profit_rate: project.value.targetGrossProfitRate,
       target_ordinary_profit_rate: project.value.targetOrdinaryProfitRate,
+      sbFlag: project.value.sbFlag,
     }
     await post('/v1/projects', projectData)
   }
@@ -65,6 +68,7 @@ export const useProjectEditStore = defineStore('projectEdit', () => {
       department_id: Number(project.value.department.id),
       target_gross_profit_rate: project.value.targetGrossProfitRate,
       target_ordinary_profit_rate: project.value.targetOrdinaryProfitRate,
+      sbFlag: project.value.sbFlag,
     }
     await put(`/v1/projects/${id}`, projectData)
   }

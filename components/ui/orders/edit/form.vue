@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { initialOrdersFormData } from '@/stores/orders/edit'
-import {
-  CONSTRUCTION_STATUS_OPTIONS,
-  SB_RELATED_WORK_OPTIONS,
-} from '@/constants/orders'
+import { CONSTRUCTION_STATUS_OPTIONS } from '@/constants/orders'
 import type {
   OrderData as OrdersEditData,
   ProjectOption,
@@ -91,15 +88,6 @@ const handleSubmit = () => {
         placeholder="例: 田中太郎"
         :items="props.employees"
         class="lg:border-r border-t"
-      />
-
-      <UiFormRowRadio
-        v-model="formData.isSbRelated"
-        :required="true"
-        label="SB関連工事か否か"
-        tooltip="SB関連工事か否かを選択してください"
-        :options="SB_RELATED_WORK_OPTIONS"
-        class="lg:border-r border-t border-b lg:border-l"
       />
 
       <UiFormRowMonth
