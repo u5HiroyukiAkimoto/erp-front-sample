@@ -25,7 +25,7 @@
         target="_blank"
         rel="noopener"
         href="/csv/debits-sample.csv"
-        text="支払情報登録用CSVテンプレート"
+        text="出金情報登録用CSVテンプレート"
       >
         <template #prepend>
           <v-icon icon="mdi-download" />
