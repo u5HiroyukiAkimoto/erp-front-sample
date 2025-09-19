@@ -28,14 +28,3 @@ export const CONSTRUCTION_STATUS_OPTIONS = [
     value: 5,
   },
 ]
-
-export const SB_RELATED_WORK_OPTIONS = [
-  {
-    label: 'SB関連工事',
-    value: true,
-  },
-  {
-    label: 'SB非関連工事',
-    value: false,
-  },
-]
