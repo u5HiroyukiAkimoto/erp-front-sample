@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { handleApiError } = useApiErrorHandling()
-const { validateMaterialData } = useMaterialValidation()
+const { validateRequiredData, validateAmountConsistency } =
+  useMaterialValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
@@ -13,12 +14,18 @@ const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
-  const validationMaterialResult = validateMaterialData(materials.value)
-  if (!validationMaterialResult.isValid) {
+  const requiredResult = validateRequiredData(materials.value)
+  if (!requiredResult.isValid) {
     showError(
-      `金額を入力してください: ${validationMaterialResult.errors.join(', ')}`,
+      `金額を入力してください: ${requiredResult.errors.join(', ')}`,
       5000
     )
+    return
+  }
+
+  const amountConsistencyResult = validateAmountConsistency(materials.value)
+  if (!amountConsistencyResult.isValid) {
+    showError(`${amountConsistencyResult.errors}`, 5000)
     return
   }
 

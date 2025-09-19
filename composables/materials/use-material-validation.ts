@@ -6,7 +6,7 @@ export interface materialValidationResult {
 }
 
 export const useMaterialValidation = () => {
-  const validateMaterialData = (
+  const validateRequiredData = (
     material: MaterialData
   ): materialValidationResult => {
     const errors: string[] = []
@@ -35,7 +35,31 @@ export const useMaterialValidation = () => {
     }
   }
 
+  const validateAmountConsistency = (
+    material: MaterialData
+  ): materialValidationResult => {
+    const errors: string[] = []
+
+    const totalVal =
+      material.startAmount +
+      material.debitsAmount +
+      material.stockAmount +
+      material.unpaidAmount
+
+    if (totalVal < material.endAmount) {
+      errors.push(
+        '月末材料棚卸高の値を見直してください。当月発生 材料費が不正な値となります。'
+      )
+    }
+
+    return {
+      isValid: errors.length === 0,
+      errors,
+    }
+  }
+
   return {
-    validateMaterialData,
+    validateRequiredData,
+    validateAmountConsistency,
   }
 }
