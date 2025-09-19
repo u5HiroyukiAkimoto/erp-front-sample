@@ -21,6 +21,11 @@ const safeBack = () => {
     router.push('/')
   }
 }
+
+const jobStore = useJobStore()
+const { getActiveJobs } = storeToRefs(jobStore)
+
+const hasActiveJob = getActiveJobs
 </script>
 
 <template>
@@ -56,6 +61,16 @@ const safeBack = () => {
 
   <div class="mb-4">
     <ContainersOrdersCsvImport />
+  </div>
+
+  <div class="mt-4">
+    <v-alert type="info" variant="tonal" class="mb-4">
+      直近の一括登録されたオーダーデータが表示されます。
+    </v-alert>
+    {{ hasActiveJob }}
+    <v-alert v-if="true" type="warning" variant="tonal">
+      現在別のオーダーCSV取込ジョブが実行中です。完了次第、一覧に表示されます。
+    </v-alert>
   </div>
 
   <ContainersOrdersCsvTable />
