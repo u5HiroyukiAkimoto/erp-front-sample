@@ -65,15 +65,17 @@ const constructionStatusLabel = computed(() => {
       :model-value="items.managerName"
       label="担当者"
       tooltip="担当者（社員）を入力"
-      class="lg:border-r border-t border-b lg:border-l"
+      class="lg:border-r border-t"
     />
 
     <UiFormRowDisplay
       :model-value="items.acceptancePlannedMonth"
       label="検収予定月"
       tooltip="検収予定月を入力"
-      class="lg:border-r border-t border-b"
+      class="lg:border-r border-t border-b lg:border-l"
     />
+
+    <UiFormRowDisplay label="" class="border-t bg-white" />
 
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
       <v-btn color="primaryDark" @click="onClickToEditPage">

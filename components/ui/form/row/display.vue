@@ -29,10 +29,16 @@ const valueCols = computed(() => {
     :class="`grid-cols-${props.cols}`"
   >
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
-      :class="`col-span-${props.col}`"
+      class="flex items-center justify-between gap-4 px-4 py-5 h-full"
+      :class="[
+        `col-span-${props.col}`,
+        props.label ? 'bg-gray-200' : 'bg-white',
+      ]"
     >
-      <div class="flex items-center bg-gray-200">
+      <div
+        class="flex items-center"
+        :class="props.label ? 'bg-gray-200' : 'bg-white'"
+      >
         <span>{{ label }}</span>
         <v-tooltip v-if="props.tooltip" location="top" :text="tooltip">
           <template #activator="{ props: tooltipProps }">
