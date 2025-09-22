@@ -8,16 +8,7 @@ type Props = {
   loading: boolean
 }
 
-type Emit = {
-  click: [id: number | string]
-}
 const { items, perPage } = defineProps<Props>()
-const emit = defineEmits<Emit>()
-
-const onClickSelect = (e: Event, row: { item: TableDisplayOrder }) => {
-  const id: number | string = row.item.id
-  emit('click', id)
-}
 
 const pageText = (page: number, itemsPerPage: number) => {
   return `全${items.length}件中 ${
@@ -34,7 +25,6 @@ const pageText = (page: number, itemsPerPage: number) => {
       :headers="ORDER_TABLE_HEADERS"
       :items-per-page="perPage"
       class="max-h-[700px]"
-      @click:row="onClickSelect"
     >
       <template #loading>
         <v-skeleton-loader type="table-row@10" />
