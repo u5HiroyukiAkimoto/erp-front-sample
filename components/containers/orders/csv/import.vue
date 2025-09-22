@@ -4,18 +4,18 @@ import dayjs from 'dayjs'
 const fileData = ref<File[]>([])
 const isUploading = ref(false)
 
-const { getUploadUrl } = useCreditCsvStore()
+const { getUploadUrl } = useOrderCsvStore()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const { handleApiError } = useApiErrorHandling()
-const { startCreditJobPolling } = useCreditCsvPolling()
+const { startOrderJobPolling } = useOrderCsvPolling()
 const jobStore = useJobStore()
 const { addJob } = jobStore
 
 // CSVページ遷移時に最新の入金CSVジョブを復元できるよう、
 // jobId を専用の Cookie に保存する（job ストアの Cookie とは別管理）
 const WEEK_IN_SECONDS = 60 * 60 * 24 * 7
-const latestCreditJobCookie = useCookie<{
+const latestOrderJobCookie = useCookie<{
   jobId: string
   createdAt: string
 } | null>('erp-credit-csv-latest', { maxAge: WEEK_IN_SECONDS })
@@ -39,11 +39,11 @@ const handleUpload = async () => {
       headers: { 'Content-Type': 'text/csv' },
     })
 
-    addJob(jobId, `入金CSV取込: ${file.name}`, 'CREDIT_CSV')
-    startCreditJobPolling(jobId)
+    addJob(jobId, `オーダーCSV取込: ${file.name}`, 'ORDER_CSV')
+    startOrderJobPolling(jobId)
 
     // 最新jobIdをCookieに保存（ページ遷移後の復元用）
-    latestCreditJobCookie.value = {
+    latestOrderJobCookie.value = {
       jobId,
       createdAt: dayjs().toISOString(),
     }

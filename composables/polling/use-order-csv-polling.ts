@@ -1,14 +1,14 @@
 import type { JobResult } from '~/stores/jobs/types'
 
 /**
- * 入金CSV用ポーリング
+ * オーダーCSV用ポーリング
  */
-export const useCreditCsvPolling = () => {
-  const { getUploadResult, getUploadTargetRecords } = useCreditCsvStore()
+export const useOrderCsvPolling = () => {
+  const { getUploadResult, getUploadTargetRecords } = useOrderCsvStore()
   const jobStore = useJobStore()
   const { updateJobStatus, startGlobalPolling, stopGlobalPolling } = jobStore
 
-  const startCreditJobPolling = async (jobId: string) => {
+  const startOrderJobPolling = async (jobId: string) => {
     const tick = async () => {
       const apiResult = await getUploadResult(jobId)
       const result: JobResult = {
@@ -36,9 +36,9 @@ export const useCreditCsvPolling = () => {
     startGlobalPolling(jobId, tick, 3000)
   }
 
-  const stopCreditJobPolling = (jobId: string) => {
+  const stopOrderJobPolling = (jobId: string) => {
     stopGlobalPolling(jobId)
   }
 
-  return { startCreditJobPolling, stopCreditJobPolling }
+  return { startOrderJobPolling, stopOrderJobPolling }
 }

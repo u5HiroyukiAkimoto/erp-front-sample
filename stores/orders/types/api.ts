@@ -58,3 +58,10 @@ export type UpdateOrderRequestBody = {
   order_status_id: number // 工事ステータスID
   is_sb_related: boolean // SB関連フラグ
 }
+
+/**
+ * GET /order/csv/jobs/{job_id}/result のレスポンス型
+ */
+export type GetOrderCsvJobResultResponse = GetUploadStatusResponse & {
+  target_records: OrderApiResponse[]
+}

@@ -25,7 +25,9 @@ const safeBack = () => {
 const jobStore = useJobStore()
 const { getActiveJobs } = storeToRefs(jobStore)
 
-const hasActiveJob = getActiveJobs
+const hasActiveJob = computed(() =>
+  getActiveJobs.value.some((j) => j.type === 'ORDER_CSV')
+)
 </script>
 
 <template>
@@ -67,8 +69,7 @@ const hasActiveJob = getActiveJobs
     <v-alert type="info" variant="tonal" class="mb-4">
       直近の一括登録されたオーダーデータが表示されます。
     </v-alert>
-    {{ hasActiveJob }}
-    <v-alert v-if="true" type="warning" variant="tonal">
+    <v-alert v-if="hasActiveJob" type="warning" variant="tonal">
       現在別のオーダーCSV取込ジョブが実行中です。完了次第、一覧に表示されます。
     </v-alert>
   </div>
