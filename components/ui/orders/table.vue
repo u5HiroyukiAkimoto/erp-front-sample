@@ -11,9 +11,9 @@ type Props = {
 type Emit = {
   click: [id: number | string]
 }
-
 const { items, perPage } = defineProps<Props>()
 const emit = defineEmits<Emit>()
+
 const onClickSelect = (e: Event, row: { item: TableDisplayOrder }) => {
   const id: number | string = row.item.id
   emit('click', id)
