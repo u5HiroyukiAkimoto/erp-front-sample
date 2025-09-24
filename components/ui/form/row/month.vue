@@ -49,7 +49,7 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center border !border-gray-400">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <!-- ラベル列 -->
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"

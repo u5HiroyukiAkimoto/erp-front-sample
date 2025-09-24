@@ -96,8 +96,10 @@ const handleSubmit = () => {
         label="検収予定月"
         tooltip="検収予定月を入力"
         placeholder="例: 2023/11"
-        class="lg:border-r border-t border-b"
+        class="lg:border-r border-b border-t lg:border-l"
       />
+
+      <UiFormRowDisplay label="" class="border-t bg-white" />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
