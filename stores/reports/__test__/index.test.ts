@@ -131,7 +131,7 @@ describe('useReportStore', () => {
         profitMargin: 65.0,
         isDone: false,
         remarks: 'テスト備考',
-        scheduledInspectionDate: '2024-01-15',
+        scheduledInspectionDate: '',
         createdAt: '2024-01-01T00:00:00Z',
         updatedAt: '2024-01-02T00:00:00Z',
       })
@@ -187,7 +187,7 @@ describe('useReportStore', () => {
           order_status_id: 1,
           project_id: 100,
           site_id: 'SITE001',
-          expected_acceptance_date: null,
+          expected_acceptance_date: '2024-01-15',
         },
         sales_amount: 1000000,
         outsourcing_cost: 200000,
