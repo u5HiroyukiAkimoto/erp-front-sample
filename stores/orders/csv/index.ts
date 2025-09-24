@@ -13,6 +13,7 @@ export const useOrderCsvStore = defineStore('creditCsv', () => {
       code: r.code,
       name: r.name,
       siteId: r.site_id,
+      orderStatusId: r.order_status_id,
       projectName: r.project_name,
       supplierName: r.supplier_name,
       creditsCount: r.credits_count,

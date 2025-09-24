@@ -1,8 +1,19 @@
+/**
+ * 工事の状態ID
+ * 1: 工事開始前
+ * 2: 進行中
+ * 3: 完了
+ * 4: 中断（保留）
+ * 5: 中止
+ */
+export type orderStatusCategory = 1 | 2 | 3 | 4 | 5 // 工事の状態ID
+
 export type OrderApiResponse = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
   site_id: string // サイトコード
+  order_status_id: orderStatusCategory // 工事の状態ID
   project_name: string // プロジェクト名
   supplier_name: string // 取引先名
   credits_count: number // 入金件数

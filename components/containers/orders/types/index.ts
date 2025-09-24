@@ -15,6 +15,7 @@ export type TableDisplayOrder = {
   id: number
   code: string
   name: string
+  projectId?: string
   projectName: string
   creditsCount: number | null
   debitsCount: number | null

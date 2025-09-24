@@ -21,6 +21,9 @@ onMounted(async () => {
   try {
     loading.value = true
     await getUploadTargetRecords(cookie.jobId)
+
+    console.log(completeItems.value)
+
     loading.value = false
   } catch (err) {
     console.error('getUploadTargetRecords error', err)
@@ -29,5 +32,5 @@ onMounted(async () => {
 </script>
 
 <template>
-  <UiOrdersTable :items="completeItems" :per-page :loading />
+  <UiOrdersCsvTable :items="completeItems" :per-page :loading />
 </template>
