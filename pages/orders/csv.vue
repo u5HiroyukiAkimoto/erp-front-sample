@@ -21,18 +21,16 @@ const safeBack = () => {
     router.push('/')
   }
 }
+
+const jobStore = useJobStore()
+const { getActiveJobs } = storeToRefs(jobStore)
+
+const hasActiveJob = computed(() =>
+  getActiveJobs.value.some((j) => j.type === 'ORDER_CSV')
+)
 </script>
 
 <template>
-  <!-- <v-overlay
-    v-model="isSubmitting"
-    class="align-center justify-center"
-    persistent
-    scrim="blue-grey-darken-1"
-  >
-    <v-progress-circular :size="50" color="primaryDark" indeterminate />
-  </v-overlay> -->
-
   <!-- オーダーID情報の登録ボタン -->
   <UiOrdersCreateButtons />
 
@@ -56,6 +54,15 @@ const safeBack = () => {
 
   <div class="mb-4">
     <ContainersOrdersCsvImport />
+  </div>
+
+  <div class="mt-4">
+    <v-alert type="info" variant="tonal" class="mb-4">
+      直近の一括登録されたオーダーデータが表示されます。
+    </v-alert>
+    <v-alert v-if="hasActiveJob" type="warning" variant="tonal">
+      現在別のオーダーCSV取込ジョブが実行中です。完了次第、一覧に表示されます。
+    </v-alert>
   </div>
 
   <ContainersOrdersCsvTable />

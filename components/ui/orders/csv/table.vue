@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import {
+  PER_PAGE_OPTIONS,
+  ORDER_CSV_TABLE_HEADERS,
+} from '~/constants/orders/table'
+import type { TableDisplayOrder } from '@/components/containers/orders/types'
+
+type Props = {
+  items: TableDisplayOrder[]
+  perPage: number
+  loading: boolean
+}
+
+const { items, perPage } = defineProps<Props>()
+
+const pageText = (page: number, itemsPerPage: number) => {
+  return `全${items.length}件中 ${
+    items.length === 0 ? 0 : (page - 1) * itemsPerPage + 1
+  }件〜${Math.min(page * itemsPerPage, items.length)}件表示`
+}
+</script>
+
+<template>
+  <div>
+    <v-data-table
+      :items
+      :loading
+      :headers="ORDER_CSV_TABLE_HEADERS"
+      :items-per-page="perPage"
+      class="max-h-[700px]"
+    >
+      <template #loading>
+        <v-skeleton-loader type="table-row@10" />
+      </template>
+      <template #top="{ page, itemsPerPage }">
+        <v-data-table-footer
+          :items-per-page-options="PER_PAGE_OPTIONS"
+          items-per-page-text="表示件数"
+          :page-text="pageText(page, itemsPerPage)"
+          :items-per-page="perPage"
+          :items-length="items.length"
+        />
+      </template>
+    </v-data-table>
+  </div>
+</template>
