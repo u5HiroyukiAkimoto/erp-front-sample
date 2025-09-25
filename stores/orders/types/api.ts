@@ -1,3 +1,4 @@
+import type { GetUploadStatusResponse } from '~/stores/types/job.ts'
 /**
  * 工事の状態ID
  * 1: 工事開始前
