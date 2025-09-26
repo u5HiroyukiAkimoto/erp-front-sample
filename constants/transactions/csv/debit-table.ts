@@ -1,40 +1,14 @@
 export const DEBIT_CSV_TABLE_HEADERS = [
   {
-    title: '入/出',
-    value: 'type',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light' },
-  },
-  {
-    title: '部門',
-    value: 'department',
-    sortable: true,
-    cellProps: { class: 'text-nowrap' },
-    headerProps: { class: '!bg-primary-light' },
-  },
-  {
-    title: 'プロジェクト名',
-    value: 'project',
-    sortable: true,
-    color: 'primary',
-    headerProps: { class: '!bg-primary-light' },
-  },
-  {
-    title: 'サイトID',
-    value: 'siteId',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light' },
-  },
-  {
     title: 'オーダーID',
-    value: 'code',
+    value: 'orderCode',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },
   },
   {
     title: '工事名',
-    value: 'constructionName',
+    value: 'orderName',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
     cellProps: { class: 'text-nowrap' },
