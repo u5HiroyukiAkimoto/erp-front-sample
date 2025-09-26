@@ -16,6 +16,20 @@ export const useJobPollingRegistry = () => {
         break
       }
 
+      case 'CREDIT_CSV': {
+        const { startCreditJobPolling } = useCreditCsvPolling()
+        await nextTick()
+        startCreditJobPolling(jobId)
+        break
+      }
+
+      case 'DEBIT_CSV': {
+        const { startDebitJobPolling } = useDebitCsvPolling()
+        await nextTick()
+        startDebitJobPolling(jobId)
+        break
+      }
+
       // 他のジョブタイプが追加された場合はここに追加
       case 'OTHER':
       default:

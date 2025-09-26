@@ -60,7 +60,7 @@ onUnmounted(() => {
 // 工事名は最初のレコードから取得（全レコードで同じorder_idのため）
 const orderCode = computed(() => {
   const firstRecord = sourceRecords.value[0] || processedRecords.value[0]
-  return firstRecord ? `工事ID: ${firstRecord.orderCode}` : '工事情報なし'
+  return firstRecord ? `オーダーID: ${firstRecord.orderCode}` : ''
 })
 </script>
 
@@ -88,7 +88,7 @@ const orderCode = computed(() => {
                 color="primary-dark"
                 size="20"
               />
-              未成工事一覧
+              仕掛状況
             </h4>
           </div>
 
@@ -98,13 +98,13 @@ const orderCode = computed(() => {
     </v-card-item>
 
     <v-card-item>
-      <div class="mb-8">
+      <div v-if="processedRecords.length" class="mb-8">
         <div class="mb-4">
           <h4
             class="text-lg font-semibold text-gray-800 flex items-center gap-2"
           >
             <v-icon icon="mdi-clipboard-list" color="primary-dark" size="20" />
-            未成工事一覧 仕掛り処理後
+            仕掛繰り越し情報
           </h4>
         </div>
 

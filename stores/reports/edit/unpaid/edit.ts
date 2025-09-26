@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import type {
   CreateUnpaidDebitRequest,
   UnpaidDebitsApi,
@@ -7,7 +8,6 @@ import type {
   ExistingUnpaidData,
 } from '@/stores/reports/edit/unpaid/types'
 import type { ApiSuccessResponse } from '@/stores/types/api'
-import dayjs from 'dayjs'
 
 // 新規追加される未払いデータ（編集可能）
 const initialNewUnpaidDebit: CreateUnpaidForm[] = [
@@ -15,7 +15,7 @@ const initialNewUnpaidDebit: CreateUnpaidForm[] = [
     payeeId: null,
     expectedAmount: 0,
     categoryId: 1,
-    dueDate: dayjs().format('YYYY-MM'),
+    dueDate: dayjs().add(1, 'month').format('YYYY-MM'),
     reason: '',
     isEditable: true,
   },

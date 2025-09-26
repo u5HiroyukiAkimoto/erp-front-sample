@@ -12,12 +12,7 @@ type Props = {
 }
 
 type Emit = {
-  click: [
-    params: {
-      type: TransactionsTableItem['type']
-      id: TransactionsTableItem['id']
-    }
-  ]
+  'click:row': [TransactionsTableItem]
 }
 
 const { items, perPage, loading } = defineProps<Props>()
@@ -35,11 +30,7 @@ const {
 const headers = TRANSACTION_TABLE_HEADERS
 
 const onClickSelect = (e: Event, row: { item: TransactionsTableItem }) => {
-  const params: {
-    type: TransactionsTableItem['type']
-    id: TransactionsTableItem['id']
-  } = { type: row.item.type, id: `${row.item.id}` }
-  emit('click', params)
+  emit('click:row', row.item)
 }
 
 const pageText = (page: number, itemsPerPage: number) => {
@@ -56,7 +47,7 @@ const pageText = (page: number, itemsPerPage: number) => {
     :loading
     :headers
     :items-per-page="perPage"
-    class="max-h-[650px]"
+    class="max-h-[650px] whitespace-nowrap"
     item-selectable
     @click:row="onClickSelect"
   >

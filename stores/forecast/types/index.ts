@@ -1,29 +1,51 @@
-import type { CostBreakdownItems } from '@/stores/forecast/types/api'
+// 統合情報
+export type CostData = {
+  id: number // 原価予測ID
+  departmentId: number // 部門ID
+  departmentName: string // 部門名
+  recordingDate: string // 対象年月
 
-// 連絡表
-export type ForecastData = {
-  beginningWip: CostBreakdownItems // 月初仕掛工事高
-  monthlyIncurred: CostBreakdownItems // 当月発生額
-  endingWip: CostBreakdownItems // 月末仕掛工事高
-  monthlyCost: CostBreakdownItems // 当月原価
-  outsourcing: {
-    // 外注費
-    paidThisMonth: number // 今月支払外注費
-    unpaid: number // 未払外注費
-    incurredThisMonth: number // 当月発生外注費
-  }
-  material: {
-    // 原材料
-    beginningInventory: number // 月初材料棚卸高
-    purchased: number // 材料仕入
-    purchasedForInventory: number // 在庫分材料購入分
-    unpaidOutsourcing: number // 未払外注費（もし原材料に紐付くならここに）
-    endingInventory: number // 月末材料棚卸高
-    incurredOutsourcingThisMonth: number // 当月発生外注費
-  }
+  materialStartWip: number // 材料費：月初仕掛工事高
+  materialCost: number // 材料費：当月発生額
+  materialEndWip: number // 材料費：月末仕掛工事高
+  materialCostSummary: number // 材料費：当月発生工事原価
+
+  outsourcingStartWip: number // 外注費：月初仕掛工事高
+  outsourcingCost: number // 外注費：当月発生額
+  outsourcingEndWip: number // 外注費：月末仕掛工事高
+  outsourcingCostSummary: number // 外注費：当月発生工事原価
+
+  laborStartWip: number // 労務費：月初仕掛工事高
+  laborCost: number // 労務費：当月発生額
+  laborEndWip: number // 労務費：月末仕掛工事高
+  laborCostSummary: number // 労務費：当月発生工事原価
+
+  expensesStartWip: number // 経費費：月初仕掛工事高
+  expensesCost: number // 経費費：当月発生額
+  expensesEndWip: number // 経費費：月末仕掛工事高
+  expensesCostSummary: number // 経費費：当月発生工事原価
+
+  totalStartWip: number // 合計：月初仕掛工事高
+  totalCost: number // 合計：当月発生額
+  totalEndWip: number // 合計：月末仕掛工事高
+  totalCostSummary: number // 合計：当月発生工事原価
+
+  createdAt: string // 作成日時（ISO8601形式）
+  updatedAt: string // 更新日時（ISO8601形式）
 }
 
-export type ForecastFormData = Omit<
-  ForecastData,
-  'id' | 'createdAt' | 'updatedAt'
->
+// 外注費
+export type OutsourcingData = {
+  id: number // 外注費ID
+  departmentId: number // 部門ID
+  departmentName: string // 部門名
+  recordingDate: string // 対象年月
+
+  debitsAmount: number // 今月支払外注費
+  unpaidAmount: number // 未払外注費
+
+  summaryAmount: number // 当月発生外注費
+
+  createdAt: string // 作成日時（ISO8601形式）
+  updatedAt: string // 更新日時（ISO8601形式）
+}

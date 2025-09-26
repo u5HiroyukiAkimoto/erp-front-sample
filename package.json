@@ -3,10 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build-dev": "nuxt generate --dotenv .env.development",
-    "build-stg": "nuxt generate --dotenv .env.staging",
-    "build-prod": "nuxt generate --dotenv .env.production",
     "dev": "nuxt dev --dotenv .env.development",
+    "generate:stg": "nuxt generate --dotenv .env.staging",
     "generate": "nuxt generate --dotenv .env.production",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -27,11 +25,11 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@aws-sdk/client-cognito-identity-provider": "^3.883.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.888.0",
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/vue-fontawesome": "^3.1.1",
+    "@fortawesome/vue-fontawesome": "^3.1.2",
     "@holiday-jp/holiday_jp": "^2.5.1",
     "@nuxt/eslint": "1.9.0",
     "@nuxtjs/tailwindcss": "6.14.0",
@@ -42,7 +40,7 @@
     "eslint": "^9.35.0",
     "import-in-the-middle": "^1.13.1",
     "jwt-decode": "^4.0.0",
-    "nuxt": "3.19.1",
+    "nuxt": "3.19.2",
     "papaparse": "^5.5.3",
     "pinia": "^3.0.0",
     "vue": "^3.5.21",
@@ -60,6 +58,6 @@
     "playwright-core": "^1.55.0",
     "typescript": "^5.9.2",
     "vitest": "^3.0.5",
-    "wait-on": "^8.0.4"
+    "wait-on": "^8.0.5"
   }
 }
