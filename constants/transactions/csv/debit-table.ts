@@ -73,15 +73,8 @@ export const DEBIT_CSV_TABLE_HEADERS = [
   },
   {
     title: '備考',
-    value: 'note',
+    value: 'remarks',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
-  },
-  {
-    title: '更新日時',
-    value: 'updatedAt',
-    sortable: true,
-    headerProps: { class: '!bg-primary-light' },
-    cellProps: { class: 'text-nowrap' },
   },
 ] as const
