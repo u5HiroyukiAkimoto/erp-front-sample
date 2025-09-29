@@ -54,10 +54,6 @@ const isTwoMonthsBefore = computed(() => {
   const nowYearMonth = nowYear * 12 + nowMonth
   const recordYearMonth = recordYear * 12 + recordMonth
 
-  console.log(nowYearMonth)
-  console.log(recordYearMonth)
-  console.log(nowYearMonth - recordYearMonth)
-
   return nowYearMonth - recordYearMonth >= 2
 })
 </script>
