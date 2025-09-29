@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { handleApiError } = useApiErrorHandling()
 const { validateForecastData } = useForecastValidation()
+const { isTwoMonthsBefore } = useForecastEditingPeriod()
+
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
@@ -36,33 +38,17 @@ const onSubmit = async () => {
     isSubmitting.value = false
   }
 }
-
-const isTwoMonthsBefore = computed(() => {
-  if (!costs.value?.recordingDate) return false
-
-  // recordingDateのYYYY-MM部分だけ取り出す
-  const [yearStr, monthStr] = costs.value.recordingDate.split('-')
-  const recordYear = Number(yearStr)
-  const recordMonth = Number(monthStr)
-
-  // 現在の年月
-  const now = new Date()
-  const nowYear = now.getFullYear()
-  const nowMonth = now.getMonth() + 1 // getMonthは0始まりなので+1
-
-  // 差分を計算（年も考慮して月単位に直す）
-  const nowYearMonth = nowYear * 12 + nowMonth
-  const recordYearMonth = recordYear * 12 + recordMonth
-
-  return nowYearMonth - recordYearMonth >= 2
-})
 </script>
 
 <template>
   <UiLoading :is-fetching="apiFetching" />
   <form @submit.prevent="onSubmit">
     <div class="mb-4">
-      <v-alert v-if="isTwoMonthsBefore" type="warning" variant="tonal">
+      <v-alert
+        v-if="isTwoMonthsBefore(costs.recordingDate)"
+        type="warning"
+        variant="tonal"
+      >
         閲覧のみのデータです。
       </v-alert>
     </div>
@@ -70,7 +56,7 @@ const isTwoMonthsBefore = computed(() => {
     <div class="mb-6">
       <UiForecastFormCosts
         v-model="costs"
-        :no-editable="isTwoMonthsBefore"
+        :no-editable="isTwoMonthsBefore(costs.recordingDate)"
         :loading="apiFetching"
       />
     </div>
@@ -87,7 +73,7 @@ const isTwoMonthsBefore = computed(() => {
   </form>
 
   <div
-    v-if="!isTwoMonthsBefore"
+    v-if="!isTwoMonthsBefore(costs.recordingDate)"
     class="lg:col-span-2 flex gap-10 my-10 justify-center"
   >
     <v-btn

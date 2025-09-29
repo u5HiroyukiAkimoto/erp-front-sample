@@ -2,6 +2,8 @@
 const { handleApiError } = useApiErrorHandling()
 const { validateRequiredData, validateAmountConsistency } =
   useMaterialValidation()
+const { isTwoMonthsBefore } = useForecastEditingPeriod()
+
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
@@ -40,38 +42,22 @@ const onSubmit = async () => {
     isSubmitting.value = false
   }
 }
-
-const isTwoMonthsBefore = computed(() => {
-  if (!materials.value?.recordingDate) return false
-
-  // recordingDateのYYYY-MM部分だけ取り出す
-  const [yearStr, monthStr] = materials.value.recordingDate.split('-')
-  const recordYear = Number(yearStr)
-  const recordMonth = Number(monthStr)
-
-  // 現在の年月
-  const now = new Date()
-  const nowYear = now.getFullYear()
-  const nowMonth = now.getMonth() + 1 // getMonthは0始まりなので+1
-
-  // 差分を計算（年も考慮して月単位に直す）
-  const nowYearMonth = nowYear * 12 + nowMonth
-  const recordYearMonth = recordYear * 12 + recordMonth
-
-  return nowYearMonth - recordYearMonth >= 2
-})
 </script>
 
 <template>
   <UiLoading :is-fetching="apiFetching" />
   <div class="mb-4">
-    <v-alert v-if="isTwoMonthsBefore" type="warning" variant="tonal">
+    <v-alert
+      v-if="isTwoMonthsBefore(materials.recordingDate)"
+      type="warning"
+      variant="tonal"
+    >
       閲覧のみのデータです。
     </v-alert>
   </div>
   <UiMaterialsForm
     v-model="materials"
-    :no-editable="isTwoMonthsBefore"
+    :no-editable="isTwoMonthsBefore(materials.recordingDate)"
     :disabled="validationMaterials"
     @submit="onSubmit"
   />
