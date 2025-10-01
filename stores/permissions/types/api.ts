@@ -1,5 +1,5 @@
 // 部門の型定義
-type DepartmentBasic = {
+export type DepartmentBasic = {
   id: number // 部門ID
   code: string // 部門コード
   name: string // 部門名
