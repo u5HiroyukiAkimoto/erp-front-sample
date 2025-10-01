@@ -8,6 +8,7 @@ import type {
 import type { LocationQuery } from 'vue-router'
 import type { ReportsData } from '@/components/containers/reports/types/index'
 import type { SearchConditions } from '@/components/containers/reports/types/search'
+import dayjs from 'dayjs'
 
 export const useReportStore = defineStore('report', () => {
   const { get, post, delete: del } = useAuthenticatedFetch()
@@ -57,7 +58,9 @@ export const useReportStore = defineStore('report', () => {
       profitMargin: report.profit_margin,
       isDone: report.is_done,
       remarks: report.remarks,
-      scheduledInspectionDate: report.scheduled_inspection_date,
+      scheduledInspectionDate: report.order.expected_acceptance_date
+        ? dayjs(report.order.expected_acceptance_date).format('YYYY-MM-DD')
+        : '',
       createdAt: report.created_at,
       updatedAt: report.updated_at,
     }))
