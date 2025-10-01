@@ -3,10 +3,12 @@ import type {
   RoleCamelCase,
   PermissionKeys,
   PermissionsRole,
+  DepartmentBasic,
 } from '@/stores/permissions/types/api'
 
 export const usePermissionsStore = defineStore('permissions', () => {
   const userPermissions = ref<RoleCamelCase | null>(null)
+  const departments = ref<DepartmentBasic[]>([])
 
   // APIレスポンスをキャメルケースに変換する関数
   const convertRoleToCamelCase = (role: PermissionsRole): RoleCamelCase => {
@@ -72,6 +74,7 @@ export const usePermissionsStore = defineStore('permissions', () => {
       )
 
       userPermissions.value = convertRoleToCamelCase(response.role)
+      departments.value = response.departments
     } catch (error) {
       console.error('権限情報の取得に失敗しました:', error)
       throw error
@@ -180,6 +183,7 @@ export const usePermissionsStore = defineStore('permissions', () => {
   return {
     // State
     userPermissions: readonly(userPermissions),
+    departments: readonly(departments),
 
     // Getters
     hasPermissions,

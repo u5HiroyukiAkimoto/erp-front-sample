@@ -1,8 +1,14 @@
 <script setup lang="ts">
-// authストアからユーザー情報を取得
 const authStore = useAuthStore()
 const { isLoggedIn, userInfo } = storeToRefs(authStore)
 const { logout } = authStore
+
+const permissionsStore = usePermissionsStore()
+const { departments } = storeToRefs(permissionsStore)
+
+const currentDepartment = computed(() => {
+  return departments.value.map((dept) => dept.name).join(' / ')
+})
 
 // ユーザー情報をpresentationに渡すためのcomputed
 const userData = computed(() => {
@@ -42,36 +48,6 @@ const displayName = computed(() => {
   return emailLocal
 })
 
-// 部署情報（department_idから取得または固定値）
-const department = computed(() => {
-  if (!userData.value) {
-    return 'モバイル事業部' // デフォルト値
-  }
-
-  /**
-   * FIXME: 部署情報の取得方法
-   * custom:department_idに基づく部署判定
-   */
-  if (userData.value.departmentId) {
-    switch (userData.value.departmentId) {
-      case '1':
-        return 'モバイル事業部'
-      case '2':
-        return 'ウェブ事業部'
-      case '3':
-        return '管理部'
-      case '4':
-        return '営業部'
-      case '5':
-        return '開発部'
-      default:
-        return 'モバイル事業部'
-    }
-  }
-
-  return 'モバイル事業部' // デフォルト値
-})
-
 // ログアウト処理
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
@@ -90,7 +66,7 @@ const handleLogout = async () => {
   <UiLayoutsHeader
     :user-data="userData"
     :display-name="displayName"
-    :department="department"
+    :department="currentDepartment"
     :is-logged-in="isLoggedIn"
     @logout="handleLogout"
   />
