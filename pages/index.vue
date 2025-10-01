@@ -9,6 +9,11 @@ definePageMeta({
 })
 
 const env = useRuntimeConfig().public.config.environment
+const isProduction = computed(
+  () =>
+    env === 'production' &&
+    window.location.hostname !== 'stg-erpsys.mediatec-isshin.co.jp'
+)
 const currentEnvironmentText = computed(() => {
   if (
     env === 'production' &&
@@ -24,7 +29,7 @@ const currentEnvironmentText = computed(() => {
 </script>
 
 <template>
-  <v-alert type="info" class="mb-4">
+  <v-alert v-if="!isProduction" type="info" class="mb-4">
     <div>現在は{{ currentEnvironmentText }}です。</div>
   </v-alert>
 </template>
