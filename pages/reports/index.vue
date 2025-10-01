@@ -33,6 +33,8 @@ const fetchReportList = async () => {
 </script>
 
 <template>
+  <ContainersReportsCsvDownload />
+
   <div class="mb-4">
     <ContainersReportsSearch v-model="fetching" />
   </div>
