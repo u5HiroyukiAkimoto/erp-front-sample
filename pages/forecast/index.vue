@@ -19,7 +19,11 @@ const router = useRouter()
 
 const forecastStore = useForecastStore()
 const materialStore = useMaterialStore()
-const { fetchForecastsCost, fetchForecastsOutsourcing } = forecastStore
+const {
+  fetchForecastsCost,
+  fetchForecastsOutsourcing,
+  fetchForecastsAdjustment,
+} = forecastStore
 const { fetchMaterials } = materialStore
 
 const fetching = ref(true)
@@ -35,6 +39,7 @@ const fetchForecastList = async () => {
     await Promise.all([
       fetchForecastsCost(query),
       fetchForecastsOutsourcing(query),
+      fetchForecastsAdjustment(query),
       fetchMaterials(query),
     ])
   } catch (err) {

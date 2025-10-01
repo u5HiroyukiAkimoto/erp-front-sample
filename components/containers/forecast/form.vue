@@ -8,8 +8,13 @@ const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
-const { updateForecastsCost } = forecastStore
-const { costs, outsourcings, validationCosts } = storeToRefs(forecastStore)
+const {
+  updateForecastsCost,
+  createForecastsAdjustment,
+  updateForecastsAdjustment,
+} = forecastStore
+const { costs, outsourcings, adjustments, validationCosts } =
+  storeToRefs(forecastStore)
 
 const materialStore = useMaterialStore()
 const { materials } = storeToRefs(materialStore)
@@ -29,8 +34,13 @@ const onSubmit = async () => {
 
   try {
     isSubmitting.value = true
-
-    await updateForecastsCost(costs.value.id)
+    console.log(adjustments.value.id)
+    await Promise.all([
+      adjustments.value.id > 0
+        ? updateForecastsAdjustment(adjustments.value.id)
+        : createForecastsAdjustment(costs.value.departmentId), // department id
+      updateForecastsCost(costs.value.id),
+    ])
     showSuccess('原価予測を更新しました')
   } catch (err) {
     handleApiError(err, '原価予測の更新に失敗しました。')
@@ -67,7 +77,10 @@ const onSubmit = async () => {
       </div>
 
       <div class="mb-6">
-        <UiForecastFormOutsourcings v-model="outsourcings" />
+        <div class="mb-6">
+          <UiForecastFormOutsourcings v-model="outsourcings" />
+        </div>
+        <UiForecastFormAdjustment v-model="adjustments" />
       </div>
     </div>
   </form>

@@ -49,3 +49,20 @@ export type OutsourcingData = {
   createdAt: string // 作成日時（ISO8601形式）
   updatedAt: string // 更新日時（ISO8601形式）
 }
+
+// 在庫棚卸差分
+export type AdjustmentData = {
+  id: number // 在庫棚卸差分ID
+  departmentId: number // 部門ID
+  departmentCode: string // 部門コード
+  departmentName: string // 部門名
+  departmentAbbreviation: string // 部門略称
+
+  recordingDate: string // 対象年月
+
+  amount: number // 金額
+  remarks: string // 備考
+
+  createdAt: string // 作成日時（ISO8601形式）
+  updatedAt: string // 更新日時（ISO8601形式）
+}

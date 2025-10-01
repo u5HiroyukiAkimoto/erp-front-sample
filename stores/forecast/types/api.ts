@@ -45,10 +45,38 @@ export type OutsourcingApiResponse = {
   updated_at: string // 更新日時（ISO8601形式）
 }
 
+// 在庫棚卸差分
+export type AdjustmentApiResponse = {
+  id: string // 外注費ID
+  department: {
+    id: string // 部門ID
+    code: string // 部門コード
+    name: string // 部門名
+    abbreviation: string // 部門略称
+  }
+  recording_date: string // 対象年月
+  amount: string // 金額
+  remarks: string // 備考
+  created_at: string // 作成日時（ISO8601形式）
+  updated_at: string // 更新日時（ISO8601形式）
+}
+
 // 作成・更新のリクエスト型
 export type UpdateCostRequest = {
   labor_cost: number // 労務費：当月発生額
   labor_end_wip: number // 労務費：月末仕掛工事高
   expenses_cost: number // 経費費：当月発生額
   expenses_end_wip: number // 経費費：月末仕掛工事高
+}
+
+export type CreateAdjustmentRequest = {
+  department_id: string // 部門ID
+  recording_date: string // 計上日
+  amount: number // 金額
+  remarks: string // 備考
+}
+
+export type UpdateAdjustmentRequest = {
+  amount: number // 金額
+  remarks: string // 備考
 }
