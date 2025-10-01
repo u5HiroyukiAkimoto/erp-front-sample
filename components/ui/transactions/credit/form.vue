@@ -222,10 +222,7 @@ const showSplitAmountFields = computed(
         />
 
         <!-- // 工事名はオーダーを選択時取得するため読み取り専用で表示のみ -->
-        <UiFormRowDisplay
-          v-model="formData.constructionName"
-          label="工事名"
-        />
+        <UiFormRowDisplay v-model="formData.constructionName" label="工事名" />
 
         <UiFormRowTextField
           v-model="formData.branchCode"
@@ -429,6 +426,7 @@ const showSplitAmountFields = computed(
         <UiFormRowNumberField
           v-model="formData.billRatio"
           :required="areDetailedPaymentFieldsApplicable"
+          :disabled="!areDetailedPaymentFieldsApplicable"
           :max-count="100"
           label="でんさい/手形比率"
           tooltip="でんさいや手形での受領がある場合に必須です。請求金額のうち、でんさい・手形で受け取る金額の割合（％）を入力してください。"

@@ -4,7 +4,12 @@
 
 export type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'
 
-export type JobType = 'INVENTORY_CSV' | 'CREDIT_CSV' | 'DEBIT_CSV' | 'OTHER'
+export type JobType =
+  | 'INVENTORY_CSV'
+  | 'CREDIT_CSV'
+  | 'DEBIT_CSV'
+  | 'ORDER_CSV'
+  | 'OTHER'
 
 export type JobData = {
   jobId: string
