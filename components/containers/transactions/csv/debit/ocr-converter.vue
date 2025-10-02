@@ -2,6 +2,8 @@
 import type { ConvertedDebitData, OcrConversionResponse } from '~/types/ocr'
 import dayjs from 'dayjs'
 
+const fileData = ref<File[]>([])
+const errorMessage = ref('')
 const isConverting = ref(false)
 const showResultDialog = ref(false)
 const conversionResult = ref<OcrConversionResponse | null>(null)
@@ -12,9 +14,14 @@ const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const { handleApiError } = useApiErrorHandling()
 
-const handleConvert = async (file: File) => {
+const handleUpload = async () => {
   if (isConverting.value) return
+  if (!fileData.value.length) {
+    showError('CSVファイルを選択してください。')
+    return
+  }
 
+  const file = fileData.value[0]
   isConverting.value = true
 
   try {
@@ -45,6 +52,9 @@ const handleConvert = async (file: File) => {
         `変換が完了しましたが、一部エラーがあります。成功: ${response.converted_count}件 / エラー: ${response.error_count}件`
       )
     }
+
+    // ファイルをクリア
+    fileData.value = []
   } catch (err) {
     handleApiError(err, '出金OCRデータの変換中にエラーが発生しました。')
   } finally {
@@ -70,21 +80,20 @@ const handleCloseDialog = () => {
 </script>
 
 <template>
-  <div>
-    <UiTransactionsCsvOcrUpload
-      type="debit"
-      :loading="isConverting"
-      @convert="handleConvert"
-    />
+  <UiTransactionsCsvOcrUpload
+    v-model:file-data="fileData"
+    v-model:error-message="errorMessage"
+    type="debit"
+    @upload="handleUpload"
+  />
 
-    <UiTransactionsCsvOcrResultDialog
-      v-if="showResultDialog && conversionResult"
-      type="debit"
-      :data="conversionResult.data"
-      :converted-count="conversionResult.converted_count"
-      :error-count="conversionResult.error_count"
-      @download="handleDownload"
-      @close="handleCloseDialog"
-    />
-  </div>
+  <UiTransactionsCsvOcrDialog
+    v-if="showResultDialog && conversionResult"
+    type="debit"
+    :data="conversionResult.data"
+    :converted-count="conversionResult.converted_count"
+    :error-count="conversionResult.error_count"
+    @download="handleDownload"
+    @close="handleCloseDialog"
+  />
 </template>

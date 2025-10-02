@@ -55,7 +55,8 @@
 
 ### UI Components (Presentation 層)
 
-- `components/ui/transactions/csv/ocr-upload.vue` - CSV アップロード UI
+- `components/ui/form/csv-upload.vue` - CSV アップロード UI (既存コンポーネント)
+- `components/ui/transactions/csv/ocr-upload-card.vue` - OCR アップロードカード (ラッパー)
 - `components/ui/transactions/csv/ocr-result-dialog.vue` - 変換結果ダイアログ
 
 ### Container Components (Container 層)

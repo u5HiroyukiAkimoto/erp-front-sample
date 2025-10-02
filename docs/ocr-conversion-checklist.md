@@ -69,7 +69,7 @@
 | #     | シーケンス図   | 実装ファイル                                                 | 関数/コンポーネント                        |
 | ----- | -------------- | ------------------------------------------------------------ | ------------------------------------------ |
 | 1-2   | OCR 書類処理   | 外部システム                                                 | リチェルカ OCR                             |
-| 3     | CSV インポート | `components/ui/transactions/csv/ocr-upload.vue`              | `UiTransactionsCsvOcrUpload`               |
+| 3     | CSV インポート | `components/ui/form/csv-upload.vue`                          | `UiFormCsvUpload` (既存)                   |
 | 4     | CSV 読み込み   | `composables/transactions/use-ocr-*-converter.ts`            | `parseCsvFile()`                           |
 | 5     | CSV→JSON 変換  | `composables/transactions/use-ocr-*-converter.ts`            | `convertToApiFormat()`                     |
 | 6     | POST API       | `composables/transactions/use-ocr-conversion-api.ts`         | `convertCreditOcr()` / `convertDebitOcr()` |
