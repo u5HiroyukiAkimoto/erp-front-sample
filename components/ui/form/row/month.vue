@@ -10,6 +10,7 @@ type Props = {
   required?: boolean
   disabled?: boolean
   clearable?: boolean
+  teleport?: string | boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   disabled: false,
   clearable: true,
+  teleport: 'body',
 })
 
 const { required } = toRefs(props)
@@ -86,6 +88,7 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
         :placeholder="props.placeholder"
         hide-input-icon
         auto-apply
+        :teleport="props.teleport"
       />
     </div>
   </div>
