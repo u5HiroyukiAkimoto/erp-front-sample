@@ -97,7 +97,6 @@ const handleSubmit = () => {
         tooltip="検収予定月を入力"
         placeholder="例: 2023/11"
         class="lg:border-r border-b border-t lg:border-l"
-        teleport="body"
       />
 
       <UiFormRowDisplay label="" class="border-t bg-white" />
