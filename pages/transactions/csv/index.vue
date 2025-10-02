@@ -33,10 +33,6 @@ const hasActiveDebitJob = computed(() =>
     <UiTransactionsCsvCardTemplateDownload />
   </div>
 
-  <div class="mb-4">
-    <UiTransactionsCsvCardOcrNotice />
-  </div>
-
   <v-tabs
     v-model="tab"
     bg-color="gray-light"
