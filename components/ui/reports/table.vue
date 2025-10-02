@@ -147,7 +147,7 @@ const { isReportSelectable } = useReportsJudgement()
       <div class="text-right">
         {{
           item.scheduledInspectionDate
-            ? $dayjs(item.scheduledInspectionDate).format('YYYY/MM')
+            ? $dayjs(item.scheduledInspectionDate).format('YYYY/MM/DD')
             : '-'
         }}
       </div>
