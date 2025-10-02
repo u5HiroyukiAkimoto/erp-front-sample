@@ -33,7 +33,9 @@ const fetchReportList = async () => {
 </script>
 
 <template>
-  <ContainersReportsCsvDownload />
+  <div class="flex justify-end items-center gap-2 mb-4">
+    <ContainersReportsCsvDownload />
+  </div>
 
   <div class="mb-4">
     <ContainersReportsSearch v-model="fetching" />
