@@ -54,9 +54,8 @@ const download = () => {
 
   const rowData = reports.value.map((item) =>
     keys.map((key) => {
-      const k = key as keyof typeof formatterMap
-      const value = item[k as keyof ReportsData]
-      const formatter = formatterMap[k]
+      const value = item[key as keyof ReportsData]
+      const formatter = formatterMap[key as keyof typeof formatterMap]
       return formatter ? formatter(value as never) : value ?? ''
     })
   )
