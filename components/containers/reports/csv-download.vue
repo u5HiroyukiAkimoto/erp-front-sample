@@ -1,22 +1,29 @@
 <script setup lang="ts">
 import { CSV_HEADER, type CsvHeader } from '~/constants/reports/csv'
 import { useTableFormatters } from '~/composables/use-common-formatting-data'
-import type { DepartmentData } from '@/stores/reports/types'
+import type { ReportsData } from '@/components/containers/reports/types/index'
 import Papa from 'papaparse'
 import dayjs from 'dayjs'
 
 const reportStore = useReportStore()
 const { reports } = storeToRefs(reportStore)
 
-const { formatDateTime, formatTextOrDash } = useTableFormatters()
+const { formatTextOrDash } = useTableFormatters()
+const { formatBooleanText } = useTableReportFormatters()
 
 const formatterMap = {
-  id: formatTextOrDash,
-  code: formatTextOrDash,
-  name: formatTextOrDash,
-  abbreviation: formatTextOrDash,
-  created_at: formatDateTime,
-  updated_at: formatDateTime,
+  isDone: formatBooleanText,
+  projectName: formatTextOrDash,
+  orderCode: formatTextOrDash,
+  orderName: formatTextOrDash,
+  salesAmount: formatTextOrDash,
+  outsourcingCost: formatTextOrDash,
+  outsourcingCumulative: formatTextOrDash,
+  materialCost: formatTextOrDash,
+  materialCumulative: formatTextOrDash,
+  profitMargin: formatTextOrDash,
+  scheduledInspectionDate: formatTextOrDash,
+  remarks: formatTextOrDash,
 }
 
 const buildCsvHeader = (header: CsvHeader[]) => {
@@ -38,17 +45,17 @@ const makeDownloadDate = () => {
 const { showError } = useSnackbarStore()
 
 const download = () => {
-  if (!departments.value.length) {
+  if (!reports.value.length) {
     showError('ダウンロードできるデータがありません', 5000)
     return
   }
 
   const { row, keys } = buildCsvHeader(CSV_HEADER)
 
-  const rowData = departments.value.map((item) =>
+  const rowData = reports.value.map((item) =>
     keys.map((key) => {
       const k = key as keyof typeof formatterMap
-      const value = item[k as keyof DepartmentData]
+      const value = item[k as keyof ReportsData]
       const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
@@ -70,7 +77,7 @@ const download = () => {
 </script>
 
 <template>
-  <v-btn color="primary" :disabled="!departments.length" @click="download">
+  <v-btn color="primary" :disabled="!reports.length" @click="download">
     <template #append>
       <v-icon icon="mdi-download" color="primaryDark" />
     </template>
