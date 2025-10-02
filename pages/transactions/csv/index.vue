@@ -29,7 +29,7 @@ const hasActiveDebitJob = computed(() =>
   <!-- 入出金情報の登録ボタン -->
   <UiTransactionsCreateButtons />
 
-  <div v-if="true" class="mb-4">
+  <div class="mb-4">
     <UiTransactionsCsvCardTemplateDownload />
   </div>
 
@@ -46,6 +46,13 @@ const hasActiveDebitJob = computed(() =>
 
   <v-tabs-window v-model="tab" class="border border-gray-light rounded-b-md">
     <v-tabs-window-item value="credits" class="m-2 p-2">
+      <!-- OCR変換機能 -->
+      <div class="mb-4">
+        <ContainersTransactionsCsvCreditOcrConverter />
+      </div>
+
+      <v-divider class="my-6" />
+
       <div class="mb-4">
         <ContainersTransactionsCsvCreditImport />
       </div>
@@ -63,6 +70,13 @@ const hasActiveDebitJob = computed(() =>
     </v-tabs-window-item>
 
     <v-tabs-window-item value="debits" class="m-2 p-2">
+      <!-- OCR変換機能 -->
+      <div class="mb-4">
+        <ContainersTransactionsCsvDebitOcrConverter />
+      </div>
+
+      <v-divider class="my-6" />
+
       <div class="mb-4">
         <ContainersTransactionsCsvDebitImport />
       </div>

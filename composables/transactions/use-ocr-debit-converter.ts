@@ -1,0 +1,154 @@
+import type { OcrDebitCsvRow, ConvertedDebitData } from '~/types/ocr'
+
+/**
+ * OCR出金CSVをパースしてJSON形式に変換するComposable
+ */
+export const useOcrDebitConverter = () => {
+  /**
+   * CSVファイルを読み込んでパース
+   */
+  const parseCsvFile = (file: File): Promise<OcrDebitCsvRow[]> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+
+      reader.onload = (e) => {
+        try {
+          const text = e.target?.result as string
+          const rows = parseCSV(text)
+          resolve(rows)
+        } catch (error) {
+          reject(error)
+        }
+      }
+
+      reader.onerror = () =>
+        reject(new Error('ファイルの読み込みに失敗しました'))
+      reader.readAsText(file, 'UTF-8')
+    })
+  }
+
+  /**
+   * CSV文字列をパース
+   */
+  const parseCSV = (csvText: string): OcrDebitCsvRow[] => {
+    const lines = csvText.split('\n').filter((line) => line.trim())
+    if (lines.length < 2) {
+      throw new Error('CSVファイルが空か、ヘッダー行のみです')
+    }
+
+    const headers = lines[0].split(',').map((h) => h.trim())
+    const rows: OcrDebitCsvRow[] = []
+
+    for (let i = 1; i < lines.length; i++) {
+      const values = lines[i].split(',')
+      const row: Record<string, string> = {}
+
+      headers.forEach((header, index) => {
+        row[header] = values[index]?.trim() || ''
+      })
+
+      rows.push(row as unknown as OcrDebitCsvRow)
+    }
+
+    return rows
+  }
+
+  /**
+   * OCRデータをAPI送信用のJSON形式に変換
+   */
+  const convertToApiFormat = (rows: OcrDebitCsvRow[]): ConvertedDebitData[] => {
+    return rows.map((row) => {
+      // 数値変換ヘルパー
+      const toNumber = (value: string): number | null => {
+        if (!value || value.trim() === '') return null
+        const num = Number(value.replace(/,/g, ''))
+        return isNaN(num) ? null : num
+      }
+
+      // 日付変換ヘルパー (YYYYMMDD形式をそのまま)
+      const toDate = (value: string): string | null => {
+        if (!value || value.trim() === '') return null
+        return value.trim()
+      }
+
+      // 取引先コードを抽出 (例: "565,株式会社高昌" → "565")
+      const extractSupplierCode = (value: string): string => {
+        if (!value) return ''
+        const parts = value.split(',')
+        return parts[0]?.trim() || ''
+      }
+
+      return {
+        order_number: row.注文書番号 || '',
+        order_id: row['オーダーID/物件ID'] || '',
+        supplier_code: extractSupplierCode(
+          row['取引先コード.支払先名(取引先名)']
+        ),
+        account_name: row.科目名 || '',
+        tax_rate: row.税率 || '',
+        invoice_amount_with_tax: toNumber(row['支払金額金額(税込)']),
+        invoice_amount_pre_tax: toNumber(row['支払金額(税別)']),
+        invoice_number: row.請求書番号 || null,
+        recording_date: toDate(row.計上日),
+        cash_payment_scheduled_date: toDate(row.現金支払予定日),
+        remarks: row.備考 || null,
+      }
+    })
+  }
+
+  /**
+   * 変換結果をCSVにエクスポート
+   */
+  const exportToCsv = (data: ConvertedDebitData[], filename: string) => {
+    const headers = [
+      '注文書番号',
+      'オーダーID',
+      '取引先コード',
+      '科目名',
+      '税率',
+      '支払金額(税込)',
+      '支払金額(税別)',
+      '請求書番号',
+      '計上日',
+      '現金支払予定日',
+      '備考',
+    ]
+
+    const rows = data.map((item) => [
+      item.order_number,
+      item.order_id,
+      item.supplier_code,
+      item.account_name,
+      item.tax_rate,
+      item.invoice_amount_with_tax ?? '',
+      item.invoice_amount_pre_tax ?? '',
+      item.invoice_number ?? '',
+      item.recording_date ?? '',
+      item.cash_payment_scheduled_date ?? '',
+      item.remarks ?? '',
+    ])
+
+    const csvContent = [headers, ...rows]
+      .map((row) => row.map((cell) => `"${cell}"`).join(','))
+      .join('\n')
+
+    const blob = new Blob(['\uFEFF' + csvContent], {
+      type: 'text/csv;charset=utf-8;',
+    })
+    const link = document.createElement('a')
+    const url = URL.createObjectURL(blob)
+
+    link.setAttribute('href', url)
+    link.setAttribute('download', filename)
+    link.style.visibility = 'hidden'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
+  return {
+    parseCsvFile,
+    convertToApiFormat,
+    exportToCsv,
+  }
+}
