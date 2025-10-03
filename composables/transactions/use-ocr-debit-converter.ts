@@ -28,7 +28,7 @@ export const useOcrDebitConverter = () => {
   }
 
   /**
-   * CSV文字列をパース
+   * CSV文字列をパース(ダブルクォート対応)
    */
   const parseCSV = (csvText: string): OcrDebitCsvRow[] => {
     const lines = csvText.split('\n').filter((line) => line.trim())
@@ -36,15 +36,37 @@ export const useOcrDebitConverter = () => {
       throw new Error('CSVファイルが空か、ヘッダー行のみです')
     }
 
-    const headers = lines[0].split(',').map((h) => h.trim())
+    // CSVの1行を適切にパース(ダブルクォート内のカンマを考慮)
+    const parseCsvLine = (line: string): string[] => {
+      const result: string[] = []
+      let current = ''
+      let inQuotes = false
+
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i]
+
+        if (char === '"') {
+          inQuotes = !inQuotes
+        } else if (char === ',' && !inQuotes) {
+          result.push(current.trim())
+          current = ''
+        } else {
+          current += char
+        }
+      }
+      result.push(current.trim())
+      return result
+    }
+
+    const headers = parseCsvLine(lines[0])
     const rows: OcrDebitCsvRow[] = []
 
     for (let i = 1; i < lines.length; i++) {
-      const values = lines[i].split(',')
+      const values = parseCsvLine(lines[i])
       const row: Record<string, string> = {}
 
       headers.forEach((header, index) => {
-        row[header] = values[index]?.trim() || ''
+        row[header] = values[index] || ''
       })
 
       rows.push(row as unknown as OcrDebitCsvRow)
