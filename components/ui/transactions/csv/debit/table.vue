@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PER_PAGE_OPTIONS } from '~/constants/transactions'
-import { CREDIT_CSV_TABLE_HEADERS } from '~/constants/transactions/csv/credit-table'
+import { DEBIT_CSV_TABLE_HEADERS } from '~/constants/transactions/csv/debit-table'
 import dayjs from 'dayjs'
 
 type Props = {
@@ -16,7 +16,7 @@ type Emit = {
 const { items, perPage, loading } = defineProps<Props>()
 const emit = defineEmits<Emit>()
 
-const headers = CREDIT_CSV_TABLE_HEADERS
+const headers = DEBIT_CSV_TABLE_HEADERS
 
 const { formatTaxRate, formatTaxCategory } = useTableTransactionFormatters()
 
@@ -78,14 +78,12 @@ const pageText = (page: number, itemsPerPage: number) => {
       {{ formatTaxCategory(item.taxCategory) }}
     </template>
 
-    <template #[`item.invoiceIssueDate`]="{ item }">
-      {{ formatDateYmd(item.invoiceIssueDate) }}
+    <template #[`item.expectedDate`]="{ item }">
+      {{ formatDateYmd(item.expectedDebitDate) }}
     </template>
+
     <template #[`item.recordingDate`]="{ item }">
       {{ formatDateYmd(item.recordingDate) }}
-    </template>
-    <template #[`item.debitDate`]="{ item }">
-      {{ formatDateYmd(item.debitDate) }}
     </template>
 
     <template #[`item.amountPreTax`]="{ item }">
@@ -93,6 +91,7 @@ const pageText = (page: number, itemsPerPage: number) => {
         formatNumber(item.amountPreTax)
       }}</span>
     </template>
+
     <template #[`item.amountWithTax`]="{ item }">
       <span class="text-right block">{{
         formatNumber(item.amountWithTax)

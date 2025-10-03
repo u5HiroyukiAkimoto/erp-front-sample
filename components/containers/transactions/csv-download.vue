@@ -81,7 +81,6 @@ const formatterMap = {
   paymentInvoiceNumber: formatTextOrDash,
   paymentExecutedDate: formatDate,
   paymentExpectedDate: formatDate,
-  paymentElectronicBill: formatPaymentMethod,
   paymentBillIssueDate: formatDate,
   paymentBillSiteDays: formatTextOrDash,
   paymentBillDueDate: formatDate,

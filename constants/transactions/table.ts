@@ -215,13 +215,7 @@ export const TRANSACTION_TABLE_HEADERS = [
         sortable: true,
         headerProps: { class: '!bg-primary-light' },
       },
-      {
-        title: '支払方法',
-        value: 'paymentElectronicBill',
-        sortable: true,
-        headerProps: { class: '!bg-primary-light' },
-        cellProps: { class: 'text-nowrap' },
-      },
+      // 出金の支払方法は不要になったためテーブルヘッダから削除
       {
         title: '備考',
         value: 'paymentNote',
