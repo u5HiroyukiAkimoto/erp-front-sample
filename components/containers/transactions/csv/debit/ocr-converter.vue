@@ -17,6 +17,8 @@ const downloadCsv = (data: OcrDebitConversionRecord[]) => {
   exportToCsv(data, filename)
 }
 
+const isFetching = ref(false)
+
 const handleUpload = async () => {
   if (isConverting.value) return
   if (!fileData.value.length) {
@@ -28,6 +30,7 @@ const handleUpload = async () => {
   isConverting.value = true
 
   try {
+    isFetching.value = true
     // 1. CSVファイルをパース
     const ocrRows = await parseCsvFile(file)
 
@@ -76,11 +79,13 @@ const handleUpload = async () => {
     handleApiError(err, '出金OCRデータの変換中にエラーが発生しました。')
   } finally {
     isConverting.value = false
+    isFetching.value = false
   }
 }
 </script>
 
 <template>
+  <UiLoading :is-fetching />
   <UiTransactionsCsvOcrUpload
     v-model:file-data="fileData"
     v-model:error-message="errorMessage"
