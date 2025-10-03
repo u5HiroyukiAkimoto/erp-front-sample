@@ -41,7 +41,7 @@ const fetchReportList = async () => {
     <ContainersReportsSearch v-model="fetching" />
   </div>
 
-  <div class="mb-12">
+  <div class="mb-4">
     <ContainersReportsTable :loading="fetching" />
   </div>
   <div class="mb-4 text-right">
@@ -49,6 +49,6 @@ const fetchReportList = async () => {
   </div>
 
   <div class="mb-4">
-    <ContainersTransactionsResult search-result-type="all" />
+    <ContainersReportsResult />
   </div>
 </template>
