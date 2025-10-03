@@ -107,6 +107,32 @@ export const useReportStore = defineStore('report', () => {
     await del('/v1/finances/complete', params)
   }
 
+  const salesTotal = computed(() =>
+    reports.value.reduce((total, report) => total + report.salesAmount, 0)
+  )
+
+  const outsourcingTotals = computed(() => {
+    return reports.value.reduce(
+      (totals, report) => {
+        totals.cost += report.outsourcingCost
+        totals.cumulative += report.outsourcingCumulative
+        return totals
+      },
+      { cost: 0, cumulative: 0 }
+    )
+  })
+
+  const materialTotals = computed(() => {
+    return reports.value.reduce(
+      (totals, report) => {
+        totals.cost += report.materialCost
+        totals.cumulative += report.materialCumulative
+        return totals
+      },
+      { cost: 0, cumulative: 0 }
+    )
+  })
+
   return {
     reports,
     fetchReport,
@@ -115,5 +141,8 @@ export const useReportStore = defineStore('report', () => {
     resetSelectedRecords,
     postCompletionReport,
     deleteCompletionReport,
+    salesTotal,
+    outsourcingTotals,
+    materialTotals,
   }
 })

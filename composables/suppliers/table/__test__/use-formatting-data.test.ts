@@ -27,6 +27,12 @@ describe('useFormattingSupplierData', () => {
       const result = accountTypeLabel('4')
       expect(result).toBe('定期')
     })
+
+    it('値が未設定の場合はハイフンを返す', () => {
+      expect(accountTypeLabel('')).toBe('-')
+      expect(accountTypeLabel(undefined)).toBe('-')
+      expect(accountTypeLabel(null)).toBe('-')
+    })
   })
 })
 
@@ -39,6 +45,12 @@ describe('useTableSupplierFormatters', () => {
       expect(formatAccountType('2')).toBe('当座')
       expect(formatAccountType('3')).toBe('貯蓄')
       expect(formatAccountType('4')).toBe('定期')
+    })
+
+    it('未設定の値はハイフンを返す', () => {
+      expect(formatAccountType('')).toBe('-')
+      expect(formatAccountType(undefined)).toBe('-')
+      expect(formatAccountType(null)).toBe('-')
     })
   })
 })
