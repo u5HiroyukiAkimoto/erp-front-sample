@@ -2,6 +2,8 @@
 const { handleApiError } = useApiErrorHandling()
 const { validateRequiredData, validateAmountConsistency } =
   useMaterialValidation()
+const { isTwoMonthsBefore } = useForecastEditingPeriod()
+
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
@@ -44,8 +46,18 @@ const onSubmit = async () => {
 
 <template>
   <UiLoading :is-fetching="apiFetching" />
+  <div class="mb-4">
+    <v-alert
+      v-if="isTwoMonthsBefore(materials.recordingDate)"
+      type="warning"
+      variant="tonal"
+    >
+      閲覧のみのデータです。
+    </v-alert>
+  </div>
   <UiMaterialsForm
     v-model="materials"
+    :no-editable="isTwoMonthsBefore(materials.recordingDate)"
     :disabled="validationMaterials"
     @submit="onSubmit"
   />
