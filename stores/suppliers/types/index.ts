@@ -14,7 +14,7 @@ export type SupplierData = {
   bankCode?: string // 金融機関コード
   branchName?: string // 支店名
   branchCode?: string // 支店コード
-  accountType?: accountCategory // 口座種別
+  accountType: accountCategory | null // 口座種別
   accountNumber?: string // 口座番号
   accountHolderKana?: string // 口座名義人カナ
   phoneNumber: string // 電話番号
