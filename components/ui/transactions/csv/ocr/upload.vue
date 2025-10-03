@@ -28,13 +28,9 @@ const handleUpload = () => {
 </script>
 
 <template>
-  <UiCardInfo
-    bg-color="primary"
-    icon="mdi-file-document-outline"
-    text-color="white"
-  >
+  <UiCardInfo icon="mdi-file-document-outline" text-color="white">
     <template #header>
-      <p class="text-white">{{ title }}</p>
+      <p>{{ title }}</p>
     </template>
     <template #default>
       <v-alert type="info" variant="tonal" class="mb-4">
