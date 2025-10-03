@@ -13,7 +13,7 @@ const emit = defineEmits<{
 }>()
 
 const title = computed(() =>
-  props.type === 'credit' ? '入金OCR変換' : '出金OCR変換'
+  props.type === 'credit' ? '入金CSV変換' : '出金CSV変換'
 )
 
 const description = computed(() =>
@@ -28,7 +28,7 @@ const handleUpload = () => {
 </script>
 
 <template>
-  <UiCardInfo icon="mdi-file-document-outline" text-color="white">
+  <UiCardInfo icon="mdi-file-document-outline">
     <template #header>
       <p>{{ title }}</p>
     </template>
