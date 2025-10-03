@@ -1,5 +1,9 @@
 export const useFormattingSupplierData = () => {
-  const accountTypeLabel = (category: string) => {
+  const accountTypeLabel = (category?: string | null) => {
+    if (!category) {
+      return '-'
+    }
+
     switch (category) {
       case '1':
         return '普通'
@@ -10,7 +14,7 @@ export const useFormattingSupplierData = () => {
       case '4':
         return '定期'
       default:
-        return '普通'
+        return '-'
     }
   }
   const supplierTypeLabel = (category: number) => {
@@ -32,7 +36,8 @@ export const useFormattingSupplierData = () => {
 export const useTableSupplierFormatters = () => {
   const { accountTypeLabel, supplierTypeLabel } = useFormattingSupplierData()
 
-  const formatAccountType = (value: string): string => accountTypeLabel(value)
+  const formatAccountType = (value?: string | null): string =>
+    accountTypeLabel(value)
 
   const formatSupplierType = (value: number): string => supplierTypeLabel(value)
 

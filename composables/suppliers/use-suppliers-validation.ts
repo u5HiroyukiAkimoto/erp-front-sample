@@ -33,6 +33,11 @@ export const useSupplierValidation = () => {
     }
 
     if (isSupplierTypeDebit) {
+      // 口座種別（必須）
+      if (!supplier.accountType || `${supplier.accountType}`.trim() === '') {
+        errors.push('口座種別')
+      }
+
       // 銀行名（必須）
       if (!supplier.bankName || supplier.bankName.trim() === '') {
         errors.push('銀行名')
