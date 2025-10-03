@@ -5,22 +5,18 @@ import dayjs from 'dayjs'
 const fileData = ref<File[]>([])
 const errorMessage = ref('')
 const isConverting = ref(false)
-const showResultDialog = ref(false)
-type ConversionResultState<T> = {
-  data: T[]
-  convertedCount: number
-  errorCount: number
-}
-
-const conversionResult =
-  ref<ConversionResultState<OcrCreditConversionRecord> | null>(null)
-
 const { parseCsvFile, convertToApiFormat, exportToCsv } =
   useOcrCreditConverter()
 const { convertCreditOcr } = useOcrConversionApi()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const { handleApiError } = useApiErrorHandling()
+
+const downloadCsv = (data: OcrCreditConversionRecord[]) => {
+  const timestamp = dayjs().format('YYYYMMDD_HHmmss')
+  const filename = `入金OCR変換結果_${timestamp}.csv`
+  exportToCsv(data, filename)
+}
 
 const handleUpload = async () => {
   if (isConverting.value) return
@@ -31,8 +27,6 @@ const handleUpload = async () => {
 
   const file = fileData.value[0]
   isConverting.value = true
-  conversionResult.value = null
-  showResultDialog.value = false
 
   try {
     // 1. CSVファイルをパース
@@ -54,16 +48,18 @@ const handleUpload = async () => {
       const convertedCount = response.length
       const errorCount = Math.max(requestedCount - convertedCount, 0)
 
-      conversionResult.value = {
-        data: response,
-        convertedCount,
-        errorCount,
-      }
-      showResultDialog.value = true
-
       if (errorCount === 0) {
-        showSuccess(`入金OCRデータの変換が完了しました。(${convertedCount}件)`)
+        downloadCsv(response)
+        showSuccess(
+          `入金OCRデータの変換が完了し、CSVを自動ダウンロードしました。(${convertedCount}件)`
+        )
       } else {
+        if (convertedCount > 0) {
+          downloadCsv(response)
+          showSuccess(
+            `入金OCRデータの変換に成功した${convertedCount}件を自動ダウンロードしました。`
+          )
+        }
         showError(
           `変換が完了しましたが、一部エラーがあります。成功: ${convertedCount}件 / エラー: ${errorCount}件`
         )
@@ -83,22 +79,6 @@ const handleUpload = async () => {
     isConverting.value = false
   }
 }
-
-const handleDownload = () => {
-  if (!conversionResult.value) return
-
-  const timestamp = dayjs().format('YYYYMMDD_HHmmss')
-  const filename = `入金OCR変換結果_${timestamp}.csv`
-
-  exportToCsv(conversionResult.value.data, filename)
-
-  showSuccess('CSVファイルをダウンロードしました。')
-}
-
-const handleCloseDialog = () => {
-  showResultDialog.value = false
-  conversionResult.value = null
-}
 </script>
 
 <template>
@@ -107,15 +87,5 @@ const handleCloseDialog = () => {
     v-model:error-message="errorMessage"
     type="credit"
     @upload="handleUpload"
-  />
-
-  <UiTransactionsCsvOcrDialog
-    v-if="showResultDialog && conversionResult"
-    type="credit"
-    :data="conversionResult.data"
-    :converted-count="conversionResult.convertedCount"
-    :error-count="conversionResult.errorCount"
-    @download="handleDownload"
-    @close="handleCloseDialog"
   />
 </template>
