@@ -11,6 +11,8 @@ export const initialDepartmentFormData: DepartmentData = {
   code: 0,
   name: '',
   abbreviation: '',
+  locationId: 0,
+  locationName: '',
   createdAt: '',
   updatedAt: '',
 }
@@ -28,6 +30,8 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
       code: response.code,
       name: response.name,
       abbreviation: response.abbreviation,
+      locationId: response.location_id,
+      locationName: response.location_name,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }
@@ -39,6 +43,7 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
       code: department.value.code,
       name: department.value.name,
       abbreviation: department.value.abbreviation,
+      location_id: department.value.locationId,
     }
     await post('/v1/departments', departmentData)
   }
@@ -49,6 +54,7 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
       code: department.value.code,
       name: department.value.name,
       abbreviation: department.value.abbreviation,
+      location_id: department.value.locationId,
     }
     await put(`/v1/departments/${id}`, departmentData)
   }

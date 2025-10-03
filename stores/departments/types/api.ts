@@ -4,6 +4,8 @@ export type DepartmentsApiResponse = {
   code: number // 部門コード
   name: string // 部門名
   abbreviation: string // 部門略称
+  location_id: number // 拠点ID（必須）
+  location_name?: string // 拠点名
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }
@@ -14,6 +16,8 @@ export type DepartmentApiResponse = {
   code: number // 部門コード
   name: string // 部門名
   abbreviation: string // 部門略称
+  location_id: number // 拠点ID（必須）
+  location_name?: string // 拠点名
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }
@@ -23,10 +27,12 @@ export type CreateDepartmentRequest = {
   code: number // 部門コード
   name: string // 部門名
   abbreviation: string // 部門略称
+  location_id: number // 拠点ID（必須）
 }
 
 export type UpdateDepartmentRequest = {
   code: number // 部門コード
   name: string // 部門名
   abbreviation: string // 部門略称
+  location_id: number // 拠点ID（必須）
 }

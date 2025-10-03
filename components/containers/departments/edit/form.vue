@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { BaseAutoCompleteOption } from '@/components/containers/transactions/types'
+
 const route = useRoute()
 const id = Number(route.params.id)
 const isNewPage = computed(() => route.name === 'masters-departments-new')
@@ -9,8 +11,16 @@ const { validateDepartmentData } = useDepartmentValidation()
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 
+// 拠点一覧を取得
+const locationStore = useLocationStore()
+const { locations } = storeToRefs(locationStore)
+const { fetchLocations } = locationStore
+
 onMounted(async () => {
   resetDepartment()
+  // 拠点一覧を取得
+  await fetchLocations()
+
   if (isNewPage.value) return
 
   fetching.value = true
@@ -35,6 +45,29 @@ const {
   resetDepartment,
 } = departmentEditStore
 const { department } = storeToRefs(departmentEditStore)
+
+// 拠点選択肢を変換
+const locationOptions = computed<BaseAutoCompleteOption[]>(() => {
+  return locations.value.map((location) => ({
+    value: location.id,
+    title: `${location.code} - ${location.name}`,
+  }))
+})
+
+// 拠点選択時に拠点名を更新
+const onLocationChange = (locationId: number | undefined) => {
+  if (!locationId) {
+    department.value.locationName = ''
+    return
+  }
+  const selectedLocation = locations.value.find((loc) => loc.id === locationId)
+  if (selectedLocation) {
+    department.value.locationName = selectedLocation.name
+  }
+}
+
+// locationIdが変更されたときに拠点名を更新
+watch(() => department.value.locationId, onLocationChange)
 
 const isSubmitting = ref(false)
 const onSubmit = async () => {
@@ -99,6 +132,7 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
   <UiLoading :is-fetching="apiFetching" />
   <UiDepartmentsEditForm
     v-model="department"
+    :location-options="locationOptions"
     @submit="onSubmit"
     @cancel="onClickCancel"
     @delete="onClickDelete"
