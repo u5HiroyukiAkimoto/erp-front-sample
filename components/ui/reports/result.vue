@@ -44,7 +44,11 @@ const formatCurrency = (value: number) => {
     <v-list dense class="py-4">
       <v-list-item
         v-if="
-          !props.salesTotal && !props.outsourcingTotal && !props.materialTotal
+          props.salesTotal === 0 &&
+          props.outsourcingTotal.cost === 0 &&
+          props.outsourcingTotal.cumulative === 0 &&
+          props.materialTotal.cost === 0 &&
+          props.materialTotal.cumulative === 0
         "
       >
         <v-list-item-title class="text-center text-grey pa-4">
