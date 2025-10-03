@@ -201,9 +201,7 @@ const pageText = (page: number, itemsPerPage: number) => {
       >{{ formatDate(item.paymentExpectedDate) }}
     </template>
 
-    <template #[`item.paymentElectronicBill`]="{ item }"
-      >{{ formatPaymentMethod(item.paymentElectronicBill) }}
-    </template>
+    <!-- 出金の支払方法は表示しない -->
 
     <template #[`item.paymentNote`]="{ item }">
       <span class="truncate block max-w-xs">{{ item.paymentNote }}</span>

@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import { useValidateDebitForm } from '~/composables/transactions/use-validate-debit-form'
 import { useTaxCalculation } from '~/composables/transactions/use-tax-calculation'
-import {
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
-} from '~/constants/transactions/form'
+// 支払方法はAPI側で廃止されたため、関連定数は使用しません
 import type {
   OrderOption,
   SupplierOption,
@@ -18,10 +14,7 @@ const route = useRoute()
 type Props = {
   isEditable: boolean
 }
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
+const props = defineProps<Props>()
 const { isEditable } = props
 
 type Emit = {
@@ -39,7 +32,6 @@ const {
   updateTaxRate,
   updateExpectedDebitDate,
   updateQualifiedBusinessNumber,
-  updateBillFields,
   updateAmountWithTax,
   updateAmountPreTax,
 } = debitStore
@@ -101,36 +93,6 @@ watch(
     }
   }
 )
-
-// 支払方法変更時の処理
-const handlePaymentMethodChange = () => {
-  const paymentMethod = formData.value.paymentMethod
-  if (!paymentMethod) return
-
-  const newIncludesCash = paymentMethod.includes(CASH_NUM)
-  const newIncludesERMC = paymentMethod.includes(ERMC_NUM)
-  const newIncludesNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
-
-  // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
-  // それ以外（手形のみ、でんさいのみ）はクリア
-  if (
-    !(newIncludesCash && paymentMethod.length > 0) &&
-    (newIncludesERMC || newIncludesNotePayment) &&
-    paymentMethod.length <= 1
-  ) {
-    updateExpectedDebitDate('')
-  }
-
-  // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-  if (!newIncludesNotePayment && !newIncludesERMC) {
-    updateBillFields({
-      billIssueDate: '',
-      siteData: 0,
-      billDueDate: '',
-      billRatio: 0,
-    })
-  }
-}
 
 const { validate } = useValidateDebitForm()
 
@@ -231,7 +193,6 @@ const handleSupplierChange = () => {
     @tax-rate-changed="handleTaxRateChange"
     @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
     @supplier-changed="handleSupplierChange"
-    @payment-method-changed="handlePaymentMethodChange"
   />
 
   <UiTransactionsDebitReadonly
