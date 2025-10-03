@@ -51,7 +51,7 @@ export interface OcrDebitCsvRow {
   科目名: string
   税率: string
   適格事業者番号: string
-  '支払金額金額(税込)': string
+  '支払金額(税込)': string
   '支払金額(税別)': string
   請求書番号: string
   計上日: string

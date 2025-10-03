@@ -112,7 +112,7 @@ export const useOcrDebitConverter = () => {
         ),
         account_name: row.科目名 || '',
         tax_rate: row.税率 || '',
-        invoice_amount_with_tax: toNumber(row['支払金額金額(税込)']),
+        invoice_amount_with_tax: toNumber(row['支払金額(税込)']),
         invoice_amount_pre_tax: toNumber(row['支払金額(税別)']),
         invoice_number: row.請求書番号 || null,
         recording_date: toDate(row.計上日),
