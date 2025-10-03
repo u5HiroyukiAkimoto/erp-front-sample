@@ -41,6 +41,8 @@ describe('useDepartmentEditStore', () => {
       code: 1001,
       name: '開発部',
       abbreviation: '開発',
+      location_id: 1,
+      location_name: '東京本社',
       created_at: '2023-01-01T00:00:00Z',
       updated_at: '2023-01-01T00:00:00Z',
     }
@@ -56,6 +58,8 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部',
         abbreviation: '開発',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       })
@@ -82,6 +86,8 @@ describe('useDepartmentEditStore', () => {
         code: 1004,
         name: '人事部',
         abbreviation: '人事',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '',
         updatedAt: '',
       }
@@ -94,6 +100,7 @@ describe('useDepartmentEditStore', () => {
         code: 1004,
         name: '人事部',
         abbreviation: '人事',
+        location_id: 1,
       })
     })
 
@@ -104,6 +111,8 @@ describe('useDepartmentEditStore', () => {
         code: 1004,
         name: '人事部',
         abbreviation: '人事',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '',
         updatedAt: '',
       }
@@ -118,6 +127,7 @@ describe('useDepartmentEditStore', () => {
         code: 1004,
         name: '人事部',
         abbreviation: '人事',
+        location_id: 1,
       })
     })
   })
@@ -132,6 +142,8 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部（更新済み）',
         abbreviation: '開発',
+        locationId: 2,
+        locationName: '大阪支社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -144,6 +156,7 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部（更新済み）',
         abbreviation: '開発',
+        location_id: 2,
       })
     })
 
@@ -154,6 +167,8 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部（更新済み）',
         abbreviation: '開発',
+        locationId: 2,
+        locationName: '大阪支社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -168,6 +183,7 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部（更新済み）',
         abbreviation: '開発',
+        location_id: 2,
       })
     })
   })
@@ -202,6 +218,8 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部',
         abbreviation: '開発',
+        location_id: 1,
+        location_name: '東京本社',
         created_at: '2023-01-01T00:00:00Z',
         updated_at: '2023-01-01T00:00:00Z',
       }
@@ -232,6 +250,8 @@ describe('useDepartmentEditStore', () => {
         code: 0,
         name: '',
         abbreviation: '',
+        locationId: 0,
+        locationName: '',
         createdAt: '',
         updatedAt: '',
       })
