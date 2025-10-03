@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { initialDepartmentFormData } from '@/stores/departments/edit'
 import type { DepartmentData } from '@/stores/departments/types'
+
 const formData = defineModel<DepartmentData>({
   default: {
     ...initialDepartmentFormData,
@@ -47,15 +48,7 @@ const handleSubmit = () => {
         placeholder="例: 略称1"
         class="lg:col-span-2 lg:border-l lg:border-r border-t border-b"
       />
-      <UiFormRowTextField
-        v-model="formData.branchName"
-        :required="true"
-        :full-width="true"
-        label="拠点名"
-        tooltip="拠点名を入力"
-        placeholder="例: 東京支社"
-        class="lg:col-span-2 lg:border-l lg:border-r border-t border-b"
-      />
+
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
           >キャンセル</v-btn
