@@ -1,0 +1,80 @@
+export const DEBIT_CSV_TABLE_HEADERS = [
+  {
+    title: 'オーダーID',
+    value: 'orderCode',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '工事名',
+    value: 'orderName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '支払先名',
+    value: 'supplierName',
+    sortable: true,
+    headerProps: {
+      class: '!bg-primary-light !border-l border-gray-300 !border-separate',
+    },
+    cellProps: { class: '!border-l border-gray-300 !border-separate' },
+  },
+  {
+    title: '適格事業者番号',
+    value: 'qualifiedBusinessNumber',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '科目名',
+    value: 'categoryName',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '支払金額(税別)',
+    value: 'amountPreTax',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '支払金額(税込)',
+    value: 'amountWithTax',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '課税区分',
+    value: 'taxCategory',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '税率',
+    value: 'taxRate',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '計上日',
+    value: 'recordingDate',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '支払予定日',
+    value: 'expectedDate',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+  {
+    title: '備考',
+    value: 'remarks',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light' },
+  },
+] as const

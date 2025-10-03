@@ -26,7 +26,12 @@ const fetchForecastList = async () => {
   fetching.value = true
   try {
     const query = router.currentRoute.value.query
-    await fetchMaterials(query)
+
+    if (Object.keys(query).length === 0) {
+      materialStore.materials = { ...initialMaterialFormData }
+    } else {
+      await fetchMaterials(query)
+    }
   } catch (err) {
     handleApiError(err, '原材料情報取得に失敗しました。')
   } finally {

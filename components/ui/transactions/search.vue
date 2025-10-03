@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import {
-  IS_SB_RELATED_TYPE_OPTIONS,
-  PAYMENT_METHOD_OPTIONS,
-} from '@/constants/transactions/search'
+import { IS_SB_RELATED_TYPE_OPTIONS } from '@/constants/transactions/search'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
 type Items = {
@@ -36,7 +33,6 @@ const searchConditions = defineModel<SearchConditions>({
     debitsDate: '',
     amountMin: null,
     amountMax: null,
-    paymentMethod: null,
     remarks: '',
   },
 })
@@ -64,7 +60,6 @@ const resetForm = () => {
   searchConditions.value.debitsDate = ''
   searchConditions.value.amountMin = null
   searchConditions.value.amountMax = null
-  searchConditions.value.paymentMethod = null
   searchConditions.value.remarks = ''
 }
 </script>
@@ -233,16 +228,7 @@ const resetForm = () => {
           />
         </v-col>
 
-        <!-- 支払方法 -->
-        <v-col cols="12" md="3">
-          <UiFormSelect
-            v-model="searchConditions.paymentMethod"
-            label="支払方法"
-            tooltip="支払方法を選択してください。"
-            :items="PAYMENT_METHOD_OPTIONS"
-            placeholder="支払方法を選択"
-          />
-        </v-col>
+        <!-- 支払方法: 削除済 -->
       </template>
 
       <!-- 備考 -->

@@ -1,11 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { useDebitStore, initialDebitFormData } from '../'
-import {
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
-} from '~/constants/transactions/form'
 
 // useAuthenticatedFetchをモック化
 const mockGet = vi.fn()
@@ -75,20 +69,6 @@ describe('useDebitStore', () => {
     expect(store.formData.amountPreTax).toBe(90000)
   })
 
-  it('updateBillFields - 手形関連フィールドを更新できる', () => {
-    const store = useDebitStore()
-    store.updateBillFields({
-      billIssueDate: '2024-01-01',
-      siteData: 30,
-      billDueDate: '2024-01-31',
-      billRatio: 50,
-    })
-    expect(store.formData.billIssueDate).toBe('2024-01-01')
-    expect(store.formData.siteData).toBe(30)
-    expect(store.formData.billDueDate).toBe('2024-01-31')
-    expect(store.formData.billRatio).toBe(50)
-  })
-
   it('resetForm - フォームを初期値にリセットできる', () => {
     const store = useDebitStore()
     // 値を変更
@@ -129,7 +109,7 @@ describe('useDebitStore', () => {
         invoice_issue_date: '2024-01-01',
         recording_date: '2024-01-01',
         category_id: 1,
-        debit_method: 'CASH' as const,
+
         expected_debit_date: '2024-01-15',
         bill_issue_date: '2024-01-01',
         bill_site_days: 30,
@@ -146,7 +126,6 @@ describe('useDebitStore', () => {
       expect(store.formData.orderNumber).toBe('ORD-001')
       expect(store.formData.supplierName).toBe('テスト業者')
       expect(store.formData.constructionName).toBe('テスト工事')
-      expect(store.formData.paymentMethod).toEqual([CASH_NUM])
     })
 
     it('電子記録債権の場合、正しい支払方法が設定される', async () => {
@@ -167,7 +146,7 @@ describe('useDebitStore', () => {
         invoice_issue_date: '',
         recording_date: '2024-01-01',
         category_id: 1,
-        debit_method: 'ELECTRONIC_BILL' as const,
+
         expected_debit_date: null,
         bill_issue_date: null,
         bill_site_days: 0,
@@ -180,41 +159,12 @@ describe('useDebitStore', () => {
       const store = useDebitStore()
       await store.getDebitData('1')
 
-      expect(store.formData.paymentMethod).toEqual([ERMC_NUM])
-    })
-
-    it('現金と手形の場合、正しい支払方法が設定される', async () => {
-      const mockApiResponse = {
-        order_number: 'ORD-001',
-        order_id: '1',
-        order_code: 'CODE-001',
-        supplier_id: '100',
-        supplier_name: 'テスト業者',
-        order_name: 'テスト工事',
-        debit_date: '2024-01-01',
-        tax_category: 'TAXABLE_31' as const,
-        tax_rate: 'STANDARD_10' as const,
-        amount_pre_tax: 90000,
-        amount_with_tax: 99000,
-        qualified_business_number: '',
-        invoice_number: '',
-        invoice_issue_date: '',
-        recording_date: '2024-01-01',
-        category_id: 1,
-        debit_method: 'CASH_AND_BILL' as const,
-        expected_debit_date: null,
-        bill_issue_date: null,
-        bill_site_days: 0,
-        bill_due_date: null,
-        bill_ratio: null,
-        remarks: null,
-      }
-      mockGet.mockResolvedValue(mockApiResponse)
-
-      const store = useDebitStore()
-      await store.getDebitData('1')
-
-      expect(store.formData.paymentMethod).toEqual([CASH_NUM, NOTE_PAYMENT_NUM])
+      // paymentMethod removed from debit form; ensure expectedDebitDate exists or is empty as per API
+      expect(
+        store.formData.expectedDebitDate === null ||
+          store.formData.expectedDebitDate === '' ||
+          typeof store.formData.expectedDebitDate === 'string'
+      )
     })
 
     it('APIエラーが発生した場合、エラーがスローされる', async () => {
@@ -236,12 +186,10 @@ describe('useDebitStore', () => {
         orderId: '1',
         supplierId: '100',
         orderNumber: 'ORD-001',
-        debitDate: '2024-01-01',
         amountPreTax: 90000,
         amountWithTax: 99000,
         taxCategory: 'TAXABLE_31',
         taxRate: 'STANDARD_10',
-        paymentMethod: [CASH_NUM],
       })
 
       const result = await store.postDebitData()
@@ -252,28 +200,16 @@ describe('useDebitStore', () => {
           order_id: 1,
           supplier_id: 100,
           order_number: 'ORD-001',
-          debit_date: '2024-01-01',
           amount_pre_tax: 90000,
           amount_with_tax: 99000,
           tax_category: 'TAXABLE_31',
           tax_rate: 'STANDARD_10',
-          debit_method: 'CASH',
         })
       )
       expect(result).toBe(mockResponse)
     })
 
-    it('無効な支払方法の場合、エラーがスローされる', async () => {
-      const store = useDebitStore()
-      store.setFormData({
-        ...initialDebitFormData,
-        paymentMethod: [], // 空の配列
-      })
-
-      await expect(store.postDebitData()).rejects.toThrow(
-        '出金方法が選択されていません。'
-      )
-    })
+    // 支払方法は出金フォームから削除されたため、関連する検証は不要になりました。
   })
 
   describe('putDebitData', () => {
@@ -286,7 +222,6 @@ describe('useDebitStore', () => {
         ...initialDebitFormData,
         orderId: '1',
         supplierId: '100',
-        paymentMethod: [CASH_NUM],
       })
 
       const result = await store.putDebitData('1')

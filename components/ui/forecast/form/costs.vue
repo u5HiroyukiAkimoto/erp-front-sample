@@ -2,6 +2,10 @@
 import type { CostData } from '@/stores/forecast/types'
 import { initialCostFormData } from '@/stores/forecast/'
 
+const props = defineProps<{
+  noEditable?: boolean
+}>()
+
 const costs = defineModel<CostData>({
   default: {
     ...initialCostFormData,
@@ -91,6 +95,7 @@ const costs = defineModel<CostData>({
             <v-text-field
               v-model="costs.laborCost"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
@@ -104,6 +109,7 @@ const costs = defineModel<CostData>({
             <v-text-field
               v-model="costs.expensesCost"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
@@ -145,6 +151,7 @@ const costs = defineModel<CostData>({
             <v-text-field
               v-model="costs.laborEndWip"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
@@ -158,6 +165,7 @@ const costs = defineModel<CostData>({
             <v-text-field
               v-model="costs.expensesEndWip"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
