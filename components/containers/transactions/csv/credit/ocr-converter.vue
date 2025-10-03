@@ -1,12 +1,19 @@
 <script setup lang="ts">
-import type { ConvertedCreditData, OcrConversionResponse } from '~/types/ocr'
+import type { OcrCreditConversionRecord } from '~/types/ocr'
 import dayjs from 'dayjs'
 
 const fileData = ref<File[]>([])
 const errorMessage = ref('')
 const isConverting = ref(false)
 const showResultDialog = ref(false)
-const conversionResult = ref<OcrConversionResponse | null>(null)
+type ConversionResultState<T> = {
+  data: T[]
+  convertedCount: number
+  errorCount: number
+}
+
+const conversionResult =
+  ref<ConversionResultState<OcrCreditConversionRecord> | null>(null)
 
 const { parseCsvFile, convertToApiFormat, exportToCsv } =
   useOcrCreditConverter()
@@ -24,6 +31,8 @@ const handleUpload = async () => {
 
   const file = fileData.value[0]
   isConverting.value = true
+  conversionResult.value = null
+  showResultDialog.value = false
 
   try {
     // 1. CSVファイルをパース
@@ -38,24 +47,36 @@ const handleUpload = async () => {
     const convertedData = convertToApiFormat(ocrRows)
 
     // 3. APIに送信して変換 (サーバー側で検証・変換処理)
+    const requestedCount = convertedData.length
     const response = await convertCreditOcr(convertedData)
 
-    // 4. APIから返却された変換済みデータを保存して表示
-    conversionResult.value = response
-    showResultDialog.value = true
+    if (Array.isArray(response)) {
+      const convertedCount = response.length
+      const errorCount = Math.max(requestedCount - convertedCount, 0)
 
-    if (response.error_count === 0) {
-      showSuccess(
-        `入金OCRデータの変換が完了しました。(${response.converted_count}件)`
-      )
+      conversionResult.value = {
+        data: response,
+        convertedCount,
+        errorCount,
+      }
+      showResultDialog.value = true
+
+      if (errorCount === 0) {
+        showSuccess(`入金OCRデータの変換が完了しました。(${convertedCount}件)`)
+      } else {
+        showError(
+          `変換が完了しましたが、一部エラーがあります。成功: ${convertedCount}件 / エラー: ${errorCount}件`
+        )
+      }
+
+      // ファイルをクリア
+      fileData.value = []
     } else {
-      showError(
-        `変換が完了しましたが、一部エラーがあります。成功: ${response.converted_count}件 / エラー: ${response.error_count}件`
-      )
+      const apiErrorMessage = response.code
+        ? `${response.message} (コード: ${response.code})`
+        : response.message
+      showError(apiErrorMessage)
     }
-
-    // ファイルをクリア
-    fileData.value = []
   } catch (err) {
     handleApiError(err, '入金OCRデータの変換中にエラーが発生しました。')
   } finally {
@@ -69,7 +90,7 @@ const handleDownload = () => {
   const timestamp = dayjs().format('YYYYMMDD_HHmmss')
   const filename = `入金OCR変換結果_${timestamp}.csv`
 
-  exportToCsv(conversionResult.value.data as ConvertedCreditData[], filename)
+  exportToCsv(conversionResult.value.data, filename)
 
   showSuccess('CSVファイルをダウンロードしました。')
 }
@@ -92,8 +113,8 @@ const handleCloseDialog = () => {
     v-if="showResultDialog && conversionResult"
     type="credit"
     :data="conversionResult.data"
-    :converted-count="conversionResult.converted_count"
-    :error-count="conversionResult.error_count"
+    :converted-count="conversionResult.convertedCount"
+    :error-count="conversionResult.errorCount"
     @download="handleDownload"
     @close="handleCloseDialog"
   />

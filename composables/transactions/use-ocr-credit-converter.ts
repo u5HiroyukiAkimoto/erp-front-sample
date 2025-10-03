@@ -1,4 +1,8 @@
-import type { OcrCreditCsvRow, ConvertedCreditData } from '~/types/ocr'
+import type {
+  OcrCreditCsvRow,
+  OcrCreditPayload,
+  OcrCreditConversionRecord,
+} from '~/types/ocr'
 
 /**
  * OCR入金CSVをパースしてJSON形式に変換するComposable
@@ -78,9 +82,7 @@ export const useOcrCreditConverter = () => {
   /**
    * OCRデータをAPI送信用のJSON形式に変換
    */
-  const convertToApiFormat = (
-    rows: OcrCreditCsvRow[]
-  ): ConvertedCreditData[] => {
+  const convertToApiFormat = (rows: OcrCreditCsvRow[]): OcrCreditPayload[] => {
     return rows.map((row) => {
       // 数値変換ヘルパー
       const toNumber = (value: string): number | null => {
@@ -147,71 +149,75 @@ export const useOcrCreditConverter = () => {
   /**
    * 変換結果をCSVにエクスポート
    */
-  const exportToCsv = (data: ConvertedCreditData[], filename: string) => {
+  const exportToCsv = (data: OcrCreditConversionRecord[], filename: string) => {
     const headers = [
-      '注文書番号',
-      'オーダーID',
-      '枝番号',
-      '取引先コード',
-      '請求の種別',
-      '税率',
-      '請求金額(税込)',
-      '請求金額(税別)',
-      '中間金内未成受入相当額(税込)',
-      '中間金内未成受入相当額(税別)',
-      '中間金内完成出来高相当額(税込)',
-      '中間金内完成出来高相当額(税別)',
-      '科目名',
-      '入金方法',
-      'でんさい/手形比率',
-      '現金振込額(税込)',
-      '現金振込額(税別)',
-      'でんさい/手形振込額(税込)',
-      'でんさい/手形振込額(税別)',
-      '現金入金予定日',
-      '現金入金確認日',
-      'でんさい/手形 発生日',
-      'でんさい/手形 サイト日数',
-      'でんさい/手形 支払期日',
-      'でんさい/手形 入金確認日',
-      '請求書発行日',
-      '請求書番号',
-      '計上日',
-      '検収日',
-      '備考',
+      'order_code',
+      'order_number',
+      'branch_code',
+      'recording_date',
+      'acceptance_date',
+      'remarks',
+      'supplier_code',
+      'category',
+      'tax_category',
+      'tax_rate',
+      'qualified_business_number',
+      'amount_pre_tax',
+      'amount_with_tax',
+      'interim_wip_received_with_tax',
+      'interim_wip_received_pre_tax',
+      'interim_completed_work_with_tax',
+      'interim_completed_work_pre_tax',
+      'credit_method',
+      'credit_date',
+      'expected_credit_date',
+      'cash_amount_pre_tax',
+      'cash_amount_with_tax',
+      'bill_site_days',
+      'bill_ratio',
+      'bill_issue_date',
+      'bill_due_date',
+      'bill_credit_date',
+      'bill_amount_pre_tax',
+      'bill_amount_with_tax',
+      'invoice_type',
+      'invoice_number',
+      'invoice_date',
     ]
 
     const rows = data.map((item) => [
+      item.order_code,
       item.order_number,
-      item.order_id,
-      item.branch_number ?? '',
+      item.branch_code ?? '',
+      item.recording_date ?? '',
+      item.acceptance_date ?? '',
+      item.remarks ?? '',
       item.supplier_code,
-      item.invoice_type,
-      item.tax_rate,
-      item.invoice_amount_with_tax ?? '',
-      item.invoice_amount_pre_tax ?? '',
+      item.category ?? '',
+      item.tax_category ?? '',
+      item.tax_rate ?? '',
+      item.qualified_business_number ?? '',
+      item.amount_pre_tax ?? '',
+      item.amount_with_tax ?? '',
       item.interim_wip_received_with_tax ?? '',
       item.interim_wip_received_pre_tax ?? '',
       item.interim_completed_work_with_tax ?? '',
       item.interim_completed_work_pre_tax ?? '',
-      item.account_name ?? '',
-      item.payment_method,
-      item.electronic_bill_ratio ?? '',
-      item.cash_transfer_amount_with_tax ?? '',
-      item.cash_transfer_amount_pre_tax ?? '',
-      item.electronic_bill_amount_with_tax ?? '',
-      item.electronic_bill_amount_pre_tax ?? '',
-      item.cash_payment_scheduled_date ?? '',
-      item.cash_payment_confirmed_date ?? '',
-      item.electronic_bill_issue_date ?? '',
-      item.electronic_bill_site_days ?? '',
-      item.electronic_bill_due_date ?? '',
-      item.electronic_bill_payment_confirmed_date ?? '',
-      item.invoice_issue_date ?? '',
+      item.credit_method ?? '',
+      item.credit_date ?? '',
+      item.expected_credit_date ?? '',
+      item.cash_amount_pre_tax ?? '',
+      item.cash_amount_with_tax ?? '',
+      item.bill_site_days ?? '',
+      item.bill_ratio ?? '',
+      item.bill_issue_date ?? '',
+      item.bill_due_date ?? '',
+      item.bill_credit_date ?? '',
+      item.bill_amount_pre_tax ?? '',
+      item.bill_amount_with_tax ?? '',
+      item.invoice_type ?? '',
       item.invoice_number ?? '',
-      item.recording_date ?? '',
-      item.acceptance_date ?? '',
-      item.remarks ?? '',
+      item.invoice_date ?? '',
     ])
 
     const csvContent = [headers, ...rows]

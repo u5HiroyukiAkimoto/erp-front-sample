@@ -1,4 +1,8 @@
-import type { OcrDebitCsvRow, ConvertedDebitData } from '~/types/ocr'
+import type {
+  OcrDebitCsvRow,
+  OcrDebitPayload,
+  OcrDebitConversionRecord,
+} from '~/types/ocr'
 
 /**
  * OCR出金CSVをパースしてJSON形式に変換するComposable
@@ -78,7 +82,7 @@ export const useOcrDebitConverter = () => {
   /**
    * OCRデータをAPI送信用のJSON形式に変換
    */
-  const convertToApiFormat = (rows: OcrDebitCsvRow[]): ConvertedDebitData[] => {
+  const convertToApiFormat = (rows: OcrDebitCsvRow[]): OcrDebitPayload[] => {
     return rows.map((row) => {
       // 数値変換ヘルパー
       const toNumber = (value: string): number | null => {
@@ -121,32 +125,38 @@ export const useOcrDebitConverter = () => {
   /**
    * 変換結果をCSVにエクスポート
    */
-  const exportToCsv = (data: ConvertedDebitData[], filename: string) => {
+  const exportToCsv = (data: OcrDebitConversionRecord[], filename: string) => {
     const headers = [
-      '注文書番号',
-      'オーダーID',
-      '取引先コード',
-      '科目名',
-      '税率',
-      '支払金額(税込)',
-      '支払金額(税別)',
-      '請求書番号',
-      '計上日',
-      '現金支払予定日',
-      '備考',
+      'order_code',
+      'order_number',
+      'supplier_code',
+      'category',
+      'amount_pre_tax',
+      'amount_with_tax',
+      'tax_category',
+      'tax_rate',
+      'qualified_business_number',
+      'invoice_number',
+      'invoice_issue_date',
+      'recording_date',
+      'expected_debit_date',
+      'remarks',
     ]
 
     const rows = data.map((item) => [
+      item.order_code,
       item.order_number,
-      item.order_id,
       item.supplier_code,
-      item.account_name,
-      item.tax_rate,
-      item.invoice_amount_with_tax ?? '',
-      item.invoice_amount_pre_tax ?? '',
+      item.category ?? '',
+      item.amount_pre_tax ?? '',
+      item.amount_with_tax ?? '',
+      item.tax_category ?? '',
+      item.tax_rate ?? '',
+      item.qualified_business_number ?? '',
       item.invoice_number ?? '',
+      item.invoice_issue_date ?? '',
       item.recording_date ?? '',
-      item.cash_payment_scheduled_date ?? '',
+      item.expected_debit_date ?? '',
       item.remarks ?? '',
     ])
 

@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import type { ConvertedCreditData, ConvertedDebitData } from '~/types/ocr'
+import type {
+  OcrCreditConversionRecord,
+  OcrDebitConversionRecord,
+} from '~/types/ocr'
 
 interface Props {
   type: 'credit' | 'debit'
-  data: ConvertedCreditData[] | ConvertedDebitData[]
+  data: OcrCreditConversionRecord[] | OcrDebitConversionRecord[]
   convertedCount: number
   errorCount: number
 }

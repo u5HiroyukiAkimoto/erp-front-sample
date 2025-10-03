@@ -61,7 +61,7 @@ export interface OcrDebitCsvRow {
 }
 
 // API送信用の入金データ
-export interface ConvertedCreditData {
+export interface OcrCreditPayload {
   order_number: string
   order_id: string
   branch_number: string | null
@@ -95,7 +95,7 @@ export interface ConvertedCreditData {
 }
 
 // API送信用の出金データ
-export interface ConvertedDebitData {
+export interface OcrDebitPayload {
   order_number: string
   order_id: string
   supplier_code: string
@@ -109,16 +109,72 @@ export interface ConvertedDebitData {
   remarks: string | null
 }
 
-// API変換レスポンス
-export interface OcrConversionResponse {
-  success: boolean
-  message: string
-  converted_count: number
-  error_count: number
-  data: ConvertedCreditData[] | ConvertedDebitData[]
-  errors?: Array<{
-    row: number
-    field: string
-    message: string
-  }>
+// API変換結果（入金）
+export interface OcrCreditConversionRecord {
+  order_code: string
+  order_number: string
+  branch_code: string | null
+  recording_date: string | null
+  acceptance_date: string | null
+  remarks: string | null
+  supplier_code: string
+  category: string | null
+  tax_category: string | null
+  tax_rate: string | null
+  qualified_business_number: string | null
+  amount_pre_tax: number | null
+  amount_with_tax: number | null
+  interim_wip_received_with_tax: number | null
+  interim_wip_received_pre_tax: number | null
+  interim_completed_work_with_tax: number | null
+  interim_completed_work_pre_tax: number | null
+  credit_method: string | null
+  credit_date: string | null
+  expected_credit_date: string | null
+  cash_amount_pre_tax: number | null
+  cash_amount_with_tax: number | null
+  bill_site_days: number | null
+  bill_ratio: number | null
+  bill_issue_date: string | null
+  bill_due_date: string | null
+  bill_credit_date: string | null
+  bill_amount_pre_tax: number | null
+  bill_amount_with_tax: number | null
+  invoice_type: string | null
+  invoice_number: string | null
+  invoice_date: string | null
 }
+
+// API変換結果（出金）
+export interface OcrDebitConversionRecord {
+  order_code: string
+  order_number: string
+  supplier_code: string
+  category: string | null
+  amount_pre_tax: number | null
+  amount_with_tax: number | null
+  tax_category: string | null
+  tax_rate: string | null
+  qualified_business_number: string | null
+  invoice_number: string | null
+  invoice_issue_date: string | null
+  recording_date: string | null
+  expected_debit_date: string | null
+  remarks: string | null
+}
+
+export interface OcrConversionErrorResponse {
+  code: string
+  message: string
+}
+
+export type OcrConversionSuccessResponse<T> = T[]
+
+export type OcrConversionResponse<T> =
+  | OcrConversionSuccessResponse<T>
+  | OcrConversionErrorResponse
+
+export type OcrCreditConversionResponse =
+  OcrConversionResponse<OcrCreditConversionRecord>
+export type OcrDebitConversionResponse =
+  OcrConversionResponse<OcrDebitConversionRecord>

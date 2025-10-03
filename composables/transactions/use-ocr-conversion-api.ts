@@ -1,7 +1,8 @@
 import type {
-  ConvertedCreditData,
-  ConvertedDebitData,
-  OcrConversionResponse,
+  OcrCreditConversionResponse,
+  OcrCreditPayload,
+  OcrDebitConversionResponse,
+  OcrDebitPayload,
 } from '~/types/ocr'
 
 /**
@@ -14,9 +15,9 @@ export const useOcrConversionApi = () => {
    * 入金OCRデータを変換
    */
   const convertCreditOcr = async (
-    data: ConvertedCreditData[]
-  ): Promise<OcrConversionResponse> => {
-    return await authenticatedFetch<OcrConversionResponse>(
+    data: OcrCreditPayload[]
+  ): Promise<OcrCreditConversionResponse> => {
+    return await authenticatedFetch<OcrCreditConversionResponse>(
       '/v1/credits/csv/convert',
       {
         method: 'POST',
@@ -29,9 +30,9 @@ export const useOcrConversionApi = () => {
    * 出金OCRデータを変換
    */
   const convertDebitOcr = async (
-    data: ConvertedDebitData[]
-  ): Promise<OcrConversionResponse> => {
-    return await authenticatedFetch<OcrConversionResponse>(
+    data: OcrDebitPayload[]
+  ): Promise<OcrDebitConversionResponse> => {
+    return await authenticatedFetch<OcrDebitConversionResponse>(
       '/v1/debits/csv/convert',
       {
         method: 'POST',
