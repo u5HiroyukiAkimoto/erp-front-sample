@@ -26,7 +26,7 @@ export const useTransactionSearchQuery = () => {
     'created-start': 'createdStart',
     'created-end': 'createdEnd',
     'expected-debit-date': 'debitsDate',
-    'debit-method': 'paymentMethod',
+    // 'debit-method' removed (paymentMethod not applicable for debits)
     remarks: 'remarks',
   }
 
@@ -120,7 +120,7 @@ export const useTransactionSearchQuery = () => {
     createdStart: convertToDate,
     createdEnd: convertToDate,
     debitsDate: convertToDate,
-    paymentMethod: convertToString,
+    // paymentMethod converter removed
     default: convertToString,
   } as const
 
@@ -211,7 +211,7 @@ export const useTransactionSearchQuery = () => {
       'created-start': formatDateValue(searchConditions.createdStart),
       'created-end': formatDateValue(searchConditions.createdEnd),
       'expected-debit-date': formatDateValue(searchConditions.debitsDate),
-      'debit-method': searchConditions.paymentMethod || undefined,
+      // 'debit-method' removed
       remarks: searchConditions.remarks || undefined,
     }
 
@@ -247,7 +247,7 @@ export const useTransactionSearchQuery = () => {
       'expected-debit-date': formatDateValue(searchConditions.debitsDate),
       'min-amount': searchConditions.amountMin ?? undefined,
       'max-amount': searchConditions.amountMax ?? undefined,
-      'debit-method': searchConditions.paymentMethod ?? undefined,
+      // 'debit-method' removed
       remarks: searchConditions.remarks || undefined,
     }
   }
