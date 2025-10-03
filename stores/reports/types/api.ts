@@ -15,7 +15,7 @@ export type GetReportsApiResponse = {
   profit_margin: number // 利益率
   is_done: boolean // 完了フラグ
   remarks: string // 備考
-  expected_acceptance_date: string // 検収予定日
+  expected_acceptance_date: string // 検収予定月
   created_at: string // 作成日時
   updated_at: string // 更新日時
 }

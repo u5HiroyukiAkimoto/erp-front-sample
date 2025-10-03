@@ -84,7 +84,7 @@ export const REPORTS_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
   {
-    title: '検収予定日',
+    title: '検収予定月',
     value: 'scheduledInspectionDate',
     sortable: true,
     headerProps: { class: '!bg-primary-ldark' },
