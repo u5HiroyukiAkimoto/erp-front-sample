@@ -30,18 +30,5 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="mb-4 flex justify-end">
-    <v-text-field
-      v-model="searchKeyword"
-      label="取引先名で検索"
-      clearable
-      hide-details
-      density="comfortable"
-      variant="outlined"
-      prepend-inner-icon="mdi-magnify"
-      class="max-w-sm"
-    />
-  </div>
-
   <UiSuppliersTable :items="filteredSuppliers" :loading="fetching" />
 </template>
