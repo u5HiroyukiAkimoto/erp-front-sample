@@ -15,6 +15,9 @@ export type ReportsData = {
   materialCost: number // 材料費 当月発生
   materialCumulative: number // 材料費 累計
   materialUnpaid: number // 材料費 未払
+  projectId: number
+  projectCode: string
+  projectName: string
   recordingDate: string // 計上日
   profitMargin: number // 利益率
   isDone: boolean // 完了フラグ

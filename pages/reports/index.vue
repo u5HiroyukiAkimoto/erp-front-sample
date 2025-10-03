@@ -33,14 +33,22 @@ const fetchReportList = async () => {
 </script>
 
 <template>
+  <div class="flex justify-end items-center gap-2 mb-4">
+    <ContainersReportsCsvDownload />
+  </div>
+
   <div class="mb-4">
     <ContainersReportsSearch v-model="fetching" />
   </div>
 
-  <div class="mb-12">
+  <div class="mb-4">
     <ContainersReportsTable :loading="fetching" />
   </div>
   <div class="mb-4 text-right">
     <ContainersReportsButtons v-model:loading="fetching" />
+  </div>
+
+  <div class="mb-4">
+    <ContainersReportsResult />
   </div>
 </template>
