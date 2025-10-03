@@ -70,7 +70,7 @@ export const initialAdjustmentFormData: AdjustmentData = {
 }
 
 export const useForecastStore = defineStore('forecast', () => {
-  const { get, post, put } = useAuthenticatedFetch()
+  const { get, put } = useAuthenticatedFetch()
   const costs = ref<CostData>({ ...initialCostFormData })
   const outsourcings = ref<OutsourcingData>({ ...initialOutsourcingFormData })
   const adjustments = ref<AdjustmentData>({ ...initialAdjustmentFormData })
@@ -169,7 +169,9 @@ export const useForecastStore = defineStore('forecast', () => {
       { params: query }
     )
 
-    if (!responseAdjustment.length) return
+    if (!responseAdjustment.length) {
+      throw new Error('原価予測データが存在しません')
+    }
 
     const adjustment = responseAdjustment[0]
 
@@ -200,16 +202,6 @@ export const useForecastStore = defineStore('forecast', () => {
     await put(`/v1/cost-predictions/${costId}`, costData)
   }
 
-  const createForecastsAdjustment = async (costDepartmentId: number) => {
-    const adjustmentData: CreateAdjustmentRequest = {
-      department_id: costDepartmentId.toString(),
-      recording_date: '2025-09-30',
-      amount: Number(adjustments.value.amount),
-      remarks: adjustments.value.remarks,
-    }
-    await post('/v1/inventory-adjustments', adjustmentData)
-  }
-
   const updateForecastsAdjustment = async (adjustmentId: number) => {
     if (adjustmentId <= 0) return
 
@@ -228,7 +220,6 @@ export const useForecastStore = defineStore('forecast', () => {
     validationCosts,
     fetchForecastsCost,
     fetchForecastsOutsourcing,
-    createForecastsAdjustment,
     fetchForecastsAdjustment,
     updateForecastsCost,
     updateForecastsAdjustment,

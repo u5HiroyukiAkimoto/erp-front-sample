@@ -69,13 +69,6 @@ export type UpdateCostRequest = {
   expenses_end_wip: number // 経費費：月末仕掛工事高
 }
 
-export type CreateAdjustmentRequest = {
-  department_id: string // 部門ID
-  recording_date: string // 計上日
-  amount: number // 金額
-  remarks: string // 備考
-}
-
 export type UpdateAdjustmentRequest = {
   amount: number // 金額
   remarks: string // 備考

@@ -8,11 +8,7 @@ const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
 
 const forecastStore = useForecastStore()
-const {
-  updateForecastsCost,
-  createForecastsAdjustment,
-  updateForecastsAdjustment,
-} = forecastStore
+const { updateForecastsCost, updateForecastsAdjustment } = forecastStore
 const { costs, outsourcings, adjustments, validationCosts } =
   storeToRefs(forecastStore)
 
@@ -34,11 +30,9 @@ const onSubmit = async () => {
 
   try {
     isSubmitting.value = true
-    console.log(adjustments.value.id)
+
     await Promise.all([
-      adjustments.value.id > 0
-        ? updateForecastsAdjustment(adjustments.value.id)
-        : createForecastsAdjustment(costs.value.departmentId), // department id
+      updateForecastsAdjustment(adjustments.value.id),
       updateForecastsCost(costs.value.id),
     ])
     showSuccess('原価予測を更新しました')
