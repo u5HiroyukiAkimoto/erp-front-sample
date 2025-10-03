@@ -14,10 +14,7 @@ import type {
 type Props = {
   isEditable: boolean
 }
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
+const props = defineProps<Props>()
 const { isEditable } = toRefs(props)
 
 type Emit = {

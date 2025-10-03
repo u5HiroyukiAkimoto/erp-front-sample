@@ -30,7 +30,7 @@ describe('useTransactionStore', () => {
     vi.clearAllMocks()
   })
 
-  const mockCreditResponse: GetCreditApiResponse[] = [
+  const mockCreditResponse: Partial<GetCreditApiResponse>[] = [
     {
       id: '1',
       department_id: 1,
@@ -62,7 +62,7 @@ describe('useTransactionStore', () => {
       invoice_date: '2024-01-01',
       acceptance_date: '2024-01-01',
       expected_credit_date: '2024-01-15',
-      invoice_type: 'INTERIM',
+      invoice_type_id: 2,
       credit_method: 'CASH',
       bill_issue_date: null,
       bill_site_days: null,
@@ -80,7 +80,7 @@ describe('useTransactionStore', () => {
     },
   ]
 
-  const mockDebitResponse: GetDebitApiResponse[] = [
+  const mockDebitResponse: Partial<GetDebitApiResponse>[] = [
     {
       id: '1',
       department_id: 1,
@@ -106,11 +106,9 @@ describe('useTransactionStore', () => {
       tax_rate: 'STANDARD_10',
       recording_date: '2024-01-01',
       order_number: 'ON001',
-      debit_date: '2024-01-01',
       invoice_issue_date: '2024-01-01',
       invoice_number: 'INV001',
       expected_debit_date: '2024-01-15',
-      debit_method: 'CASH',
       bill_issue_date: '2024-01-01',
       bill_site_days: 30,
       bill_due_date: '2024-01-31',

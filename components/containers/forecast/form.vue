@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { handleApiError } = useApiErrorHandling()
 const { validateForecastData } = useForecastValidation()
+const { isTwoMonthsBefore } = useForecastEditingPeriod()
+
 const snackbarStore = useSnackbarStore()
 const { showSuccess, showError } = snackbarStore
 const isSubmitting = ref(false)
@@ -41,18 +43,39 @@ const onSubmit = async () => {
 <template>
   <UiLoading :is-fetching="apiFetching" />
   <form @submit.prevent="onSubmit">
+    <div class="mb-4">
+      <v-alert
+        v-if="isTwoMonthsBefore(costs.recordingDate)"
+        type="warning"
+        variant="tonal"
+      >
+        閲覧のみのデータです。
+      </v-alert>
+    </div>
+
     <div class="mb-6">
-      <UiForecastFormCosts v-model="costs" :loading="apiFetching" />
+      <UiForecastFormCosts
+        v-model="costs"
+        :no-editable="isTwoMonthsBefore(costs.recordingDate)"
+        :loading="apiFetching"
+      />
+    </div>
+
+    <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
+      <div class="mb-6">
+        <UiForecastFormMaterials v-model="materials" />
+      </div>
+
+      <div class="mb-6">
+        <UiForecastFormOutsourcings v-model="outsourcings" />
+      </div>
     </div>
   </form>
 
-  <div class="flex-col lg:grid lg:grid-cols-2 gap-10">
-    <UiForecastFormMaterials v-model="materials" />
-
-    <UiForecastFormOutsourcings v-model="outsourcings" />
-  </div>
-
-  <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+  <div
+    v-if="!isTwoMonthsBefore(costs.recordingDate)"
+    class="lg:col-span-2 flex gap-10 my-10 justify-center"
+  >
     <v-btn
       :disabled="validationCosts || apiFetching"
       color="primaryDark"
