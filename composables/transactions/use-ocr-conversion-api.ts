@@ -17,7 +17,7 @@ export const useOcrConversionApi = () => {
     data: ConvertedCreditData[]
   ): Promise<OcrConversionResponse> => {
     return await authenticatedFetch<OcrConversionResponse>(
-      '/credits/csv/convert',
+      '/v1/credits/csv/convert',
       {
         method: 'POST',
         body: data,
@@ -32,7 +32,7 @@ export const useOcrConversionApi = () => {
     data: ConvertedDebitData[]
   ): Promise<OcrConversionResponse> => {
     return await authenticatedFetch<OcrConversionResponse>(
-      '/debits/csv/convert',
+      '/v1/debits/csv/convert',
       {
         method: 'POST',
         body: data,
