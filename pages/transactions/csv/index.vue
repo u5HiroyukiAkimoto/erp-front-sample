@@ -39,6 +39,7 @@ const hasActiveDebitJob = computed(() =>
     grow
     class="rounded-t-md"
     selected-class="isSelected"
+    color="primaryDark"
   >
     <v-tab value="credits">入金</v-tab>
     <v-tab value="debits">出金</v-tab>
@@ -47,7 +48,7 @@ const hasActiveDebitJob = computed(() =>
   <v-tabs-window v-model="tab" class="border border-gray-light rounded-b-md">
     <v-tabs-window-item value="credits" class="m-2 p-2">
       <!-- OCR変換機能 -->
-      <div class="mb-4">
+      <div class="mt-4">
         <ContainersTransactionsCsvCreditOcrConverter />
       </div>
 
@@ -71,7 +72,7 @@ const hasActiveDebitJob = computed(() =>
 
     <v-tabs-window-item value="debits" class="m-2 p-2">
       <!-- OCR変換機能 -->
-      <div class="mb-4">
+      <div class="mt-4">
         <ContainersTransactionsCsvDebitOcrConverter />
       </div>
 
