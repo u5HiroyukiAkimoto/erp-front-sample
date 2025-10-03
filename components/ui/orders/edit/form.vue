@@ -99,6 +99,13 @@ const handleSubmit = () => {
         class="lg:border-r border-t border-b"
       />
 
+      <UiFormRowCheckbox
+        v-model="formData.isInventory"
+        label="在庫用オーダーフラグ"
+        tooltip="在庫用かどうかを示します"
+        class="lg:border-r border-t border-b"
+      />
+
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn color="gray" @click="emit('cancel')">キャンセル</v-btn>
         <v-btn color="primaryDark" type="submit">

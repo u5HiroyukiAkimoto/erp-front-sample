@@ -1,32 +1,17 @@
 <script setup lang="ts">
-type Option = {
-  value: string | number
-  label: string
-  active?: boolean // 活性非活性制御
-}
-
 type Props = {
   label: string
   tooltip?: string
-  options: readonly Option[]
   required?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const { label, tooltip, required } = withDefaults(defineProps<Props>(), {
   tooltip: '',
-  options: () => [],
   required: false,
 })
 
-const { required } = toRefs(props)
-
-// 複数選択可能なので配列で管理
-const modelValue = defineModel<string | number[]>()
-const rules = [
-  (value: string | number[]) => {
-    return required.value ? value.length > 0 || '必須項目です' : true
-  },
-]
+// boolean 専用
+const modelValue = defineModel<boolean>({ default: false })
 </script>
 
 <template>
@@ -46,7 +31,6 @@ const rules = [
           </template>
         </v-tooltip>
       </div>
-
       <font-awesome-icon
         v-if="required"
         :icon="['fas', 'asterisk']"
@@ -55,24 +39,14 @@ const rules = [
     </div>
 
     <div class="p-2 flex items-center col-span-2">
-      <v-checkbox-btn
-        v-for="option in options"
-        :key="option.value"
+      <v-checkbox
         v-model="modelValue"
-        :value="option.value"
-        :disabled="!option.active"
+        :true-value="true"
+        :false-value="false"
         color="primaryDark"
-        density="compact"
-        :rules
-      >
-        <template #label>
-          <span :class="{ 'line-through opacity-60': !option.active }">
-            {{ option.label }}
-          </span>
-        </template>
-      </v-checkbox-btn>
-
-      <slot />
+        density="comfortable"
+        hide-details
+      />
     </div>
   </div>
 </template>
