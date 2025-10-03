@@ -23,6 +23,11 @@ const handleSubmit = () => {
 }
 
 const TEXT_AREA_MAX_LENGTH = 512
+
+// 銀行・口座フィールドの必須条件
+const isSupplierTypeDebit = computed(
+  () => formData.value.supplierTypeId === 2 // 支払の場合
+)
 </script>
 
 <template>
@@ -62,7 +67,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.bankName"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="銀行名"
         tooltip="銀行名を入力"
         placeholder="例: 銀行名XXX"
@@ -70,7 +75,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.bankCode"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="金融機関コード"
         tooltip="金融機関コードを入力"
         placeholder="例: 金融機関コードXXX"
@@ -78,7 +83,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.branchName"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="支店名"
         tooltip="支店名を入力"
         placeholder="例: 支店名XXX"
@@ -86,7 +91,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.branchCode"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="支店コード"
         tooltip="支店コードを入力"
         placeholder="例: 支店コードXXX"
@@ -94,7 +99,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowRadio
         v-model="formData.accountType"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="口座種別"
         tooltip="口座種別を入力"
         :options="BANK_ACCOUNT_OPTIONS"
@@ -102,7 +107,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.accountNumber"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="口座番号"
         tooltip="口座番号を入力"
         placeholder="例: 口座番号XXX"
@@ -110,7 +115,7 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.accountHolderKana"
-        :required="true"
+        :required="isSupplierTypeDebit"
         label="口座名義"
         tooltip="口座名義を入力"
         placeholder="例: 口座名義XXX"
@@ -125,7 +130,6 @@ const TEXT_AREA_MAX_LENGTH = 512
       />
       <UiFormRowTextField
         v-model="formData.address"
-        :required="true"
         label="所在地"
         tooltip="所在地を入力"
         placeholder="例: 所在地XXX"
