@@ -30,7 +30,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -58,7 +58,7 @@ describe('useTransactionSearchQuery', () => {
       expect(searchConditions.value.branchCode).toBe('本社')
       expect(searchConditions.value.departmentId).toBe(1)
       expect(searchConditions.value.projectName).toBe('プロジェクトA')
-      expect(searchConditions.value.siteIds).toEqual([1,2])
+      expect(searchConditions.value.siteIds).toEqual([1, 2])
       expect(searchConditions.value.orderIds).toEqual([3, 4])
       expect(searchConditions.value.supplierId).toBe(456)
       expect(searchConditions.value.orderName).toBe('工事A')
@@ -86,7 +86,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -140,7 +140,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -174,7 +174,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdEnd: '',
         createdStart: '',
@@ -206,7 +206,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -244,7 +244,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -280,7 +280,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: 10000,
         amountMax: 50000,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: 'テスト備考',
         createdStart: new Date('2024-01-01'),
         createdEnd: new Date('2024-01-31'),
@@ -325,7 +325,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: new Date('2024-01-20'),
         amountMin: null,
         amountMax: null,
-        paymentMethod: 'CASH',
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -337,7 +337,8 @@ describe('useTransactionSearchQuery', () => {
       expect(params.get('type')).toBe('debits')
       // debitsDateはDate型のためtoString()された値になる
       expect(params.get('expected-debit-date')).toContain('2024')
-      expect(params.get('debit-method')).toBe('CASH')
+      // 出金の支払方法はフロントで廃止されたため、クエリに含めない
+      expect(params.get('debit-method')).toBe(null)
     })
 
     it('空の値や null の値は除外される', () => {
@@ -357,7 +358,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: '',
         createdEnd: '',
@@ -393,7 +394,7 @@ describe('useTransactionSearchQuery', () => {
         debitsDate: '',
         amountMin: null,
         amountMax: null,
-        paymentMethod: null,
+        // paymentMethod removed
         remarks: '',
         createdStart: new Date('2024-01-15'),
         createdEnd: new Date('2024-01-31'),

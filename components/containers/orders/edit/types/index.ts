@@ -12,7 +12,7 @@ export type OrderData = {
   managerName: string // 担当者名
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
-  acceptancePlannedMonth: string // 検収予定月
+  acceptancePlannedMonth?: string // 検収予定月
 }
 
 type BaseAutoCompleteOption = {

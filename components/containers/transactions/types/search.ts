@@ -1,5 +1,4 @@
 import type { CategoryName } from '@/components/containers/transactions/types'
-import type { PaymentCategory } from '@/stores/transactions/types/api'
 
 export type Tabs = 'all' | 'credits' | 'debits'
 
@@ -9,6 +8,7 @@ export type SearchConditions = {
   departmentId: number | null
   projectName: string
   orderIds: number[] | null
+  siteIds: number[] | null
   supplierId: number | null
   orderName: string
   recordingStart: string | Date
@@ -18,7 +18,7 @@ export type SearchConditions = {
   debitsDate: string | Date
   amountMin: number | null
   amountMax: number | null
-  paymentMethod: PaymentCategory | null
+  // paymentMethod removed for debit searches
   remarks: string
   createdStart: string | Date
   createdEnd: string | Date

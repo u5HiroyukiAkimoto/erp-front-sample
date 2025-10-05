@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const fileData = defineModel<File[]>('fileData', { default: () => [] })
 const errorMessage = defineModel<string>('errorMessage', { default: '' })
-
 const emit = defineEmits<{ upload: [] }>()
 const handleUpload = () => emit('upload')
 </script>
