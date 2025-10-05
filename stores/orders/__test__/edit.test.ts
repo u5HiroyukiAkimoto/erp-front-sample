@@ -73,7 +73,7 @@ describe('useOrderEditStore', () => {
       created_at: '2024-01-01T00:00:00Z',
       updated_at: '2024-01-02T00:00:00Z',
       expected_acceptance_date: '2024/03',
-      isInventory: true,
+      is_inventory: true,
     }
 
     it('指定されたIDのオーダーを取得できる', async () => {
@@ -124,7 +124,7 @@ describe('useOrderEditStore', () => {
         created_at: '2024-02-01T00:00:00Z',
         updated_at: '2024-02-02T00:00:00Z',
         expected_acceptance_date: '2024-03',
-        isInventory: true,
+        is_inventory: true,
       }
       mockGet.mockResolvedValue(mockResponseWithoutSiteProject)
 
