@@ -1,8 +1,20 @@
+import type { GetUploadStatusResponse } from '~/stores/types/job.ts'
+/**
+ * 工事の状態ID
+ * 1: 工事開始前
+ * 2: 進行中
+ * 3: 完了
+ * 4: 中断（保留）
+ * 5: 中止
+ */
+export type orderStatusCategory = 1 | 2 | 3 | 4 | 5 // 工事の状態ID
+
 export type OrderApiResponse = {
   id: number // オーダーID
   code: string // オーダーコード(オーダー番号)
   name: string // オーダー名(工事名)
   site_id: string // サイトコード
+  order_status_id: orderStatusCategory // 工事の状態ID
   project_name: string // プロジェクト名
   supplier_name: string // 取引先名
   credits_count: number // 入金件数
@@ -58,4 +70,11 @@ export type UpdateOrderRequestBody = {
   order_status_id: number // 工事ステータスID
   is_sb_related: boolean // SB関連フラグ
   expected_acceptance_date: string | null // 検収予定月
+}
+
+/**
+ * GET /order/csv/jobs/{job_id}/result のレスポンス型
+ */
+export type GetOrderCsvJobResultResponse = GetUploadStatusResponse & {
+  target_records: OrderApiResponse[]
 }

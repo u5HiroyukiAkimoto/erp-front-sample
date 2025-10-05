@@ -88,7 +88,7 @@ const orderCode = computed(() => {
                 color="primary-dark"
                 size="20"
               />
-              未成工事一覧
+              仕掛状況
             </h4>
           </div>
 
@@ -104,7 +104,7 @@ const orderCode = computed(() => {
             class="text-lg font-semibold text-gray-800 flex items-center gap-2"
           >
             <v-icon icon="mdi-clipboard-list" color="primary-dark" size="20" />
-            未成工事一覧 仕掛り処理後
+            仕掛繰り越し情報
           </h4>
         </div>
 
