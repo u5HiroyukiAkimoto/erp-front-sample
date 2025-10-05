@@ -98,7 +98,7 @@ describe('useOrderEditStore', () => {
         createdAt: '2024-01-01T00:00:00Z',
         updatedAt: '2024-01-02T00:00:00Z',
         acceptancePlannedMonth: '2024/03',
-        is_inventory: false,
+        isInventory: true,
       })
     })
 
@@ -146,6 +146,7 @@ describe('useOrderEditStore', () => {
         createdAt: '2024-02-01T00:00:00Z',
         updatedAt: '2024-02-02T00:00:00Z',
         acceptancePlannedMonth: '2024/03',
+        isInventory: true,
       })
     })
 
