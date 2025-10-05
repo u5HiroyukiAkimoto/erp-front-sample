@@ -98,6 +98,7 @@ describe('useOrderEditStore', () => {
         createdAt: '2024-01-01T00:00:00Z',
         updatedAt: '2024-01-02T00:00:00Z',
         acceptancePlannedMonth: '2024/03',
+        is_inventory: false,
       })
     })
 
@@ -180,6 +181,7 @@ describe('useOrderEditStore', () => {
         order_status_id: 1,
         is_sb_related: true,
         expected_acceptance_date: null,
+        is_inventory: false,
       })
     })
 
@@ -201,6 +203,7 @@ describe('useOrderEditStore', () => {
         order_status_id: 1,
         is_sb_related: false,
         expected_acceptance_date: null,
+        is_inventory: false,
       })
     })
 
@@ -235,6 +238,7 @@ describe('useOrderEditStore', () => {
         order_status_id: 2,
         is_sb_related: false,
         expected_acceptance_date: null,
+        is_inventory: false,
       })
     })
 
