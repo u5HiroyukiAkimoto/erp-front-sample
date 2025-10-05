@@ -5,6 +5,7 @@ type Props = {
   cols?: number
   col?: number
   appendText?: string
+  withBorderBottom?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -13,6 +14,7 @@ const props = withDefaults(defineProps<Props>(), {
   cols: 3,
   col: 1,
   appendText: '',
+  withBorderBottom: false,
 })
 
 const modelValue = defineModel<string | number | string[] | number[] | null>()
@@ -26,13 +28,22 @@ const valueCols = computed(() => {
 <template>
   <div
     class="text-sm grid items-center !border-gray"
-    :class="`grid-cols-${props.cols}`"
+    :class="[
+      `grid-cols-${props.cols}`,
+      props.withBorderBottom ? 'border-b' : '',
+    ]"
   >
     <div
-      class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
-      :class="`col-span-${props.col}`"
+      class="flex items-center justify-between gap-4 px-4 py-5 h-full"
+      :class="[
+        `col-span-${props.col}`,
+        props.label ? 'bg-gray-200' : 'bg-white',
+      ]"
     >
-      <div class="flex items-center bg-gray-200">
+      <div
+        class="flex items-center"
+        :class="props.label ? 'bg-gray-200' : 'bg-white'"
+      >
         <span>{{ label }}</span>
         <v-tooltip v-if="props.tooltip" location="top" :text="tooltip">
           <template #activator="{ props: tooltipProps }">

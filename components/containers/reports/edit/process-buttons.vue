@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
 const reportEditStore = useReportEditStore()
-const { hasSourceRecords, hasCompletedSourceRecords, hasProcessedRecords } =
-  storeToRefs(reportEditStore)
+const {
+  sourceRecords,
+  hasSourceRecords,
+  hasCompletedSourceRecords,
+  hasProcessedRecords,
+} = storeToRefs(reportEditStore)
 
 const route = useRoute()
 const orderId = route.params.order_id as string
@@ -14,6 +18,20 @@ const month = (route.params.month as string) || dayjs().month().toString()
 // 当月判定
 const { isCurrentMonth } = useCurrentMonthValidation()
 const isCurrentMonthData = computed(() => isCurrentMonth(year, month))
+
+const inspectionSourceRecord = computed(() => sourceRecords.value[0])
+const hasSalesAmount = computed(() => {
+  const record = inspectionSourceRecord.value
+  if (!record) return false
+  return Number(record.salesAmount ?? 0) > 0
+})
+const hasCostAccumulations = computed(() => {
+  const record = inspectionSourceRecord.value
+  if (!record) return false
+  const outsourcing = Number(record.outsourcingCumulative ?? 0)
+  const material = Number(record.materialCumulative ?? 0)
+  return outsourcing > 0 && material > 0
+})
 
 // UI コンポーネント用のリンク
 const inspectionTo = computed(
@@ -29,19 +47,32 @@ const unpaidTo = computed(
  * 2. 元レコードの検収が完了している
  */
 const disabledInspection = computed(
-  () => !hasSourceRecords.value || hasCompletedSourceRecords.value
+  () =>
+    !hasSourceRecords.value ||
+    hasCompletedSourceRecords.value ||
+    !hasSalesAmount.value ||
+    !hasCostAccumulations.value
 )
-
-// 仕掛のツールチップは元レコードがある前提で、すでに検収完了時に表示
-const showTooltipInspection = computed(() => {
-  if (!hasSourceRecords.value) return false
-  return hasCompletedSourceRecords.value
-})
 
 const tooltipTextInspection = computed(() => {
   if (hasCompletedSourceRecords.value)
     return '検収（仕掛処理）は既に完了しているため、仕掛処理はできません。'
-  return ''
+
+  const messages: string[] = []
+  if (!hasSalesAmount.value)
+    messages.push('売上が発生していないため、仕掛処理はできません。')
+  if (!hasCostAccumulations.value)
+    messages.push(
+      '外注費および材料費の累計が発生していないため、仕掛処理はできません。'
+    )
+
+  return messages.join('\n')
+})
+
+// 仕掛のツールチップは元レコードがある前提で、制御条件未満の場合に表示
+const showTooltipInspection = computed(() => {
+  if (!hasSourceRecords.value) return false
+  return tooltipTextInspection.value.length > 0
 })
 
 /**
