@@ -39,8 +39,8 @@ definePageMeta({
           color="primaryDark"
           variant="outlined"
           size="large"
-          text="取引先マスター"
-          to="/masters/suppliers"
+          text="ユーザー（社員）マスター"
+          to="/masters/employees"
         />
         <v-btn
           color="primaryDark"
@@ -53,15 +53,8 @@ definePageMeta({
           color="primaryDark"
           variant="outlined"
           size="large"
-          text="ユーザー（社員）マスター"
-          to="/masters/employees"
-        />
-        <v-btn
-          color="primaryDark"
-          variant="outlined"
-          size="large"
-          text="技術者マスター"
-          to="/masters/engineers"
+          text="取引先マスター"
+          to="/masters/suppliers"
         />
         <v-btn
           color="primaryDark"
@@ -74,8 +67,8 @@ definePageMeta({
           color="primaryDark"
           variant="outlined"
           size="large"
-          text="拠点マスター"
-          to="/masters/branches"
+          text="技術者マスター"
+          to="/masters/engineers"
         />
       </div>
     </v-card-item>
