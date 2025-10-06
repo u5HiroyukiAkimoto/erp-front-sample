@@ -106,7 +106,7 @@ const handleSubmit = () => {
         v-model="formData.isInventory"
         label="在庫用オーダーフラグ"
         tooltip="在庫用かどうかを示します"
-        class="lg:border-r border-t border-b"
+        class="lg:border-r border-b"
         :disabled="!isNewPage"
       />
 
