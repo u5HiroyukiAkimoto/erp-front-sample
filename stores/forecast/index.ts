@@ -170,8 +170,8 @@ export const useForecastStore = defineStore('forecast', () => {
     )
 
     if (!responseAdjustment.length) {
-      throw new Error('在庫棚卸差分データが存在しません')
       resetForecastsAdjustment()
+      throw new Error('在庫棚卸差分データが存在しません')
     }
 
     const adjustment = responseAdjustment[0]

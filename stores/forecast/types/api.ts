@@ -47,7 +47,7 @@ export type OutsourcingApiResponse = {
 
 // 在庫棚卸差分
 export type AdjustmentApiResponse = {
-  id: string // 外注費ID
+  id: string // 在庫棚卸差分ID
   department: {
     id: string // 部門ID
     code: string // 部門コード
