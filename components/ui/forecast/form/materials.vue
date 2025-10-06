@@ -47,6 +47,12 @@ const formData = defineModel<MaterialData>({
           class="lg:border-l lg:border-r border-t border-b"
         />
       </div>
+      <span
+        v-if="formData.stockAmount === null && formData.endAmount === null"
+        class="text-error text-sm"
+      >
+        ※原材料情報が未登録状態です
+      </span>
     </v-card-item>
   </v-card>
 </template>
