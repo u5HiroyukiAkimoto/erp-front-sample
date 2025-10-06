@@ -74,7 +74,10 @@ const onSubmit = async () => {
         <div class="mb-6">
           <UiForecastFormOutsourcings v-model="outsourcings" />
         </div>
-        <UiForecastFormAdjustment v-model="adjustments" />
+        <UiForecastFormAdjustment
+          v-model="adjustments"
+          :no-editable="isTwoMonthsBefore(costs.recordingDate)"
+        />
       </div>
     </div>
   </form>
