@@ -14,6 +14,8 @@ export const useDepartmentStore = defineStore('department', () => {
       code: department.code,
       name: department.name,
       abbreviation: department.abbreviation,
+      locationId: department.location.id,
+      locationName: department.location.name,
       createdAt: department.created_at,
       updatedAt: department.updated_at,
     }))

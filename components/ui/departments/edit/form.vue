@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { initialDepartmentFormData } from '@/stores/departments/edit'
 import type { DepartmentData } from '@/stores/departments/types'
+import type { BaseAutoCompleteOption } from '@/components/containers/transactions/types'
+
+type Props = {
+  locationOptions: BaseAutoCompleteOption[]
+}
+
+defineProps<Props>()
+
 const formData = defineModel<DepartmentData>({
   default: {
     ...initialDepartmentFormData,
@@ -45,17 +53,20 @@ const handleSubmit = () => {
         label="部門略称"
         tooltip="部門略称を入力"
         placeholder="例: 略称1"
-        class="lg:col-span-2 lg:border-l lg:border-r border-t border-b"
+        class="lg:col-span-2 lg:border-l lg:border-r border-t"
       />
-      <UiFormRowTextField
-        v-model="formData.branchName"
+
+      <UiFormRowAutocomplete
+        v-model="formData.locationId"
         :required="true"
         :full-width="true"
         label="拠点名"
-        tooltip="拠点名を入力"
-        placeholder="例: 東京支社"
-        class="lg:col-span-2 lg:border-l lg:border-r border-t border-b"
+        tooltip="拠点を選択"
+        :items="locationOptions"
+        placeholder="拠点を選択"
+        class="lg:border-l lg:border-r border-t border-b"
       />
+
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
           >キャンセル</v-btn

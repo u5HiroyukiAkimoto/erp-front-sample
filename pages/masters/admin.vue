@@ -26,7 +26,7 @@ definePageMeta({
           variant="outlined"
           size="large"
           text="拠点マスター"
-          to="/masters/branches"
+          to="/masters/locations"
         />
         <v-btn
           color="primaryDark"
