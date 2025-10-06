@@ -50,7 +50,7 @@ const { department } = storeToRefs(departmentEditStore)
 const locationOptions = computed<BaseAutoCompleteOption[]>(() => {
   return locations.value.map((location) => ({
     value: location.id,
-    title: `${location.code} - ${location.name}`,
+    title: location.name,
   }))
 })
 
