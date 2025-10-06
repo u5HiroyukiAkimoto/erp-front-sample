@@ -1,7 +1,7 @@
 import type {
   GetCsvUrlRequest,
   GetUploadStatusResponse,
-} from '~/stores/orders/types/job.ts'
+} from '~/stores/types/job.ts'
 import type { OrderCsvCompletedData } from '~/stores/orders/types/index.ts'
 import type {
   OrderApiResponse,
