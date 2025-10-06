@@ -170,7 +170,8 @@ export const useForecastStore = defineStore('forecast', () => {
     )
 
     if (!responseAdjustment.length) {
-      throw new Error('原価予測データが存在しません')
+      throw new Error('在庫棚卸差分データが存在しません')
+      resetForecastsAdjustment()
     }
 
     const adjustment = responseAdjustment[0]
@@ -210,7 +211,18 @@ export const useForecastStore = defineStore('forecast', () => {
       amount: adjustments.value.amount,
       remarks: adjustments.value.remarks,
     }
-    await put(`/v1/material-predictions/${adjustmentId}`, adjustmentData)
+    await put(`/v1/inventory-adjustments/${adjustmentId}`, adjustmentData)
+  }
+
+  // データをリセット
+  const resetForecastCost = () => {
+    costs.value = { ...initialCostFormData }
+  }
+  const resetForecastsOutsourcing = () => {
+    outsourcings.value = { ...initialOutsourcingFormData }
+  }
+  const resetForecastsAdjustment = () => {
+    adjustments.value = { ...initialAdjustmentFormData }
   }
 
   return {
@@ -223,5 +235,8 @@ export const useForecastStore = defineStore('forecast', () => {
     fetchForecastsAdjustment,
     updateForecastsCost,
     updateForecastsAdjustment,
+    resetForecastCost,
+    resetForecastsOutsourcing,
+    resetForecastsAdjustment,
   }
 })

@@ -23,6 +23,9 @@ const {
   fetchForecastsCost,
   fetchForecastsOutsourcing,
   fetchForecastsAdjustment,
+  resetForecastCost,
+  resetForecastsOutsourcing,
+  resetForecastsAdjustment,
 } = forecastStore
 const { fetchMaterials } = materialStore
 
@@ -36,12 +39,19 @@ const fetchForecastList = async () => {
   fetching.value = true
   try {
     const query = router.currentRoute.value.query
-    await Promise.all([
-      fetchForecastsCost(query),
-      fetchForecastsOutsourcing(query),
-      fetchForecastsAdjustment(query),
-      fetchMaterials(query),
-    ])
+
+    if (Object.keys(query).length === 0) {
+      resetForecastCost()
+      resetForecastsOutsourcing()
+      resetForecastsAdjustment()
+    } else {
+      await Promise.all([
+        fetchForecastsCost(query),
+        fetchForecastsOutsourcing(query),
+        fetchForecastsAdjustment(query),
+        fetchMaterials(query),
+      ])
+    }
   } catch (err) {
     handleApiError(err, '原価予測の取得に失敗しました。')
   } finally {
