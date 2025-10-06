@@ -3,19 +3,32 @@ type Props = {
   label: string
   tooltip?: string
   required?: boolean
+  disabled?: boolean
 }
 
-const { label, tooltip, required } = withDefaults(defineProps<Props>(), {
-  tooltip: '',
-  required: false,
-})
+const { label, tooltip, required, disabled } = withDefaults(
+  defineProps<Props>(),
+  {
+    tooltip: '',
+    required: false,
+    disabled: false,
+  }
+)
 
 // boolean 専用
-const modelValue = defineModel<boolean>({ default: false })
+const modelValue = defineModel<boolean>({
+  default: false,
+  set(value) {
+    return value
+  },
+})
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center !border-gray">
+  <div
+    class="text-sm grid grid-cols-3 items-center !border-gray"
+    :class="{ 'opacity-60 pointer-events-none': disabled }"
+  >
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
@@ -46,6 +59,7 @@ const modelValue = defineModel<boolean>({ default: false })
         color="primaryDark"
         density="comfortable"
         hide-details
+        :disabled="disabled"
       />
     </div>
   </div>
