@@ -1,8 +1,3 @@
-import {
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
-} from '~/constants/transactions/form'
 import type { TransactionDebitFormData } from '@/components/containers/transactions/types'
 
 // 必須項目の定義
@@ -14,19 +9,11 @@ const BASE_REQUIRED_FIELDS: (keyof TransactionDebitFormData)[] = [
   'amountPreTax',
   'amountWithTax',
   'taxRate',
-  'paymentMethod',
   'invoiceIssueDate',
   'recordingDate',
 ]
 
-// 条件付き必須項目と、それらが必須となる条件を定義
-const CONDITIONAL_REQUIRED_FIELDS_MAP = {
-  expectedDebitDate: [CASH_NUM], // 支払予定日
-  billIssueDate: [ERMC_NUM, NOTE_PAYMENT_NUM], // 発生日
-  siteData: [ERMC_NUM, NOTE_PAYMENT_NUM], // サイト
-  billDueDate: [ERMC_NUM, NOTE_PAYMENT_NUM], // 支払期日
-  billRatio: [ERMC_NUM, NOTE_PAYMENT_NUM], // 比率
-} as const satisfies Record<string, number[]>
+// 条件付き必須項目は廃止。支払予定日は常に必須とするため、単純化する。
 
 // ラベルの定義
 const FIELD_LABELS: Record<string, string> = {
@@ -37,7 +24,6 @@ const FIELD_LABELS: Record<string, string> = {
   amountPreTax: '支払金額（税別）',
   amountWithTax: '支払金額（税込）',
   taxRate: '税率',
-  paymentMethod: '支払方法',
   expectedDebitDate: '支払予定日',
   billIssueDate: '発生日',
   siteData: 'サイト',
@@ -80,27 +66,10 @@ export const useValidateDebitForm = () => {
       }
     }
 
-    // 条件付き必須項目のバリデーション
-    const selectedPaymentMethods = formData.value.paymentMethod
-    for (const field in CONDITIONAL_REQUIRED_FIELDS_MAP) {
-      const key = field as keyof typeof CONDITIONAL_REQUIRED_FIELDS_MAP
-      const requiredForMethods = CONDITIONAL_REQUIRED_FIELDS_MAP[key]
-      const isFieldRequired = requiredForMethods.some((method) =>
-        selectedPaymentMethods.includes(method)
-      )
-
-      if (isFieldRequired) {
-        const value = formData.value[key as keyof TransactionDebitFormData]
-        if (
-          value === '' ||
-          value === '-' ||
-          value === null ||
-          value === 0 ||
-          (Array.isArray(value) && value.length === 0)
-        ) {
-          errors.push(FIELD_LABELS[field] || field)
-        }
-      }
+    // 支払予定日は常に必須
+    const expected = formData.value.expectedDebitDate
+    if (expected === '' || expected === null) {
+      errors.push(FIELD_LABELS.expectedDebitDate)
     }
 
     return errors

@@ -10,6 +10,7 @@ type Props = {
   required?: boolean
   disabled?: boolean
   clearable?: boolean
+  teleport?: string | boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -18,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
   disabled: false,
   clearable: true,
+  teleport: 'body',
 })
 
 const { required } = toRefs(props)
@@ -49,7 +51,7 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
 </script>
 
 <template>
-  <div class="text-sm grid grid-cols-3 items-center border !border-gray-400">
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <!-- ラベル列 -->
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
@@ -86,6 +88,7 @@ const datePickerModel = computed<{ month: number; year: number } | null>({
         :placeholder="props.placeholder"
         hide-input-icon
         auto-apply
+        :teleport="props.teleport"
       />
     </div>
   </div>

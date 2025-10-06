@@ -23,7 +23,7 @@ export const DEPARTMENT_TABLE_HEADERS = [
   },
   {
     title: '拠点名',
-    value: 'branchCode',
+    value: 'locationName',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },

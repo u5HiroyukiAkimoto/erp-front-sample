@@ -28,6 +28,11 @@ export type reportOrderData = {
   name: string
   order_status_id: number
   project_id: number
+  project: {
+    id: number
+    code: string
+    name: string
+  }
   site_id: string
   expected_acceptance_date: string | null
 }

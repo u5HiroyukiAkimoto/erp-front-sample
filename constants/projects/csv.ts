@@ -6,7 +6,7 @@ export const CSV_HEADER: CsvHeader[] = [
   { title: '部門名', value: 'departmentName' },
   { title: '粗利益率', value: 'targetGrossProfitRate' },
   { title: '経常利益率', value: 'targetOrdinaryProfitRate' },
-  { title: 'SB工事', value: 'sbFlag' },
+  { title: 'SB工事', value: 'isSbRelated' },
   { title: '作成日', value: 'createdAt' },
   { title: '更新日', value: 'updatedAt' },
 ] as const

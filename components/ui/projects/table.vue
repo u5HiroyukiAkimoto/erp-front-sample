@@ -7,7 +7,7 @@ type Props = {
 }
 
 const { items, loading } = defineProps<Props>()
-const { formatPercentage } = useTableFormatters()
+const { formatPercentage, formatBooleanCircle } = useTableFormatters()
 </script>
 
 <template>
@@ -35,6 +35,10 @@ const { formatPercentage } = useTableFormatters()
       <span class="text-right block">{{
         formatPercentage(item.targetOrdinaryProfitRate)
       }}</span>
+    </template>
+
+    <template #[`item.isSbRelated`]="{ item }">
+      {{ formatBooleanCircle(item.isSbRelated) }}
     </template>
 
     <template #[`item.edit`]="{ item }">

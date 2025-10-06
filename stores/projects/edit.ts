@@ -17,7 +17,7 @@ export const initialProjectFormData: ProjectData = {
   },
   targetGrossProfitRate: 0,
   targetOrdinaryProfitRate: 0,
-  sbFlag: false,
+  isSbRelated: false,
   createdAt: '',
   updatedAt: '',
 }
@@ -39,9 +39,9 @@ export const useProjectEditStore = defineStore('projectEdit', () => {
         code: response.department.code,
         name: response.department.name,
       },
-      targetGrossProfitRate: response.target_gross_profit_rate,
-      targetOrdinaryProfitRate: response.target_ordinary_profit_rate,
-      sbFlag: response.sbFlag,
+      targetGrossProfitRate: Number(response.target_gross_profit_rate),
+      targetOrdinaryProfitRate: Number(response.target_ordinary_profit_rate),
+      isSbRelated: response.is_sb_related,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }
@@ -55,7 +55,7 @@ export const useProjectEditStore = defineStore('projectEdit', () => {
       department_id: Number(project.value.department.id),
       target_gross_profit_rate: project.value.targetGrossProfitRate,
       target_ordinary_profit_rate: project.value.targetOrdinaryProfitRate,
-      sbFlag: project.value.sbFlag,
+      is_sb_related: project.value.isSbRelated,
     }
     await post('/v1/projects', projectData)
   }
@@ -68,7 +68,7 @@ export const useProjectEditStore = defineStore('projectEdit', () => {
       department_id: Number(project.value.department.id),
       target_gross_profit_rate: project.value.targetGrossProfitRate,
       target_ordinary_profit_rate: project.value.targetOrdinaryProfitRate,
-      sbFlag: project.value.sbFlag,
+      is_sb_related: project.value.isSbRelated,
     }
     await put(`/v1/projects/${id}`, projectData)
   }

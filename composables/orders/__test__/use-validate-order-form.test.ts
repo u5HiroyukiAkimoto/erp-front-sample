@@ -18,6 +18,7 @@ describe('useValidateOrderForm', () => {
     constructionStatusId: 1,
     employeeId: 1,
     managerName: '担当者名',
+    acceptancePlannedMonth: '2025-09',
     createdAt: '2023-01-01T00:00:00Z',
     updatedAt: '2023-01-01T00:00:00Z',
   })

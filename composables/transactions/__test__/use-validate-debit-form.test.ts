@@ -18,13 +18,7 @@ describe('useValidateDebitForm', () => {
     taxRate: 'STANDARD_10',
     amountPreTax: 100000,
     amountWithTax: 110000,
-    paymentMethod: [1], // 現金振込
     expectedDebitDate: '2024-01-20',
-    billIssueDate: '',
-    debitDate: '2024-01-15',
-    siteData: null,
-    billDueDate: '',
-    billRatio: 0,
     remarks: '',
     invoiceIssueDate: '2024-01-01',
     invoiceNumber: 'INV-001',
@@ -110,15 +104,7 @@ describe('useValidateDebitForm', () => {
       expect(errors).toContain('税率')
     })
 
-    it('支払方法が空の場合、エラーが発生する', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [],
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('支払方法')
-    })
+    // 支払方法は出金フォームから削除されました
 
     it('請求日が空の場合、エラーが発生する', () => {
       const formData = ref({
@@ -142,127 +128,21 @@ describe('useValidateDebitForm', () => {
   })
 
   describe('条件付き必須項目のバリデーション', () => {
-    it('現金振込（1）が選択されている場合、支払予定日が必須', () => {
+    it('expectedDebitDate は常に必須である', () => {
       const formData = ref({
         ...createValidFormData(),
-        paymentMethod: [1], // 現金振込
         expectedDebitDate: '',
       })
       const errors = validate(formData)
 
       expect(errors).toContain('支払予定日')
-    })
-
-    it('でんさい（2）が選択されている場合、発生日・サイト・支払期日・比率が必須', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [2], // でんさい
-        billIssueDate: '',
-        siteData: null,
-        billDueDate: '',
-        billRatio: 0,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('発生日')
-      expect(errors).toContain('サイト')
-      expect(errors).toContain('支払期日')
-      expect(errors).toContain('比率')
-    })
-
-    it('手形（3）が選択されている場合、発生日・サイト・支払期日・比率が必須', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [3], // 手形
-        billIssueDate: '',
-        siteData: null,
-        billDueDate: '',
-        billRatio: 0,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('発生日')
-      expect(errors).toContain('サイト')
-      expect(errors).toContain('支払期日')
-      expect(errors).toContain('比率')
-    })
-
-    it('現金振込とでんさいが両方選択されている場合、すべての条件付き必須項目が必要', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [1, 2], // 現金振込とでんさい
-        expectedDebitDate: '',
-        billIssueDate: '',
-        siteData: null,
-        billDueDate: '',
-        billRatio: 0,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('支払予定日')
-      expect(errors).toContain('発生日')
-      expect(errors).toContain('サイト')
-      expect(errors).toContain('支払期日')
-      expect(errors).toContain('比率')
-    })
-
-    it('現金振込のみが選択されている場合、でんさい・手形固有の項目は不要', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [1], // 現金振込のみ
-        expectedDebitDate: '2024-01-20',
-        billIssueDate: '',
-        siteData: null,
-        billDueDate: '',
-        billRatio: 0,
-      })
-      const errors = validate(formData)
-
-      // 現金振込固有の必須項目以外はエラーにならない
-      expect(errors).not.toContain('発生日')
-      expect(errors).not.toContain('サイト')
-      expect(errors).not.toContain('支払期日')
-      expect(errors).not.toContain('比率')
-    })
-
-    it('"-"は空値として扱われエラーになる', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [2], // でんさい
-        billIssueDate: '-',
-        siteData: null,
-        billDueDate: '-',
-        billRatio: 0,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('発生日')
-      expect(errors).toContain('支払期日')
-    })
-
-    it('値が0の場合も空値として扱われエラーになる', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [2], // でんさい
-        billRatio: 0,
-        siteData: 0,
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('比率')
-      expect(errors).toContain('サイト')
     })
   })
 
   describe('配列の値のバリデーション', () => {
-    it('配列が空の場合はエラーになる', () => {
-      const formData = ref({
-        ...createValidFormData(),
-        paymentMethod: [],
-      })
-      const errors = validate(formData)
-
-      expect(errors).toContain('支払方法')
+    it('（該当なし）支払方法は出金フォームから削除されました', () => {
+      // 何もしない
+      expect(true).toBe(true)
     })
   })
 

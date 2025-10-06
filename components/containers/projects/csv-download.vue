@@ -10,8 +10,12 @@ import dayjs from 'dayjs'
 const projectStore = useProjectStore()
 const { projects } = storeToRefs(projectStore)
 
-const { formatDateTime, formatTextOrDash, formatPercentage } =
-  useTableFormatters()
+const {
+  formatDateTime,
+  formatTextOrDash,
+  formatPercentage,
+  formatBooleanCircle,
+} = useTableFormatters()
 
 const formatterMap = {
   id: formatTextOrDash,
@@ -21,6 +25,7 @@ const formatterMap = {
   departmentName: formatTextOrDash,
   targetGrossProfitRate: formatPercentage,
   targetOrdinaryProfitRate: formatPercentage,
+  isSbRelated: formatBooleanCircle,
   createdAt: formatDateTime,
   updatedAt: formatDateTime,
 }
@@ -57,6 +62,7 @@ const download = () => {
     departmentName: p.department.name,
     targetGrossProfitRate: p.targetGrossProfitRate,
     targetOrdinaryProfitRate: p.targetOrdinaryProfitRate,
+    isSbRelated: p.isSbRelated,
     createdAt: p.createdAt,
     updatedAt: p.updatedAt,
   }))

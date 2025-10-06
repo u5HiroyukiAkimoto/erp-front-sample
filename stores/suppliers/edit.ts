@@ -3,6 +3,7 @@ import type {
   SupplierApiResponse,
   CreateSupplierRequest,
   UpdateSupplierRequest,
+  accountCategory,
 } from '@/stores/suppliers/types/api'
 
 // 取引先フォームの初期データ
@@ -17,7 +18,7 @@ export const initialSupplierFormData: SupplierData = {
   bankCode: '',
   branchName: '',
   branchCode: '',
-  accountType: '1',
+  accountType: null,
   accountNumber: '',
   accountHolderKana: '',
   phoneNumber: '',
@@ -44,15 +45,15 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
       supplierTypeId: response.supplier_type_id,
       jdlRegisteredName: response.jdl_registered_name,
       qualifiedBusinessNumber: response.qualified_business_number,
-      bankName: response.bank_name,
-      bankCode: response.bank_code,
-      branchName: response.branch_name,
-      branchCode: response.branch_code,
-      accountType: response.account_type,
-      accountNumber: response.account_number,
-      accountHolderKana: response.account_holder_kana,
+      bankName: response.bank_name ?? '',
+      bankCode: response.bank_code ?? '',
+      branchName: response.branch_name ?? '',
+      branchCode: response.branch_code ?? '',
+      accountType: response.account_type ?? null,
+      accountNumber: response.account_number ?? '',
+      accountHolderKana: response.account_holder_kana ?? '',
       phoneNumber: response.phone_number,
-      address: response.address,
+      address: response.address ?? '',
       hasMutualAid: response.has_mutual_aid,
       monthlyDebitDay: response.monthly_debit_day,
       remarks: response.remarks,
@@ -62,6 +63,15 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
   }
 
   // 取引先作成
+  const sanitizeOptionalField = (value: string | null | undefined) => {
+    if (value === null || value === undefined) {
+      return undefined
+    }
+
+    const trimmed = value.trim()
+    return trimmed === '' ? undefined : trimmed
+  }
+
   const createSupplier = async () => {
     const supplierData: CreateSupplierRequest = {
       code: supplier.value.code,
@@ -69,15 +79,19 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
       supplier_type_id: supplier.value.supplierTypeId,
       jdl_registered_name: supplier.value.jdlRegisteredName,
       qualified_business_number: supplier.value.qualifiedBusinessNumber,
-      bank_name: supplier.value.bankName,
-      bank_code: supplier.value.bankCode,
-      branch_name: supplier.value.branchName,
-      branch_code: supplier.value.branchCode,
-      account_type: supplier.value.accountType,
-      account_number: supplier.value.accountNumber,
-      account_holder_kana: supplier.value.accountHolderKana,
+      bank_name: sanitizeOptionalField(supplier.value.bankName),
+      bank_code: sanitizeOptionalField(supplier.value.bankCode),
+      branch_name: sanitizeOptionalField(supplier.value.branchName),
+      branch_code: sanitizeOptionalField(supplier.value.branchCode),
+      account_type: sanitizeOptionalField(supplier.value.accountType) as
+        | accountCategory
+        | undefined,
+      account_number: sanitizeOptionalField(supplier.value.accountNumber),
+      account_holder_kana: sanitizeOptionalField(
+        supplier.value.accountHolderKana
+      ),
       phone_number: supplier.value.phoneNumber,
-      address: supplier.value.address,
+      address: sanitizeOptionalField(supplier.value.address),
       has_mutual_aid: supplier.value.hasMutualAid,
       monthly_debit_day: supplier.value.monthlyDebitDay,
       remarks: supplier.value.remarks,
@@ -93,15 +107,19 @@ export const useSupplierEditStore = defineStore('supplierEdit', () => {
       supplier_type_id: supplier.value.supplierTypeId,
       jdl_registered_name: supplier.value.jdlRegisteredName,
       qualified_business_number: supplier.value.qualifiedBusinessNumber,
-      bank_name: supplier.value.bankName,
-      bank_code: supplier.value.bankCode,
-      branch_name: supplier.value.branchName,
-      branch_code: supplier.value.branchCode,
-      account_type: supplier.value.accountType,
-      account_number: supplier.value.accountNumber,
-      account_holder_kana: supplier.value.accountHolderKana,
+      bank_name: sanitizeOptionalField(supplier.value.bankName),
+      bank_code: sanitizeOptionalField(supplier.value.bankCode),
+      branch_name: sanitizeOptionalField(supplier.value.branchName),
+      branch_code: sanitizeOptionalField(supplier.value.branchCode),
+      account_type: sanitizeOptionalField(supplier.value.accountType) as
+        | accountCategory
+        | undefined,
+      account_number: sanitizeOptionalField(supplier.value.accountNumber),
+      account_holder_kana: sanitizeOptionalField(
+        supplier.value.accountHolderKana
+      ),
       phone_number: supplier.value.phoneNumber,
-      address: supplier.value.address,
+      address: sanitizeOptionalField(supplier.value.address),
       has_mutual_aid: supplier.value.hasMutualAid,
       monthly_debit_day: supplier.value.monthlyDebitDay,
       remarks: supplier.value.remarks,
