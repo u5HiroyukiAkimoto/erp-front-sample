@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { DEPARTMENT_TABLE_HEADERS } from '@/constants/departments/table'
 import type { DepartmentData } from '@/stores/departments/types'
+import { useTableFormatters } from '~/composables/use-common-formatting-data'
+
 type Props = {
   items: DepartmentData[]
   loading: boolean
 }
 
 const { items, loading } = defineProps<Props>()
+const { formatTextOrDash } = useTableFormatters()
 </script>
 
 <template>
@@ -23,6 +26,10 @@ const { items, loading } = defineProps<Props>()
   >
     <template #loading>
       <v-skeleton-loader type="table-row@10" />
+    </template>
+
+    <template #[`item.locationName`]="{ item }">
+      {{ formatTextOrDash(item.locationName) }}
     </template>
 
     <template #[`item.edit`]="{ item }">

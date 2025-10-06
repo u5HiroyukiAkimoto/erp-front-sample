@@ -18,9 +18,9 @@ export const useProjectStore = defineStore('project', () => {
         code: project.department.code,
         name: project.department.name,
       },
-      targetGrossProfitRate: project.target_gross_profit_rate,
-      targetOrdinaryProfitRate: project.target_ordinary_profit_rate,
-      sbFlag: project.sbFlag,
+      targetGrossProfitRate: Number(project.target_gross_profit_rate),
+      targetOrdinaryProfitRate: Number(project.target_ordinary_profit_rate),
+      isSbRelated: project.is_sb_related,
       createdAt: project.created_at,
       updatedAt: project.updated_at,
     }))

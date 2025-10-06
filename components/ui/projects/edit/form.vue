@@ -50,12 +50,11 @@ const handleSubmit = () => {
       <UiFormRowAutocomplete
         v-model="formData.department.id"
         :required="true"
-        :full-width="true"
         label="部門名"
         tooltip="部門IDを入力すると表示されます"
         placeholder="例: 部門 XXX"
         :items="props.departments"
-        class="lg:col-span-2 lg:border-r border-t lg:border-l"
+        class="lg:border-r border-t lg:border-l"
       />
       <UiFormRowNumberField
         v-model="formData.targetGrossProfitRate"
@@ -64,7 +63,7 @@ const handleSubmit = () => {
         tooltip="粗利益率を入力"
         placeholder="0"
         :precision="2"
-        class="lg:border-l lg:border-r border-t lg:border-b"
+        class="lg:border-r border-t"
         append-text="%"
       />
       <UiFormRowNumberField
@@ -74,16 +73,16 @@ const handleSubmit = () => {
         tooltip="経常利益率を入力"
         placeholder="0"
         :precision="2"
-        class="lg:border-r border-t border-b"
+        class="lg:border-l lg:border-r border-t border-b"
         append-text="%"
       />
       <UiFormRowRadio
-        v-model="formData.sbFlag"
+        v-model="formData.isSbRelated"
         :required="true"
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"
         :options="SB_RELATED_WORK_OPTIONS"
-        class="lg:border-r border-t border-b lg:border-l"
+        class="lg:border-r border-t border-b"
       />
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
         <v-btn v-if="isNewPage" color="gray" @click="emit('cancel')"
