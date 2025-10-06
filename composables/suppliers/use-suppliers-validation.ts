@@ -11,6 +11,9 @@ export const useSupplierValidation = () => {
   ): supplierValidationResult => {
     const errors: string[] = []
 
+    // 銀行・口座フィールドの必須条件
+    const isSupplierTypeDebit = supplier.supplierTypeId === 2
+
     // 取引先ID（必須）
     if (!supplier.code || supplier.code <= 0) {
       errors.push('取引先ID')
@@ -29,42 +32,44 @@ export const useSupplierValidation = () => {
       errors.push('JDL取引先名')
     }
 
-    // 銀行名（必須）
-    if (!supplier.bankName || supplier.bankName.trim() === '') {
-      errors.push('銀行名')
-    }
+    if (isSupplierTypeDebit) {
+      // 口座種別（必須）
+      if (!supplier.accountType || `${supplier.accountType}`.trim() === '') {
+        errors.push('口座種別')
+      }
 
-    // 金融機関コード（必須）
-    if (!supplier.bankCode || supplier.bankCode.trim() === '') {
-      errors.push('金融機関コード')
-    }
+      // 銀行名（必須）
+      if (!supplier.bankName || supplier.bankName.trim() === '') {
+        errors.push('銀行名')
+      }
 
-    // 支店名（必須）
-    if (!supplier.branchName || supplier.branchName.trim() === '') {
-      errors.push('支店名')
-    }
+      // 金融機関コード（必須）
+      if (!supplier.bankCode || supplier.bankCode.trim() === '') {
+        errors.push('金融機関コード')
+      }
 
-    // 支店コード（必須）
-    if (!supplier.branchCode || supplier.branchCode.trim() === '') {
-      errors.push('支店コード')
-    }
+      // 支店名（必須）
+      if (!supplier.branchName || supplier.branchName.trim() === '') {
+        errors.push('支店名')
+      }
 
-    // 口座番号（必須）
-    if (!supplier.accountNumber || supplier.accountNumber.trim() === '') {
-      errors.push('口座番号')
-    }
+      // 支店コード（必須）
+      if (!supplier.branchCode || supplier.branchCode.trim() === '') {
+        errors.push('支店コード')
+      }
 
-    // 口座名義（必須）
-    if (
-      !supplier.accountHolderKana ||
-      supplier.accountHolderKana.trim() === ''
-    ) {
-      errors.push('口座名義')
-    }
+      // 口座番号（必須）
+      if (!supplier.accountNumber || supplier.accountNumber.trim() === '') {
+        errors.push('口座番号')
+      }
 
-    // 所在地（必須）
-    if (!supplier.address || supplier.address.trim() === '') {
-      errors.push('所在地')
+      // 口座名義（必須）
+      if (
+        !supplier.accountHolderKana ||
+        supplier.accountHolderKana.trim() === ''
+      ) {
+        errors.push('口座名義')
+      }
     }
 
     // 毎月支払期限日（必須）
