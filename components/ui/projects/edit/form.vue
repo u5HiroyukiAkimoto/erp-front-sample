@@ -78,7 +78,7 @@ const handleSubmit = () => {
         append-text="%"
       />
       <UiFormRowRadio
-        v-model="formData.sbFlag"
+        v-model="formData.isSbRelated"
         :required="true"
         label="SB関連工事か否か"
         tooltip="SB関連工事か否かを選択してください"

@@ -20,7 +20,7 @@ export const useProjectStore = defineStore('project', () => {
       },
       targetGrossProfitRate: project.target_gross_profit_rate,
       targetOrdinaryProfitRate: project.target_ordinary_profit_rate,
-      sbFlag: project.sbFlag,
+      isSbRelated: project.is_sb_related,
       createdAt: project.created_at,
       updatedAt: project.updated_at,
     }))
