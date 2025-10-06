@@ -13,6 +13,7 @@ export type OrderData = {
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
   acceptancePlannedMonth?: string // 検収予定月
+  isInventory: boolean // 在庫用フラグ
 }
 
 type BaseAutoCompleteOption = {

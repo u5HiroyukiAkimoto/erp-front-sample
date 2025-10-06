@@ -20,6 +20,7 @@ export const initialOrdersFormData: OrdersEditData = {
   createdAt: '',
   updatedAt: '',
   acceptancePlannedMonth: '',
+  isInventory: false,
 }
 
 export const useOrderEditStore = defineStore('orderEdit', () => {
@@ -50,6 +51,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       acceptancePlannedMonth: response.expected_acceptance_date
         ? dayjs(response.expected_acceptance_date).format('YYYY/MM')
         : '',
+      isInventory: response.is_inventory,
     }
   }
 
@@ -67,6 +69,7 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
             .endOf('month')
             .format('YYYY-MM-DD')
         : null,
+      is_inventory: !!order.value?.isInventory,
     }
   }
 
