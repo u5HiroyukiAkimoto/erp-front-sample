@@ -30,8 +30,8 @@ export const useDepartmentEditStore = defineStore('departmentEdit', () => {
       code: response.code,
       name: response.name,
       abbreviation: response.abbreviation,
-      locationId: response.location_id,
-      locationName: response.location_name,
+      locationId: response.location.id,
+      locationName: response.location.name,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
     }

@@ -41,8 +41,11 @@ describe('useDepartmentEditStore', () => {
       code: 1001,
       name: '開発部',
       abbreviation: '開発',
-      location_id: 1,
-      location_name: '東京本社',
+      location: {
+        id: 1,
+        code: 10001,
+        name: '東京本社',
+      },
       created_at: '2023-01-01T00:00:00Z',
       updated_at: '2023-01-01T00:00:00Z',
     }
@@ -218,8 +221,11 @@ describe('useDepartmentEditStore', () => {
         code: 1001,
         name: '開発部',
         abbreviation: '開発',
-        location_id: 1,
-        location_name: '東京本社',
+        location: {
+          id: 1,
+          code: 10001,
+          name: '東京本社',
+        },
         created_at: '2023-01-01T00:00:00Z',
         updated_at: '2023-01-01T00:00:00Z',
       }
