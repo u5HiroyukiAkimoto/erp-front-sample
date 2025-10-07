@@ -24,7 +24,8 @@ const formData = defineModel<OrdersEditData>({
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'order-new')
+const isNewPage = computed(() => route.name === 'orders-new')
+console.log('route.name:', route.name)
 
 // フォーム送信
 const handleSubmit = () => {
@@ -99,6 +100,14 @@ const handleSubmit = () => {
         tooltip="検収予定月を入力"
         placeholder="例: 2023/11"
         class="lg:border-r border-b lg:border-l"
+      />
+
+      <UiFormRowCheckbox
+        v-model="formData.isInventory"
+        label="在庫用オーダーフラグ"
+        tooltip="在庫用かどうかを示します"
+        class="lg:border-r border-b"
+        :disabled="!isNewPage"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

@@ -77,6 +77,12 @@ const constructionStatusLabel = computed(() => {
       class="lg:border-r border-b lg:border-l"
     />
 
+    <UiFormRowDisplay
+      :model-value="items.isInventory ? '在庫用' : '通常'"
+      label="在庫用オーダーフラグ"
+      tooltip="在庫用かどうかを示します"
+      class="lg:border-r border-b"
+    />
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
       <v-btn color="primaryDark" @click="onClickToEditPage">
         <span class="font-bold px-4">編集</span>

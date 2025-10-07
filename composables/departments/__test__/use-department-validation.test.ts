@@ -12,6 +12,8 @@ describe('useDepartmentValidation', () => {
         code: 1001,
         name: '開発部',
         abbreviation: '開発',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -28,6 +30,8 @@ describe('useDepartmentValidation', () => {
         code: 0,
         name: '開発部',
         abbreviation: '開発',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -44,6 +48,8 @@ describe('useDepartmentValidation', () => {
         code: -1,
         name: '開発部',
         abbreviation: '開発',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -60,6 +66,8 @@ describe('useDepartmentValidation', () => {
         code: 1001,
         name: '',
         abbreviation: '開発',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -76,6 +84,8 @@ describe('useDepartmentValidation', () => {
         code: 1001,
         name: '   ',
         abbreviation: '開発',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -92,6 +102,8 @@ describe('useDepartmentValidation', () => {
         code: 1001,
         name: '開発部',
         abbreviation: '',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -108,6 +120,8 @@ describe('useDepartmentValidation', () => {
         code: 1001,
         name: '開発部',
         abbreviation: '   ',
+        locationId: 1,
+        locationName: '東京本社',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -124,6 +138,8 @@ describe('useDepartmentValidation', () => {
         code: 0,
         name: '',
         abbreviation: '   ',
+        locationId: 0,
+        locationName: '',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -131,7 +147,7 @@ describe('useDepartmentValidation', () => {
       const result = validateDepartmentData(invalidDepartment)
 
       expect(result.isValid).toBe(false)
-      expect(result.errors).toEqual(['部門ID', '部門名', '部門略称'])
+      expect(result.errors).toEqual(['部門ID', '部門名', '部門略称', '拠点名'])
     })
 
     it('すべての項目が無効な場合、すべてのエラーが返される', () => {
@@ -140,6 +156,8 @@ describe('useDepartmentValidation', () => {
         code: -1,
         name: '   ',
         abbreviation: '',
+        locationId: -1,
+        locationName: '',
         createdAt: '2023-01-01T00:00:00Z',
         updatedAt: '2023-01-01T00:00:00Z',
       }
@@ -147,7 +165,43 @@ describe('useDepartmentValidation', () => {
       const result = validateDepartmentData(invalidDepartment)
 
       expect(result.isValid).toBe(false)
-      expect(result.errors).toEqual(['部門ID', '部門名', '部門略称'])
+      expect(result.errors).toEqual(['部門ID', '部門名', '部門略称', '拠点名'])
+    })
+
+    it('拠点IDが0の場合、バリデーションエラーが発生する', () => {
+      const invalidDepartment: DepartmentData = {
+        id: 1,
+        code: 1001,
+        name: '開発部',
+        abbreviation: '開発',
+        locationId: 0,
+        locationName: '',
+        createdAt: '2023-01-01T00:00:00Z',
+        updatedAt: '2023-01-01T00:00:00Z',
+      }
+
+      const result = validateDepartmentData(invalidDepartment)
+
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('拠点名')
+    })
+
+    it('拠点IDが負の数の場合、バリデーションエラーが発生する', () => {
+      const invalidDepartment: DepartmentData = {
+        id: 1,
+        code: 1001,
+        name: '開発部',
+        abbreviation: '開発',
+        locationId: -1,
+        locationName: '',
+        createdAt: '2023-01-01T00:00:00Z',
+        updatedAt: '2023-01-01T00:00:00Z',
+      }
+
+      const result = validateDepartmentData(invalidDepartment)
+
+      expect(result.isValid).toBe(false)
+      expect(result.errors).toContain('拠点名')
     })
   })
 })

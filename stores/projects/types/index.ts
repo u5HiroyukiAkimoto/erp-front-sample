@@ -9,7 +9,7 @@ export type ProjectData = {
   }
   targetGrossProfitRate: number // 粗利益率
   targetOrdinaryProfitRate: number // 経常利益率
-  sbFlag: boolean // SB関連工事か否か
+  isSbRelated: boolean // SB関連工事か否か
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
 }
