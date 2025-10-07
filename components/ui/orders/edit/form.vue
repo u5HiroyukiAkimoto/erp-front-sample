@@ -102,7 +102,7 @@ const handleSubmit = () => {
         class="lg:border-r border-b lg:border-l"
       />
 
-      <UiFormRowCheckbox
+      <UiFormRowOrderCheckbox
         v-model="formData.isInventory"
         label="在庫用オーダーフラグ"
         tooltip="在庫用かどうかを示します"
