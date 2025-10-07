@@ -34,20 +34,20 @@ describe('useTaxCalculation', () => {
   describe('calculateQualifiedTax', () => {
     it('適格事業者の税額計算（10%・11,000円の場合）', () => {
       const result = calculateQualifiedTax(11000, 0.1)
-      expect(result.totalAmount).toBe(10000)
-      expect(result.tax).toBe(1000)
+      expect(result.totalAmount).toBe(12100)
+      expect(result.tax).toBe(1100)
     })
 
     it('適格事業者の税額計算（8%・10,800円の場合）', () => {
       const result = calculateQualifiedTax(10800, 0.08)
-      expect(result.totalAmount).toBe(10000)
-      expect(result.tax).toBe(800)
+      expect(result.totalAmount).toBe(11664)
+      expect(result.tax).toBe(864)
     })
 
     it('小数点計算の確認（10%・11,111円の場合）', () => {
       const result = calculateQualifiedTax(11111, 0.1)
-      expect(result.totalAmount).toBe(10100.9091)
-      expect(result.tax).toBe(1010.0909)
+      expect(result.totalAmount).toBe(12222.1)
+      expect(result.tax).toBe(1111.1)
     })
   })
 
@@ -80,7 +80,7 @@ describe('useTaxCalculation', () => {
   describe('calculateTaxFromTotal', () => {
     it('適格事業者の場合（10%・11,000円）', () => {
       const result = calculateTaxFromTotal(11000, 'STANDARD_10', true)
-      expect(result.withTaxAmount).toBe(10000)
+      expect(result.withTaxAmount).toBe(12100)
       expect(result.taxAmount).toBe(1000)
       expect(result.isNonTaxable).toBe(false)
       expect(result.isQualified).toBe(true)

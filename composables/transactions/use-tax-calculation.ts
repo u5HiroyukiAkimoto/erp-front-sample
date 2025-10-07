@@ -46,7 +46,7 @@ export const useTaxCalculation = () => {
    * 2. dispTax = totalCost - cost
    * 3. actualTax = dispTax × p
    * 4. cost = T - actualTax
-   * @param cost 税込金額
+   * @param cost 税抜金額
    * @param taxRate 税率
    * @param periodRatio 過渡期比率 (0.8 or 0.5)
    * @returns { totalAmount: 税込金額, tax: 税額, dispTax: 表示税額, actualTax: 実際税額 }
