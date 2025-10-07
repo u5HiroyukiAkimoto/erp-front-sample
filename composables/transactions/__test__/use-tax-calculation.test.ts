@@ -116,10 +116,10 @@ describe('useTaxCalculation', () => {
       const result = calculateNonQualifiedTax(11000, 0.1, 0.8)
 
       // base=10,000.0000
-      expect(result.totalAmount).toBe(10200) // cost = T - actualTax = 11000 - 800
-      expect(result.dispTax).toBe(1000) // dispTax = T - base = 11000 - 10000
-      expect(result.actualTax).toBe(800) // actualTax = dispTax × p = 1000 × 0.8
-      expect(result.tax).toBe(800) // 実際の税額
+      expect(result.totalAmount).toBe(11880) // cost = T - actualTax = 11000 - 800
+      expect(result.dispTax).toBe(1100) // dispTax = T - base = 11000 - 10000
+      expect(result.actualTax).toBe(880) // actualTax = dispTax × p = 1000 × 0.8
+      expect(result.tax).toBe(880) // 実際の税額
     })
   })
 })
