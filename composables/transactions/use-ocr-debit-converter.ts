@@ -107,9 +107,7 @@ export const useOcrDebitConverter = () => {
       return {
         order_number: row.注文書番号 || '',
         order_id: row['オーダーID/物件ID'] || '',
-        supplier_code: extractSupplierCode(
-          row['取引先コード.支払先名(取引先名)']
-        ),
+        supplier_code: extractSupplierCode(row['取引先コード']),
         account_name: row.科目名 || '',
         tax_rate: row.税率 || '',
         invoice_amount_with_tax: toNumber(row['支払金額(税込)']),
