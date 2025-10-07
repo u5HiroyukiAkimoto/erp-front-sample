@@ -37,12 +37,18 @@ const handleSubmit = () => {
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
+            v-if="!props.noEditable"
             v-model="formData.stockAmount"
             :required="true"
-            :readonly="props.noEditable"
             label="材料仕入（在庫/バルク）"
             tooltip="材料仕入（在庫/バルク）を入力"
             placeholder="例: 123"
+            class="lg:border-l lg:border-r border-t"
+          />
+          <UiFormRowDisplay
+            v-if="props.noEditable"
+            v-model="formData.stockAmount"
+            label="材料仕入（在庫/バルク）"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowDisplay
@@ -51,12 +57,18 @@ const handleSubmit = () => {
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
+            v-if="!props.noEditable"
             v-model="formData.endAmount"
             :required="true"
-            :readonly="props.noEditable"
             label="月末材料棚卸高"
             tooltip="月末材料棚卸高を入力"
             placeholder="例: 123"
+            class="lg:border-l lg:border-r border-t"
+          />
+          <UiFormRowDisplay
+            v-if="props.noEditable"
+            v-model="formData.endAmount"
+            label="月末材料棚卸高"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowDisplay
