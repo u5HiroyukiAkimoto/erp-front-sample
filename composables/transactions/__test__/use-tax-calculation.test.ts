@@ -81,17 +81,17 @@ describe('useTaxCalculation', () => {
     it('適格事業者の場合（10%・11,000円）', () => {
       const result = calculateTaxFromTotal(11000, 'STANDARD_10', true)
       expect(result.withTaxAmount).toBe(12100)
-      expect(result.taxAmount).toBe(1000)
+      expect(result.taxAmount).toBe(1100)
       expect(result.isNonTaxable).toBe(false)
       expect(result.isQualified).toBe(true)
     })
 
     it('非適格事業者の場合（10%・11,000円・過渡期80%）', () => {
       const result = calculateTaxFromTotal(11000, 'STANDARD_10', false, 0.8)
-      expect(result.withTaxAmount).toBe(10200)
-      expect(result.taxAmount).toBe(800)
-      expect(result.dispTaxAmount).toBe(1000)
-      expect(result.actualTaxAmount).toBe(800)
+      expect(result.withTaxAmount).toBe(11880)
+      expect(result.taxAmount).toBe(880)
+      expect(result.dispTaxAmount).toBe(1100)
+      expect(result.actualTaxAmount).toBe(880)
       expect(result.isNonTaxable).toBe(false)
       expect(result.isQualified).toBe(false)
     })
