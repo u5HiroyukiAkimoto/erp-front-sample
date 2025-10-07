@@ -24,7 +24,8 @@ const formData = defineModel<OrdersEditData>({
 const emit = defineEmits(['submit', 'cancel'])
 
 const route = useRoute()
-const isNewPage = computed(() => route.name === 'order-new')
+const isNewPage = computed(() => route.name === 'orders-new')
+console.log('route.name:', route.name)
 
 // フォーム送信
 const handleSubmit = () => {
@@ -77,7 +78,8 @@ const handleSubmit = () => {
         label="オーダーステータス"
         tooltip="オーダーステータスを選択"
         :options="CONSTRUCTION_STATUS_OPTIONS"
-        class="lg:border-r border-t lg:border-l"
+        class="lg:border-l lg:border-r border-t border-b"
+        with-border-bottom
       />
 
       <UiFormRowAutocomplete
@@ -87,7 +89,8 @@ const handleSubmit = () => {
         tooltip="担当者を入力すると表示されます"
         placeholder="例: 田中太郎"
         :items="props.employees"
-        class="lg:border-r border-t"
+        class="lg:border-r border-t border-b"
+        with-border-bottom
       />
 
       <UiFormRowMonth
@@ -96,7 +99,15 @@ const handleSubmit = () => {
         label="検収予定月"
         tooltip="検収予定月を入力"
         placeholder="例: 2023/11"
-        class="lg:border-r border-t border-b"
+        class="lg:border-r border-b lg:border-l"
+      />
+
+      <UiFormRowCheckbox
+        v-model="formData.isInventory"
+        label="在庫用オーダーフラグ"
+        tooltip="在庫用かどうかを示します"
+        class="lg:border-r border-b"
+        :disabled="!isNewPage"
       />
 
       <div class="lg:col-span-2 flex gap-10 my-10 justify-center">

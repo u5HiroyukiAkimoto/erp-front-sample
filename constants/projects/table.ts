@@ -38,7 +38,7 @@ export const PROJECT_TABLE_HEADERS = [
   },
   {
     title: 'SB工事',
-    value: 'sbFlag',
+    value: 'isSbRelated',
     sortable: true,
     headerProps: { class: '!bg-primary-light text-nowrap' },
     cellProps: { class: 'text-nowrap' },

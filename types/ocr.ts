@@ -46,7 +46,7 @@ export interface OcrDebitCsvRow {
   注文書番号: string
   工事名: string
   'オーダーID/物件ID': string
-  '取引先コード.支払先名(取引先名)': string
+  取引先コード: string
   科目コード: string
   科目名: string
   税率: string
