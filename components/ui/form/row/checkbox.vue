@@ -1,34 +1,36 @@
 <script setup lang="ts">
+type Option = {
+  value: string | number
+  label: string
+  active?: boolean // 活性非活性制御
+}
+
 type Props = {
   label: string
   tooltip?: string
+  options: readonly Option[]
   required?: boolean
-  disabled?: boolean
 }
 
-const { label, tooltip, required, disabled } = withDefaults(
-  defineProps<Props>(),
-  {
-    tooltip: '',
-    required: false,
-    disabled: false,
-  }
-)
-
-// boolean 専用
-const modelValue = defineModel<boolean>({
-  default: false,
-  set(value) {
-    return value
-  },
+const props = withDefaults(defineProps<Props>(), {
+  tooltip: '',
+  options: () => [],
+  required: false,
 })
+
+const { required } = toRefs(props)
+
+// 複数選択可能なので配列で管理
+const modelValue = defineModel<string | number[]>()
+const rules = [
+  (value: string | number[]) => {
+    return required.value ? value.length > 0 || '必須項目です' : true
+  },
+]
 </script>
 
 <template>
-  <div
-    class="text-sm grid grid-cols-3 items-center !border-gray"
-    :class="{ 'opacity-60 pointer-events-none': disabled }"
-  >
+  <div class="text-sm grid grid-cols-3 items-center !border-gray">
     <div
       class="flex items-center justify-between gap-4 bg-gray-200 px-4 py-5 h-full"
     >
@@ -44,6 +46,7 @@ const modelValue = defineModel<boolean>({
           </template>
         </v-tooltip>
       </div>
+
       <font-awesome-icon
         v-if="required"
         :icon="['fas', 'asterisk']"
@@ -52,15 +55,24 @@ const modelValue = defineModel<boolean>({
     </div>
 
     <div class="p-2 flex items-center col-span-2">
-      <v-checkbox
+      <v-checkbox-btn
+        v-for="option in options"
+        :key="option.value"
         v-model="modelValue"
-        :true-value="true"
-        :false-value="false"
+        :value="option.value"
+        :disabled="!option.active"
         color="primaryDark"
-        density="comfortable"
-        hide-details
-        :disabled="disabled"
-      />
+        density="compact"
+        :rules
+      >
+        <template #label>
+          <span :class="{ 'line-through opacity-60': !option.active }">
+            {{ option.label }}
+          </span>
+        </template>
+      </v-checkbox-btn>
+
+      <slot />
     </div>
   </div>
 </template>
