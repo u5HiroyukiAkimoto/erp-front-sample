@@ -26,7 +26,7 @@ const emit = defineEmits([
   'cancel',
   'delete',
   'toEditPage',
-  'update-amount-with-tax',
+  'update-amount-pre-tax',
   'tax-rate-changed',
   'qualified-business-number-changed',
   'supplier-changed',
@@ -36,8 +36,8 @@ const route = useRoute()
 const isNewPage = computed(() => route.name === 'transactions-debit-new')
 
 // ユーザーが税込金額を入力したときのハンドラー
-const handleAmountWithTaxInput = () => {
-  emit('update-amount-with-tax')
+const handleAmountPreTaxInput = () => {
+  emit('update-amount-pre-tax')
 }
 
 // 税率変更時のハンドラー
@@ -152,7 +152,6 @@ const taxRateOptions = computed(() => {
           tooltip="請求金額（税込）を半角数字で入力してください（例：999999999）。カンマや記号（¥）は入力せず、純粋な数値のみを入力してください。"
           placeholder="例: 1000000"
           append-text="円"
-          @blur="handleAmountWithTaxInput"
         />
 
         <UiFormRowTextField
@@ -163,6 +162,7 @@ const taxRateOptions = computed(() => {
           tooltip="請求金額（税別）を半角数字で入力してください（例：999999999）。税込金額と税率、適格事業者であるかどうかから自動計算されます。小数点以下が発生した場合は必要に応じて修正してください。"
           placeholder="例: 1000000"
           append-text="円"
+          @blur="handleAmountPreTaxInput"
         />
       </div>
     </div>
