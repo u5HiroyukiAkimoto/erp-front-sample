@@ -62,7 +62,7 @@ export const useReportStore = defineStore('report', () => {
       isDone: report.is_done,
       remarks: report.remarks,
       scheduledInspectionDate: report.order.expected_acceptance_date
-        ? dayjs(report.order.expected_acceptance_date).format('YYYY-MM-DD')
+        ? dayjs(report.order.expected_acceptance_date).format('YYYY-MM')
         : '',
       createdAt: report.created_at,
       updatedAt: report.updated_at,

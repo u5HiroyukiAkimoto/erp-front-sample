@@ -22,7 +22,7 @@ export type ReportsData = {
   profitMargin: number // 利益率
   isDone: boolean // 完了フラグ
   remarks: string // 備考
-  scheduledInspectionDate: string // 検収予定日
+  scheduledInspectionDate: string // 検収予定月
   createdAt: string // 作成日時
   updatedAt: string // 更新日時
 }
