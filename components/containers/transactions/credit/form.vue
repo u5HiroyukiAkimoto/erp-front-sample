@@ -14,10 +14,7 @@ import type {
 type Props = {
   isEditable: boolean
 }
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
+const props = defineProps<Props>()
 const { isEditable } = toRefs(props)
 
 type Emit = {
@@ -175,26 +172,26 @@ const onCancel = () => {
   resetForm()
 }
 
-// ユーザーが税込金額を入力したときの処理
-const handleUserInputAmountWithTax = () => {
-  const amountWithTax = formData.value.amountWithTax
+// ユーザーが税抜金額を入力したときの処理
+const handleUserInputAmountPreTax = () => {
+  const amountPreTax = formData.value.amountPreTax
   const taxRate = formData.value.taxRate
   const qualifiedBusinessNumber = formData.value.qualifiedBusinessNumber
 
-  // 税込金額が0または未入力の場合はスキップ
-  if (!amountWithTax || amountWithTax === 0) return
+  // 税別金額が0または未入力の場合はスキップ
+  if (!amountPreTax || amountPreTax === 0) return
   // 税率が設定されていない場合はスキップ
   if (!taxRate) return
 
-  // 税込金額から税抜金額を計算
+  // 税別金額から税込金額を計算
   const result = calculateTaxFromTotal(
-    amountWithTax,
+    amountPreTax,
     taxRate,
     !!qualifiedBusinessNumber
   )
 
   // 計算結果をフォームデータに反映（小数点第4位まで表示）
-  updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
+  updateAmountWithTax(Number(result.withTaxAmount.toFixed(4)))
 }
 
 // 税率変更時の処理
@@ -240,7 +237,7 @@ const handleSupplierChange = () => {
     :suppliers="suppliersList"
     @submit="onSubmit"
     @cancel="onCancel"
-    @update-amount-with-tax="handleUserInputAmountWithTax"
+    @update-amount-pre-tax="handleUserInputAmountPreTax"
     @tax-rate-changed="handleTaxRateChange"
     @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
     @supplier-changed="handleSupplierChange"

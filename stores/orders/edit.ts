@@ -1,4 +1,5 @@
 import type { OrderData as OrdersEditData } from '@/components/containers/orders/edit/types'
+import dayjs from 'dayjs'
 import type {
   GetOrderResponseById,
   UpdateOrderRequestBody,
@@ -19,6 +20,7 @@ export const initialOrdersFormData: OrdersEditData = {
   createdAt: '',
   updatedAt: '',
   acceptancePlannedMonth: '',
+  isInventory: false,
 }
 
 export const useOrderEditStore = defineStore('orderEdit', () => {
@@ -46,7 +48,10 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       employeeId: response.employee.id,
       createdAt: response.created_at,
       updatedAt: response.updated_at,
-      acceptancePlannedMonth: response.acceptancePlannedMonth,
+      acceptancePlannedMonth: response.expected_acceptance_date
+        ? dayjs(response.expected_acceptance_date).format('YYYY/MM')
+        : '',
+      isInventory: response.is_inventory,
     }
   }
 
@@ -59,6 +64,12 @@ export const useOrderEditStore = defineStore('orderEdit', () => {
       employee_id: order.value?.employeeId || 0,
       order_status_id: order.value?.constructionStatusId || 1,
       is_sb_related: order.value?.isSbRelated || false,
+      expected_acceptance_date: order.value?.acceptancePlannedMonth
+        ? dayjs(order.value.acceptancePlannedMonth, 'YYYY/MM')
+            .endOf('month')
+            .format('YYYY-MM-DD')
+        : null,
+      is_inventory: !!order.value?.isInventory,
     }
   }
 

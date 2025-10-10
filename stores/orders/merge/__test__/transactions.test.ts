@@ -53,7 +53,7 @@ describe('useOrderMergeTransactionStore', () => {
   })
 
   describe('fetchSourceTransactionsData', () => {
-    const mockCreditsResponse: GetCreditApiResponse[] = [
+    const mockCreditsResponse: Partial<GetCreditApiResponse>[] = [
       {
         id: '1',
         department_id: 1,
@@ -85,7 +85,7 @@ describe('useOrderMergeTransactionStore', () => {
         acceptance_date: '2024-01-01',
         recording_date: '2024-01-01',
         expected_credit_date: '2024-01-15',
-        invoice_type: 'INITIAL' as const,
+        invoice_type_id: 1,
         credit_method: 'CASH' as const,
         bill_issue_date: null,
         bill_site_days: null,
@@ -103,7 +103,7 @@ describe('useOrderMergeTransactionStore', () => {
       },
     ]
 
-    const mockDebitsResponse: GetDebitApiResponse[] = [
+    const mockDebitsResponse: Partial<GetDebitApiResponse>[] = [
       {
         id: '1',
         department_id: 1,
@@ -123,7 +123,6 @@ describe('useOrderMergeTransactionStore', () => {
         category_code: 201,
         category_name: 'カテゴリ1',
         order_number: 'ORDER001',
-        debit_date: '2024-01-01',
         amount_pre_tax: 50000,
         amount_with_tax: 55000,
         tax_category: 'TAXABLE_31' as const,
@@ -133,7 +132,7 @@ describe('useOrderMergeTransactionStore', () => {
         invoice_number: 'INV001',
         recording_date: '2024-01-01',
         expected_debit_date: '2024-01-15',
-        debit_method: 'CASH' as const,
+
         bill_issue_date: '2024-01-01',
         bill_site_days: 30,
         bill_due_date: '2024-01-31',
@@ -452,7 +451,7 @@ describe('useOrderMergeTransactionStore', () => {
   })
 
   describe('データ変換とフォーマット', () => {
-    const mockCreditResponse: GetCreditApiResponse = {
+    const mockCreditResponse: Partial<GetCreditApiResponse> = {
       id: '1',
       department_id: 1,
       department_code: 'DEPT001',
@@ -483,7 +482,7 @@ describe('useOrderMergeTransactionStore', () => {
       acceptance_date: '2024-01-01',
       recording_date: '2024-01-01',
       expected_credit_date: '2024-01-15',
-      invoice_type: 'INITIAL' as const,
+      invoice_type_id: 1,
       credit_method: 'CASH' as const,
       bill_issue_date: null,
       bill_site_days: null,

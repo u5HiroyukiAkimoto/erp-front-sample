@@ -59,22 +59,30 @@ const constructionStatusLabel = computed(() => {
       label="オーダーステータス"
       tooltip="オーダーステータスを選択"
       class="lg:border-l lg:border-r border-t"
+      with-border-bottom
     />
 
     <UiFormRowDisplay
       :model-value="items.managerName"
       label="担当者"
       tooltip="担当者（社員）を入力"
-      class="lg:border-r border-t border-b lg:border-l"
+      class="lg:border-r border-t"
+      with-border-bottom
     />
 
     <UiFormRowDisplay
       :model-value="items.acceptancePlannedMonth"
       label="検収予定月"
       tooltip="検収予定月を入力"
-      class="lg:border-r border-t border-b"
+      class="lg:border-r border-b lg:border-l"
     />
 
+    <UiFormRowDisplay
+      :model-value="items.isInventory ? '在庫用' : '通常'"
+      label="在庫用オーダーフラグ"
+      tooltip="在庫用かどうかを示します"
+      class="lg:border-r border-b"
+    />
     <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
       <v-btn color="primaryDark" @click="onClickToEditPage">
         <span class="font-bold px-4">編集</span>

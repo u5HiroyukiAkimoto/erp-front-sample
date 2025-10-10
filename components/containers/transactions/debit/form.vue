@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import { useValidateDebitForm } from '~/composables/transactions/use-validate-debit-form'
 import { useTaxCalculation } from '~/composables/transactions/use-tax-calculation'
-import {
-  CASH_NUM,
-  ERMC_NUM,
-  NOTE_PAYMENT_NUM,
-} from '~/constants/transactions/form'
+// 支払方法はAPI側で廃止されたため、関連定数は使用しません
 import type {
   OrderOption,
   SupplierOption,
@@ -18,10 +14,7 @@ const route = useRoute()
 type Props = {
   isEditable: boolean
 }
-
-const props = withDefaults(defineProps<Props>(), {
-  isEditable: true,
-})
+const props = defineProps<Props>()
 const { isEditable } = props
 
 type Emit = {
@@ -39,7 +32,6 @@ const {
   updateTaxRate,
   updateExpectedDebitDate,
   updateQualifiedBusinessNumber,
-  updateBillFields,
   updateAmountWithTax,
   updateAmountPreTax,
 } = debitStore
@@ -102,36 +94,6 @@ watch(
   }
 )
 
-// 支払方法変更時の処理
-const handlePaymentMethodChange = () => {
-  const paymentMethod = formData.value.paymentMethod
-  if (!paymentMethod) return
-
-  const newIncludesCash = paymentMethod.includes(CASH_NUM)
-  const newIncludesERMC = paymentMethod.includes(ERMC_NUM)
-  const newIncludesNotePayment = paymentMethod.includes(NOTE_PAYMENT_NUM)
-
-  // 現金のみ、または現金と何か、の場合、支払予定日をクリアしない
-  // それ以外（手形のみ、でんさいのみ）はクリア
-  if (
-    !(newIncludesCash && paymentMethod.length > 0) &&
-    (newIncludesERMC || newIncludesNotePayment) &&
-    paymentMethod.length <= 1
-  ) {
-    updateExpectedDebitDate('')
-  }
-
-  // 手形またはでんさいが含まれていない場合、関連フィールドをクリア
-  if (!newIncludesNotePayment && !newIncludesERMC) {
-    updateBillFields({
-      billIssueDate: '',
-      siteData: 0,
-      billDueDate: '',
-      billRatio: 0,
-    })
-  }
-}
-
 const { validate } = useValidateDebitForm()
 
 const onSubmit = async () => {
@@ -161,26 +123,26 @@ const onCancel = () => {
 }
 
 // ユーザーが税込金額を入力したときの処理
-const handleUserInputAmountWithTax = () => {
-  const amountWithTax = formData.value.amountWithTax
+const handleUserInputAmountPreTax = () => {
+  const amountPreTax = formData.value.amountPreTax
   const taxRate = formData.value.taxRate
   const qualifiedBusinessNumber = formData.value.qualifiedBusinessNumber
 
-  // 税込金額が0または未入力の場合はスキップ
-  if (!amountWithTax || amountWithTax === 0) return
+  // 税別金額が0または未入力の場合はスキップ
+  if (!amountPreTax || amountPreTax === 0) return
   // 税率が設定されていない場合はスキップ
   if (!taxRate) return
 
-  // 税込金額から税抜金額を計算
+  // 税別金額から税込金額を計算
   const result = calculateTaxFromTotal(
-    amountWithTax,
+    amountPreTax,
     taxRate,
     !!qualifiedBusinessNumber
   )
 
   // 計算結果をフォームデータに反映（小数点第4位まで表示）
-  if (result && typeof result.preTaxAmount === 'number') {
-    updateAmountPreTax(Number(result.preTaxAmount.toFixed(4)))
+  if (result && typeof result.withTaxAmount === 'number') {
+    updateAmountWithTax(Number(result.withTaxAmount.toFixed(4)))
   }
 }
 
@@ -227,11 +189,10 @@ const handleSupplierChange = () => {
     :suppliers="suppliersList"
     @submit="onSubmit"
     @cancel="onCancel"
-    @update-amount-with-tax="handleUserInputAmountWithTax"
+    @update-amount-pre-tax="handleUserInputAmountPreTax"
     @tax-rate-changed="handleTaxRateChange"
     @qualified-business-number-changed="handleQualifiedBusinessNumberChange"
     @supplier-changed="handleSupplierChange"
-    @payment-method-changed="handlePaymentMethodChange"
   />
 
   <UiTransactionsDebitReadonly

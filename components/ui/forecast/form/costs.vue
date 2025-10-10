@@ -2,6 +2,10 @@
 import type { CostData } from '@/stores/forecast/types'
 import { initialCostFormData } from '@/stores/forecast/'
 
+const props = defineProps<{
+  noEditable?: boolean
+}>()
+
 const costs = defineModel<CostData>({
   default: {
     ...initialCostFormData,
@@ -89,12 +93,15 @@ const costs = defineModel<CostData>({
         <v-col cols="2">
           <div class="text-sm text-right bg-white">
             <v-text-field
+              v-if="!props.noEditable"
               v-model="costs.laborCost"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
             />
+            <template v-else>{{ costs.laborCost }}</template>
           </div>
         </v-col>
 
@@ -102,12 +109,15 @@ const costs = defineModel<CostData>({
         <v-col cols="2">
           <div class="text-sm text-right bg-white">
             <v-text-field
+              v-if="!props.noEditable"
               v-model="costs.expensesCost"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
             />
+            <template v-else>{{ costs.expensesCost }}</template>
           </div>
         </v-col>
 
@@ -143,12 +153,15 @@ const costs = defineModel<CostData>({
         <v-col cols="2">
           <div class="text-sm text-right bg-white">
             <v-text-field
+              v-if="!props.noEditable"
               v-model="costs.laborEndWip"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
             />
+            <template v-else>{{ costs.laborEndWip }}</template>
           </div>
         </v-col>
 
@@ -156,12 +169,15 @@ const costs = defineModel<CostData>({
         <v-col cols="2">
           <div class="text-sm text-right bg-white">
             <v-text-field
+              v-if="!props.noEditable"
               v-model="costs.expensesEndWip"
               color="primaryDark"
+              :readonly="props.noEditable"
               type="number"
               :min="0"
               hide-details
             />
+            <template v-else>{{ costs.expensesEndWip }}</template>
           </div>
         </v-col>
 

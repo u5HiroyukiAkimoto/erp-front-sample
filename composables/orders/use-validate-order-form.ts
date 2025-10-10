@@ -6,14 +6,18 @@ const REQUIRED_FIELDS: (keyof OrdersEditData)[] = [
   'name',
   'constructionStatusId',
   'employeeId',
-  'isSbRelated',
+  'acceptancePlannedMonth',
 ]
 
 // フィールドのラベル定義
 const FIELD_LABELS: Record<
   keyof Pick<
     OrdersEditData,
-    'code' | 'name' | 'constructionStatusId' | 'employeeId' | 'isSbRelated'
+    | 'code'
+    | 'name'
+    | 'constructionStatusId'
+    | 'employeeId'
+    | 'acceptancePlannedMonth'
   >,
   string
 > = {
@@ -21,7 +25,7 @@ const FIELD_LABELS: Record<
   name: '工事名',
   constructionStatusId: 'オーダーステータス',
   employeeId: '担当者',
-  isSbRelated: 'SB関連工事か否か',
+  acceptancePlannedMonth: '検収予定月',
 }
 
 export const useValidateOrderForm = () => {

@@ -10,6 +10,7 @@ const formData = defineModel<MaterialData>({
 
 type Props = {
   disabled?: boolean
+  noEditable?: boolean
 }
 const props = defineProps<Props>()
 
@@ -36,6 +37,7 @@ const handleSubmit = () => {
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
+            v-if="!props.noEditable"
             v-model="formData.stockAmount"
             :required="true"
             label="材料仕入（在庫/バルク）"
@@ -44,16 +46,29 @@ const handleSubmit = () => {
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowDisplay
+            v-if="props.noEditable"
+            v-model="formData.stockAmount"
+            label="材料仕入（在庫/バルク）"
+            class="lg:border-l lg:border-r border-t"
+          />
+          <UiFormRowDisplay
             v-model="formData.unpaidAmount"
             label="未払 材料費"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
+            v-if="!props.noEditable"
             v-model="formData.endAmount"
             :required="true"
             label="月末材料棚卸高"
             tooltip="月末材料棚卸高を入力"
             placeholder="例: 123"
+            class="lg:border-l lg:border-r border-t"
+          />
+          <UiFormRowDisplay
+            v-if="props.noEditable"
+            v-model="formData.endAmount"
+            label="月末材料棚卸高"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowDisplay
@@ -65,7 +80,10 @@ const handleSubmit = () => {
       </v-card-item>
     </v-card>
 
-    <div class="lg:col-span-2 flex gap-10 my-10 justify-center">
+    <div
+      v-if="!props.noEditable"
+      class="lg:col-span-2 flex gap-10 my-10 justify-center"
+    >
       <v-btn :disabled="props.disabled" color="primaryDark" type="submit">
         更新する
       </v-btn>

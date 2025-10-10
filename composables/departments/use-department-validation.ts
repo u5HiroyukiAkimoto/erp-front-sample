@@ -26,6 +26,11 @@ export const useDepartmentValidation = () => {
       errors.push('部門略称')
     }
 
+    // 拠点ID（必須）
+    if (!department.locationId || department.locationId <= 0) {
+      errors.push('拠点名')
+    }
+
     return {
       isValid: errors.length === 0,
       errors,

@@ -1,26 +1,21 @@
 <script setup lang="ts">
-const { handleApiError } = useApiErrorHandling()
-const fetching = ref(false)
-
-onMounted(async () => {
-  fetching.value = true
-  await fetchSupplierList()
-  fetching.value = false
-})
-
-const supplierStore = useSupplierStore()
-const { fetchSuppliers } = supplierStore
-const { suppliers } = storeToRefs(supplierStore)
-
-const fetchSupplierList = async () => {
-  try {
-    await fetchSuppliers()
-  } catch (error) {
-    handleApiError(error, '取引先データの取得に失敗しました。')
-  }
+type Props = {
+  items: Array<{ id: number; name: string }>
+  loading: boolean
 }
+
+defineProps<Props>()
 </script>
 
 <template>
-  <UiSuppliersTable :items="suppliers" :loading="fetching" />
+  <v-data-table
+    :items="items"
+    :loading="loading"
+    item-value="id"
+    class="elevation-1"
+  >
+    <template #[`item.name`]="{ item }">
+      {{ item.name }}
+    </template>
+  </v-data-table>
 </template>

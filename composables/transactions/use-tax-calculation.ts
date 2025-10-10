@@ -26,43 +26,45 @@ export const useTaxCalculation = () => {
    * 適格事業者の原価計算
    * cost = T ÷ (1 + r)
    * tax = T - cost
-   * @param totalAmount 税込金額
+   * @param cost 税抜金額
    * @param taxRate 税率
-   * @returns { cost: 税抜金額, tax: 税額 }
+   * @returns { totalAmount: 税込金額, tax: 税額 }
    */
-  const calculateQualifiedTax = (totalAmount: number, taxRate: number) => {
-    const cost = totalAmount / (1 + taxRate)
+  const calculateQualifiedTax = (cost: number, taxRate: number) => {
+    const totalAmount = cost * (1 + taxRate)
     const tax = totalAmount - cost
 
     return {
-      cost: Number(cost.toFixed(4)),
+      totalAmount: Number(totalAmount.toFixed(4)),
       tax: Number(tax.toFixed(4)),
     }
   }
 
   /**
    * 非適格事業者の原価計算（過渡期対応）
-   * 1. base = T ÷ (1 + r)
-   * 2. dispTax = T - base
+   * 1. totalCost = T ÷ (1 + r)
+   * 2. dispTax = totalCost - cost
    * 3. actualTax = dispTax × p
    * 4. cost = T - actualTax
-   * @param totalAmount 税込金額
+   * @param cost 税抜金額
    * @param taxRate 税率
    * @param periodRatio 過渡期比率 (0.8 or 0.5)
-   * @returns { cost: 税抜金額, tax: 税額, dispTax: 表示税額, actualTax: 実際税額 }
+   * @returns { totalAmount: 税込金額, tax: 税額, dispTax: 表示税額, actualTax: 実際税額 }
    */
   const calculateNonQualifiedTax = (
-    totalAmount: number,
+    preTaxAmount: number | string,
     taxRate: number,
     periodRatio: number = 0.8
   ) => {
-    const base = totalAmount / (1 + taxRate)
-    const dispTax = totalAmount - base
+    const cost = Number(preTaxAmount)
+
+    const totalCost = cost * (1 + taxRate)
+    const dispTax = totalCost - cost
     const actualTax = dispTax * periodRatio
-    const cost = totalAmount - actualTax
+    const totalAmount = cost + actualTax
 
     return {
-      cost: Number(cost.toFixed(4)),
+      totalAmount: Number(totalAmount.toFixed(4)),
       tax: Number(actualTax.toFixed(4)),
       dispTax: Number(dispTax.toFixed(4)),
       actualTax: Number(actualTax.toFixed(4)),
@@ -70,23 +72,25 @@ export const useTaxCalculation = () => {
   }
 
   /**
-   * 税込金額から税抜金額を計算（適格・非適格対応）
-   * @param totalAmount 税込金額
+   * 税抜金額から税込金額を計算（適格・非適格対応）
+   * @param cost 税抜金額
    * @param taxRate 税率文字列
    * @param hasQualifiedBusinessNumber 適格事業者番号の有無
    * @param periodRatio 非適格事業者の過渡期比率 (デフォルト: 0.8)
    * @returns 計算結果
    */
   const calculateTaxFromTotal = (
-    totalAmount: number,
+    preTaxAmount: number,
     taxRate: TaxRate | null,
     hasQualifiedBusinessNumber: boolean,
     periodRatio: number = 0.8
   ) => {
+    const cost = Number(preTaxAmount)
+
     // 非課税の場合
     if (!taxRate || taxRate === 'NON_TAXABLE_0') {
       return {
-        preTaxAmount: Number(totalAmount),
+        withTaxAmount: Number(cost),
         taxAmount: 0,
         isNonTaxable: true,
       }
@@ -96,9 +100,9 @@ export const useTaxCalculation = () => {
 
     // 適格事業者の場合
     if (hasQualifiedBusinessNumber) {
-      const result = calculateQualifiedTax(totalAmount, rate)
+      const result = calculateQualifiedTax(cost, rate)
       return {
-        preTaxAmount: result.cost,
+        withTaxAmount: result.totalAmount,
         taxAmount: result.tax,
         isNonTaxable: false,
         isQualified: true,
@@ -106,9 +110,9 @@ export const useTaxCalculation = () => {
     }
 
     // 非適格事業者の場合
-    const result = calculateNonQualifiedTax(totalAmount, rate, periodRatio)
+    const result = calculateNonQualifiedTax(cost, rate, periodRatio)
     return {
-      preTaxAmount: result.cost,
+      withTaxAmount: result.totalAmount,
       taxAmount: result.tax,
       dispTaxAmount: result.dispTax,
       actualTaxAmount: result.actualTax,

@@ -47,6 +47,27 @@ const { isReportSelectable } = useReportsJudgement()
 </script>
 
 <template>
+  <!-- 仕掛レコード選択不可の注意 -->
+  <v-alert
+    class="mb-3"
+    type="info"
+    variant="tonal"
+    density="compact"
+    border="start"
+    text="仕掛レコードは選択できません"
+  />
+
+  <template v-if="hasMixedSelected">
+    <v-alert
+      class="mb-3"
+      type="warning"
+      variant="tonal"
+      density="compact"
+      border="start"
+      text="選択中のレコードに完成と未成が混在しています。どちらか一方のみ選択してください。"
+    />
+  </template>
+
   <v-data-table
     v-model="selected"
     item-value="id"
@@ -54,7 +75,7 @@ const { isReportSelectable } = useReportsJudgement()
     :loading
     :headers
     :items-per-page="perPage"
-    class="max-h-[650px]"
+    class="max-h-[540px]"
     :item-selectable="isReportSelectable"
     show-select
     @click:row="onClickSelect"
@@ -153,25 +174,4 @@ const { isReportSelectable } = useReportsJudgement()
       </div>
     </template>
   </v-data-table>
-
-  <!-- 仕掛レコード選択不可の注意 -->
-  <v-alert
-    class="mt-3"
-    type="info"
-    variant="tonal"
-    density="compact"
-    border="start"
-    text="仕掛レコードは選択できません"
-  />
-
-  <template v-if="hasMixedSelected">
-    <v-alert
-      class="mt-3"
-      type="warning"
-      variant="tonal"
-      density="compact"
-      border="start"
-      text="選択中のレコードに完成と未成が混在しています。どちらか一方のみ選択してください。"
-    />
-  </template>
 </template>
