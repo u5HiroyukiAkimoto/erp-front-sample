@@ -43,7 +43,14 @@ const hasActiveJob = computed(() =>
         <span>
           複数のオーダーIDをまとめて登録する場合は、専用CSVファイルが必要です。
         </span>
-        <v-btn color="primaryDark" text="一括登録用CSVテンプレート">
+        <v-btn
+          color="primaryDark"
+          download
+          target="_blank"
+          rel="noopener"
+          href="/csv/orders_sample.csv"
+          text="一括登録用CSVテンプレート"
+        >
           <template #prepend>
             <v-icon icon="mdi-download" color="white" />
           </template>
