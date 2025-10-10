@@ -1,9 +1,15 @@
 import type { LocationQuery } from 'vue-router'
-import type { CostData, OutsourcingData } from '@/stores/forecast/types'
+import type {
+  CostData,
+  OutsourcingData,
+  AdjustmentData,
+} from '@/stores/forecast/types'
 import type {
   CostApiResponse,
   OutsourcingApiResponse,
+  AdjustmentApiResponse,
   UpdateCostRequest,
+  UpdateAdjustmentRequest,
 } from '@/stores/forecast/types/api'
 
 // 連絡表の初期データ
@@ -49,10 +55,25 @@ export const initialOutsourcingFormData: OutsourcingData = {
   updatedAt: '',
 }
 
+// 在庫棚卸差分の初期データ
+export const initialAdjustmentFormData: AdjustmentData = {
+  id: 0,
+  departmentId: 0,
+  departmentCode: '',
+  departmentName: '',
+  departmentAbbreviation: '',
+  recordingDate: '',
+  amount: 0,
+  remarks: '',
+  createdAt: '',
+  updatedAt: '',
+}
+
 export const useForecastStore = defineStore('forecast', () => {
   const { get, put } = useAuthenticatedFetch()
   const costs = ref<CostData>({ ...initialCostFormData })
   const outsourcings = ref<OutsourcingData>({ ...initialOutsourcingFormData })
+  const adjustments = ref<AdjustmentData>({ ...initialAdjustmentFormData })
 
   const fetchForecastsCost = async (query?: LocationQuery) => {
     if (!query || Object.keys(query).length === 0) {
@@ -138,6 +159,37 @@ export const useForecastStore = defineStore('forecast', () => {
     }
   }
 
+  const fetchForecastsAdjustment = async (query?: LocationQuery) => {
+    if (!query || Object.keys(query).length === 0) {
+      return
+    }
+
+    const responseAdjustment = await get<AdjustmentApiResponse[]>(
+      '/v1/inventory-adjustments',
+      { params: query }
+    )
+
+    if (!responseAdjustment.length) {
+      resetForecastsAdjustment()
+      throw new Error('在庫棚卸差分データが存在しません')
+    }
+
+    const adjustment = responseAdjustment[0]
+
+    adjustments.value = {
+      id: Number(adjustment.id),
+      departmentId: Number(adjustment.department.id),
+      departmentCode: adjustment.department.code,
+      departmentName: adjustment.department.name,
+      departmentAbbreviation: adjustment.department.abbreviation,
+      recordingDate: adjustment.recording_date,
+      amount: Number(adjustment.amount),
+      remarks: adjustment.remarks,
+      createdAt: adjustment.created_at,
+      updatedAt: adjustment.updated_at,
+    }
+  }
+
   const updateForecastsCost = async (costId: number) => {
     if (costId <= 0) return
 
@@ -151,12 +203,40 @@ export const useForecastStore = defineStore('forecast', () => {
     await put(`/v1/cost-predictions/${costId}`, costData)
   }
 
+  const updateForecastsAdjustment = async (adjustmentId: number) => {
+    if (adjustmentId <= 0) return
+
+    // 在庫棚卸差分
+    const adjustmentData: UpdateAdjustmentRequest = {
+      amount: adjustments.value.amount,
+      remarks: adjustments.value.remarks,
+    }
+    await put(`/v1/inventory-adjustments/${adjustmentId}`, adjustmentData)
+  }
+
+  // データをリセット
+  const resetForecastCost = () => {
+    costs.value = { ...initialCostFormData }
+  }
+  const resetForecastsOutsourcing = () => {
+    outsourcings.value = { ...initialOutsourcingFormData }
+  }
+  const resetForecastsAdjustment = () => {
+    adjustments.value = { ...initialAdjustmentFormData }
+  }
+
   return {
     costs,
     outsourcings,
+    adjustments,
     validationCosts,
     fetchForecastsCost,
     fetchForecastsOutsourcing,
+    fetchForecastsAdjustment,
     updateForecastsCost,
+    updateForecastsAdjustment,
+    resetForecastCost,
+    resetForecastsOutsourcing,
+    resetForecastsAdjustment,
   }
 })

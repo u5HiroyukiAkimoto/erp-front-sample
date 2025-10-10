@@ -1,0 +1,3 @@
+project_code,site_id,code,name,order_status,expected_acceptance_date
+PROJECT1,SITE-006,ORD-CSV-117,オーダー17,進行中,2025-01-01
+PROJECT1,SITE-002,ORD-CSV-118,オーダー18,進行中,2025-01-01
