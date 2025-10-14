@@ -58,6 +58,7 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '課税/非課税', value: 'creditTaxCategory' },
       { title: '税率', value: 'creditTaxRate' },
 
+      // コードとして出力する以下2項目
       { title: '課税区分', value: 'creditTaxCategory' },
       { title: '税区分', value: 'creditTaxRate' },
 
@@ -102,6 +103,7 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '課税/非課税', value: 'paymentTaxCategory' },
       { title: '税率', value: 'paymentTaxRate' },
 
+      // コードとして出力する以下2項目
       { title: '課税区分', value: 'paymentTaxCategory' },
       { title: '税区分', value: 'paymentTaxRate' },
 

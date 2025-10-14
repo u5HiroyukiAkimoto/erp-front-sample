@@ -139,10 +139,8 @@ const download = () => {
       const k = key as keyof typeof formatterMap
       const value = item[k as keyof TransactionsTableItem]
 
-      // 通常formatterを取得
       let formatter = formatterMap[k]
 
-      // 🌟 イレギュラー条件
       if (['課税区分', '税区分'].includes(title)) {
         formatter = formatTextOrDash
       }
