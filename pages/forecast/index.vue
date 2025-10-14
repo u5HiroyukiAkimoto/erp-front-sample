@@ -88,7 +88,7 @@ const isSearch = computed(() => {
       <div class="mb-4">
         <v-alert
           v-if="!isSearch"
-          text="該当する対象年月と部署名で検索してください。"
+          text="該当する対象年月と拠点名で検索してください。"
           type="warning"
           variant="tonal"
         />

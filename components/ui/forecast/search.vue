@@ -43,14 +43,14 @@ const canSearch = computed(() => {
           />
         </v-col>
 
-        <!-- 部署名 -->
+        <!-- 拠点名 -->
         <v-col cols="12" md="6">
           <UiFormAutocomplete
             v-model="searchConditions.departmentId"
-            label="部署名"
-            tooltip="部署名を選択してください"
+            label="拠点名"
+            tooltip="拠点名を選択してください"
             :items="props.departmentOptions"
-            placeholder="部署名を選択"
+            placeholder="拠点名を選択"
           />
         </v-col>
         <v-col cols="12" md="2">
