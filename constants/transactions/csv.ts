@@ -54,8 +54,13 @@ export const CSV_HEADER: CsvHeader[] = [
         title: 'でんさい/手形 振込額（税別）',
         value: 'creditBillAmountPreTax',
       },
-      { title: '課税区分', value: 'creditTaxCategory' },
+
+      { title: '課税/非課税', value: 'creditTaxCategory' },
       { title: '税率', value: 'creditTaxRate' },
+
+      { title: '課税区分', value: 'creditTaxCategory' },
+      { title: '税区分', value: 'creditTaxRate' },
+
       { title: '計上日 (YYYY-MM-DD)', value: 'creditRecordingDate' },
       { title: '請求書発行日 (YYYY-MM-DD)', value: 'creditInvoiceDate' },
       { title: '請求書番号', value: 'creditInvoiceNumber' },
@@ -72,11 +77,10 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: 'サイト日数(手形の場合)', value: 'creditBillSiteDays' },
       { title: '手形期日 (YYYY-MM-DD)', value: 'creditBillDueDate' },
       { title: '手形比率', value: 'creditBillRatio' },
-      { title: '作成者 (社員 ID)', value: 'creditEmployeeId' },
-      { title: '社員番号', value: 'creditEmployeeNumber' },
+
       { title: '社員名 姓', value: 'creditLastName' },
       { title: '社員名 名', value: 'creditFirstName' },
-      { title: 'メールアドレス', value: 'creditEmail' },
+
       { title: '備考', value: 'creditNote' },
       { title: '更新日時', value: 'creditUpdatedAt' },
     ],
@@ -94,8 +98,13 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: '適格事業者番号', value: 'paymentQualifiedBusinessNumber' },
       { title: '金額(税別)', value: 'paymentAmountPreTax' },
       { title: '金額(税込)', value: 'paymentAmountWithTax' },
-      { title: '課税区分', value: 'paymentTaxCategory' },
+
+      { title: '課税/非課税', value: 'paymentTaxCategory' },
       { title: '税率', value: 'paymentTaxRate' },
+
+      { title: '課税区分', value: 'paymentTaxCategory' },
+      { title: '税区分', value: 'paymentTaxRate' },
+
       { title: '計上日', value: 'paymentRecordingDate' },
       { title: '請求書発行日', value: 'paymentInvoiceIssueDate' },
       { title: '請求書番号', value: 'paymentInvoiceNumber' },
@@ -104,11 +113,8 @@ export const CSV_HEADER: CsvHeader[] = [
       { title: 'サイト日数(手形の場合)', value: 'paymentBillSiteDays' },
       { title: '手形期日', value: 'paymentBillDueDate' },
       { title: '手形比率', value: 'paymentBillRatio' },
-      { title: '作成者 (社員 ID)', value: 'paymentEmployeeId' },
-      { title: '社員番号', value: 'paymentEmployeeNumber' },
       { title: '社員名 姓', value: 'paymentLastName' },
       { title: '社員名 名', value: 'paymentFirstName' },
-      { title: 'メールアドレス', value: 'paymentEmail' },
       { title: '備考', value: 'paymentNote' },
       { title: '更新日時', value: 'paymentUpdatedAt' },
     ],
