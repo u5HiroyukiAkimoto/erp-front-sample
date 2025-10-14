@@ -169,14 +169,14 @@ const formatAmount = (amount: number | null) => {
       <UiFormRowDisplay :model-value="taxRateLabel" label="税率" />
 
       <UiFormRowDisplay
-        :model-value="formatAmount(formData.amountWithTax)"
-        label="請求金額（税込）"
+        :model-value="formatAmount(formData.amountPreTax)"
+        label="請求金額（税別）"
         append-text="円"
       />
 
       <UiFormRowDisplay
-        :model-value="formatAmount(formData.amountPreTax)"
-        label="請求金額（税別）"
+        :model-value="formatAmount(formData.amountWithTax)"
+        label="請求金額（税込）"
         append-text="円"
       />
     </div>

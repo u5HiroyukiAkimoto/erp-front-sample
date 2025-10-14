@@ -132,6 +132,8 @@ const handleUserInputAmountPreTax = () => {
   if (!amountPreTax || amountPreTax === 0) return
   // 税率が設定されていない場合はスキップ
   if (!taxRate) return
+  // 適格事業者番号が未入力の場合はスキップ
+  if (!qualifiedBusinessNumber) return
 
   // 税別金額から税込金額を計算
   const result = calculateTaxFromTotal(
