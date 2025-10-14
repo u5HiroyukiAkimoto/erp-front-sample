@@ -33,7 +33,7 @@ const formData = defineModel<MaterialData>({
         />
         <UiFormRowDisplay
           v-model="formData.unpaidAmount"
-          label="未計上材 材料費"
+          label="未計上 材料費"
           class="lg:border-l lg:border-r border-t"
         />
         <UiFormRowDisplay
@@ -43,7 +43,7 @@ const formData = defineModel<MaterialData>({
         />
         <UiFormRowDisplay
           v-model="formData.summaryAmount"
-          label="当月出庫材 材料費"
+          label="当月出庫 材料費"
           class="lg:border-l lg:border-r border-t border-b"
         />
       </div>
