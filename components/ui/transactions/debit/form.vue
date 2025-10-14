@@ -145,16 +145,6 @@ const taxRateOptions = computed(() => {
         />
 
         <UiFormRowTextField
-          v-model="formData.amountWithTax"
-          :required="true"
-          type="number"
-          label="支払金額（税込）"
-          tooltip="請求金額（税込）を半角数字で入力してください（例：999999999）。カンマや記号（¥）は入力せず、純粋な数値のみを入力してください。"
-          placeholder="例: 1000000"
-          append-text="円"
-        />
-
-        <UiFormRowTextField
           v-model="formData.amountPreTax"
           :required="true"
           type="number"
@@ -163,6 +153,16 @@ const taxRateOptions = computed(() => {
           placeholder="例: 1000000"
           append-text="円"
           @blur="handleAmountPreTaxInput"
+        />
+
+        <UiFormRowTextField
+          v-model="formData.amountWithTax"
+          :required="true"
+          type="number"
+          label="支払金額（税込）"
+          tooltip="請求金額（税込）を半角数字で入力してください（例：999999999）。カンマや記号（¥）は入力せず、純粋な数値のみを入力してください。"
+          placeholder="例: 1000000"
+          append-text="円"
         />
       </div>
     </div>

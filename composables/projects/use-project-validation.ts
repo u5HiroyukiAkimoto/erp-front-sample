@@ -26,18 +26,6 @@ export const useProjectValidation = () => {
       errors.push('部門名')
     }
 
-    // 粗利益率（必須）
-    if (!project.targetGrossProfitRate || project.targetGrossProfitRate <= 0) {
-      errors.push('粗利益率')
-    }
-
-    // 経常利益率(必須)
-    if (
-      !project.targetOrdinaryProfitRate ||
-      project.targetOrdinaryProfitRate <= 0
-    ) {
-      errors.push('経常利益率')
-    }
     if (project.isSbRelated === undefined || project.isSbRelated === null) {
       errors.push('SB関連工事か否か')
     }
