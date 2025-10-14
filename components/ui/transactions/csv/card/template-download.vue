@@ -12,7 +12,7 @@
         download
         target="_blank"
         rel="noopener"
-        href="/csv/credits-sample.csv"
+        href="/csv/credits_sample.csv"
         text="入金情報登録用CSVテンプレート"
       >
         <template #prepend>
@@ -24,7 +24,7 @@
         download
         target="_blank"
         rel="noopener"
-        href="/csv/debits-sample.csv"
+        href="/csv/debits_sample.csv"
         text="出金情報登録用CSVテンプレート"
       >
         <template #prepend>

@@ -1,3 +1,7 @@
-project_code,site_id,code,name,order_status,expected_acceptance_date
-PROJECT1,SITE-006,ORD-CSV-117,オーダー17,進行中,2025-01-01
-PROJECT1,SITE-002,ORD-CSV-118,オーダー18,進行中,2025-01-01
+プロジェクトID,サイトID,オーダーID,工事名,オーダーステータス(工事開始前/進行中/中断(保留)/完了／中止),検収予定月(月の初日を入力 ex.2025-01-01)
+PROJECT1,SITE-001,ORD-101,オーダー1,工事開始前,2025-01-01
+PROJECT1,SITE-002,ORD-102,オーダー2,進行中,2025-01-01
+PROJECT1,SITE-003,ORD-103,オーダー3,完了,2025-01-01
+PROJECT1,SITE-004,ORD-104,オーダー4,中断,2025-01-01
+PROJECT1,SITE-005,ORD-105,オーダー5,中止,2025-01-01
+PROJECT1,SITE-006,ORD-106,オーダー6,進行中,
