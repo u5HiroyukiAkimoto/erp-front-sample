@@ -53,7 +53,8 @@ const handleSubmit = () => {
           />
           <UiFormRowDisplay
             v-model="formData.unpaidAmount"
-            label="未払 材料費"
+            label="未計上 材料費"
+            tooltip="完成報告書に記載の未払材料費のこと"
             class="lg:border-l lg:border-r border-t"
           />
           <UiFormRowNumberField
@@ -73,7 +74,8 @@ const handleSubmit = () => {
           />
           <UiFormRowDisplay
             v-model="formData.summaryAmount"
-            label="当月発生 材料費"
+            label="当月出庫 材料費"
+            tooltip="現場直納、倉庫からの出庫合計"
             class="lg:border-l lg:border-r border-t border-b"
           />
         </div>
