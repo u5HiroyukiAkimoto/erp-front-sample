@@ -72,9 +72,9 @@ const resetForm = () => {
       <v-col cols="12" md="5">
         <UiFormTextField
           v-model="searchConditions.branchCode"
-          label="支社名/支店名"
+          label="拠点名"
           tooltip="拠点名を入力してください。"
-          placeholder="支社名または支店名を入力"
+          placeholder="拠点名を入力"
         />
       </v-col>
 
