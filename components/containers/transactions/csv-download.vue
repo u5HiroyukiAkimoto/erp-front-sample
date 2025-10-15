@@ -98,22 +98,25 @@ const buildCsvHeader = (header: CsvHeader[]) => {
   const row1: string[] = []
   const row2: string[] = []
   const keys: string[] = []
+  const titles: string[] = []
 
   header.forEach((col) => {
     if (col.children && col.children.length > 0) {
       row1.push(col.title, ...Array(col.children.length - 1).fill(''))
       col.children.forEach((child) => {
         row2.push(child.title)
+        titles.push(child.title) // 子のタイトル
         if (child.value) keys.push(child.value)
       })
     } else {
       row1.push('')
       row2.push(col.title)
+      titles.push(col.title) // 親のタイトル
       if (col.value) keys.push(col.value)
     }
   })
 
-  return { row1, row2, keys }
+  return { row1, row2, keys, titles }
 }
 
 const makeDownloadDate = () => {
@@ -128,13 +131,20 @@ const download = () => {
     return
   }
 
-  const { row1, row2, keys } = buildCsvHeader(CSV_HEADER)
+  const { row1, row2, keys, titles } = buildCsvHeader(CSV_HEADER)
 
   const rowData = processedTransactions.value.map((item) =>
-    keys.map((key) => {
+    keys.map((key, i) => {
+      const title = titles[i] // 対応するタイトルを取得
       const k = key as keyof typeof formatterMap
       const value = item[k as keyof TransactionsTableItem]
-      const formatter = formatterMap[k]
+
+      let formatter = formatterMap[k]
+
+      if (['課税区分', '税区分'].includes(title)) {
+        formatter = formatTextOrDash
+      }
+
       return formatter ? formatter(value as never) : value ?? ''
     })
   )

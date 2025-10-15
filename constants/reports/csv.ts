@@ -7,7 +7,7 @@ export type CsvHeader = {
 }
 
 export const CSV_HEADER: CsvHeader[] = [
-  { title: '完成未成工事ID', value: 'isDone' },
+  { title: '完成/未成', value: 'isDone' },
   { title: 'プロジェクト名', value: 'projectName' },
   { title: 'オーダーID', value: 'orderCode' },
   { title: '工事名', value: 'orderName' },
