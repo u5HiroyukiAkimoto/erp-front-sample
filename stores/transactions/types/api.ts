@@ -17,12 +17,15 @@ export type PaymentCategory =
   | 'CASH_AND_ELECTRONIC_BILL' // 入金方法
 
 export type CreditTaxCategory = 'TAXABLE_11' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_11は課税、NON_TAXABLE_0は非課税
+export type CreditTaxCategoryValue = '11' | '0' // 課税区分 11は課税、0は非課税
 export type DebitTaxCategory = 'TAXABLE_31' | 'NON_TAXABLE_0' // 課税区分 TAXABLE_31は課税、NON_TAXABLE_0は非課税
+export type DebitTaxCategoryValue = '31' | '0' // 課税区分 31は課税、0は非課税
 export type TaxRate =
   | 'STANDARD_8'
   | 'STANDARD_10'
   | 'REDUCED_8'
   | 'NON_TAXABLE_0' // 税率 STANDARD_8は8%、STANDARD_10は10%、REDUCED_8は軽減税率の8%
+export type TaxCode = '' | '8' | '9' | '10' | '70' | '71'
 
 export type TransactionQueryParams = {
   'recording-start'?: string // 計上日(開始) YYYY-MM-DD形式 - 例: 2025-04-01
@@ -72,7 +75,9 @@ export type GetDebitApiResponse = {
   amount_pre_tax: number // 金額(税別)
   amount_with_tax: number // 金額(税込)
   tax_category: DebitTaxCategory // 課税区分 TAXABLE_31:課税 NON_TAXABLE_0:非課税
+  tax_category_value: DebitTaxCategoryValue // XXXX  後に固定値が入るため書き換え
   tax_rate: TaxRate // 税率 STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
+  tax_code: TaxCode // XXXX  後に固定値が入るため書き換え
   qualified_business_number: string // 適格事業者番号
   invoice_issue_date: string // 請求書発行日
   invoice_number: string // 請求書番号
@@ -142,7 +147,9 @@ export type GetCreditApiResponse = {
   interim_completed_work_with_tax: number | null // 中間金内 完成出来高相当額（税込）
   interim_completed_work_pre_tax: number | null // 中間金内 完成出来高相当額（税別）
   tax_category: CreditTaxCategory // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
+  tax_category_value: CreditTaxCategoryValue // XXXX  後に固定値が入るため書き換え
   tax_rate: TaxRate // 税率
+  tax_code: TaxCode // XXXX  後に固定値が入るため書き換え
   qualified_business_number: string // 適格事業者番号
   invoice_number: string // 請求書番号
   invoice_date: string // 請求書発行日 (YYYY-MM-DD)
