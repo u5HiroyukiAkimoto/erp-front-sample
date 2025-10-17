@@ -107,16 +107,16 @@ export const useOcrCreditConverter = () => {
         invoice_amount_with_tax: toNumber(row['請求金額(税込)']),
         invoice_amount_pre_tax: toNumber(row['請求金額(税別)']),
         interim_wip_received_with_tax: toNumber(
-          row['中間金内未成受入相当額(税込)']
+          row['中間金内 未成受入相当額(税込)']
         ),
         interim_wip_received_pre_tax: toNumber(
-          row['中間金内未成受入相当額(税別)']
+          row['中間金内 未成受入相当額(税別)']
         ),
         interim_completed_work_with_tax: toNumber(
-          row['中間金内完成出来高相当額(税込)']
+          row['中間金内 完成出来高相当額(税込)']
         ),
         interim_completed_work_pre_tax: toNumber(
-          row['中間金内完成出来高相当額(税別)']
+          row['中間金内 完成出来高相当額(税別)']
         ),
         account_name: row.科目名 || null,
         payment_method: row.入金方法 || '',
@@ -151,38 +151,38 @@ export const useOcrCreditConverter = () => {
    */
   const exportToCsv = (data: OcrCreditConversionRecord[], filename: string) => {
     const headers = [
-      'order_code',
-      'order_number',
-      'branch_code',
-      'recording_date',
-      'acceptance_date',
-      'remarks',
-      'supplier_code',
-      'category',
-      'tax_category',
-      'tax_rate',
-      'qualified_business_number',
-      'amount_pre_tax',
-      'amount_with_tax',
-      'interim_wip_received_with_tax',
-      'interim_wip_received_pre_tax',
-      'interim_completed_work_with_tax',
-      'interim_completed_work_pre_tax',
-      'credit_method',
-      'credit_date',
-      'expected_credit_date',
-      'cash_amount_pre_tax',
-      'cash_amount_with_tax',
-      'bill_site_days',
-      'bill_ratio',
-      'bill_issue_date',
-      'bill_due_date',
-      'bill_credit_date',
-      'bill_amount_pre_tax',
-      'bill_amount_with_tax',
-      'invoice_type',
-      'invoice_number',
-      'invoice_date',
+      'オーダーID',
+      '注文番号',
+      '枝番号',
+      '計上日',
+      '検収日',
+      '備考',
+      '取引先コード',
+      '科目名(未成工事受入金/-/完成工事高)',
+      '課税区分(課税/非課税)',
+      '税率(8/10/軽減8)',
+      '適格事業者番号',
+      '請求金額(税別)',
+      '請求金額(税込)',
+      '中間金内 未成受入相当額(税込)',
+      '中間金内 未成受入相当額(税別)',
+      '中間金内 完成出来高相当額(税込)',
+      '中間金内 完成出来高相当額(税別)',
+      '入金方法(現金/手形/でんさい/現金手形/現金でんさい)',
+      '入金確認日',
+      '入金予定日',
+      '現金振込額(税別)',
+      '現金振込額(税込)',
+      'でんさい/手形サイト日数',
+      'でんさい/手形比率',
+      'でんさい/手形発生日',
+      'でんさい/手形支払期日',
+      'でんさい/手形 入金確認日',
+      'でんさい/手形 振込額(税別)',
+      'でんさい/手形 振込額(税込)',
+      '請求種別(着手金/中間金/完了)',
+      '請求書番号',
+      '請求書発行日',
     ]
 
     const rows = data.map((item) => [

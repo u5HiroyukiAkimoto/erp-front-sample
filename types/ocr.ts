@@ -16,10 +16,10 @@ export interface OcrCreditCsvRow {
   課税区分: string
   '請求金額(税込)': string
   '請求金額(税別)': string
-  '中間金内未成受入相当額(税込)': string
-  '中間金内未成受入相当額(税別)': string
-  '中間金内完成出来高相当額(税込)': string
-  '中間金内完成出来高相当額(税別)': string
+  '中間金内 未成受入相当額(税込)': string
+  '中間金内 未成受入相当額(税別)': string
+  '中間金内 完成出来高相当額(税込)': string
+  '中間金内 完成出来高相当額(税別)': string
   科目コード: string
   科目名: string
   入金方法: string
