@@ -107,16 +107,16 @@ export const useOcrCreditConverter = () => {
         invoice_amount_with_tax: toNumber(row['請求金額(税込)']),
         invoice_amount_pre_tax: toNumber(row['請求金額(税別)']),
         interim_wip_received_with_tax: toNumber(
-          row['中間金内 未成受入相当額(税込)']
+          row['中間金内完成出来高相当額（税別）']
         ),
         interim_wip_received_pre_tax: toNumber(
-          row['中間金内 未成受入相当額(税別)']
+          row['中間金内完成出来高相当額（税込）']
         ),
         interim_completed_work_with_tax: toNumber(
-          row['中間金内 完成出来高相当額(税込)']
+          row['中間金内未成受入相当額（税別）']
         ),
         interim_completed_work_pre_tax: toNumber(
-          row['中間金内 完成出来高相当額(税別)']
+          row['中間金内未成受入相当額（税込）']
         ),
         account_name: row.科目名 || null,
         payment_method: row.入金方法 || '',
