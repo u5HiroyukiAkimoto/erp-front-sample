@@ -11,8 +11,8 @@ export interface OcrCreditCsvRow {
   取引先コード: string
   '顧客名(取引先名)': string
   適格事業者番号: string
-  請求の種別: string
-  税率: string
+  '請求種別(着手金/中間金/完了)': string
+  '税率(10％/軽減8％/非課税)': string
   課税区分: string
   '請求金額(税込)': string
   '請求金額(税別)': string
