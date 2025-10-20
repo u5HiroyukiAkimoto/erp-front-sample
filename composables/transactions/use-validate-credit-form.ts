@@ -258,10 +258,21 @@ export const useValidateCreditForm = () => {
     formData: Ref<TransactionCreditFormData>,
     errors: string[]
   ) => {
+    const isInterimInvoice = formData.value.invoiceTypeId === 2
+
     for (const field of INTERIM_REQUIRED_FIELDS) {
       const value = formData.value[field]
       const numValue = Number(value)
-      if (value === null || value === '' || numValue === 0 || isNaN(numValue)) {
+
+      // valueが空または数値でない
+      if (value === null || value === '' || isNaN(numValue)) {
+        const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
+        errors.push(label)
+        continue
+      }
+
+      // 中間金以外を選択で数値が0
+      if (!isInterimInvoice && numValue === 0) {
         const label = FIELD_LABELS[field as keyof typeof FIELD_LABELS] || field
         errors.push(label)
       }
