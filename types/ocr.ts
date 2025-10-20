@@ -11,15 +11,15 @@ export interface OcrCreditCsvRow {
   取引先コード: string
   '顧客名(取引先名)': string
   適格事業者番号: string
-  '請求種別(着手金/中間金/完了)': string
-  '税率(10％/軽減8％/非課税)': string
+  請求の種別: string
+  税率: string
   課税区分: string
   '請求金額(税込)': string
   '請求金額(税別)': string
-  '中間金内完成出来高相当額（税別）': string
-  '中間金内完成出来高相当額（税込）': string
-  '中間金内未成受入相当額（税別）': string
-  '中間金内未成受入相当額（税込）': string
+  '中間金内 未成受入相当額(税込)': string
+  '中間金内 未成受入相当額(税別)': string
+  '中間金内 完成出来高相当額(税込)': string
+  '中間金内 完成出来高相当額(税別)': string
   科目コード: string
   科目名: string
   入金方法: string
@@ -111,7 +111,7 @@ export interface OcrDebitPayload {
 
 // API変換結果（入金）
 export interface OcrCreditConversionRecord {
-  order_code: string
+  order_id: string
   order_number: string
   branch_code: string | null
   recording_date: string | null

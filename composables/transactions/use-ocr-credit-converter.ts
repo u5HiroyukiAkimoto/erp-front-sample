@@ -99,24 +99,24 @@ export const useOcrCreditConverter = () => {
 
       return {
         order_number: row.注文書番号 || '',
-        order_id: row['オーダーID/物件ID'] || '',
+        order_id: 'IoT-erp001',
         branch_number: row.枝番号 || null,
         supplier_code: row.取引先コード || '',
-        invoice_type: row['請求種別(着手金/中間金/完了)'] || '',
-        tax_rate: row['税率(10％/軽減8％/非課税)'] || '',
+        invoice_type: row['請求の種別'] || '',
+        tax_rate: row['税率'] || '',
         invoice_amount_with_tax: toNumber(row['請求金額(税込)']),
         invoice_amount_pre_tax: toNumber(row['請求金額(税別)']),
         interim_wip_received_with_tax: toNumber(
-          row['中間金内完成出来高相当額（税別）']
+          row['中間金内 完成出来高相当額(税込)']
         ),
         interim_wip_received_pre_tax: toNumber(
-          row['中間金内完成出来高相当額（税込）']
+          row['中間金内 完成出来高相当額(税別)']
         ),
         interim_completed_work_with_tax: toNumber(
-          row['中間金内未成受入相当額（税別）']
+          row['中間金内 未成受入相当額(税込)']
         ),
         interim_completed_work_pre_tax: toNumber(
-          row['中間金内未成受入相当額（税込）']
+          row['中間金内 未成受入相当額(税別)']
         ),
         account_name: row.科目名 || null,
         payment_method: row.入金方法 || '',
@@ -186,7 +186,7 @@ export const useOcrCreditConverter = () => {
     ]
 
     const rows = data.map((item) => [
-      item.order_code,
+      item.order_id ?? 'IoT-erp001',
       item.order_number,
       item.branch_code ?? '',
       item.recording_date ?? '',
@@ -215,7 +215,7 @@ export const useOcrCreditConverter = () => {
       item.bill_credit_date ?? '',
       item.bill_amount_pre_tax ?? '',
       item.bill_amount_with_tax ?? '',
-      item.invoice_type ?? '',
+      item.invoice_type ?? '完了',
       item.invoice_number ?? '',
       item.invoice_date ?? '',
     ])
