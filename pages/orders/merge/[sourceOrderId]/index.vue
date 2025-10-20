@@ -25,9 +25,11 @@ const route = useRoute()
 const sourceOrderId = computed(() => route.params.sourceOrderId as string)
 
 onMounted(async () => {
-  initOrder()
-  await fetchOrderList()
-  await fetchSourceOrder(sourceOrderId.value)
+  await Promise.all([
+    await initOrder(),
+    await fetchOrderList(),
+    await fetchSourceOrder(sourceOrderId.value),
+  ])
 })
 
 const fetchOrderList = async () => {
