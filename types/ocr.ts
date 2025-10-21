@@ -4,6 +4,7 @@
 
 // リチェルカOCR 入金データのCSV行
 export interface OcrCreditCsvRow {
+  オーダーID: string
   注文書番号: string
   工事名: string
   'オーダーID/物件ID': string
@@ -111,7 +112,7 @@ export interface OcrDebitPayload {
 
 // API変換結果（入金）
 export interface OcrCreditConversionRecord {
-  order_id: string
+  order_code: string
   order_number: string
   branch_code: string | null
   recording_date: string | null

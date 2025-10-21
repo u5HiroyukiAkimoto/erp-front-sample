@@ -99,7 +99,7 @@ export const useOcrCreditConverter = () => {
 
       return {
         order_number: row.注文書番号 || '',
-        order_id: 'IoT-erp001',
+        order_id: row['オーダーID/物件ID'] || '',
         branch_number: row.枝番号 || null,
         supplier_code: row.取引先コード || '',
         invoice_type: row['請求の種別'] || '',
@@ -186,7 +186,7 @@ export const useOcrCreditConverter = () => {
     ]
 
     const rows = data.map((item) => [
-      item.order_id ?? 'IoT-erp001',
+      item.order_code,
       item.order_number,
       item.branch_code ?? '',
       item.recording_date ?? '',
@@ -215,7 +215,7 @@ export const useOcrCreditConverter = () => {
       item.bill_credit_date ?? '',
       item.bill_amount_pre_tax ?? '',
       item.bill_amount_with_tax ?? '',
-      item.invoice_type ?? '完了',
+      item.invoice_type ?? '',
       item.invoice_number ?? '',
       item.invoice_date ?? '',
     ])

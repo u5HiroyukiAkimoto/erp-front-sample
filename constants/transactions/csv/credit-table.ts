@@ -1,9 +1,10 @@
 export const CREDIT_CSV_TABLE_HEADERS = [
   {
-    title: '取引先名',
-    value: 'supplierName',
+    title: 'オーダーID',
+    value: 'orderCode',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
+    cellProps: { class: 'text-nowrap' },
   },
   {
     title: '工事名',
@@ -13,11 +14,10 @@ export const CREDIT_CSV_TABLE_HEADERS = [
     headerProps: { class: '!bg-primary-light' },
   },
   {
-    title: 'オーダーID',
-    value: 'orderCode',
+    title: '取引先名',
+    value: 'supplierName',
     sortable: true,
     headerProps: { class: '!bg-primary-light' },
-    cellProps: { class: 'text-nowrap' },
   },
   {
     title: '顧客名',
