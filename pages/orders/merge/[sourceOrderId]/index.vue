@@ -16,7 +16,7 @@ const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
 
 const orderMergeStore = useOrderMergeStore()
-const { fetchOrders, fetchSourceOrder } = orderMergeStore
+const { fetchOrders, fetchSourceOrder, initOrder } = orderMergeStore
 const { sourceOrder } = storeToRefs(orderMergeStore)
 
 const fetching = ref(false)
@@ -25,8 +25,11 @@ const route = useRoute()
 const sourceOrderId = computed(() => route.params.sourceOrderId as string)
 
 onMounted(async () => {
-  await fetchOrderList()
-  await fetchSourceOrder(sourceOrderId.value)
+  await Promise.all([
+    await initOrder(),
+    await fetchOrderList(),
+    await fetchSourceOrder(sourceOrderId.value),
+  ])
 })
 
 const fetchOrderList = async () => {
@@ -41,6 +44,7 @@ const fetchOrderList = async () => {
 }
 </script>
 <template>
+  <UiLoading :is-fetching="fetching" />
   <div class="mb-10">
     <v-card class="mb-4">
       <v-card-item>

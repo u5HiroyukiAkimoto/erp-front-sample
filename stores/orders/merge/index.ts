@@ -105,6 +105,12 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
     }))
   }
 
+  const initOrder = () => {
+    orders.value = []
+    targetOrder.value = null
+    sourceOrder.value = null
+  }
+
   return {
     orders,
     targetOrder,
@@ -113,5 +119,6 @@ export const useOrderMergeStore = defineStore('orderMerge', () => {
     fetchSourceOrder,
     fetchTargetOrder,
     fetchOrdersFromSearch,
+    initOrder,
   }
 })
