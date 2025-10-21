@@ -10,7 +10,7 @@ import dayjs from 'dayjs'
 const transactionStore = useTransactionStore()
 const { processedTransactions } = storeToRefs(transactionStore)
 
-const { formatTaxCategory, formatTaxRate, formatPaymentMethod } =
+const { formatTaxCategory, formatTaxRate, formatTaxCode, formatPaymentMethod } =
   useTableTransactionFormatters()
 
 const { formatBooleanCircle, formatDateTime, formatDate, formatTextOrDash } =
@@ -43,7 +43,9 @@ const formatterMap = {
   creditBillAmountWithTax: formatTextOrDash,
   creditBillAmountPreTax: formatTextOrDash,
   creditTaxCategory: formatTaxCategory,
+  creditTaxCategoryValue: formatTextOrDash,
   creditTaxRate: formatTaxRate,
+  creditTaxCode: formatTaxCode,
   creditRecordingDate: formatDate,
   creditInvoiceDate: formatDate,
   creditInvoiceNumber: formatTextOrDash,
@@ -75,7 +77,9 @@ const formatterMap = {
   paymentAmountPreTax: formatTextOrDash,
   paymentAmountWithTax: formatTextOrDash,
   paymentTaxCategory: formatTaxCategory,
+  paymentTaxCategoryValue: formatTextOrDash,
   paymentTaxRate: formatTaxRate,
+  paymentTaxCode: formatTaxCode,
   paymentRecordingDate: formatDate,
   paymentInvoiceIssueDate: formatDate,
   paymentInvoiceNumber: formatTextOrDash,
@@ -98,25 +102,22 @@ const buildCsvHeader = (header: CsvHeader[]) => {
   const row1: string[] = []
   const row2: string[] = []
   const keys: string[] = []
-  const titles: string[] = []
 
   header.forEach((col) => {
     if (col.children && col.children.length > 0) {
       row1.push(col.title, ...Array(col.children.length - 1).fill(''))
       col.children.forEach((child) => {
         row2.push(child.title)
-        titles.push(child.title) // 子のタイトル
         if (child.value) keys.push(child.value)
       })
     } else {
       row1.push('')
       row2.push(col.title)
-      titles.push(col.title) // 親のタイトル
       if (col.value) keys.push(col.value)
     }
   })
 
-  return { row1, row2, keys, titles }
+  return { row1, row2, keys }
 }
 
 const makeDownloadDate = () => {
@@ -131,20 +132,13 @@ const download = () => {
     return
   }
 
-  const { row1, row2, keys, titles } = buildCsvHeader(CSV_HEADER)
+  const { row1, row2, keys } = buildCsvHeader(CSV_HEADER)
 
   const rowData = processedTransactions.value.map((item) =>
-    keys.map((key, i) => {
-      const title = titles[i] // 対応するタイトルを取得
+    keys.map((key) => {
       const k = key as keyof typeof formatterMap
       const value = item[k as keyof TransactionsTableItem]
-
-      let formatter = formatterMap[k]
-
-      if (['課税区分', '税区分'].includes(title)) {
-        formatter = formatTextOrDash
-      }
-
+      const formatter = formatterMap[k]
       return formatter ? formatter(value as never) : value ?? ''
     })
   )

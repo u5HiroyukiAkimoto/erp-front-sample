@@ -102,7 +102,9 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditBillAmountWithTax: c.bill_amount_with_tax, // でんさい/手形 振込額（税込）
         creditBillAmountPreTax: c.bill_amount_pre_tax, // でんさい/手形 振込額（税別）
         creditTaxCategory: c.tax_category, // 課税区分 TAXABLE_11:課税 NON_TAXABLE_0:非課税
+        creditTaxCategoryValue: c.tax_category_value, // 課税区分 11は課税、0は非課税
         creditTaxRate: c.tax_rate, // 税率
+        creditTaxCode: c.tax_code, // 税率コード
         creditRecordingDate: c.recording_date, // 計上日 (YYYY-MM-DD)
         creditInvoiceDate: c.invoice_date, // 請求書発行日 (YYYY-MM-DD)
         creditInvoiceNumber: c.invoice_number || null, // 請求書番号
@@ -134,7 +136,9 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentAmountPreTax: null,
         paymentAmountWithTax: null,
         paymentTaxCategory: null,
+        paymentTaxCategoryValue: null,
         paymentTaxRate: null,
+        paymentTaxCode: null,
         paymentRecordingDate: null,
         paymentInvoiceIssueDate: null,
         paymentInvoiceNumber: null,
@@ -185,7 +189,9 @@ export const useTransactionStore = defineStore('transaction', () => {
         creditBillAmountWithTax: null,
         creditBillAmountPreTax: null,
         creditTaxCategory: null,
+        creditTaxCategoryValue: null,
         creditTaxRate: null,
+        creditTaxCode: null,
         creditRecordingDate: null,
         creditInvoiceDate: null,
         creditInvoiceNumber: null,
@@ -217,7 +223,9 @@ export const useTransactionStore = defineStore('transaction', () => {
         paymentAmountPreTax: d.amount_pre_tax, // 金額(税別)
         paymentAmountWithTax: d.amount_with_tax, // 金額(税込)
         paymentTaxCategory: d.tax_category, // 課税区分 TAXABLE_31:課税 NON_TAXABLE_0:非課税
+        paymentTaxCategoryValue: d.tax_category_value, // 課税区分 31は課税、0は非課税
         paymentTaxRate: d.tax_rate, // 税率 STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
+        paymentTaxCode: d.tax_code, // 税率コード STANDARD_8:8% STANDARD_10:10% REDUCED_8:減税8%
         paymentRecordingDate: d.recording_date, // 計上日
         paymentInvoiceIssueDate: d.invoice_issue_date, // 請求書発行日
         paymentInvoiceNumber: d.invoice_number, // 請求書番号

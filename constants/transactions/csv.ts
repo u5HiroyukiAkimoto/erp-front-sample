@@ -57,11 +57,8 @@ export const CSV_HEADER: CsvHeader[] = [
 
       { title: '課税/非課税', value: 'creditTaxCategory' },
       { title: '税率', value: 'creditTaxRate' },
-
-      // コードとして出力する以下2項目
-      { title: '課税区分', value: 'creditTaxCategory' },
-      { title: '税区分', value: 'creditTaxRate' },
-
+      { title: '課税区分', value: 'creditTaxCategoryValue' },
+      { title: '税区分', value: 'creditTaxCode' },
       { title: '計上日 (YYYY-MM-DD)', value: 'creditRecordingDate' },
       { title: '請求書発行日 (YYYY-MM-DD)', value: 'creditInvoiceDate' },
       { title: '請求書番号', value: 'creditInvoiceNumber' },
@@ -102,11 +99,8 @@ export const CSV_HEADER: CsvHeader[] = [
 
       { title: '課税/非課税', value: 'paymentTaxCategory' },
       { title: '税率', value: 'paymentTaxRate' },
-
-      // コードとして出力する以下2項目
-      { title: '課税区分', value: 'paymentTaxCategory' },
-      { title: '税区分', value: 'paymentTaxRate' },
-
+      { title: '課税区分', value: 'paymentTaxCategoryValue' },
+      { title: '税区分', value: 'paymentTaxCode' },
       { title: '計上日', value: 'paymentRecordingDate' },
       { title: '請求書発行日', value: 'paymentInvoiceIssueDate' },
       { title: '請求書番号', value: 'paymentInvoiceNumber' },

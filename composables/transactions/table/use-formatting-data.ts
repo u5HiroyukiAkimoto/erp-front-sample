@@ -2,6 +2,7 @@ import type {
   CreditTaxCategory,
   DebitTaxCategory,
   TaxRate,
+  TaxCode,
   PaymentCategory,
 } from '~/stores/transactions/types/api'
 
@@ -67,6 +68,9 @@ export const useTableTransactionFormatters = () => {
   const formatTaxRate = (value: TaxRate | null | undefined): string =>
     value ? taxRateLabel(value) : '-'
 
+  const formatTaxCode = (value: TaxCode | null | undefined): string =>
+    value ?? '-'
+
   const formatPaymentMethod = (
     value: PaymentCategory | null | undefined
   ): string => (value ? paymentMethodLabel(value) : '-')
@@ -74,6 +78,7 @@ export const useTableTransactionFormatters = () => {
   return {
     formatTaxCategory,
     formatTaxRate,
+    formatTaxCode,
     formatPaymentMethod,
   }
 }
