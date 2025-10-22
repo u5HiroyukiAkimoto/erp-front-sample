@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { watch, ref } from 'vue'
 import { IS_SB_RELATED_TYPE_OPTIONS } from '@/constants/transactions/search'
 import type { SearchConditions } from '@/components/containers/transactions/types/search'
 
@@ -38,29 +39,70 @@ const searchConditions = defineModel<SearchConditions>({
 })
 
 const emit = defineEmits(['submit'])
+const recordingError = ref('')
 
-const handleSubmit = () => {
+const handleSubmit = (e?: Event) => {
+  if (e) e.preventDefault()
+
+  recordingError.value = ''
+  const { recordingStart, recordingEnd, tab } = searchConditions.value
+
+  const hasStart = recordingStart !== '' && recordingStart != null
+  const hasEnd = recordingEnd !== '' && recordingEnd != null
+  const onlyOneSide = (hasStart && !hasEnd) || (!hasStart && hasEnd)
+
+  if (onlyOneSide) {
+    // タブごとにエラーメッセージを切り替え
+    recordingError.value =
+      tab === 'debits'
+        ? '計上日の開始日と終了日の範囲が不正です。 エラーコード: 5002'
+        : '日付の範囲が不正です。 エラーコード: 5008'
+    return
+  }
+
   emit('submit')
 }
 
+/**
+ * 両方の月入力を監視してエラー自動クリア
+ */
+watch(
+  () => [
+    searchConditions.value.recordingStart,
+    searchConditions.value.recordingEnd,
+  ],
+  ([start, end]) => {
+    const hasStart = start !== '' && start != null
+    const hasEnd = end !== '' && end != null
+
+    // 両方入力済みまたは両方未入力ならエラーを消す
+    if ((hasStart && hasEnd) || (!hasStart && !hasEnd)) {
+      recordingError.value = ''
+    }
+  }
+)
+
 // 入力リセット関数
 const resetForm = () => {
-  searchConditions.value.branchCode = ''
-  searchConditions.value.departmentId = null
-  searchConditions.value.projectName = ''
-  searchConditions.value.orderIds = []
-  searchConditions.value.orderName = ''
-  searchConditions.value.supplierId = null
-  searchConditions.value.recordingStart = ''
-  searchConditions.value.recordingEnd = ''
-  searchConditions.value.createdStart = ''
-  searchConditions.value.createdEnd = ''
-  searchConditions.value.categoryName = ''
-  searchConditions.value.isSbRelated = null
-  searchConditions.value.debitsDate = ''
-  searchConditions.value.amountMin = null
-  searchConditions.value.amountMax = null
-  searchConditions.value.remarks = ''
+  Object.assign(searchConditions.value, {
+    branchCode: '',
+    departmentId: null,
+    projectName: '',
+    orderIds: [],
+    orderName: '',
+    supplierId: null,
+    recordingStart: '',
+    recordingEnd: '',
+    createdStart: '',
+    createdEnd: '',
+    categoryName: '',
+    isSbRelated: null,
+    debitsDate: '',
+    amountMin: null,
+    amountMax: null,
+    remarks: '',
+  })
+  recordingError.value = ''
 }
 </script>
 
@@ -76,6 +118,9 @@ const resetForm = () => {
           tooltip="拠点名を入力してください。"
           placeholder="拠点名を入力"
         />
+        <div v-if="recordingError" class="text-red-600 text-sm mt-1">
+          {{ recordingError }}
+        </div>
       </v-col>
 
       <!-- 部門名/部門略称 -->
@@ -174,6 +219,7 @@ const resetForm = () => {
           tooltip="売上、支払情報の計上月を入力してください。"
           start-placeholder="開始月を選択"
           end-placeholder="終了月を選択"
+          :error-messages="recordingError ? [recordingError] : []"
         />
       </v-col>
 
