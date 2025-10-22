@@ -17,9 +17,9 @@ export const CREDIT_CATEGORY_OPTIONS = [
 ] as const
 
 export const DEBIT_CATEGORY_OPTIONS = [
-  { label: '外注', value: 1 },
-  { label: '材料', value: 2 },
-  { label: '立替', value: 3 },
+  { label: '外注', value: 3 },
+  { label: '材料', value: 4 },
+  { label: '立替', value: 5 },
 ] as const
 
 export const PAYMENT_METHOD_OPTIONS = [
