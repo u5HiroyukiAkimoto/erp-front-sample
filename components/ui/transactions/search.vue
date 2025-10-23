@@ -118,9 +118,6 @@ const resetForm = () => {
           tooltip="拠点名を入力してください。"
           placeholder="拠点名を入力"
         />
-        <div v-if="recordingError" class="text-red-600 text-sm mt-1">
-          {{ recordingError }}
-        </div>
       </v-col>
 
       <!-- 部門名/部門略称 -->
@@ -221,6 +218,9 @@ const resetForm = () => {
           end-placeholder="終了月を選択"
           :error-messages="recordingError ? [recordingError] : []"
         />
+        <div v-if="recordingError" class="text-red-600 text-sm mt-1">
+          {{ recordingError }}
+        </div>
       </v-col>
 
       <!-- SB関連工事か否か -->
