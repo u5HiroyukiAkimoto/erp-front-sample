@@ -1,8 +1,11 @@
 import type { InvoiceTypeId } from '@/components/containers/transactions/types'
 import type {
   TaxRate,
+  TaxCode,
   DebitTaxCategory,
+  DebitTaxCategoryValue,
   CreditTaxCategory,
+  CreditTaxCategoryValue,
   PaymentCategory,
 } from '~/stores/transactions/types/api'
 
@@ -38,7 +41,9 @@ export type TransactionsTableItem = {
   creditBillAmountWithTax: number | null // でんさい/手形 振込額（税込）
   creditBillAmountPreTax: number | null // でんさい/手形 振込額（税別）
   creditTaxCategory: CreditTaxCategory | null
+  creditTaxCategoryValue: CreditTaxCategoryValue | null
   creditTaxRate: TaxRate | null
+  creditTaxCode: TaxCode | null
   creditRecordingDate: string | null
   creditInvoiceDate: string | null
   creditInvoiceNumber: string | null
@@ -70,7 +75,9 @@ export type TransactionsTableItem = {
   paymentAmountPreTax: number | null // .toLocaleString()
   paymentAmountWithTax: number | null // .toLocaleString()
   paymentTaxCategory: DebitTaxCategory | null
+  paymentTaxCategoryValue: DebitTaxCategoryValue | null
   paymentTaxRate: TaxRate | null
+  paymentTaxCode: TaxCode | null
   paymentRecordingDate: string | null
   paymentInvoiceIssueDate: string | null
   paymentInvoiceNumber: string | null
