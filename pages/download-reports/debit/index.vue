@@ -44,7 +44,7 @@ const isSearch = computed(() => {
   <v-card class="mb-4">
     <v-card-item>
       <div class="mb-4">
-        <ContainersForecastSearch v-model="fetching" />
+        <ContainersDownloadReportsDebitSearch v-model="fetching" />
       </div>
 
       <div class="mb-4">
@@ -57,7 +57,10 @@ const isSearch = computed(() => {
       </div>
 
       <div class="mb-4">
-        <ContainersForecastForm v-if="isSearch" v-model="fetching" />
+        <ContainersDownloadReportsDebitForm
+          v-if="isSearch"
+          v-model="fetching"
+        />
       </div>
     </v-card-item>
   </v-card>
