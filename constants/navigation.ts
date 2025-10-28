@@ -11,7 +11,9 @@ export interface NavigationItem {
 export interface SubLink {
   title: string
   to: string
+  icon?: string
   permission?: PermissionKeys
+  subLinks?: SubLink[]
 }
 
 export const MENU_ITEMS: NavigationItem[] = [
@@ -80,6 +82,32 @@ export const MENU_ITEMS: NavigationItem[] = [
     permission: 'reportAccess',
     subLinks: [
       {
+        title: '入出金報告書 出力',
+        icon: 'mdi-note-text',
+        to: '/download-reports/debit/',
+        permission: 'reportAccess',
+        subLinks: [
+          {
+            title: '支払先一覧（相殺処理）',
+            icon: 'mdi-note-text',
+            to: '/download-reports/debit/',
+            permission: 'reportAccess',
+          },
+          {
+            title: '入金先一覧',
+            to: '/download-reports/credit/',
+            icon: '',
+            permission: 'reportAccess',
+          },
+          {
+            title: '支払先計上額',
+            icon: '',
+            to: '/download-reports/debit/amount.vue',
+            permission: 'reportAccess',
+          },
+        ],
+      },
+      {
         title: '完成未成報告書',
         to: '/reports',
         permission: 'reportAccess',
@@ -87,29 +115,6 @@ export const MENU_ITEMS: NavigationItem[] = [
       {
         title: '当月原価予測',
         to: '/forecast',
-        permission: 'reportAccess',
-      },
-    ],
-  },
-  {
-    title: '入出金報告書 出力',
-    icon: 'mdi-file-download',
-    to: '/download-reports/debit/',
-    permission: 'reportAccess',
-    subLinks: [
-      {
-        title: '支払先一覧（相殺処理）',
-        to: '/download-reports/debit/',
-        permission: 'reportAccess',
-      },
-      {
-        title: '入金先一覧',
-        to: '/download-reports/credit/',
-        permission: 'reportAccess',
-      },
-      {
-        title: '支払先計上額',
-        to: '/download-reports/debit/amount.vue',
         permission: 'reportAccess',
       },
     ],
