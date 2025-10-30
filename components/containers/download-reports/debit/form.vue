@@ -10,9 +10,9 @@ const items: DownloadReportDebitData[] = [
   {
     itemNum: 1,
     isMutualAid: true,
-    category: '1',
-    payee: '支払先名',
-    billingAmount: 2000,
+    category: '外注',
+    payee: 'クロノス株式会社',
+    billingAmount: 5000,
     offsetAmount: 2000,
     mutualAidFee: 2000,
     netAmount: 2000,
@@ -22,12 +22,36 @@ const items: DownloadReportDebitData[] = [
   {
     itemNum: 2,
     isMutualAid: true,
-    category: '1',
-    payee: '支払先名',
-    billingAmount: 2000,
-    offsetAmount: 2000,
-    mutualAidFee: 2000,
-    netAmount: 2000,
+    category: '材料',
+    payee: '株式会社マテリアル',
+    billingAmount: 3000,
+    offsetAmount: 400,
+    mutualAidFee: 1000,
+    netAmount: 4000,
+    paymentDueDate: '2025/10/31',
+    remarks: '備考欄備考欄',
+  },
+  {
+    itemNum: 3,
+    isMutualAid: true,
+    category: '材料',
+    payee: '株式会社システム',
+    billingAmount: 3000,
+    offsetAmount: 400,
+    mutualAidFee: 1000,
+    netAmount: 4000,
+    paymentDueDate: '2025/10/31',
+    remarks: '備考欄備考欄',
+  },
+  {
+    itemNum: 4,
+    isMutualAid: true,
+    category: '立替',
+    payee: 'テストテスト',
+    billingAmount: 3000,
+    offsetAmount: 400,
+    mutualAidFee: 1000,
+    netAmount: 4000,
     paymentDueDate: '2025/10/31',
     remarks: '備考欄備考欄',
   },
@@ -43,9 +67,9 @@ const onSubmit = async () => {
     isSubmitting.value = true
 
     // await updateForecastsAdjustment(costs.value.id)
-    showSuccess('報告書内容を更新しました')
+    showSuccess('報告書内容を登録しました')
   } catch (err) {
-    handleApiError(err, '報告書内容の更新に失敗しました。')
+    handleApiError(err, '報告書内容の登録に失敗しました。')
   } finally {
     isSubmitting.value = false
   }
@@ -56,16 +80,16 @@ const onSubmit = async () => {
   <UiLoading :is-fetching="apiFetching" />
   <form @submit.prevent="onSubmit">
     <div class="mb-6">
-      <UiDownloadReportsDebitTable v-model="items" :loading="apiFetching" />
+      <UiDownloadReportsDebitTable :items="items" :loading="apiFetching" />
     </div>
   </form>
-
-  <v-btn
-    :disabled="apiFetching"
-    color="primaryDark"
-    type="submit"
-    @click="onSubmit"
-  >
-    更新
-  </v-btn>
+  <div class="flex justify-end gap-8 mt-8">
+    <v-btn color="success" width="140">登録</v-btn>
+    <v-btn color="primaryDark" width="180" @click="onSubmit">
+      <v-icon start>mdi-download</v-icon>CSVで出力する
+    </v-btn>
+    <v-btn color="primaryDark" width="200">
+      <v-icon start>mdi-printer</v-icon>印刷/PDFで出力する
+    </v-btn>
+  </div>
 </template>

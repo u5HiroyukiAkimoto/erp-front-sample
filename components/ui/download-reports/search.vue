@@ -16,6 +16,7 @@ const searchConditions = defineModel<SearchConditions>({
     recordingDate: '',
     departmentId: null,
     locationId: null,
+    reportType: undefined,
   },
 })
 
@@ -29,7 +30,8 @@ const canSearch = computed(() => {
   return !!(
     searchConditions.value.recordingDate &&
     searchConditions.value.departmentId &&
-    searchConditions.value.locationId
+    searchConditions.value.locationId &&
+    searchConditions.value.reportType
   )
 })
 </script>
@@ -39,7 +41,7 @@ const canSearch = computed(() => {
     <v-form @submit.prevent="handleSubmit">
       <v-row dense class="items-end">
         <!-- 拠点名 -->
-        <v-col cols="12" md="4">
+        <v-col cols="12" md="3">
           <UiFormAutocomplete
             v-model="searchConditions.locationId"
             label="拠点名"
@@ -61,7 +63,7 @@ const canSearch = computed(() => {
         </v-col>
 
         <!-- 対象年月選択 -->
-        <v-col cols="12" md="3">
+        <v-col cols="12" md="2">
           <UiFormMonthSelect
             v-model:start="searchConditions.recordingDate"
             label="対象年月"
@@ -69,8 +71,22 @@ const canSearch = computed(() => {
             placeholder="対象年月を選択"
           />
         </v-col>
+        <v-col cols="12" md="3">
+          <UiFormSelect
+            v-model="searchConditions.reportType"
+            label="出力帳票の種類"
+            placeholder="出力帳票の種類を選択"
+            tooltip="出力帳票の種類を選択してください"
+            :items="[
+              { label: '入金報告書', value: 'credit' },
+              { label: '支払報告書', value: 'debit' },
+            ]"
+          />
+        </v-col>
+      </v-row>
 
-        <v-col cols="12" md="2">
+      <v-row class="justify-center mt-4">
+        <v-col cols="auto">
           <v-btn
             :disabled="!canSearch"
             color="primaryDark"

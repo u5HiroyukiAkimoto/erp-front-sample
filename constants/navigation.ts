@@ -102,7 +102,7 @@ export const MENU_ITEMS: NavigationItem[] = [
           {
             title: '支払先計上額',
             icon: '',
-            to: '/download-reports/debit/amount.vue',
+            to: '/download-reports/amount/',
             permission: 'reportAccess',
           },
         ],
