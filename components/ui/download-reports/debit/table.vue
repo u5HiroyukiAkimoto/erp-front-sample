@@ -46,17 +46,40 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
     <template #[`item.offsetAmount`]="{ item }">
       {{ formatTextOrDash(item.offsetAmount) }}
     </template>
+
     <template #[`item.mutualAidFee`]="{ item }">
-      {{ formatTextOrDash(item.mutualAidFee) }}
+      <v-text-field
+        v-model.number="item.mutualAidFee"
+        type="number"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="text-right w-[120px]"
+      />
     </template>
+
     <template #[`item.netAmount`]="{ item }">
-      {{ formatTextOrDash(item.netAmount) }}
+      <v-text-field
+        v-model.number="item.netAmount"
+        type="number"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="text-right w-[120px]"
+      />
     </template>
     <template #[`item.accountType`]="{ item }">
       {{ formatTextOrDash(item.paymentDueDate) }}
     </template>
-    <template #[`item.accountNumber`]="{ item }">
-      {{ formatTextOrDash(item.remarks) }}
+    <template #[`item.remarks`]="{ item }">
+      <v-text-field
+        v-model="item.remarks"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="w-[200px]"
+        placeholder="備考を入力"
+      />
     </template>
 
     <!-- <template #[`item.edit`]="{ item }">
