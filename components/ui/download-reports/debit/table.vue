@@ -1,21 +1,26 @@
 <script setup lang="ts">
 import { DEBIT_TABLE_HEADERS } from '@/constants/download-reports/table'
 import type { DownloadReportDebitData } from '@/stores/download-reports/types'
+
 type Props = {
   items: DownloadReportDebitData[]
   loading: boolean
 }
 
-//const items = defineModel<DownloadReportDebitData>()
+const props = defineProps<Props>()
+const { formatTextOrDash, formatBooleanCircle, formatAmount } =
+  useTableFormatters()
 
-const { loading } = defineProps<Props>()
-const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
+// --- 合計を計算 ---
+const calcSum = (key: keyof DownloadReportDebitData) => {
+  return props.items.reduce((sum, i) => sum + (Number(i[key]) || 0), 0)
+}
 </script>
 
 <template>
   <v-data-table
-    :items
-    :loading
+    :items="props.items"
+    :loading="props.loading"
     :headers="DEBIT_TABLE_HEADERS"
     :items-per-page="-1"
     class="max-h-[650px]"
@@ -28,25 +33,37 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
+    <!-- 項番 -->
     <template #[`item.itemNum`]="{ item }">
       {{ formatTextOrDash(item.itemNum) }}
     </template>
+
+    <!-- 相互扶助 -->
     <template #[`item.isMutualAid`]="{ item }">
       {{ formatBooleanCircle(item.isMutualAid) }}
     </template>
+
+    <!-- 科目 -->
     <template #[`item.category`]="{ item }">
       {{ formatTextOrDash(item.category) }}
     </template>
+
+    <!-- 支払先 -->
     <template #[`item.payee`]="{ item }">
       {{ formatTextOrDash(item.payee) }}
     </template>
+
+    <!-- 請求金額（税込） -->
     <template #[`item.billingAmount`]="{ item }">
-      {{ formatTextOrDash(item.billingAmount) }}
-    </template>
-    <template #[`item.offsetAmount`]="{ item }">
-      {{ formatTextOrDash(item.offsetAmount) }}
+      {{ formatAmount(item.billingAmount) }}
     </template>
 
+    <!-- 税抜金額 -->
+    <template #[`item.offsetAmount`]="{ item }">
+      {{ formatAmount(item.offsetAmount) }}
+    </template>
+
+    <!-- 互助会費 -->
     <template #[`item.mutualAidFee`]="{ item }">
       <v-text-field
         v-model.number="item.mutualAidFee"
@@ -58,6 +75,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
       />
     </template>
 
+    <!-- 差引金額 -->
     <template #[`item.netAmount`]="{ item }">
       <v-text-field
         v-model.number="item.netAmount"
@@ -68,9 +86,13 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         class="text-right w-[120px]"
       />
     </template>
+
+    <!-- 支払期日 -->
     <template #[`item.accountType`]="{ item }">
       {{ formatTextOrDash(item.paymentDueDate) }}
     </template>
+
+    <!-- 備考 -->
     <template #[`item.remarks`]="{ item }">
       <v-text-field
         v-model="item.remarks"
@@ -82,15 +104,44 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
       />
     </template>
 
-    <!-- <template #[`item.edit`]="{ item }">
-      <v-btn
-        color="primaryDark"
-        variant="outlined"
-        density="compact"
-        :to="'/masters/suppliers/' + item.id + '/edit'"
+    <template #tfoot>
+      <tr
+        class="footer-row border-t border-b border-gray-400 bg-gray-50 font-bold"
       >
-        <span class="text-xs">編集</span>
-      </v-btn>
-    </template> -->
+        <td colspan="4" class="text-right pr-6 align-middle text-base">合計</td>
+
+        <td class="text-right pr-6 min-w-[140px] text-base">
+          {{ formatAmount(calcSum('billingAmount')) }}
+        </td>
+
+        <td class="text-right pr-6 min-w-[140px] text-base">
+          {{ formatAmount(calcSum('offsetAmount')) }}
+        </td>
+
+        <td class="text-right pr-6 min-w-[120px] text-base">
+          {{ formatAmount(calcSum('mutualAidFee')) }}
+        </td>
+
+        <td class="text-right pr-6 min-w-[140px] text-base">
+          {{ formatAmount(calcSum('netAmount')) }}
+        </td>
+
+        <td colspan="2" />
+      </tr>
+    </template>
   </v-data-table>
 </template>
+
+<style scoped>
+:deep(tfoot .footer-row) {
+  height: 60px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background-color: #f9fafb;
+  font-weight: 600;
+  font-size: 1rem;
+}
+:deep(tfoot td) {
+  vertical-align: middle !important;
+}
+</style>

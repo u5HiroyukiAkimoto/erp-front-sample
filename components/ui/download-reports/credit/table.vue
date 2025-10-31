@@ -8,7 +8,7 @@ type Props = {
 }
 
 const props = defineProps<Props>()
-const { formatTextOrDash, formatDate } = useTableFormatters()
+const { formatTextOrDash, formatDate, formatAmount } = useTableFormatters()
 
 // itemsを直接編集できるようにローカルコピーを作成
 const localItems = ref<DownloadReportCreditData[]>(structuredClone(props.items))
@@ -30,6 +30,11 @@ watch(
   },
   { deep: true }
 )
+
+// ✅ 合計計算
+const calcSum = (key: keyof DownloadReportCreditData) => {
+  return localItems.value.reduce((sum, i) => sum + (Number(i[key]) || 0), 0)
+}
 </script>
 
 <template>
@@ -58,7 +63,7 @@ watch(
       {{ formatTextOrDash(item.companyName) }}
     </template>
 
-    <!-- ✅ 入力欄：請求金額 -->
+    <!-- ✅ 入力欄：請求金額（税込） -->
     <template #[`item.mtiBillingAmount`]="{ item }">
       <v-text-field
         v-model.number="item.mtiBillingAmount"
@@ -86,5 +91,28 @@ watch(
         placeholder="備考を入力"
       />
     </template>
+
+    <template #bottom>
+      <tr class="total-row border-t border-gray-400 bg-gray-50 font-bold">
+        <td colspan="3" class="text-right pr-6 text-base align-middle">合計</td>
+
+        <td class="text-right pr-6 min-w-[320px] text-base align-middle">
+          {{ formatAmount(calcSum('mtiBillingAmount')) }}
+        </td>
+
+        <!-- 備考列は空 -->
+        <td />
+      </tr>
+    </template>
   </v-data-table>
 </template>
+
+<style scoped>
+.total-row {
+  height: 48px; /* データ行と同じ高さ */
+  font-size: 0.95rem;
+  background-color: #f9fafb;
+  font-weight: 600;
+  vertical-align: middle;
+}
+</style>
