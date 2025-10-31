@@ -72,3 +72,104 @@ export const DEBIT_TABLE_HEADERS = [
     cellProps: { class: 'text-nowrap' },
   },
 ] as const
+
+export const CREDIT_TABLE_HEADERS = [
+  {
+    title: 'No',
+    value: 'itemNum',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '会社名',
+    value: 'companyName',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: 'MTI請求額（税込）',
+    value: 'mtiBillingAmount',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '入金予定日',
+    value: 'paymentDueDate',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '備考',
+    value: 'remarks',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+] as const
+
+export const AMOUNT_TABLE_HEADERS = [
+  {
+    title: 'No',
+    value: 'itemNum',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '互助会加入',
+    value: 'isMutualAid',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '科目名',
+    value: 'category',
+    sortable: true,
+    color: 'primary',
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '支払先',
+    value: 'payee',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '業者請求額（税込）',
+    value: 'billingAmountTaxIncluded',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap text-right' },
+  },
+  {
+    title: '業者請求額（税別）',
+    value: 'billingAmountTaxExcluded',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap text-right' },
+  },
+  {
+    title: '支払予定日',
+    value: 'paymentDueDate',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+  {
+    title: '備考',
+    value: 'remarks',
+    sortable: true,
+    headerProps: { class: '!bg-primary-light text-nowrap' },
+    cellProps: { class: 'text-nowrap' },
+  },
+] as const

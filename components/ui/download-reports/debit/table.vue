@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { SUPPLIER_TABLE_HEADERS } from '@/constants/suppliers/table'
+import { DEBIT_TABLE_HEADERS } from '@/constants/download-reports/table'
 import type { DownloadReportDebitData } from '@/stores/download-reports/types'
 type Props = {
-  // items: DownloadReportDebitData[]
+  items: DownloadReportDebitData[]
   loading: boolean
 }
 
-const items = defineModel<DownloadReportDebitData>()
+//const items = defineModel<DownloadReportDebitData>()
 
 const { loading } = defineProps<Props>()
 const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
@@ -16,7 +16,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
   <v-data-table
     :items
     :loading
-    :headers="SUPPLIER_TABLE_HEADERS"
+    :headers="DEBIT_TABLE_HEADERS"
     :items-per-page="-1"
     class="max-h-[650px]"
     multi-sort
@@ -28,28 +28,28 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
       <v-skeleton-loader type="table-row@10" />
     </template>
 
-    <template #[`item.code`]="{ item }">
+    <template #[`item.itemNum`]="{ item }">
       {{ formatTextOrDash(item.itemNum) }}
     </template>
-    <template #[`item.name`]="{ item }">
+    <template #[`item.isMutualAid`]="{ item }">
       {{ formatBooleanCircle(item.isMutualAid) }}
     </template>
-    <template #[`item.supplierTypeId`]="{ item }">
+    <template #[`item.category`]="{ item }">
       {{ formatTextOrDash(item.category) }}
     </template>
-    <template #[`item.jdlRegisteredName`]="{ item }">
+    <template #[`item.payee`]="{ item }">
       {{ formatTextOrDash(item.payee) }}
     </template>
-    <template #[`item.bankName`]="{ item }">
+    <template #[`item.billingAmount`]="{ item }">
       {{ formatTextOrDash(item.billingAmount) }}
     </template>
-    <template #[`item.bankCode`]="{ item }">
+    <template #[`item.offsetAmount`]="{ item }">
       {{ formatTextOrDash(item.offsetAmount) }}
     </template>
-    <template #[`item.branchName`]="{ item }">
+    <template #[`item.mutualAidFee`]="{ item }">
       {{ formatTextOrDash(item.mutualAidFee) }}
     </template>
-    <template #[`item.branchCode`]="{ item }">
+    <template #[`item.netAmount`]="{ item }">
       {{ formatTextOrDash(item.netAmount) }}
     </template>
     <template #[`item.accountType`]="{ item }">

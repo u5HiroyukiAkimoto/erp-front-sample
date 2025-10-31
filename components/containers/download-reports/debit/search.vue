@@ -15,7 +15,6 @@ const searchConditions = ref<SearchConditions>({
   recordingDate: '',
   departmentId: null,
   locationId: null,
-  reportType: undefined,
 })
 
 onMounted(async () => {

@@ -84,7 +84,7 @@ const onSubmit = async () => {
     </div>
   </form>
   <div class="flex justify-end gap-8 mt-8">
-    <v-btn color="success" width="140">登録</v-btn>
+    <v-btn color="success" width="140">更新</v-btn>
     <v-btn color="primaryDark" width="180" @click="onSubmit">
       <v-icon start>mdi-download</v-icon>CSVで出力する
     </v-btn>
