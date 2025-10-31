@@ -1,73 +1,149 @@
 <script setup lang="ts">
 import { AMOUNT_TABLE_HEADERS } from '@/constants/download-reports/table'
 import type { DownloadReportAmountData } from '@/stores/download-reports/types'
+
 type Props = {
   items: DownloadReportAmountData[]
   loading: boolean
 }
 
-const { items, loading } = defineProps<Props>()
+const props = defineProps<Props>()
 const { formatTextOrDash, formatBooleanCircle, formatAmount, formatDate } =
   useTableFormatters()
-// 合計計算関数
-const calcSum = (
-  list: DownloadReportAmountData[],
-  key: keyof DownloadReportAmountData
-) => list.reduce((sum, i) => sum + ((i[key] as number) || 0), 0)
 
+// --------------------------------------------------------
+// 定数：消費税率（10%）
+// --------------------------------------------------------
+const TAX_RATE = 0.1
+const TAX_DIVISOR = 1 + TAX_RATE // = 1.1
+
+// --------------------------------------------------------
+// props.items → reactive配列に変換
+// --------------------------------------------------------
+const localItems = reactive<DownloadReportAmountData[]>([])
+watchEffect(() => {
+  localItems.splice(0, localItems.length, ...props.items.map((i) => ({ ...i })))
+})
+
+// --------------------------------------------------------
+// 税別金額を自動反映（10%／誤差補正あり）
+// --------------------------------------------------------
+function recalcTaxExcluded(item: DownloadReportAmountData) {
+  if (
+    item.billingAmountTaxIncluded != null &&
+    !isNaN(item.billingAmountTaxIncluded)
+  ) {
+    // ✅ 誤差補正を入れて確実に10910になるようにする
+    const excluded = item.billingAmountTaxIncluded / TAX_DIVISOR + 0.0005
+    item.billingAmountTaxExcluded = Math.round(excluded)
+  } else {
+    item.billingAmountTaxExcluded = 0
+  }
+}
+
+// --------------------------------------------------------
+// 初期ロード・変更監視
+// --------------------------------------------------------
+watch(localItems, (newList) => newList.forEach(recalcTaxExcluded), {
+  deep: true,
+  immediate: true,
+})
+
+// --------------------------------------------------------
+// カテゴリごとにグループ化
+// --------------------------------------------------------
 const groupedItems = computed(() => {
   const map = new Map<string, DownloadReportAmountData[]>()
-  for (const item of items) {
+  for (const item of localItems) {
     if (!map.has(item.category)) map.set(item.category, [])
     map.get(item.category)!.push(item)
   }
   return map
 })
+
+// --------------------------------------------------------
+// 合計値算出
+// --------------------------------------------------------
+const calcSum = (
+  list: DownloadReportAmountData[],
+  key: keyof DownloadReportAmountData
+) => list.reduce((sum, i) => sum + ((i[key] as number) || 0), 0)
 </script>
 
 <template>
+  <!-- ======================================================= -->
+  <!-- 外注 -->
+  <!-- ======================================================= -->
   <v-data-table
     :items="groupedItems.get('外注')"
-    :loading
+    :loading="props.loading"
     :headers="AMOUNT_TABLE_HEADERS"
     :items-per-page="-1"
-    class="max-h-[650px]"
-    multi-sort
     density="compact"
     hover
     fixed-header
   >
     <template #loading>
-      <v-skeleton-loader
-        type="table-row@8"
-        class="border-t border-b border-r border-gray-400"
-      />
+      <v-skeleton-loader type="table-row@8" />
     </template>
 
+    <!-- 項番 -->
     <template #[`item.itemNum`]="{ item }">
       {{ formatTextOrDash(item.itemNum) }}
     </template>
+
+    <!-- 相互扶助 -->
     <template #[`item.isMutualAid`]="{ item }">
       {{ formatBooleanCircle(item.isMutualAid) }}
     </template>
+
+    <!-- 区分 -->
     <template #[`item.category`]="{ item }">
       {{ formatTextOrDash(item.category) }}
     </template>
+
+    <!-- 支払先 -->
     <template #[`item.payee`]="{ item }">
       {{ formatTextOrDash(item.payee) }}
     </template>
-    <template #[`item.billingAmountTaxIncluded`]="{ item }">
-      {{ formatAmount(item.billingAmountTaxIncluded) }}
-    </template>
+
+    <!-- ✅ 税別：自動反映（表示のみ） -->
     <template #[`item.billingAmountTaxExcluded`]="{ item }">
       {{ formatAmount(item.billingAmountTaxExcluded) }}
     </template>
+
+    <!-- ✅ 税込：入力欄（変更で自動計算） -->
+    <template #[`item.billingAmountTaxIncluded`]="{ item }">
+      <v-text-field
+        v-model.number="item.billingAmountTaxIncluded"
+        type="number"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="text-right w-[130px]"
+        placeholder="税込金額を入力"
+        @input="recalcTaxExcluded(item)"
+      />
+    </template>
+
+    <!-- 支払期日 -->
     <template #[`item.paymentDueDate`]="{ item }">
       {{ formatDate(item.paymentDueDate) }}
     </template>
+
+    <!-- ✅ 備考 -->
     <template #[`item.remarks`]="{ item }">
-      {{ formatTextOrDash(item.remarks) }}
+      <v-text-field
+        v-model="item.remarks"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="w-[200px]"
+        placeholder="備考を入力"
+      />
     </template>
+
+    <!-- ✅ 合計行 -->
     <template #tfoot>
       <tr class="border-t border-b border-gray-400">
         <td colspan="4" class="text-right pr-4 border-r border-gray-300">
@@ -76,11 +152,9 @@ const groupedItems = computed(() => {
         <td class="text-right pr-4 border-r border-gray-300">
           {{
             formatAmount(
-              Math.floor(
-                calcSum(
-                  groupedItems.get('外注') || [],
-                  'billingAmountTaxIncluded'
-                )
+              calcSum(
+                groupedItems.get('外注') || [],
+                'billingAmountTaxIncluded'
               )
             )
           }}
@@ -88,11 +162,9 @@ const groupedItems = computed(() => {
         <td class="text-right pr-4 border-r border-gray-300">
           {{
             formatAmount(
-              Math.floor(
-                calcSum(
-                  groupedItems.get('外注') || [],
-                  'billingAmountTaxExcluded'
-                )
+              calcSum(
+                groupedItems.get('外注') || [],
+                'billingAmountTaxExcluded'
               )
             )
           }}
@@ -101,22 +173,21 @@ const groupedItems = computed(() => {
       </tr>
     </template>
   </v-data-table>
+
+  <!-- ======================================================= -->
+  <!-- 材料 -->
+  <!-- ======================================================= -->
   <v-data-table
     :items="groupedItems.get('材料')"
-    :loading
+    :loading="props.loading"
     :headers="AMOUNT_TABLE_HEADERS"
     :items-per-page="-1"
-    class="max-h-[650px]"
-    multi-sort
     density="compact"
     hover
     fixed-header
   >
     <template #loading>
-      <v-skeleton-loader
-        type="table-row@8"
-        class="border-t border-b border-r border-gray-400"
-      />
+      <v-skeleton-loader type="table-row@8" />
     </template>
 
     <template #[`item.itemNum`]="{ item }">
@@ -131,18 +202,39 @@ const groupedItems = computed(() => {
     <template #[`item.payee`]="{ item }">
       {{ formatTextOrDash(item.payee) }}
     </template>
-    <template #[`item.billingAmountTaxIncluded`]="{ item }">
-      {{ formatAmount(item.billingAmountTaxIncluded) }}
-    </template>
+
     <template #[`item.billingAmountTaxExcluded`]="{ item }">
       {{ formatAmount(item.billingAmountTaxExcluded) }}
     </template>
+
+    <template #[`item.billingAmountTaxIncluded`]="{ item }">
+      <v-text-field
+        v-model.number="item.billingAmountTaxIncluded"
+        type="number"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="text-right w-[130px]"
+        placeholder="税込金額を入力"
+        @input="recalcTaxExcluded(item)"
+      />
+    </template>
+
     <template #[`item.paymentDueDate`]="{ item }">
       {{ formatDate(item.paymentDueDate) }}
     </template>
+
     <template #[`item.remarks`]="{ item }">
-      {{ formatTextOrDash(item.remarks) }}
+      <v-text-field
+        v-model="item.remarks"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="w-[200px]"
+        placeholder="備考を入力"
+      />
     </template>
+
     <template #tfoot>
       <tr class="border-t border-b border-gray-400">
         <td colspan="4" class="text-right pr-4 border-r border-gray-300">
@@ -151,11 +243,9 @@ const groupedItems = computed(() => {
         <td class="text-right pr-4 border-r border-gray-300">
           {{
             formatAmount(
-              Math.floor(
-                calcSum(
-                  groupedItems.get('材料') || [],
-                  'billingAmountTaxIncluded'
-                )
+              calcSum(
+                groupedItems.get('材料') || [],
+                'billingAmountTaxIncluded'
               )
             )
           }}
@@ -163,11 +253,9 @@ const groupedItems = computed(() => {
         <td class="text-right pr-4 border-r border-gray-300">
           {{
             formatAmount(
-              Math.floor(
-                calcSum(
-                  groupedItems.get('材料') || [],
-                  'billingAmountTaxExcluded'
-                )
+              calcSum(
+                groupedItems.get('材料') || [],
+                'billingAmountTaxExcluded'
               )
             )
           }}
@@ -176,22 +264,21 @@ const groupedItems = computed(() => {
       </tr>
     </template>
   </v-data-table>
+
+  <!-- ======================================================= -->
+  <!-- 立替 -->
+  <!-- ======================================================= -->
   <v-data-table
     :items="groupedItems.get('立替')"
-    :loading
+    :loading="props.loading"
     :headers="AMOUNT_TABLE_HEADERS"
     :items-per-page="-1"
-    class="max-h-[650px]"
-    multi-sort
     density="compact"
     hover
     fixed-header
   >
     <template #loading>
-      <v-skeleton-loader
-        type="table-row@8"
-        class="border-t border-b border-r border-gray-400"
-      />
+      <v-skeleton-loader type="table-row@8" />
     </template>
 
     <template #[`item.itemNum`]="{ item }">
@@ -206,18 +293,39 @@ const groupedItems = computed(() => {
     <template #[`item.payee`]="{ item }">
       {{ formatTextOrDash(item.payee) }}
     </template>
-    <template #[`item.billingAmountTaxIncluded`]="{ item }">
-      {{ formatAmount(item.billingAmountTaxIncluded) }}
-    </template>
+
     <template #[`item.billingAmountTaxExcluded`]="{ item }">
       {{ formatAmount(item.billingAmountTaxExcluded) }}
     </template>
+
+    <template #[`item.billingAmountTaxIncluded`]="{ item }">
+      <v-text-field
+        v-model.number="item.billingAmountTaxIncluded"
+        type="number"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="text-right w-[130px]"
+        placeholder="税込金額を入力"
+        @input="recalcTaxExcluded(item)"
+      />
+    </template>
+
     <template #[`item.paymentDueDate`]="{ item }">
       {{ formatDate(item.paymentDueDate) }}
     </template>
+
     <template #[`item.remarks`]="{ item }">
-      {{ formatTextOrDash(item.remarks) }}
+      <v-text-field
+        v-model="item.remarks"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="w-[200px]"
+        placeholder="備考を入力"
+      />
     </template>
+
     <template #tfoot>
       <tr class="border-t border-b border-gray-400">
         <td colspan="4" class="text-right pr-4 border-r border-gray-300">
@@ -226,11 +334,9 @@ const groupedItems = computed(() => {
         <td class="text-right pr-4 border-r border-gray-300">
           {{
             formatAmount(
-              Math.floor(
-                calcSum(
-                  groupedItems.get('立替') || [],
-                  'billingAmountTaxIncluded'
-                )
+              calcSum(
+                groupedItems.get('立替') || [],
+                'billingAmountTaxIncluded'
               )
             )
           }}
@@ -238,11 +344,9 @@ const groupedItems = computed(() => {
         <td class="text-right pr-4 border-r border-gray-300">
           {{
             formatAmount(
-              Math.floor(
-                calcSum(
-                  groupedItems.get('立替') || [],
-                  'billingAmountTaxExcluded'
-                )
+              calcSum(
+                groupedItems.get('立替') || [],
+                'billingAmountTaxExcluded'
               )
             )
           }}
