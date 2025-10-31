@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
 import type { SearchConditions } from '~/components/containers/download-reports/types/search'
 
 const { handleApiError } = useApiErrorHandling()
@@ -84,6 +85,7 @@ const onSearch = async () => {
     fetching.value = false
   }
 }
+const createdAt = computed(() => dayjs().format('YYYY年MM月DD日'))
 </script>
 
 <template>
@@ -93,6 +95,19 @@ const onSearch = async () => {
     :location-options
     @submit="onSearch"
   />
+
+  <div class="flex justify-between items-start mt-8 mb-6">
+    <div class="text-left">
+      <p class="text-lg font-bold">
+        2025年 10月一心グループ協力会社 支払先一覧・互助会会費
+      </p>
+    </div>
+
+    <div class="text-right text-sm leading-tight">
+      <p><b>部門：ネットワークシステム部</b></p>
+      <p>作成日：{{ createdAt }}</p>
+    </div>
+  </div>
 </template>
 
 <style scoped>
