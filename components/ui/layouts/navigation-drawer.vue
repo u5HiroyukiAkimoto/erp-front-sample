@@ -47,6 +47,7 @@ const accessibleMenuItems = computed(() => {
     class="position-fixed"
     :rail="rail"
     permanent
+    @click.stop="rail = !rail"
   >
     <v-list>
       <v-list-item :class="{ 'flex justify-center': rail }">
@@ -108,31 +109,8 @@ const accessibleMenuItems = computed(() => {
           </template>
           <!-- アクセス可能なサブリンクのみ表示 -->
           <template v-for="subLink in menuItem.subLinks" :key="subLink.title">
-            <!-- サブサブリンクがある場合 -->
-            <v-list-group
-              v-if="subLink.subLinks && subLink.subLinks.length"
-              :value="subLink.title"
-              class="mb-0"
-            >
-              <template #activator="{ props: subProps }">
-                <v-list-item
-                  v-bind="subProps"
-                  :title="subLink.title"
-                  active-class="text-primaryDark"
-                />
-              </template>
-
-              <template v-for="child in subLink.subLinks" :key="child.title">
-                <v-list-item
-                  :title="child.title"
-                  :to="child.to"
-                  class="mb-0"
-                  active-class="text-primaryDark"
-                />
-              </template>
-            </v-list-group>
             <v-list-item
-              v-else-if="hasMenuPermission(subLink)"
+              v-if="hasMenuPermission(subLink)"
               class="mb-0"
               active-class="text-primaryDark"
               rounded="0"
@@ -162,11 +140,5 @@ const accessibleMenuItems = computed(() => {
 }
 :deep(.v-list-group__items) {
   @apply bg-primary-light;
-}
-
-:deep(.v-list-group .v-list-group .v-list-item) {
-  justify-content: flex-start !important; /* 左寄せ */
-  text-align: left !important;
-  padding-left: 65px !important; /* ほどよい左余白 */
 }
 </style>
