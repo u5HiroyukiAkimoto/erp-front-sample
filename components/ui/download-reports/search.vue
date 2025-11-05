@@ -55,6 +55,7 @@ const canSearch = computed(() => {
             v-model="searchConditions.departmentId"
             label="部門"
             tooltip="部門を選択してください"
+            :multiple="true"
             :items="props.departmentOptions"
             placeholder="部門を選択"
           />

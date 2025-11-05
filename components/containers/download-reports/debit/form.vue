@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { DownloadReportDebitData } from '@/stores/download-reports/types'
+import type { ReportDebitData } from '@/stores/download-reports/types'
 const { handleApiError } = useApiErrorHandling()
 
 const snackbarStore = useSnackbarStore()
@@ -57,56 +57,81 @@ const selectedLocationName = computed(() => {
   return lc ? lc.name : ''
 })
 
-const items: DownloadReportDebitData[] = [
-  {
-    itemNum: 1,
-    isMutualAid: true,
-    category: '1',
-    payee: '支払先名支払先名',
-    billingAmount: 5000,
-    offsetAmount: 2000,
-    mutualAidFee: 2000,
-    netAmount: 2000,
-    paymentDueDate: '2025/10/31',
-    remarks: '備考欄備考欄',
+const items: ReportDebitData = {
+  createdAt: '2025-09-01',
+  summary: {
+    amountWithTax: 1100000,
+    offsetAmount: 100,
+    mutualAidAmount: 200,
+    subtractedAmount: 1099700,
   },
-  {
-    itemNum: 2,
-    isMutualAid: true,
-    category: '2',
-    payee: '支払先名支払先名',
-    billingAmount: 3000,
-    offsetAmount: 400,
-    mutualAidFee: 1000,
-    netAmount: 4000,
-    paymentDueDate: '2025/10/31',
-    remarks: '備考欄備考欄',
-  },
-  {
-    itemNum: 3,
-    isMutualAid: true,
-    category: '2',
-    payee: '支払先名支払先名',
-    billingAmount: 3000,
-    offsetAmount: 400,
-    mutualAidFee: 1000,
-    netAmount: 4000,
-    paymentDueDate: '2025/10/31',
-    remarks: '備考欄備考欄',
-  },
-  {
-    itemNum: 4,
-    isMutualAid: true,
-    category: '3',
-    payee: '支払先名支払先名',
-    billingAmount: 3000,
-    offsetAmount: 400,
-    mutualAidFee: 1000,
-    netAmount: 4000,
-    paymentDueDate: '2025/10/31',
-    remarks: '備考欄備考欄',
-  },
-]
+  details: [
+    {
+      id: 1,
+      no: 1,
+      hasMutualAid: true,
+      categoryId: 3,
+      categoryName: '外注',
+      supplierId: 1,
+      supplierCode: 1001,
+      supplierName: '取引先1',
+      amountWithTax: 110000,
+      offsetAmount: null,
+      mutualAidAmount: null,
+      subtractedAmount: 110000,
+      expectedDebitDate: '2025-09-20',
+      remarks: '備考1',
+    },
+    {
+      id: 2,
+      no: 2,
+      hasMutualAid: false,
+      categoryId: 3,
+      categoryName: '外注',
+      supplierId: 2,
+      supplierCode: 1002,
+      supplierName: '取引先2',
+      amountWithTax: 220000,
+      offsetAmount: null,
+      mutualAidAmount: null,
+      subtractedAmount: 220000,
+      expectedDebitDate: '2025-09-20',
+      remarks: '備考2',
+    },
+    {
+      id: 3,
+      no: 3,
+      hasMutualAid: false,
+      categoryId: 4,
+      categoryName: '材料',
+      supplierId: 2,
+      supplierCode: 1002,
+      supplierName: '取引先2',
+      amountWithTax: 330000,
+      offsetAmount: 100,
+      mutualAidAmount: null,
+      subtractedAmount: 329900,
+      expectedDebitDate: '2025-09-20',
+      remarks: '備考3',
+    },
+    {
+      id: 4,
+      no: 4,
+      hasMutualAid: false,
+      categoryId: 4,
+      categoryName: '材料',
+      supplierId: 2,
+      supplierCode: 1002,
+      supplierName: '取引先2',
+      amountWithTax: 440000,
+      offsetAmount: null,
+      mutualAidAmount: 200,
+      subtractedAmount: 439800,
+      expectedDebitDate: '2025-09-30',
+      remarks: '備考4',
+    },
+  ],
+}
 
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
@@ -136,7 +161,7 @@ const onSubmit = async () => {
       <p>
         <b>部門：{{ selectedDepartmentName }}</b>
       </p>
-      <p>作成日：{{ dayjs().format('YYYY年MM月DD日') }}</p>
+      <p>作成日：{{ dayjs(items.createdAt).format('YYYY年MM月DD日') }}</p>
     </div>
   </div>
 

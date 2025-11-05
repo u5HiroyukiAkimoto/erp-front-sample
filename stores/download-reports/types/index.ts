@@ -1,14 +1,27 @@
-export type DownloadReportDebitData = {
-  itemNum: number
-  isMutualAid: boolean
-  category: string
-  payee: string
-  billingAmount: number
-  offsetAmount: number
-  mutualAidFee: number
-  netAmount: number
-  paymentDueDate: string
-  remarks: string
+export type ReportDebitData = {
+  createdAt: string
+  summary: {
+    amountWithTax: number
+    offsetAmount: number
+    mutualAidAmount: number
+    subtractedAmount: number
+  }
+  details: {
+    id: number
+    no: number
+    hasMutualAid: boolean
+    categoryId: number
+    categoryName: string
+    supplierId: number
+    supplierCode: number
+    supplierName: string
+    amountWithTax: number
+    offsetAmount: number | null
+    mutualAidAmount: number | null
+    subtractedAmount: number
+    expectedDebitDate: string
+    remarks: string
+  }[]
 }
 
 export type DownloadReportCreditData = {
@@ -20,27 +33,27 @@ export type DownloadReportCreditData = {
 }
 
 type AmountDataType = {
-  amount_pre_tax: number
-  amount_with_tax: number
+  amountPreTax: number
+  amountWithTax: number
 }
 
 type DetailsDataType = {
   id: number
   no: number
-  has_mutual_aid: boolean
-  category_id: number
-  category_name: string
-  supplier_id: number
-  supplier_code: number
-  supplier_name: string
-  amount_pre_tax: number
-  amount_with_tax: number
-  expected_debit_date: string
+  hasMutualAid: boolean
+  categoryId: number
+  categoryName: string
+  supplierId: number
+  supplierCode: number
+  supplierName: string
+  amountPreTax: number
+  amountWithTax: number
+  expectedDebitDate: string
   remarks: string
 }
 
-export type DownloadReportAmountData = {
-  created_at: string
+export type ReportAmountData = {
+  createdAt: string
   outsourcing: {
     summary: AmountDataType
     details: DetailsDataType[]
@@ -54,18 +67,18 @@ export type DownloadReportAmountData = {
     details: DetailsDataType[]
   }
   summary: {
-    amount_of_outsourcing: number
-    amount_of_materials: number
-    amount_of_advance: number
+    amountOfOutsourcing: number
+    amountOfMaterials: number
+    amountOfAdvance: number
     amount: number
-    sb_amount_of_outsourcing: number
-    sb_amount_of_materials: number
-    sb_amount_of_advance: number
-    sb_amount: number
-    not_sb_amount_of_outsourcing: number
-    not_sb_amount_of_materials: number
-    not_sb_amount_of_advance: number
-    not_sb_amount: number
+    sbAmountOfOutsourcing: number
+    sbAmountOfMaterials: number
+    sbAmountOfAdvance: number
+    sbAmount: number
+    notSbAmountOfOutsourcing: number
+    notSbAmountOfMaterials: number
+    notSbAmountOfAdvance: number
+    notSbAmount: number
   }
 }
 

@@ -1,7 +1,7 @@
 export const DEBIT_TABLE_HEADERS = [
   {
     title: 'No',
-    value: 'itemNum',
+    value: 'no',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-x border-gray-300',
@@ -10,7 +10,7 @@ export const DEBIT_TABLE_HEADERS = [
   },
   {
     title: '互助会加入',
-    value: 'isMutualAid',
+    value: 'hasMutualAid',
     sortable: true,
     color: 'primary',
     headerProps: {
@@ -22,7 +22,7 @@ export const DEBIT_TABLE_HEADERS = [
   },
   {
     title: '科目名',
-    value: 'category',
+    value: 'categoryName',
     sortable: true,
     color: 'primary',
     headerProps: {
@@ -32,7 +32,7 @@ export const DEBIT_TABLE_HEADERS = [
   },
   {
     title: '支払先',
-    value: 'payee',
+    value: 'supplierName',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -41,7 +41,7 @@ export const DEBIT_TABLE_HEADERS = [
   },
   {
     title: '業者請求額（税込）',
-    value: 'billingAmount',
+    value: 'amountWithTax',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -63,7 +63,7 @@ export const DEBIT_TABLE_HEADERS = [
   },
   {
     title: '互助会費',
-    value: 'mutualAidFee',
+    value: 'mutualAidAmount',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -73,8 +73,8 @@ export const DEBIT_TABLE_HEADERS = [
     },
   },
   {
-    title: '差引金額',
-    value: 'netAmount',
+    title: '差引支払金額',
+    value: 'subtractedAmount',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -85,7 +85,7 @@ export const DEBIT_TABLE_HEADERS = [
   },
   {
     title: '支払予定日',
-    value: 'paymentDueDate',
+    value: 'expectedDebitDate',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -165,7 +165,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '互助会加入',
-    value: 'has_mutual_aid',
+    value: 'hasMutualAid',
     sortable: true,
     color: 'primary',
     headerProps: {
@@ -175,7 +175,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '科目名',
-    value: 'category_name',
+    value: 'categoryName',
     sortable: true,
     color: 'primary',
     headerProps: {
@@ -185,7 +185,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '支払先',
-    value: 'supplier_name',
+    value: 'supplierName',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -194,7 +194,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '業者請求額（税込）',
-    value: 'amount_pre_tax',
+    value: 'amountPreTax',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -205,7 +205,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '業者請求額（税別）',
-    value: 'amount_with_tax',
+    value: 'amountWithTax',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -216,7 +216,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '支払予定日',
-    value: 'expected_debit_date',
+    value: 'expectedDebitDate',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',

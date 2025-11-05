@@ -1,93 +1,93 @@
 <script setup lang="ts">
 import { AMOUNT_TABLE_HEADERS } from '@/constants/download-reports/table'
-import type { DownloadReportAmountData } from '@/stores/download-reports/types'
+import type { ReportAmountData } from '@/stores/download-reports/types'
 
 type Props = {
   loading: boolean
 }
 
-const formData = defineModel<DownloadReportAmountData>({
+const formData = defineModel<ReportAmountData>({
   default: {
-    created_at: '',
+    createdAt: '',
     outsourcing: {
       summary: {
-        amount_pre_tax: 0,
-        amount_with_tax: 0,
+        amountPreTax: 0,
+        amountWithTax: 0,
       },
       details: [
         {
           id: 0,
           no: 0,
-          has_mutual_aid: true,
-          category_id: 0,
-          category_name: '',
-          supplier_id: 0,
-          supplier_code: 0,
-          supplier_name: '',
-          amount_pre_tax: 0,
-          amount_with_tax: 0,
-          expected_debit_date: '',
+          hasMutualAid: true,
+          categoryId: 0,
+          categoryName: '',
+          supplierId: 0,
+          supplierCode: 0,
+          supplierName: '',
+          amountPreTax: 0,
+          amountWithTax: 0,
+          expectedDebitDate: '',
           remarks: '',
         },
       ],
     },
     materials: {
       summary: {
-        amount_pre_tax: 0,
-        amount_with_tax: 0,
+        amountPreTax: 0,
+        amountWithTax: 0,
       },
       details: [
         {
           id: 0,
           no: 0,
-          has_mutual_aid: true,
-          category_id: 0,
-          category_name: '',
-          supplier_id: 0,
-          supplier_code: 0,
-          supplier_name: '',
-          amount_pre_tax: 0,
-          amount_with_tax: 0,
-          expected_debit_date: '',
+          hasMutualAid: true,
+          categoryId: 0,
+          categoryName: '',
+          supplierId: 0,
+          supplierCode: 0,
+          supplierName: '',
+          amountPreTax: 0,
+          amountWithTax: 0,
+          expectedDebitDate: '',
           remarks: '',
         },
       ],
     },
     advance: {
       summary: {
-        amount_pre_tax: 0,
-        amount_with_tax: 0,
+        amountPreTax: 0,
+        amountWithTax: 0,
       },
       details: [
         {
           id: 0,
           no: 0,
-          has_mutual_aid: true,
-          category_id: 0,
-          category_name: '',
-          supplier_id: 0,
-          supplier_code: 0,
-          supplier_name: '',
-          amount_pre_tax: 0,
-          amount_with_tax: 0,
-          expected_debit_date: '',
+          hasMutualAid: true,
+          categoryId: 0,
+          categoryName: '',
+          supplierId: 0,
+          supplierCode: 0,
+          supplierName: '',
+          amountPreTax: 0,
+          amountWithTax: 0,
+          expectedDebitDate: '',
           remarks: '',
         },
       ],
     },
     summary: {
-      amount_of_outsourcing: 0,
-      amount_of_materials: 0,
-      amount_of_advance: 0,
+      amountOfOutsourcing: 0,
+      amountOfMaterials: 0,
+      amountOfAdvance: 0,
       amount: 0,
-      sb_amount_of_outsourcing: 0,
-      sb_amount_of_materials: 0,
-      sb_amount_of_advance: 0,
-      sb_amount: 0,
-      not_sb_amount_of_outsourcing: 0,
-      not_sb_amount_of_materials: 0,
-      not_sb_amount_of_advance: 0,
-      not_sb_amount: 0,
+      sbAmountOfOutsourcing: 0,
+      sbAmountOfMaterials: 0,
+      sbAmountOfAdvance: 0,
+      sbAmount: 0,
+      notSbAmountOfOutsourcing: 0,
+      notSbAmountOfMaterials: 0,
+      notSbAmountOfAdvance: 0,
+      notSbAmount: 0,
     },
   },
 })
@@ -120,33 +120,43 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       </template>
 
       <!-- 相互扶助 -->
-      <template #[`item.has_mutual_aid`]="{ item }">
-        {{ formatBooleanCircle(item.has_mutual_aid) }}
+      <template #[`item.hasMutualAid`]="{ item }">
+        {{ formatBooleanCircle(item.hasMutualAid) }}
       </template>
 
       <!-- 区分 -->
-      <template #[`item.category_name`]="{ item }">
-        {{ formatTextOrDash(item.category_name) }}
+      <template #[`item.categoryName`]="{ item }">
+        {{ formatTextOrDash(item.categoryName) }}
       </template>
 
       <!-- 支払先 -->
-      <template #[`item.supplier_name`]="{ item }">
-        {{ formatTextOrDash(item.supplier_name) }}
-      </template>
-
-      <!-- 税別 -->
-      <template #[`item.amount_pre_tax`]="{ item }">
-        {{ formatAmount(item.amount_pre_tax) }}
+      <template #[`item.supplierName`]="{ item }">
+        {{ formatTextOrDash(item.supplierName) }}
       </template>
 
       <!-- 税込 -->
-      <template #[`item.amount_with_tax`]="{ item }">
-        {{ formatAmount(item.amount_with_tax) }}
+      <template #[`item.amountPreTax`]="{ item }">
+        <v-number-input
+          v-model.number="item.amountPreTax"
+          type="number"
+          variant="outlined"
+          density="compact"
+          control-variant="hidden"
+          color="primaryDark"
+          bg-color="white"
+          hide-details
+          class="text-right"
+        />
+      </template>
+
+      <!-- 税別 -->
+      <template #[`item.amountWithTax`]="{ item }">
+        {{ formatAmount(item.amountWithTax) }}
       </template>
 
       <!-- 支払期日 -->
-      <template #[`item.expected_debit_date`]="{ item }">
-        {{ formatTextOrDash(item.expected_debit_date) }}
+      <template #[`item.expectedDebitDate`]="{ item }">
+        {{ formatTextOrDash(item.expectedDebitDate) }}
       </template>
 
       <!-- 備考 -->
@@ -175,13 +185,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.outsourcing.summary.amount_pre_tax }}
+            {{ formData.outsourcing.summary.amountPreTax }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.outsourcing.summary.amount_with_tax }}
+            {{ formData.outsourcing.summary.amountWithTax }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -212,33 +222,43 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       </template>
 
       <!-- 相互扶助 -->
-      <template #[`item.has_mutual_aid`]="{ item }">
-        {{ formatBooleanCircle(item.has_mutual_aid) }}
+      <template #[`item.hasMutualAid`]="{ item }">
+        {{ formatBooleanCircle(item.hasMutualAid) }}
       </template>
 
       <!-- 区分 -->
-      <template #[`item.category_name`]="{ item }">
-        {{ formatTextOrDash(item.category_name) }}
+      <template #[`item.categoryName`]="{ item }">
+        {{ formatTextOrDash(item.categoryName) }}
       </template>
 
       <!-- 支払先 -->
-      <template #[`item.supplier_name`]="{ item }">
-        {{ formatTextOrDash(item.supplier_name) }}
-      </template>
-
-      <!-- 税別 -->
-      <template #[`item.amount_pre_tax`]="{ item }">
-        {{ formatAmount(item.amount_pre_tax) }}
+      <template #[`item.supplierName`]="{ item }">
+        {{ formatTextOrDash(item.supplierName) }}
       </template>
 
       <!-- 税込 -->
-      <template #[`item.amount_with_tax`]="{ item }">
-        {{ formatAmount(item.amount_with_tax) }}
+      <template #[`item.amountPreTax`]="{ item }">
+        <v-number-input
+          v-model.number="item.amountPreTax"
+          type="number"
+          variant="outlined"
+          density="compact"
+          control-variant="hidden"
+          color="primaryDark"
+          bg-color="white"
+          hide-details
+          class="text-right"
+        />
+      </template>
+
+      <!-- 税別 -->
+      <template #[`item.amountWithTax`]="{ item }">
+        {{ formatAmount(item.amountWithTax) }}
       </template>
 
       <!-- 支払期日 -->
-      <template #[`item.expected_debit_date`]="{ item }">
-        {{ formatTextOrDash(item.expected_debit_date) }}
+      <template #[`item.expectedDebitDate`]="{ item }">
+        {{ formatTextOrDash(item.expectedDebitDate) }}
       </template>
 
       <!-- 備考 -->
@@ -267,13 +287,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.materials.summary.amount_pre_tax }}
+            {{ formData.materials.summary.amountPreTax }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.materials.summary.amount_with_tax }}
+            {{ formData.materials.summary.amountWithTax }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -304,33 +324,43 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       </template>
 
       <!-- 相互扶助 -->
-      <template #[`item.has_mutual_aid`]="{ item }">
-        {{ formatBooleanCircle(item.has_mutual_aid) }}
+      <template #[`item.hasMutualAid`]="{ item }">
+        {{ formatBooleanCircle(item.hasMutualAid) }}
       </template>
 
       <!-- 区分 -->
-      <template #[`item.category_name`]="{ item }">
-        {{ formatTextOrDash(item.category_name) }}
+      <template #[`item.categoryName`]="{ item }">
+        {{ formatTextOrDash(item.categoryName) }}
       </template>
 
       <!-- 支払先 -->
-      <template #[`item.supplier_name`]="{ item }">
-        {{ formatTextOrDash(item.supplier_name) }}
-      </template>
-
-      <!-- 税別 -->
-      <template #[`item.amount_pre_tax`]="{ item }">
-        {{ formatAmount(item.amount_pre_tax) }}
+      <template #[`item.supplierName`]="{ item }">
+        {{ formatTextOrDash(item.supplierName) }}
       </template>
 
       <!-- 税込 -->
-      <template #[`item.amount_with_tax`]="{ item }">
-        {{ formatAmount(item.amount_with_tax) }}
+      <template #[`item.amountPreTax`]="{ item }">
+        <v-number-input
+          v-model.number="item.amountPreTax"
+          type="number"
+          variant="outlined"
+          density="compact"
+          control-variant="hidden"
+          color="primaryDark"
+          bg-color="white"
+          hide-details
+          class="text-right"
+        />
+      </template>
+
+      <!-- 税別 -->
+      <template #[`item.amountWithTax`]="{ item }">
+        {{ formatAmount(item.amountWithTax) }}
       </template>
 
       <!-- 支払期日 -->
-      <template #[`item.expected_debit_date`]="{ item }">
-        {{ formatTextOrDash(item.expected_debit_date) }}
+      <template #[`item.expectedDebitDate`]="{ item }">
+        {{ formatTextOrDash(item.expectedDebitDate) }}
       </template>
 
       <!-- 備考 -->
@@ -359,13 +389,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.advance.summary.amount_pre_tax }}
+            {{ formData.advance.summary.amountPreTax }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.advance.summary.amount_with_tax }}
+            {{ formData.advance.summary.amountWithTax }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -388,19 +418,19 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">外注</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amount_of_outsourcing }}
+            {{ formData.summary.amountOfOutsourcing }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">材料</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amount_of_materials }}
+            {{ formData.summary.amountOfMaterials }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">立替</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amount_of_advance }}
+            {{ formData.summary.amountOfAdvance }}
           </td>
         </tr>
         <tr class="bg-gray-50">
@@ -427,25 +457,25 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td class="border-r border-gray-300 text-center" rowspan="4">SB</td>
           <td class="border-r border-gray-300 text-left px-2 py-1">外注費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount_of_outsourcing }}
+            {{ formData.summary.sbAmountOfOutsourcing }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">材料費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount_of_materials }}
+            {{ formData.summary.sbAmountOfMaterials }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">立替金</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount_of_advance }}
+            {{ formData.summary.sbAmountOfAdvance }}
           </td>
         </tr>
         <tr class="bg-gray-50">
           <td class="border-r border-gray-300 px-2 py-1 text-right">合計</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount }}
+            {{ formData.summary.sbAmount }}
           </td>
         </tr>
       </tbody>
@@ -468,25 +498,25 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           </td>
           <td class="border-r border-gray-300 text-left px-2 py-1">外注費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount_of_outsourcing }}
+            {{ formData.summary.notSbAmountOfOutsourcing }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">材料費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount_of_materials }}
+            {{ formData.summary.notSbAmountOfMaterials }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">立替金</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount_of_advance }}
+            {{ formData.summary.notSbAmountOfAdvance }}
           </td>
         </tr>
         <tr class="bg-gray-50">
           <td class="border-r border-gray-300 px-2 py-1 text-right">合計</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sb_amount }}
+            {{ formData.summary.notSbAmount }}
           </td>
         </tr>
       </tbody>
