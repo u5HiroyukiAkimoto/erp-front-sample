@@ -44,19 +44,6 @@ const isSearch = computed(() => {
   <v-card class="mb-4">
     <v-card-item>
       <div class="mb-4">
-        <ContainersDownloadReportsAmountSearch v-model="fetching" />
-      </div>
-
-      <div class="mb-4">
-        <v-alert
-          v-if="!isSearch"
-          text="検索項目全てを入力し検索してください。"
-          type="warning"
-          variant="tonal"
-        />
-      </div>
-
-      <div class="mb-4">
         <ContainersDownloadReportsAmountForm
           v-if="isSearch"
           v-model="fetching"

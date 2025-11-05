@@ -3,43 +3,28 @@ import { CREDIT_TABLE_HEADERS } from '@/constants/download-reports/table'
 import type { DownloadReportCreditData } from '@/stores/download-reports/types'
 
 type Props = {
-  items: DownloadReportCreditData[]
   loading: boolean
 }
 
-const props = defineProps<Props>()
-const { formatTextOrDash, formatDate, formatAmount } = useTableFormatters()
+const formData = defineModel<DownloadReportCreditData[]>({
+  default: [
+    {
+      itemNum: 0,
+      companyName: '',
+      mtiBillingAmount: 0,
+      paymentDueDate: '0',
+      remarks: '',
+    },
+  ],
+})
 
-// itemsを直接編集できるようにローカルコピーを作成
-const localItems = ref<DownloadReportCreditData[]>(structuredClone(props.items))
-
-// props → localItems 同期（親から変更が来たとき）
-watch(
-  () => props.items,
-  (newVal) => {
-    localItems.value = structuredClone(newVal)
-  },
-  { deep: true }
-)
-
-// localItems → props 同期（入力を親側に反映）
-watch(
-  localItems,
-  (newVal) => {
-    Object.assign(props.items, newVal)
-  },
-  { deep: true }
-)
-
-// ✅ 合計計算
-const calcSum = (key: keyof DownloadReportCreditData) => {
-  return localItems.value.reduce((sum, i) => sum + (Number(i[key]) || 0), 0)
-}
+const { loading } = defineProps<Props>()
+const { formatTextOrDash, formatDate } = useTableFormatters()
 </script>
 
 <template>
   <v-data-table
-    :items="localItems"
+    :items="formData"
     :loading="loading"
     :headers="CREDIT_TABLE_HEADERS"
     :items-per-page="-1"
@@ -53,66 +38,64 @@ const calcSum = (key: keyof DownloadReportCreditData) => {
       <v-skeleton-loader type="table-row@5" />
     </template>
 
-    <!-- 項番 -->
     <template #[`item.itemNum`]="{ item }">
       {{ formatTextOrDash(item.itemNum) }}
     </template>
 
-    <!-- 入金先名 -->
     <template #[`item.companyName`]="{ item }">
       {{ formatTextOrDash(item.companyName) }}
     </template>
 
-    <!-- ✅ 入力欄：請求金額（税込） -->
     <template #[`item.mtiBillingAmount`]="{ item }">
-      <v-text-field
+      <v-number-input
         v-model.number="item.mtiBillingAmount"
         type="number"
         variant="outlined"
         density="compact"
+        control-variant="hidden"
+        color="primaryDark"
+        bg-color="white"
         hide-details
-        class="text-right w-[320px]"
+        class="text-right min-w-[120px]"
       />
     </template>
 
-    <!-- 入金期日 -->
     <template #[`item.paymentDueDate`]="{ item }">
       {{ formatDate(item.paymentDueDate) }}
     </template>
 
-    <!-- ✅ 入力欄：備考 -->
     <template #[`item.remarks`]="{ item }">
       <v-text-field
         v-model="item.remarks"
         variant="outlined"
         density="compact"
         hide-details
-        class="w-[580px]"
+        class="min-w-[200px]"
         placeholder="備考を入力"
       />
     </template>
 
-    <template #bottom>
-      <tr class="total-row border-t border-gray-400 bg-gray-50 font-bold">
-        <td colspan="3" class="text-right pr-6 text-base align-middle">合計</td>
-
-        <td class="text-right pr-6 min-w-[320px] text-base align-middle">
-          {{ formatAmount(calcSum('mtiBillingAmount')) }}
+    <template #tfoot>
+      <tr
+        class="footer-row border-t border-b border-gray-300 bg-gray-50 font-bold"
+      >
+        <td
+          colspan="2"
+          class="text-right px-4 py-2 text-base border-x border-gray-300"
+        >
+          合計
         </td>
 
-        <!-- 備考列は空 -->
-        <td />
+        <td
+          class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
+        >
+          22222
+        </td>
+
+        <td colspan="2" class="border-r border-gray-300" />
       </tr>
     </template>
   </v-data-table>
 </template>
 
-<style scoped>
-.total-row {
-  height: 48px; /* データ行と同じ高さ */
-  font-size: 0.95rem;
-  background-color: #f9fafb;
-  font-weight: 600;
-  vertical-align: middle;
-}
-</style>
+<style scoped></style>

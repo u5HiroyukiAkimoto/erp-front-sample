@@ -33,35 +33,46 @@ const fetchReportsList = async () => {
   }
 }
 
+const printReport = () => {
+  window.print()
+}
+
 const isSearch = computed(() => {
   console.log('is search')
-  return true
+  return false
 })
 </script>
 
 <template>
   <UiLoading :is-fetching="fetching" />
-  <v-card class="mb-4">
-    <v-card-item>
-      <div class="mb-4">
-        <ContainersDownloadReportsCreditSearch v-model="fetching" />
-      </div>
+  <div class="flex justify-end items-center gap-2 mb-4">
+    <ContainersBranchesCsvDownload />
+    <v-btn color="primaryDark" type="button" @click="printReport">
+      <v-icon start>mdi-printer</v-icon>
+      印刷/PDFで出力する
+    </v-btn>
+  </div>
 
-      <div class="mb-4">
-        <v-alert
-          v-if="!isSearch"
-          text="検索項目全てを入力し検索してください。"
-          type="warning"
-          variant="tonal"
-        />
-      </div>
+  <div class="mb-4">
+    <ContainersDownloadReportsCreditSearch v-model="fetching" />
+  </div>
 
-      <div class="mb-4">
-        <ContainersDownloadReportsCreditForm
-          v-if="isSearch"
-          v-model="fetching"
-        />
-      </div>
-    </v-card-item>
-  </v-card>
+  <div class="mb-4">
+    <v-alert
+      v-if="!isSearch"
+      text="検索項目全てを入力し検索してください。"
+      type="warning"
+      variant="tonal"
+    />
+  </div>
+
+  <div class="mb-4">
+    <ContainersDownloadReportsCreditForm
+      v-if="!isSearch"
+      v-model="fetching"
+      recording-data="2025-08-01"
+      :department-id="1"
+      :location-id="15"
+    />
+  </div>
 </template>
