@@ -226,7 +226,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '業者請求額（税込）',
-    value: 'amountPreTax',
+    value: 'amountWithTax',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
@@ -237,7 +237,7 @@ export const AMOUNT_TABLE_HEADERS = [
   },
   {
     title: '業者請求額（税別）',
-    value: 'amountWithTax',
+    value: 'amountPreTax',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',
