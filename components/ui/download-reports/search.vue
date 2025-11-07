@@ -14,7 +14,7 @@ const props = defineProps<Props>()
 const searchConditions = defineModel<SearchConditions>({
   default: {
     recordingDate: '',
-    departmentId: null,
+    departmentIds: null,
     locationId: null,
   },
 })
@@ -28,7 +28,7 @@ const handleSubmit = () => {
 const canSearch = computed(() => {
   return !!(
     searchConditions.value.recordingDate &&
-    searchConditions.value.departmentId &&
+    searchConditions.value.departmentIds &&
     searchConditions.value.locationId
   )
 })
@@ -52,7 +52,7 @@ const canSearch = computed(() => {
         <!-- 部門選択 -->
         <v-col cols="12" md="3">
           <UiFormAutocomplete
-            v-model="searchConditions.departmentId"
+            v-model="searchConditions.departmentIds"
             label="部門"
             tooltip="部門を選択してください"
             :multiple="true"

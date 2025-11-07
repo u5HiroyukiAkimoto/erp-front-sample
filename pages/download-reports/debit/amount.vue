@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { initialReportAmountData } from '~/stores/download-reports/debit/amount'
 definePageMeta({
   pageIcon: 'mdi-file-download',
   breadcrumbs: [
@@ -10,21 +11,25 @@ definePageMeta({
 
 const { handleApiError } = useApiErrorHandling()
 const router = useRouter()
+const route = useRoute()
 const fetching = ref(true)
 
+const reportDebitAmountStore = useReportDebitAmountStore()
+const { fetchReportAmount, updateReportAmount } = reportDebitAmountStore
+
 onMounted(async () => {
-  await fetchReportsList()
+  await fetchReportsDebitAmountList()
 })
 
-const fetchReportsList = async () => {
+const fetchReportsDebitAmountList = async () => {
   fetching.value = true
   try {
     const query = router.currentRoute.value.query
 
     if (Object.keys(query).length === 0) {
-      // queryがない場合
+      updateReportAmount()
     } else {
-      // queryがある場合
+      fetchReportAmount(query)
     }
   } catch (err) {
     handleApiError(err, '報告書内容の取得に失敗しました。')
@@ -33,13 +38,35 @@ const fetchReportsList = async () => {
   }
 }
 
+const recordingDate = computed(() => {
+  const q = route.query['recording-date']
+  return typeof q === 'string' ? q : ''
+})
+
+const departmentIds = computed(() => {
+  const q = route.query['department-ids']
+  if (Array.isArray(q)) {
+    return q.map((id) => Number(id)).filter((n) => !isNaN(n))
+  } else if (typeof q === 'string') {
+    const num = Number(q)
+    return isNaN(num) ? null : [num]
+  }
+  return null
+})
+
+const locationId = computed(() => {
+  const q = route.query['location-id']
+  const num = Number(q)
+  return isNaN(num) ? null : num
+})
+
 const printReport = () => {
   window.print()
 }
 
 const isSearch = computed(() => {
-  console.log('is search')
-  return true
+  const { reportAmounts } = reportDebitAmountStore
+  return reportAmounts.createdAt !== initialReportAmountData.createdAt
 })
 </script>
 
@@ -72,9 +99,9 @@ const isSearch = computed(() => {
     <ContainersDownloadReportsDebitAmountForm
       v-if="isSearch"
       v-model="fetching"
-      recording-data="2025-08-01"
-      :department-id="1"
-      :location-id="15"
+      :recording-data="recordingDate"
+      :department-ids="departmentIds"
+      :location-id="locationId"
     />
   </div>
 </template>

@@ -24,6 +24,22 @@ export type ReportDebitApiResponse = {
   }[]
 }
 
+export type ReportCreditApiResponse = {
+  created_at: string
+  summary: {
+    amount_with_tax: number
+  }
+  details: {
+    id: number
+    no: number
+    supplier_id: number
+    supplier_name: string
+    amount_with_tax: number
+    expected_credit_date: string
+    remarks: string
+  }[]
+}
+
 type AmountDataType = {
   amount_pre_tax: number
   amount_with_tax: number
@@ -73,3 +89,23 @@ export type ReportAmountApiResponse = {
     not_sb_amount: number
   }
 }
+
+// 作成・更新のリクエスト型
+export type UpdateReportDebitRequest = {
+  id: number
+  offset_amount: number
+  mutual_aid_amount: number
+  remarks: string
+}[]
+
+export type UpdateReportCreditRequest = {
+  id: number
+  amount_with_tax: number
+  remarks: string
+}[]
+
+export type UpdateReportDebitAmountRequest = {
+  id: number
+  amount_with_tax: number
+  remarks: string
+}[]

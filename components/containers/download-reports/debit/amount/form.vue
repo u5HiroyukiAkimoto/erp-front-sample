@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { ReportAmountData } from '@/stores/download-reports/types'
-
 const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
 const isSubmitting = ref(false)
 
+const reportDebitAmountStore = useReportDebitAmountStore()
+const { updateReportAmount } = reportDebitAmountStore
+const { reportAmounts } = storeToRefs(reportDebitAmountStore)
+const { isTwoMonthsBefore } = useReportsEditingPeriod()
+
 type Props = {
   recordingData: string | Date
-  departmentId: number | null
+  departmentIds: number[] | null
   locationId: number | null
 }
 
@@ -19,7 +22,7 @@ onMounted(async () => {
   fetching.value = false
 })
 
-const { recordingData, departmentId, locationId } = defineProps<Props>()
+const { recordingData, departmentIds, locationId } = defineProps<Props>()
 
 const departmentStore = useDepartmentStore()
 const { fetchDepartments } = departmentStore
@@ -34,9 +37,14 @@ const fetchDepartmentList = async () => {
 }
 
 const selectedDepartmentName = computed(() => {
-  if (!departments.value.length || departmentId === null) return ''
-  const dept = departments.value.find((d) => d.id === departmentId)
-  return dept ? dept.name : ''
+  if (!departments.value.length || !departmentIds || departmentIds.length === 0)
+    return ''
+
+  const names = departments.value
+    .filter((d) => departmentIds.includes(d.id))
+    .map((d) => d.name)
+
+  return names.join('、') // 「、」区切りで表示
 })
 
 const locationStore = useLocationStore()
@@ -57,180 +65,15 @@ const selectedLocationName = computed(() => {
   return lc ? lc.name : ''
 })
 
-const items: ReportAmountData = {
-  createdAt: '2025-09-01',
-  outsourcing: {
-    summary: {
-      amountPreTax: 150000,
-      amountWithTax: 165000,
-    },
-    details: [
-      {
-        id: 1,
-        no: 1,
-        hasMutualAid: true,
-        categoryId: 3,
-        categoryName: '外注',
-        supplierId: 1,
-        supplierCode: 1001,
-        supplierName: '取引先1',
-        amountPreTax: 100000,
-        amountWithTax: 110000,
-        expectedDebitDate: '2025-09-20',
-        remarks: '備考1',
-      },
-      {
-        id: 2,
-        no: 2,
-        hasMutualAid: false,
-        categoryId: 3,
-        categoryName: '外注',
-        supplierId: 2,
-        supplierCode: 1002,
-        supplierName: '取引先2',
-        amountPreTax: 30000,
-        amountWithTax: 33000,
-        expectedDebitDate: '2025-09-20',
-        remarks: '備考2',
-      },
-      {
-        id: 3,
-        no: 3,
-        hasMutualAid: false,
-        categoryId: 3,
-        categoryName: '外注',
-        supplierId: 2,
-        supplierCode: 1002,
-        supplierName: '取引先2',
-        amountPreTax: 20000,
-        amountWithTax: 22000,
-        expectedDebitDate: '2025-09-30',
-        remarks: '備考3',
-      },
-    ],
-  },
-  materials: {
-    summary: {
-      amountPreTax: 150000,
-      amountWithTax: 165000,
-    },
-    details: [
-      {
-        id: 4,
-        no: 1,
-        hasMutualAid: true,
-        categoryId: 4,
-        categoryName: '材料',
-        supplierId: 1,
-        supplierCode: 1001,
-        supplierName: '取引先1',
-        amountPreTax: 100000,
-        amountWithTax: 110000,
-        expectedDebitDate: '2025-09-20',
-        remarks: '備考4',
-      },
-      {
-        id: 5,
-        no: 2,
-        hasMutualAid: false,
-        categoryId: 4,
-        categoryName: '材料',
-        supplierId: 2,
-        supplierCode: 1002,
-        supplierName: '取引先2',
-        amountPreTax: 30000,
-        amountWithTax: 33000,
-        expectedDebitDate: '2025-09-20',
-        remarks: '備考5',
-      },
-      {
-        id: 6,
-        no: 3,
-        hasMutualAid: false,
-        categoryId: 4,
-        categoryName: '材料',
-        supplierId: 2,
-        supplierCode: 1002,
-        supplierName: '取引先2',
-        amountPreTax: 20000,
-        amountWithTax: 22000,
-        expectedDebitDate: '2025-09-30',
-        remarks: '備考6',
-      },
-    ],
-  },
-  advance: {
-    summary: {
-      amountPreTax: 150000,
-      amountWithTax: 165000,
-    },
-    details: [
-      {
-        id: 7,
-        no: 1,
-        hasMutualAid: true,
-        categoryId: 5,
-        categoryName: '立替',
-        supplierId: 1,
-        supplierCode: 1001,
-        supplierName: '取引先1',
-        amountPreTax: 100000,
-        amountWithTax: 110000,
-        expectedDebitDate: '2025-09-20',
-        remarks: '備考7',
-      },
-      {
-        id: 8,
-        no: 2,
-        hasMutualAid: false,
-        categoryId: 5,
-        categoryName: '立替',
-        supplierId: 2,
-        supplierCode: 1002,
-        supplierName: '取引先2',
-        amountPreTax: 30000,
-        amountWithTax: 33000,
-        expectedDebitDate: '2025-09-20',
-        remarks: '備考8',
-      },
-      {
-        id: 9,
-        no: 3,
-        hasMutualAid: false,
-        categoryId: 5,
-        categoryName: '立替',
-        supplierId: 2,
-        supplierCode: 1002,
-        supplierName: '取引先2',
-        amountPreTax: 20000,
-        amountWithTax: 22000,
-        expectedDebitDate: '2025-09-30',
-        remarks: '備考9',
-      },
-    ],
-  },
-  summary: {
-    amountOfOutsourcing: 165000,
-    amountOfMaterials: 165000,
-    amountOfAdvance: 165000,
-    amount: 495000,
-    sbAmountOfOutsourcing: 110000,
-    sbAmountOfMaterials: 110000,
-    sbAmountOfAdvance: 110000,
-    sbAmount: 330000,
-    notSbAmountOfOutsourcing: 55000,
-    notSbAmountOfMaterials: 55000,
-    notSbAmountOfAdvance: 55000,
-    notSbAmount: 165000,
-  },
-}
-
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
   try {
     isSubmitting.value = true
+
+    await updateReportAmount()
+
     showSuccess('報告書内容を更新しました')
   } catch (err) {
     handleApiError(err, '報告書内容の更新に失敗しました。')
@@ -242,31 +85,47 @@ const onSubmit = async () => {
 
 <template>
   <UiLoading :is-fetching="apiFetching" />
-  <div class="flex justify-between items-start mb-4">
-    <div class="text-left">
-      <p class="text-lg font-bold">
-        {{ dayjs(recordingData).format('YYYY年MM月分') }}
-        {{ selectedLocationName }} 支払先一覧（計上額）
-      </p>
-    </div>
-    <div class="text-right text-sm leading-tight">
-      <p>
-        <b>部門：{{ selectedDepartmentName }}</b>
-      </p>
-      <p>作成日：{{ dayjs().format('YYYY年MM月DD日') }}</p>
+  <div class="mb-4 no-print">
+    <v-alert
+      v-if="isTwoMonthsBefore(recordingData.toString())"
+      type="warning"
+      variant="tonal"
+    >
+      閲覧のみのデータです。
+    </v-alert>
+  </div>
+  <div id="print-target">
+    <div class="flex justify-between items-start mb-4">
+      <div class="text-left">
+        <p class="text-lg font-bold">
+          {{ dayjs(recordingData).format('YYYY年MM月分') }}
+          {{ selectedLocationName }} 支払先一覧（計上額）
+        </p>
+      </div>
+      <div class="text-right text-sm leading-tight">
+        <p>
+          <b>部門：{{ selectedDepartmentName }}</b>
+        </p>
+        <p>
+          作成日：{{ dayjs(reportAmounts.createdAt).format('YYYY年MM月DD日') }}
+        </p>
+      </div>
     </div>
   </div>
-
   <form @submit.prevent="onSubmit">
     <div class="mb-6">
       <UiDownloadReportsDebitAmountTable
-        v-model="items"
+        v-model="reportAmounts"
+        :no-editable="isTwoMonthsBefore(recordingData.toString())"
         :loading="apiFetching"
       />
     </div>
   </form>
 
-  <div class="flex justify-center gap-8 mt-8 no-print">
+  <div
+    v-if="isTwoMonthsBefore(recordingData.toString())"
+    class="flex justify-center gap-8 mt-8 no-print"
+  >
     <v-btn
       :disabled="apiFetching"
       color="primaryDark"
@@ -279,13 +138,116 @@ const onSubmit = async () => {
   </div>
 </template>
 
-<style scoped>
+<style>
 @media print {
-  body {
-    background: white;
-  }
+  /* ヘッダー・ナビ・不要部分非表示 */
+  header,
+  nav,
+  aside,
+  .v-navigation-drawer,
+  .v-app-bar,
   .no-print {
     display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* 印刷対象だけ表示 */
+  body * {
+    visibility: hidden;
+  }
+
+  #print-target,
+  #print-target * {
+    visibility: visible;
+  }
+
+  #print-target {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: visible !important;
+    background: white;
+  }
+
+  /* ページ設定 */
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  /* Vuetifyのinput見た目リセット */
+  .v-input__control,
+  .v-field,
+  .v-field__input,
+  .v-field__overlay,
+  .v-field__outline,
+  .v-field__outline__start,
+  .v-field__outline__notch,
+  .v-field__outline__end {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* placeholder 非表示 */
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+  }
+
+  /* number inputを右寄せ */
+  .v-number-input input {
+    text-align: right !important;
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  /* text fieldも枠線なし・paddingなし */
+  .v-text-field input {
+    text-align: left !important;
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  /* ラベル・詳細部分消す */
+  .v-field__label,
+  .v-input__details {
+    display: none !important;
+  }
+
+  /* テーブル整形 */
+  table,
+  .v-table,
+  .v-data-table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse !important;
+    word-wrap: break-word;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+  /* テキストの折り返し */
+  .v-data-table__td,
+  .v-data-table__th {
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* スクロールバー非表示 */
+  ::-webkit-scrollbar {
+  }
+
+  body {
+    transform: scale(0.95);
+    transform-origin: top left;
   }
 }
 </style>

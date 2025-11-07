@@ -4,7 +4,7 @@ export const DEBIT_TABLE_HEADERS = [
     value: 'no',
     sortable: true,
     headerProps: {
-      class: '!bg-primary-light text-nowrap border-x border-gray-300',
+      class: '!bg-primary-light text-nowrap border-x border-gray-300 w-[40px]',
     },
     cellProps: { class: 'border-x border-gray-300 text-nowrap' },
   },
@@ -106,7 +106,7 @@ export const DEBIT_TABLE_HEADERS = [
 export const CREDIT_TABLE_HEADERS = [
   {
     title: 'No',
-    value: 'itemNum',
+    value: 'no',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-x border-gray-300',
@@ -115,7 +115,7 @@ export const CREDIT_TABLE_HEADERS = [
   },
   {
     title: '会社名',
-    value: 'companyName',
+    value: 'supplierName',
     sortable: true,
     color: 'primary',
     headerProps: {
@@ -125,7 +125,7 @@ export const CREDIT_TABLE_HEADERS = [
   },
   {
     title: 'MTI請求額（税込）',
-    value: 'mtiBillingAmount',
+    value: 'amountWithTax',
     sortable: true,
     color: 'primary',
     headerProps: {
@@ -135,7 +135,7 @@ export const CREDIT_TABLE_HEADERS = [
   },
   {
     title: '入金予定日',
-    value: 'paymentDueDate',
+    value: 'expectedCreditDate',
     sortable: true,
     headerProps: {
       class: '!bg-primary-light text-nowrap border-r border-gray-300',

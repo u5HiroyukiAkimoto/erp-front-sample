@@ -1,98 +1,20 @@
 <script setup lang="ts">
 import { AMOUNT_TABLE_HEADERS } from '@/constants/download-reports/table'
 import type { ReportAmountData } from '@/stores/download-reports/types'
+import { initialReportAmountData } from '~/stores/download-reports/debit/amount'
 
 type Props = {
   loading: boolean
+  noEditable?: boolean
 }
 
 const formData = defineModel<ReportAmountData>({
   default: {
-    createdAt: '',
-    outsourcing: {
-      summary: {
-        amountPreTax: 0,
-        amountWithTax: 0,
-      },
-      details: [
-        {
-          id: 0,
-          no: 0,
-          hasMutualAid: true,
-          categoryId: 0,
-          categoryName: '',
-          supplierId: 0,
-          supplierCode: 0,
-          supplierName: '',
-          amountPreTax: 0,
-          amountWithTax: 0,
-          expectedDebitDate: '',
-          remarks: '',
-        },
-      ],
-    },
-    materials: {
-      summary: {
-        amountPreTax: 0,
-        amountWithTax: 0,
-      },
-      details: [
-        {
-          id: 0,
-          no: 0,
-          hasMutualAid: true,
-          categoryId: 0,
-          categoryName: '',
-          supplierId: 0,
-          supplierCode: 0,
-          supplierName: '',
-          amountPreTax: 0,
-          amountWithTax: 0,
-          expectedDebitDate: '',
-          remarks: '',
-        },
-      ],
-    },
-    advance: {
-      summary: {
-        amountPreTax: 0,
-        amountWithTax: 0,
-      },
-      details: [
-        {
-          id: 0,
-          no: 0,
-          hasMutualAid: true,
-          categoryId: 0,
-          categoryName: '',
-          supplierId: 0,
-          supplierCode: 0,
-          supplierName: '',
-          amountPreTax: 0,
-          amountWithTax: 0,
-          expectedDebitDate: '',
-          remarks: '',
-        },
-      ],
-    },
-    summary: {
-      amountOfOutsourcing: 0,
-      amountOfMaterials: 0,
-      amountOfAdvance: 0,
-      amount: 0,
-      sbAmountOfOutsourcing: 0,
-      sbAmountOfMaterials: 0,
-      sbAmountOfAdvance: 0,
-      sbAmount: 0,
-      notSbAmountOfOutsourcing: 0,
-      notSbAmountOfMaterials: 0,
-      notSbAmountOfAdvance: 0,
-      notSbAmount: 0,
-    },
+    ...initialReportAmountData,
   },
 })
 
-const { loading } = defineProps<Props>()
+const { loading, noEditable } = defineProps<Props>()
 const { formatTextOrDash, formatBooleanCircle, formatAmount } =
   useTableFormatters()
 </script>
@@ -137,6 +59,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       <!-- 税込 -->
       <template #[`item.amountPreTax`]="{ item }">
         <v-number-input
+          v-if="!noEditable"
           v-model.number="item.amountPreTax"
           type="number"
           variant="outlined"
@@ -147,6 +70,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           hide-details
           class="text-right"
         />
+        <template v-else>{{ item.amountPreTax }}</template>
       </template>
 
       <!-- 税別 -->
@@ -162,6 +86,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       <!-- 備考 -->
       <template #[`item.remarks`]="{ item }">
         <v-text-field
+          v-if="!noEditable"
           v-model="item.remarks"
           variant="outlined"
           density="compact"
@@ -169,6 +94,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           class="min-w-[200px]"
           placeholder="備考を入力"
         />
+        <template v-else>{{ item.remarks }}</template>
       </template>
 
       <template #tfoot>
@@ -239,6 +165,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       <!-- 税込 -->
       <template #[`item.amountPreTax`]="{ item }">
         <v-number-input
+          v-if="!noEditable"
           v-model.number="item.amountPreTax"
           type="number"
           variant="outlined"
@@ -249,6 +176,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           hide-details
           class="text-right"
         />
+        <template v-else>{{ item.amountPreTax }}</template>
       </template>
 
       <!-- 税別 -->
@@ -264,6 +192,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       <!-- 備考 -->
       <template #[`item.remarks`]="{ item }">
         <v-text-field
+          v-if="!noEditable"
           v-model="item.remarks"
           variant="outlined"
           density="compact"
@@ -271,6 +200,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           class="min-w-[200px]"
           placeholder="備考を入力"
         />
+        <template v-else>{{ item.remarks }}</template>
       </template>
 
       <template #tfoot>
@@ -341,6 +271,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       <!-- 税込 -->
       <template #[`item.amountPreTax`]="{ item }">
         <v-number-input
+          v-if="!noEditable"
           v-model.number="item.amountPreTax"
           type="number"
           variant="outlined"
@@ -351,6 +282,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           hide-details
           class="text-right"
         />
+        <template v-else>{{ item.amountPreTax }}</template>
       </template>
 
       <!-- 税別 -->
@@ -366,6 +298,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       <!-- 備考 -->
       <template #[`item.remarks`]="{ item }">
         <v-text-field
+          v-if="!noEditable"
           v-model="item.remarks"
           variant="outlined"
           density="compact"
@@ -373,6 +306,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           class="min-w-[200px]"
           placeholder="備考を入力"
         />
+        <template v-else>{{ item.remarks }}</template>
       </template>
 
       <template #tfoot>

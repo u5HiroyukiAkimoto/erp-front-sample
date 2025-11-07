@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import dayjs from 'dayjs'
-import type { DownloadReportCreditData } from '@/stores/download-reports/types'
 const { handleApiError } = useApiErrorHandling()
 
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
 const isSubmitting = ref(false)
 
+const reportCreditStore = useReportCreditStore()
+const { updateReportCredit } = reportCreditStore
+const { reportCredits } = storeToRefs(reportCreditStore)
+const { isTwoMonthsBefore } = useReportsEditingPeriod()
+
 type Props = {
   recordingData: string | Date
-  departmentId: number | null
+  departmentIds: number[] | null
   locationId: number | null
 }
 
@@ -19,7 +23,7 @@ onMounted(async () => {
   fetching.value = false
 })
 
-const { recordingData, departmentId, locationId } = defineProps<Props>()
+const { recordingData, departmentIds, locationId } = defineProps<Props>()
 
 const departmentStore = useDepartmentStore()
 const { fetchDepartments } = departmentStore
@@ -34,9 +38,14 @@ const fetchDepartmentList = async () => {
 }
 
 const selectedDepartmentName = computed(() => {
-  if (!departments.value.length || departmentId === null) return ''
-  const dept = departments.value.find((d) => d.id === departmentId)
-  return dept ? dept.name : ''
+  if (!departments.value.length || !departmentIds || departmentIds.length === 0)
+    return ''
+
+  const names = departments.value
+    .filter((d) => departmentIds.includes(d.id))
+    .map((d) => d.name)
+
+  return names.join('、') // 「、」区切りで表示
 })
 
 const locationStore = useLocationStore()
@@ -57,43 +66,15 @@ const selectedLocationName = computed(() => {
   return lc ? lc.name : ''
 })
 
-const items: DownloadReportCreditData[] = [
-  {
-    itemNum: 1,
-    companyName: 'クロノス株式会社',
-    mtiBillingAmount: 10000000000,
-    paymentDueDate: '2025/10/31',
-    remarks: '備考欄備考欄',
-  },
-  {
-    itemNum: 2,
-    companyName: '株式会社システム',
-    mtiBillingAmount: 200000,
-    paymentDueDate: '2025/10/31',
-    remarks: 'テストテスト',
-  },
-  {
-    itemNum: 3,
-    companyName: '株式会社マテリアル',
-    mtiBillingAmount: 300000,
-    paymentDueDate: '2025/10/31',
-    remarks: '備考欄備考欄',
-  },
-  {
-    itemNum: 4,
-    companyName: '株式会社エムティーアイ',
-    mtiBillingAmount: 500000,
-    paymentDueDate: '2025/10/31',
-    remarks: '特記事項なし',
-  },
-]
-
 const fetching = defineModel<boolean>()
 const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
   try {
     isSubmitting.value = true
+
+    await updateReportCredit()
+
     showSuccess('報告書内容を更新しました')
   } catch (err) {
     handleApiError(err, '報告書内容の更新に失敗しました。')
@@ -105,28 +86,49 @@ const onSubmit = async () => {
 
 <template>
   <UiLoading :is-fetching="apiFetching" />
-  <div class="flex justify-between items-start mb-4">
-    <div class="text-left">
-      <p class="text-lg font-bold">
-        {{ dayjs(recordingData).format('YYYY年MM月分') }}
-        {{ selectedLocationName }} 支払先一覧・互助会会費
-      </p>
-    </div>
-    <div class="text-right text-sm leading-tight">
-      <p>
-        <b>部門：{{ selectedDepartmentName }}</b>
-      </p>
-      <p>作成日：{{ dayjs().format('YYYY年MM月DD日') }}</p>
-    </div>
+  <div class="mb-4 no-print">
+    <v-alert
+      v-if="isTwoMonthsBefore(recordingData.toString())"
+      type="warning"
+      variant="tonal"
+    >
+      閲覧のみのデータです。
+    </v-alert>
   </div>
 
-  <form @submit.prevent="onSubmit">
-    <div class="mb-6">
-      <UiDownloadReportsCreditTable v-model="items" :loading="apiFetching" />
+  <div id="print-target">
+    <div class="flex justify-between items-start mb-4">
+      <div class="text-left">
+        <p class="text-lg font-bold">
+          {{ dayjs(recordingData).format('YYYY年MM月分') }}
+          {{ selectedLocationName }} 入金先一覧
+        </p>
+      </div>
+      <div class="text-right text-sm leading-tight">
+        <p>
+          <b>部門：{{ selectedDepartmentName }}</b>
+        </p>
+        <p>
+          作成日：{{ dayjs(reportCredits.createdAt).format('YYYY年MM月DD日') }}
+        </p>
+      </div>
     </div>
-  </form>
 
-  <div class="flex justify-center gap-8 mt-8 no-print">
+    <form @submit.prevent="onSubmit">
+      <div class="mb-6">
+        <UiDownloadReportsCreditTable
+          v-model="reportCredits"
+          :no-editable="isTwoMonthsBefore(recordingData.toString())"
+          :loading="apiFetching"
+        />
+      </div>
+    </form>
+  </div>
+
+  <div
+    v-if="isTwoMonthsBefore(recordingData.toString())"
+    class="flex justify-center gap-8 mt-8 no-print"
+  >
     <v-btn
       :disabled="apiFetching"
       color="primaryDark"
@@ -139,13 +141,135 @@ const onSubmit = async () => {
   </div>
 </template>
 
-<style scoped>
+<style>
 @media print {
+  /* ==== ページ設定 ==== */
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  /* ==== 全体設定 ==== */
+  html,
   body {
+    transform: scale(0.95);
+    transform-origin: top left;
+    overflow: hidden !important; /* 横スクロール防止 */
     background: white;
   }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-target,
+  #print-target * {
+    visibility: visible;
+  }
+
+  #print-target {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: visible !important;
+    background: white;
+  }
+
+  /* ==== ヘッダー・ナビ等非表示 ==== */
+  header,
+  nav,
+  aside,
+  .v-navigation-drawer,
+  .v-app-bar,
   .no-print {
     display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* ==== Vuetify系 input調整 ==== */
+  .v-input__control,
+  .v-field,
+  .v-field__input,
+  .v-field__overlay,
+  .v-field__outline,
+  .v-field__outline__start,
+  .v-field__outline__notch,
+  .v-field__outline__end {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* placeholder 非表示 */
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+  }
+
+  /* v-number-input: 数字右寄せ */
+  .v-number-input input {
+    text-align: right !important;
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* v-text-field: 枠線・padding削除、折り返し可 */
+  .v-text-field input {
+    text-align: left !important;
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* ラベル・補足削除 */
+  .v-field__label,
+  .v-input__details {
+    display: none !important;
+  }
+
+  /* ==== テーブル調整 ==== */
+  table,
+  .v-table,
+  .v-data-table {
+    table-layout: fixed !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    word-wrap: break-word !important;
+    overflow: hidden !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #444 !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* テキスト折り返し */
+  .v-data-table__td,
+  .v-data-table__th {
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* スクロールバー削除を印刷専用の範囲だけに限定 */
+  #print-target ::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* 行分割制御 */
+  tr {
+    page-break-inside: avoid !important;
   }
 }
 </style>

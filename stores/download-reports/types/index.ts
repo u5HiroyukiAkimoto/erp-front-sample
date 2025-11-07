@@ -24,12 +24,20 @@ export type ReportDebitData = {
   }[]
 }
 
-export type DownloadReportCreditData = {
-  itemNum: number
-  companyName: string
-  mtiBillingAmount: number
-  paymentDueDate: string
-  remarks: string
+export type ReportCreditData = {
+  createdAt: string
+  summary: {
+    amountWithTax: number
+  }
+  details: {
+    id: number
+    no: number
+    supplierId: number
+    supplierName: string
+    amountWithTax: number
+    expectedCreditDate: string
+    remarks: string
+  }[]
 }
 
 type AmountDataType = {

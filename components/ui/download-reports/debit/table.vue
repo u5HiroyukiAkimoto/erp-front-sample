@@ -1,42 +1,20 @@
 <script setup lang="ts">
 import { DEBIT_TABLE_HEADERS } from '@/constants/download-reports/table'
 import type { ReportDebitData } from '@/stores/download-reports/types'
+import { initialReportDebitData } from '~/stores/download-reports/debit'
 
 type Props = {
   loading: boolean
+  noEditable?: boolean
 }
 
 const formData = defineModel<ReportDebitData>({
   default: {
-    createdAt: '',
-    summary: {
-      amountWithTax: 0,
-      offsetAmount: 0,
-      mutualAidAmount: 0,
-      subtractedAmount: 0,
-    },
-    details: [
-      {
-        id: 0,
-        no: 0,
-        hasMutualAid: true,
-        categoryId: 0,
-        categoryName: '',
-        supplierId: 0,
-        supplierCode: 0,
-        supplierName: '',
-        amountWithTax: 0,
-        offsetAmount: null,
-        mutualAidAmount: null,
-        subtractedAmount: 0,
-        expectedDebitDate: '',
-        remarks: '',
-      },
-    ],
+    ...initialReportDebitData,
   },
 })
 
-const { loading } = defineProps<Props>()
+const { loading, noEditable } = defineProps<Props>()
 const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
 </script>
 
@@ -73,6 +51,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
     </template>
     <template #[`item.offsetAmount`]="{ item }">
       <v-number-input
+        v-if="!noEditable"
         v-model.number="item.offsetAmount"
         type="number"
         variant="outlined"
@@ -83,10 +62,12 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         hide-details
         class="text-right"
       />
+      <template v-else>{{ item.offsetAmount }}</template>
     </template>
 
     <template #[`item.mutualAidAmount`]="{ item }">
       <v-number-input
+        v-if="!noEditable"
         v-model.number="item.mutualAidAmount"
         type="number"
         variant="outlined"
@@ -97,6 +78,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         hide-details
         class="text-right"
       />
+      <template v-else>{{ item.mutualAidAmount }}</template>
     </template>
 
     <template #[`item.subtractedAmount`]="{ item }">
@@ -109,6 +91,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
 
     <template #[`item.remarks`]="{ item }">
       <v-text-field
+        v-if="!noEditable"
         v-model="item.remarks"
         variant="outlined"
         density="compact"
@@ -116,6 +99,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         class="min-w-[200px]"
         placeholder="備考を入力"
       />
+      <template v-else>{{ item.remarks }}</template>
     </template>
 
     <template #tfoot>
@@ -157,4 +141,13 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
   </v-data-table>
 </template>
 
-<style scoped></style>
+<style>
+@media screen {
+  .v-table__wrapper {
+    overflow: visible !important;
+  }
+  .v-table__wrapper table {
+    width: 100%;
+  }
+}
+</style>

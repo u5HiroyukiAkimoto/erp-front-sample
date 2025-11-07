@@ -1,30 +1,26 @@
 <script setup lang="ts">
 import { CREDIT_TABLE_HEADERS } from '@/constants/download-reports/table'
-import type { DownloadReportCreditData } from '@/stores/download-reports/types'
+import type { ReportCreditData } from '@/stores/download-reports/types'
+import { initialReportCreditData } from '@/stores/download-reports/credit/'
 
 type Props = {
   loading: boolean
+  noEditable?: boolean
 }
 
-const formData = defineModel<DownloadReportCreditData[]>({
-  default: [
-    {
-      itemNum: 0,
-      companyName: '',
-      mtiBillingAmount: 0,
-      paymentDueDate: '0',
-      remarks: '',
-    },
-  ],
+const formData = defineModel<ReportCreditData>({
+  default: {
+    ...initialReportCreditData,
+  },
 })
 
-const { loading } = defineProps<Props>()
+const { loading, noEditable } = defineProps<Props>()
 const { formatTextOrDash, formatDate } = useTableFormatters()
 </script>
 
 <template>
   <v-data-table
-    :items="formData"
+    :items="formData.details"
     :loading="loading"
     :headers="CREDIT_TABLE_HEADERS"
     :items-per-page="-1"
@@ -38,17 +34,18 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
       <v-skeleton-loader type="table-row@5" />
     </template>
 
-    <template #[`item.itemNum`]="{ item }">
-      {{ formatTextOrDash(item.itemNum) }}
+    <template #[`item.no`]="{ item }">
+      {{ formatTextOrDash(item.no) }}
     </template>
 
-    <template #[`item.companyName`]="{ item }">
-      {{ formatTextOrDash(item.companyName) }}
+    <template #[`item.supplierName`]="{ item }">
+      {{ formatTextOrDash(item.supplierName) }}
     </template>
 
-    <template #[`item.mtiBillingAmount`]="{ item }">
+    <template #[`item.amountWithTax`]="{ item }">
       <v-number-input
-        v-model.number="item.mtiBillingAmount"
+        v-if="!noEditable"
+        v-model.number="item.amountWithTax"
         type="number"
         variant="outlined"
         density="compact"
@@ -58,14 +55,16 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
         hide-details
         class="text-right min-w-[120px]"
       />
+      <template v-else>{{ item.amountWithTax }}</template>
     </template>
 
-    <template #[`item.paymentDueDate`]="{ item }">
-      {{ formatDate(item.paymentDueDate) }}
+    <template #[`item.expectedCreditDate`]="{ item }">
+      {{ formatDate(item.expectedCreditDate) }}
     </template>
 
     <template #[`item.remarks`]="{ item }">
       <v-text-field
+        v-if="!noEditable"
         v-model="item.remarks"
         variant="outlined"
         density="compact"
@@ -73,6 +72,7 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
         class="min-w-[200px]"
         placeholder="備考を入力"
       />
+      <template v-else>{{ item.remarks }}</template>
     </template>
 
     <template #tfoot>
@@ -89,7 +89,7 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
         <td
           class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
         >
-          22222
+          {{ formData.summary.amountWithTax }}
         </td>
 
         <td colspan="2" class="border-r border-gray-300" />

@@ -3,17 +3,17 @@ import type { SearchConditions } from '~/components/containers/download-reports/
 
 const { handleApiError } = useApiErrorHandling()
 const { buildQueryParams, setSearchConditionsFromQuery } =
-  useForecastSearchQuery() // ここが変更予定
+  useDownloadReportsSearchQuery()
 
 const route = useRoute()
 const fetching = defineModel<boolean>({ default: false })
 
-const forecastStore = useForecastStore() // ここが変更予定
-const { fetchForecastsCost } = forecastStore // ここが変更予定
+const reportCreditStore = useReportCreditStore()
+const { fetchReportCredit } = reportCreditStore
 
 const searchConditions = ref<SearchConditions>({
   recordingDate: '',
-  departmentId: null,
+  departmentIds: [],
   locationId: null,
 })
 
@@ -77,7 +77,7 @@ const onSearch = async () => {
       query,
     })
 
-    await fetchForecastsCost(query) // ここが変更予定
+    await fetchReportCredit(query)
   } catch (err) {
     handleApiError(err, '報告書内容の検索に失敗しました。')
   } finally {
