@@ -9,6 +9,18 @@ export const DEBIT_TABLE_HEADERS = [
     cellProps: { class: 'border-x border-gray-300 text-nowrap' },
   },
   {
+    title: '部門名',
+    value: 'departmentName',
+    sortable: true,
+    color: 'primary',
+    headerProps: {
+      class: '!bg-primary-light text-nowrap border-r border-gray-300',
+    },
+    cellProps: {
+      class: 'border-r border-gray-300 text-nowrap',
+    },
+  },
+  {
     title: '互助会加入',
     value: 'hasMutualAid',
     sortable: true,
@@ -114,6 +126,16 @@ export const CREDIT_TABLE_HEADERS = [
     cellProps: { class: 'border-x border-gray-300 text-nowrap' },
   },
   {
+    title: '部門名',
+    value: 'departmentName',
+    sortable: true,
+    color: 'primary',
+    headerProps: {
+      class: '!bg-primary-light text-nowrap border-r border-gray-300',
+    },
+    cellProps: { class: 'border-r border-gray-300 text-nowrap' },
+  },
+  {
     title: '会社名',
     value: 'supplierName',
     sortable: true,
@@ -162,6 +184,16 @@ export const AMOUNT_TABLE_HEADERS = [
       class: '!bg-primary-light text-nowrap border-x border-gray-300',
     },
     cellProps: { class: 'border-x border-gray-300 text-nowrap' },
+  },
+  {
+    title: '部門名',
+    value: 'departmentName',
+    sortable: true,
+    color: 'primary',
+    headerProps: {
+      class: '!bg-primary-light text-nowrap border-r border-gray-300',
+    },
+    cellProps: { class: 'border-r border-gray-300 text-nowrap' },
   },
   {
     title: '互助会加入',

@@ -49,6 +49,8 @@ export const useReportDebitAmountStore = defineStore(
       details.map((d) => ({
         id: d.id,
         no: d.no,
+        departmentId: d.department_id,
+        departmentName: d.department_name,
         hasMutualAid: d.has_mutual_aid,
         categoryId: d.category_id,
         categoryName: d.category_name,

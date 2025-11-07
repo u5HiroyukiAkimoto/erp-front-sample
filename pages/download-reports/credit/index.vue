@@ -33,6 +33,7 @@ const fetchReportsCreditList = async () => {
     }
   } catch (err) {
     handleApiError(err, '報告書内容の取得に失敗しました。')
+    resetReportCredit()
   } finally {
     fetching.value = false
   }
@@ -73,7 +74,7 @@ const isSearch = computed(() => {
 <template>
   <UiLoading :is-fetching="fetching" />
   <div class="flex justify-end items-center gap-2 mb-4">
-    <ContainersBranchesCsvDownload />
+    <ContainersDownloadReportsCreditCsvDownload />
     <v-btn color="primaryDark" type="button" @click="printReport">
       <v-icon start>mdi-printer</v-icon>
       印刷/PDFで出力する

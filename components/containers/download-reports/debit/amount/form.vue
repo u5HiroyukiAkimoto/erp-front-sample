@@ -4,9 +4,10 @@ const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
 const isSubmitting = ref(false)
+const router = useRouter()
 
 const reportDebitAmountStore = useReportDebitAmountStore()
-const { updateReportAmount } = reportDebitAmountStore
+const { updateReportAmount, fetchReportAmount } = reportDebitAmountStore
 const { reportAmounts } = storeToRefs(reportDebitAmountStore)
 const { isTwoMonthsBefore } = useReportsEditingPeriod()
 
@@ -70,11 +71,14 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
   try {
+    const query = router.currentRoute.value.query
     isSubmitting.value = true
 
     await updateReportAmount()
 
     showSuccess('報告書内容を更新しました')
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await fetchReportAmount(query)
   } catch (err) {
     handleApiError(err, '報告書内容の更新に失敗しました。')
   } finally {
@@ -111,19 +115,19 @@ const onSubmit = async () => {
         </p>
       </div>
     </div>
+    <form @submit.prevent="onSubmit">
+      <div class="mb-6">
+        <UiDownloadReportsDebitAmountTable
+          v-model="reportAmounts"
+          :no-editable="isTwoMonthsBefore(recordingData.toString())"
+          :loading="apiFetching"
+        />
+      </div>
+    </form>
   </div>
-  <form @submit.prevent="onSubmit">
-    <div class="mb-6">
-      <UiDownloadReportsDebitAmountTable
-        v-model="reportAmounts"
-        :no-editable="isTwoMonthsBefore(recordingData.toString())"
-        :loading="apiFetching"
-      />
-    </div>
-  </form>
 
   <div
-    v-if="isTwoMonthsBefore(recordingData.toString())"
+    v-if="!isTwoMonthsBefore(recordingData.toString())"
     class="flex justify-center gap-8 mt-8 no-print"
   >
     <v-btn
@@ -137,117 +141,3 @@ const onSubmit = async () => {
     </v-btn>
   </div>
 </template>
-
-<style>
-@media print {
-  /* ヘッダー・ナビ・不要部分非表示 */
-  header,
-  nav,
-  aside,
-  .v-navigation-drawer,
-  .v-app-bar,
-  .no-print {
-    display: none !important;
-    visibility: hidden !important;
-  }
-
-  /* 印刷対象だけ表示 */
-  body * {
-    visibility: hidden;
-  }
-
-  #print-target,
-  #print-target * {
-    visibility: visible;
-  }
-
-  #print-target {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    overflow: visible !important;
-    background: white;
-  }
-
-  /* ページ設定 */
-  @page {
-    size: A4 landscape;
-    margin: 12mm;
-  }
-
-  /* Vuetifyのinput見た目リセット */
-  .v-input__control,
-  .v-field,
-  .v-field__input,
-  .v-field__overlay,
-  .v-field__outline,
-  .v-field__outline__start,
-  .v-field__outline__notch,
-  .v-field__outline__end {
-    border: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-
-  /* placeholder 非表示 */
-  input::placeholder,
-  textarea::placeholder {
-    color: transparent !important;
-  }
-
-  /* number inputを右寄せ */
-  .v-number-input input {
-    text-align: right !important;
-    border: none !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-
-  /* text fieldも枠線なし・paddingなし */
-  .v-text-field input {
-    text-align: left !important;
-    border: none !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-
-  /* ラベル・詳細部分消す */
-  .v-field__label,
-  .v-input__details {
-    display: none !important;
-  }
-
-  /* テーブル整形 */
-  table,
-  .v-table,
-  .v-data-table {
-    table-layout: fixed;
-    width: 100%;
-    border-collapse: collapse !important;
-    word-wrap: break-word;
-    page-break-inside: auto;
-  }
-
-  tr {
-    page-break-inside: avoid;
-  }
-
-  /* テキストの折り返し */
-  .v-data-table__td,
-  .v-data-table__th {
-    overflow-wrap: break-word !important;
-    white-space: normal !important;
-    word-break: break-word !important;
-  }
-
-  /* スクロールバー非表示 */
-  ::-webkit-scrollbar {
-  }
-
-  body {
-    transform: scale(0.95);
-    transform-origin: top left;
-  }
-}
-</style>

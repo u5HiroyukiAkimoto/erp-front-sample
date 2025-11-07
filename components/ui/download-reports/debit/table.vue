@@ -15,7 +15,8 @@ const formData = defineModel<ReportDebitData>({
 })
 
 const { loading, noEditable } = defineProps<Props>()
-const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
+const { formatTextOrDash, formatBooleanCircle, formatAmount, formatDate } =
+  useTableFormatters()
 </script>
 
 <template>
@@ -40,6 +41,9 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
     <template #[`item.hasMutualAid`]="{ item }">
       {{ formatBooleanCircle(item.hasMutualAid) }}
     </template>
+    <template #[`item.departmentName`]="{ item }">
+      {{ formatTextOrDash(item.departmentName) }}
+    </template>
     <template #[`item.categoryName`]="{ item }">
       {{ formatTextOrDash(item.categoryName) }}
     </template>
@@ -47,7 +51,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
       {{ formatTextOrDash(item.supplierName) }}
     </template>
     <template #[`item.amountWithTax`]="{ item }">
-      {{ formatTextOrDash(item.amountWithTax) }}
+      {{ formatAmount(item.amountWithTax) }}
     </template>
     <template #[`item.offsetAmount`]="{ item }">
       <v-number-input
@@ -62,7 +66,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         hide-details
         class="text-right"
       />
-      <template v-else>{{ item.offsetAmount }}</template>
+      <template v-else>{{ formatAmount(item.offsetAmount) }}</template>
     </template>
 
     <template #[`item.mutualAidAmount`]="{ item }">
@@ -78,15 +82,15 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         hide-details
         class="text-right"
       />
-      <template v-else>{{ item.mutualAidAmount }}</template>
+      <template v-else>{{ formatAmount(item.mutualAidAmount) }}</template>
     </template>
 
     <template #[`item.subtractedAmount`]="{ item }">
-      {{ formatTextOrDash(item.subtractedAmount) }}
+      {{ formatAmount(item.subtractedAmount) }}
     </template>
 
     <template #[`item.expectedDebitDate`]="{ item }">
-      {{ formatTextOrDash(item.expectedDebitDate) }}
+      {{ formatDate(item.expectedDebitDate) }}
     </template>
 
     <template #[`item.remarks`]="{ item }">
@@ -107,7 +111,7 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         class="footer-row border-t border-b border-gray-300 bg-gray-50 font-bold"
       >
         <td
-          colspan="4"
+          colspan="5"
           class="text-right px-4 py-2 text-base border-x border-gray-300"
         >
           合計
@@ -116,23 +120,23 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
         <td
           class="text-right px-4 py-2 min-w-[140px] text-base border-r border-gray-300"
         >
-          {{ formData.summary.amountWithTax }}
+          {{ formatAmount(formData.summary.amountWithTax) }}
         </td>
 
         <td
           class="text-right px-4 py-2 min-w-[140px] text-base border-r border-gray-300"
         >
-          {{ formData.summary.offsetAmount }}
+          {{ formatAmount(formData.summary.offsetAmount) }}
         </td>
 
         <td
           class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
         >
-          {{ formData.summary.mutualAidAmount }}
+          {{ formatAmount(formData.summary.mutualAidAmount) }}
         </td>
 
         <td class="text-right px-4 py-2 min-w-[140px] text-base">
-          {{ formData.summary.subtractedAmount }}
+          {{ formatAmount(formData.summary.subtractedAmount) }}
         </td>
 
         <td colspan="2" class="border-r border-gray-300" />
@@ -144,7 +148,6 @@ const { formatTextOrDash, formatBooleanCircle } = useTableFormatters()
 <style>
 @media screen {
   .v-table__wrapper {
-    overflow: visible !important;
   }
   .v-table__wrapper table {
     width: 100%;

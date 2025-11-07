@@ -18,6 +18,8 @@ export const initialReportDebitData: ReportDebitData = {
     {
       id: 0,
       no: 0,
+      departmentId: 0,
+      departmentName: '',
       hasMutualAid: true,
       categoryId: 0,
       categoryName: '',
@@ -64,6 +66,8 @@ export const useReportDebitStore = defineStore('reportDebit', () => {
       details: reportDebit.details.map((d) => ({
         id: d.id,
         no: d.no,
+        departmentId: d.department_id,
+        departmentName: d.department_name,
         hasMutualAid: d.has_mutual_aid,
         categoryId: d.category_id,
         categoryName: d.category_name,

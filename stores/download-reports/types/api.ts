@@ -9,6 +9,8 @@ export type ReportDebitApiResponse = {
   details: {
     id: number
     no: number
+    department_id: number
+    department_name: string
     has_mutual_aid: boolean
     category_id: number
     category_name: string
@@ -32,6 +34,8 @@ export type ReportCreditApiResponse = {
   details: {
     id: number
     no: number
+    department_id: number
+    department_name: string
     supplier_id: number
     supplier_name: string
     amount_with_tax: number
@@ -48,6 +52,8 @@ type AmountDataType = {
 type DetailsDataType = {
   id: number
   no: number
+  department_id: number
+  department_name: string
   has_mutual_aid: boolean
   category_id: number
   category_name: string

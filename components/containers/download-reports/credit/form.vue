@@ -5,9 +5,10 @@ const { handleApiError } = useApiErrorHandling()
 const snackbarStore = useSnackbarStore()
 const { showSuccess } = snackbarStore
 const isSubmitting = ref(false)
+const router = useRouter()
 
 const reportCreditStore = useReportCreditStore()
-const { updateReportCredit } = reportCreditStore
+const { updateReportCredit, fetchReportCredit } = reportCreditStore
 const { reportCredits } = storeToRefs(reportCreditStore)
 const { isTwoMonthsBefore } = useReportsEditingPeriod()
 
@@ -38,14 +39,22 @@ const fetchDepartmentList = async () => {
 }
 
 const selectedDepartmentName = computed(() => {
-  if (!departments.value.length || !departmentIds || departmentIds.length === 0)
+  if (
+    !departments.value.length ||
+    !departmentIds ||
+    (Array.isArray(departmentIds) && departmentIds.length === 0)
+  ) {
     return ''
+  }
+
+  // departmentIds が配列の場合
+  const ids = Array.isArray(departmentIds) ? departmentIds : [departmentIds]
 
   const names = departments.value
-    .filter((d) => departmentIds.includes(d.id))
+    .filter((d) => ids.includes(d.id))
     .map((d) => d.name)
 
-  return names.join('、') // 「、」区切りで表示
+  return names.length > 0 ? names.join('、') : ''
 })
 
 const locationStore = useLocationStore()
@@ -71,14 +80,18 @@ const apiFetching = computed(() => fetching.value || isSubmitting.value)
 
 const onSubmit = async () => {
   try {
+    const query = router.currentRoute.value.query
     isSubmitting.value = true
 
     await updateReportCredit()
 
     showSuccess('報告書内容を更新しました')
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await fetchReportCredit(query)
   } catch (err) {
     handleApiError(err, '報告書内容の更新に失敗しました。')
   } finally {
+    window.location.reload()
     isSubmitting.value = false
   }
 }
@@ -126,7 +139,7 @@ const onSubmit = async () => {
   </div>
 
   <div
-    v-if="isTwoMonthsBefore(recordingData.toString())"
+    v-if="!isTwoMonthsBefore(recordingData.toString())"
     class="flex justify-center gap-8 mt-8 no-print"
   >
     <v-btn

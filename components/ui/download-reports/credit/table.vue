@@ -15,7 +15,7 @@ const formData = defineModel<ReportCreditData>({
 })
 
 const { loading, noEditable } = defineProps<Props>()
-const { formatTextOrDash, formatDate } = useTableFormatters()
+const { formatTextOrDash, formatAmount, formatDate } = useTableFormatters()
 </script>
 
 <template>
@@ -38,6 +38,10 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
       {{ formatTextOrDash(item.no) }}
     </template>
 
+    <template #[`item.departmentName`]="{ item }">
+      {{ formatTextOrDash(item.departmentName) }}
+    </template>
+
     <template #[`item.supplierName`]="{ item }">
       {{ formatTextOrDash(item.supplierName) }}
     </template>
@@ -55,7 +59,7 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
         hide-details
         class="text-right min-w-[120px]"
       />
-      <template v-else>{{ item.amountWithTax }}</template>
+      <template v-else>{{ formatAmount(item.amountWithTax) }}</template>
     </template>
 
     <template #[`item.expectedCreditDate`]="{ item }">
@@ -80,7 +84,7 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
         class="footer-row border-t border-b border-gray-300 bg-gray-50 font-bold"
       >
         <td
-          colspan="2"
+          colspan="3"
           class="text-right px-4 py-2 text-base border-x border-gray-300"
         >
           合計
@@ -89,7 +93,7 @@ const { formatTextOrDash, formatDate } = useTableFormatters()
         <td
           class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
         >
-          {{ formData.summary.amountWithTax }}
+          {{ formatAmount(formData.summary.amountWithTax) }}
         </td>
 
         <td colspan="2" class="border-r border-gray-300" />

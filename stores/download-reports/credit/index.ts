@@ -15,6 +15,8 @@ export const initialReportCreditData: ReportCreditData = {
     {
       id: 0,
       no: 0,
+      departmentId: 0,
+      departmentName: '',
       supplierId: 0,
       supplierName: '',
       amountWithTax: 0,
@@ -51,6 +53,8 @@ export const useReportCreditStore = defineStore('reportCredit', () => {
       details: reportCredit.details.map((d) => ({
         id: d.id,
         no: d.no,
+        departmentId: d.department_id,
+        departmentName: d.department_name,
         supplierId: d.supplier_id,
         supplierName: d.supplier_name,
         amountWithTax: d.amount_with_tax,

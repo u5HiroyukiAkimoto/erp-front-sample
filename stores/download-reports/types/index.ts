@@ -9,6 +9,8 @@ export type ReportDebitData = {
   details: {
     id: number
     no: number
+    departmentId: number
+    departmentName: string
     hasMutualAid: boolean
     categoryId: number
     categoryName: string
@@ -32,6 +34,8 @@ export type ReportCreditData = {
   details: {
     id: number
     no: number
+    departmentId: number
+    departmentName: string
     supplierId: number
     supplierName: string
     amountWithTax: number
@@ -48,6 +52,8 @@ type AmountDataType = {
 type DetailsDataType = {
   id: number
   no: number
+  departmentId: number
+  departmentName: string
   hasMutualAid: boolean
   categoryId: number
   categoryName: string

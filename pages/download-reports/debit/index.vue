@@ -33,6 +33,7 @@ const fetchReportsDebitList = async () => {
     }
   } catch (err) {
     handleApiError(err, '報告書内容の取得に失敗しました。')
+    resetReportDebit()
   } finally {
     fetching.value = false
   }
@@ -73,7 +74,7 @@ const isSearch = computed(() => {
 <template>
   <UiLoading :is-fetching="fetching" />
   <div class="flex justify-end items-center gap-2 mb-4">
-    <ContainersBranchesCsvDownload />
+    <ContainersDownloadReportsDebitCsvDownload />
     <v-btn color="primaryDark" type="button" @click="printReport">
       <template #append>
         <v-icon icon="mdi-printer" color="white" />

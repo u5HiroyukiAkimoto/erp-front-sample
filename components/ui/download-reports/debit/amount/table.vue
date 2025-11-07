@@ -15,7 +15,7 @@ const formData = defineModel<ReportAmountData>({
 })
 
 const { loading, noEditable } = defineProps<Props>()
-const { formatTextOrDash, formatBooleanCircle, formatAmount } =
+const { formatTextOrDash, formatBooleanCircle, formatAmount, formatDate } =
   useTableFormatters()
 </script>
 
@@ -41,6 +41,11 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
         {{ formatTextOrDash(item.no) }}
       </template>
 
+      <!-- 部門名 -->
+      <template #[`item.departmentName`]="{ item }">
+        {{ formatTextOrDash(item.departmentName) }}
+      </template>
+
       <!-- 相互扶助 -->
       <template #[`item.hasMutualAid`]="{ item }">
         {{ formatBooleanCircle(item.hasMutualAid) }}
@@ -57,10 +62,10 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       </template>
 
       <!-- 税込 -->
-      <template #[`item.amountPreTax`]="{ item }">
+      <template #[`item.amountWithTax`]="{ item }">
         <v-number-input
           v-if="!noEditable"
-          v-model.number="item.amountPreTax"
+          v-model.number="item.amountWithTax"
           type="number"
           variant="outlined"
           density="compact"
@@ -70,17 +75,17 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           hide-details
           class="text-right"
         />
-        <template v-else>{{ item.amountPreTax }}</template>
+        <template v-else>{{ formatAmount(item.amountWithTax) }}</template>
       </template>
 
       <!-- 税別 -->
-      <template #[`item.amountWithTax`]="{ item }">
-        {{ formatAmount(item.amountWithTax) }}
+      <template #[`item.amountPreTax`]="{ item }">
+        {{ formatAmount(item.amountPreTax) }}
       </template>
 
       <!-- 支払期日 -->
       <template #[`item.expectedDebitDate`]="{ item }">
-        {{ formatTextOrDash(item.expectedDebitDate) }}
+        {{ formatDate(item.expectedDebitDate) }}
       </template>
 
       <!-- 備考 -->
@@ -102,7 +107,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           class="footer-row border-t border-b border-gray-300 bg-gray-50 font-bold"
         >
           <td
-            colspan="4"
+            colspan="5"
             class="text-right px-4 py-2 text-base border-x border-gray-300"
           >
             合計
@@ -111,13 +116,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.outsourcing.summary.amountPreTax }}
+            {{ formatAmount(formData.outsourcing.summary.amountPreTax) }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.outsourcing.summary.amountWithTax }}
+            {{ formatAmount(formData.outsourcing.summary.amountWithTax) }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -147,6 +152,11 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
         {{ formatTextOrDash(item.no) }}
       </template>
 
+      <!-- 部門名 -->
+      <template #[`item.departmentName`]="{ item }">
+        {{ formatTextOrDash(item.departmentName) }}
+      </template>
+
       <!-- 相互扶助 -->
       <template #[`item.hasMutualAid`]="{ item }">
         {{ formatBooleanCircle(item.hasMutualAid) }}
@@ -163,10 +173,10 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       </template>
 
       <!-- 税込 -->
-      <template #[`item.amountPreTax`]="{ item }">
+      <template #[`item.amountWithTax`]="{ item }">
         <v-number-input
           v-if="!noEditable"
-          v-model.number="item.amountPreTax"
+          v-model.number="item.amountWithTax"
           type="number"
           variant="outlined"
           density="compact"
@@ -176,17 +186,17 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           hide-details
           class="text-right"
         />
-        <template v-else>{{ item.amountPreTax }}</template>
+        <template v-else>{{ formatAmount(item.amountWithTax) }}</template>
       </template>
 
       <!-- 税別 -->
-      <template #[`item.amountWithTax`]="{ item }">
-        {{ formatAmount(item.amountWithTax) }}
+      <template #[`item.amountPreTax`]="{ item }">
+        {{ formatAmount(item.amountPreTax) }}
       </template>
 
       <!-- 支払期日 -->
       <template #[`item.expectedDebitDate`]="{ item }">
-        {{ formatTextOrDash(item.expectedDebitDate) }}
+        {{ formatDate(item.expectedDebitDate) }}
       </template>
 
       <!-- 備考 -->
@@ -208,7 +218,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           class="footer-row border-t border-b border-gray-300 bg-gray-50 font-bold"
         >
           <td
-            colspan="4"
+            colspan="5"
             class="text-right px-4 py-2 text-base border-x border-gray-300"
           >
             合計
@@ -217,13 +227,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.materials.summary.amountPreTax }}
+            {{ formatAmount(formData.materials.summary.amountPreTax) }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.materials.summary.amountWithTax }}
+            {{ formatAmount(formData.materials.summary.amountWithTax) }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -253,6 +263,11 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
         {{ formatTextOrDash(item.no) }}
       </template>
 
+      <!-- 部門名 -->
+      <template #[`item.departmentName`]="{ item }">
+        {{ formatTextOrDash(item.departmentName) }}
+      </template>
+
       <!-- 相互扶助 -->
       <template #[`item.hasMutualAid`]="{ item }">
         {{ formatBooleanCircle(item.hasMutualAid) }}
@@ -269,10 +284,10 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
       </template>
 
       <!-- 税込 -->
-      <template #[`item.amountPreTax`]="{ item }">
+      <template #[`item.amountWithTax`]="{ item }">
         <v-number-input
           v-if="!noEditable"
-          v-model.number="item.amountPreTax"
+          v-model.number="item.amountWithTax"
           type="number"
           variant="outlined"
           density="compact"
@@ -282,17 +297,17 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           hide-details
           class="text-right"
         />
-        <template v-else>{{ item.amountPreTax }}</template>
+        <template v-else>{{ formatAmount(item.amountWithTax) }}</template>
       </template>
 
       <!-- 税別 -->
-      <template #[`item.amountWithTax`]="{ item }">
-        {{ formatAmount(item.amountWithTax) }}
+      <template #[`item.amountPreTax`]="{ item }">
+        {{ formatAmount(item.amountPreTax) }}
       </template>
 
       <!-- 支払期日 -->
       <template #[`item.expectedDebitDate`]="{ item }">
-        {{ formatTextOrDash(item.expectedDebitDate) }}
+        {{ formatDate(item.expectedDebitDate) }}
       </template>
 
       <!-- 備考 -->
@@ -314,7 +329,7 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           class="footer-row border-t border-b border-gray-300 bg-gray-50 font-bold"
         >
           <td
-            colspan="4"
+            colspan="5"
             class="text-right px-4 py-2 text-base border-x border-gray-300"
           >
             合計
@@ -323,13 +338,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.advance.summary.amountPreTax }}
+            {{ formatAmount(formData.advance.summary.amountWithTax) }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formData.advance.summary.amountWithTax }}
+            {{ formatAmount(formData.advance.summary.amountPreTax) }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -352,25 +367,25 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">外注</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amountOfOutsourcing }}
+            {{ formatAmount(formData.summary.amountOfOutsourcing) }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">材料</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amountOfMaterials }}
+            {{ formatAmount(formData.summary.amountOfMaterials) }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">立替</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amountOfAdvance }}
+            {{ formatAmount(formData.summary.amountOfAdvance) }}
           </td>
         </tr>
         <tr class="bg-gray-50">
           <td class="border-r border-gray-300 px-2 py-1 text-right">合計</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.amount }}
+            {{ formatAmount(formData.summary.amount) }}
           </td>
         </tr>
       </tbody>
@@ -391,25 +406,25 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           <td class="border-r border-gray-300 text-center" rowspan="4">SB</td>
           <td class="border-r border-gray-300 text-left px-2 py-1">外注費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sbAmountOfOutsourcing }}
+            {{ formatAmount(formData.summary.sbAmountOfOutsourcing) }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">材料費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sbAmountOfMaterials }}
+            {{ formatAmount(formData.summary.sbAmountOfMaterials) }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">立替金</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sbAmountOfAdvance }}
+            {{ formatAmount(formData.summary.sbAmountOfAdvance) }}
           </td>
         </tr>
         <tr class="bg-gray-50">
           <td class="border-r border-gray-300 px-2 py-1 text-right">合計</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.sbAmount }}
+            {{ formatAmount(formData.summary.sbAmount) }}
           </td>
         </tr>
       </tbody>
@@ -432,25 +447,25 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount } =
           </td>
           <td class="border-r border-gray-300 text-left px-2 py-1">外注費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.notSbAmountOfOutsourcing }}
+            {{ formatAmount(formData.summary.notSbAmountOfOutsourcing) }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">材料費</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.notSbAmountOfMaterials }}
+            {{ formatAmount(formData.summary.notSbAmountOfMaterials) }}
           </td>
         </tr>
         <tr class="border-b border-gray-300">
           <td class="border-r border-gray-300 px-2 py-1 text-left">立替金</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.notSbAmountOfAdvance }}
+            {{ formatAmount(formData.summary.notSbAmountOfAdvance) }}
           </td>
         </tr>
         <tr class="bg-gray-50">
           <td class="border-r border-gray-300 px-2 py-1 text-right">合計</td>
           <td class="px-2 py-1 text-right">
-            {{ formData.summary.notSbAmount }}
+            {{ formatAmount(formData.summary.notSbAmount) }}
           </td>
         </tr>
       </tbody>
