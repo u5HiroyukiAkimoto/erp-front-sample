@@ -91,7 +91,6 @@ const onSubmit = async () => {
   } catch (err) {
     handleApiError(err, '報告書内容の更新に失敗しました。')
   } finally {
-    window.location.reload()
     isSubmitting.value = false
   }
 }
