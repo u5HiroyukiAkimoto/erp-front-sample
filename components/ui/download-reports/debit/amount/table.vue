@@ -116,13 +116,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount, formatDate } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formatAmount(formData.outsourcing.summary.amountPreTax) }}
+            {{ formatAmount(formData.outsourcing.summary.amountWithTax) }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formatAmount(formData.outsourcing.summary.amountWithTax) }}
+            {{ formatAmount(formData.outsourcing.summary.amountPreTax) }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />
@@ -227,13 +227,13 @@ const { formatTextOrDash, formatBooleanCircle, formatAmount, formatDate } =
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formatAmount(formData.materials.summary.amountPreTax) }}
+            {{ formatAmount(formData.materials.summary.amountWithTax) }}
           </td>
 
           <td
             class="text-right px-4 py-2 min-w-[120px] text-base border-r border-gray-300"
           >
-            {{ formatAmount(formData.materials.summary.amountWithTax) }}
+            {{ formatAmount(formData.materials.summary.amountPreTax) }}
           </td>
 
           <td colspan="2" class="border-r border-gray-300" />

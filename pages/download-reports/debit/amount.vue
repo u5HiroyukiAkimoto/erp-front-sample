@@ -15,7 +15,7 @@ const route = useRoute()
 const fetching = ref(true)
 
 const reportDebitAmountStore = useReportDebitAmountStore()
-const { fetchReportAmount, updateReportAmount } = reportDebitAmountStore
+const { fetchReportAmount, resetReportAmount } = reportDebitAmountStore
 
 onMounted(async () => {
   await fetchReportsDebitAmountList()
@@ -27,13 +27,13 @@ const fetchReportsDebitAmountList = async () => {
     const query = router.currentRoute.value.query
 
     if (Object.keys(query).length === 0) {
-      updateReportAmount()
+      resetReportAmount()
     } else {
       fetchReportAmount(query)
     }
   } catch (err) {
     handleApiError(err, '報告書内容の取得に失敗しました。')
-    updateReportAmount()
+    resetReportAmount()
   } finally {
     fetching.value = false
   }
