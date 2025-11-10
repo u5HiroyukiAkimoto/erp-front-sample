@@ -4,6 +4,7 @@
 
 // リチェルカOCR 入金データのCSV行
 export interface OcrCreditCsvRow {
+  オーダーID: string
   注文書番号: string
   工事名: string
   'オーダーID/物件ID': string
@@ -16,10 +17,10 @@ export interface OcrCreditCsvRow {
   課税区分: string
   '請求金額(税込)': string
   '請求金額(税別)': string
-  '中間金内未成受入相当額(税込)': string
-  '中間金内未成受入相当額(税別)': string
-  '中間金内完成出来高相当額(税込)': string
-  '中間金内完成出来高相当額(税別)': string
+  '中間金内 未成受入相当額(税込)': string
+  '中間金内 未成受入相当額(税別)': string
+  '中間金内 完成出来高相当額(税込)': string
+  '中間金内 完成出来高相当額(税別)': string
   科目コード: string
   科目名: string
   入金方法: string

@@ -125,20 +125,20 @@ export const useOcrDebitConverter = () => {
    */
   const exportToCsv = (data: OcrDebitConversionRecord[], filename: string) => {
     const headers = [
-      'order_code',
-      'order_number',
-      'supplier_code',
-      'category',
-      'amount_pre_tax',
-      'amount_with_tax',
-      'tax_category',
-      'tax_rate',
-      'qualified_business_number',
-      'invoice_number',
-      'invoice_issue_date',
-      'recording_date',
-      'expected_debit_date',
-      'remarks',
+      'オーダーID',
+      '注文番号',
+      '取引先コード',
+      '科目名(外注費/材料費/立替)',
+      '支払金額(税別)',
+      '支払金額(税込)',
+      '課税区分',
+      '税率',
+      '適格事業者番号',
+      '請求書番号',
+      '請求書発行日',
+      '計上日',
+      '支払予定日',
+      '備考',
     ]
 
     const rows = data.map((item) => [
