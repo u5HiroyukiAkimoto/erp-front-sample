@@ -74,27 +74,39 @@ export const MENU_ITEMS: NavigationItem[] = [
     ],
   },
   {
-    title: '報告書管理',
-    icon: 'mdi-note-text',
-    to: '',
+    title: '入出金報告書 出力',
+    icon: 'mdi-file-download',
+    to: '/download-reports/debit/',
     permission: 'reportAccess',
     subLinks: [
       {
-        title: '報告書出力',
-        to: '',
+        title: '支払先計上額',
+        to: '/download-reports/debit/amount',
         permission: 'reportAccess',
       },
       {
-        title: '完成未成報告書',
-        to: '/reports',
+        title: '支払先一覧（相殺処理）',
+        to: '/download-reports/debit/',
         permission: 'reportAccess',
       },
       {
-        title: '当月原価予測',
-        to: '/forecast',
+        title: '入金先一覧',
+        to: '/download-reports/credit/',
         permission: 'reportAccess',
       },
     ],
+  },
+  {
+    title: '完成未成報告書',
+    icon: 'mdi-note-text',
+    to: '/reports',
+    permission: 'reportAccess',
+  },
+  {
+    title: '当月原価予測',
+    icon: 'mdi-note-text',
+    to: '/forecast',
+    permission: 'reportAccess',
   },
   {
     title: '電報法ストレージ',
